@@ -135,26 +135,34 @@
  },
  "mep-16": {
   "ability": {
-   "trigger": "OnEvolve",
+   "triggers": [
+    "OnEvolve",
+    "OnDamaged"
+   ],
+   "active_only": true,
+   "ko_only": true,
    "effects": [
     {
      "op": "MillOpp",
      "n": 2
     }
-   ],
-   "approx": "only the on-evolve trigger is encoded; the second trigger (when Knocked Out in the Active Spot by attack damage) is missing (an ability has one trigger)"
+   ]
   }
  },
  "me2-53": {
   "ability": {
-   "trigger": "OnEvolve",
+   "triggers": [
+    "OnEvolve",
+    "OnDamaged"
+   ],
+   "active_only": true,
+   "ko_only": true,
    "effects": [
     {
      "op": "MillOpp",
      "n": 2
     }
-   ],
-   "approx": "only the on-evolve trigger is encoded; the second trigger (when Knocked Out in the Active Spot by attack damage) is missing (an ability has one trigger)"
+   ]
   }
  },
  "sv8-106": {

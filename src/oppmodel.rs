@@ -161,6 +161,7 @@ impl DeckModel {
 /// once (`Player.seen_*`, maintained while `Game.track_info`), and the cards public right now plus
 /// the known hand cards. Sparse, sorted by card id.
 pub fn evidence(g: &Game, q: usize) -> Vec<(u16, u8)> {
+    // ---- R5 P4 ----
     let mut now: Vec<(u16, u8)> = Vec::new();
     let add = |c: u16, v: &mut Vec<(u16, u8)>| match v.iter_mut().find(|x| x.0 == c) {
         Some(x) => x.1 += 1,

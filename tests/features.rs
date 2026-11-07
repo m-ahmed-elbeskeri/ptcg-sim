@@ -3298,3 +3298,192 @@ fn r4m_stadium_mine_and_tool_in_play() {
     g2.p[1].slots[0].tool = id(&pool, "Belt");
     assert!(t(&g2, 0) && t(&g2, 1));
 }
+
+// ======================================================================== Round 5, P0 (FEATURES_R5.md)
+
+const SYN5: &str = r#"[
+ {"name":"Wall","kind":"Pokemon","hp":300,"type":"Water","retreat":1,"attacks":[{"name":"Tap","cost":[],"damage":10}]},
+ {"name":"Leafy","kind":"Pokemon","hp":200,"type":"Water","weakness":"Grass","retreat":1,"attacks":[{"name":"Tap","cost":[],"damage":10}]},
+ {"name":"Mist Energy","kind":"Energy","provides":["Colorless"],"prevent_effects":true},
+ {"name":"Voltaic","kind":"Energy","provides":["Lightning"],"holder":{"type":"Lightning"},"effects":[{"op":"ToolDamage","amount":20}]},
+ {"name":"Syrup","kind":"Pokemon","hp":100,"type":"Grass","attacks":[{"name":"Syrup Catcher","cost":[],"damage":0,"effects":[{"op":"Gust"},{"op":"DamageAny","amount":70,"where":"Active"}]}]},
+ {"name":"Puller","kind":"Pokemon","hp":100,"type":"Grass","attacks":[{"name":"Pull Hit","cost":[],"damage":30,"effects":[{"op":"BeforeDamage","n":1},{"op":"Gust"}]}]},
+ {"name":"Zap","kind":"Pokemon","hp":100,"type":"Lightning","attacks":[{"name":"Zap","cost":[],"damage":30}]},
+ {"name":"Plain","kind":"Pokemon","hp":100,"type":"Colorless","attacks":[{"name":"Zap","cost":[],"damage":30}]},
+ {"name":"Shed","kind":"Pokemon","hp":100,"type":"Fire","attacks":[{"name":"Shed","cost":[],"damage":10,"effects":[{"op":"Optional","n":1},{"op":"SelfEnergyToHand","n":99}]}]},
+ {"name":"Trapinch","kind":"Pokemon","hp":60,"type":"Fighting","attacks":[{"name":"Tap","cost":[],"damage":10}]},
+ {"name":"Flygon","kind":"Pokemon","stage":1,"from":"Trapinch","hp":100,"type":"Fighting","attacks":[{"name":"Tap","cost":[],"damage":10}],
+    "ability":{"name":"Sandy Flapping","triggers":["OnEvolve","OnDamaged"],"active_only":true,"ko_only":true,"effects":[{"op":"MillOpp","n":2}]}},
+ {"name":"Big","kind":"Pokemon","hp":100,"type":"Colorless","attacks":[{"name":"Smash","cost":[],"damage":200}]},
+ {"name":"Fire Energy","kind":"Energy","basic":true,"provides":["Fire"]}
+]"#;
+
+fn syn5() -> Pool {
+    Pool::from_json(SYN5).unwrap()
+}
+
+fn duel5(pool: &Pool, mine: &str, theirs: &str) -> Game {
+    let filler = id(pool, "Wall");
+    let mut g = blank(pool, filler);
+    put(&mut g, 0, id(pool, mine));
+    put(&mut g, 1, id(pool, theirs));
+    stock(&mut g, filler, 6);
+    g
+}
+
+#[test]
+fn r5p0_strict_loading_names_card_op_and_field() {
+    let e = Pool::from_json(r#"[{"name":"X","kind":"Item","effects":[{"op":"Draw","n":2,"nn":1}]}]"#).err().unwrap();
+    assert!(e.contains("card X") && e.contains("op Draw") && e.contains("`nn`"), "{e}");
+    let e = Pool::from_json(r#"[{"name":"Y","kind":"Pokemon","hp":60,"attacks":[{"name":"Bonk","effects":[{"op":"SkipUnless","n":1,"cond":{"c":"XGe","n":1,"zz":2}}]}]}]"#).err().unwrap();
+    assert!(e.contains("attack \"Bonk\"") && e.contains("c XGe") && e.contains("`zz`"), "{e}");
+    // declared-but-unimplemented parts (later packages) are load errors, not runtime panics
+    for (j, what) in [
+        (r#"{"op":"SkipUnless","n":1,"cond":{"c":"ActiveMatch","filter":{"damaged":true}}}"#, "F31"),
+        (r#"{"op":"SkipUnless","n":1,"cond":{"c":"Cmp","a":{"k":"X"},"op":"Ge","b":1}}"#, "Cmp"),
+        (r#"{"op":"SkipUnless","n":1,"cond":{"c":"OppActiveMatch","filter":{}}}"#, "Cmp"),
+    ] {
+        let text = format!(r#"[{{"name":"Y","kind":"Pokemon","hp":60,"attacks":[{{"name":"Bonk","effects":[{j}]}}]}}]"#);
+        let e = Pool::from_json(&text).err().unwrap_or_default();
+        assert!(e.contains(what) && e.contains("not implemented"), "{j}: {e}");
+    }
+    let e = Pool::from_json(r#"[{"name":"Y","kind":"Pokemon","hp":60,"ability":{"name":"A","trigger":"Passive","effects":[{"op":"PassiveBoost","amount":10,"per":{"k":"Hand","side":"Opp"}}]}}]"#).err().unwrap();
+    assert!(e.contains("Count kinds"), "{e}");
+    // Count Const / X and a bare number parse
+    assert!(Pool::from_json(r#"[{"name":"Y","kind":"Pokemon","hp":60,"ability":{"name":"A","trigger":"Passive","effects":[{"op":"PassiveBoost","amount":10,"per":3}]}}]"#).is_ok());
+    let e = Pool::from_json(r#"[{"name":"Y","kind":"Pokemon","hp":60,"ability":{"name":"A","trigger":"OnBench","triggers":["OnEvolve"],"effects":[]}}]"#).err().unwrap();
+    assert!(e.contains("not both"), "{e}");
+}
+
+#[test]
+fn r5p0_64_effect_mask() {
+    // effect 45 guarded by a SkipUnless (past the old 32-effect mask)
+    let mut effs: Vec<String> = (0..44).map(|_| r#"{"op":"Flip"}"#.to_string()).collect();
+    effs.push(r#"{"op":"SkipUnless","cond":{"c":"OppActiveEx"},"n":1}"#.into());
+    effs.push(r#"{"op":"BonusDamage","amount":100}"#.into());
+    effs.extend((0..4).map(|_| r#"{"op":"Flip"}"#.to_string()));
+    let mon = format!(r#"{{"name":"Many","kind":"Pokemon","hp":100,"type":"Colorless","attacks":[{{"name":"Many","cost":[],"damage":10,"effects":[{}]}}]}}"#, effs.join(","));
+    let text = SYN5.replacen("[\n", &format!("[\n {mon},\n"), 1);
+    let pool = Pool::from_json(&text).unwrap();
+    assert_eq!(pool.card(id(&pool, "Many")).attacks[0].effects.len(), 50);
+    let mut g = duel5(&pool, "Many", "Wall");
+    attack_with(&pool, &mut g, 0, &[]);
+    assert_eq!(g.p[1].slots[0].damage, 10, "the guarded bonus is skipped");
+    let effs65 = vec![r#"{"op":"Flip"}"#; 65].join(",");
+    let text = format!(r#"[{{"name":"M","kind":"Pokemon","hp":100,"attacks":[{{"name":"Too","effects":[{effs65}]}}]}}]"#);
+    let e = Pool::from_json(&text).err().unwrap();
+    assert!(e.contains("more than 64"), "{e}");
+}
+
+#[test]
+fn r5p0_gust_inside_an_attack() {
+    let pool = syn5();
+    let mut g = duel5(&pool, "Syrup", "Wall");
+    put(&mut g, 1, id(&pool, "Leafy"));
+    let misty = put(&mut g, 1, id(&pool, "Leafy"));
+    attach(&pool, &mut g, 1, misty, id(&pool, "Mist Energy"));
+    // one legal target (the Mist Energy holder is not one): settled without a decision
+    g.step(&pool, Action::Attack(0));
+    assert_eq!(pool.card(g.p[1].slots[0].top()).name, "Leafy");
+    assert_eq!(g.p[1].slots[0].n_energy, 0, "the unprotected one was pulled");
+    assert_eq!(g.p[1].slots[0].damage, 140, "70 to the new Active, with Weakness");
+    // two legal targets: the attacker picks
+    let mut g = duel5(&pool, "Syrup", "Wall");
+    put(&mut g, 1, id(&pool, "Leafy"));
+    put(&mut g, 1, id(&pool, "Leafy"));
+    g.step(&pool, Action::Attack(0));
+    assert_eq!(legal(&pool, &g), vec![opp(1), opp(2)]);
+    g.step(&pool, opp(2));
+    assert_eq!(g.p[1].slots[0].damage, 140);
+    // BeforeDamage: gust first, then the base damage hits the new Active
+    let mut g = duel5(&pool, "Puller", "Wall");
+    put(&mut g, 1, id(&pool, "Leafy"));
+    attack_with(&pool, &mut g, 0, &[]);
+    assert_eq!(pool.card(g.p[1].slots[0].top()).name, "Leafy");
+    assert_eq!(g.p[1].slots[0].damage, 60);
+    assert_eq!(g.p[1].slots[1].damage, 0);
+}
+
+#[test]
+fn r5p0_optional_all_energy_is_offered() {
+    let pool = syn5();
+    let mut g = duel5(&pool, "Shed", "Wall");
+    attach(&pool, &mut g, 0, 0, id(&pool, "Fire Energy"));
+    g.step(&pool, Action::Attack(0));
+    assert!(matches!(g.phase, Phase::Choose(0)), "a YesNo, not auto-declined");
+    g.step(&pool, Action::PickOpt(1));
+    assert_eq!(g.p[0].slots[0].n_energy, 0);
+    assert!(g.p[0].hand.as_slice().contains(&id(&pool, "Fire Energy")));
+}
+
+#[test]
+fn r5p0_two_trigger_ability() {
+    let pool = syn5();
+    let fly = id(&pool, "Flygon");
+    let ab = pool.card(fly).ability.as_ref().unwrap();
+    assert!(ab.has_trigger(Trigger::OnEvolve) && ab.has_trigger(Trigger::OnDamaged) && ab.optional);
+    assert!(pool.feat.on_damaged);
+    // on evolve: "you may"
+    let mut g = duel5(&pool, "Trapinch", "Wall");
+    g.p[0].hand.push(fly);
+    g.step(&pool, Action::Evolve(0, 0));
+    assert!(matches!(g.phase, Phase::Choose(0)));
+    let before = g.p[1].deck.len();
+    g.step(&pool, Action::PickOpt(1));
+    assert_eq!(g.p[1].deck.len(), before - 2);
+    // Knocked Out in the Active Spot by an attack: its owner may use it too
+    let mut g = duel5(&pool, "Big", "Flygon");
+    let before = g.p[0].deck.len();
+    g.step(&pool, Action::Attack(0));
+    assert!(matches!(g.phase, Phase::Choose(1)), "the defender decides: {:?}", g.phase);
+    g.step(&pool, Action::PickOpt(1));
+    assert_eq!(g.p[0].deck.len(), before - 2, "the attacker's deck is milled");
+    // declining mills nothing
+    let mut g = duel5(&pool, "Big", "Flygon");
+    let before = g.p[0].deck.len();
+    g.step(&pool, Action::Attack(0));
+    g.step(&pool, Action::PickOpt(0));
+    assert_eq!(g.p[0].deck.len(), before);
+}
+
+#[test]
+fn r5p0_energy_cards_use_the_tool_vocabulary() {
+    let pool = syn5();
+    assert!(pool.feat.energy_effects);
+    let v = id(&pool, "Voltaic");
+    let mut g = duel5(&pool, "Zap", "Wall");
+    attach(&pool, &mut g, 0, 0, v);
+    attack_with(&pool, &mut g, 0, &[]);
+    assert_eq!(g.p[1].slots[0].damage, 50, "+20 on a Lightning holder");
+    let mut g = duel5(&pool, "Plain", "Wall");
+    attach(&pool, &mut g, 0, 0, v);
+    attack_with(&pool, &mut g, 0, &[]);
+    assert_eq!(g.p[1].slots[0].damage, 30, "a Colorless holder gets nothing");
+    // the Benched Pokémon are not hit
+    let mut g = duel5(&pool, "Zap", "Wall");
+    put(&mut g, 1, id(&pool, "Wall"));
+    attach(&pool, &mut g, 0, 0, v);
+    attack_with(&pool, &mut g, 0, &[]);
+    assert_eq!(g.p[1].slots[1].damage, 0);
+}
+
+#[test]
+fn r5p0_fx_kind_of_trainers_and_energy() {
+    let pool = syn5();
+    let wall = id(&pool, "Wall");
+    let fe = id(&pool, "Fire Energy");
+    assert_eq!(Game::fx_kind(&pool, EffRef { card: wall, list: ptcg::engine::ATK_LIST, idx: 0 }), fx::ATTACK);
+    assert_eq!(Game::fx_kind(&pool, EffRef { card: fe, list: 0, idx: 0 }), fx::ENERGY);
+    assert_eq!(Game::fx_kind(&pool, EffRef::NONE), 0);
+}
+
+#[test]
+fn r5p0_real_pool_cards() {
+    let Some(pool) = real() else { return };
+    for k in ["sv5-126", "me1-105", "sv6-9", "mep-16", "me2-53", "sv10-3"] {
+        assert!(pool.card(id(&pool, k)).searchable(), "{k}");
+    }
+    assert!(pool.feat.energy_effects, "Voltaic Lightning Energy");
+    assert!(!pool.feat.xfilter);
+    assert_eq!(pool.card(id(&pool, "mep-16")).ability.as_ref().unwrap().trigger2, Some(Trigger::OnDamaged));
+}

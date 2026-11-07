@@ -1611,3 +1611,143 @@ Buzzing Boost. Today it is "usable any time during the turn it moved up". It als
 - **Data only:**
   - dlr-79 Delibird: `rest: ShuffleBottom` exists; it failed only on the stale snapshot (F55 tooling);
   - the `new8` / `new10` overrides of older batch entries are resolved by the F55 merge-precedence rule.
+
+---------------------------------------------------------------------------------------------------
+
+## Package boundaries (P1–P5)
+
+P0 put **one anchor line per package** (`// ---- R5 P1 ----` … `// ---- R5 P5 ----`, in `build_pool.py`
+`# ---- R5 Pn ----`) into every enum, struct, initializer and match the packages extend. **Insert only directly
+below your own anchor line**; never edit another package's anchor or the lines between anchors. Two packages
+inserting under adjacent anchor lines merge cleanly (checked with git). Where a whole function belongs to one
+package, the function body starts with that package's anchor; edit the rest of that function freely (it is yours).
+
+**Shared anchors (every package has one in each):**
+- `cards.rs`: `enum Effect` (end, with a one-line scope note per package), `enum Cond`, `enum Count`,
+  `enum Trigger`, `enum Target`, `RawFilter` + `XFilter` + `From<RawFilter>` (new filter fields: all three),
+  `Effect::is_scaler_r5` / `sets_x_r5` (`matches!` arms), `infer_target`, `struct Feat` and the flag block after
+  the `Feat { .. }` literal in `Pool::from_json` (`feat.x = …;` lines), `struct Pool`, `CardDef` / `RawCard` and
+  the `CardDef { .. }` literal, `AttackDef` / `RawAttack` and the `AttackDef { .. }` literal, `AbilityDef` /
+  `RawAbility` and the `AbilityDef { .. }` literal.
+- `state.rs`: `Slot` + `Slot::EMPTY` + `Slot::clear_attack_effects`, `Player` + `Player::new`, `Game` (+ the
+  `Game { .. }` literal in `engine.rs` `Game::new`), `AttackCtx` + `AttackCtx::NONE`, `enum Purpose`.
+- `engine.rs` matches: `apply_effect` (before `_ => {}`), `attack_pass0` (new scalers, before `_ => {}`),
+  `attack_pass1` (before `ref e =>`), `slot_ok`, `pick_slot`, `pick_opt` (each before its `_ =>` arm), `cond`
+  (after the P0 arm), `count`.
+- `bots.rs` `hint_choice` (start; one anchor per package).
+- `tools/build_pool.py`: after `ATTACK_KEYS` (add the override keys you introduce to `ENGINE_KEYS` /
+  `ABILITY_KEYS` / `ATTACK_KEYS` / `POKEMON_KEYS`; the strict build rejects unknown keys).
+- `EFFECTS.md` "Round 5 additions": your `### Pn` heading. `tests/features.rs`: append a `// === R5 Pn` section
+  at the end of the file (P0's section is `r5p0_*`, pool `SYN5`; use your own pool constant `SYN5_Pn`).
+
+**P1 (counts, conditions, filters; F31, F32, F57a)**
+- `engine.rs`: `Game::xmatch_fields` (body; P0 has `unreachable!`), `Game::count` (arms below the P1 anchor; drop
+  the `_ => unreachable!` once every kind is done), `cond` arm `Cmp | SelfMatch | OppActiveMatch` (replace the P0
+  `unreachable!` arm), `attack_cost_of` (CostLess `per: Count`, `n >= 99` last, GAP-A `PassiveOppCost`),
+  `next_turn` (P1 anchor: `prize_mark`).
+- `cards.rs`: remove the three `PENDING` guards (`From<RawFilter>`, `count_from_value`, `de_count_cond` /
+  `de_filter_cond` → plain fields), `CostPer` / `CostLess.per`, `CoinCount`, `PerX.per: i16`, `MillOpp.per_x`,
+  `PassiveHp.per`, attack `cost_if`, new ops under the P1 anchor; `Pool.feat.counts` (feat block).
+- `bots.rs`: `max_x`, `attack_estimate` (P1 anchors). `state.rs` / `lib.rs`: the F57a API consts and `Phase::index`,
+  `Action::parts` (new `impl` blocks at the end of `state.rs`).
+- Every converted filter site already calls `pmatch` / `pmatch_r` / `pmatch_sl` (slot context), `cmatch` /
+  `cmatch_r` (zone cards) or `pmatch_attacker(_r)` (the attacker): P1 needs no edit at those sites.
+
+**P2 (damage pipeline, counters, Checkup; F34–F38, F53, P2-bugs)**
+- `engine.rs` whole functions (P2 anchor at the top): `deal_attack_damage`, `hit`, `main_damage`, `checkup`,
+  `resolve_pend`; plus `attack_damage`, `multi_damage`, `hp`, `weakness_of`, `bench_shield`, `dmg_shielded`,
+  `counters_ok` (no anchor: P2 is the only package editing them; the P0 `attached_fx` / `pmatch_*` calls in them
+  stay), the damage / counter arms of `attack_pass1` / `slot_ok` / `pick_slot`.
+- `bots.rs`: `best_attack_damage`, `attack_estimate` (P2 anchor), `hint_best_target`, `hint_distribute`.
+- `PassiveBoost.per` (parsed by P0) is multiplied in `attack_damage`. Energy-sourced `ToolReduce` /
+  `ToolSurvive` `discard_after` currently discards nothing (`attached_fx` gives the source card): extend if needed.
+
+**P3 (turn structure, triggers, locks; F42–F44, F47)**
+- `engine.rs` whole functions (P3 anchor at the top): `begin_turn`, `end_of_turn`, `next_turn` (P3 anchor below
+  P1's), `retreat`, `swap_active`, `trigger`, `may_attack`, `play_trainer`, `heal` (P3 anchor above P5's),
+  `legal_attacks`; plus `retreat_cost_of`, `retreat_cost`, `attack_of`, the `step` tail (trigger queue), the
+  `legal` Setup branch.
+- `legal_main`: only the four `// ---- R5 P3 ----` points (evolve, attach, Supporter locks, retreat).
+- `bots.rs` `score_move` (P3 anchor), trigger hints in `hint_choice`.
+
+**P4 (removal, Prizes, hands, zones, hidden info; F33, F39, F40, F46, F49, F56, F57b, GAP-B)**
+- `engine.rs` whole functions (P4 anchor at the top): `process_kos`, `remove_from_play`, `pick_card`, `close_pick`,
+  `rest_of_look`, `determinize`, `update_info`; plus `open_pick`, `public_cards`, `run_effects` (`ByOpp`,
+  `Optional.who/else`; P0 only added the `fx_self` line there).
+- `bots.rs` `evaluate` (P4 anchor), new picks in `hint_choice`; `oppmodel.rs` `evidence` (P4 anchor).
+- `AbilityDef.no_stack` goes in the AbilityDef / RawAbility P4 anchors.
+
+**P5 (attached cards, Trainers, fossils, small ops; F45, F48, F50–F52, F54)**
+- `engine.rs`: `trainer_playable` and `basic_playable` (P0 stubs returning true; already called once from
+  `legal_main`), `attach_energy`, `energy_discarded` (P5 anchor at the top), `heal` (P5 anchor), `de_unit`,
+  `status_immune`, `ability_off` (Bench scope), `fx_blocked` (the P5 comment line: drop the `fx::PK` mask for
+  Item / Supporter kinds; also in `fx_ok` / `counters_ok`), Heal / HealAll / DiscardTools / Attach arms of
+  `apply_effect`.
+- `cards.rs`: `CardDef.play_as / twin_of` (CardDef P5 anchors), Attach / MoveEnergy / DiscardTools / Heal fields.
+- `bots.rs`: `hint_accel_target`, `score_move` (P5 anchor: fossil play).
+
+## Implementation notes (P0)
+
+**Contents.**
+- **F30 a** gust in attacks: `attack_pass1` arm `Gust | CoinGust | GustAndSwitch => open_slot(p, sides 2, bench)`
+  (same as `run_effects`; `slot_ok` step 0 already applies effect prevention, so a Mist Energy holder isn't offered;
+  a single legal target auto-settles). `BeforeDamage{n}`: the loader sets the `pass0` bits of the marker and the
+  next n effects; `attack_pass1` treats the marker as a no-op. Sv6-127 / sv10-110 / sv10-91 / zsv10pt5-27 now work
+  as encoded (they were counted exact but the gust did nothing).
+- **F30 b** `AttackDef.pass0`, `AttackCtx.on`: u64; `is_pass0` / `atk_is_on` no longer have an "always on past 32"
+  rule; an attack with more than 64 effects is a load error. AttackCtx grows by 4 B.
+- **F30 c** `feasible`: `SelfEnergyToHand` / `DiscardSelfEnergy` with `n >= 99` need 1 Energy; `DiscardEnergy`
+  with `n >= 99` behaves like `all`.
+- **F30 d** `AbilityDef.trigger2`, JSON `"triggers"` (1–2 distinct; both `trigger` and `triggers` is an error);
+  every `trigger ==` became `has_trigger`. `optional` defaults to true if either trigger is OnBench / OnEvolve.
+  New: `resolve_pend` honours `optional` for an `OnDamaged` ability (the owner gets a `RunYesNo`; before, an
+  OnDamaged ability always ran — no existing card has `optional` on an OnDamaged ability, so no behaviour change).
+- **F41** `Game::attached_fx(pool, q, sl)` → (source card, effect) iterator (`AttachedFx`, no heap): the Tool's
+  effects (unless NoTools) then each attached Energy card with non-empty `effects` (only when
+  `feat.energy_effects`), each gated by its `holder` (through `pmatch`). `attached_effects` drops the source.
+  It replaces `tool_effects` in `hp`, `retreat_cost` (now takes `q`), `retreat_cost_of`, `attack_cost_of`,
+  `attack_damage` (ToolDamage / ToolReduce), `deal_attack_damage` (ToolSurvive); `bots::tool_mods` reads the Energy
+  part too. `discard_after` only discards when the source is the Tool.
+- **F55** `deny_unknown_fields` on `Effect`, `Cond`, `Count`, `RawFilter`, `AttachTo`, `PrizeReduce` (Raw card /
+  attack / ability / filter structs already had it; serde 1.0.229 supports it on internally tagged enums). On a
+  parse error `Pool::from_json` re-parses card by card (`locate_error`, only on failure: no cost when loading
+  succeeds) and reports card, attack / ability, op / cond / count tag and the serde message. A thread-local
+  `PENDING` list turns declared-but-unimplemented language parts into load errors (no runtime `unreachable!` can
+  be reached from data). `build_pool.py`: strict override keys (`--lax` to warn and drop), `"triggers"` passed
+  through, override warnings per (later file, earlier file) listing the keys whose content differs. `--only`
+  group limiting, natural order and the `energy_new*` merge were already in place.
+- **Interface stubs.** `SRef` / `XFilter` (all F31 fields, parsed from the same JSON object as the card fields via
+  `#[serde(from = "RawFilter")]`; `CardFilter.x: SRef`, +2 B; `Pool.xfilters`), `enum Count` (all F32 kinds incl.
+  §10 `PrizesTakenLastTurn`, `Sum{of: CRef}` with `Pool.count_lists`; a bare number = `Const`; fields read
+  through `de_count` / `de_count_opt`), `CSide`, `CWhere`, `CmpOp`, `Cond::{Cmp, SelfMatch, OppActiveMatch}`,
+  `PassiveBoost.per: Option<Count>`, `fx::{ITEM, SUPPORTER, TOOL, STADIUM, ENERGY, PK}`, `Game::fx_kind(pool, er)`
+  (gates mask with `fx::PK`, so Trainer kinds are never blocked, as before), `Game.fx_self` (set per effect in
+  `run_effects` = the list's target, per effect in `attack_run` = the attacker's slot by uid), `Game::count`
+  (Const / X), `Feat` flags of §8 (`xfilter`, `energy_effects` computed; the rest false until their package).
+  Engine's private `struct Count` (a `Sink`) was renamed `CountSink`.
+- **Filter conversion.** Every `.matches(` / `pool.fmatch(` call in `engine.rs` now goes through
+  `pmatch(pool, f, q, s)` / `pmatch_r` (slot known), `pmatch_sl` / `pmatch_r_sl` (a `&Slot`: index found by
+  address, else uid — only evaluated when the filter has an `x` part), `cmatch` / `cmatch_r` (zone / attached
+  cards: hand, deck, discard, Prizes, Stadium, energy cards, KO'd cards, last attacker, cards being evolved into),
+  `pmatch_attacker(_r)(pool, f, by, src)` (the attacker: slot by `atk.uid`, else `by`'s Active if `src` is on top,
+  else card-only), `holder_at` (Tool / Energy `holder`). `stadium_no_ability` now takes (q, s). Left card-only on
+  purpose: the free functions `holder_ok`, `energy_units` (no `Game`; bots' estimates) and the bots' zone filters.
+  With no `x` part `xmatch` is one compare, so behaviour is identical (all R1–R4 tests and the heuristic fixture
+  pass unchanged).
+- **Data (PRIORITY_PLAN (a) + F30 d + F41):** sv5-126 Hoothoot (`Search{OppHand, n 0}`), me1-105 Delibird and
+  sv6-9 Volbeat (`FirstTurnAttack`), Grimsley's Move (`rest: ShuffleBottom`, `min` dropped), sv10-3 Yanmega ex
+  (new4 entry made identical to new10; it was already exact), mep-16 / me2-53 Flygon (`triggers`, `active_only`,
+  `ko_only`), Voltaic Lightning Energy (energy_new1 + energy_new7). Coverage: exact 1845 → 1852, approx 418 → 411;
+  tournament cards exact 455 → 456; tournament decks fully exact 1307 → 1308 (of 1308).
+- **Strict loading found no typos** in the current card files (real pool, every override entry in
+  `data/effects/**` loaded as synthetic cards, and `data/cards.json`).
+- **Tests** (`tests/features.rs`, `r5p0_*`, pool `SYN5`): strict errors (card / op / field, pending parts, Count
+  number, trigger + triggers), a 50-effect attack with a SkipUnless at index 44, the 65-effect load error, gust in
+  an attack (Mist Energy holder skipped, Weakness on the new Active, 2-target pick, `BeforeDamage`), Optional "all",
+  Flygon on evolve / on KO (yes and no), Voltaic (+20 Lightning holder, +0 Colorless, Bench untouched), `fx_kind`,
+  real-pool checks. 103 + 5 tests pass in release and debug; `py/` (`cargo check`) builds.
+- **Bench** (`ptcg bench --games 40000`, random 1 core, 3 runs): before 16738 / 17456 / 17163 (median 17163),
+  after 17585 / 18857 / 18966 (median 18857) games/s; identical decision counts (143 / game). Heuristic 1 core
+  median 9726 → 10112.
+- **Not done in P0** (per brief): every later feature; `Count` kinds other than Const / X; XFilter evaluation;
+  Trainer-kind effect prevention. `target/snap/ptcg.exe` was refreshed with the P0 binary.

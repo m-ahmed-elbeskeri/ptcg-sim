@@ -22,6 +22,14 @@
   "provides": [
    "Lightning"
   ],
-  "approx": "+20 damage for the Lightning holder's attacks is not in the language for Energy (only damage_minus); only the provision is encoded (weaker)"
+  "holder": {
+   "type": "Lightning"
+  },
+  "effects": [
+   {
+    "op": "ToolDamage",
+    "amount": 20
+   }
+  ]
  }
 }

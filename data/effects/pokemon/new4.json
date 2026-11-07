@@ -427,6 +427,9 @@
    "Quick Sign": {
     "effects": [
      {
+      "op": "FirstTurnAttack"
+     },
+     {
       "op": "Search",
       "n": 2,
       "filter": {
@@ -434,8 +437,7 @@
       },
       "dest": "Bench"
      }
-    ],
-    "approx": "'can use this attack during your first turn if you go first' not supported (attacks are never allowed on the first turn); the rest is exact"
+    ]
    },
    "Coordinated Strike": {
     "effects": [
@@ -526,20 +528,9 @@
  },
  "sv10-3": {
   "ability": {
-   "trigger": "Activated",
+   "trigger": "OnToActive",
+   "optional": true,
    "effects": [
-    {
-     "op": "Require",
-     "cond": {
-      "c": "SelfActive"
-     }
-    },
-    {
-     "op": "Require",
-     "cond": {
-      "c": "SelfMovedUp"
-     }
-    },
     {
      "op": "Search",
      "n": 3,
@@ -553,6 +544,19 @@
      }
     }
    ]
+  },
+  "attacks": {
+   "Jet Cyclone": {
+    "effects": [
+     {
+      "op": "MoveEnergy",
+      "from": "Self",
+      "to": "OwnBench",
+      "n": 3,
+      "one_target": true
+     }
+    ]
+   }
   }
  },
  "sv8-11": {

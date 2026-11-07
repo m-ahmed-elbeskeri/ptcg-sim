@@ -146,6 +146,12 @@ pub struct Slot {
     /// takes `vuln_amt` more damage from attacks during this turn number (Pouncing Trap)
     pub vuln_turn: u16,
     pub vuln_amt: u16,
+    // ---- round 5: each package adds its Slot fields below its anchor (and in `Slot::EMPTY`) ----
+    // ---- R5 P1 ----
+    // ---- R5 P2 ----
+    // ---- R5 P3 ----
+    // ---- R5 P4 ----
+    // ---- R5 P5 ----
 }
 
 /// Slot.shield_flags bits
@@ -197,6 +203,11 @@ impl Slot {
         no_evolve_turn: 0,
         vuln_turn: 0,
         vuln_amt: 0,
+        // ---- R5 P1 ----
+        // ---- R5 P2 ----
+        // ---- R5 P3 ----
+        // ---- R5 P4 ----
+        // ---- R5 P5 ----
     };
     pub fn new(card: u16, turn: u16) -> Slot {
         let mut s = Slot::EMPTY;
@@ -233,6 +244,11 @@ impl Slot {
         self.cost_up_turn = 0;
         self.retal_turn = 0;
         self.vuln_turn = 0;
+        // ---- R5 P1 ----
+        // ---- R5 P2 ----
+        // ---- R5 P3 ----
+        // ---- R5 P4 ----
+        // ---- R5 P5 ----
     }
 }
 
@@ -324,6 +340,12 @@ pub struct Player {
     pub clock_turn: u16,
     /// during this turn number each Trainer played from hand needs heads (Quaking Fist)
     pub trainer_coin_turn: u16,
+    // ---- round 5: each package adds its Player fields below its anchor (and in `Player::new`) ----
+    // ---- R5 P1 ----
+    // ---- R5 P2 ----
+    // ---- R5 P3 ----
+    // ---- R5 P4 ----
+    // ---- R5 P5 ----
 }
 
 pub const MAX_SEEN: usize = 48;
@@ -394,6 +416,11 @@ impl Player {
             clock_idx: 0,
             clock_turn: 0,
             trainer_coin_turn: 0,
+            // ---- R5 P1 ----
+            // ---- R5 P2 ----
+            // ---- R5 P3 ----
+            // ---- R5 P4 ----
+            // ---- R5 P5 ----
         }
     }
     /// Most copies of card `c` ever public at once (F29).
@@ -467,6 +494,11 @@ pub enum Purpose {
     AttachRecipient,
     /// the Bench is over its size (F27): the chooser discards 1 of its Benched Pokémon
     BenchDiscard,
+    // ---- R5 P1 ----
+    // ---- R5 P2 ----
+    // ---- R5 P3 ----
+    // ---- R5 P4 ----
+    // ---- R5 P5 ----
 }
 
 /// Pointer to an immutable effect in the Pool: `list` 0 trainer effects, 1 ability,
@@ -580,8 +612,8 @@ pub struct AttackCtx {
     pub idx: u8,
     pub flags: u8,
     pub dmg: i32,
-    /// effect i is on iff bit i is set (effects past 32 are always on)
-    pub on: u32,
+    /// effect i is on iff bit i is set (an attack has at most 64 effects: load error above, F30 b)
+    pub on: u64,
     // ---- round 3 ----
     /// the opponent's slot the main damage goes to (ToTarget; default the Active) or NO_TARGET
     pub target: u8,
@@ -597,6 +629,12 @@ pub struct AttackCtx {
     /// pass 2 (on-damaged triggers): record and trigger source being resolved
     pub pidx: u8,
     pub psrc: u8,
+    // ---- round 5: each package adds its AttackCtx fields below its anchor (and in `AttackCtx::NONE`) ----
+    // ---- R5 P1 ----
+    // ---- R5 P2 ----
+    // ---- R5 P3 ----
+    // ---- R5 P4 ----
+    // ---- R5 P5 ----
 }
 impl AttackCtx {
     pub const NONE: AttackCtx = AttackCtx {
@@ -607,7 +645,7 @@ impl AttackCtx {
         idx: 0,
         flags: 0,
         dmg: 0,
-        on: u32::MAX,
+        on: u64::MAX,
         target: 0,
         uid: 0,
         attacker: NONE,
@@ -617,6 +655,11 @@ impl AttackCtx {
         n_pend: 0,
         pidx: 0,
         psrc: 0,
+        // ---- R5 P1 ----
+        // ---- R5 P2 ----
+        // ---- R5 P3 ----
+        // ---- R5 P4 ----
+        // ---- R5 P5 ----
     };
 }
 
@@ -682,6 +725,16 @@ pub struct Game {
     pub down_uid: u8,
     /// 1 + uid of the current player's Pokémon that last moved from the Bench to the Active Spot (OnToActive)
     pub up_uid: u8,
+    // ---- round 5 ----
+    /// [P0] the slot of the effect's own Pokémon for the list resolving now (the attacker in an attack, the
+    /// ability's Pokémon, a Trainer's target): read by F31 `SelfMatch` / `type_attached` and F32 `where: Self`
+    pub fx_self: u8,
+    // each package adds its Game fields below its anchor (and in `Game::new`)
+    // ---- R5 P1 ----
+    // ---- R5 P2 ----
+    // ---- R5 P3 ----
+    // ---- R5 P4 ----
+    // ---- R5 P5 ----
 }
 
 pub const MAX_COPY_SRC: usize = 10;

@@ -214,13 +214,15 @@
    "Quick Gift": {
     "effects": [
      {
+      "op": "FirstTurnAttack"
+     },
+     {
       "op": "Search",
       "n": 1,
       "filter": {},
       "min": 1
      }
-    ],
-    "approx": "'if you go first, you can use this attack during your first turn' is not in the language (left out: weaker)"
+    ]
    }
   }
  },
@@ -402,8 +404,13 @@
  "sv5-126": {
   "attacks": {
    "Silent Wing": {
-    "effects": [],
-    "approx": "the opponent revealing their hand (information only) is not modeled"
+    "effects": [
+     {
+      "op": "Search",
+      "from": "OppHand",
+      "n": 0
+     }
+    ]
    }
   }
  },

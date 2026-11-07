@@ -93,6 +93,7 @@ impl Agent for RandomAgent {
 // ------------------------------------------------------------------ heuristic
 
 fn best_attack_damage(pool: &Pool, g: &Game, p: usize, s: usize, payable_only: bool) -> f32 {
+    // ---- R5 P2 ----
     let sl = &g.p[p].slots[s];
     let d = pool.card(sl.top());
     let o = &g.p[1 - p];
@@ -132,6 +133,8 @@ fn best_attack_damage(pool: &Pool, g: &Game, p: usize, s: usize, payable_only: b
 /// Value of p's Active using attack i of `card` (its own, a Benched Pokémon's via Memory Helix, or a copied
 /// one; `depth` 1 = inside a copy). A copying attack is worth its best option.
 pub fn attack_estimate(pool: &Pool, g: &Game, p: usize, card: u16, i: usize, depth: u8) -> f32 {
+    // ---- R5 P1 ----
+    // ---- R5 P2 ----
     let sl = &g.p[p].slots[0];
     let d = pool.card(sl.top());
     let atk = &pool.card(card).attacks[i];
@@ -223,6 +226,7 @@ pub fn attack_estimate(pool: &Pool, g: &Game, p: usize, card: u16, i: usize, dep
 
 /// The largest X the X-producing effects of an attack can reach right now (PerX estimates).
 fn max_x(pool: &Pool, g: &Game, p: usize, effs: &[Effect]) -> u32 {
+    // ---- R5 P1 ----
     let pl = &g.p[p];
     let mut x = 0u32;
     for e in effs {
@@ -296,6 +300,8 @@ pub fn heuristic_score(pool: &Pool, g: &Game, a: Action) -> f32 {
 
 /// `heuristic_score` without the hint lookup.
 fn score_move(pool: &Pool, g: &Game, a: Action) -> f32 {
+    // ---- R5 P3 ----
+    // ---- R5 P5 ----
     let p = g.actor();
     let pl = &g.p[p];
     let op = &g.p[1 - p];
@@ -723,6 +729,7 @@ fn score_move(pool: &Pool, g: &Game, a: Action) -> f32 {
 
 /// Best opponent target for `dmg` (KO with most prizes first, else most valuable).
 pub fn hint_best_target(pool: &Pool, g: &Game, o: usize, dmg: u16, w: Where, attack: bool) -> Option<usize> {
+    // ---- R5 P2 ----
     let op = &g.p[o];
     let (lo, hi) = match w {
         Where::Any => (0, op.n as usize),
@@ -773,6 +780,7 @@ pub fn hint_best_legal(pool: &Pool, g: &Game, o: usize, dmg: u16, legal: &[Actio
 
 /// "Spread counters to KO as much as possible": the next (slot, counters) of the old plan.
 pub fn hint_distribute(pool: &Pool, g: &Game, o: usize, left_counters: u8, w: Where) -> Option<(usize, u8)> {
+    // ---- R5 P2 ----
     let left = left_counters as u16 * 10;
     let op = &g.p[o];
     let (lo, hi) = match w {
@@ -793,6 +801,7 @@ pub fn hint_distribute(pool: &Pool, g: &Game, o: usize, left_counters: u8, w: Wh
 
 /// Which own Pokémon should get accelerated energy of type `et` (among those `ok` allows).
 pub fn hint_accel_target(pool: &Pool, g: &Game, p: usize, et: EType, bench_only: bool, recipient: Option<EType>, ok: impl Fn(usize) -> bool) -> Option<usize> {
+    // ---- R5 P5 ----
     let pl = &g.p[p];
     let mut best = None;
     let mut best_v = i32::MIN;
@@ -931,6 +940,11 @@ fn own_code(s: usize) -> Action {
 /// The hinted answer to the current decision (None: score the moves with `heuristic_score`,
 /// e.g. ordinary searches). Always one of `legal`.
 pub fn hint_choice(pool: &Pool, g: &Game, legal: &[Action]) -> Option<Action> {
+    // ---- R5 P1 ----
+    // ---- R5 P2 ----
+    // ---- R5 P3 ----
+    // ---- R5 P4 ----
+    // ---- R5 P5 ----
     let Phase::Choose(q) = g.phase else { return None };
     let q = q as usize;
     let o = 1 - q;
@@ -1273,6 +1287,7 @@ impl Agent for HeuristicAgent {
 
 /// Static evaluation from `me`'s point of view (roughly "points"; ±1e6 = won/lost).
 pub fn evaluate(pool: &Pool, g: &Game, me: usize) -> f32 {
+    // ---- R5 P4 ----
     if g.is_over() {
         return if g.winner == me as u8 {
             1e6

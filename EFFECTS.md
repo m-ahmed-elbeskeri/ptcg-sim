@@ -568,6 +568,66 @@ Weight `{"owner":"Cynthia"}`, Punk Helmet `{"type":"Darkness"}`, Hop's Choice Ba
 - `PerTypeEnergyAll{…, also: type}` ("each Fire Energy and each Lightning Energy"); Search `rest: "ShuffleBottom"`.
 - cond `SelfHpLeftLe{n}` (Pidove: remaining HP ≤ n).
 
+## Round 5 additions (FEATURES_R5.md F30–F57)
+
+Each package documents its ops in its own sub-section below (P1 … P5 append under their heading only).
+
+### P0: interface commit (F30, F41, F55)
+
+**Strict loading (F55).** Every effect (`op`), condition (`c`), count (`k`), filter and card / attack /
+ability object rejects unknown fields. The error names the card, the attack / ability, the op and the field:
+`cards json: card X: attack "Bonk" > op Draw: unknown field `nn`, expected `n``.
+Parts of the language that parse but belong to a later package (filter fields of F31, `Count` kinds other
+than `Const` / `X`, conds `Cmp` / `SelfMatch` / `OppActiveMatch`) are a load error "… (not implemented yet)"
+until that package lands. `tools/build_pool.py` also rejects override keys it would silently drop (a typo);
+`--lax` keeps the old behaviour (warn and drop). The build lists every key a later override file replaces
+(`warning: pokemon/new10.json overrides pokemon/new4.json for 3 key(s): …`).
+
+**Attacks**
+- `BeforeDamage{n}`: the next `n` effects resolve "before doing damage" (pass 0); e.g. `[BeforeDamage 1, Gust]`
+  + base damage hits the new Active.
+- `Gust` / `CoinGust` / `GustAndSwitch` inside an attack: the attacker picks 1 of the opponent's Benched Pokémon
+  (a Benched Pokémon protected from effects of attacks is not offered). Before R5 they did nothing in attacks.
+- An attack has at most 64 effects (load error above).
+- `Optional` before `SelfEnergyToHand` / `DiscardSelfEnergy` / `DiscardEnergy` with `n >= 99` ("all"): offered
+  when at least 1 card matches.
+
+**Abilities**
+- `"triggers": ["OnEvolve", "OnDamaged"]` (1 or 2 different triggers) instead of `"trigger"`: the ability fires on
+  either (Flygon Sandy Flapping). `optional` (default true when one trigger is OnBench / OnEvolve) also applies to
+  the `OnDamaged` trigger: the owner gets the YesNo.
+
+**Special Energy `effects` (F41).** A Special Energy card may carry `"effects"` in the Tool vocabulary
+(`ToolDamage`, `ToolReduce`, `ToolHp`, `ToolRetreat`, `ToolCost`, `ToolSurvive`, …); they apply while the holder
+matches the card's `holder` filter (a NoTools Stadium turns off only Tools). A `discard_after` of such an op
+discards nothing (it discards the Tool).
+```json
+"Voltaic Lightning Energy": {"provides": ["Lightning"], "holder": {"type": "Lightning"}, "effects": [{"op": "ToolDamage", "amount": 20}]}
+```
+
+**Search** `rest: "ShuffleBottom"` (R4): the looked-at cards not taken are shuffled and put on the bottom of the
+deck (Grimsley's Move). `rest: "Keep"` / `"Top"` are F49 (P4).
+
+**Declared for later packages (parse only; a load error until implemented):**
+- filter fields (F31, stored out of line in `XFilter`): `damaged`, `counters`, `counters_ge`, `hp_left_le`,
+  `hp_left_ge`, `energy_le`, `energy_ge` (Energy units), `has_energy`, `has_card`, `status` (`[]` = any),
+  `retreat`, `retreat_le`, `retreat_ge`, `evolved_this_turn`, `position`, `resistance`, `not_owner`, `attack`,
+  `name_in_play: Me|Opp`, `type_attached: "Self"`;
+- `Count` (F32): a bare number or `{"k": Const|X|Hand|Deck|Prizes|PrizesTaken|PrizesTakenLastTurn|Discard|Bench|
+  InPlay|EnergyCards|EnergyUnits|EnergyTypes|Tools|Statuses|Retreat|HpLeft|Counters|DamageTakenLastTurn|Sum, …}`
+  with `side: Me|Opp|Both`, `where: Self|Active|Bench|All|Sel|Any`; `PassiveBoost.per: Count`;
+- conds `{"c":"Cmp","a":Count,"op":"Eq|Ne|Lt|Le|Gt|Ge","b":Count}`, `SelfMatch{filter}`, `OppActiveMatch{filter}`.
+
+### P1: counts, conditions, filters
+
+### P2: damage pipeline, counters, Checkup
+
+### P3: turn structure, triggers, locks
+
+### P4: removal, Prizes, hands, zones, hidden info
+
+### P5: attached cards, Trainers, fossils, small ops
+
 ## Not yet in the language
 
 If a card needs one of these, encode what you can, add an `approx` note, and list the missing op in your report:

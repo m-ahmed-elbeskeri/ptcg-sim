@@ -217,11 +217,27 @@ fn yes() -> bool {
 pub mod fx {
     pub const ATTACK: u8 = 1;
     pub const ABILITY: u8 = 2;
+    // ---- R5 P0: Trainer / attached-card sources (`Game::fx_kind`). Until P5 every gate treats a source
+    // without ATTACK / ABILITY as before: never blocked.
+    pub const ITEM: u8 = 4;
+    pub const SUPPORTER: u8 = 8;
+    pub const TOOL: u8 = 16;
+    pub const STADIUM: u8 = 32;
+    pub const ENERGY: u8 = 64;
+    /// the Pokémon sources that effect prevention reads today
+    pub const PK: u8 = ATTACK | ABILITY;
 }
 
 thread_local! {
     /// filters referenced by `FRef`, collected while one `Pool::from_json` parses (moved into `Pool.filters`)
     static FILTERS: std::cell::RefCell<Vec<CardFilter>> = const { std::cell::RefCell::new(Vec::new()) };
+    /// [R5 P0] in-play filter parts referenced by `SRef` (moved into `Pool.xfilters`)
+    static XFILTERS: std::cell::RefCell<Vec<XFilter>> = const { std::cell::RefCell::new(Vec::new()) };
+    /// [R5 P0] `Count::Sum` operand lists referenced by `CRef` (moved into `Pool.count_lists`)
+    static COUNT_LISTS: std::cell::RefCell<Vec<Vec<Count>>> = const { std::cell::RefCell::new(Vec::new()) };
+    /// [R5 P0] language parts that parse but are not implemented yet, used by the card being parsed (a load
+    /// error names them; each package removes its `PENDING` push when it implements the part)
+    static PENDING: std::cell::RefCell<Vec<&'static str>> = const { std::cell::RefCell::new(Vec::new()) };
 }
 
 /// A card filter stored out of line in `Pool.filters` (keeps `Effect` small and `Copy`).
@@ -258,66 +274,263 @@ pub mod abf {
 }
 
 /// Which cards an effect may pick. Every field is optional; all given fields must match.
+/// The JSON object also takes the in-play / game-dependent fields of `XFilter` (F31); they are stored out
+/// of line (`x`), so `CardFilter` stays `Copy` and small.
 #[derive(Clone, Copy, Debug, PartialEq, Default, Deserialize)]
-#[serde(deny_unknown_fields)]
+#[serde(from = "RawFilter")]
 pub struct CardFilter {
-    #[serde(default)]
     pub kind: Option<FKind>,
-    #[serde(default)]
     pub stage: Option<u8>,
-    #[serde(default)]
     pub evolution: Option<bool>,
-    #[serde(default)]
     pub max_hp: Option<u16>,
-    #[serde(default)]
     pub rule_box: Option<bool>,
-    #[serde(default)]
     pub ex: Option<bool>,
-    #[serde(default)]
     pub tera: Option<bool>,
-    #[serde(default)]
     pub mega: Option<bool>,
     /// Pokémon type, or the type a basic energy provides
-    #[serde(rename = "type", default)]
     pub etype: Option<EType>,
-    #[serde(default)]
     pub not_type: Option<EType>,
-    #[serde(default)]
     pub owner: Option<Owner>,
     /// exact card name, e.g. "Pikachu ex"
-    #[serde(default)]
     pub name: Option<Name32>,
     /// Pokémon whose ability has this name, e.g. "Hide 'n' Sneak"
-    #[serde(default)]
     pub ability: Option<Name32>,
     /// card name is not this
-    #[serde(default)]
     pub not_name: Option<Name32>,
     /// card name contains this substring (e.g. "Colress")
-    #[serde(default)]
     pub name_has: Option<Name32>,
     /// Pokémon has (true) / has no (false) Ability
-    #[serde(default)]
     pub has_ability: Option<bool>,
     /// Pokémon's ability is not this one (a Pokémon without an Ability matches)
-    #[serde(default)]
     pub not_ability: Option<Name32>,
     /// type is one of these (`["Psychic","Metal"]`)
-    #[serde(default, deserialize_with = "de_types")]
     pub types: Option<u16>,
-    #[serde(default)]
     pub future: Option<bool>,
-    #[serde(default)]
     pub ancient: Option<bool>,
     /// Pokémon whose Ability Knocks Out its own Pokémon (Damp)
-    #[serde(default)]
     pub ability_kos_self: Option<bool>,
     /// evolves from a Pokémon with this name
-    #[serde(default)]
     pub evolves_from: Option<Name32>,
     /// ACE SPEC card
-    #[serde(default)]
     pub ace_spec: Option<bool>,
+    /// [R5 P0] the in-play / game-dependent part (F31), `SRef::NONE` = none; read by `Game::xmatch`
+    pub x: SRef,
+}
+
+/// The JSON form of a `CardFilter`: the card fields plus every `XFilter` field (F31), strict.
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct RawFilter {
+    #[serde(default)]
+    kind: Option<FKind>,
+    #[serde(default)]
+    stage: Option<u8>,
+    #[serde(default)]
+    evolution: Option<bool>,
+    #[serde(default)]
+    max_hp: Option<u16>,
+    #[serde(default)]
+    rule_box: Option<bool>,
+    #[serde(default)]
+    ex: Option<bool>,
+    #[serde(default)]
+    tera: Option<bool>,
+    #[serde(default)]
+    mega: Option<bool>,
+    /// Pokémon type, or the type a basic energy provides
+    #[serde(rename = "type", default)]
+    etype: Option<EType>,
+    #[serde(default)]
+    not_type: Option<EType>,
+    #[serde(default)]
+    owner: Option<Owner>,
+    /// exact card name, e.g. "Pikachu ex"
+    #[serde(default)]
+    name: Option<Name32>,
+    /// Pokémon whose ability has this name, e.g. "Hide 'n' Sneak"
+    #[serde(default)]
+    ability: Option<Name32>,
+    /// card name is not this
+    #[serde(default)]
+    not_name: Option<Name32>,
+    /// card name contains this substring (e.g. "Colress")
+    #[serde(default)]
+    name_has: Option<Name32>,
+    /// Pokémon has (true) / has no (false) Ability
+    #[serde(default)]
+    has_ability: Option<bool>,
+    /// Pokémon's ability is not this one (a Pokémon without an Ability matches)
+    #[serde(default)]
+    not_ability: Option<Name32>,
+    /// type is one of these (`["Psychic","Metal"]`)
+    #[serde(default, deserialize_with = "de_types")]
+    types: Option<u16>,
+    #[serde(default)]
+    future: Option<bool>,
+    #[serde(default)]
+    ancient: Option<bool>,
+    /// Pokémon whose Ability Knocks Out its own Pokémon (Damp)
+    #[serde(default)]
+    ability_kos_self: Option<bool>,
+    /// evolves from a Pokémon with this name
+    #[serde(default)]
+    evolves_from: Option<Name32>,
+    /// ACE SPEC card
+    #[serde(default)]
+    ace_spec: Option<bool>,
+    // ---- R5 P0: XFilter fields (F31), declared and parsed; evaluated by P1 in `Game::xmatch` ----
+    #[serde(default)]
+    damaged: Option<bool>,
+    #[serde(default)]
+    counters: Option<u8>,
+    #[serde(default)]
+    counters_ge: Option<u8>,
+    #[serde(default)]
+    hp_left_le: Option<u16>,
+    #[serde(default)]
+    hp_left_ge: Option<u16>,
+    #[serde(default)]
+    energy_le: Option<u8>,
+    #[serde(default)]
+    energy_ge: Option<u8>,
+    #[serde(default)]
+    has_energy: Option<EType>,
+    #[serde(default)]
+    has_card: FRef,
+    #[serde(default, deserialize_with = "de_status_set")]
+    status: Option<u8>,
+    #[serde(default)]
+    retreat: Option<u8>,
+    #[serde(default)]
+    retreat_le: Option<u8>,
+    #[serde(default)]
+    retreat_ge: Option<u8>,
+    #[serde(default)]
+    evolved_this_turn: Option<bool>,
+    #[serde(default)]
+    position: Option<Where>,
+    #[serde(default)]
+    resistance: Option<EType>,
+    #[serde(default)]
+    not_owner: Option<Owner>,
+    #[serde(default)]
+    attack: Option<Name32>,
+    #[serde(default)]
+    name_in_play: Option<Side>,
+    #[serde(default)]
+    type_attached: Option<SelfRef>,
+    // new filter fields: add them here, in `XFilter` and in `From<RawFilter>`, below your package's anchor
+    // ---- R5 P1 ----
+    // ---- R5 P2 ----
+    // ---- R5 P3 ----
+    // ---- R5 P4 ----
+    // ---- R5 P5 ----
+}
+
+impl From<RawFilter> for CardFilter {
+    fn from(r: RawFilter) -> CardFilter {
+        let x = XFilter {
+            damaged: r.damaged,
+            counters: r.counters,
+            counters_ge: r.counters_ge,
+            hp_left_le: r.hp_left_le,
+            hp_left_ge: r.hp_left_ge,
+            energy_le: r.energy_le,
+            energy_ge: r.energy_ge,
+            has_energy: r.has_energy,
+            has_card: r.has_card,
+            status: r.status,
+            retreat: r.retreat,
+            retreat_le: r.retreat_le,
+            retreat_ge: r.retreat_ge,
+            evolved_this_turn: r.evolved_this_turn,
+            position: r.position,
+            resistance: r.resistance,
+            not_owner: r.not_owner,
+            attack: r.attack,
+            name_in_play: r.name_in_play,
+            type_attached: r.type_attached,
+            // ---- R5 P1 ----
+            // ---- R5 P2 ----
+            // ---- R5 P3 ----
+            // ---- R5 P4 ----
+            // ---- R5 P5 ----
+        };
+        let x = if x == XFilter::default() {
+            SRef::NONE
+        } else {
+            PENDING.with(|t| t.borrow_mut().push("in-play filter fields (F31, Round 5 P1)"));
+            XFILTERS.with(|t| {
+                let mut t = t.borrow_mut();
+                t.push(x);
+                SRef((t.len() - 1) as u16)
+            })
+        };
+        CardFilter { kind: r.kind, stage: r.stage, evolution: r.evolution, max_hp: r.max_hp, rule_box: r.rule_box, ex: r.ex, tera: r.tera, mega: r.mega, etype: r.etype, not_type: r.not_type, owner: r.owner, name: r.name, ability: r.ability, not_name: r.not_name, name_has: r.name_has, has_ability: r.has_ability, not_ability: r.not_ability, types: r.types, future: r.future, ancient: r.ancient, ability_kos_self: r.ability_kos_self, evolves_from: r.evolves_from, ace_spec: r.ace_spec, x }
+    }
+}
+
+/// "Self" (`type_attached: "Self"`: the effect's own Pokémon)
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Deserialize)]
+pub enum SelfRef {
+    #[serde(rename = "Self")]
+    Me,
+}
+
+/// `["Poisoned", …]` as a mask of the state::POISON.. bits; `[]` = any Special Condition (`Some(0)`).
+fn de_status_set<'de, D: Deserializer<'de>>(d: D) -> Result<Option<u8>, D::Error> {
+    let v: Vec<Status> = Vec::deserialize(d)?;
+    Ok(Some(v.iter().fold(0u8, |m, s| m | s.bit())))
+}
+
+/// A reference to an out-of-line `XFilter` in `Pool.xfilters` (F31). `SRef::NONE` = no in-play part.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct SRef(pub u16);
+impl SRef {
+    pub const NONE: SRef = SRef(u16::MAX);
+    #[inline]
+    pub fn is_none(&self) -> bool {
+        self.0 == u16::MAX
+    }
+}
+impl Default for SRef {
+    fn default() -> Self {
+        SRef::NONE
+    }
+}
+
+/// The in-play / game-dependent part of a filter (F31), stored in `Pool.xfilters`. In-play fields need a
+/// slot (`Game::pmatch`); matched against a zone card (`Game::cmatch`) they fail. Evaluated by
+/// `Game::xmatch` (P1). Field meanings: FEATURES_R5.md F31 (`energy_le` / `energy_ge` count Energy
+/// **units provided**, PRIORITY_PLAN spec correction; `status: Some(0)` = any Special Condition;
+/// `type_attached` reads `Game.fx_self`).
+#[derive(Clone, Copy, Debug, PartialEq, Default)]
+pub struct XFilter {
+    pub damaged: Option<bool>,
+    pub counters: Option<u8>,
+    pub counters_ge: Option<u8>,
+    pub hp_left_le: Option<u16>,
+    pub hp_left_ge: Option<u16>,
+    pub energy_le: Option<u8>,
+    pub energy_ge: Option<u8>,
+    pub has_energy: Option<EType>,
+    pub has_card: FRef,
+    pub status: Option<u8>,
+    pub retreat: Option<u8>,
+    pub retreat_le: Option<u8>,
+    pub retreat_ge: Option<u8>,
+    pub evolved_this_turn: Option<bool>,
+    pub position: Option<Where>,
+    pub resistance: Option<EType>,
+    pub not_owner: Option<Owner>,
+    pub attack: Option<Name32>,
+    pub name_in_play: Option<Side>,
+    pub type_attached: Option<SelfRef>,
+    // ---- R5 P1 ----
+    // ---- R5 P2 ----
+    // ---- R5 P3 ----
+    // ---- R5 P4 ----
+    // ---- R5 P5 ----
 }
 
 impl CardFilter {
@@ -435,7 +648,7 @@ impl CardFilter {
 
 /// Conditions for `Require` (card can only be played if true) and `SkipUnless`.
 #[derive(Clone, Copy, Debug, PartialEq, Deserialize)]
-#[serde(tag = "c")]
+#[serde(tag = "c", deny_unknown_fields)]
 pub enum Cond {
     MyPrizesEq { n: u8 },
     MyPrizesLe { n: u8 },
@@ -542,13 +755,285 @@ pub enum Cond {
     StadiumMine,
     /// a Pokémon Tool is attached to any Pokémon in play (either player's; Tool Scrapper)
     ToolInPlay,
+    // ---- R5 P0: declared; `Game::cond` evaluates them in P1 (a card using them is a load error until then) ----
+    /// `a op b` (F32)
+    Cmp {
+        #[serde(deserialize_with = "de_count_cond")]
+        a: Count,
+        op: CmpOp,
+        #[serde(deserialize_with = "de_count")]
+        b: Count,
+    },
+    /// the effect's own Pokémon (`Game.fx_self`) matches (F31)
+    SelfMatch {
+        #[serde(deserialize_with = "de_filter_cond")]
+        filter: CardFilter,
+    },
+    /// the opponent's Active Pokémon matches (F31)
+    OppActiveMatch {
+        #[serde(deserialize_with = "de_filter_cond")]
+        filter: CardFilter,
+    },
+    // ---- R5 P1 ----
+    // ---- R5 P2 ----
+    // ---- R5 P3 ----
+    // ---- R5 P4 ----
+    // ---- R5 P5 ----
+}
+
+/// `Cond::Cmp` operator.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Deserialize)]
+pub enum CmpOp {
+    Eq,
+    Ne,
+    Lt,
+    Le,
+    Gt,
+    Ge,
+}
+impl CmpOp {
+    #[inline]
+    pub fn test(self, a: i32, b: i32) -> bool {
+        match self {
+            CmpOp::Eq => a == b,
+            CmpOp::Ne => a != b,
+            CmpOp::Lt => a < b,
+            CmpOp::Le => a <= b,
+            CmpOp::Gt => a > b,
+            CmpOp::Ge => a >= b,
+        }
+    }
+}
+
+/// Whose cards a `Count` reads.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Default, Deserialize)]
+pub enum CSide {
+    #[default]
+    Me,
+    Opp,
+    Both,
+}
+
+/// Which Pokémon a `Count` reads: `Self` = the effect's own Pokémon (attacker / ability holder / Trainer target).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Default, Deserialize)]
+pub enum CWhere {
+    #[default]
+    #[serde(rename = "Self")]
+    Me,
+    Active,
+    Bench,
+    All,
+    /// the Pokémon in the Sel register
+    Sel,
+    Any,
+}
+fn cwhere_any() -> CWhere {
+    CWhere::Any
+}
+
+/// A reference to an out-of-line operand list of `Count::Sum` in `Pool.count_lists`.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct CRef(pub u16);
+impl<'de> Deserialize<'de> for CRef {
+    fn deserialize<D: Deserializer<'de>>(d: D) -> Result<Self, D::Error> {
+        let v: Vec<serde_json::Value> = Vec::deserialize(d)?;
+        let mut list = Vec::with_capacity(v.len());
+        for x in v {
+            list.push(count_from_value(x).map_err(serde::de::Error::custom)?);
+        }
+        Ok(COUNT_LISTS.with(|t| {
+            let mut t = t.borrow_mut();
+            t.push(list);
+            CRef((t.len() - 1) as u16)
+        }))
+    }
+}
+
+/// A number read from the game state (F32). JSON: an object tagged `k`, or a bare number (= `Const`).
+/// `Game::count` evaluates it; P0 implements `Const` and `X`, P1 the rest (a card using another kind is
+/// a load error until then).
+#[derive(Clone, Copy, Debug, PartialEq, Deserialize)]
+#[serde(tag = "k", deny_unknown_fields)]
+pub enum Count {
+    Const { n: i16 },
+    /// the X register
+    X,
+    /// cards in that hand (matching); `reveal`: the hand is revealed (F49)
+    Hand {
+        #[serde(default)]
+        side: CSide,
+        #[serde(default)]
+        filter: FRef,
+        #[serde(default)]
+        reveal: bool,
+    },
+    Deck {
+        #[serde(default)]
+        side: CSide,
+    },
+    Prizes {
+        #[serde(default)]
+        side: CSide,
+    },
+    /// initial Prizes - remaining
+    PrizesTaken {
+        #[serde(default)]
+        side: CSide,
+    },
+    /// Prizes that player took during the last turn (Player `prize_mark`, P1)
+    PrizesTakenLastTurn {
+        #[serde(default)]
+        side: CSide,
+    },
+    Discard {
+        #[serde(default)]
+        side: CSide,
+        #[serde(default)]
+        filter: FRef,
+    },
+    Bench {
+        #[serde(default)]
+        side: CSide,
+    },
+    /// Pokémon in play (the filter may use F31 fields)
+    InPlay {
+        #[serde(default)]
+        side: CSide,
+        #[serde(rename = "where", default = "cwhere_any")]
+        wh: CWhere,
+        #[serde(default)]
+        filter: FRef,
+        #[serde(default)]
+        except_self: bool,
+    },
+    /// attached Energy cards matching `card` on Pokémon matching `pokemon`
+    EnergyCards {
+        #[serde(default)]
+        side: CSide,
+        #[serde(rename = "where", default)]
+        wh: CWhere,
+        #[serde(default)]
+        pokemon: FRef,
+        #[serde(default)]
+        card: FRef,
+    },
+    /// Energy units provided (`etype` incl. any-type units; Colorless / absent = all)
+    EnergyUnits {
+        #[serde(default)]
+        side: CSide,
+        #[serde(rename = "where", default)]
+        wh: CWhere,
+        #[serde(default)]
+        pokemon: FRef,
+        #[serde(default)]
+        etype: Option<EType>,
+    },
+    /// distinct types among the attached (Basic) Energy
+    EnergyTypes {
+        #[serde(default)]
+        side: CSide,
+        #[serde(rename = "where", default)]
+        wh: CWhere,
+        #[serde(default)]
+        basic_only: bool,
+    },
+    Tools {
+        #[serde(default)]
+        side: CSide,
+        #[serde(rename = "where", default)]
+        wh: CWhere,
+    },
+    /// Special Conditions affecting it (0-3)
+    Statuses {
+        #[serde(default)]
+        side: CSide,
+        #[serde(rename = "where", default)]
+        wh: CWhere,
+    },
+    /// current Retreat Cost
+    Retreat {
+        #[serde(default)]
+        side: CSide,
+        #[serde(rename = "where", default)]
+        wh: CWhere,
+    },
+    HpLeft {
+        #[serde(default)]
+        side: CSide,
+        #[serde(rename = "where", default)]
+        wh: CWhere,
+    },
+    Counters {
+        #[serde(default)]
+        side: CSide,
+        #[serde(rename = "where", default)]
+        wh: CWhere,
+    },
+    /// damage done to the effect's own Pokémon by attacks during the opponent's last turn (P2 Slot `dm_taken`)
+    DamageTakenLastTurn,
+    /// the sum of the listed counts (out of line)
+    Sum { of: CRef },
+    // ---- R5 P1 ----
+    // ---- R5 P2 ----
+    // ---- R5 P3 ----
+    // ---- R5 P4 ----
+    // ---- R5 P5 ----
+}
+
+impl Count {
+    /// Reads the X register (a `Cmp` on it is evaluated where it stands, like `XGe`).
+    pub fn reads_x(&self) -> bool {
+        matches!(self, Count::X)
+    }
+}
+
+impl Default for Count {
+    fn default() -> Self {
+        Count::Const { n: 0 }
+    }
+}
+
+fn count_from_value(v: serde_json::Value) -> Result<Count, String> {
+    if let Some(n) = v.as_i64() {
+        return i16::try_from(n).map(|n| Count::Const { n }).map_err(|_| format!("count {n} out of range"));
+    }
+    let c = Count::deserialize(v).map_err(|e| e.to_string())?;
+    if !matches!(c, Count::Const { .. } | Count::X) {
+        // ---- R5 P1: remove this guard once `Game::count` evaluates every kind ----
+        PENDING.with(|t| t.borrow_mut().push("Count kinds other than Const / X (F32, Round 5 P1)"));
+    }
+    Ok(c)
+}
+
+/// A `Count` field: a bare number or a tagged object.
+pub fn de_count<'de, D: Deserializer<'de>>(d: D) -> Result<Count, D::Error> {
+    count_from_value(serde_json::Value::deserialize(d)?).map_err(serde::de::Error::custom)
+}
+
+// ---- R5 P1: drop these two guards (and use plain fields) once `Game::cond` evaluates the new conds ----
+fn de_count_cond<'de, D: Deserializer<'de>>(d: D) -> Result<Count, D::Error> {
+    PENDING.with(|t| t.borrow_mut().push("conditions Cmp / SelfMatch / OppActiveMatch (F31 / F32, Round 5 P1)"));
+    de_count(d)
+}
+fn de_filter_cond<'de, D: Deserializer<'de>>(d: D) -> Result<CardFilter, D::Error> {
+    PENDING.with(|t| t.borrow_mut().push("conditions Cmp / SelfMatch / OppActiveMatch (F31 / F32, Round 5 P1)"));
+    CardFilter::deserialize(d)
+}
+
+/// An optional `Count` field.
+pub fn de_count_opt<'de, D: Deserializer<'de>>(d: D) -> Result<Option<Count>, D::Error> {
+    let v = serde_json::Value::deserialize(d)?;
+    if v.is_null() {
+        return Ok(None);
+    }
+    count_from_value(v).map(Some).map_err(serde::de::Error::custom)
 }
 
 impl Cond {
     /// Conditions that read the registers set by earlier effects of the same list:
     /// inside attacks they are evaluated where they stand, after preceding side effects.
     pub fn reads_registers(&self) -> bool {
-        matches!(self, Cond::XGe { .. } | Cond::SelHasActive)
+        matches!(self, Cond::XGe { .. } | Cond::SelHasActive) || matches!(self, Cond::Cmp { a, b, .. } if a.reads_x() || b.reads_x())
     }
 }
 
@@ -644,6 +1129,7 @@ pub enum EDest {
 
 /// Recipient rules of an attach: which of my Pokémon may receive the card.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Default, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct AttachTo {
     #[serde(default)]
     pub filter: FRef,
@@ -692,7 +1178,7 @@ pub enum LockWhere {
 
 /// The effect vocabulary (see EFFECTS.md).
 #[derive(Clone, Copy, Debug, PartialEq, Deserialize)]
-#[serde(tag = "op")]
+#[serde(tag = "op", deny_unknown_fields)]
 pub enum Effect {
     // ---- attack damage modifiers (attack only) ----
     CoinDamage { flips: u8, per: u16 },
@@ -939,6 +1425,9 @@ pub enum Effect {
         self_only: bool,
         #[serde(default)]
         vs: Option<CardFilter>,
+        /// [R5 P0] amount × this count (F32): parsed in P0, multiplied in P2's `attack_damage` edit
+        #[serde(default, deserialize_with = "de_count_opt")]
+        per: Option<Count>,
     },
     // ---- round 2 ----
     /// flat bonus damage (use after SkipUnless for "if …, this attack does N more damage")
@@ -1515,6 +2004,15 @@ pub enum Effect {
     /// ability marker: this card can't be played from hand to evolve or be put into play by other effects
     /// than a swap (Palafin ex Hero's Spirit)
     PlayOnlyBySwap,
+    // ---- round 5 (FEATURES_R5.md F30-F57) ----
+    /// [P0] attack marker: the next `n` effects resolve "before doing damage" (pass 0, F30 a)
+    BeforeDamage { n: u8 },
+    // Each package adds its ops below its own anchor (and nowhere else in this enum).
+    // ---- R5 P1 ---- counts, conditions, filters (F31, F32, F57a)
+    // ---- R5 P2 ---- damage pipeline, counters, Checkup (F34-F38, F53)
+    // ---- R5 P3 ---- turn structure, triggers, locks (F42-F44, F47)
+    // ---- R5 P4 ---- removal, Prizes, hands, zones, hidden info (F33, F39, F40, F46, F49)
+    // ---- R5 P5 ---- attached cards, Trainers, fossils, small ops (F45, F48, F50-F52, F54)
 }
 
 fn edest_hand() -> EDest {
@@ -1626,14 +2124,34 @@ impl Effect {
                 | Effect::PerBenchCounters { .. }
                 | Effect::PerX { .. }
                 | Effect::PerBenchWithEnergy { .. }
-        )
+        ) || self.is_scaler_r5()
+    }
+    /// Round 5 scalers (one `matches!` per package so the packages append in disjoint places).
+    #[inline]
+    fn is_scaler_r5(&self) -> bool {
+        // ---- R5 P1 ----
+        // ---- R5 P2 ----
+        // ---- R5 P3 ----
+        // ---- R5 P4 ----
+        // ---- R5 P5 ----
+        false
     }
     /// Effects that produce the X register (counted picks); before a `PerX` they run in pass 0.
     pub fn sets_x(&self) -> bool {
         matches!(
             self,
             Effect::DiscardEnergy { .. } | Effect::MoveEnergy { .. } | Effect::DiscardFromHand { .. } | Effect::Search { .. } | Effect::Attach { .. } | Effect::DiscardStadium { .. } | Effect::HandToBottom { .. } | Effect::CoinCount { .. }
-        )
+        ) || self.sets_x_r5()
+    }
+    /// Round 5 X producers (e.g. P1 `CountX`, P4 `PrizeFaceUp`).
+    #[inline]
+    fn sets_x_r5(&self) -> bool {
+        // ---- R5 P1 ----
+        // ---- R5 P2 ----
+        // ---- R5 P3 ----
+        // ---- R5 P4 ----
+        // ---- R5 P5 ----
+        false
     }
     pub fn is_search(&self) -> bool {
         matches!(
@@ -1663,6 +2181,11 @@ pub enum Trigger {
     OnToBench,
     /// when this Pokémon moves from my Bench to the Active Spot during my turn (Yanmega ex Buzzing Boost)
     OnToActive,
+    // ---- R5 P1 ----
+    // ---- R5 P2 ----
+    // ---- R5 P3 ----
+    // ---- R5 P4 ----
+    // ---- R5 P5 ----
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Default, Deserialize)]
@@ -1704,6 +2227,11 @@ pub enum Target {
     OwnInPlay,
     /// my evolved Pokémon (Strange Timepiece; `target_filter` applies)
     OwnEvolved,
+    // ---- R5 P1 ----
+    // ---- R5 P2 ----
+    // ---- R5 P3 ----
+    // ---- R5 P4 ----
+    // ---- R5 P5 ----
 }
 
 #[derive(Clone, Debug)]
@@ -1715,11 +2243,16 @@ pub struct AttackDef {
     pub effects: Vec<Effect>,
     /// card text not (fully) encoded yet
     pub todo: bool,
-    /// bit i: effect i resolves before the damage (pass 0): scalers, flags, and X-producing
-    /// effects followed later by a `PerX`. Effects past 32 are always pass 1.
-    pub pass0: u32,
+    /// bit i: effect i resolves before the damage (pass 0): scalers, flags, X-producing effects followed
+    /// later by a `PerX`, and effects marked by `BeforeDamage`. An attack has at most 64 effects (load error).
+    pub pass0: u64,
     /// "ignore all Energy in this attack's cost" while this holds (F20)
     pub free_if: Option<Cond>,
+    // ---- R5 P1 ----
+    // ---- R5 P2 ----
+    // ---- R5 P3 ----
+    // ---- R5 P4 ----
+    // ---- R5 P5 ----
 }
 
 /// Conditional energy provision (F21): replaces the card's normal provision while it holds.
@@ -1758,6 +2291,7 @@ struct RawFlex {
 
 /// "your opponent takes n fewer Prize cards" (Tools, Energy)
 #[derive(Clone, Copy, Debug, PartialEq, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct PrizeReduce {
     pub n: u8,
     /// only if the holder matches
@@ -1783,6 +2317,21 @@ pub struct AbilityDef {
     /// OnDamaged: only if it was the Active when damaged (default true) / only if it is Knocked Out
     pub active_only: bool,
     pub ko_only: bool,
+    /// [R5 P0] a second trigger (`"triggers": [a, b]`, F30 d): the ability fires on either
+    pub trigger2: Option<Trigger>,
+    // ---- R5 P1 ----
+    // ---- R5 P2 ----
+    // ---- R5 P3 ----
+    // ---- R5 P4 ----
+    // ---- R5 P5 ----
+}
+
+impl AbilityDef {
+    /// Does this ability fire on trigger `t` (either of its triggers, F30 d)?
+    #[inline]
+    pub fn has_trigger(&self, t: Trigger) -> bool {
+        self.trigger == t || self.trigger2 == Some(t)
+    }
 }
 
 /// Supporter on the first turn of the game.
@@ -1905,6 +2454,12 @@ pub struct CardDef {
     pub damage_minus: u16,
     /// tool: effects run at the end of its owner's turn (F23)
     pub end_turn: Vec<Effect>,
+    // ---- round 5: card fields; each package adds its own below its anchor (and in RawCard / from_json) ----
+    // ---- R5 P1 ----
+    // ---- R5 P2 ----
+    // ---- R5 P3 ----
+    // ---- R5 P4 ----
+    // ---- R5 P5 ----
 }
 
 impl CardDef {
@@ -1949,6 +2504,11 @@ struct RawAttack {
     text: Option<String>,
     #[serde(default)]
     free_if: Option<Cond>,
+    // ---- R5 P1 ----
+    // ---- R5 P2 ----
+    // ---- R5 P3 ----
+    // ---- R5 P4 ----
+    // ---- R5 P5 ----
 }
 
 #[derive(Deserialize)]
@@ -1956,7 +2516,10 @@ struct RawAttack {
 struct RawAbility {
     name: String,
     #[serde(default)]
-    trigger: Trigger,
+    trigger: Option<Trigger>,
+    /// [R5 P0] one or two triggers (F30 d), instead of `trigger`
+    #[serde(default)]
+    triggers: Vec<Trigger>,
     #[serde(default)]
     effects: Vec<Effect>,
     #[serde(default)]
@@ -1976,6 +2539,11 @@ struct RawAbility {
     active_only: Option<bool>,
     #[serde(default)]
     ko_only: bool,
+    // ---- R5 P1 ----
+    // ---- R5 P2 ----
+    // ---- R5 P3 ----
+    // ---- R5 P4 ----
+    // ---- R5 P5 ----
 }
 
 #[derive(Deserialize)]
@@ -2082,6 +2650,12 @@ struct RawCard {
     damage_minus: u16,
     #[serde(default)]
     end_turn: Vec<Effect>,
+    // ---- round 5 ----
+    // ---- R5 P1 ----
+    // ---- R5 P2 ----
+    // ---- R5 P3 ----
+    // ---- R5 P4 ----
+    // ---- R5 P5 ----
 }
 
 /// Pool-level feature flags (F18-F24): per-step checks are skipped when no card needs them.
@@ -2118,6 +2692,35 @@ pub struct Feat {
     pub hand_ability: bool,
     /// abilities triggered by moving between the Active Spot and the Bench
     pub to_bench: bool,
+    // ---- round 5 (FEATURES_R5 §8); each package computes its flags below its anchor in `Pool::from_json` ----
+    /// [P0] some filter has an in-play part (`SRef`, F31)
+    pub xfilter: bool,
+    /// [P0] some Special Energy card has `effects` (Tool vocabulary, F41)
+    pub energy_effects: bool,
+    /// [P1] Count expressions beyond Const / X
+    pub counts: bool,
+    /// [P2] damage modifiers / damage memory / Checkup modifiers / `no_stack` dedupe
+    pub dmg_mod: bool,
+    pub dmg_memory: bool,
+    pub checkup_mod: bool,
+    pub stack_dedup: bool,
+    /// [P3] delayed effects, locks, event triggers, retreat modifiers, Tool attacks
+    pub delayed: bool,
+    pub locks2: bool,
+    pub triggers2: bool,
+    pub retreat2: bool,
+    pub tool_attacks: bool,
+    /// [P4] Prize modifiers, opponent-side actions, hidden-information ops
+    pub prize_mod: bool,
+    pub opp_actions: bool,
+    pub info_ops: bool,
+    /// [P5] Antique Fossils (Items played as Pokémon)
+    pub fossils: bool,
+    // ---- R5 P1 ----
+    // ---- R5 P2 ----
+    // ---- R5 P3 ----
+    // ---- R5 P4 ----
+    // ---- R5 P5 ----
 }
 
 pub struct Pool {
@@ -2143,6 +2746,16 @@ pub struct Pool {
     pub any_no_counter_move: bool,
     /// round-3 feature flags
     pub feat: Feat,
+    // ---- round 5 ----
+    /// [P0] out-of-line in-play filter parts (`SRef`, F31)
+    pub xfilters: Vec<XFilter>,
+    /// [P0] operand lists of `Count::Sum` (`CRef`, F32)
+    pub count_lists: Vec<Vec<Count>>,
+    // ---- R5 P1 ----
+    // ---- R5 P2 ----
+    // ---- R5 P3 ----
+    // ---- R5 P4 ----
+    // ---- R5 P5 ----
 }
 
 fn count_types(v: &[EType]) -> [u8; N_TYPES] {
@@ -2170,11 +2783,104 @@ fn infer_target(kind: Kind, effects: &[Effect]) -> Target {
             Effect::SwapFromDiscard { .. } => Target::OwnBasic,
             Effect::ShieldTarget { .. } => Target::OwnInPlay,
             Effect::Devolve { side: Side::Me, target: DevolveTarget::Target, .. } => Target::OwnEvolved,
+            // ---- R5 P1 ----
+            // ---- R5 P2 ----
+            // ---- R5 P3 ----
+            // ---- R5 P4 ----
+            // ---- R5 P5 ----
             _ => continue,
         };
         return t;
     }
     Target::None
+}
+
+fn clear_parse_tables() {
+    FILTERS.with(|t| t.borrow_mut().clear());
+    XFILTERS.with(|t| t.borrow_mut().clear());
+    COUNT_LISTS.with(|t| t.borrow_mut().clear());
+    PENDING.with(|t| t.borrow_mut().clear());
+}
+
+/// Strict loading (F55): find the first card of `text` that fails to load and say where — the card, the
+/// attack / ability, the op (`op` / `c` / `k` tag) and the unknown or wrong field. None if `text` isn't
+/// a JSON list of objects.
+fn locate_error(text: &str) -> Option<String> {
+    let list: Vec<serde_json::Value> = serde_json::from_str(text).ok()?;
+    for v in list {
+        clear_parse_tables();
+        let res = RawCard::deserialize(v.clone());
+        let pending = PENDING.with(|t| std::mem::take(&mut *t.borrow_mut()));
+        let name = v.get("name").and_then(|x| x.as_str()).unwrap_or("?");
+        let card = match v.get("id").and_then(|x| x.as_str()) {
+            Some(id) => format!("{name} [{id}]"),
+            None => name.to_string(),
+        };
+        let msg = match res {
+            Err(e) => e.to_string(),
+            Ok(_) if !pending.is_empty() => format!("uses {} (not implemented yet)", pending[0]),
+            Ok(_) => continue,
+        };
+        clear_parse_tables();
+        // the unknown field, if the message names one
+        let field = msg.split("unknown field `").nth(1).and_then(|r| r.split('`').next()).map(str::to_string);
+        let mut path = Vec::new();
+        let at = match &field {
+            Some(f) => find_field(&v, f, &mut path).then(|| path.join(" > ")),
+            None => None,
+        };
+        return Some(match at {
+            Some(at) if !at.is_empty() => format!("cards json: card {card}: {at}: {msg}"),
+            _ => format!("cards json: card {card}: {msg}"),
+        });
+    }
+    clear_parse_tables();
+    None
+}
+
+/// Depth-first search for the innermost object holding key `f`; `path` gets the attack / ability and op names.
+fn find_field(v: &serde_json::Value, f: &str, path: &mut Vec<String>) -> bool {
+    match v {
+        serde_json::Value::Object(m) => {
+            let label = ["op", "c", "k"].iter().find_map(|t| m.get(*t).and_then(|x| x.as_str()).map(|x| format!("{t} {x}")));
+            let pushed = label.is_some();
+            if let Some(l) = label {
+                path.push(l);
+            }
+            for (k, x) in m {
+                if let ("attacks", serde_json::Value::Array(a)) = (k.as_str(), x) {
+                    for at in a {
+                        path.push(format!("attack \"{}\"", at.get("name").and_then(|n| n.as_str()).unwrap_or("?")));
+                        if find_field(at, f, path) {
+                            return true;
+                        }
+                        path.pop();
+                    }
+                    continue;
+                }
+                if k == "ability" {
+                    path.push(format!("ability \"{}\"", x.get("name").and_then(|n| n.as_str()).unwrap_or("?")));
+                    if find_field(x, f, path) {
+                        return true;
+                    }
+                    path.pop();
+                    continue;
+                }
+                if find_field(x, f, path) {
+                    return true;
+                }
+            }
+            if m.contains_key(f) {
+                return true;
+            }
+            if pushed {
+                path.pop();
+            }
+            false
+        }
+        serde_json::Value::Array(a) => a.iter().any(|x| find_field(x, f, path)),
+        _ => false,
+    }
 }
 
 impl Pool {
@@ -2184,10 +2890,17 @@ impl Pool {
     }
 
     pub fn from_json(text: &str) -> Result<Pool, String> {
-        FILTERS.with(|t| t.borrow_mut().clear());
+        clear_parse_tables();
         let raw: Result<Vec<RawCard>, _> = serde_json::from_str(text);
+        let pending = PENDING.with(|t| std::mem::take(&mut *t.borrow_mut()));
+        let raw = match raw {
+            Ok(r) if pending.is_empty() => r,
+            Ok(_) => return Err(locate_error(text).unwrap_or_else(|| format!("cards json: uses {} (not implemented yet)", pending[0]))),
+            Err(e) => return Err(locate_error(text).unwrap_or_else(|| format!("cards json: {e}"))),
+        };
         let filters = FILTERS.with(|t| std::mem::take(&mut *t.borrow_mut()));
-        let raw = raw.map_err(|e| format!("cards json: {e}"))?;
+        let xfilters = XFILTERS.with(|t| std::mem::take(&mut *t.borrow_mut()));
+        let count_lists = COUNT_LISTS.with(|t| std::mem::take(&mut *t.borrow_mut()));
         let mut by_name = HashMap::new();
         let mut names: HashMap<String, u16> = HashMap::new();
         let mut ambiguous = std::collections::HashSet::new();
@@ -2238,19 +2951,44 @@ impl Pool {
             let mut attacks = Vec::new();
             for a in r.attacks {
                 let cost = count_types(&a.cost);
+                // the skip mask / pass-0 bits are u64 (F30 b)
+                if a.effects.len() > 64 {
+                    return Err(err(format!("attack {}: has {} effects (an attack has more than 64 effects; at most 64)", a.name, a.effects.len())));
+                }
                 // pass 0: scalers / flags, and X-producing effects that a later PerX reads
-                let mut pass0 = 0u32;
-                for (i, e) in a.effects.iter().enumerate().take(32) {
+                let mut pass0 = 0u64;
+                for (i, e) in a.effects.iter().enumerate() {
                     if e.is_scaler() || (e.sets_x() && a.effects[i + 1..].iter().any(|x| matches!(x, Effect::PerX { .. }))) {
                         pass0 |= 1 << i;
                     }
                 }
-                for (i, e) in a.effects.iter().enumerate().take(32) {
-                    if matches!(e, Effect::ToTarget { .. } | Effect::CopyAttack { .. }) {
-                        pass0 |= 1 << i;
+                for (i, e) in a.effects.iter().enumerate() {
+                    match *e {
+                        Effect::ToTarget { .. } | Effect::CopyAttack { .. } => pass0 |= 1 << i,
+                        // "before doing damage" (F30 a): the marker and the next n effects resolve in pass 0
+                        Effect::BeforeDamage { n } => {
+                            for k in i..=(i + n as usize).min(a.effects.len() - 1) {
+                                pass0 |= 1 << k;
+                            }
+                        }
+                        _ => {}
                     }
                 }
-                attacks.push(AttackDef { name: a.name, cost, cost_total: a.cost.len() as u8, damage: a.damage, effects: a.effects, todo: a.todo, pass0, free_if: a.free_if });
+                attacks.push(AttackDef {
+                    name: a.name,
+                    cost,
+                    cost_total: a.cost.len() as u8,
+                    damage: a.damage,
+                    effects: a.effects,
+                    todo: a.todo,
+                    pass0,
+                    free_if: a.free_if,
+                    // ---- R5 P1 ----
+                    // ---- R5 P2 ----
+                    // ---- R5 P3 ----
+                    // ---- R5 P4 ----
+                    // ---- R5 P5 ----
+                });
             }
             if r.modes.len() > 8 {
                 return Err(err("at most 8 modes".into()));
@@ -2281,8 +3019,32 @@ impl Pool {
                     if let Some(gname) = &a.limit_group {
                         group_limits.push(gname.clone());
                     }
-                    let optional = a.optional.unwrap_or(matches!(a.trigger, Trigger::OnBench | Trigger::OnEvolve));
-                    Some(AbilityDef { name: a.name, effects: a.effects, trigger: a.trigger, todo: a.todo, group: 0, unlimited, optional, active_only: a.active_only.unwrap_or(true), ko_only: a.ko_only })
+                    // one trigger (`trigger`) or two (`triggers`, F30 d)
+                    let (trigger, trigger2) = match (a.trigger, a.triggers.as_slice()) {
+                        (Some(_), [_, ..]) => return Err(err(format!("ability {}: give \"trigger\" or \"triggers\", not both", a.name))),
+                        (t, []) => (t.unwrap_or_default(), None),
+                        (None, [t]) => (*t, None),
+                        (None, [t, u]) if t != u => (*t, Some(*u)),
+                        _ => return Err(err(format!("ability {}: \"triggers\" takes 1 or 2 different triggers", a.name))),
+                    };
+                    let optional = a.optional.unwrap_or([Some(trigger), trigger2].iter().any(|t| matches!(t, Some(Trigger::OnBench | Trigger::OnEvolve))));
+                    Some(AbilityDef {
+                        name: a.name,
+                        effects: a.effects,
+                        trigger,
+                        todo: a.todo,
+                        group: 0,
+                        unlimited,
+                        optional,
+                        active_only: a.active_only.unwrap_or(true),
+                        ko_only: a.ko_only,
+                        trigger2,
+                        // ---- R5 P1 ----
+                        // ---- R5 P2 ----
+                        // ---- R5 P3 ----
+                        // ---- R5 P4 ----
+                        // ---- R5 P5 ----
+                    })
                 }
                 None => None,
             };
@@ -2357,6 +3119,11 @@ impl Pool {
                 boomerang: r.boomerang,
                 damage_minus: r.damage_minus,
                 end_turn: r.end_turn,
+                // ---- R5 P1 ----
+                // ---- R5 P2 ----
+                // ---- R5 P3 ----
+                // ---- R5 P4 ----
+                // ---- R5 P5 ----
             });
         }
         // once-per-turn groups (F02): "limit_group": X covers every ability whose name contains X;
@@ -2401,7 +3168,7 @@ impl Pool {
                     || c.attacks.iter().any(|a| a.effects.iter().any(f))
             })
         };
-        let feat = Feat {
+        let mut feat = Feat {
             fx_shield: any_eff(&|e| {
                 matches!(
                     e,
@@ -2420,7 +3187,7 @@ impl Pool {
                 || cards.iter().any(|c| c.attacks.iter().any(|a| a.free_if.is_some())),
             retreat_mod: any_eff(&|e| matches!(e, Effect::StadiumRetreat { .. } | Effect::ToolRetreatBoth { .. } | Effect::DefenderCostUp { .. })),
             on_damaged: any_eff(&|e| matches!(e, Effect::RetaliateNext { .. }))
-                || cards.iter().any(|c| !c.on_damaged.is_empty() || c.ability.as_ref().map_or(false, |a| a.trigger == Trigger::OnDamaged)),
+                || cards.iter().any(|c| !c.on_damaged.is_empty() || c.ability.as_ref().map_or(false, |a| a.has_trigger(Trigger::OnDamaged))),
             end_turn: cards.iter().any(|c| !c.end_turn.is_empty() || c.end_turn_discard),
             energy_mod: any_eff(&|e| matches!(e, Effect::PassiveEnergyBoost { .. })) || cards.iter().any(|c| c.provides_if.is_some() || c.provides_flex.is_some() || c.attach_only.is_some()),
             energy_global: any_eff(&|e| matches!(e, Effect::PassiveEnergyBoost { .. })) || cards.iter().any(|c| c.provides_if.map_or(false, |x| x.cond.is_some())),
@@ -2430,10 +3197,20 @@ impl Pool {
             no_bench_counters: any_eff(&|e| matches!(e, Effect::NoBenchCounters)),
             bench_size: any_eff(&|e| matches!(e, Effect::BenchSize { .. })),
             evolve_mod: any_eff(&|e| matches!(e, Effect::EvolveAnytime { .. } | Effect::PassiveEvolveEarly | Effect::PassiveEvolvesInto { .. } | Effect::Devolve { .. } | Effect::PlayOnlyBySwap)),
-            to_bench: cards.iter().any(|c| c.ability.as_ref().map_or(false, |a| matches!(a.trigger, Trigger::OnToBench | Trigger::OnToActive))),
+            to_bench: cards.iter().any(|c| c.ability.as_ref().map_or(false, |a| a.has_trigger(Trigger::OnToBench) || a.has_trigger(Trigger::OnToActive))),
             bench_attacks: any_eff(&|e| matches!(e, Effect::PassiveUseBenchAttacks { .. } | Effect::PassiveUsePrevEvoAttacks)),
-            hand_ability: cards.iter().any(|c| c.ability.as_ref().map_or(false, |a| a.trigger == Trigger::InHand)),
+            hand_ability: cards.iter().any(|c| c.ability.as_ref().map_or(false, |a| a.has_trigger(Trigger::InHand))),
+            ..Default::default()
         };
+        // ---- R5 P0 ----
+        feat.xfilter = !xfilters.is_empty();
+        feat.energy_effects = cards.iter().any(|c| c.kind == Kind::Energy && !c.effects.is_empty());
+        // ---- R5 P1 ----
+        // ---- R5 P2 ----
+        // ---- R5 P3 ----
+        // ---- R5 P4 ----
+        // ---- R5 P5 ----
+
         // root of each evolution line (Stage 2 -> its Basic) for Rare Candy
         let by_nid: HashMap<u16, usize> = cards.iter().enumerate().map(|(i, c)| (c.name_id, i)).collect();
         for i in 0..cards.len() {
@@ -2450,7 +3227,7 @@ impl Pool {
                 cards[i].root = cards[cur].name_id;
             }
         }
-        Ok(Pool { cards, by_name, names, ambiguous, any_passive_weakness, any_cant_attack_unless, filters, any_status_immune, any_ability_lock, any_play_lock, any_no_counter_move, feat })
+        Ok(Pool { cards, by_name, names, ambiguous, any_passive_weakness, any_cant_attack_unless, filters, any_status_immune, any_ability_lock, any_play_lock, any_no_counter_move, feat, xfilters, count_lists })
     }
 
     /// The filter an `FRef` points at (`FRef::NONE` = match everything).

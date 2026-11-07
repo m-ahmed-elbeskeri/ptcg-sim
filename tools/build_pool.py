@@ -36,9 +36,30 @@ ENGINE_KEYS = {"stronger", "target_filter", "target_max_left", "effects", "disca
                "holder", "active_only", "hp_bonus", "prevent_effects", "provides_if", "provides_flex", "attach_only", "end_turn_discard", "boomerang", "damage_minus",
                "end_turn"}
 # ability fields passed through to the engine besides "effects"/"trigger"
-ABILITY_KEYS = ("limit", "limit_group", "optional", "active_only", "ko_only")
+ABILITY_KEYS = ("limit", "limit_group", "optional", "active_only", "ko_only",
+                # round 5 (F30 d): one or two triggers
+                "triggers")
 # attack fields passed through besides "effects"/"damage"
 ATTACK_KEYS = ("free_if",)
+# ---- round 5: each package adds the override keys it introduces to the sets above, below its anchor ----
+# ---- R5 P1 ----
+# ---- R5 P2 ----
+# ---- R5 P3 ----
+# ---- R5 P4 ----
+# ---- R5 P5 ----
+# override keys that are notes for the build, not engine fields
+META_KEYS = {"approx", "_doc"}
+# Pokémon override keys (besides the per-attack / ability keys)
+POKEMON_KEYS = {"attacks", "ability", "tags", "prizes"}
+
+PROBLEMS = []  # strict-mode findings (F55): unknown override keys; errors unless --lax
+
+
+def check_keys(where, obj, allowed):
+    """Strict loading (F55): an override key the build would silently drop is an error (a typo)."""
+    for k in obj:
+        if k not in allowed and k not in META_KEYS:
+            PROBLEMS.append(f"{where}: unknown key {k!r}")
 
 
 def load(path, default):
@@ -46,17 +67,32 @@ def load(path, default):
     return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else default
 
 
-def merge(over, files):
+def merge(over, files, origin=None, base=None):
     """Merge each override file into `over` in order (later files win). With --only FILE, a group that contains
-    FILE merges just that file; the other groups merge in full."""
+    FILE merges just that file; the other groups merge in full. `origin` (key -> file) records where each key
+    came from; overrides of a key from an earlier file are listed as warnings (F55)."""
     # natural order: new2 < new4 < new10 (a plain sort would put new10 before new4 and let new4 win)
     files = sorted(files, key=lambda f: [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", os.path.basename(f))])
     if ONLY and any(os.path.abspath(f) == os.path.abspath(ONLY) for f in files):
         files = [f for f in files if os.path.abspath(f) == os.path.abspath(ONLY)]
+    if origin is None:
+        origin = {}
+    if base:
+        for k in over:
+            origin.setdefault(k, base)
+    overrides = collections.defaultdict(list)
     for f in files:
         part = json.load(open(f, encoding="utf-8"))
         part.pop("_doc", None)
+        name = os.path.relpath(f, os.path.join(ROOT, "data", "effects")).replace(os.sep, "/")
+        for k in part:
+            if k in origin and part[k] != over.get(k):
+                overrides[(name, origin[k])].append(k)
+            origin[k] = name
         over.update(part)
+    for (later, earlier), keys in sorted(overrides.items()):
+        print(f"warning: {later} overrides {earlier} for {len(keys)} key(s): {', '.join(keys)}")
+    return origin
 
 
 def main():
@@ -64,15 +100,34 @@ def main():
     std = load("data/standard_cards.json", [])
     eff = os.path.join(ROOT, "data", "effects")
     tr_over = load("data/effects/trainers.json", {})
-    merge(tr_over, glob.glob(os.path.join(eff, "trainers", "*.json")))
+    tr_over.pop("_doc", None)
+    merge(tr_over, glob.glob(os.path.join(eff, "trainers", "*.json")), base="trainers.json")
     # special Energy: energy.json, then energy_new*.json, then energy/*.json (later files override earlier ones)
     en_over = load("data/effects/energy.json", {})
-    merge(en_over, glob.glob(os.path.join(eff, "energy_new*.json")))
-    merge(en_over, glob.glob(os.path.join(eff, "energy", "*.json")))
+    en_over.pop("_doc", None)
+    origin = merge(en_over, glob.glob(os.path.join(eff, "energy_new*.json")), base="energy.json")
+    merge(en_over, glob.glob(os.path.join(eff, "energy", "*.json")), origin)
     pk_over = load("data/effects/pokemon.json", {})
-    merge(pk_over, glob.glob(os.path.join(eff, "pokemon", "*.json")))
+    pk_over.pop("_doc", None)
+    merge(pk_over, glob.glob(os.path.join(eff, "pokemon", "*.json")), base="pokemon.json")
     for d in (tr_over, en_over, pk_over):
         d.pop("_doc", None)
+    # strict keys (F55): every override key must be one the build passes to the engine
+    for k, o in pk_over.items():
+        check_keys(f"pokemon override {k}", o, POKEMON_KEYS)
+        for an, a in o.get("attacks", {}).items():
+            check_keys(f"pokemon override {k} attack {an!r}", a, {"effects", "damage", *ATTACK_KEYS})
+        if "ability" in o:
+            check_keys(f"pokemon override {k} ability", o["ability"], {"effects", "trigger", *ABILITY_KEYS})
+    for kind, d in (("trainer", tr_over), ("energy", en_over)):
+        for k, o in d.items():
+            check_keys(f"{kind} override {k!r}", o, ENGINE_KEYS)
+    if PROBLEMS:
+        for m in PROBLEMS:
+            print(("warning: " if LAX else "error: ") + m)
+        if not LAX:
+            print("strict build failed (pass --lax to drop unknown keys as before)")
+            sys.exit(1)
 
     # names whose whole evolution line exists in the pool (drop lines rooted in e.g. Fossil items)
     stronger = load("data/effects/stronger.json", {})
@@ -145,6 +200,8 @@ def main():
                 o = ov.get("ability")
                 if o is not None:
                     e["ability"] = {"name": ab["name"], "effects": o.get("effects", [])}
+                    if "trigger" in o and "triggers" in o:
+                        PROBLEMS.append(f"pokemon override {key} ability: both 'trigger' and 'triggers'")
                     if o.get("trigger"):
                         e["ability"]["trigger"] = o["trigger"]
                     for k in ABILITY_KEYS:
@@ -249,15 +306,19 @@ def main():
 
 
 ONLY = OUT = None
+LAX = False
 if __name__ == "__main__":
     # --only FILE: of the override group FILE belongs to (pokemon/*.json, trainers/*.json, energy_new*.json,
     # energy/*.json), merge just FILE; the other groups merge in full (trainers.json / energy.json / pokemon.json
     # are always loaded);
-    # --out FILE: write the pool there
+    # --out FILE: write the pool there;
+    # --lax: unknown override keys are dropped with a warning instead of failing the build (F55)
     # (agents use both to validate their batch without touching shared outputs)
     args = sys.argv[1:]
     if "--only" in args:
         ONLY = args[args.index("--only") + 1]
     if "--out" in args:
         OUT = args[args.index("--out") + 1]
+    # --lax: unknown override keys are warnings and dropped (the pre-R5 behaviour), for experiments
+    LAX = "--lax" in args
     main()

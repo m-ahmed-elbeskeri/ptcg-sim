@@ -590,18 +590,16 @@
    {
     "op": "Search",
     "n": 1,
-    "min": 1,
     "look": 7,
     "filter": {
      "stage": 0,
      "type": "Darkness"
     },
     "dest": "Bench",
-    "rest": "Bottom",
+    "rest": "ShuffleBottom",
     "from": "Top"
    }
-  ],
-  "approx": "the other looked-at cards go to the bottom in their current order instead of shuffled (information only)"
+  ]
  },
  "Haban Berry": {
   "effects": [
