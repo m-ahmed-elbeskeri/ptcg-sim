@@ -1458,230 +1458,31 @@
    "trigger": "Passive",
    "effects": [
     {
-     "op": "Require",
-     "cond": {
-      "c": "OppPrizesLe",
-      "n": 5
-     }
-    },
-    {
      "op": "PassiveHp",
-     "amount": 50
+     "amount": 50,
+     "per": {
+      "k": "PrizesTaken",
+      "side": "Opp"
+     }
     }
-   ],
-   "approx": "needs-R5: +50 HP per Prize the opponent has taken; encoded as +50 once the opponent has taken at least 1 (weaker from the 2nd Prize on)"
+   ]
   },
   "attacks": {
    "Powerful Needles": {
+    "damage": 0,
     "effects": [
      {
-      "op": "SkipIf",
-      "cond": {
-       "c": "SelfHasCard",
-       "filter": {
-        "name": "Double Turbo Energy"
-       }
-      },
-      "n": 30
+      "op": "CoinCount",
+      "flips": {
+       "k": "EnergyUnits",
+       "where": "Self"
+      }
      },
      {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "SelfEnergyGe",
-       "n": 1
-      },
-      "n": 1
-     },
-     {
-      "op": "CoinDamage",
-      "flips": 1,
-      "per": 80
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "SelfEnergyGe",
-       "n": 2
-      },
-      "n": 1
-     },
-     {
-      "op": "CoinDamage",
-      "flips": 1,
-      "per": 80
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "SelfEnergyGe",
-       "n": 3
-      },
-      "n": 1
-     },
-     {
-      "op": "CoinDamage",
-      "flips": 1,
-      "per": 80
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "SelfEnergyGe",
-       "n": 4
-      },
-      "n": 1
-     },
-     {
-      "op": "CoinDamage",
-      "flips": 1,
-      "per": 80
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "SelfEnergyGe",
-       "n": 5
-      },
-      "n": 1
-     },
-     {
-      "op": "CoinDamage",
-      "flips": 1,
-      "per": 80
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "SelfEnergyGe",
-       "n": 6
-      },
-      "n": 1
-     },
-     {
-      "op": "CoinDamage",
-      "flips": 1,
-      "per": 80
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "SelfEnergyGe",
-       "n": 7
-      },
-      "n": 1
-     },
-     {
-      "op": "CoinDamage",
-      "flips": 1,
-      "per": 80
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "SelfEnergyGe",
-       "n": 8
-      },
-      "n": 1
-     },
-     {
-      "op": "CoinDamage",
-      "flips": 1,
-      "per": 80
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "SelfEnergyGe",
-       "n": 9
-      },
-      "n": 1
-     },
-     {
-      "op": "CoinDamage",
-      "flips": 1,
-      "per": 80
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "SelfEnergyGe",
-       "n": 10
-      },
-      "n": 1
-     },
-     {
-      "op": "CoinDamage",
-      "flips": 1,
-      "per": 80
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "SelfEnergyGe",
-       "n": 11
-      },
-      "n": 1
-     },
-     {
-      "op": "CoinDamage",
-      "flips": 1,
-      "per": 80
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "SelfEnergyGe",
-       "n": 12
-      },
-      "n": 1
-     },
-     {
-      "op": "CoinDamage",
-      "flips": 1,
-      "per": 80
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "SelfEnergyGe",
-       "n": 13
-      },
-      "n": 1
-     },
-     {
-      "op": "CoinDamage",
-      "flips": 1,
-      "per": 80
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "SelfEnergyGe",
-       "n": 14
-      },
-      "n": 1
-     },
-     {
-      "op": "CoinDamage",
-      "flips": 1,
-      "per": 80
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "SelfEnergyGe",
-       "n": 15
-      },
-      "n": 1
-     },
-     {
-      "op": "CoinDamage",
-      "flips": 1,
+      "op": "PerX",
       "per": 80
      }
-    ],
-    "damage": 0,
-    "approx": "one coin per Energy unit (SelfEnergyGe 1..15); does nothing while Double Turbo Energy (2 units per card) is attached, so it is never stronger"
+    ]
    }
   }
  },
@@ -2730,7 +2531,7 @@
       "targets": 1
      }
     ],
-    "approx": "needs-R5: the shuffled Pokémon can be any of the opponent's Pokémon; ShuffleOppBench can't pick the Active (weaker)"
+    "approx": "ShuffleOppBench can't pick the opponent's Active; only a Benched Pokémon can be shuffled in (weaker)"
    },
    "Perplex": {
     "effects": [

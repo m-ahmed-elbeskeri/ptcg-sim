@@ -62,9 +62,30 @@
  "me4-18": {
   "attacks": {
    "Pleasing Present": {
-    "effects": [],
-    "damage": 0,
-    "approx": "the opponent attaching up to 3 Basic Energy from their hand first can't be expressed; the whole effect is left out (weaker)"
+    "effects": [
+     {
+      "op": "ByOpp",
+      "n": 1
+     },
+     {
+      "op": "Attach",
+      "from": "Hand",
+      "n": 3,
+      "filter": {
+       "kind": "BasicEnergy"
+      },
+      "to": {}
+     },
+     {
+      "op": "Attach",
+      "from": "Hand",
+      "n": 3,
+      "filter": {
+       "kind": "BasicEnergy"
+      },
+      "to": {}
+     }
+    ]
    }
   }
  },
@@ -177,21 +198,16 @@
     ]
    },
    "Euclase": {
+    "damage": 0,
     "effects": [
      {
-      "op": "FailUnless",
-      "cond": {
-       "c": "OppActiveCountersEq",
-       "n": 6
-      }
-     },
-     {
       "op": "KnockOut",
-      "where": "OppActive"
+      "where": "Choose",
+      "filter": {
+       "counters": 6
+      }
      }
-    ],
-    "damage": 0,
-    "approx": "only the opponent's Active can be Knocked Out (a Benched Pokémon with exactly 6 counters can't be chosen) (weaker)"
+    ]
    }
   }
  },
@@ -811,8 +827,34 @@
  "sv10-45": {
   "ability": {
    "trigger": "Activated",
-   "effects": [],
-   "approx": "putting this Pokémon on top of the deck not expressible; ability left out (does nothing)"
+   "effects": [
+    {
+     "op": "RequireNot",
+     "cond": {
+      "c": "SelfActive"
+     }
+    },
+    {
+     "op": "Require",
+     "cond": {
+      "c": "MyDeckGe",
+      "n": 1
+     }
+    },
+    {
+     "op": "Search",
+     "n": 1,
+     "min": 1,
+     "look": 1,
+     "from": "Bottom",
+     "dest": "Discard"
+    },
+    {
+     "op": "SelfToDeck",
+     "top": true,
+     "discard_attached": true
+    }
+   ]
   }
  },
  "sv10-47": {
@@ -1087,8 +1129,15 @@
  "sv8-45": {
   "attacks": {
    "Frigid Fangs": {
-    "effects": [],
-    "approx": "'Pokémon with 2 or less Energy attached can't attack' during the opponent's next turn not expressible; only the 60 damage (weaker)"
+    "effects": [
+     {
+      "op": "AttackLockNext",
+      "side": "Opp",
+      "filter": {
+       "energy_le": 2
+      }
+     }
+    ]
    },
    "Megaton Fall": {
     "effects": [
@@ -1367,13 +1416,30 @@
  "sv8pt5-178": {
   "ability": {
    "trigger": "Passive",
-   "effects": [],
-   "approx": "a lockable passive 'this Pokémon's attack damage isn't affected by effects on the opponent's Active' not expressible; ability does nothing (weaker)"
+   "effects": [
+    {
+     "op": "PassiveIgnoreEffects"
+    }
+   ]
   },
   "attacks": {
    "Catharsis Roar": {
-    "effects": [],
-    "approx": "no condition 'the opponent's Active is affected by a Special Condition'; the +120 is left out (weaker)"
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "OppActiveMatch",
+       "filter": {
+        "status": []
+       }
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 120
+     }
+    ]
    }
   }
  },

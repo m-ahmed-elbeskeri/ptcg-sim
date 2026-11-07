@@ -27,7 +27,7 @@
   "ability": {
    "trigger": "Passive",
    "effects": [],
-   "approx": "needs-R5: KO replacement trigger (the Basic Water Energy of a Knocked Out Water Pokémon goes to hand instead of the discard pile); ability does nothing"
+   "approx": "PassiveKoTo{cards, ko} would do it, but it has no 'you may' (the Energy would always go to the hand); left out, does nothing (weaker)"
   }
  },
  "me1-33": {
@@ -381,9 +381,22 @@
        "stage": 0
       },
       "dest": "Bench"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "XGe",
+       "n": 1
+      },
+      "n": 1
+     },
+     {
+      "op": "MoveEnergy",
+      "from": "Self",
+      "to": "Sel",
+      "n": 1
      }
-    ],
-    "approx": "needs-R5: 'move an Energy from this Pokémon to the new Benched Pokémon' (Search to Bench doesn't set Sel); the move is left out"
+    ]
    }
   }
  },
@@ -498,67 +511,27 @@
    "Blizzard Burst": {
     "effects": [
      {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "OppPrizesLe",
-       "n": 5
-      },
-      "n": 1
-     },
-     {
-      "op": "SpreadBench",
-      "amount": 10
+      "op": "CountX",
+      "count": {
+       "k": "PrizesTaken",
+       "side": "Opp"
+      }
      },
      {
       "op": "SkipUnless",
       "cond": {
-       "c": "OppPrizesLe",
-       "n": 4
-      },
-      "n": 1
-     },
-     {
-      "op": "SpreadBench",
-      "amount": 10
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "OppPrizesLe",
-       "n": 3
-      },
-      "n": 1
-     },
-     {
-      "op": "SpreadBench",
-      "amount": 10
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "OppPrizesLe",
-       "n": 2
-      },
-      "n": 1
-     },
-     {
-      "op": "SpreadBench",
-      "amount": 10
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "OppPrizesLe",
+       "c": "XGe",
        "n": 1
       },
       "n": 1
      },
      {
-      "op": "SpreadBench",
-      "amount": 10
+      "op": "DamageEach",
+      "amount": 10,
+      "where": "Bench",
+      "amount_per_x": true
      }
-    ],
-    "approx": "done as one 10-damage Bench spread per Prize card the opponent has taken (up to 5); a per-hit damage reduction on a Benched Pokémon applies to each hit (weaker)"
+    ]
    }
   }
  },
@@ -1220,8 +1193,27 @@
  "zsv10pt5-23": {
   "ability": {
    "trigger": "Passive",
-   "effects": [],
-   "approx": "needs-R5: damage + effect prevention against attackers that have any Special Energy attached (filters can't see attached cards); left out (weaker)"
+   "effects": [
+    {
+     "op": "PassiveImmune",
+     "filter": {
+      "has_card": {
+       "kind": "SpecialEnergy"
+      }
+     }
+    },
+    {
+     "op": "PassivePreventEffects",
+     "from": [
+      "Attacks"
+     ],
+     "attacker": {
+      "has_card": {
+       "kind": "SpecialEnergy"
+      }
+     }
+    }
+   ]
   },
   "attacks": {
    "Big Bite": {

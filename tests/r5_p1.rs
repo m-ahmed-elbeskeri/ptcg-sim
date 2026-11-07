@@ -514,12 +514,10 @@ fn r5p1_mr_mime_counts_before_the_shuffle_and_reveals() {
 
 #[test]
 fn r5p1_cmp_cond_strict_loading() {
-    // every P1 kind loads; P2's damage memory is still a load error
+    // every P1 kind loads; since the R5 final pass so do P2's damage memory and PassiveHp.per (tests/r5_final.rs)
     assert!(Pool::from_json(SYN5_P1).is_ok());
-    let e = Pool::from_json(r#"[{"name":"Y","kind":"Pokemon","hp":60,"attacks":[{"name":"A","effects":[{"op":"CountX","count":{"k":"DamageTakenLastTurn"}}]}]}]"#).err().unwrap();
-    assert!(e.contains("DamageTakenLastTurn"), "{e}");
-    let e = Pool::from_json(r#"[{"name":"Y","kind":"Pokemon","hp":60,"ability":{"name":"A","trigger":"Passive","effects":[{"op":"PassiveHp","amount":10,"per":{"k":"Hand"}}]}}]"#).err().unwrap();
-    assert!(e.contains("PassiveHp.per"), "{e}");
+    assert!(Pool::from_json(r#"[{"name":"Y","kind":"Pokemon","hp":60,"attacks":[{"name":"A","effects":[{"op":"CountX","count":{"k":"DamageTakenLastTurn"}}]}]}]"#).is_ok());
+    assert!(Pool::from_json(r#"[{"name":"Y","kind":"Pokemon","hp":60,"ability":{"name":"A","trigger":"Passive","effects":[{"op":"PassiveHp","amount":10,"per":{"k":"Hand"}}]}}]"#).is_ok());
     let e = Pool::from_json(r#"[{"name":"Y","kind":"Pokemon","hp":60,"ability":{"name":"A","trigger":"Passive","effects":[{"op":"CostLess","n":1,"per":"Bogus"}]}}]"#).err().unwrap();
     assert!(e.contains("OppPrizesTaken"), "{e}");
     let p = pool();

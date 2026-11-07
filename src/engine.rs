@@ -958,8 +958,10 @@ impl Game {
             }
             if let Some(ab) = self.passive_on(pool, q, s) {
                 for e in &ab.effects {
-                    if let Effect::PassiveHp { amount, .. } = *e {
-                        hp += amount as i32;
+                    // [R5 final] `per`: amount × the count (self = this Pokémon; Conkeldurr, Brambleghast)
+                    if let Effect::PassiveHp { amount, ref per } = *e {
+                        let k = per.as_ref().map_or(1, |c| self.count(pool, q, s, c).max(0));
+                        hp += amount as i32 * k;
                     }
                 }
             }
@@ -3376,12 +3378,22 @@ impl Game {
                 (ev::MOVED_UP, true) if x == cur => Trigger::AllyMovedUp,
                 _ => continue,
             };
+            // [R5 final] "The effect of X doesn't stack" (`no_stack`): one working copy per name triggers
+            let mut seen = [u16::MAX; MAX_SLOTS];
             for h in 0..self.p[owner].n as usize {
                 let sl = &self.p[owner].slots[h];
                 let Some(ab) = &pool.card(sl.top()).ability else { continue };
                 if !ab.has_trigger(t) || (ab.ev_active_only && (h != 0 || self.p[owner].need_active)) {
                     continue;
                 }
+                if ab.no_stack {
+                    let nid = pool.card(sl.top()).name_id;
+                    if seen.contains(&nid) || self.ability_off(pool, owner, h) {
+                        continue;
+                    }
+                    seen[h] = nid;
+                }
+                let sl = &self.p[owner].slots[h];
                 if t == Trigger::AllyMovedUp && !self.pmatch_r(pool, ab.watch_moved, x, s) {
                     continue;
                 }

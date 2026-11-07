@@ -110,12 +110,11 @@
       "kind": "Energy"
      },
      "dest": "Hand",
-     "rest": "Bottom",
+     "rest": "ShuffleBottom",
      "reveal": true,
      "from": "Top"
     }
-   ],
-   "approx": "the other cards go to the bottom without being shuffled (rest ShuffleBottom is rejected by the snapshot binary); only the order knowledge differs"
+   ]
   }
  },
  "me2pt5-176": {
@@ -486,7 +485,7 @@
    "Colorful Whip": {
     "effects": [],
     "damage": 0,
-    "approx": "needs-R5: revealing Pokémon from hand and scaling per distinct type is not in the language; does nothing (weaker)"
+    "approx": "no 'reveal any number of hand cards' op (Search from Hand to Hand re-offers the picked card) and no distinct-type count of hand cards; does nothing (weaker)"
    }
   }
  },
@@ -836,7 +835,7 @@
       "n": 1
      }
     ],
-    "approx": "at most 10 heads (flip-until-tails capped; weaker only after 10 heads in a row)"
+    "approx": "DiscardEnergy has no per_x, so flip-until-tails is unrolled to at most 10 heads (weaker only after 10 heads in a row)"
    }
   }
  },
@@ -1213,7 +1212,7 @@
   "ability": {
    "trigger": "Passive",
    "effects": [],
-   "approx": "needs-R5: a Pokémon Checkup trigger ('if this Pokémon remains Asleep, heal all its damage') is not in the language; does nothing (weaker)"
+   "approx": "no ability trigger at Pokémon Checkup ('if this Pokémon remains Asleep, heal all its damage'); does nothing (weaker)"
   },
   "attacks": {
    "Collapse": {
@@ -1231,217 +1230,22 @@
    "Gormandizer": {
     "effects": [
      {
-      "op": "Flip"
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "Heads"
-      },
-      "n": 28
+      "op": "CoinCount",
+      "until_tails": true
      },
      {
       "op": "Attach",
-      "n": 1,
+      "from": "Deck",
+      "n": 0,
+      "per_x": 1,
       "filter": {
        "kind": "BasicEnergy"
       },
       "to": {
        "where": "Self"
-      },
-      "from": "Deck"
-     },
-     {
-      "op": "Flip"
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "Heads"
-      },
-      "n": 25
-     },
-     {
-      "op": "Attach",
-      "n": 1,
-      "filter": {
-       "kind": "BasicEnergy"
-      },
-      "to": {
-       "where": "Self"
-      },
-      "from": "Deck"
-     },
-     {
-      "op": "Flip"
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "Heads"
-      },
-      "n": 22
-     },
-     {
-      "op": "Attach",
-      "n": 1,
-      "filter": {
-       "kind": "BasicEnergy"
-      },
-      "to": {
-       "where": "Self"
-      },
-      "from": "Deck"
-     },
-     {
-      "op": "Flip"
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "Heads"
-      },
-      "n": 19
-     },
-     {
-      "op": "Attach",
-      "n": 1,
-      "filter": {
-       "kind": "BasicEnergy"
-      },
-      "to": {
-       "where": "Self"
-      },
-      "from": "Deck"
-     },
-     {
-      "op": "Flip"
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "Heads"
-      },
-      "n": 16
-     },
-     {
-      "op": "Attach",
-      "n": 1,
-      "filter": {
-       "kind": "BasicEnergy"
-      },
-      "to": {
-       "where": "Self"
-      },
-      "from": "Deck"
-     },
-     {
-      "op": "Flip"
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "Heads"
-      },
-      "n": 13
-     },
-     {
-      "op": "Attach",
-      "n": 1,
-      "filter": {
-       "kind": "BasicEnergy"
-      },
-      "to": {
-       "where": "Self"
-      },
-      "from": "Deck"
-     },
-     {
-      "op": "Flip"
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "Heads"
-      },
-      "n": 10
-     },
-     {
-      "op": "Attach",
-      "n": 1,
-      "filter": {
-       "kind": "BasicEnergy"
-      },
-      "to": {
-       "where": "Self"
-      },
-      "from": "Deck"
-     },
-     {
-      "op": "Flip"
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "Heads"
-      },
-      "n": 7
-     },
-     {
-      "op": "Attach",
-      "n": 1,
-      "filter": {
-       "kind": "BasicEnergy"
-      },
-      "to": {
-       "where": "Self"
-      },
-      "from": "Deck"
-     },
-     {
-      "op": "Flip"
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "Heads"
-      },
-      "n": 4
-     },
-     {
-      "op": "Attach",
-      "n": 1,
-      "filter": {
-       "kind": "BasicEnergy"
-      },
-      "to": {
-       "where": "Self"
-      },
-      "from": "Deck"
-     },
-     {
-      "op": "Flip"
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "Heads"
-      },
-      "n": 1
-     },
-     {
-      "op": "Attach",
-      "n": 1,
-      "filter": {
-       "kind": "BasicEnergy"
-      },
-      "to": {
-       "where": "Self"
-      },
-      "from": "Deck"
+      }
      }
-    ],
-    "approx": "at most 10 heads (flip-until-tails capped; weaker only after 10 heads in a row); one deck search per heads instead of one search"
+    ]
    },
    "Collapse": {
     "effects": [
@@ -1647,7 +1451,7 @@
   "attacks": {
    "Familial March": {
     "effects": [],
-    "approx": "needs-R5: putting Evolution Pokémon (Maushold / Maushold ex) from the deck onto the Bench is not in the language (Search to Bench takes Basics only); does nothing (weaker)"
+    "approx": "Search dest Bench only takes Basic Pokémon (and play_as Items); Maushold / Maushold ex can't be benched from the deck; does nothing (weaker)"
    },
    "Incessant Incisors": {
     "effects": [
@@ -2167,7 +1971,7 @@
   "attacks": {
    "Mischievous Tentacles": {
     "effects": [],
-    "approx": "needs-R5: looking at the top card of the opponent's deck and optionally having them shuffle is not in the language; does nothing"
+    "approx": "no op to look at the opponent's top card (PeekOppTop not in the language); a blind 'you may shuffle' would not be an informed choice; does nothing"
    }
   }
  },

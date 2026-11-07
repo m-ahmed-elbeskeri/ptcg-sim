@@ -47,7 +47,7 @@
    "Bug Out": {
     "effects": [],
     "damage": 0,
-    "approx": "needs-R5: reveal the bottom 7 cards, count Pokémon with the Bug Out attack, shuffle those back and discard the rest; does nothing (weaker)"
+    "approx": "not encoded: needs a count of only the Bug Out Pokémon among the bottom 7 while every revealed Pokémon is shuffled back (one Search can't count one set and return another; Search dest Bottom from Bottom re-offers the moved card); does nothing (weaker)"
    }
   }
  },
@@ -65,8 +65,17 @@
  "me4-57": {
   "ability": {
    "trigger": "Passive",
-   "effects": [],
-   "approx": "needs-R5: 'attacks of the opponent's Active with a Pokémon Tool attached do 20 less' (passive weakening of opposing attackers by attachment) not in the language; ability does nothing (weaker)"
+   "effects": [
+    {
+     "op": "PassiveWeakenOpp",
+     "amount": 20,
+     "attacker": {
+      "has_card": {
+       "kind": "Tool"
+      }
+     }
+    }
+   ]
   }
  },
  "rsv10pt5-60": {
@@ -197,26 +206,68 @@
  "mep-88": {
   "attacks": {
    "Overhead Throw": {
-    "effects": [],
-    "damage": 0,
-    "approx": "needs-R5: 30 damage to 1 of my own Benched Pokémon (drawback) can't be expressed; the attack does nothing so it is never stronger than printed"
+    "effects": [
+     {
+      "op": "Snipe",
+      "amount": 30,
+      "side": "Own"
+     }
+    ]
    },
    "Shadowy Whip": {
-    "effects": [],
-    "approx": "needs-R5: no condition 'my Benched Pokémon have Shadowy Darkness Energy attached'; the +70 is left out (weaker)"
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "BenchHas",
+       "n": 1,
+       "filter": {
+        "has_card": {
+         "name": "Shadowy Darkness Energy"
+        }
+       }
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 70
+     }
+    ]
    }
   }
  },
  "me5-56": {
   "attacks": {
    "Overhead Throw": {
-    "effects": [],
-    "damage": 0,
-    "approx": "needs-R5: 30 damage to 1 of my own Benched Pokémon (drawback) can't be expressed; the attack does nothing so it is never stronger than printed"
+    "effects": [
+     {
+      "op": "Snipe",
+      "amount": 30,
+      "side": "Own"
+     }
+    ]
    },
    "Shadowy Whip": {
-    "effects": [],
-    "approx": "needs-R5: no condition 'my Benched Pokémon have Shadowy Darkness Energy attached'; the +70 is left out (weaker)"
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "BenchHas",
+       "n": 1,
+       "filter": {
+        "has_card": {
+         "name": "Shadowy Darkness Energy"
+        }
+       }
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 70
+     }
+    ]
    }
   }
  },
@@ -1144,8 +1195,17 @@
  "zsv10pt5-49": {
   "ability": {
    "trigger": "Passive",
-   "effects": [],
-   "approx": "needs-R5: +40 HP per Fighting Energy attached (PassiveHp is a flat amount); ability does nothing (weaker)"
+   "effects": [
+    {
+     "op": "PassiveHp",
+     "amount": 40,
+     "per": {
+      "k": "EnergyUnits",
+      "where": "Self",
+      "etype": "Fighting"
+     }
+    }
+   ]
   },
   "attacks": {
    "Swing Around": {
@@ -1216,9 +1276,17 @@
  "sv10-106": {
   "attacks": {
    "Super Sandstorm": {
-    "effects": [],
-    "damage": 0,
-    "approx": "needs-R5: 40 damage to each Benched Pokémon (both sides) with damage counters can't be expressed (no filtered / own-Bench spread); the attack does nothing so it is never stronger than printed"
+    "effects": [
+     {
+      "op": "DamageEach",
+      "amount": 40,
+      "side": "Both",
+      "where": "Bench",
+      "filter": {
+       "damaged": true
+      }
+     }
+    ]
    }
   }
  },
@@ -1916,8 +1984,18 @@
  "me55-85": {
   "attacks": {
    "Counter": {
-    "effects": [],
-    "approx": "needs-R5: no scaler 'damage this Pokémon took from attacks during the opponent's last turn'; only the base 10 (weaker)"
+    "effects": [
+     {
+      "op": "CountX",
+      "count": {
+       "k": "DamageTakenLastTurn"
+      }
+     },
+     {
+      "op": "PerX",
+      "per": 10
+     }
+    ]
    }
   }
  },
