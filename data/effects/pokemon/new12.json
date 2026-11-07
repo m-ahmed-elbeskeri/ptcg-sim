@@ -933,8 +933,18 @@
  "me2-22": {
   "ability": {
    "trigger": "Passive",
-   "effects": [],
-   "approx": "needs-R5: a Pokémon passive reducing damage only from attackers matching a filter (Fire or Water); left out (weaker)"
+   "effects": [
+    {
+     "op": "PassiveReduce",
+     "amount": 30,
+     "attacker": {
+      "types": [
+       "Fire",
+       "Water"
+      ]
+     }
+    }
+   ]
   },
   "attacks": {
    "Slam": {
@@ -1467,8 +1477,18 @@
  "me4-26": {
   "attacks": {
    "Critical Slash": {
-    "effects": [],
-    "approx": "needs-R5: condition 'the opponent's Pokémon was Knocked Out by damage from this attack' (then Protect); the protection is left out (weaker)"
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "KoByThisAttack"
+      },
+      "n": 1
+     },
+     {
+      "op": "Protect"
+     }
+    ]
    },
    "Boundless Power": {
     "effects": [
@@ -1489,7 +1509,9 @@
      "amount": 30
     }
    ],
-   "approx": "triggers only when this Wishiwashi itself is the damaged Active; a Benched Wishiwashi does not trigger for another Active Wishiwashi / Wishiwashi ex (weaker)"
+   "watch": {
+    "name_has": "Wishiwashi"
+   }
   },
   "attacks": {
    "Surprise Attack": {

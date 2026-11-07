@@ -669,6 +669,99 @@ Write "Energy" as units and "Energy card(s)" as `EnergyCards`.
 
 ### P2: damage pipeline, counters, Checkup
 
+**Damage order** (`attack_damage`, also read by the bots): base + pass-0 scalers → the attacker's +N on the
+opponent's Active (Tool / Energy `ToolDamage`, `TurnBonus`, `PassiveBoost` × `per`, `StadiumBoost`, `BoostNext` /
+`BoostThisTurn`) → −N on the attacker (`WeakenDefender`, `damage_minus`, the opponent's `PassiveWeakenOpp`) →
+Weakness (×2, ×`factor` under `PassiveWeaknessMult`; types from `PassiveTypes`, Weakness from `DefenderWeakness`)
+→ Resistance → +N `DefenderVulnerableNext` / `SelfVulnerableNext` → unless the attack ignores effects
+(`IgnoreEffects`, or the attacker's `PassiveIgnoreEffects`): the defender's reductions (`ReduceDamageNext`
+(`attacker`), `PassiveReduce` (`attacker`), `PassiveReduceAll`, `ToolReduce`, `TeamReduceNext`, `StadiumReduce`)
+and prevention (`Shield` (`max_damage`, team), `PassiveImmune`, bench shields, `ToolShield`, `PassivePreventIfGe`
+on the amount after reductions, `PassiveReduceAll`/`StadiumReduce` `prevent`) → ≥ 0.
+
+**Stacking.** Every working copy of a passive counts (two Garganacl: +60). An ability with `"no_stack": true`
+("The effect of X doesn't stack", set by `build_pool.py` from the printed text) counts once per name. Applies to
+`PassiveBoost`, `PassiveReduceAll`, `PassiveWeakenOpp`, `PassiveHpAll`, `PassiveCheckupCounters`, `CheckupExtra`.
+
+**Live filters.** `has_ability` matched against a Pokémon in play is live: a Pokémon whose Ability is switched
+off (ability-lock Stadium / passive) has no Ability (Cornerstone Mask Ogerpon ex vs an attacker under Iron Thorns
+ex). `type` / `not_type` / `types` read `PassiveTypes`. A `has_ability` filter inside `NoAbilities` /
+`PassiveAbilityLock` is a load error.
+
+**Damage to my own Pokémon from my own attack (F34):** no W/R, no boosts, none of the defender's reductions or
+prevention ("from the opponent's Pokémon"); the Tera Bench rule still applies. Survive effects don't apply.
+- `SpreadBench{amount, side: Opp|Own|Both}` (`both: true` = Both). Centiskorch: `{"op":"SpreadBench","amount":30,"side":"Own"}`.
+- `Snipe{amount, filter, side: Opp|Own}`: Own = the attacker picks 1 of its Benched Pokémon (a Benched Tera is no
+  pick; no Bench: nothing).
+- `DamageEach{amount, side: Opp|Own|Both (default Opp), where: Any|Active|Bench, filter, except_self, ignore_wr,
+  coin, amount_per_x}`: one hit per matching Pokémon; the set is fixed before the first hit; W/R only on the
+  opponent's Active; `coin`: one flip per Pokémon (damage on heads); `amount_per_x`: one hit of amount × X.
+  ```json
+  {"op":"DamageEach","amount":100,"where":"Any","filter":{"ex":true},"ignore_wr":true}
+  ```
+
+**Damage counters (F35)** — counters are not damage: no W/R, no boosts, no reductions, not stopped by
+damage-only protection (Tera Bench rule, Flower Curtain, `Shield{damage}`), no on-damaged triggers, no
+`atk_hit_turn` / damage memory. They are effects (`counters_ok`: Mist / Rocky Energy and attack Shields with
+`effects` for attacks; Hide 'n' Sneak for attacks and Abilities; Battle Cage for the opponent's Bench).
+- `PlaceCounters{n, where, targets (default 1), per_x}`: `targets` different Pokémon (fewer if fewer are legal),
+  n counters each; `per_x`: n × X.
+- `CountersToHp{hp, where: Active|EachBench}`: counters until the remaining HP is `hp` (each Benched Pokémon
+  separately; ones already at ≤ hp and protected ones are skipped).
+
+**Damage modifiers (F36)**
+- Stadium `StadiumReduce{amount | prevent, filter, attacker}` (both players' Pokémon matching `filter`, attacks of
+  the opponent's Pokémon matching `attacker`): Full Metal Lab, Granite Cave (`{"owner":"Steven"}`),
+  Neutralization Zone (`prevent`, `filter {rule_box:false}`, `attacker {ex:true}`).
+- Passives: `PassiveReduceAll{amount, filter, prevent, attacker, bench_only}` (`bench_only`: while the holder is
+  Benched), `PassiveReduce{amount, attacker}`, `PassivePreventIfGe{n}` (Drednaw), `PassiveWeakenOpp{amount,
+  attacker}` (with `Require SelfActive`: Pyroar; before W/R, to any of my Pokémon), `PassiveWeaknessMult{factor}`
+  (both Actives), `PassiveIgnoreEffects` (Walking Wake ex: lockable, unlike the attack flag), `PassiveHpAll{amount,
+  filter}` (my Pokémon), `PassiveTypes{types}` (replaces the type; W/R and type filters).
+- Attacks: `DefenderWeakness{etype}` (until the end of my next turn), `BoostNext{amount, this_attack | attack:
+  "Name"}` (my next turn; Watchog "base damage is 240" = `{"amount":160,"attack":"Hyper Fang"}`),
+  `SelfVulnerableNext{amount}`, `ReduceDamageNext{amount, attacker}`, `Shield{damage, max_damage}` ("damage of N
+  or less"), `Shield{damage, attacker, team: filter, while_active}` (C.O.D.E.: Protect: each of my Pokémon matching
+  `team`; ends when the attacker is not my Active — it would come back if that Pokémon returned to the Active Spot
+  during the same turn).
+- Ability `BoostThisTurn{amount}` (Feraligatr, after `PlaceOwnCounters 5`): this Pokémon's attacks this turn.
+- Tool / Energy `ToolShield{damage, where: Any|Active|Bench}` (Shadowy Darkness Energy: `holder {type:Darkness}`,
+  `where: Bench`).
+
+**Retaliation and damage memory (F37)**
+- Pass 2 (on-damaged lists): X = the damage (/ 10) this attack did to that Pokémon (`XGe 24` = 240 or more).
+- `RetaliateNext{equal: true}`: counters equal to the damage taken. `DamageAttacker{amount, per_x}`.
+- `DiscardSource` (Tool / Energy list): discards that card if the previous `DamageAttacker` placed counters.
+- Tool / Energy card fields `ko_only` (only when the holder is Knocked Out) and `attacker` (filter on the
+  Attacking Pokémon), besides `active_only`. Deluxe Bomb, Tremendous Bomb, Amulet of Hope, Adversity Policy.
+- OnDamaged ability `"watch": filter`: fires for any of its owner's damaged Pokémon matching (`active_only`: that
+  Pokémon was the Active), not only itself (Spiritomb, Wishiwashi).
+- `HealSelf{from_damage: true}`: heals the damage this attack did to the opponent's Active.
+- Conds `KoByThisAttack` (read after the damage: a hit of this attack Knocked Out an opponent's Pokémon) and
+  `WeakToAttacker` (the holder is weak to the Attacking Pokémon's type).
+- `Count DamageTakenLastTurn` = damage / 10 taken from attacks during the opponent's last turn (evaluated; the
+  `Count` loader guard is P1's).
+
+**Pokémon Checkup (F38)**
+- `Status{status, counters}` / `CoinStatus{…, counters}`: a Poisoning that places `counters` each Checkup
+  (Tormenting Poison 4); a new Poisoning replaces it.
+- Passive / Stadium `CheckupExtra{status?, n, side: Own|Opp|Both, filter, active_only}`: n more counters on the
+  matching Poisoned / Burned Active (with `status`), else on every matching Pokémon (after the conditions).
+  From Abilities they are Ability effects on the opponent's Pokémon (`counters_ok`), one per working copy.
+- Froslass `PassiveCheckupCounters`: one placement per working copy; Hide 'n' Sneak and Battle Cage (opponent's
+  Bench) stop them; my own Pokémon are always hit.
+- Order: Poison (+ extra), Burn (+ extra, flip), Sleep, Paralysis, then Ability counters (turn player's first).
+- `StatusChoose{options}` (attack): the attacker picks one of the listed Special Conditions (default all five).
+
+**Coin re-flip (F53)** Tool `ToolReflip{once_per_turn}` (Backtrack Badge, `holder {type: Colorless}`): after the
+holder's attack flipped coins before its damage, its owner may flip them all again (pass 0 restarts). Only when
+every pass-0 effect is a scaler; coins flipped after the damage get no re-flip (weaker).
+
+**Not done in P2:** `CountX`-based cards (Chesnaught, Orthworm, Kyurem, Mega Heracross: P1 `CountX`), in-play
+filter cards (Klinklang, Aurorus, Garbodor, Carracosta, Hippowdon, Raichu, Bastiodon, Heavy Baton: P1 F31),
+`Status{Confused, counters}` (Lanturn: the confusion damage is in `do_attack`), `OnCheckup` (Snorlax), `from_opp`
+on prevention (no card needs it).
+
 ### P3: turn structure, triggers, locks
 
 ### P4: removal, Prizes, hands, zones, hidden info

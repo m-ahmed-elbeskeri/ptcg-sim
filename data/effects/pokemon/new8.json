@@ -16,8 +16,21 @@
  "me1-92": {
   "attacks": {
    "Miraculous Paint": {
-    "effects": [],
-    "approx": "needs-R5: choosing a Special Condition (player's pick of status) not in the language; the heads effect is left out (weaker)"
+    "effects": [
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 1
+     },
+     {
+      "op": "StatusChoose"
+     }
+    ]
    }
   }
  },
@@ -508,8 +521,12 @@
  "me55-110": {
   "attacks": {
    "Screech": {
-    "effects": [],
-    "approx": "needs-R5: 'the Defending Pokémon takes N more damage during your next turn' not in the language; left out (weaker)"
+    "effects": [
+     {
+      "op": "DefenderVulnerableNext",
+      "amount": 30
+     }
+    ]
    }
   }
  },
@@ -653,8 +670,15 @@
  "me2pt5-117": {
   "ability": {
    "trigger": "Passive",
-   "effects": [],
-   "approx": "needs-R5: dual typing (this Pokémon is two types while in play) not in the language; ability does nothing (weaker)"
+   "effects": [
+    {
+     "op": "PassiveTypes",
+     "types": [
+      "Fighting",
+      "Psychic"
+     ]
+    }
+   ]
   },
   "attacks": {
    "Counter Jewel": {
@@ -1088,9 +1112,13 @@
  "me55-82": {
   "attacks": {
    "Break Ground": {
-    "effects": [],
-    "damage": 0,
-    "approx": "needs-R5: damage to only my own Benched Pokémon (no op damages just my Bench; SpreadBench both would also hit the opponent's); the attack does nothing so it is never stronger than printed"
+    "effects": [
+     {
+      "op": "SpreadBench",
+      "amount": 20,
+      "side": "Own"
+     }
+    ]
    }
   }
  },
@@ -1193,9 +1221,13 @@
     ]
    },
    "Break Ground": {
-    "effects": [],
-    "damage": 0,
-    "approx": "needs-R5: damage to only my own Benched Pokémon (no op damages just my Bench; SpreadBench both would also hit the opponent's); the attack does nothing so it is never stronger than printed"
+    "effects": [
+     {
+      "op": "SpreadBench",
+      "amount": 20,
+      "side": "Own"
+     }
+    ]
    }
   }
  },
@@ -1338,9 +1370,13 @@
     ]
    },
    "Earthquake": {
-    "effects": [],
-    "damage": 0,
-    "approx": "needs-R5: damage to only my own Benched Pokémon (no op damages just my Bench; SpreadBench both would also hit the opponent's); the attack does nothing so it is never stronger than printed"
+    "effects": [
+     {
+      "op": "SpreadBench",
+      "amount": 10,
+      "side": "Own"
+     }
+    ]
    }
   }
  },
@@ -1419,8 +1455,18 @@
  "me1-80": {
   "attacks": {
    "Shadowy Side Kick": {
-    "effects": [],
-    "approx": "needs-R5: 'if the opponent's Pokémon is Knocked Out by damage from this attack, Protect next turn' (KO-by-this-attack condition) not in the language; left out (weaker)"
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "KoByThisAttack"
+      },
+      "n": 1
+     },
+     {
+      "op": "Protect"
+     }
+    ]
    }
   }
  },
@@ -1505,13 +1551,14 @@
    "Nullifying Zero": {
     "effects": [
      {
-      "op": "CoinDamage",
-      "flips": 1,
-      "per": 150
+      "op": "DamageEach",
+      "amount": 150,
+      "side": "Opp",
+      "where": "Any",
+      "coin": true
      }
     ],
-    "damage": 0,
-    "approx": "needs-R5: a coin flip per opponent's Pokémon with 150 damage to each heads; only the Active's flip is encoded, the Benched Pokémon's are left out (weaker)"
+    "damage": 0
    }
   }
  },
@@ -1528,13 +1575,14 @@
    "Nullifying Zero": {
     "effects": [
      {
-      "op": "CoinDamage",
-      "flips": 1,
-      "per": 150
+      "op": "DamageEach",
+      "amount": 150,
+      "side": "Opp",
+      "where": "Any",
+      "coin": true
      }
     ],
-    "damage": 0,
-    "approx": "needs-R5: a coin flip per opponent's Pokémon with 150 damage to each heads; only the Active's flip is encoded, the Benched Pokémon's are left out (weaker)"
+    "damage": 0
    }
   }
  },
@@ -1765,8 +1813,12 @@
  "me4-45": {
   "attacks": {
    "No Reprieve": {
-    "effects": [],
-    "approx": "needs-R5: 'during your next turn this Pokémon's attacks do 120 more' (delayed self boost for all its attacks) not in the language; left out (weaker)"
+    "effects": [
+     {
+      "op": "BoostNext",
+      "amount": 120
+     }
+    ]
    },
    "Smashing Headbutt": {
     "effects": [
@@ -1900,8 +1952,13 @@
  "rsv10pt5-46": {
   "attacks": {
    "Harden": {
-    "effects": [],
-    "approx": "needs-R5: 'prevent attack damage of 40 or less next turn' (threshold prevention) not in the language; left out (weaker)"
+    "effects": [
+     {
+      "op": "Shield",
+      "damage": true,
+      "max_damage": 40
+     }
+    ]
    }
   }
  },
@@ -1955,9 +2012,13 @@
  "sv6-98": {
   "attacks": {
    "Earthquake": {
-    "effects": [],
-    "damage": 0,
-    "approx": "needs-R5: damage to only my own Benched Pokémon (no op damages just my Bench; SpreadBench both would also hit the opponent's); the attack does nothing so it is never stronger than printed"
+    "effects": [
+     {
+      "op": "SpreadBench",
+      "amount": 10,
+      "side": "Own"
+     }
+    ]
    }
   }
  },
@@ -2034,8 +2095,12 @@
  "sv8-105": {
   "attacks": {
    "Screech": {
-    "effects": [],
-    "approx": "needs-R5: 'the Defending Pokémon takes N more damage during your next turn' not in the language; left out (weaker)"
+    "effects": [
+     {
+      "op": "DefenderVulnerableNext",
+      "amount": 50
+     }
+    ]
    }
   }
  },
@@ -2054,8 +2119,15 @@
  "sv8-37": {
   "ability": {
    "trigger": "Passive",
-   "effects": [],
-   "approx": "needs-R5: dual typing (this Pokémon is two types while in play) not in the language; ability does nothing (weaker)"
+   "effects": [
+    {
+     "op": "PassiveTypes",
+     "types": [
+      "Grass",
+      "Fire"
+     ]
+    }
+   ]
   },
   "attacks": {
    "Spicy Rage": {

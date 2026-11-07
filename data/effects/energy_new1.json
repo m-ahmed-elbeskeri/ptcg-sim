@@ -16,7 +16,16 @@
   "provides": [
    "Darkness"
   ],
-  "approx": "preventing attack damage to the Benched Darkness holder is not in the language for Energy; only the provision is encoded (weaker)"
+  "holder": {
+   "type": "Darkness"
+  },
+  "effects": [
+   {
+    "op": "ToolShield",
+    "damage": true,
+    "where": "Bench"
+   }
+  ]
  },
  "Voltaic Lightning Energy": {
   "provides": [

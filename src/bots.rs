@@ -140,6 +140,7 @@ fn best_attack_damage(pool: &Pool, g: &Game, p: usize, s: usize, payable_only: b
 pub fn attack_estimate(pool: &Pool, g: &Game, p: usize, card: u16, i: usize, depth: u8) -> f32 {
     // ---- R5 P1 ----
     // ---- R5 P2 ----
+    let p2_extra = p2_attack_extra(pool, g, p, card, i);
     let sl = &g.p[p].slots[0];
     let d = pool.card(sl.top());
     let atk = &pool.card(card).attacks[i];
@@ -189,7 +190,7 @@ pub fn attack_estimate(pool: &Pool, g: &Game, p: usize, card: u16, i: usize, dep
             Effect::SelfDamage { amount } => extra -= amount as f32 * 0.5,
             Effect::DiscardSelfEnergy { n } => extra -= n as f32 * 12.0,
             Effect::DiscardOppEnergy { n } => extra += n as f32 * 15.0,
-            Effect::HealSelf { amount } => extra += amount.min(sl.damage) as f32 * 0.6,
+            Effect::HealSelf { amount, .. } => extra += amount.min(sl.damage) as f32 * 0.6,
             Effect::AccelFromDeck { n, .. } | Effect::AccelFromDiscard { n, .. } => extra += n as f32 * 15.0,
             Effect::Draw { n } => extra += n as f32 * 6.0,
             Effect::BonusIfOppEx { amount } if dd.ex => dmg += amount as f32,
@@ -226,7 +227,98 @@ pub fn attack_estimate(pool: &Pool, g: &Game, p: usize, card: u16, i: usize, dep
     }
     let remaining = max_hp(pool, &o.slots[0]) as f32 - o.slots[0].damage as f32;
     let ko = if dmg >= remaining { 200.0 * dd.prizes as f32 } else { 0.0 };
-    dmg.max(0.0).min(remaining.max(0.0)) + ko + extra
+    dmg.max(0.0).min(remaining.max(0.0)) + ko + extra + p2_extra
+}
+
+/// [R5 P2] value of the damage-pipeline ops of attack i of `card` not covered by `attack_estimate`'s arms:
+/// own-side damage (F34: minus the value of my damaged / Knocked Out Pokémon), DamageEach, counters on
+/// several targets (F35), next-turn boosts and Weakness changes (F36).
+fn p2_attack_extra(pool: &Pool, g: &Game, p: usize, card: u16, i: usize) -> f32 {
+    let atk = &pool.card(card).attacks[i];
+    let mut v = 0.0f32;
+    let own_hit = |amount: u16, s: usize| -> f32 {
+        let sl = &g.p[p].slots[s];
+        let d = pool.card(sl.top());
+        if s > 0 && d.has(tag::TERA) {
+            return 0.0;
+        }
+        let left = g.hp(pool, p, s).saturating_sub(sl.damage);
+        if amount >= left {
+            -(150.0 * d.prizes as f32 + 40.0)
+        } else {
+            -(amount as f32) * 0.4
+        }
+    };
+    for e in &atk.effects {
+        match *e {
+            Effect::SpreadBench { amount, both, side } => {
+                let side = if both { Sides::Both } else { side };
+                if side != Sides::Opp {
+                    v += (1..g.p[p].n as usize).map(|s| own_hit(amount, s)).sum::<f32>();
+                }
+                if side == Sides::Own {
+                    // the Opp arm above counted the opponent's Bench: not hit
+                    v -= amount as f32 * (g.p[1 - p].n as f32 - 1.0) * 0.7;
+                }
+            }
+            Effect::Snipe { amount, side: Sides::Own, .. } => {
+                v -= amount as f32 * 0.8;
+                v += (1..g.p[p].n as usize).map(|s| own_hit(amount, s)).fold(f32::MIN, f32::max).max(-(amount as f32) * 0.4).min(0.0);
+            }
+            Effect::DamageEach { amount, side, coin, .. } => {
+                let a = amount as f32 * if coin { 0.5 } else { 1.0 };
+                if side != Sides::Own {
+                    v += a * 0.8 * g.p[1 - p].n as f32;
+                }
+                if side != Sides::Opp {
+                    v += (0..g.p[p].n as usize).map(|s| own_hit(amount, s)).sum::<f32>() * if coin { 0.5 } else { 1.0 };
+                }
+            }
+            Effect::PlaceCounters { n, targets, .. } if targets > 1 => v += (targets as f32 - 1.0) * n as f32 * 9.0,
+            Effect::CountersToHp { hp, wh } => {
+                let o = &g.p[1 - p];
+                let r = match wh {
+                    CtWhere::Active => 0..1.min(o.n as usize),
+                    CtWhere::EachBench => 1..o.n as usize,
+                };
+                v += r.map(|s| (g.hp(pool, 1 - p, s).saturating_sub(o.slots[s].damage).saturating_sub(hp)) as f32 * 0.8).sum::<f32>();
+            }
+            Effect::BoostNext { amount, .. } => v += amount as f32 * 0.5,
+            Effect::DefenderWeakness { .. } => v += 10.0,
+            Effect::SelfVulnerableNext { amount } => v -= amount as f32 * 0.4,
+            _ => {}
+        }
+    }
+    v
+}
+
+/// [R5 P2] hints for the P2 decisions: an own-Bench snipe (my Benched Pokémon that loses least), the
+/// re-flip YesNo (re-flip when the coins failed the attack or added nothing).
+fn hint_choice_p2(pool: &Pool, g: &Game, legal: &[Action]) -> Option<Action> {
+    let Phase::Choose(q) = g.phase else { return None };
+    let q = q as usize;
+    match (g.choice_effect(pool), g.choice.kind) {
+        (Some(&Effect::Snipe { amount, side: Sides::Own, .. }), ChoiceKind::PickSlot) => (1..g.p[q].n as usize)
+            .filter(|&s| legal.contains(&own_code(s)))
+            .max_by_key(|&s| {
+                let sl = &g.p[q].slots[s];
+                let left = g.hp(pool, q, s).saturating_sub(sl.damage) as i32;
+                let d = pool.card(sl.top());
+                (if left > amount as i32 { 10_000 } else { 0 }) + left - d.prizes as i32 * 100 - sl.etotal as i32 * 20
+            })
+            .map(own_code),
+        (Some(&Effect::StatusChoose { options }), ChoiceKind::PickOpt) => {
+            // Paralysis if offered, else the first option
+            let k = if options & PARA != 0 { (options & (PARA - 1)).count_ones() } else { 0 };
+            Some(Action::PickOpt(k as u8))
+        }
+        (Some(Effect::ToolReflip { .. }), ChoiceKind::YesNo) => {
+            let base = pool.card(g.atk.card).attacks.get(g.atk.atk as usize).map_or(0, |a| a.damage as i32);
+            let again = g.atk.flags & af::FAIL != 0 || g.atk.dmg <= base;
+            Some(Action::PickOpt(again as u8))
+        }
+        _ => None,
+    }
 }
 
 /// The largest X the X-producing effects of an attack can reach right now (PerX estimates).
@@ -951,6 +1043,9 @@ fn own_code(s: usize) -> Action {
 pub fn hint_choice(pool: &Pool, g: &Game, legal: &[Action]) -> Option<Action> {
     // ---- R5 P1 ----
     // ---- R5 P2 ----
+    if let Some(a) = hint_choice_p2(pool, g, legal) {
+        return Some(a);
+    }
     // ---- R5 P3 ----
     // ---- R5 P4 ----
     // ---- R5 P5 ----
@@ -1076,7 +1171,10 @@ pub fn hint_choice(pool: &Pool, g: &Game, legal: &[Action]) -> Option<Action> {
                         let pl = &g.p[q];
                         (0..pl.n as usize).filter(|&s| legal.contains(&own_code(s))).max_by_key(|&s| pl.slots[s].etotal as i32 - if s == 0 { 2 } else { 0 }).map(own_code)
                     }
-                    (&Effect::PlaceCounters { n, r#where }, 1) => hint_best_target(pool, g, o, n as u16 * 10, r#where, false).map(opp_code),
+                    (&Effect::PlaceCounters { n, r#where, per_x, .. }, 1) => {
+                        let n = if per_x { n as u16 * g.x as u16 } else { n as u16 };
+                        hint_best_legal(pool, g, o, n * 10, legal).or_else(|| hint_best_target(pool, g, o, n * 10, r#where, false)).map(opp_code)
+                    }
                     (&Effect::DistributeCounters { r#where, .. }, 1) => hint_distribute(pool, g, o, ch.left, r#where).map(|(s, _)| opp_code(s)),
                     (Effect::MoveCounters { .. }, 1) => (0..g.p[q].n as usize).filter(|&s| g.p[q].slots[s].damage >= 10).max_by_key(|&s| g.p[q].slots[s].damage).map(own_code),
                     (&Effect::MoveCounters { n }, 2) => {

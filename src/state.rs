@@ -149,10 +149,28 @@ pub struct Slot {
     // ---- round 5: each package adds its Slot fields below its anchor (and in `Slot::EMPTY`) ----
     // ---- R5 P1 ----
     // ---- R5 P2 ----
+    /// [P2, F36] during turn `dm_boost_turn` its attacks do `dm_boost_amt` × 10 more damage to the opponent's
+    /// Active (`dm_boost_atk`: attack index, `BOOST_ANY` / `BOOST_KEEP` = every attack; KEEP: not an effect of
+    /// an attack, stays on the Bench)
+    pub dm_boost_turn: u16,
+    pub dm_boost_amt: u8,
+    pub dm_boost_atk: u8,
+    /// [P2, F36] its Weakness is `dm_weak` (an EType) through turn `dm_weak_turn`
+    pub dm_weak_turn: u16,
+    pub dm_weak: u8,
+    /// [P2, F37] damage taken from attacks (/ 10, saturating) during turn `dm_taken_turn`
+    pub dm_taken_turn: u16,
+    pub dm_taken: u8,
+    /// [P2, F36] `reduce_amt` applies only to attackers matching this filter (`FRef.0`; u16::MAX = all)
+    pub dm_reduce_vs: u16,
     // ---- R5 P3 ----
     // ---- R5 P4 ----
     // ---- R5 P5 ----
 }
+
+/// [P2] `Slot.dm_boost_atk`: every attack (an attack's boost) / every attack, kept on the Bench (an Ability's)
+pub const BOOST_ANY: u8 = 0xFF;
+pub const BOOST_KEEP: u8 = 0xFE;
 
 /// Slot.shield_flags bits
 pub mod sh {
@@ -205,6 +223,14 @@ impl Slot {
         vuln_amt: 0,
         // ---- R5 P1 ----
         // ---- R5 P2 ----
+        dm_boost_turn: 0,
+        dm_boost_amt: 0,
+        dm_boost_atk: 0,
+        dm_weak_turn: 0,
+        dm_weak: 0,
+        dm_taken_turn: 0,
+        dm_taken: 0,
+        dm_reduce_vs: u16::MAX,
         // ---- R5 P3 ----
         // ---- R5 P4 ----
         // ---- R5 P5 ----
@@ -246,6 +272,10 @@ impl Slot {
         self.vuln_turn = 0;
         // ---- R5 P1 ----
         // ---- R5 P2 ----
+        if self.dm_boost_atk != BOOST_KEEP {
+            self.dm_boost_turn = 0;
+        }
+        self.dm_weak_turn = 0;
         // ---- R5 P3 ----
         // ---- R5 P4 ----
         // ---- R5 P5 ----
@@ -347,6 +377,15 @@ pub struct Player {
     pub prize_mark: u8,
     pub prize_last: u8,
     // ---- R5 P2 ----
+    /// [P2, F38] counters each Checkup while Poisoned (0 = the normal 1); a new Poisoning replaces it
+    pub poison_n: u8,
+    /// [P2, F53] turn a once-per-turn ToolReflip was used
+    pub reflip_turn: u16,
+    /// [P2, F36] team shield (C.O.D.E.: Protect) during turn `team_shield_turn`: the Shield at `team_shield_ref`,
+    /// set by the Pokémon `team_shield_uid`
+    pub team_shield_turn: u16,
+    pub team_shield_ref: EffRef,
+    pub team_shield_uid: u8,
     // ---- R5 P3 ----
     // ---- R5 P4 ----
     // ---- R5 P5 ----
@@ -424,6 +463,11 @@ impl Player {
             prize_mark: 6,
             prize_last: 0,
             // ---- R5 P2 ----
+            poison_n: 0,
+            reflip_turn: 0,
+            team_shield_turn: 0,
+            team_shield_ref: EffRef::NONE,
+            team_shield_uid: 0,
             // ---- R5 P3 ----
             // ---- R5 P4 ----
             // ---- R5 P5 ----
@@ -638,6 +682,17 @@ pub struct AttackCtx {
     // ---- round 5: each package adds its AttackCtx fields below its anchor (and in `AttackCtx::NONE`) ----
     // ---- R5 P1 ----
     // ---- R5 P2 ----
+    /// [P2, F37] final damage (/ 10, saturating) done to each `pend` record's Pokémon
+    pub pend_amt: [u8; MAX_PEND],
+    /// [P2, F37] damage done to the opponent's Active by this attack (HealSelf from_damage)
+    pub dealt_active: u16,
+    /// [P2, F37] a hit of this attack left its target at damage >= HP (KoByThisAttack)
+    pub ko_hit: bool,
+    /// [P2, F37] the last DamageAttacker placed counters (DiscardSource)
+    pub x_placed: bool,
+    /// [P2, F53] coins flipped in pass 0; a pass-0 effect other than a scaler ran (no re-flip then)
+    pub flips: u8,
+    pub no_reflip: bool,
     // ---- R5 P3 ----
     // ---- R5 P4 ----
     // ---- R5 P5 ----
@@ -663,6 +718,12 @@ impl AttackCtx {
         psrc: 0,
         // ---- R5 P1 ----
         // ---- R5 P2 ----
+        pend_amt: [0; MAX_PEND],
+        dealt_active: 0,
+        ko_hit: false,
+        x_placed: false,
+        flips: 0,
+        no_reflip: false,
         // ---- R5 P3 ----
         // ---- R5 P4 ----
         // ---- R5 P5 ----

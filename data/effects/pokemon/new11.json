@@ -100,8 +100,15 @@
  "me5-64": {
   "attacks": {
    "Metal Block": {
-    "effects": [],
-    "approx": "needs-R5: ReduceDamageNext limited to attacks from Evolution Pokémon; the 100 reduction is left out (weaker)"
+    "effects": [
+     {
+      "op": "ReduceDamageNext",
+      "amount": 100,
+      "attacker": {
+       "evolution": true
+      }
+     }
+    ]
    }
   }
  },
@@ -836,9 +843,26 @@
  "sv7-61": {
   "attacks": {
    "Everyone Explode Now": {
-    "effects": [],
-    "damage": 0,
-    "approx": "needs-R5: 30 damage to each of my own Drifloon and Drifblim (incl. Benched) can't be expressed, so the 50× damage is left out too (does nothing)"
+    "effects": [
+     {
+      "op": "PerInPlay",
+      "per": 50,
+      "filter": {
+       "name_has": "Drif"
+      },
+      "side": "Me"
+     },
+     {
+      "op": "DamageEach",
+      "amount": 30,
+      "side": "Own",
+      "where": "Any",
+      "filter": {
+       "name_has": "Drif"
+      }
+     }
+    ],
+    "damage": 0
    }
   }
  },
