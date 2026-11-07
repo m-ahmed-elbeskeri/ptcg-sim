@@ -1458,8 +1458,11 @@
  "zsv10pt5-44": {
   "ability": {
    "trigger": "Passive",
-   "effects": [],
-   "approx": "not encoded: attacking during the first turn when going first is an engine rule change; weaker"
+   "effects": [
+    {
+     "op": "PassiveFirstTurnAttack"
+    }
+   ]
   },
   "attacks": {
    "Echoed Voice": {
@@ -1658,9 +1661,14 @@
  },
  "me2-36": {
   "ability": {
-   "trigger": "Passive",
-   "effects": [],
-   "approx": "not encoded: needs a trigger when the opponent's Active moves to the Bench (new Active is Confused); weaker"
+   "trigger": "OppActiveToBench",
+   "active_only": true,
+   "effects": [
+    {
+     "op": "EventStatus",
+     "status": "Confused"
+    }
+   ]
   },
   "attacks": {
    "Hexa-Magic": {
@@ -1819,8 +1827,12 @@
  "sv6-91": {
   "attacks": {
    "Sand Attack": {
-    "effects": [],
-    "approx": "'the Defending Pokemon's attack needs heads next turn' not expressible; left out (weaker)"
+    "effects": [
+     {
+      "op": "DefenderLock",
+      "smokescreen": true
+     }
+    ]
    }
   }
  },
@@ -1847,9 +1859,11 @@
       "cond": {
        "c": "WentFirst"
       }
+     },
+     {
+      "op": "OppSupporterLock"
      }
-    ],
-    "approx": "the opponent's Supporter lock for their next turn is not expressible (only OppItemLock exists); left out (weaker)"
+    ]
    },
    "Crunch": {
     "effects": [
@@ -2488,9 +2502,22 @@
  },
  "me1-38": {
   "ability": {
-   "trigger": "Passive",
-   "effects": [],
-   "approx": "not encoded: needs a trigger when this Pokemon moves from the Active Spot to the Bench; weaker"
+   "trigger": "OnToBench",
+   "optional": true,
+   "effects": [
+    {
+     "op": "Attach",
+     "from": "Hand",
+     "n": 2,
+     "filter": {
+      "kind": "BasicEnergy",
+      "type": "Water"
+     },
+     "to": {
+      "where": "Self"
+     }
+    }
+   ]
   },
   "attacks": {
    "Aqua Launcher": {

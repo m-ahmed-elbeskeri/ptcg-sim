@@ -1610,8 +1610,12 @@
  "me1-51": {
   "attacks": {
    "Electrified Incisors": {
-    "effects": [],
-    "approx": "'whenever they attach Energy to the Defending Pokémon, 8 counters' trigger not in the language; left out"
+    "effects": [
+     {
+      "op": "DefenderTrap",
+      "counters": 8
+     }
+    ]
    }
   }
  },
@@ -1784,6 +1788,9 @@
    "Thunder-Clad": {
     "effects": [
      {
+      "op": "FirstTurnAttack"
+     },
+     {
       "op": "Attach",
       "from": "Deck",
       "n": 1,
@@ -1794,8 +1801,7 @@
        "where": "Self"
       }
      }
-    ],
-    "approx": "'can use this attack during your first turn if you go first' not supported (attacks are never allowed on the first turn); the rest is exact"
+    ]
    },
    "Power Rush": {
     "effects": [
@@ -1909,11 +1915,13 @@
    "Fast Flight": {
     "effects": [
      {
+      "op": "FirstTurnAttack"
+     },
+     {
       "op": "DiscardHandDraw",
       "n": 5
      }
-    ],
-    "approx": "'can use this attack during your first turn if you go first' not supported (attacks are never allowed on the first turn); the rest is exact"
+    ]
    },
    "Thunder Blast": {
     "effects": [
@@ -3006,9 +3014,14 @@
  },
  "sv9-107": {
   "ability": {
-   "trigger": "Passive",
-   "effects": [],
-   "approx": "trigger 'when you attach Energy from hand, heal 90 from that Pokémon' not in the language; left out"
+   "trigger": "OwnAttachFromHand",
+   "active_only": true,
+   "effects": [
+    {
+     "op": "EventHeal",
+     "amount": 90
+    }
+   ]
   },
   "attacks": {
    "Spike Draw": {

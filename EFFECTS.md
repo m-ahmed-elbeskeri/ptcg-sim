@@ -624,6 +624,95 @@ deck (Grimsley's Move). `rest: "Keep"` / `"Top"` are F49 (P4).
 
 ### P3: turn structure, triggers, locks
 
+**Retreat modifiers (F44).** `retreat_cost_of` order: printed → Stadium `StadiumRetreat.set` → increases (Tool
+`ToolRetreatBoth`, Drum Beating debuff, `PassiveRetreat` delta > 0) → reductions (`ToolRetreat.n`,
+`PassiveRetreat` delta < 0) → "set" effects last (`ToolRetreat.set`, `PassiveRetreat.set`: "has no Retreat
+Cost" wins over additions).
+- passive `PassiveRetreat{delta | set, side: Me|Opp, where: Active|Bench|Any, filter, self_only, bench_only}`:
+  the Pokémon of `side` (Me = the holder's owner) matching `filter`; `self_only`: only the holder itself;
+  `bench_only`: only while the holder is on the Bench. The holder's `Require`s apply.
+  ```json
+  {"op": "RequireNot", "cond": {"c": "SelfEnergyGe", "n": 1}}, {"op": "PassiveRetreat", "set": 0, "self_only": true}   // Charmander Agile
+  {"op": "PassiveRetreat", "delta": -2, "where": "Active", "bench_only": true}                                     // Toedscruel
+  {"op": "PassiveRetreat", "delta": 1, "side": "Opp", "where": "Active", "filter": {"evolution": true}}            // Ariados Big Net
+  ```
+- passive `PassiveRetreatCoin` (Slimy Sliding): when the opponent's Active retreats they flip once (however many
+  copies); tails, nothing is discarded, no switch, and the retreat for the turn is used.
+- Tool / Energy `ToolRetreat{n, set, cond}`: `set` applies last; `cond` is evaluated with self = the holder.
+  `[{"op":"ToolRetreat","n":1},{"op":"ToolRetreat","set":0,"cond":{"c":"SelfHpLeftLe","n":30}}]` (Rescue Board);
+  Magnetic Metal Energy = `holder: {"type": "Metal"}`, `effects: [{"op": "ToolRetreat", "set": 0}]`.
+
+**Locks (F42).** "Next turn" = the opponent's next turn (turn + 1) or my next turn (turn + 2).
+- `OppSupporterLock` (attack / Trainer): the opponent can't play Supporters from hand next turn (Scream Tail ex).
+- `SelfNoRetreatNext` (attack): during my next turn the attacker can't retreat (Slakoth, Skarmory). Ends if it
+  leaves the Active Spot.
+- `AttackLockNext{side: Me|Opp, filter}`: during that player's next turn their Active can't attack if it matches
+  `filter` (read live, so it covers Pokémon that come into play; Electivire `side: Me`, Walrein `side: Opp,
+  filter {energy_le: 2}`). Not an effect on one Pokémon: effect prevention doesn't stop it.
+- `RetreatLockNext{side, filter}`: the same for retreating (Roxie's Performance, filter `{status: ["Poisoned"]}`).
+- `LockThisAttackNext{until_leaves_active: true}`: the attacker can't use this attack again until it leaves the
+  Active Spot (Gouging Fire ex); without the field: during my next turn (as before).
+- `DefenderLock{attack, smokescreen, smokescreen_coins, attach_from_hand, end_turn_on_attach}` (attack; the
+  Defending Pokémon during the opponent's next turn; prevented by effect prevention; ends when it moves to the
+  Bench or evolves): `attack`: it can't attack; `smokescreen`: when it attacks its owner flips
+  `smokescreen_coins` (default 1) coins, any tails = the attack doesn't happen (it counts as used; Confusion is
+  flipped first); `attach_from_hand`: no Energy card from hand onto it (the Attach action and effects);
+  `end_turn_on_attach`: attaching an Energy card from hand to it ends its owner's turn (Daydream).
+  Blocking Stomp = `SkipUnless OppActiveStage 0` first.
+- `DefenderTrap{counters}` (Electrified Incisors): during the opponent's next turn, each Energy card they attach
+  from hand to the Defending Pokémon puts `counters` damage counters on it (through the trigger queue).
+- passive `PassiveNoHeal{where: "OppActive"}` (Yveltal Life-Locked): the opponent's Active can't be healed by
+  anything (not an effect of an attack: prevention doesn't apply).
+- stadium `KeepConfusion` (Dizzying Valley): Confusion stays when the Active evolves or devolves.
+- Trainer coin locks are R4's `OppTrainerCoinNext` (Quaking Fist).
+
+**Delayed effects (F42).** `{"op":"Delayed","when":W,"n":N,"on":"Defending"|"Player"}`: the next `N` effects —
+which must be the rest of the list (load error otherwise) — don't run now; they run for the same player at `W`:
+`EndOfOppTurn` (end of the opponent's next turn, before Tool `end_turn` lists), `EndOfThisTurn`, `MyNextTurn`
+(start of my next turn, after the draw). `on: Defending` (default): only if the Defending Pokémon is still the
+opponent's Active and hasn't left the Active Spot or evolved since (nothing is recorded if the effect is
+prevented on it at attack time). The effects are still effects of the attack when they run (a Pokémon protected
+then isn't affected). Allowed in attacks and Trainer lists; at most 3 pending per player.
+```json
+{"op": "DiscardEnergy", "who": "Self", "all": true}, {"op": "Delayed", "when": "EndOfOppTurn", "n": 1}, {"op": "KnockOut"}   // Pinsir Slow Crunch
+{"op": "Delayed", "when": "EndOfOppTurn", "n": 1}, {"op": "PlaceCounters", "n": 9, "where": "Active"}                    // Glaceon
+```
+
+**Event triggers (F43).** New ability triggers; the abilities are queued when the event happens and resolve
+after the effect that caused it (FIFO, the turn player's first), re-checking that both Pokémon are still in
+play and the ability works. `optional: true` → the owner gets a YesNo. `"active_only": true` → only while the
+ability's Pokémon is the Active.
+| trigger | fires when | event Pokémon |
+|---|---|---|
+| `OppAttachFromHand` | the opponent attaches an Energy card from hand to 1 of their Pokémon (Attach action, effects attaching from hand) | that Pokémon |
+| `OwnAttachFromHand` | I attach an Energy card from hand | that Pokémon |
+| `OppEvolveFromHand` | the opponent plays a Pokémon from hand to evolve (the Evolve action) | the evolved Pokémon |
+| `OppActiveToBench` | during the opponent's turn their Active moves to the Bench | the Pokémon that moved |
+| `AllyMovedUp` | during my turn my Pokémon matching the ability's `"watch"` filter moves to the Active Spot (once per turn) | the new Active |
+
+Trigger effects: `EventCounters{n}` (on the event Pokémon; ability-effect prevention applies), `EventHeal{amount}`,
+`EventStatus{status}` (on the event side's Active: "their new Active Pokémon"). R4's `OnToBench` / `OnToActive`
+cover "this Pokémon moves to the Bench / Active Spot during my turn" (Clawitzer, Palafin, Yanmega ex).
+```json
+"ability": {"trigger": "OppAttachFromHand", "effects": [{"op": "EventCounters", "n": 2}]}                                  // Gengar ex
+"ability": {"trigger": "OppActiveToBench", "active_only": true, "effects": [{"op": "EventStatus", "status": "Confused"}]}  // Mismagius ex
+"ability": {"trigger": "AllyMovedUp", "watch": {"name": "Mega Latias ex"}, "optional": true, "effects": [{"op": "MoveEnergy", "from": "OwnBench", "to": "OwnActive", "n": 99, "upto": true}]}
+```
+
+**Attack legality (F47).**
+- R4 attack marker `FirstTurnAttack`: usable during the first turn of the player going first (Raikou ex, Tapu Koko).
+- passive `PassiveFirstTurnAttack` (Meloetta ex): every attack of this Pokémon is usable during that first turn.
+- ability marker `SetupActiveAnyStage` (Cinderace Explosiveness): during setup the card may be put face down in
+  the Active Spot (any stage, only as the Active). A Basic is still needed to avoid a mulligan.
+- Tool attacks: a Tool card with `"attacks": [{"name", "cost", "damage", "effects"}]` and `"user": filter`: the
+  Active holding it can use them (normal attack rules; the damage type is the attacker's).
+  `Action::Attack(ATK_TOOL | j)` = attack j of the Active's Tool (`ATK_TOOL = 0x78`).
+  ```json
+  "Core Memory": {"user": {"name": "Mega Zygarde ex"}, "effects": [], "attacks": [{"name": "Geobuster", "cost": ["Fighting","Fighting","Fighting","Fighting"], "damage": 350, "effects": [{"op": "DiscardEnergy", "who": "Self", "all": true}]}]}
+  ```
+- Stadium field `"stadium_after": "Prism Tower"` (Ange Floette): it may be played during the same turn as that
+  Stadium (only on top of it; its other rules are `Require`s).
+
 ### P4: removal, Prizes, hands, zones, hidden info
 
 ### P5: attached cards, Trainers, fossils, small ops

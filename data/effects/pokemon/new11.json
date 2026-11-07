@@ -529,8 +529,15 @@
  "sv10-141": {
   "attacks": {
    "Roost": {
-    "effects": [],
-    "approx": "needs-R5: drawback 'during your next turn this Pokémon can't retreat' not expressible, so the heal is left out too (does nothing)"
+    "effects": [
+     {
+      "op": "HealSelf",
+      "amount": 50
+     },
+     {
+      "op": "SelfNoRetreatNext"
+     }
+    ]
    }
   }
  },
@@ -870,8 +877,12 @@
  "sv6pt5-17": {
   "attacks": {
    "Daydream": {
-    "effects": [],
-    "approx": "needs-R5: 'if the opponent attaches an Energy from hand to the Defending Pokémon, their turn ends' not expressible; left out (weaker)"
+    "effects": [
+     {
+      "op": "DefenderLock",
+      "end_turn_on_attach": true
+     }
+    ]
    }
   }
  },
@@ -1484,8 +1495,12 @@
  "sv6-92": {
   "attacks": {
    "Sand Attack": {
-    "effects": [],
-    "approx": "needs-R5: 'Defending Pokémon must flip to attack, tails the attack doesn't happen' next turn; left out, only the 60 damage (weaker)"
+    "effects": [
+     {
+      "op": "DefenderLock",
+      "smokescreen": true
+     }
+    ]
    }
   }
  },

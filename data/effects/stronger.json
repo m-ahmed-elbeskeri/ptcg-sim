@@ -1,6 +1,5 @@
 {
  "_doc": "Encodings STRONGER than the printed card. The deck builder never adds these on its own. Keep this empty: fix the encoding instead (every entry that was here has been fixed).",
- "sv5-38": "Gouging Fire ex: Blaze Blitz is locked only next turn, printed: until it leaves the Active Spot (Round 5)",
  "sv8-28": "Centiskorch: Billowing Heat Wave misses its 30 to each of your own Benched Pokémon (Round 5)",
  "sv9-69": "Mimikyu ex: Mischievous Hands done as damage, not counters, so my damage boosts apply (Round 5)"
 }

@@ -879,9 +879,12 @@
  "sv7-47": {
   "attacks": {
    "Unleash Lightning": {
-    "effects": [],
-    "damage": 0,
-    "approx": "needs-R5: 'during your next turn, your Pokémon can't attack' (team-wide lock); CantAttackNext alone would be stronger than printed, so the attack does nothing"
+    "effects": [
+     {
+      "op": "AttackLockNext",
+      "side": "Me"
+     }
+    ]
    }
   }
  },

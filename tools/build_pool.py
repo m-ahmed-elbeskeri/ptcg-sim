@@ -45,6 +45,10 @@ ATTACK_KEYS = ("free_if",)
 # ---- R5 P1 ----
 # ---- R5 P2 ----
 # ---- R5 P3 ----
+# Tool attacks (F47: "attacks" with name / cost / damage / effects, "user" filter), Ange Floette's "stadium_after"
+ENGINE_KEYS |= {"attacks", "user", "stadium_after"}
+# event-trigger abilities (F43): the Pokémon whose move fires AllyMovedUp
+ABILITY_KEYS = ABILITY_KEYS + ("watch",)
 # ---- R5 P4 ----
 # ---- R5 P5 ----
 # override keys that are notes for the build, not engine fields

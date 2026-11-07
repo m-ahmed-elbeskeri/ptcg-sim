@@ -139,7 +139,7 @@ pub fn tool_mods(pool: &Pool, s: &Slot) -> (u16, u8) {
             for e in &pool.card(c).effects {
                 match *e {
                     Effect::ToolHp { amount } => hp += amount,
-                    Effect::ToolRetreat { n } => ret += n,
+                    Effect::ToolRetreat { n, .. } => ret += n,
                     _ => {}
                 }
             }
@@ -329,6 +329,10 @@ impl Game {
             // ---- R5 P1 ----
             // ---- R5 P2 ----
             // ---- R5 P3 ----
+            trigq: [TrigRec::NONE; MAX_TRIG],
+            n_trig: 0,
+            ev_side: 0,
+            ev_slot: 0,
             // ---- R5 P4 ----
             // ---- R5 P5 ----
             attack_only: false,
@@ -630,13 +634,70 @@ impl Game {
     }
 
     pub fn retreat_cost(&self, pool: &Pool, q: usize, s: &Slot) -> u8 {
-        let mut r = pool.card(s.top()).retreat;
+        let (minus, set) = self.tool_retreat(pool, q, s);
+        let r = pool.card(s.top()).retreat.saturating_sub(minus);
+        set.map_or(r, |v| r.min(v))
+    }
+
+    /// [R5 P3] The Tool / Energy Retreat modifiers of q's Pokémon `s` (F44): (reduction, "set" value). A
+    /// `cond` is evaluated with self = the holder.
+    fn tool_retreat(&self, pool: &Pool, q: usize, s: &Slot) -> (u8, Option<u8>) {
+        let mut minus = 0u8;
+        let mut set: Option<u8> = None;
         for e in self.attached_effects(pool, q, s) {
-            if let Effect::ToolRetreat { n } = *e {
-                r = r.saturating_sub(n);
+            if let Effect::ToolRetreat { n, set: v, ref cond } = *e {
+                if let Some(c) = cond {
+                    match self.slot_of(q, s) {
+                        Some(i) if self.cond(pool, q, i, c) => {}
+                        _ => continue,
+                    }
+                }
+                minus = minus.saturating_add(n);
+                if let Some(v) = v {
+                    set = Some(set.map_or(v, |x| x.min(v)));
+                }
             }
         }
-        r
+        (minus, set)
+    }
+
+    /// [R5 P3] PassiveRetreat abilities in play that apply to q's Pokémon `s` (F44): (increase, reduction, "set").
+    fn passive_retreat(&self, pool: &Pool, q: usize, s: &Slot) -> (u8, u8, Option<u8>) {
+        let (mut plus, mut minus, mut set) = (0u8, 0u8, None::<u8>);
+        let Some(si) = self.slot_of(q, s) else { return (0, 0, None) };
+        let active = si == 0 && !self.p[q].need_active;
+        for r in 0..2 {
+            let pl = &self.p[r];
+            for h in 0..pl.n as usize {
+                let Some(ab) = &pool.card(pl.slots[h].top()).ability else { continue };
+                if !ab.has_trigger(Trigger::Passive) || !ab.effects.iter().any(|e| matches!(e, Effect::PassiveRetreat { .. })) || self.passive_on(pool, r, h).is_none() {
+                    continue;
+                }
+                let holder_bench = h > 0 || pl.need_active;
+                for e in &ab.effects {
+                    if let Effect::PassiveRetreat { set: v, delta, side, wh, filter, self_only, bench_only } = *e {
+                        let tq = if side == Side::Me { r } else { 1 - r };
+                        if tq != q
+                            || (self_only && !(r == q && h == si))
+                            || (bench_only && !holder_bench)
+                            || (wh == Where::Active && !active)
+                            || (wh == Where::Bench && active)
+                            || !self.pmatch_r(pool, filter, q, si)
+                        {
+                            continue;
+                        }
+                        if let Some(v) = v {
+                            set = Some(set.map_or(v, |x| x.min(v)));
+                        } else if delta > 0 {
+                            plus = plus.saturating_add(delta as u8);
+                        } else {
+                            minus = minus.saturating_add(delta.unsigned_abs());
+                        }
+                    }
+                }
+            }
+        }
+        (plus, minus, set)
     }
 
     /// All `Require` conditions hold and no `RequireNot` condition does.
@@ -671,40 +732,47 @@ impl Game {
         if d.stage == 0 && self.has_passive(pool, q, |e| matches!(e, Effect::PassiveNoRetreatBasic)) {
             base = 0;
         }
-        if !pool.feat.retreat_mod {
+        if !pool.feat.retreat_mod && !pool.feat.retreat2 {
             if base == 0 {
                 return 0;
             }
             return self.retreat_cost(pool, q, s);
         }
-        for e in self.stadium_effects(pool) {
-            if let Effect::StadiumRetreat { set, filter } = *e {
-                if self.pmatch_r_sl(pool, filter, q, s) {
-                    base = base.min(set);
-                }
-            }
-        }
+        // F44 order: printed -> Stadium "set" -> increases -> reductions -> "set" effects last
         let mut plus = 0u8;
-        for r in 0..2 {
-            let pl = &self.p[r];
-            if pl.n > 0 && !pl.need_active {
-                for e in self.attached_effects(pool, r, &pl.slots[0]) {
-                    if let Effect::ToolRetreatBoth { delta } = *e {
-                        plus += delta;
+        if pool.feat.retreat_mod {
+            for e in self.stadium_effects(pool) {
+                if let Effect::StadiumRetreat { set, filter } = *e {
+                    if self.pmatch_r_sl(pool, filter, q, s) {
+                        base = base.min(set);
                     }
                 }
             }
-        }
-        if s.cost_up_turn == self.turn && self.turn > 0 {
-            plus += s.cost_up_ret;
-        }
-        let mut r = base + plus;
-        for e in self.attached_effects(pool, q, s) {
-            if let Effect::ToolRetreat { n } = *e {
-                r = r.saturating_sub(n);
+            for r in 0..2 {
+                let pl = &self.p[r];
+                if pl.n > 0 && !pl.need_active {
+                    for e in self.attached_effects(pool, r, &pl.slots[0]) {
+                        if let Effect::ToolRetreatBoth { delta } = *e {
+                            plus += delta;
+                        }
+                    }
+                }
+            }
+            if s.cost_up_turn == self.turn && self.turn > 0 {
+                plus += s.cost_up_ret;
             }
         }
-        r
+        let (mut minus, mut set) = self.tool_retreat(pool, q, s);
+        if pool.feat.retreat2 {
+            let (pp, mm, ss) = self.passive_retreat(pool, q, s);
+            plus = plus.saturating_add(pp);
+            minus = minus.saturating_add(mm);
+            if let Some(v) = ss {
+                set = Some(set.map_or(v, |x| x.min(v)));
+            }
+        }
+        let r = base.saturating_add(plus).saturating_sub(minus);
+        set.map_or(r, |v| r.min(v))
     }
 
     /// Benched Pokémon that attack damage can't touch (Tera; damage-preventing bench shields such as
@@ -1480,8 +1548,12 @@ impl Game {
     }
 
     /// Heal q's slot s; a heal of at least 10 marks it "healed this turn".
-    fn heal(&mut self, q: usize, s: usize, amount: u16) {
+    fn heal(&mut self, pool: &Pool, q: usize, s: usize, amount: u16) {
         // ---- R5 P3 ----
+        // "Your opponent's Active Pokémon can't be healed" (PassiveNoHeal, F42)
+        if pool.feat.locks2 && s == 0 && !self.p[q].need_active && self.has_passive(pool, 1 - q, |e| matches!(e, Effect::PassiveNoHeal { .. })) {
+            return;
+        }
         // ---- R5 P5 ----
         let turn = self.turn;
         let sl = &mut self.p[q].slots[s];
@@ -1494,6 +1566,8 @@ impl Game {
 
     fn evolve_slot(&mut self, pool: &Pool, q: usize, s: usize, c: u16) {
         let turn = self.turn;
+        // [R5 P3] Dizzying Valley: Confusion stays when it evolves
+        let keep = if pool.feat.locks2 && self.keep_confusion(pool) { self.p[q].status & CONF } else { 0 };
         let pl = &mut self.p[q];
         let sl = &mut pl.slots[s];
         if (sl.depth as usize) < 3 {
@@ -1505,9 +1579,15 @@ impl Game {
         sl.entered = turn;
         sl.clear_attack_effects();
         if s == 0 {
-            pl.status = 0;
+            pl.status = keep;
         }
         self.recount(pool, q, s);
+    }
+
+    /// [R5 P3] A KeepConfusion Stadium is in play (Dizzying Valley).
+    #[inline]
+    fn keep_confusion(&self, pool: &Pool) -> bool {
+        self.stadium_effects(pool).iter().any(|e| matches!(e, Effect::KeepConfusion))
     }
 
 
@@ -1647,6 +1727,14 @@ impl Game {
                 let pl = &self.p[q as usize];
                 let mut seen = Seen::new();
                 for (h, &c) in pl.hand.as_slice().iter().enumerate() {
+                    // [R5 P3] "you may put it face down in the Active Spot" (Cinderace Explosiveness, F47): any stage,
+                    // Active only; the mulligan rule is unchanged
+                    if pool.feat.locks2 && pl.n == 0 && !pool.is_basic(c) && pool.card(c).ability.as_ref().map_or(false, |a| a.effects.iter().any(|e| matches!(e, Effect::SetupActiveAnyStage))) {
+                        if seen.insert(c) {
+                            out.push(Action::SetupActive(h as u8));
+                        }
+                        continue;
+                    }
                     if pool.is_basic(c) && seen.insert(c) {
                         if pl.n == 0 {
                             out.push(Action::SetupActive(h as u8));
@@ -1863,6 +1951,10 @@ impl Game {
         // "This card can only be attached to …" (F21)
         let c = self.choice.pending;
         if c != NONE && pool.card(c).attach_only.as_ref().map_or(false, |f| !self.pmatch(pool, f, q, s)) {
+            return false;
+        }
+        // [R5 P3] DefenderLock{attach_from_hand} (F42)
+        if pool.feat.locks2 && c != NONE && self.choice.zone == Src::Hand && self.hand_attach_locked(pool, q, s, c) {
             return false;
         }
         match Game::eff_at(pool, self.choice.eff) {
@@ -2232,6 +2324,18 @@ impl Game {
                 }
                 Kind::Energy => {
                     // ---- R5 P3 ---- (attach locks)
+                    if pool.feat.locks2 {
+                        // DefenderLock{attach_from_hand} (F42): no Energy from hand onto the locked Pokémon
+                        if !pl.attached {
+                            for s in 0..n {
+                                let sl = &pl.slots[s];
+                                if (sl.lk_turn != turn || sl.lk_bits & lk::NO_ATTACH == 0) && d.attach_only.as_ref().map_or(true, |f| self.pmatch(pool, f, p, s)) {
+                                    out.push(Action::Attach(h, s as u8));
+                                }
+                            }
+                        }
+                        continue;
+                    }
                     if !pl.attached {
                         for s in 0..n {
                             // "This card can only be attached to …" (F21)
@@ -2246,6 +2350,23 @@ impl Game {
                         continue;
                     }
                     // ---- R5 P3 ---- (Supporter locks)
+                    if pool.feat.locks2 {
+                        // OppSupporterLock (F42)
+                        if d.kind == Kind::Supporter && pl.supporter_lock_turn == turn {
+                            continue;
+                        }
+                        // Ange Floette (F47): may follow a Prism Tower played this turn
+                        if d.kind == Kind::Stadium
+                            && pl.stadium_played
+                            && pl.stadium_lock_turn != turn
+                            && d.stadium_after.map_or(false, |nid| self.stadium != NONE && self.stadium_owner as usize == p && pool.card(self.stadium).name_id == nid)
+                        {
+                            if self.trainer_playable(pool, p, d) && self.requires_ok(pool, &d.effects, p, 0) {
+                                self.trainer_targets(pool, p, d, h, d.target, &d.effects, 0, out);
+                            }
+                            continue;
+                        }
+                    }
                     if !self.trainer_playable(pool, p, d) {
                         continue;
                     }
@@ -2315,6 +2436,11 @@ impl Game {
             }
         }
         // ---- R5 P3 ---- (retreat locks / modifiers)
+        if pool.feat.retreat2 && pl.ret_lock_turn == turn && n > 0 && !pl.need_active && self.retreat_locked(pool, p) {
+            self.legal_attacks(pool, out);
+            out.push(Action::EndTurn);
+            return;
+        }
         let a = &pl.slots[0];
         let can_move = pl.status & (ASLEEP | PARA) == 0;
         if !pl.retreated && n > 1 && can_move && a.no_retreat_turn != turn && a.etotal >= self.retreat_cost_of(pool, p, a) {
@@ -2350,16 +2476,27 @@ impl Game {
         let turn = self.turn;
         let a = &pl.slots[0];
         let can_move = pl.status & (ASLEEP | PARA) == 0;
-        if turn == 1 && can_move && self.may_attack(pool, p) {
+        if pool.feat.locks2 && can_move && self.attack_locked(pool, p) {
+            return;
+        }
+        // "If you go first, this Pokémon can use attacks during your first turn" (Meloetta ex, F47)
+        let all_first = turn == 1 && pool.feat.locks2 && self.passive_on(pool, p, 0).map_or(false, |ab| ab.effects.iter().any(|e| matches!(e, Effect::PassiveFirstTurnAttack)));
+        if turn == 1 && !all_first && can_move && self.may_attack(pool, p) {
             // "If you go first, you can use this attack during your first turn" (Exeggcute)
             for (i, atk) in pool.card(a.top()).attacks.iter().enumerate() {
                 if atk.effects.iter().any(|e| matches!(e, Effect::FirstTurnAttack)) && self.attack_missing(pool, p, 0, i) == 0 && self.requires_ok(pool, &atk.effects, p, 0) {
                     out.push(Action::Attack(i as u8));
                 }
             }
+            // Tool attacks with the first-turn marker
+            if pool.feat.tool_attacks {
+                self.tool_attacks(pool, p, true, out);
+            }
         }
-        if turn != 1 && can_move && a.no_attack_turn != turn && self.may_attack(pool, p) {
-            let lock = if a.atk_lock_turn == turn { a.atk_lock } else { 0 };
+        if (turn != 1 || all_first) && can_move && a.no_attack_turn != turn && self.may_attack(pool, p) {
+            let mut lock = if a.atk_lock_turn == turn { a.atk_lock } else { 0 };
+            // "can't use <attack> again until it leaves the Active Spot" (F42)
+            lock |= a.atk_lock_perm;
             for (i, atk) in pool.card(a.top()).attacks.iter().enumerate() {
                 if self.attack_missing(pool, p, 0, i) == 0 && lock & (1 << i.min(7)) == 0 && self.requires_ok(pool, &atk.effects, p, 0) {
                     out.push(Action::Attack(i as u8));
@@ -2398,7 +2535,270 @@ impl Game {
                     }
                 }
             }
+            // Tool attacks (F47): the attacks on the Active's Pokémon Tool
+            if pool.feat.tool_attacks {
+                self.tool_attacks(pool, p, false, out);
+            }
         }
+    }
+
+    /// [R5 P3] The attacks of p's Active's Tool it may use now (F47; `first_only`: only `FirstTurnAttack` ones).
+    fn tool_attacks(&self, pool: &Pool, p: usize, first_only: bool, out: &mut ActList) {
+        let a = &self.p[p].slots[0];
+        if a.tool == NONE || self.p[p].need_active || self.tools_off(pool) {
+            return;
+        }
+        let td = pool.card(a.tool);
+        if td.attacks.is_empty() || !td.tool_user.as_ref().map_or(true, |f| self.pmatch(pool, f, p, 0)) || !self.holder_at(pool, a.tool, p, 0) {
+            return;
+        }
+        for (j, atk) in td.attacks.iter().enumerate().take(8) {
+            if first_only && !atk.effects.iter().any(|e| matches!(e, Effect::FirstTurnAttack)) {
+                continue;
+            }
+            if self.attack_missing_of(pool, p, 0, a.tool, j) == 0 && self.requires_ok(pool, &atk.effects, p, 0) && !self.copy_locked(pool, p, a.tool, j) {
+                out.push(Action::Attack(ATK_TOOL | j as u8));
+            }
+        }
+    }
+
+    /// [R5 P3] Can't p's Active attack at all this turn (DefenderLock{attack}, AttackLockNext; F42)?
+    fn attack_locked(&self, pool: &Pool, p: usize) -> bool {
+        let pl = &self.p[p];
+        let turn = self.turn;
+        if pl.n == 0 || pl.need_active || turn == 0 {
+            return false;
+        }
+        let a = &pl.slots[0];
+        if a.lk_turn == turn && a.lk_bits & lk::ATTACK != 0 {
+            return true;
+        }
+        if pl.team_lock_turn == turn {
+            return match Game::eff_at(pool, pl.team_lock_ref) {
+                Some(&Effect::AttackLockNext { filter, .. }) => self.pmatch_r(pool, filter, p, 0),
+                _ => true,
+            };
+        }
+        false
+    }
+
+    /// [R5 P3] Can't p's Active retreat because of a RetreatLockNext (its filter read live; F42)?
+    fn retreat_locked(&self, pool: &Pool, p: usize) -> bool {
+        let pl = &self.p[p];
+        if pl.ret_lock_turn != self.turn || self.turn == 0 || pl.n == 0 || pl.need_active {
+            return false;
+        }
+        match Game::eff_at(pool, pl.ret_lock_ref) {
+            Some(&Effect::RetreatLockNext { filter, .. }) => self.pmatch_r(pool, filter, p, 0),
+            _ => true,
+        }
+    }
+
+    /// [R5 P3] Can't Energy card `c` be attached from hand to q's slot s (DefenderLock{attach_from_hand}, F42)?
+    #[inline]
+    fn hand_attach_locked(&self, pool: &Pool, q: usize, s: usize, c: u16) -> bool {
+        let sl = &self.p[q].slots[s];
+        sl.lk_turn == self.turn && self.turn > 0 && sl.lk_bits & lk::NO_ATTACH != 0 && pool.card(c).kind == Kind::Energy
+    }
+
+    /// [R5 P3] Locks `bits` (`lk::*`) on q's Active for q's next turn (F42 / F43).
+    fn lock_defender(&mut self, q: usize, bits: u8) {
+        let turn = self.turn + 1;
+        let s = &mut self.p[q].slots[0];
+        if s.lk_turn != turn {
+            s.lk_bits = 0;
+        }
+        s.lk_turn = turn;
+        s.lk_bits |= bits;
+    }
+
+    /// [R5 P3] Record the delayed effects after `er` (F42) for player p. `Defending`: keyed to the opponent's
+    /// Active (nothing is recorded if the effect is prevented on it now).
+    fn add_delayed(&mut self, pool: &Pool, p: usize, er: EffRef, when: DelayWhen, on: DelayOn) {
+        let o = 1 - p;
+        let turn = self.turn;
+        let (def, uid) = if on == DelayOn::Defending {
+            if self.p[o].n == 0 || self.p[o].need_active || !self.fx_ok(pool, Game::fx_kind(pool, er), p, o, 0) {
+                return;
+            }
+            self.p[o].slots[0].dly_turn = turn;
+            (true, self.p[o].slots[0].uid)
+        } else {
+            (false, 0)
+        };
+        let pl = &mut self.p[p];
+        debug_assert!((pl.n_delayed as usize) < MAX_DELAYED, "delayed effects overflow");
+        if (pl.n_delayed as usize) < MAX_DELAYED {
+            pl.delayed[pl.n_delayed as usize] = DelayRec { card: er.card, list: er.list, idx: er.idx + 1, turn, when: when as u8, def, uid };
+            pl.n_delayed += 1;
+        }
+    }
+
+    /// [R5 P3] Run owner's delayed effects that are due now at `when` (F42), oldest first; stale ones are dropped.
+    /// Returns true if one paused for a choice (call again to continue).
+    fn fire_delayed(&mut self, pool: &Pool, owner: usize, when: DelayWhen) -> bool {
+        loop {
+            let turn = self.turn;
+            let pl = &mut self.p[owner];
+            let mut found = None;
+            let mut k = 0;
+            while k < pl.n_delayed as usize {
+                let r = pl.delayed[k];
+                let due = r.turn
+                    + match r.when {
+                        w if w == DelayWhen::EndOfOppTurn as u8 => 1,
+                        w if w == DelayWhen::EndOfThisTurn as u8 => 0,
+                        _ => 2,
+                    };
+                if due < turn || (due == turn && r.when == when as u8) {
+                    // remove it (keeping the order)
+                    pl.delayed.copy_within(k + 1..pl.n_delayed as usize, k);
+                    pl.n_delayed -= 1;
+                    if due == turn {
+                        found = Some(r);
+                        break;
+                    }
+                    continue;
+                }
+                k += 1;
+            }
+            let Some(r) = found else { return false };
+            if r.def {
+                // only while the Defending Pokémon is still the opponent's Active and hasn't moved / evolved since
+                let op = &self.p[1 - owner];
+                if op.n == 0 || op.need_active || op.slots[0].uid != r.uid || op.slots[0].dly_turn != r.turn {
+                    continue;
+                }
+            }
+            self.reset_registers();
+            self.run_effects(pool, owner, r.card, r.list, r.idx as usize, 0);
+            if self.is_over() || matches!(self.phase, Phase::Choose(_)) {
+                return true;
+            }
+        }
+    }
+
+    /// [R5 P3] Event `e` (`ev::*`) happened to player x's Pokémon in slot s (F43): queue the abilities it
+    /// triggers (the turn player's first) and the DefenderTrap / DefenderLock{end_turn_on_attach} reactions.
+    /// Nothing runs here: `drain_triggers` resolves the queue after the effect that caused the event.
+    fn emit(&mut self, pool: &Pool, e: u8, x: usize, s: usize) {
+        if s >= self.p[x].n as usize {
+            return;
+        }
+        let ev_uid = self.p[x].slots[s].uid;
+        if e == ev::ATTACH {
+            let (lk_turn, bits) = (self.p[x].slots[s].lk_turn, self.p[x].slots[s].lk_bits);
+            if lk_turn == self.turn && self.turn > 0 {
+                if bits & lk::TRAP != 0 {
+                    self.enqueue(TrigRec { card: NONE, owner: 1 - x as u8, uid: 0, ev: e, ev_side: x as u8, ev_uid });
+                }
+                if bits & lk::END_ON_ATTACH != 0 && x == self.cur as usize {
+                    // Daydream: their turn ends (after the attach)
+                    self.end_turn_pending = true;
+                }
+            }
+        }
+        let cur = self.cur as usize;
+        for owner in [cur, 1 - cur] {
+            let t = match (e, owner == x) {
+                (ev::ATTACH, false) => Trigger::OppAttachFromHand,
+                (ev::ATTACH, true) => Trigger::OwnAttachFromHand,
+                (ev::EVOLVE, false) => Trigger::OppEvolveFromHand,
+                (ev::TO_BENCH, false) if x == cur => Trigger::OppActiveToBench,
+                (ev::MOVED_UP, true) if x == cur => Trigger::AllyMovedUp,
+                _ => continue,
+            };
+            for h in 0..self.p[owner].n as usize {
+                let sl = &self.p[owner].slots[h];
+                let Some(ab) = &pool.card(sl.top()).ability else { continue };
+                if !ab.has_trigger(t) || (ab.ev_active_only && (h != 0 || self.p[owner].need_active)) {
+                    continue;
+                }
+                if t == Trigger::AllyMovedUp && !self.pmatch_r(pool, ab.watch, x, s) {
+                    continue;
+                }
+                let r = TrigRec { card: sl.top(), owner: owner as u8, uid: sl.uid, ev: e, ev_side: x as u8, ev_uid };
+                self.enqueue(r);
+            }
+        }
+    }
+
+    /// [R5 P3] Events for the turn player's last Active -> Bench / Bench -> Active moves (`down_uid`, `up_uid`).
+    fn emit_moves(&mut self, pool: &Pool) {
+        let p = self.cur as usize;
+        for (u, e) in [(self.down_uid, ev::TO_BENCH), (self.up_uid, ev::MOVED_UP)] {
+            if u == 0 {
+                continue;
+            }
+            let uid = u.wrapping_sub(1);
+            if let Some(s) = (0..self.p[p].n as usize).find(|&s| self.p[p].slots[s].uid == uid) {
+                self.emit(pool, e, p, s);
+            }
+        }
+    }
+
+    #[inline]
+    fn enqueue(&mut self, r: TrigRec) {
+        debug_assert!((self.n_trig as usize) < MAX_TRIG, "trigger queue overflow");
+        if (self.n_trig as usize) < MAX_TRIG {
+            self.trigq[self.n_trig as usize] = r;
+            self.n_trig += 1;
+        }
+    }
+
+    /// [R5 P3] Resolve queued event triggers (F43), FIFO, while nothing else is resolving. Each re-checks that
+    /// its Pokémon and the event's Pokémon are still in play and the ability still works. A "you may" ability
+    /// asks its owner (RunYesNo); the rest of the queue waits for it.
+    /// `eot`: at the end of the turn (events during an attack), where the phase need not be Main. Returns true
+    /// if a choice is open.
+    fn drain_triggers(&mut self, pool: &Pool, eot: bool) -> bool {
+        while self.n_trig > 0 && (self.phase == Phase::Main || (eot && !matches!(self.phase, Phase::Choose(_)))) && !self.atk.active && self.n_resume == 0 && !self.is_over() {
+            let r = self.trigq[0];
+            self.trigq.copy_within(1..self.n_trig as usize, 0);
+            self.n_trig -= 1;
+            let (x, owner) = (r.ev_side as usize, r.owner as usize);
+            let Some(es) = (0..self.p[x].n as usize).find(|&s| self.p[x].slots[s].uid == r.ev_uid) else { continue };
+            self.ev_side = x as u8;
+            self.ev_slot = es as u8;
+            if r.card == NONE {
+                // Electrified Incisors: counters from the attack's effect, placed now
+                let sl = &mut self.p[x].slots[es];
+                if sl.lk_turn == self.turn && sl.lk_bits & lk::TRAP != 0 {
+                    sl.damage += sl.trap_n as u16 * 10;
+                }
+            } else {
+                let Some(h) = (0..self.p[owner].n as usize).find(|&s| self.p[owner].slots[s].uid == r.uid && self.p[owner].slots[s].top() == r.card) else { continue };
+                let Some(ab) = &pool.card(r.card).ability else { continue };
+                if self.ability_off(pool, owner, h) || self.group_used(owner, ab.group) || !self.requires_ok(pool, &ab.effects, owner, h) {
+                    continue;
+                }
+                // "once during your turn" (Lustrous Assist)
+                if ab.has_trigger(Trigger::AllyMovedUp) {
+                    if self.p[owner].slots[h].ability_turn == self.turn {
+                        continue;
+                    }
+                    self.p[owner].slots[h].ability_turn = self.turn;
+                }
+                self.reset_registers();
+                if ab.optional {
+                    self.push_resume(Resume { card: r.card, list: 1, idx: 0, target: h as u8, player: owner as u8 });
+                    self.open_yesno(owner, Purpose::RunYesNo, EffRef::NONE, 1);
+                    return true;
+                }
+                self.use_group(owner, ab.group);
+                self.run_effects(pool, owner, r.card, 1, 0, h);
+            }
+            if eot {
+                // the Checkup resolves the KOs; a choice is settled by the caller's caller (as for Tool end_turn lists)
+                if matches!(self.phase, Phase::Choose(_)) {
+                    return true;
+                }
+            } else {
+                self.settle(pool);
+                self.midturn(pool);
+            }
+        }
+        matches!(self.phase, Phase::Choose(_))
     }
 
     /// The attack an `Action::Attack` code of the current player means: (card whose AttackDef is used, index).
@@ -2407,6 +2807,9 @@ impl Game {
         if code >= ATK_BENCH {
             let b = ((code >> 3) & 15) as usize;
             (pl.slots[b.min(MAX_SLOTS - 1)].top(), (code & 7) as usize)
+        } else if code >= ATK_TOOL {
+            // [R5 P3] an attack of the Active's Tool (F47)
+            (pl.slots[0].tool, (code & 7) as usize)
         } else if code >= ATK_PREV {
             let k = ((code >> 3) & 7) as usize;
             (pl.slots[0].stack[k.min(2)], (code & 7) as usize)
@@ -2424,9 +2827,11 @@ impl Game {
         if pl.clock_turn == self.turn && self.turn > 0 && pl.clock_uid == sl.uid && pl.clock_card != NONE && pool.card(pl.clock_card).attacks.get(pl.clock_idx as usize).map_or(false, |a| a.name == *name) {
             return true;
         }
-        if sl.atk_lock_turn == self.turn && sl.atk_lock != 0 {
+        // [R5 P3] `atk_lock_perm`: "until it leaves the Active Spot" (F42)
+        let lock = (if sl.atk_lock_turn == self.turn { sl.atk_lock } else { 0 }) | sl.atk_lock_perm;
+        if lock != 0 {
             let own = &pool.card(sl.top()).attacks;
-            if own.iter().enumerate().any(|(i, a)| sl.atk_lock & (1 << i.min(7)) != 0 && a.name == *name) {
+            if own.iter().enumerate().any(|(i, a)| lock & (1 << i.min(7)) != 0 && a.name == *name) {
                 return true;
             }
         }
@@ -2545,6 +2950,10 @@ impl Game {
                 let p = self.cur as usize;
                 let c = self.p[p].hand.swap_remove(h as usize);
                 self.evolve_slot(pool, p, s as usize, c);
+                if pool.feat.triggers2 {
+                    // [R5 P3] OppEvolveFromHand (F43)
+                    self.emit(pool, ev::EVOLVE, p, s as usize);
+                }
                 self.trigger(pool, p, c, Trigger::OnEvolve, s as usize);
             }
             Action::Attach(h, s) => {
@@ -2552,6 +2961,10 @@ impl Game {
                 let c = self.p[p].hand.swap_remove(h as usize);
                 self.p[p].attached = true;
                 self.attach_energy(pool, p, s as usize, c);
+                if pool.feat.triggers2 {
+                    // [R5 P3] Opp / OwnAttachFromHand, DefenderTrap (F43)
+                    self.emit(pool, ev::ATTACH, p, s as usize);
+                }
                 let d = pool.card(c);
                 if !d.on_attach.is_empty() {
                     self.reset_registers();
@@ -2614,6 +3027,19 @@ impl Game {
         self.settle(pool);
         if !matches!(a, Action::Attack(_) | Action::EndTurn | Action::Promote(_) | Action::SetupActive(_) | Action::SetupBench(_) | Action::SetupDone) {
             self.midturn(pool);
+        }
+        // ---- R5 P3 ---- trigger queue (F43): moves between the Active Spot and the Bench, then drain
+        if pool.feat.triggers2 {
+            if self.phase == Phase::Main && (self.down_uid != 0 || self.up_uid != 0) {
+                self.emit_moves(pool);
+                if !pool.feat.to_bench {
+                    self.down_uid = 0;
+                    self.up_uid = 0;
+                }
+            }
+            if self.n_trig > 0 {
+                self.drain_triggers(pool, false);
+            }
         }
         if pool.feat.to_bench && self.phase == Phase::Main && (self.down_uid != 0 || self.up_uid != 0) {
             // "when this Pokémon moves from the Active Spot to the Bench / from the Bench to the Active Spot"
@@ -2750,6 +3176,12 @@ impl Game {
     fn retreat(&mut self, pool: &Pool, b: usize) {
         // ---- R5 P3 ----
         let p = self.cur as usize;
+        // Slimy Sliding (F44): one flip however many copies; tails, nothing is discarded, no switch, and the
+        // retreat for the turn is used
+        if pool.feat.retreat2 && self.has_passive(pool, 1 - p, |e| matches!(e, Effect::PassiveRetreatCoin)) && !self.rng.coin() {
+            self.p[p].retreated = true;
+            return;
+        }
         let cost = self.retreat_cost_of(pool, p, &self.p[p].slots[0]);
         let a = &self.p[p].slots[0];
         if cost > 0 && a.n_energy > 0 {
@@ -3119,16 +3551,30 @@ impl Game {
                 }
             }
             Dst::AttachSelf => {
-                if ctx < self.p[q].n as usize {
+                if pool.feat.locks2 && ctx < self.p[q].n as usize && self.choice.zone == Src::Hand && self.hand_attach_locked(pool, q, ctx, c) {
+                    // [R5 P3] DefenderLock{attach_from_hand} (F42): the card stays in hand
+                    self.p[q].hand.push(c);
+                } else if ctx < self.p[q].n as usize {
                     self.attach_energy(pool, q, ctx, c);
+                    // [R5 P3] an Energy card attached from hand (F43)
+                    if pool.feat.triggers2 && self.choice.zone == Src::Hand && pool.card(c).kind == Kind::Energy {
+                        self.emit(pool, ev::ATTACH, q, ctx);
+                    }
                 } else {
                     self.p[q].discard.push(c);
                 }
             }
             Dst::AttachSel => {
                 let s = if self.n_sel > 0 { (self.sel[0] & 15) as usize } else { 0 };
-                if s < self.p[q].n as usize {
+                if pool.feat.locks2 && s < self.p[q].n as usize && self.choice.zone == Src::Hand && self.hand_attach_locked(pool, q, s, c) {
+                    // [R5 P3] DefenderLock{attach_from_hand} (F42): the card stays in hand
+                    self.p[q].hand.push(c);
+                } else if s < self.p[q].n as usize {
                     self.attach_energy(pool, q, s, c);
+                    // [R5 P3] an Energy card attached from hand (F43)
+                    if pool.feat.triggers2 && self.choice.zone == Src::Hand && pool.card(c).kind == Kind::Energy {
+                        self.emit(pool, ev::ATTACH, q, s);
+                    }
                 } else {
                     self.p[q].discard.push(c);
                 }
@@ -3344,6 +3790,10 @@ impl Game {
             self.choice.kind = ChoiceKind::PickCard;
             self.choice.purpose = Purpose::Effect;
             self.attach_energy(pool, t, s, c);
+            // [R5 P3] an Energy card attached from hand (F43)
+            if pool.feat.triggers2 && ch.zone == Src::Hand && pool.card(c).kind == Kind::Energy {
+                self.emit(pool, ev::ATTACH, t, s);
+            }
             self.after_card_pick(pool);
             return;
         }
@@ -3553,7 +4003,7 @@ impl Game {
                 }
             }
             (&Effect::Heal { amount, .. }, 1) => {
-                self.heal(t, s, amount);
+                self.heal(pool, t, s, amount);
                 self.end_choice(pool);
             }
             (Effect::MoveAttackerEnergyToBench, 2) => {
@@ -3769,6 +4219,11 @@ impl Game {
                         i += *n as usize + 1;
                         continue;
                     }
+                }
+                // [R5 P3] the rest of the list runs later (F42; the loader checks it covers the rest)
+                Effect::Delayed { when, on, .. } => {
+                    self.add_delayed(pool, p, er, *when, *on);
+                    return;
                 }
                 Effect::Require { .. } | Effect::RequireNot { .. } => {}
                 Effect::SwitchSelfIn => {
@@ -4349,7 +4804,7 @@ impl Game {
                     return self.open_slot(pool, p, 1, false, er, 1, 0, 0);
                 }
                 if let Some(s) = self.eff_slot(p, tg, target) {
-                    self.heal(p, s, amount);
+                    self.heal(pool, p, s, amount);
                 }
             }
             Effect::ShieldTarget { damage, effects, .. } => {
@@ -4493,7 +4948,7 @@ impl Game {
             Effect::HealFull => {
                 if target < self.p[p].n as usize {
                     let d = self.p[p].slots[target].damage;
-                    self.heal(p, target, d);
+                    self.heal(pool, p, target, d);
                 }
             }
             Effect::TargetEnergyToHand => {
@@ -4553,7 +5008,7 @@ impl Game {
                 let lo = if r#where == Where::Bench { 1 } else { 0 };
                 let hi = if r#where == Where::Active { 1 } else { self.p[p].n as usize };
                 for s in lo..hi.min(self.p[p].n as usize) {
-                    self.heal(p, s, amount);
+                    self.heal(pool, p, s, amount);
                 }
             }
             Effect::OwnActiveStatus { status } => self.inflict(pool, p, status),
@@ -4573,6 +5028,40 @@ impl Game {
             // ---- R5 P1 ----
             // ---- R5 P2 ----
             // ---- R5 P3 ----
+            Effect::OppSupporterLock => self.p[o].supporter_lock_turn = self.turn + 1,
+            Effect::AttackLockNext { side, .. } | Effect::RetreatLockNext { side, .. } => {
+                // "during your next turn" = turn + 2, "during your opponent's next turn" = turn + 1; the filter is read live
+                let (q, t) = if side == Side::Me { (p, self.turn + 2) } else { (o, self.turn + 1) };
+                let pl = &mut self.p[q];
+                if matches!(e, Effect::AttackLockNext { .. }) {
+                    pl.team_lock_turn = t;
+                    pl.team_lock_ref = er;
+                } else {
+                    pl.ret_lock_turn = t;
+                    pl.ret_lock_ref = er;
+                }
+            }
+            Effect::EventCounters { n } => {
+                let (q, s) = (self.ev_side as usize & 1, self.ev_slot as usize);
+                if s < self.p[q].n as usize && self.counters_ok(pool, Game::fx_kind(pool, er), p, q, s) {
+                    self.p[q].slots[s].damage += n as u16 * 10;
+                }
+            }
+            Effect::EventHeal { amount } => {
+                let (q, s) = (self.ev_side as usize & 1, self.ev_slot as usize);
+                if s < self.p[q].n as usize && self.fx_ok(pool, Game::fx_kind(pool, er), p, q, s) {
+                    self.heal(pool, q, s, amount);
+                }
+            }
+            Effect::EventStatus { status } => {
+                // on the event side's Active (Lava Zone / Swirling Prose: "their new Active Pokémon")
+                let q = self.ev_side as usize & 1;
+                if self.p[q].n > 0 && !self.p[q].need_active && self.fx_ok(pool, Game::fx_kind(pool, er), p, q, 0) {
+                    self.inflict(pool, q, status);
+                }
+            }
+            // outside attacks `run_effects` stops the list after it (F42)
+            Effect::Delayed { when, on, .. } => self.add_delayed(pool, p, er, when, on),
             // ---- R5 P4 ----
             // ---- R5 P5 ----
             _ => {}
@@ -4710,6 +5199,21 @@ impl Game {
             self.after_attack(pool);
             return;
         }
+        // [R5 P3] DefenderLock{smokescreen} (F42): the attacker's owner flips (1 or 2 coins); tails, the attack
+        // doesn't happen (it still counts as used)
+        let a = &self.p[p].slots[0];
+        if pool.feat.locks2 && a.lk_turn == self.turn && a.lk_bits & (lk::SMOKE | lk::SMOKE2) != 0 {
+            let coins = if a.lk_bits & lk::SMOKE2 != 0 { 2 } else { 1 };
+            let mut heads = true;
+            for _ in 0..coins {
+                heads &= self.rng.coin();
+            }
+            if !heads {
+                self.atk = AttackCtx { uid, attacker: top, ..AttackCtx::NONE };
+                self.after_attack(pool);
+                return;
+            }
+        }
         self.reset_registers();
         self.atk_extra_prize = 0;
         let base = pool.card(card).attacks[i].damage as i32;
@@ -4797,6 +5301,8 @@ impl Game {
     fn devolve(&mut self, pool: &Pool, t: usize, s: usize, k: u8, dest: EDest) {
         let turn = self.turn;
         let track = self.track_info;
+        // [R5 P3] Dizzying Valley: Confusion stays when it devolves
+        let keep = if pool.feat.locks2 && self.keep_confusion(pool) { self.p[t].status & CONF } else { 0 };
         let pl = &mut self.p[t];
         if s >= pl.n as usize {
             return;
@@ -4822,7 +5328,7 @@ impl Game {
         sl.no_evolve_turn = turn;
         sl.clear_attack_effects();
         if s == 0 && !pl.need_active {
-            pl.status = 0;
+            pl.status = keep;
         }
         if dest == EDest::Deck {
             self.shuffle_deck(t);
@@ -5370,9 +5876,15 @@ impl Game {
         let opp_fx = |me: &Game| me.p[o].n > 0 && !me.p[o].need_active && me.fx_ok(pool, fx::ATTACK, p, o, 0);
         match *e {
             Effect::SelfStatus { status } => self.inflict(pool, p, status),
-            Effect::LockThisAttackNext => {
+            Effect::LockThisAttackNext { until_leaves_active } => {
                 let (turn, i) = (self.turn + 2, self.atk.atk);
-                if self.atk.card == self.atk.attacker {
+                if until_leaves_active && self.atk.card == self.atk.attacker {
+                    // [R5 P3] "can't use <this attack> again until it leaves the Active Spot" (F42): cleared by
+                    // `clear_attack_effects`
+                    if let Some(sa) = self.attacker_slot().filter(|&s| s == 0) {
+                        self.p[p].slots[sa].atk_lock_perm |= 1 << i.min(7);
+                    }
+                } else if self.atk.card == self.atk.attacker {
                     self.p[p].slots[0].lock_attack(turn, i);
                 } else {
                     // a copied / Memory Helix attack: locked by name for this Pokémon (F25)
@@ -5538,7 +6050,7 @@ impl Game {
             }
             Effect::SwitchSelf => return self.open_slot(pool, p, 1, true, er, 1, 0, 0),
             Effect::SelfToHand => self.remove_from_play(p, 0, true),
-            Effect::HealSelf { amount } => self.heal(p, 0, amount),
+            Effect::HealSelf { amount } => self.heal(pool, p, 0, amount),
             Effect::SelfEnergyToHand { n } | Effect::DiscardSelfEnergy { n } => {
                 let k = self.p[p].slots[0].n_energy;
                 if n >= k {
@@ -5594,6 +6106,35 @@ impl Game {
             // ---- R5 P1 ----
             // ---- R5 P2 ----
             // ---- R5 P3 ----
+            Effect::SelfNoRetreatNext => {
+                if let Some(sa) = self.attacker_slot().filter(|&s| s == 0) {
+                    self.p[p].slots[sa].no_retreat_turn = self.turn + 2;
+                }
+            }
+            Effect::DefenderLock { attack, smokescreen, smokescreen_coins, attach_from_hand, end_turn_on_attach } => {
+                if opp_fx(self) {
+                    let smoke = if !smokescreen {
+                        0
+                    } else if smokescreen_coins >= 2 {
+                        lk::SMOKE2
+                    } else {
+                        lk::SMOKE
+                    };
+                    let bits = (attack as u8 * lk::ATTACK) | smoke | (attach_from_hand as u8 * lk::NO_ATTACH) | (end_turn_on_attach as u8 * lk::END_ON_ATTACH);
+                    self.lock_defender(o, bits);
+                }
+            }
+            Effect::DefenderTrap { counters } => {
+                if opp_fx(self) {
+                    self.lock_defender(o, lk::TRAP);
+                    self.p[o].slots[0].trap_n = counters;
+                }
+            }
+            Effect::Delayed { when, n, on } => {
+                // the rest of the list runs later (F42)
+                self.add_delayed(pool, p, er, when, on);
+                self.atk_off(er.idx as usize + 1, n as usize);
+            }
             // ---- R5 P4 ----
             // ---- R5 P5 ----
             ref e => return self.apply_effect(pool, p, e, 0, er),
@@ -5632,7 +6173,7 @@ impl Game {
         }
         match self.after {
             After::Checkup => self.checkup(pool),
-            After::NextTurn => self.next_turn(),
+            After::NextTurn => self.next_turn(pool),
             After::ResumeMain => self.phase = Phase::Main,
             After::SecondAttack => {
                 if self.second_attack_ok(pool) {
@@ -5651,6 +6192,25 @@ impl Game {
     fn end_of_turn(&mut self, pool: &Pool) -> bool {
         // ---- R5 P3 ----
         let p = self.cur as usize;
+        if (pool.feat.delayed || pool.feat.triggers2) && (self.eot == 0 || self.eot == EOT_DELAYED) {
+            // event triggers still queued (events during the attack, F43), then delayed effects (F42): the
+            // opponent's "at the end of your opponent's next turn", then mine "at the end of this turn"
+            // (`eot` = EOT_DELAYED while one is paused for a choice)
+            if pool.feat.triggers2 && self.eot == 0 && (self.down_uid != 0 || self.up_uid != 0) {
+                // moves during the attack
+                self.emit_moves(pool);
+                self.down_uid = 0;
+                self.up_uid = 0;
+            }
+            self.eot = EOT_DELAYED;
+            if self.n_trig > 0 && self.drain_triggers(pool, true) {
+                return true;
+            }
+            if pool.feat.delayed && (self.fire_delayed(pool, 1 - p, DelayWhen::EndOfOppTurn) || self.fire_delayed(pool, p, DelayWhen::EndOfThisTurn)) {
+                return true;
+            }
+            self.eot = 0;
+        }
         if self.eot == 0 {
             for s in 0..self.p[p].n as usize {
                 let mut k = self.p[p].slots[s].n_energy as usize;
@@ -5750,9 +6310,11 @@ impl Game {
         self.next_promote(pool);
     }
 
-    fn next_turn(&mut self) {
+    fn next_turn(&mut self, pool: &Pool) {
         // ---- R5 P1 ----
         // ---- R5 P3 ----
+        // event triggers of the turn that ended without resolving (an event during an attack) are dropped
+        self.n_trig = 0;
         self.down_uid = 0;
         self.up_uid = 0;
         self.cur ^= 1;
@@ -5763,6 +6325,14 @@ impl Game {
             return;
         }
         self.begin_turn();
+        // "at the start of my next turn" delayed effects (F42)
+        if pool.feat.delayed && self.phase == Phase::Main && self.p[self.cur as usize].n_delayed > 0 {
+            let c = self.cur as usize;
+            self.fire_delayed(pool, c, DelayWhen::MyNextTurn);
+            if self.phase == Phase::Main {
+                self.midturn(pool);
+            }
+        }
     }
 
     fn begin_turn(&mut self) {

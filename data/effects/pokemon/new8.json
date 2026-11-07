@@ -263,10 +263,10 @@
    "Melting Sweetness": {
     "effects": [
      {
-      "op": "LockDefenderAttack"
+      "op": "DefenderLock",
+      "attack": true
      }
-    ],
-    "approx": "needs-R5: 'the Defending Pokémon can't attack' approximated by locking 1 of its attacks (attacker's pick); weaker if it has 2+ attacks"
+    ]
    },
    "Wild Tackle": {
     "effects": [
@@ -1054,8 +1054,12 @@
  "me3-39": {
   "attacks": {
    "Sand Attack": {
-    "effects": [],
-    "approx": "needs-R5: 'if the Defending Pokémon tries to attack next turn, the opponent flips; tails, the attack doesn't happen' not in the language; left out (weaker)"
+    "effects": [
+     {
+      "op": "DefenderLock",
+      "smokescreen": true
+     }
+    ]
    }
   }
  },
@@ -1739,8 +1743,12 @@
  "me1-69": {
   "attacks": {
    "Sand Attack": {
-    "effects": [],
-    "approx": "needs-R5: 'if the Defending Pokémon tries to attack next turn, the opponent flips; tails, the attack doesn't happen' not in the language; left out (weaker)"
+    "effects": [
+     {
+      "op": "DefenderLock",
+      "smokescreen": true
+     }
+    ]
    }
   }
  },
