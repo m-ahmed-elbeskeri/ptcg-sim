@@ -25,8 +25,17 @@
  "sv10-158": {
   "attacks": {
    "Gnaw Through": {
-    "effects": [],
-    "approx": "discarding all Tools from the opponent's Active before damage is not in the language (DiscardTools picks any of their Pokémon, after damage); left out"
+    "effects": [
+     {
+      "op": "BeforeDamage",
+      "n": 1
+     },
+     {
+      "op": "DiscardTools",
+      "who": "OppActive",
+      "all": true
+     }
+    ]
    }
   }
  },
@@ -323,9 +332,20 @@
  },
  "sv6-132": {
   "ability": {
-   "trigger": "Passive",
-   "effects": [],
-   "approx": "searching a Pokémon Tool and attaching it to this Pokémon is not in the language (Search/Attach only attach Energy); does nothing"
+   "trigger": "OnBench",
+   "effects": [
+    {
+     "op": "Attach",
+     "from": "Deck",
+     "n": 1,
+     "filter": {
+      "kind": "Tool"
+     },
+     "to": {
+      "where": "Self"
+     }
+    }
+   ]
   },
   "attacks": {
    "Mach Cut": {

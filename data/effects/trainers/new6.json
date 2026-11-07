@@ -69,12 +69,14 @@
    {
     "op": "ToolHp",
     "amount": 60
+   },
+   {
+    "op": "ToolStatusImmune"
    }
   ],
   "holder": {
    "ancient": true
-  },
-  "approx": "Special Condition recovery / immunity granted by a Tool not expressible; only the +60 HP (weaker)"
+  }
  },
  "Ange Floette": {
   "stadium_after": "Prism Tower",
@@ -98,32 +100,139 @@
   ]
  },
  "Antique Armor Fossil": {
-  "effects": [],
-  "approx": "playing an Item as a 60-HP Basic Colorless Pokémon not expressible; does nothing"
+  "play_as": {
+   "hp": 60,
+   "type": "Colorless",
+   "no_retreat": true,
+   "status_immune": true,
+   "ability": {
+    "name": "Protective Armor",
+    "trigger": "Passive",
+    "effects": [
+     {
+      "op": "Require",
+      "cond": {
+       "c": "SelfActive"
+      }
+     },
+     {
+      "op": "PassiveReduceAll",
+      "amount": 10,
+      "filter": {}
+     }
+    ]
+   }
+  }
  },
  "Antique Cover Fossil": {
-  "effects": [],
-  "approx": "playing an Item as a 60-HP Basic Colorless Pokémon not expressible; does nothing"
+  "play_as": {
+   "hp": 60,
+   "type": "Colorless",
+   "no_retreat": true,
+   "status_immune": true,
+   "ability": {
+    "name": "Protective Cover",
+    "trigger": "Passive",
+    "effects": [
+     {
+      "op": "PassivePreventEffects"
+     }
+    ]
+   }
+  }
  },
  "Antique Jaw Fossil": {
   "effects": [],
   "approx": "playing an Item as a 60-HP Basic Colorless Pokémon not expressible; does nothing"
  },
  "Antique Plume Fossil": {
-  "effects": [],
-  "approx": "playing an Item as a 60-HP Basic Colorless Pokémon not expressible; does nothing"
+  "play_as": {
+   "hp": 60,
+   "type": "Colorless",
+   "no_retreat": true,
+   "status_immune": true,
+   "ability": {
+    "name": "Plume Protection",
+    "trigger": "Passive",
+    "effects": [
+     {
+      "op": "RequireNot",
+      "cond": {
+       "c": "SelfActive"
+      }
+     },
+     {
+      "op": "PassiveImmune",
+      "filter": {}
+     }
+    ]
+   }
+  }
  },
  "Antique Root Fossil": {
-  "effects": [],
-  "approx": "playing an Item as a 60-HP Basic Colorless Pokémon not expressible; does nothing"
+  "play_as": {
+   "hp": 60,
+   "type": "Colorless",
+   "no_retreat": true,
+   "status_immune": true,
+   "ability": {
+    "name": "Primal Root",
+    "trigger": "Passive",
+    "effects": [
+     {
+      "op": "Require",
+      "cond": {
+       "c": "SelfActive"
+      }
+     },
+     {
+      "op": "PassiveOppCost",
+      "delta": 1,
+      "filter": {
+       "stage": 0
+      }
+     }
+    ]
+   }
+  }
  },
  "Antique Sail Fossil": {
-  "effects": [],
-  "approx": "playing an Item as a 60-HP Basic Colorless Pokémon not expressible; does nothing"
+  "play_as": {
+   "hp": 60,
+   "type": "Colorless",
+   "no_retreat": true,
+   "status_immune": true,
+   "ability": {
+    "name": "Protective Sail",
+    "trigger": "Passive",
+    "effects": [
+     {
+      "op": "PassivePreventEffects",
+      "from": [
+       "Supporters"
+      ]
+     }
+    ]
+   }
+  }
  },
  "Antique Skull Fossil": {
-  "effects": [],
-  "approx": "playing an Item as a 60-HP Basic Colorless Pokémon not expressible; does nothing"
+  "play_as": {
+   "hp": 60,
+   "type": "Colorless",
+   "no_retreat": true,
+   "status_immune": true,
+   "ability": {
+    "name": "Spiny Skull",
+    "trigger": "OnDamaged",
+    "effects": [
+     {
+      "op": "DamageAttacker",
+      "amount": 30
+     }
+    ]
+   }
+  }
  },
  "Awakening Drum": {
   "effects": [
@@ -570,8 +679,23 @@
   ]
  },
  "Fossil Quarry": {
-  "effects": [],
-  "approx": "putting 'Antique' Item cards onto the Bench (fossils as Pokémon) not expressible; does nothing"
+  "action": [
+   {
+    "op": "Require",
+    "cond": {
+     "c": "BenchSpace"
+    }
+   },
+   {
+    "op": "Search",
+    "n": 2,
+    "filter": {
+     "kind": "Item",
+     "name_has": "Antique"
+    },
+    "dest": "Bench"
+   }
+  ]
  },
  "Full Metal Lab": {
   "effects": [
@@ -971,7 +1095,8 @@
   "effects": [
    {
     "op": "Attach",
-    "n": 6,
+    "from": "Discard",
+    "n": 9,
     "filter": {
      "kind": "BasicEnergy"
     },
@@ -980,11 +1105,9 @@
       "future": true
      }
     },
-    "distinct_targets": true,
-    "from": "Discard"
+    "each_target": true
    }
-  ],
-  "approx": "the player may stop before attaching to every Future Pokémon"
+  ]
  },
  "Repel": {
   "effects": [

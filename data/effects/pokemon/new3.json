@@ -1028,8 +1028,17 @@
  "zsv10pt5-15": {
   "attacks": {
    "Peck Off": {
-    "effects": [],
-    "approx": "discarding the opponent's Active Pokemon's Tools before damage is not encoded (no op discards Tools from the Active only, before damage)"
+    "effects": [
+     {
+      "op": "BeforeDamage",
+      "n": 1
+     },
+     {
+      "op": "DiscardTools",
+      "who": "OppActive",
+      "all": true
+     }
+    ]
    }
   }
  },
@@ -1988,8 +1997,17 @@
     ]
    },
    "Annihilating Anchor": {
-    "effects": [],
-    "approx": "discarding the opponent's Active Pokemon's Tools before damage is not encoded (no op discards Tools from the Active only, before damage)"
+    "effects": [
+     {
+      "op": "BeforeDamage",
+      "n": 1
+     },
+     {
+      "op": "DiscardTools",
+      "who": "OppActive",
+      "all": true
+     }
+    ]
    }
   }
  },
@@ -2621,19 +2639,23 @@
    "Reaping Dash": {
     "effects": [
      {
+      "op": "BeforeDamage",
+      "n": 2
+     },
+     {
+      "op": "DiscardTools",
+      "who": "OppActive",
+      "all": true
+     },
+     {
       "op": "DiscardEnergy",
       "who": "OppActive",
       "all": true,
       "filter": {
        "kind": "SpecialEnergy"
       }
-     },
-     {
-      "op": "PerX",
-      "per": 0
      }
-    ],
-    "approx": "the Special Energy part is exact (PerX 0 makes it resolve before damage); discarding the opponent's Active Pokemon's Tools before damage is not encoded (no op discards Tools from the Active only, before damage)"
+    ]
    }
   }
  },

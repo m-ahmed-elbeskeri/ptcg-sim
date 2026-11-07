@@ -1081,8 +1081,17 @@
  "me3-61": {
   "attacks": {
    "Scrape Off": {
-    "effects": [],
-    "approx": "needs-R5: discarding all Tools from the opponent's Active before damage is not in the language (DiscardTools picks any of their Pokémon, after damage); left out (weaker)"
+    "effects": [
+     {
+      "op": "BeforeDamage",
+      "n": 1
+     },
+     {
+      "op": "DiscardTools",
+      "who": "OppActive",
+      "all": true
+     }
+    ]
    },
    "Retaliatory Incisors": {
     "effects": [
@@ -1509,8 +1518,17 @@
  "me1-102": {
   "attacks": {
    "Pluck": {
-    "effects": [],
-    "approx": "needs-R5: discarding all Tools from the opponent's Active before damage is not in the language (DiscardTools picks any of their Pokémon, after damage); left out (weaker)"
+    "effects": [
+     {
+      "op": "BeforeDamage",
+      "n": 1
+     },
+     {
+      "op": "DiscardTools",
+      "who": "OppActive",
+      "all": true
+     }
+    ]
    }
   }
  },

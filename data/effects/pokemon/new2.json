@@ -2212,7 +2212,7 @@
      {
       "op": "Attach",
       "from": "Discard",
-      "n": 5,
+      "n": 8,
       "filter": {
        "kind": "BasicEnergy",
        "type": "Fighting"
@@ -2220,10 +2220,9 @@
       "to": {
        "where": "Bench"
       },
-      "distinct_targets": true
+      "each_target": true
      }
-    ],
-    "approx": "'to each of your Benched Pokémon' is mandatory; here the player may stop early (at most 1 per Benched Pokémon)"
+    ]
    },
    "High Horsepower": {
     "effects": [
@@ -2448,8 +2447,21 @@
  "sv7-76": {
   "ability": {
    "trigger": "Passive",
-   "effects": [],
-   "approx": "not encoded: 'prevent all effects of the opponent's Supporters on your Pokémon' has no op"
+   "effects": [
+    {
+     "op": "Require",
+     "cond": {
+      "c": "SelfActive"
+     }
+    },
+    {
+     "op": "PassivePreventEffects",
+     "from": [
+      "Supporters"
+     ],
+     "all_mine": true
+    }
+   ]
   },
   "attacks": {
    "Drill Run": {
@@ -2690,8 +2702,17 @@
  "sv8-107": {
   "ability": {
    "trigger": "Passive",
-   "effects": [],
-   "approx": "not encoded: ability lock on Benched Stage 2 only (both sides) needs a Bench scope for PassiveAbilityLock"
+   "effects": [
+    {
+     "op": "PassiveAbilityLock",
+     "side": "Both",
+     "where": "Bench",
+     "bench_holder": true,
+     "filter": {
+      "stage": 2
+     }
+    }
+   ]
   }
  },
  "sv6pt5-26": {

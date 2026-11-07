@@ -482,6 +482,24 @@ fn score_move(pool: &Pool, g: &Game, a: Action) -> f32 {
         }
     }
     // ---- R5 P5 ----
+    if let Action::Trainer(h, _) = a {
+        // F48: a fossil is played like a Basic Pokémon (an evolution base with its twin's HP)
+        let p = g.actor();
+        let d = pool.card(g.p[p].hand.c[h as usize]);
+        if d.play_as != NONE_ID {
+            let t = pool.card(d.play_as);
+            let n = g.p[p].n;
+            let has_line = pool.cards.iter().any(|e| e.from == t.name_id) as u8 as f32;
+            return (if n <= 2 {
+                70.0
+            } else if n < 5 {
+                35.0
+            } else {
+                12.0
+            }) + has_line * 5.0
+                + t.hp as f32 / 100.0;
+        }
+    }
     let p = g.actor();
     let pl = &g.p[p];
     let op = &g.p[1 - p];
@@ -851,6 +869,8 @@ fn score_move(pool: &Pool, g: &Game, a: Action) -> f32 {
         }
         // Excited Dive-style "put this Pokémon onto your Bench" from hand
         Action::HandAbility(_) => 40.0,
+        // [R5 P5] F48: rarely worth it (no Prize for the opponent, but a Pokémon less)
+        Action::DiscardFossil(_) => -50.0,
         Action::EndTurn => 0.5,
         Action::PickSlot(_) | Action::PickOpt(_) => 0.0,
         Action::StadiumAct => {

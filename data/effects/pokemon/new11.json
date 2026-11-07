@@ -462,9 +462,24 @@
  "sv7-104": {
   "attacks": {
    "Reforged Axe": {
-    "effects": [],
-    "damage": 0,
-    "approx": "needs-R5: discard all Pokémon Tools from this Pokémon (DiscardTools lets any own Pokémon's Tool be picked); the attack does nothing (weaker)"
+    "effects": [
+     {
+      "op": "BeforeDamage",
+      "n": 1
+     },
+     {
+      "op": "DiscardTools",
+      "who": "Self",
+      "all": true
+     },
+     {
+      "op": "FailUnless",
+      "cond": {
+       "c": "XGe",
+       "n": 1
+      }
+     }
+    ]
    }
   }
  },
@@ -704,8 +719,17 @@
  "me55-107": {
   "attacks": {
    "Fend Off": {
-    "effects": [],
-    "approx": "needs-R5: discard all Tools from the opponent's Active before damage (DiscardTools lets any opponent's Pokémon be picked, after damage); left out, only the 20 damage (weaker)"
+    "effects": [
+     {
+      "op": "BeforeDamage",
+      "n": 1
+     },
+     {
+      "op": "DiscardTools",
+      "who": "OppActive",
+      "all": true
+     }
+    ]
    },
    "Shield Press": {
     "effects": [
@@ -776,8 +800,14 @@
  "me55-77": {
   "attacks": {
    "Comforting Aroma": {
-    "effects": [],
-    "approx": "needs-R5: heal 1 chosen Benched Pokémon (Heal target Choose includes the Active); left out (weaker)"
+    "effects": [
+     {
+      "op": "Heal",
+      "amount": 80,
+      "target": "Choose",
+      "where": "Bench"
+     }
+    ]
    }
   }
  },
@@ -1374,8 +1404,17 @@
  "mep-26": {
   "attacks": {
    "Soothing Melody": {
-    "effects": [],
-    "approx": "needs-R5: heal 1 chosen Benched Psychic Pokémon (Heal Choose has no filter / includes the Active); left out (weaker)"
+    "effects": [
+     {
+      "op": "Heal",
+      "amount": 120,
+      "target": "Choose",
+      "where": "Bench",
+      "filter": {
+       "type": "Psychic"
+      }
+     }
+    ]
    }
   }
  },

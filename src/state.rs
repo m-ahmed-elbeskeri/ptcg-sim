@@ -843,6 +843,13 @@ pub struct Game {
     pub ev_slot: u8,
     // ---- R5 P4 ----
     // ---- R5 P5 ----
+    /// [P5] F51 rule fix: a Special Energy with `on_attach` attached from hand by an effect (card, NONE = none),
+    /// its holder (Slot.uid) and the player; its `on_attach` runs once the effect list is done
+    pub onattach_card: u16,
+    pub onattach_uid: u8,
+    pub onattach_p: u8,
+    /// [P5] F45: bit s = my slot s was healed by the last HealAll (`ESlot::SelAll`)
+    pub heal_mask: u16,
 }
 
 pub const MAX_COPY_SRC: usize = 10;
@@ -945,6 +952,8 @@ pub enum Action {
     PickOpt(u8),
     /// use the Stadium in play's once-per-turn action (F16)
     StadiumAct,
+    /// [R5 P5] discard my fossil (an Item played as a Pokémon, F48) in this slot from play: no Prizes
+    DiscardFossil(u8),
 }
 
 
@@ -1004,9 +1013,9 @@ impl Phase {
 }
 
 /// `Action::parts` verb ids, in table order (stable: append only).
-pub const VERBS: [&str; 18] = [
+pub const VERBS: [&str; 19] = [
     "SetupActive", "SetupBench", "SetupDone", "PlayBasic", "Evolve", "Attach", "Trainer", "Ability", "HandAbility", "Retreat", "Attack", "EndTurn", "Promote", "Pick", "StopPick", "PickSlot",
-    "PickOpt", "StadiumAct",
+    "PickOpt", "StadiumAct", "DiscardFossil",
 ];
 
 impl Action {
@@ -1032,6 +1041,7 @@ impl Action {
             Action::PickSlot(x) => (15, 0, x as u16),
             Action::PickOpt(k) => (16, k as u16, 0),
             Action::StadiumAct => (17, 0, 0),
+            Action::DiscardFossil(s) => (18, s as u16, 0),
         }
     }
 
@@ -1057,6 +1067,7 @@ impl Action {
             15 => Action::PickSlot(b(tgt)?),
             16 => Action::PickOpt(b(src)?),
             17 => Action::StadiumAct,
+            18 => Action::DiscardFossil(b(src)?),
             _ => return None,
         })
     }

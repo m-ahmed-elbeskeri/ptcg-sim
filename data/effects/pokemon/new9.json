@@ -463,9 +463,14 @@
       "op": "DiscardEnergy",
       "who": "Self",
       "all": true
+     },
+     {
+      "op": "Heal",
+      "full": true,
+      "target": "Choose",
+      "where": "Bench"
      }
-    ],
-    "approx": "needs-R5: heal all damage from 1 Benched Pokémon (Heal Choose also allows the Active); the heal is left out (weaker)"
+    ]
    }
   }
  },
@@ -2101,16 +2106,23 @@
     },
     {
      "op": "HealAll",
-     "amount": 999,
+     "full": true,
      "where": "Active"
+    },
+    {
+     "op": "SkipUnless",
+     "cond": {
+      "c": "XGe",
+      "n": 1
+     },
+     "n": 1
     },
     {
      "op": "DiscardEnergy",
      "who": "OwnActive",
      "all": true
     }
-   ],
-   "approx": "'if you healed any damage' is not checked: with an undamaged Active the player should decline (else the Energy is still discarded)"
+   ]
   }
  },
  "sv5-16": {

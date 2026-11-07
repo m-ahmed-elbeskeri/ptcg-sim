@@ -205,8 +205,15 @@
   "approx": "the turn ends even if no damage was healed (weaker, in a pointless case)"
  },
  "Clemont's Quick Wit": {
-  "effects": [],
-  "approx": "needs-R5: heal each of my Pokémon matching a filter (Lightning) (HealAll has no filter); does nothing"
+  "effects": [
+   {
+    "op": "HealAll",
+    "amount": 60,
+    "filter": {
+     "type": "Lightning"
+    }
+   }
+  ]
  },
  "Colbur Berry": {
   "effects": [
@@ -356,8 +363,13 @@
   ]
  },
  "Grisham": {
-  "effects": [],
-  "approx": "needs-R5: heal the opponent's Pokémon too (HealAll heals only mine; healing only mine would be stronger); does nothing"
+  "effects": [
+   {
+    "op": "HealAll",
+    "amount": 50,
+    "side": "Both"
+   }
+  ]
  },
  "Hole-Digging Shovel": {
   "effects": [

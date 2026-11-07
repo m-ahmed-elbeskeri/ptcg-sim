@@ -313,8 +313,17 @@
  "sv6-45": {
   "attacks": {
    "Peck Off": {
-    "effects": [],
-    "approx": "needs-R5: discard all Pokémon Tools from the opponent's Active Pokémon before doing damage (no Active-only Tool discard); left out (weaker)"
+    "effects": [
+     {
+      "op": "BeforeDamage",
+      "n": 1
+     },
+     {
+      "op": "DiscardTools",
+      "who": "OppActive",
+      "all": true
+     }
+    ]
    }
   }
  },
