@@ -460,6 +460,15 @@ pub struct Player {
     /// F49: bit k = Prize k (`prizes.c[k]`) is face up (both players know it)
     pub prize_up: u8,
     // ---- R5 P5 ----
+    // ---- FINAL A ----
+    /// [Final A] my Active's Confusion places this many counters on tails (0 = the normal 3; Lanturn)
+    pub conf_n: u8,
+    /// [Final A] DefenderKoPrizeNext (Ribombee): during turn `dkp_turn[k]` (my next turn), if the opponent's
+    /// Pokémon `dkp_uid[k]` (the Defending Pokémon, marked with `dly_turn`) is Knocked Out, `dkp_n[k]` more
+    /// Prizes. Two records (k = (turn / 2) & 1): the one due now and the one a Pollen used this turn adds.
+    pub dkp_turn: [u16; 2],
+    pub dkp_uid: [u8; 2],
+    pub dkp_n: [u8; 2],
 }
 
 pub const MAX_SEEN: usize = 48;
@@ -550,6 +559,11 @@ impl Player {
             // ---- R5 P4 ----
             prize_up: 0,
             // ---- R5 P5 ----
+            // ---- FINAL A ----
+            conf_n: 0,
+            dkp_turn: [0; 2],
+            dkp_uid: [0; 2],
+            dkp_n: [0; 2],
         }
     }
     /// Most copies of card `c` ever public at once (F29).
@@ -784,6 +798,18 @@ pub struct AttackCtx {
     // ---- R5 P3 ----
     // ---- R5 P4 ----
     // ---- R5 P5 ----
+    // ---- FINAL A ----
+    /// [Final A, F53 v2] Backtrack Badge coin buffer: `cb` bit i = coin i (1 = heads), `cb_n` coins (≤ 64 are
+    /// stored), `cb_pos` the next one to replay; `cb_mode`: 0 = off (live coins), 1 = record (the probe's dry
+    /// run), 2 = replay (the player kept the shown coins)
+    pub cb: u64,
+    pub cb_n: u8,
+    pub cb_pos: u8,
+    pub cb_mode: u8,
+    /// [Final A] per pass: the coin batch that was offered ends before this effect index (no second offer)
+    pub rf_end: [u8; 2],
+    /// [Final A] dry run only: stop the interpreter before this effect index (0 = no stop)
+    pub stop: u8,
 }
 impl AttackCtx {
     pub const NONE: AttackCtx = AttackCtx {
@@ -815,6 +841,13 @@ impl AttackCtx {
         // ---- R5 P3 ----
         // ---- R5 P4 ----
         // ---- R5 P5 ----
+        // ---- FINAL A ----
+        cb: 0,
+        cb_n: 0,
+        cb_pos: 0,
+        cb_mode: 0,
+        rf_end: [0; 2],
+        stop: 0,
     };
 }
 

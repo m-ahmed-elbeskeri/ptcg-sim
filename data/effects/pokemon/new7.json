@@ -685,157 +685,16 @@
    "Hyper Whirlpool": {
     "effects": [
      {
-      "op": "Flip"
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "Heads"
-      },
-      "n": 28
+      "op": "CoinCount",
+      "until_tails": true
      },
      {
       "op": "DiscardEnergy",
       "who": "OppActive",
-      "n": 1
-     },
-     {
-      "op": "Flip"
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "Heads"
-      },
-      "n": 25
-     },
-     {
-      "op": "DiscardEnergy",
-      "who": "OppActive",
-      "n": 1
-     },
-     {
-      "op": "Flip"
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "Heads"
-      },
-      "n": 22
-     },
-     {
-      "op": "DiscardEnergy",
-      "who": "OppActive",
-      "n": 1
-     },
-     {
-      "op": "Flip"
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "Heads"
-      },
-      "n": 19
-     },
-     {
-      "op": "DiscardEnergy",
-      "who": "OppActive",
-      "n": 1
-     },
-     {
-      "op": "Flip"
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "Heads"
-      },
-      "n": 16
-     },
-     {
-      "op": "DiscardEnergy",
-      "who": "OppActive",
-      "n": 1
-     },
-     {
-      "op": "Flip"
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "Heads"
-      },
-      "n": 13
-     },
-     {
-      "op": "DiscardEnergy",
-      "who": "OppActive",
-      "n": 1
-     },
-     {
-      "op": "Flip"
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "Heads"
-      },
-      "n": 10
-     },
-     {
-      "op": "DiscardEnergy",
-      "who": "OppActive",
-      "n": 1
-     },
-     {
-      "op": "Flip"
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "Heads"
-      },
-      "n": 7
-     },
-     {
-      "op": "DiscardEnergy",
-      "who": "OppActive",
-      "n": 1
-     },
-     {
-      "op": "Flip"
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "Heads"
-      },
-      "n": 4
-     },
-     {
-      "op": "DiscardEnergy",
-      "who": "OppActive",
-      "n": 1
-     },
-     {
-      "op": "Flip"
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "Heads"
-      },
-      "n": 1
-     },
-     {
-      "op": "DiscardEnergy",
-      "who": "OppActive",
-      "n": 1
+      "n": 1,
+      "per_x": true
      }
-    ],
-    "approx": "DiscardEnergy has no per_x, so flip-until-tails is unrolled to at most 10 heads (weaker only after 10 heads in a row)"
+    ]
    }
   }
  },

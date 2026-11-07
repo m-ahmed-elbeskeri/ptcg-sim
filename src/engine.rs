@@ -1202,11 +1202,21 @@ impl Game {
         }
         // F44 order: printed -> Stadium "set" -> increases -> reductions -> "set" effects last
         let mut plus = 0u8;
+        // ---- FINAL A ---- StadiumRetreat `delta` < 0
+        let mut stad_minus = 0u8;
         if pool.feat.retreat_mod {
             for e in self.stadium_effects(pool) {
-                if let Effect::StadiumRetreat { set, filter } = *e {
+                if let Effect::StadiumRetreat { set, filter, delta } = *e {
                     if self.pmatch_r_sl(pool, filter, q, s) {
-                        base = base.min(set);
+                        if set != NO_SET {
+                            base = base.min(set);
+                        }
+                        // ---- FINAL A ---- `delta` (Paradise Resort): with the other increases / reductions
+                        if delta > 0 {
+                            plus = plus.saturating_add(delta as u8);
+                        } else if delta < 0 {
+                            stad_minus = stad_minus.saturating_add(delta.unsigned_abs());
+                        }
                     }
                 }
             }
@@ -1225,6 +1235,7 @@ impl Game {
             }
         }
         let (mut minus, mut set) = self.tool_retreat(pool, q, s);
+        minus = minus.saturating_add(stad_minus);
         if pool.feat.retreat2 {
             let (pp, mm, ss) = self.passive_retreat(pool, q, s);
             plus = plus.saturating_add(pp);
@@ -2107,6 +2118,10 @@ impl Game {
             // [R5 P2, F38] a new Poisoning replaces the old amount
             self.p[q].poison_n = 0;
         }
+        // ---- FINAL A ---- a new Confusion places the normal 3 counters (unless `Status{counters}` sets more)
+        if st == Status::Confused {
+            self.p[q].conf_n = 0;
+        }
         let s = &mut self.p[q].status;
         match st {
             Status::Poisoned => *s |= POISON,
@@ -2125,6 +2140,8 @@ impl Game {
             return;
         }
         // ---- R5 P5 ----
+        // ---- FINAL A ---- Legendary Trench: "double the amount of damage healed"
+        let amount = if pool.feat.heal_mult { amount.saturating_mul(self.heal_factor(pool)) } else { amount };
         let turn = self.turn;
         let sl = &mut self.p[q].slots[s];
         let before = sl.damage;
@@ -2632,6 +2649,8 @@ impl Game {
             ESlot::OppOther => !own && src.map_or(true, |(st, ss)| !(st == t && ss == s)),
             // [R5 P5] the Pokémon the last HealAll healed (F45)
             ESlot::SelAll => own && self.heal_mask & (1 << s) != 0,
+            // ---- FINAL A ---- the Attacking Pokémon (found by uid)
+            ESlot::Attacker => !own && t == self.cur as usize && self.attacker_slot() == Some(s),
         }
     }
 
@@ -2712,7 +2731,8 @@ impl Game {
                 t != q && wh_ok(wh) && !(distinct && self.mhits[s] > 0) && (s == 0 || !self.bench_protected_x(pool, t, s, ignore_fx_all))
             }
             (Effect::MultiplyCounters { .. }, 1) => t != q && self.mhits[s] == 0 && counters(self),
-            (Effect::ShuffleOppBench { .. }, 1) => t != q && s > 0 && fx(self),
+            // [FINAL A] `active`: the opponent's Active may be picked too
+            (&Effect::ShuffleOppBench { active, .. }, 1) => t != q && (s > 0 || active) && fx(self),
             (&Effect::MoveCountersChoose { from, to, from_filter, .. }, 1) => {
                 sl.damage >= 10
                     && self.eslot_ok(from, q, t, s, 0, None)
@@ -2746,6 +2766,9 @@ impl Game {
             }
             (_, Game::USE_TARGET_STEP) => self.use_target_ok(pool, q, ch.eff.card, t, s),
             // ---- R5 P5 ----
+            // ---- FINAL A ----
+            (&Effect::GustFilter { filter, .. }, 0) => t != q && s > 0 && fx(self) && self.pmatch_r(pool, filter, t, s),
+            (Effect::BenchToHand, 1) => t == q && s > 0,
             _ => true,
         }
     }
@@ -5162,6 +5185,15 @@ impl Game {
                 self.end_choice(pool);
             }
             // ---- R5 P5 ----
+            // ---- FINAL A ----
+            (Effect::GustFilter { .. }, 0) => {
+                self.swap_active(t, s);
+                self.end_choice(pool);
+            }
+            (Effect::BenchToHand, 1) => {
+                self.remove_from_play(t, s, true);
+                self.end_choice(pool);
+            }
             _ => self.end_choice(pool),
         }
     }
@@ -5300,8 +5332,16 @@ impl Game {
                         self.end_choice(pool);
                     }
                     (Effect::ToolReflip { once_per_turn }, _) => {
+                        // ---- FINAL A ---- F53 v2: yes = the shown coins are ignored and flipped again (live);
+                        // no = the batch uses the shown coins
                         if k == 1 {
-                            self.reflip_restart(pool, once_per_turn);
+                            if once_per_turn {
+                                self.p[p].reflip_turn = self.turn;
+                            }
+                            self.atk.cb_mode = 0;
+                        } else {
+                            self.atk.cb_mode = 2;
+                            self.atk.cb_pos = 0;
                         }
                         self.end_choice(pool);
                     }
@@ -5621,7 +5661,11 @@ impl Game {
     fn de_unit(&mut self, pool: &Pool, p: usize, eff: EffRef, me: usize, done: u8) -> bool {
         let Some(e) = Game::eff_at(pool, eff) else { return false };
         let (opp, n, min) = match *e {
-            Effect::DiscardEnergy { who, n, min, upto, .. } => (who.opp(), n, min.unwrap_or(if upto { 0 } else { n })),
+            Effect::DiscardEnergy { who, n, min, upto, per_x, .. } => {
+                // ---- FINAL A ---- `per_x` (X is unchanged until the effect ends)
+                let n = if per_x { n.saturating_mul(self.x) } else { n };
+                (who.opp(), n, min.unwrap_or(if upto { 0 } else { n }))
+            }
             // [R5 P5] `all` (F51): every matching card
             Effect::MoveEnergy { from, all: true, .. } => (from.opp(), u8::MAX, u8::MAX),
             Effect::MoveEnergy { from, n, min, upto, .. } => (from.opp(), n, min.unwrap_or(if upto { 0 } else { n })),
@@ -5764,7 +5808,8 @@ impl Game {
                         if q == o && !both {
                             continue;
                         }
-                        let k = if self.rng.coin() { heads } else { tails };
+                        // [Final A] my coin is an attack coin (Backtrack Badge)
+                        let k = if if q == p { self.acoin() } else { self.rng.coin() } { heads } else { tails };
                         for _ in 0..k {
                             self.draw(q);
                         }
@@ -5814,18 +5859,20 @@ impl Game {
                 let k = (0..self.p[p].n as usize).filter(|&s| self.pmatch(pool, filter, p, s)).count();
                 while self.p[p].hand.len() < k && self.draw(p) {}
             }
-            Effect::CoinCount { ref flips, until_tails, count, .. } => {
+            Effect::CoinCount { ref flips, until_tails, count, who } => {
                 // [R5 P1] flips: a Count (F32); until_tails: flip until a tails, no cap (X ≤ 255)
                 let (mut heads, mut tails) = (0u32, 0u32);
+                // [Final A] my coins are attack coins (Backtrack Badge); `who: Opp` flips the opponent's
+                let mine = who == Side::Me;
                 if until_tails {
-                    while heads < 255 && self.rng.coin() {
+                    while heads < 255 && if mine { self.acoin() } else { self.rng.coin() } {
                         heads += 1;
                     }
                     tails = 1;
                 } else {
                     let k = self.count(pool, p, self.fx_self as usize, flips).clamp(0, 255);
                     for _ in 0..k {
-                        if self.rng.coin() {
+                        if if mine { self.acoin() } else { self.rng.coin() } {
                             heads += 1;
                         } else {
                             tails += 1;
@@ -5873,7 +5920,9 @@ impl Game {
                     self.p[p].slots[s].damage += n as u16 * 10;
                 }
             }
-            Effect::DiscardEnergy { who, n, ref filter, min, upto, all, dest } => {
+            Effect::DiscardEnergy { who, n, ref filter, min, upto, all, dest, per_x } => {
+                // ---- FINAL A ---- `per_x`: n × X cards
+                let n = if per_x { n.saturating_mul(self.x) } else { n };
                 let t = if who.opp() { o } else { p };
                 // [R5 P4] not into the hand while a PassiveNoReturnToHand works (Milotic, F49)
                 if dest == EDest::Hand && self.no_return(pool, t) {
@@ -6127,7 +6176,7 @@ impl Game {
             }
             Effect::Gust => self.swap_active(o, target),
             Effect::CoinGust => {
-                if self.rng.coin() {
+                if self.acoin() {
                     self.swap_active(o, target);
                 }
             }
@@ -6212,7 +6261,7 @@ impl Game {
                 }
             }
             Effect::OppEnergyDiscard { coin, .. } => {
-                if (!coin || self.rng.coin()) && target < self.p[o].n as usize && self.fx_ok(pool, Game::fx_kind(pool, er), p, o, target) {
+                if (!coin || self.acoin()) && target < self.p[o].n as usize && self.fx_ok(pool, Game::fx_kind(pool, er), p, o, target) {
                     return self.open_energy(pool, p, o, target, 1, 1, er, 1, 0);
                 }
             }
@@ -6293,7 +6342,7 @@ impl Game {
                 }
                 self.deck_changed(o, n, false);
             }
-            Effect::Flip => self.last_coin = self.rng.coin(),
+            Effect::Flip => self.last_coin = self.acoin(),
             Effect::SelfCounters { n } => {
                 if self.p[p].n > 0 && !self.p[p].need_active {
                     self.p[p].slots[0].damage += n as u16 * 10;
@@ -6713,6 +6762,40 @@ impl Game {
                 }
             }
             Effect::PassivePrize { .. } | Effect::StadiumPrize { .. } | Effect::PassiveKoTo { .. } | Effect::PassiveNoReturnToHand { .. } => {}
+            // ---- FINAL A ----
+            Effect::GustFilter { optional, .. } => {
+                // the player picks 1 of the opponent's matching Benched Pokémon ("you may": or stops)
+                if self.open_slot(pool, p, 2, true, er, 0, 0, 0) {
+                    if optional {
+                        self.choice.min = 0;
+                    }
+                    return true;
+                }
+            }
+            Effect::BenchToHand => {
+                // Swoobat Happy Return: 1 of my Benched Pokémon (my pick) and its cards to my hand (not while a
+                // PassiveNoReturnToHand works, F49)
+                if !self.no_return(pool, p) {
+                    return self.open_slot(pool, p, 1, true, er, 1, 0, 0);
+                }
+            }
+            Effect::DefenderKoPrizeNext { n } => {
+                // Ribombee: the Defending Pokémon is marked (`dly_turn`, cleared when it leaves the Active Spot or
+                // evolves); its KO during my next turn gives n more Prizes (`ko_prizes`)
+                if self.p[o].n > 0 && !self.p[o].need_active {
+                    let turn = self.turn;
+                    let uid = self.p[o].slots[0].uid;
+                    if self.p[o].slots[0].dly_turn < turn {
+                        self.p[o].slots[0].dly_turn = turn;
+                    }
+                    let pl = &mut self.p[p];
+                    let k = ((turn + 2) / 2 & 1) as usize;
+                    pl.dkp_turn[k] = turn + 2;
+                    pl.dkp_uid[k] = uid;
+                    pl.dkp_n[k] = n;
+                }
+            }
+            Effect::HealMult { .. } => {}
             // ---- R5 P5 ----
             Effect::PlayAsPokemon => {
                 // F48: the fossil Item just played (on top of the discard pile) goes onto the Bench as its twin
@@ -6899,7 +6982,9 @@ impl Game {
         }
         let uid = self.p[p].slots[0].uid;
         if self.p[p].status & CONF != 0 && !self.rng.coin() {
-            self.p[p].slots[0].damage += 30;
+            // ---- FINAL A ---- Lanturn's Confusion: `conf_n` counters
+            let n = if pool.feat.conf_n && self.p[p].conf_n > 0 { self.p[p].conf_n as u16 } else { 3 };
+            self.p[p].slots[0].damage += n * 10;
             self.atk = AttackCtx { uid, attacker: top, ..AttackCtx::NONE };
             self.after_attack(pool);
             return;
@@ -7000,6 +7085,9 @@ impl Game {
         self.p[p].last_atk_def = card;
         self.p[p].last_atk_idx = j as u8;
         self.n_copy_src = 0;
+        // ---- FINAL A ---- the copied attack's coin batches are offered afresh (Backtrack Badge)
+        self.atk.rf_end = [0; 2];
+        self.atk.cb_mode = 0;
     }
 
     /// Devolve player t's slot s by `k` Evolution cards (to hand / deck / discard) (F26).
@@ -7128,12 +7216,20 @@ impl Game {
         if self.atk.pass == 0 {
             while (self.atk.idx as usize) < effs.len() {
                 let i = self.atk.idx as usize;
+                // ---- FINAL A ---- the Backtrack Badge probe's dry run ends before effect `stop`
+                if self.atk.stop != 0 && i >= self.atk.stop as usize {
+                    return;
+                }
                 self.atk.idx += 1;
                 if !self.atk_is_on(i) {
                     continue;
                 }
                 let er = EffRef { card: self.atk.card, list, idx: i as u8 };
                 let e = &effs[i];
+                // ---- FINAL A ---- F53 v2: after a batch of coins, the Backtrack Badge's owner may flip them again
+                if pool.feat.reflip && self.atk.stop == 0 && (i as u8) >= self.atk.rf_end[0] && is_pass0(ad, i) && e.flips_coins() && self.reflip_probe(pool, i, 0) {
+                    return;
+                }
                 // the effect's own Pokémon = the Attacking Pokémon (F31 / F32 `Self`)
                 self.fx_self = self.attacker_slot().unwrap_or(0) as u8;
                 match e {
@@ -7168,10 +7264,12 @@ impl Game {
                     _ => {}
                 }
             }
-            // ---- R5 P2 ---- F53: coin re-flip (Backtrack Badge) before the damage
-            if pool.feat.reflip && self.reflip_offer(pool) {
+            // ---- R5 P2 ---- F53: coin re-flip (Backtrack Badge): replaced by the per-batch probe (FINAL A)
+            // ---- FINAL A ----
+            if self.atk.stop != 0 {
                 return;
             }
+            self.atk.cb_mode = 0;
             self.atk.pass = 1;
             self.atk.idx = 0;
             if self.atk.flags & af::FAIL == 0 {
@@ -7185,12 +7283,20 @@ impl Game {
                         break;
                     }
                     let i = self.atk.idx as usize;
+                    // ---- FINAL A ---- the probe's dry run ends before effect `stop`
+                    if self.atk.stop != 0 && i >= self.atk.stop as usize {
+                        return;
+                    }
                     self.atk.idx += 1;
                     if !self.atk_is_on(i) {
                         continue;
                     }
                     let er = EffRef { card: self.atk.card, list, idx: i as u8 };
                     let e = &effs[i];
+                    // ---- FINAL A ---- F53 v2 (coins flipped after the damage too)
+                    if pool.feat.reflip && self.atk.stop == 0 && (i as u8) >= self.atk.rf_end[1] && !is_pass0(ad, i) && e.flips_coins() && self.reflip_probe(pool, i, 1) {
+                        return;
+                    }
                     self.fx_self = self.attacker_slot().unwrap_or(0) as u8;
                     match e {
                         Effect::SkipUnless { cond, n } | Effect::SkipIf { cond, n } => {
@@ -7211,6 +7317,11 @@ impl Game {
                     }
                 }
             }
+            // ---- FINAL A ----
+            if self.atk.stop != 0 {
+                return;
+            }
+            self.atk.cb_mode = 0;
             self.atk.pass = 2;
             self.atk.pidx = 0;
             self.atk.psrc = 0;
@@ -7244,7 +7355,7 @@ impl Game {
         let o = 1 - p;
         let mut dmg = self.atk.dmg;
         match *e {
-            Effect::Flip => self.last_coin = self.rng.coin(),
+            Effect::Flip => self.last_coin = self.acoin(),
             Effect::NoWeakness => self.atk.flags |= af::NO_WEAK,
             Effect::IgnoreWR => self.atk.flags |= af::NO_WEAK | af::NO_RES,
             Effect::IgnoreResistance => self.atk.flags |= af::NO_RES,
@@ -7271,13 +7382,13 @@ impl Game {
             Effect::PerDiscard { per, ref filter } => dmg += per as i32 * self.p[p].discard.as_slice().iter().filter(|&&c| self.cmatch(pool, filter, c)).count() as i32,
             Effect::CoinDamage { flips, per } => {
                 for _ in 0..flips {
-                    if self.rng.coin() {
+                    if self.acoin() {
                         dmg += per as i32;
                     }
                 }
             }
             Effect::CoinOrFail => {
-                if !self.rng.coin() {
+                if !self.acoin() {
                     self.atk.flags |= af::FAIL;
                 }
             }
@@ -7305,7 +7416,7 @@ impl Game {
             Effect::PerEnergyBoth { per } => dmg += per as i32 * (self.p[p].slots[0].etotal as i32 + self.p[o].slots[0].etotal as i32),
             Effect::CoinUntilTails { per } => {
                 let mut k = 0;
-                while self.rng.coin() && k < 30 {
+                while self.acoin() && k < 30 {
                     dmg += per as i32;
                     k += 1;
                 }
@@ -7832,7 +7943,7 @@ impl Game {
                 }
             }
             Effect::CoinStatus { status, counters } => {
-                if self.rng.coin() && opp_fx(self) {
+                if self.acoin() && opp_fx(self) {
                     self.inflict(pool, o, status);
                     self.set_poison_n(o, status, counters);
                 }
@@ -7885,7 +7996,7 @@ impl Game {
                     pl.team_shield_turn = turn;
                     pl.team_shield_ref = er;
                     pl.team_shield_uid = uid;
-                } else if !coin || self.rng.coin() {
+                } else if !coin || self.acoin() {
                     let turn = self.turn + 1;
                     let s = &mut self.p[p].slots[0];
                     s.shield_turn = turn;
@@ -7916,9 +8027,10 @@ impl Game {
                     return true;
                 }
             }
-            Effect::MultiplyCounters { targets, .. } | Effect::ShuffleOppBench { targets } => {
+            Effect::MultiplyCounters { targets, .. } | Effect::ShuffleOppBench { targets, .. } => {
                 self.mhits = [0; MAX_SLOTS];
-                let bench = matches!(e, Effect::ShuffleOppBench { .. });
+                // [FINAL A] ShuffleOppBench `active`: any of the opponent's Pokémon
+                let bench = matches!(e, Effect::ShuffleOppBench { active: false, .. });
                 if self.open_slot(pool, p, 2, bench, er, 1, 0, targets) {
                     let cand = (0..self.p[o].n as usize).filter(|&s| self.slot_ok(pool, p, o, s)).count() as u8;
                     self.choice.min = targets.min(cand);
@@ -8020,7 +8132,7 @@ impl Game {
                 let extra = if ignore_wr { af::NO_WEAK | af::NO_RES } else { 0 };
                 let amt = if amount_per_x { amount as i32 * self.x as i32 } else { amount as i32 };
                 for &(q, s) in &set[..k] {
-                    if coin && !self.rng.coin() {
+                    if coin && !self.acoin() {
                         continue;
                     }
                     self.hit(pool, q as usize, s as usize, amt, extra);
@@ -8245,6 +8357,13 @@ impl Game {
             self.eot = 0;
         }
         self.cure_both(pool);
+        // ---- FINAL A ---- "during your next turn" (Ribombee) ends here: Checkup KOs are between turns
+        if pool.feat.def_ko_prize {
+            let k = (self.turn / 2 & 1) as usize;
+            if self.p[c].dkp_turn[k] == self.turn {
+                self.p[c].dkp_n[k] = 0;
+            }
+        }
         // F38: extra Poison / Burn counters (Stadium and Abilities), read before the conditions change
         let extra = if pool.feat.checkup_mod { self.checkup_status_extra(pool) } else { [[0u8; 2]; 2] };
         {
@@ -8430,60 +8549,115 @@ impl Game {
         if st == Status::Poisoned && counters > 0 && self.p[q].status & POISON != 0 {
             self.p[q].poison_n = counters;
         }
+        // ---- FINAL A ---- `Status{Confused, counters}` (Lanturn: 8 instead of 3)
+        if st == Status::Confused && counters > 0 && self.p[q].status & CONF != 0 {
+            self.p[q].conf_n = counters;
+        }
     }
 
-    /// [R5 P2, F53] after pass 0: if the attack flipped coins (a coin op of pass 0 ran) and the attacker has a
-    /// working ToolReflip (once per turn if so printed), its owner may flip them all again (YesNo). Only for
-    /// attacks whose pass 0 is scalers only (re-running them is exact). Returns true if the YesNo opened.
-    fn reflip_offer(&mut self, pool: &Pool) -> bool {
-        if self.atk.no_reflip {
-            return false;
-        }
-        self.atk.no_reflip = true;
-        let p = self.cur as usize;
-        let ad = &pool.card(self.atk.card).attacks[self.atk.atk as usize];
-        let mut flipped = false;
-        for (i, e) in ad.effects.iter().enumerate() {
-            if ad.pass0 & (1u64 << (i & 63)) != 0 {
-                if !e.is_scaler() {
-                    return false;
-                }
-                flipped |= self.atk_is_on(i) && matches!(e, Effect::Flip | Effect::CoinDamage { flips: 1.., .. } | Effect::CoinOrFail | Effect::CoinUntilTails { .. });
+    // ---- FINAL A ----
+    /// [Final A] Stadium HealMult (Legendary Trench): the factor applied to every heal (1 = none)
+    fn heal_factor(&self, pool: &Pool) -> u16 {
+        let mut f = 1u16;
+        for e in self.stadium_effects(pool) {
+            if let Effect::HealMult { factor } = *e {
+                f = f.saturating_mul(factor.max(1) as u16);
             }
         }
-        let Some(sa) = self.attacker_slot() else { return false };
-        if !flipped {
-            return false;
+        f
+    }
+
+    /// [Final A, F53 v2] A coin of the attacking player for the current attack: live, recorded by the Backtrack
+    /// Badge probe's dry run (`cb_mode` 1), or replayed from the coins the player saw and kept (`cb_mode` 2).
+    #[inline]
+    fn acoin(&mut self) -> bool {
+        if self.atk.cb_mode == 0 {
+            return self.rng.coin();
         }
-        let sl = self.p[p].slots[sa];
+        self.acoin_slow()
+    }
+
+    fn acoin_slow(&mut self) -> bool {
+        if self.atk.cb_mode == 1 {
+            let c = self.rng.coin();
+            let a = &mut self.atk;
+            if a.cb_n < 64 {
+                a.cb |= (c as u64) << a.cb_n;
+            }
+            a.cb_n = a.cb_n.saturating_add(1);
+            return c;
+        }
+        let a = &mut self.atk;
+        if a.cb_pos < a.cb_n.min(64) {
+            let c = (a.cb >> a.cb_pos) & 1 != 0;
+            a.cb_pos += 1;
+            if a.cb_pos >= a.cb_n {
+                a.cb_mode = 0;
+            }
+            return c;
+        }
+        a.cb_mode = 0;
+        self.rng.coin()
+    }
+
+    /// [Final A, F53 v2] Backtrack Badge: "after you flip any coins for an attack of the Colorless Pokémon this
+    /// card is attached to, you may ignore all results of those coin flips and begin flipping those coins
+    /// again" (once during your turn). Called before the attack's effect `i` (of pass `pass`) that flips coins,
+    /// when the attacker has a working ToolReflip. The batch = effect i and the effects after it that only
+    /// flip, test conditions or scale damage (pass 0: "flip 3 coins" written as Flip / SkipUnless runs). The
+    /// batch is dry-run on a copy (its coins recorded), the coins are stored in `atk.cb` (public: both players
+    /// see them) and the attacker answers a YesNo: yes = the batch runs with new coins, no = with these.
+    /// Returns true if the YesNo opened (the attack resumes at effect i).
+    fn reflip_probe(&mut self, pool: &Pool, i: usize, pass: usize) -> bool {
+        let p = self.cur as usize;
+        let Some(sa) = self.attacker_slot() else { return false };
         let turn = self.turn;
+        let sl = self.p[p].slots[sa];
+        let mut badge = None;
         for (from, e) in self.attached_fx(pool, p, &sl) {
             if let Effect::ToolReflip { once_per_turn } = *e {
                 if once_per_turn && self.p[p].reflip_turn == turn {
                     continue;
                 }
-                let idx = pool.card(from).effects.iter().position(|x| matches!(x, Effect::ToolReflip { .. })).unwrap_or(0);
-                self.open_yesno(p, Purpose::Effect, EffRef { card: from, list: 0, idx: idx as u8 }, 0);
-                return true;
+                let k = pool.card(from).effects.iter().position(|x| matches!(x, Effect::ToolReflip { .. })).unwrap_or(0);
+                badge = Some(EffRef { card: from, list: 0, idx: k as u8 });
+                break;
             }
         }
-        false
-    }
-
-    /// [R5 P2, F53] "begin flipping those coins again": pass 0 restarts (the RNG goes on).
-    fn reflip_restart(&mut self, pool: &Pool, once_per_turn: bool) {
-        let p = self.cur as usize;
-        if once_per_turn {
-            self.p[p].reflip_turn = self.turn;
+        let Some(er) = badge else { return false };
+        let ad = &pool.card(self.atk.card).attacks[self.atk.atk as usize];
+        let effs = &ad.effects;
+        let mut j = i + 1;
+        while j < effs.len() {
+            let e = &effs[j];
+            let p0 = is_pass0(ad, j);
+            let ok = e.flips_coins()
+                || matches!(e, Effect::SkipUnless { .. } | Effect::SkipIf { .. })
+                || if pass == 0 { !p0 || (e.is_scaler() && !matches!(e, Effect::Optional { .. })) } else { p0 };
+            if !ok {
+                break;
+            }
+            j += 1;
         }
-        self.reset_registers();
-        self.atk.dmg = pool.card(self.atk.card).attacks[self.atk.atk as usize].damage as i32;
-        self.atk.flags = 0;
-        self.atk.on = u64::MAX;
-        self.atk.idx = 0;
-        self.atk.pass = 0;
-        // a printed "once": offered again only without once_per_turn
-        self.atk.no_reflip = once_per_turn;
+        self.atk.rf_end[pass] = j as u8;
+        let mut g = *self;
+        g.atk.idx = i as u8;
+        g.atk.stop = j as u8;
+        g.atk.cb = 0;
+        g.atk.cb_n = 0;
+        g.atk.cb_mode = 1;
+        g.attack_run(pool);
+        if g.atk.cb_n == 0 {
+            return false;
+        }
+        self.rng = g.rng;
+        self.atk.cb = g.atk.cb;
+        self.atk.cb_n = g.atk.cb_n;
+        self.atk.cb_pos = 0;
+        self.atk.cb_mode = 0;
+        self.atk.idx = i as u8;
+        self.open_yesno(p, Purpose::Effect, er, 0);
+        true
     }
 
     fn next_turn(&mut self, pool: &Pool) {
@@ -9028,6 +9202,15 @@ impl Game {
                     }
                     pz -= r.n as i32;
                 }
+            }
+        }
+        // ---- FINAL A ---- DefenderKoPrizeNext (Ribombee): the marked Defending Pokémon KO'd during the
+        // taker's next turn (by anything), still the Active since the attack
+        if pool.feat.def_ko_prize {
+            let tk = &self.p[1 - q];
+            let k = (self.turn / 2 & 1) as usize;
+            if tk.dkp_n[k] > 0 && tk.dkp_turn[k] == self.turn && cur == 1 - q && i == 0 && !self.p[q].need_active && sl.uid == tk.dkp_uid[k] && sl.dly_turn != 0 && sl.dly_turn + 2 >= tk.dkp_turn[k] {
+                pz += tk.dkp_n[k] as i32;
             }
         }
         if pool.feat.prize_mod {

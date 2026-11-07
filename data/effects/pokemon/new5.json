@@ -584,8 +584,12 @@
  "sv5-76": {
   "attacks": {
    "Plentiful Pollen": {
-    "effects": [],
-    "approx": "'if the Defending Pokémon is Knocked Out during your next turn, take 2 more Prizes' has no op (TurnPrizeBonus would also reward KOs of other Pokémon: stronger); left out (weaker)"
+    "effects": [
+     {
+      "op": "DefenderKoPrizeNext",
+      "n": 2
+     }
+    ]
    }
   }
  },

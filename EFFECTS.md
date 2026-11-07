@@ -1022,6 +1022,39 @@ Reforged Axe `[BeforeDamage 1, DiscardTools{who: Self, all}, FailUnless XGe 1]`;
 - An attack's `Attach{to: {where: Self}}` attaches to the Attacking Pokémon wherever it is (Return Charge
   `[SkipUnless BenchHas 1 n:2, SwitchSelf, Attach{from: Hand, n: 2, filter: Basic Lightning, to: Self}]`: the
   switch first, so a "no Energy from hand onto the Defending Pokémon" lock is left behind with the Active Spot).
+### Final round A (tests/final_a.rs)
+
+- **Coin re-flip v2 (Backtrack Badge, `ToolReflip`).** Every coin batch of the holder's attack can be flipped
+  again, before or after the damage. Before an attack effect that flips the attacking player's coins (`Flip`,
+  `CoinDamage`, `CoinOrFail`, `CoinUntilTails`, `CoinCount` (`who: Me`), `CoinStatus`, `CoinGust`, `CoinProtect`,
+  `CoinDraw`, `Shield{coin}`, `OppEnergyDiscard{coin}`, `DamageEach{coin}`), when the attacker has a working
+  ToolReflip (holder filter, Tool not switched off, not used this turn if `once_per_turn`), the batch is flipped
+  first and shown (`atk.cb` / `cb_n`, public); the attacker answers a YesNo: yes = those results are ignored and
+  the batch flips new coins, no = the batch uses the shown coins. The batch is that effect plus the effects after
+  it that only flip, test a condition or scale damage (pass 0: a "flip 2 coins" written as `Flip` / `SkipUnless`
+  pairs is one batch; effects of the other pass are skipped over). Pass 0 may hold target picks before the coins
+  (Tauros); pass-1 coins (after the damage) are covered. Declining one batch keeps the Badge for a later batch of
+  the same attack. The Confusion coin and the opponent's coins are not "coins for the attack".
+- `DiscardEnergy{…, per_x: true}`: n × X cards (Lugia ex `[CoinCount{until_tails}, DiscardEnergy{who: OppActive,
+  n: 1, per_x}]`, no cap).
+- `Status{status: "Confused", counters: n}` / `CoinStatus{…}`: this Confusion places n counters on tails instead
+  of 3 (Lanturn `counters: 8`); a new Confusion replaces the amount (`Player.conf_n`).
+- `ESlot` `"Attacker"`: the Attacking Pokémon, found by uid also after it left the Active Spot during its attack
+  (`OnDamaged` triggers: Turtonator Shell Spikes `DiscardEnergy{who: Attacker}`; Ability-effect prevention applies).
+- `{"op":"GustFilter","filter":{…},"optional":true}`: the player picks 1 of the opponent's Benched Pokémon matching
+  `filter` and switches it in; `optional` = "you may" (StopPick). Ledian: ability `OnEvolve`, `"optional": false`,
+  `[GustFilter{filter {hp_left_le: 90}, optional}]` (the YesNo and the pick are one decision).
+- `ShuffleOppBench{targets, active: true}`: the opponent's Active may be picked too (Shiftry Reversing Gust); the
+  opponent then promotes (no Pokémon left: they lose).
+- `{"op":"BenchToHand"}` (attack): 1 of my Benched Pokémon (my pick) and all attached cards into my hand
+  (Swoobat Happy Return; nothing while a PassiveNoReturnToHand works).
+- `{"op":"DefenderKoPrizeNext","n":2}` (attack, Ribombee): during my next turn, if the Defending Pokémon is Knocked
+  Out (by anything, while it is the Active: it must not have left the Active Spot or evolved since, like
+  `Delayed{on: Defending}`), I take n more Prizes. Not during Pokémon Checkup (between turns).
+- Stadium `{"op":"HealMult","factor":2}` (Legendary Trench): every heal of either player's Pokémon heals factor ×
+  the amount (never more than the damage).
+- Stadium `StadiumRetreat{delta, filter}` (`set` is now optional): the matching Pokémon's Retreat Cost is `delta`
+  Colorless more / less, applied with the other increases / reductions (Paradise Resort `delta: -1`, Psyduck).
 
 ## Not yet in the language
 

@@ -408,8 +408,12 @@
   ]
  },
  "Legendary Trench": {
-  "effects": [],
-  "approx": "needs-R5: Stadium doubling all healing; does nothing"
+  "effects": [
+   {
+    "op": "HealMult",
+    "factor": 2
+   }
+  ]
  },
  "Occa Berry": {
   "effects": [
@@ -427,13 +431,12 @@
   "effects": [
    {
     "op": "StadiumRetreat",
-    "set": 0,
+    "delta": -1,
     "filter": {
      "name": "Psyduck"
     }
    }
-  ],
-  "approx": "Retreat Cost set to 0 (every Psyduck in the pool has Retreat 1); a Retreat increase from another effect is not kept"
+  ]
  },
  "Passho Berry": {
   "effects": [

@@ -2569,9 +2569,17 @@
  },
  "sv7-3": {
   "ability": {
-   "trigger": "Passive",
-   "effects": [],
-   "approx": "Gust has no target filter (90 HP or less remaining); an unrestricted gust would be stronger, so it is left out"
+   "trigger": "OnEvolve",
+   "optional": false,
+   "effects": [
+    {
+     "op": "GustFilter",
+     "filter": {
+      "hp_left_le": 90
+     },
+     "optional": true
+    }
+   ]
   },
   "attacks": {
    "Swift": {
