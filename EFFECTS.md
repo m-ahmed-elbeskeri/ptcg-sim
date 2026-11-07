@@ -997,6 +997,48 @@ Reforged Axe `[BeforeDamage 1, DiscardTools{who: Self, all}, FailUnless XGe 1]`;
 - Event-trigger abilities (F43 `OppEvolveFromHand`, …) honour `no_stack`: one working copy per ability name triggers
   (Team Rocket's Ampharos Darkest Impulse).
 
+### Final round B (hidden information, reveals; tests/final_b.rs)
+
+**What a player knows of the opponent's hidden cards.** `Player.peek_lo/peek_n/peek_c` (deck positions, counted
+from the bottom, and the card ids there) and `Player.pz_seen/pz_c` (Prize positions). `fixed_hidden` (so
+`determinize` and `determinize_with`) keeps a position only while the card there is still the one seen. A shuffle of
+that deck ends the deck knowledge; draws / mills from the top drop the cards that left (a drawn card that was seen
+becomes a known hand card, F29); cards put under the deck move the known positions up; a Prize that was seen and is
+taken becomes a known hand card. Any change that isn't tracked makes the ids differ, so the knowledge is dropped
+rather than kept wrong. The deck's owner learns nothing from the opponent looking.
+
+- `{"op":"PeekOppTop","look":1}`: look at the opponent's top `look` cards (Mischievous Tentacles:
+  `[BeforeDamage 1, PeekOppTop, Optional 1, OppShuffleDeck]`; the `BeforeDamage` makes the look come before the
+  pass-0 "you may").
+- Reorder the opponent's top cards: `Search{from: OppTop, look: 5, n: 5, min: 5, dest: Top, rest: Keep}` (first
+  pick on top). The chooser knows the new order; the owner's `known_top` is cleared (Fortunate Eye, Disruptive Radar).
+- `{"op":"LookPrize"}`: the player picks 1 of the opponent's face-down Prizes it hasn't seen (`PickOpt`, option k =
+  the k-th such position) and knows it from then on (Searching Eyes).
+
+**Reveals**
+- `Search{from: Hand, dest: "Reveal", n: 99, filter}`: "reveal any number of … from your hand": each picked card is
+  shown to the opponent (`known_hand`) and held aside until the search ends (it isn't offered again), then goes
+  back to the hand; X = cards revealed. With `distinct_types: true`, X = the number of different types (a second
+  card of a revealed type adds nothing, so it isn't offered). `dest: Reveal` needs `from: Hand` (load error).
+  Weaponized Swords `[Search{Hand, Reveal, 99, filter {names: [Honedge, Doublade, Aegislash]}}, PerX 60]`;
+  Colorful Whip `[Search{Hand, Reveal, 99, filter {kind: Pokemon}, distinct_types}, PerX 30]`. `MAX_HOLD` is 12.
+- `{"op":"RevealBottom","n":7,"count":filter,"keep":filter}`: reveal my bottom n cards; X = those matching `count`;
+  those matching `keep` are shuffled back into my deck (no shuffle when none is), the others are discarded.
+  Bug Out `[RevealBottom{7, count {kind: Pokemon, attack: "Bug Out"}, keep {kind: Pokemon}}, PerX 50]`.
+
+**Other**
+- filter field `names: ["Maushold", "Maushold ex"]` (1–4 names): the card name is one of these.
+- `Search{dest: Bench, any_stage: true}`: Evolution Pokémon matching the filter may be put onto the Bench too
+  (Familial March); only Pokémon. `any_stage` needs `dest: Bench`.
+- `UseTrainer{…, costs: true}`: Supporters with modes (each legal mode is its own option, a targeted mode needs a
+  target) and with a discard cost (playable when the hand has that many cards; the player picks the cards to
+  discard before the effect runs, the whole hand if it is exactly the cost) can be used too (Supernatural
+  Shapeshifter). Fix: `UseTrainer{from: MillTop}` now offers the milled card (it read a stale `copy_src`).
+  Look-Alike Show (sv5-63) keeps the old behaviour (no `costs`).
+- `Attach{from: OppDiscard | OppDeck | OppTop}`: the cards go to the zone owner's Pokémon (the attacker picks them;
+  a Pokémon protected from the attack's effects is not a recipient): Mischievous Painting
+  `[Attach{from: OppDiscard, n: 3, filter {kind: Energy}}]`.
+
 ## Not yet in the language
 
 If a card needs one of these, encode what you can, add an `approx` note, and list the missing op in your report:

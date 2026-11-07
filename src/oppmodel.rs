@@ -227,6 +227,12 @@ impl Game {
                 fixed[c as usize] += 1;
             }
         }
+        // ---- FINAL B ---- face-down Prizes obs has looked at (LookPrize) stay too
+        for (k, &c) in self.p[o].prizes.as_slice().iter().enumerate() {
+            if fx.prizes & !self.p[o].prize_up & (1 << k) != 0 {
+                fixed[c as usize] += 1;
+            }
+        }
         // target list T = max(L, K), trimmed back to 60 copies that keep K
         let l = post.sample(&mut r);
         let mut t: Vec<u8> = (0..n).map(|c| model.count(l, c as u16)).collect();

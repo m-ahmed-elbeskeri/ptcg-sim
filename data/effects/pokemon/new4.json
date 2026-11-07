@@ -423,8 +423,11 @@
  "sv10-15": {
   "attacks": {
    "Searching Eyes": {
-    "effects": [],
-    "approx": "looking at a face-down Prize card (information only) is not modelled"
+    "effects": [
+     {
+      "op": "LookPrize"
+     }
+    ]
    }
   }
  },
@@ -2816,188 +2819,24 @@
    "Weaponized Swords": {
     "effects": [
      {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "HandHas",
-       "n": 1,
-       "filter": {
-        "name": "Honedge"
-       }
-      },
-      "n": 1
+      "op": "Search",
+      "from": "Hand",
+      "dest": "Reveal",
+      "n": 99,
+      "filter": {
+       "names": [
+        "Honedge",
+        "Doublade",
+        "Aegislash"
+       ]
+      }
      },
      {
-      "op": "BonusDamage",
-      "amount": 60
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "HandHas",
-       "n": 2,
-       "filter": {
-        "name": "Honedge"
-       }
-      },
-      "n": 1
-     },
-     {
-      "op": "BonusDamage",
-      "amount": 60
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "HandHas",
-       "n": 3,
-       "filter": {
-        "name": "Honedge"
-       }
-      },
-      "n": 1
-     },
-     {
-      "op": "BonusDamage",
-      "amount": 60
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "HandHas",
-       "n": 4,
-       "filter": {
-        "name": "Honedge"
-       }
-      },
-      "n": 1
-     },
-     {
-      "op": "BonusDamage",
-      "amount": 60
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "HandHas",
-       "n": 1,
-       "filter": {
-        "name": "Doublade"
-       }
-      },
-      "n": 1
-     },
-     {
-      "op": "BonusDamage",
-      "amount": 60
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "HandHas",
-       "n": 2,
-       "filter": {
-        "name": "Doublade"
-       }
-      },
-      "n": 1
-     },
-     {
-      "op": "BonusDamage",
-      "amount": 60
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "HandHas",
-       "n": 3,
-       "filter": {
-        "name": "Doublade"
-       }
-      },
-      "n": 1
-     },
-     {
-      "op": "BonusDamage",
-      "amount": 60
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "HandHas",
-       "n": 4,
-       "filter": {
-        "name": "Doublade"
-       }
-      },
-      "n": 1
-     },
-     {
-      "op": "BonusDamage",
-      "amount": 60
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "HandHas",
-       "n": 1,
-       "filter": {
-        "name": "Aegislash"
-       }
-      },
-      "n": 1
-     },
-     {
-      "op": "BonusDamage",
-      "amount": 60
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "HandHas",
-       "n": 2,
-       "filter": {
-        "name": "Aegislash"
-       }
-      },
-      "n": 1
-     },
-     {
-      "op": "BonusDamage",
-      "amount": 60
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "HandHas",
-       "n": 3,
-       "filter": {
-        "name": "Aegislash"
-       }
-      },
-      "n": 1
-     },
-     {
-      "op": "BonusDamage",
-      "amount": 60
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "HandHas",
-       "n": 4,
-       "filter": {
-        "name": "Aegislash"
-       }
-      },
-      "n": 1
-     },
-     {
-      "op": "BonusDamage",
-      "amount": 60
+      "op": "PerX",
+      "per": 60
      }
     ],
-    "damage": 0,
-    "approx": "every matching card is revealed (the player always reveals all, up to 4 of each name)"
+    "damage": 0
    }
   }
  },

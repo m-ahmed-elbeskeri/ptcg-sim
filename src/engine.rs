@@ -735,6 +735,12 @@ impl Game {
                 return false;
             }
         }
+        // ---- FINAL B ---- `names`: the card name is one of these
+        if let Some(ns) = x.names {
+            if !ns.iter().any(|n| !n.as_bytes().is_empty() && n.as_bytes() == d.name.as_bytes()) {
+                return false;
+            }
+        }
         // ---- in-play fields
         let in_play = x.damaged.is_some()
             || x.counters.is_some()
@@ -1374,10 +1380,16 @@ impl Game {
         rng.shuffle(p[i].deck.as_mut_slice());
         p[i].known_top = 0;
         p[i].known_bottom = 0;
+        // [Final B] the opponent's knowledge of this deck (PeekOppTop) is gone
+        p[1 - i].peek_n = 0;
     }
 
     #[inline]
     fn draw(&mut self, i: usize) -> bool {
+        // [Final B] a card the opponent looked at is drawn: they know it is in this hand now
+        if self.p[1 - i].peek_n != 0 {
+            self.peek_drawn(i);
+        }
         let pl = &mut self.p[i];
         match pl.deck.pop() {
             Some(c) => {
@@ -1403,6 +1415,11 @@ impl Game {
         let len = pl.deck.len;
         pl.known_top = pl.known_top.min(len);
         pl.known_bottom = pl.known_bottom.min(len - pl.known_top);
+        // [Final B] the opponent's known positions past the new top are gone
+        let pk = &mut self.p[1 - q];
+        if pk.peek_n != 0 {
+            pk.peek_n = (pk.peek_n as usize).min((len as usize).saturating_sub(pk.peek_lo as usize)) as u8;
+        }
     }
 
     fn hand_to_deck(&mut self, i: usize) {
@@ -2433,7 +2450,8 @@ impl Game {
         }
         match ch.dest {
             Dst::Bench => {
-                r.basic_only = true;
+                // [Final B] `any_stage`: Evolution Pokémon too (Familial March)
+                r.basic_only = !matches!(self.choice_effect(pool), Some(Effect::Search { any_stage: true, .. }));
                 r.bench_room = true;
             }
             Dst::AttachChosen => r.recipient = (0..self.p[who].n as usize).any(|s| self.recipient_ok(pool, who, s)),
@@ -2464,6 +2482,10 @@ impl Game {
             return false;
         }
         if r.bench_room && !self.bench_room(pool, self.choice.who as usize) {
+            return false;
+        }
+        // ---- FINAL B ---- `any_stage`: only Pokémon go onto the Bench
+        if r.bench_room && !r.basic_only && !d.is_pokemon() {
             return false;
         }
         if r.candy_root != NONE && !(d.is_pokemon() && d.stage == 2 && d.root == r.candy_root) {
@@ -2532,6 +2554,10 @@ impl Game {
         }
         // [R5 P5] F51: a Pokémon Tool goes only to a Pokémon without a Tool
         if c != NONE && pool.card(c).kind == Kind::Tool && pl.slots[s].tool != NONE {
+            return false;
+        }
+        // ---- FINAL B ---- attaching to the opponent's Pokémon is an effect on it (Mischievous Painting)
+        if self.attach_from_opp(pool) && !self.fx_ok(pool, Game::fx_kind(pool, self.choice.eff), 1 - q, q, s) {
             return false;
         }
         match Game::eff_at(pool, self.choice.eff) {
@@ -2698,7 +2724,7 @@ impl Game {
                 let me = self.fx_self as usize;
                 self.ko_ok(pool, e, ch.eff, q, t, s, me) && (w != KoWhere::LeastHp || self.hp_left(pool, t, s) == self.ko_least_hp(pool, e, ch.eff, q, me))
             }
-            (_, Game::USE_TARGET_STEP) => self.use_target_ok(pool, q, ch.eff.card, t, s),
+            (_, Game::USE_TARGET_STEP) => self.use_target_ok(pool, q, ch.eff.card, ch.eff.list, t, s),
             // ---- R5 P5 ----
             _ => true,
         }
@@ -4255,6 +4281,7 @@ impl Game {
                 let kt = pl.known_top.saturating_sub(k as u8);
                 pl.known_top = kt;
                 pl.known_bottom = (pl.known_bottom + k as u8).min(pl.deck.len - kt);
+                self.peek_under(q, k);
             }
             Rest::ShuffleBottom => {
                 // shuffled, then under the deck: nobody knows their order
@@ -4265,6 +4292,7 @@ impl Game {
                 rng.shuffle(&mut pl.deck.c[..k]);
                 pl.known_top = pl.known_top.saturating_sub(k as u8);
                 pl.known_bottom = 0;
+                self.peek_under(q, k);
             }
         }
     }
@@ -4373,6 +4401,7 @@ impl Game {
         pl.deck.c[..k].copy_from_slice(&self.hold[..k]);
         pl.deck.len += k as u8;
         self.n_hold = 0;
+        self.peek_under(q, k);
         let Game { p, rng, .. } = self;
         rng.shuffle(&mut p[q].deck.as_mut_slice()[..(nr + k).min(d + k)]);
     }
@@ -4538,6 +4567,20 @@ impl Game {
                     self.p[q].deck.push(c);
                 }
             }
+            // ---- FINAL B ---- a revealed hand card is held aside (not offered again) until the search ends
+            Dst::Reveal => {
+                if (self.n_hold as usize) < MAX_HOLD {
+                    self.hold[self.n_hold as usize] = c;
+                    self.n_hold += 1;
+                    if self.n_hold as usize == MAX_HOLD {
+                        self.choice.left = 0;
+                    }
+                } else {
+                    self.p[q].hand.push(c);
+                    self.choice.picked -= 1;
+                    self.choice.left = 0;
+                }
+            }
             Dst::AttachSelf => {
                 if pool.feat.locks2 && ctx < self.p[q].n as usize && self.choice.zone == Src::Hand && self.hand_attach_locked(pool, q, ctx, c) {
                     // [R5 P3] DefenderLock{attach_from_hand} (F42): the card stays in hand
@@ -4584,11 +4627,13 @@ impl Game {
                 }
             }
             Dst::AttachChosen => {
+                // [Final B] a card from the opponent's zone goes to one of their Pokémon (Mischievous Painting)
+                let sides = if self.attach_from_opp(pool) { 2 } else { 1 };
                 let ch = &mut self.choice;
                 ch.pending = c;
                 ch.kind = ChoiceKind::PickSlot;
                 ch.purpose = Purpose::AttachRecipient;
-                ch.sides = 1;
+                ch.sides = sides;
                 ch.lo = 0;
                 return;
             }
@@ -4613,6 +4658,27 @@ impl Game {
             self.shuffle_deck(q);
         }
         let k = self.n_hold as usize;
+        // ---- FINAL B ---- the revealed hand cards go back into the hand, known to the opponent; cards
+        // put back on top of the opponent's deck (Fortunate Eye) are known to the chooser, not to their owner
+        let chooser = self.actor();
+        if k > 0 && ch.dest == Dst::Reveal {
+            for i in 0..k {
+                let c = self.hold[i];
+                self.p[q].hand.push(c);
+                self.reveal_in_hand(q, c);
+            }
+            self.n_hold = 0;
+        } else if k > 0 && ch.dest == Dst::Top && chooser != q && matches!(ch.zone, Src::Top | Src::Deck | Src::Bottom) {
+            let pl = &mut self.p[q];
+            for i in (0..k).rev() {
+                pl.deck.push(self.hold[i]);
+            }
+            pl.known_top = 0;
+            self.n_hold = 0;
+            let kept = if ch.zone == Src::Top && matches!(Game::eff_at(pool, ch.eff), Some(Effect::Search { rest: Rest::Keep, .. })) { ch.look as usize } else { 0 };
+            self.peek_set(chooser, k + kept);
+        }
+        let k = self.n_hold as usize;
         if k > 0 {
             let pl = &mut self.p[q];
             match ch.dest {
@@ -4625,6 +4691,11 @@ impl Game {
                     pl.deck.len += k as u8;
                     // the owner knows the order of what they put there (F11)
                     pl.known_bottom = (pl.known_bottom + k as u8).min(pl.deck.len - pl.known_top);
+                    let o = 1 - q;
+                    let pk = &mut self.p[o];
+                    if pk.peek_n != 0 {
+                        pk.peek_lo = pk.peek_lo.saturating_add(k as u8);
+                    }
                 }
                 _ => {
                     for i in (0..k).rev() {
@@ -5158,13 +5229,27 @@ impl Game {
                     }
                     // ---- R5 P3 ----
                     // ---- R5 P4 ----
-                    (Effect::UseTrainer { from, filter, .. }, _) => {
+                    (Effect::UseTrainer { from, filter, costs, .. }, _) => {
                         // F46: option k = the k-th candidate (the last option of an optional one declines); its
                         // effect list runs next, as this effect, with its target picked first (NO_TARGET)
-                        let mut buf = [NONE; 8];
-                        let n = self.use_candidates(pool, p, from, filter, &mut buf);
+                        let mut buf = [(NONE, 0u8); 8];
+                        let n = self.use_candidates(pool, p, from, filter, costs, &mut buf);
                         if (k as usize) < n {
-                            self.push_resume(Resume { card: buf[k as usize], list: 0, idx: 0, target: NO_TARGET, player: p as u8, end: 0 });
+                            let (c, list) = buf[k as usize];
+                            self.push_resume(Resume { card: c, list, idx: 0, target: NO_TARGET, player: p as u8, end: 0 });
+                            // ---- FINAL B ---- a discard cost is paid first (the player picks the cards)
+                            let cost = pool.card(c).discard_cost;
+                            if cost > 0 {
+                                if self.p[p].hand.len() <= cost as usize {
+                                    while let Some(x) = self.p[p].hand.pop() {
+                                        self.p[p].discard.push(x);
+                                    }
+                                } else {
+                                    self.choice = Choice { kind: ChoiceKind::PickCard, purpose: Purpose::TrainerCost, zone: Src::Hand, dest: Dst::Discard, who: p as u8, left: cost, min: cost, ..Choice::EMPTY };
+                                    self.phase = Phase::Choose(p as u8);
+                                    return;
+                                }
+                            }
                         }
                         self.end_choice(pool);
                     }
@@ -5187,9 +5272,24 @@ impl Game {
                                 self.reveal_in_hand(o, pz);
                             }
                         }
+                        // [Final B] that Prize is face up now (no longer only seen)
+                        self.p[p].pz_seen &= !(1u8 << j.min(7));
                         self.end_choice(pool);
                     }
                     // ---- R5 P5 ----
+                    // ---- FINAL B ----
+                    (Effect::LookPrize, _) => {
+                        // option k = the k-th face-down Prize of the opponent not seen yet
+                        let m = self.look_prize_options(p);
+                        if let Some(j) = (0..6).filter(|&i| m & (1 << i) != 0).nth(k as usize) {
+                            let o = 1 - p;
+                            let c = self.p[o].prizes.c[j];
+                            self.p[p].pz_seen |= 1 << j;
+                            self.p[p].pz_c[j] = c;
+                            self.mark_public(o, c);
+                        }
+                        self.end_choice(pool);
+                    }
                     _ => self.end_choice(pool),
                 }
             }
@@ -5346,9 +5446,10 @@ impl Game {
                     i = to;
                     continue;
                 }
-                _ if list == 0 && target == NO_TARGET as usize && Game::trainer_target_effect(e) => {
+                _ if (list == 0 || (MODE_LIST..STADIUM_LIST).contains(&list)) && target == NO_TARGET as usize && Game::trainer_target_effect(e) => {
                     // F46 UseTrainer: a targeted effect of a Trainer used without playing it: its target is picked first
-                    if self.open_slot(pool, p, Game::use_target_sides(pool.card(card).target), false, er, Self::USE_TARGET_STEP, 0, 0) {
+                    // ([Final B] a used mode: the mode's target kind)
+                    if self.open_slot(pool, p, Game::use_target_sides(Game::use_list_target(pool.card(card), list).0), false, er, Self::USE_TARGET_STEP, 0, 0) {
                         self.push_resume(Resume { card, list, idx: i as u8, target: target as u8, player: p as u8, end });
                         return;
                     }
@@ -5578,6 +5679,7 @@ impl Game {
                     pl.hand.clear();
                     pl.known_hand.clear();
                     self.deck_changed(o, 0, true);
+                    self.peek_under(o, k);
                     for _ in 0..n {
                         self.draw(o);
                     }
@@ -5605,6 +5707,7 @@ impl Game {
                     pl.hand.clear();
                     pl.known_hand.clear();
                     self.deck_changed(q, 0, true);
+                    self.peek_under(q, k);
                     self.x = self.x.saturating_add(k as u8);
                 }
             }
@@ -5641,6 +5744,9 @@ impl Game {
                     }
                 }
                 self.deck_changed(p, k as u8, true);
+                // [Final B] the opponent's knowledge of these Prizes / this deck is gone
+                self.p[o].pz_seen = 0;
+                self.p[o].peek_n = 0;
             }
             Effect::DiscardTo { n } => {
                 let k = self.p[p].hand.len();
@@ -6193,6 +6299,7 @@ impl Game {
                 pl.deck.c[..nr].copy_from_slice(&rest[..nr]);
                 pl.deck.len += nr as u8;
                 self.deck_changed(p, look, true);
+                self.peek_under(p, nr);
                 // "attach any number of them in any way you like": a recipient per card, or stop
                 if self.n_hold > 0 {
                     if self.open_slot(pool, p, 1, false, er, 1, 0, 0) {
@@ -6390,6 +6497,7 @@ impl Game {
                             pl.deck.c[0] = c;
                             pl.deck.len += 1;
                             self.deck_changed(o, 0, true);
+                            self.peek_under(o, 1);
                         }
                     }
                     if reveal && dest != HandDest::Discard {
@@ -6482,19 +6590,23 @@ impl Game {
                 self.phase = Phase::Over;
             }
             Effect::ByOpp { .. } => {} // run_effects / attack_pass1 run the block as the opponent
-            Effect::UseTrainer { from, filter, optional } => {
+            Effect::UseTrainer { from, filter, optional, costs } => {
                 // F46: the candidates (a milled card first goes to the discard pile), then a PickOpt (one option settles)
                 if from == UseFrom::MillTop {
                     match self.p[p].deck.pop() {
                         Some(c) => {
                             self.p[p].discard.push(c);
                             self.deck_changed(p, 1, false);
+                            // ---- FINAL B ---- the milled card is the candidate (it was never recorded: the
+                            // attack used whatever an earlier CopyAttack had left in `copy_src`)
+                            self.copy_src[0] = c;
+                            self.n_copy_src = 1;
                         }
                         None => return false,
                     }
                 }
-                let mut buf = [NONE; 8];
-                let k = self.use_candidates(pool, p, from, filter, &mut buf);
+                let mut buf = [(NONE, 0u8); 8];
+                let k = self.use_candidates(pool, p, from, filter, costs, &mut buf);
                 if k > 0 {
                     self.choice = Choice { kind: ChoiceKind::PickOpt, purpose: Purpose::Effect, eff: er, who: p as u8, n_opts: (k + optional as usize) as u8, ..Choice::EMPTY };
                     self.phase = Phase::Choose(p as u8);
@@ -6561,6 +6673,18 @@ impl Game {
                     }
                 }
             }
+            // ---- FINAL B ----
+            Effect::PeekOppTop { look } => self.peek_set(p, look as usize),
+            Effect::LookPrize => {
+                // the player picks 1 of the opponent's face-down Prizes it hasn't seen yet (one option settles)
+                let k = self.look_prize_options(p).count_ones() as u8;
+                if k > 0 {
+                    self.choice = Choice { kind: ChoiceKind::PickOpt, purpose: Purpose::Effect, eff: er, who: p as u8, n_opts: k, ..Choice::EMPTY };
+                    self.phase = Phase::Choose(p as u8);
+                    return true;
+                }
+            }
+            Effect::RevealBottom { n, count, keep } => self.reveal_bottom(pool, p, n as usize, count, keep),
             _ => {}
         }
         false
@@ -8541,6 +8665,21 @@ impl Game {
             // F56 (2): obs is picking from the opponent's deck: the looked-at window stays
             f.deck = window(ch.look, ch.zone);
         }
+        // ---- FINAL B ---- the opponent's deck cards / face-down Prizes obs has looked at (while still in place)
+        let ob = &self.p[obs];
+        for i in 0..ob.peek_n as usize {
+            let pos = ob.peek_lo as usize + i;
+            if pos < len && pl.deck.c[pos] == ob.peek_c[i] {
+                f.deck |= 1 << pos;
+            }
+        }
+        if ob.pz_seen != 0 {
+            for k in 0..pl.prizes.len() {
+                if ob.pz_seen & (1 << k) != 0 && pl.prizes.c[k] == ob.pz_c[k] {
+                    f.prizes |= 1 << k;
+                }
+            }
+        }
         f
     }
 
@@ -8599,20 +8738,34 @@ impl Game {
 
     /// May player q pick player t's slot s as the target of the Trainer `card` used without playing it
     /// (the same targets as playing it; an opponent's Pokémon protected from the using attack's effects is not)?
-    fn use_target_ok(&self, pool: &Pool, q: usize, card: u16, t: usize, s: usize) -> bool {
+    fn use_target_ok(&self, pool: &Pool, q: usize, card: u16, list: u8, t: usize, s: usize) -> bool {
         let d = pool.card(card);
-        let sides = Game::use_target_sides(d.target);
+        // [Final B] a mode of the used Trainer (list MODE_LIST + m) has its own target kind
+        let (tk, effs, m) = Game::use_list_target(d, list);
+        let sides = Game::use_target_sides(tk);
         if (sides == 2) != (t != q) {
             return false;
         }
         let mut out = ActList::new();
-        self.trainer_targets(pool, q, d, 0, d.target, &d.effects, 0, &mut out);
-        out.as_slice().iter().any(|&a| a == Action::Trainer(0, s as u8)) && (t == q || !self.atk.active || self.fx_ok(pool, fx::ATTACK, q, t, s))
+        self.trainer_targets(pool, q, d, 0, tk, effs, m, &mut out);
+        out.as_slice().iter().any(|&a| a == Action::Trainer(0, s as u8 | m << 5)) && (t == q || !self.atk.active || self.fx_ok(pool, fx::ATTACK, q, t, s))
+    }
+
+    /// [Final B] (target kind, effects, mode) of a used Trainer's list: 0 = its effects, MODE_LIST + m = mode m.
+    fn use_list_target(d: &CardDef, list: u8) -> (Target, &[Effect], u8) {
+        if (MODE_LIST..STADIUM_LIST).contains(&list) {
+            let m = list - MODE_LIST;
+            (d.mode_targets.get(m as usize).copied().unwrap_or(Target::None), d.modes.get(m as usize).map_or(&[][..], |v| &v[..]), m)
+        } else {
+            (d.target, &d.effects[..], 0)
+        }
     }
 
     /// The Trainers `UseTrainer` may use (F46): distinct cards of `from` matching `filter`, with their `Require`s
-    /// met, one effect list (no modes) and no cost; a targeted one needs a target. Returns how many.
-    fn use_candidates(&self, pool: &Pool, p: usize, from: UseFrom, filter: FRef, out: &mut [u16; 8]) -> usize {
+    /// met, one effect list (no modes) and no cost (unless `costs`, below); a targeted one needs a target. Returns how many.
+    /// [Final B] with `costs`, a card with modes gives one option per legal mode (list `MODE_LIST + m`) and a
+    /// card with a discard cost needs that many other cards in my hand. `out[i]` = (card, effect list).
+    fn use_candidates(&self, pool: &Pool, p: usize, from: UseFrom, filter: FRef, costs: bool, out: &mut [(u16, u8); 8]) -> usize {
         let o = 1 - p;
         let zone: &[u16] = match from {
             UseFrom::OppHand => self.p[o].hand.as_slice(),
@@ -8621,17 +8774,31 @@ impl Game {
         let mut k = 0;
         for &c in zone {
             let d = pool.card(c);
-            if k == out.len() || out[..k].contains(&c) || !d.is_trainer() || !d.modes.is_empty() || d.discard_cost > 0 || !self.cmatch_r(pool, filter, c) || !self.requires_ok(pool, &d.effects, p, 0) {
+            if k == out.len() || out[..k].iter().any(|x| x.0 == c) || !d.is_trainer() || !self.cmatch_r(pool, filter, c) {
                 continue;
             }
-            if d.target != Target::None && d.effects.iter().any(Game::trainer_target_effect) {
-                let t = if Game::use_target_sides(d.target) == 2 { o } else { p };
-                if !(0..self.p[t].n as usize).any(|s| self.use_target_ok(pool, p, c, t, s)) {
+            if !costs && (!d.modes.is_empty() || d.discard_cost > 0) {
+                continue;
+            }
+            // ---- FINAL B ---- "you can use this card only if you discard another card from your hand"
+            if d.discard_cost as usize > self.p[p].hand.len() {
+                continue;
+            }
+            let lists = if d.modes.is_empty() { 0..1 } else { MODE_LIST..MODE_LIST + d.modes.len().min(8) as u8 };
+            for list in lists {
+                let (tk, effs, _) = Game::use_list_target(d, list);
+                if k == out.len() || !self.requires_ok(pool, effs, p, 0) {
                     continue;
                 }
+                if tk != Target::None && effs.iter().any(Game::trainer_target_effect) {
+                    let t = if Game::use_target_sides(tk) == 2 { o } else { p };
+                    if !(0..self.p[t].n as usize).any(|s| self.use_target_ok(pool, p, c, list, t, s)) {
+                        continue;
+                    }
+                }
+                out[k] = (c, list);
+                k += 1;
             }
-            out[k] = c;
-            k += 1;
         }
         k
     }
@@ -8655,7 +8822,11 @@ impl Game {
         pl.prize_up &= !(1u8 << (k - 1));
         let c = pl.prizes.pop().unwrap();
         pl.hand.push(c);
-        if up {
+        // [Final B] a Prize the opponent looked at (LookPrize): they know it is in this hand now
+        let ob = &mut self.p[1 - q];
+        let seen = ob.pz_seen & (1 << (k - 1)) != 0 && ob.pz_c[k - 1] == c;
+        ob.pz_seen &= !(1u8 << (k - 1));
+        if up || seen {
             self.reveal_in_hand(q, c);
         }
         true
@@ -9022,5 +9193,129 @@ impl Game {
                 _ => format!("picks option {k}"),
             },
         }
+    }
+}
+
+// ======================================================================== FINAL B: hidden information, reveals
+// ---- FINAL B ----
+impl Game {
+    /// obs looks at the top n cards of the opponent's deck (PeekOppTop, a reorder): obs knows them in order,
+    /// joined with what obs already knew right below them (at most MAX_PEEK positions, the top ones).
+    fn peek_set(&mut self, obs: usize, n: usize) {
+        let o = 1 - obs;
+        let len = self.p[o].deck.len();
+        let n = n.min(len);
+        if n == 0 {
+            return;
+        }
+        let mut lo = len - n;
+        let ob = &self.p[obs];
+        let old_lo = ob.peek_lo as usize;
+        let old_ok = ob.peek_n != 0 && (0..ob.peek_n as usize).all(|i| old_lo + i >= len || self.p[o].deck.c[old_lo + i] == ob.peek_c[i]);
+        if old_ok && old_lo < lo && old_lo + ob.peek_n as usize >= lo {
+            lo = old_lo;
+        }
+        lo = lo.max(len.saturating_sub(MAX_PEEK));
+        let k = len - lo;
+        let mut ids = [0u16; MAX_PEEK];
+        ids[..k].copy_from_slice(&self.p[o].deck.c[lo..len]);
+        let ob = &mut self.p[obs];
+        ob.peek_lo = lo as u8;
+        ob.peek_n = k as u8;
+        ob.peek_c = ids;
+        // F29: the opponent's cards obs has seen
+        for &c in &ids[k.saturating_sub(n)..k] {
+            self.mark_public(o, c);
+        }
+    }
+
+    /// Player q is about to draw: if the opponent knows the top card, it is known in q's hand afterwards.
+    fn peek_drawn(&mut self, q: usize) {
+        let len = self.p[q].deck.len();
+        let ob = &self.p[1 - q];
+        let (lo, n) = (ob.peek_lo as usize, ob.peek_n as usize);
+        if len > 0 && lo + n == len && self.p[q].deck.c[len - 1] == ob.peek_c[n - 1] {
+            let c = ob.peek_c[n - 1];
+            self.p[1 - q].peek_n -= 1;
+            self.reveal_in_hand(q, c);
+        } else if lo + n > len.saturating_sub(1) {
+            self.p[1 - q].peek_n = (len.saturating_sub(1)).saturating_sub(lo).min(n) as u8;
+        }
+    }
+
+    /// The current pick is an `Attach` from the opponent's zone: the cards go to the zone owner's Pokémon
+    /// (`choice.who`), chosen by their opponent.
+    #[inline]
+    fn attach_from_opp(&self, pool: &Pool) -> bool {
+        matches!(Game::eff_at(pool, self.choice.eff), Some(Effect::Attach { from: Src::OppDiscard | Src::OppDeck | Src::OppTop, .. }))
+    }
+
+    /// k cards went under q's deck: the positions the opponent knows move up.
+    #[inline]
+    fn peek_under(&mut self, q: usize, k: usize) {
+        let pk = &mut self.p[1 - q];
+        if pk.peek_n != 0 {
+            let lo = pk.peek_lo as usize + k;
+            if lo > u8::MAX as usize {
+                pk.peek_n = 0;
+            } else {
+                pk.peek_lo = lo as u8;
+            }
+        }
+    }
+
+    /// Bit k: the opponent's Prize k is face down and p hasn't seen it (LookPrize options, in order).
+    fn look_prize_options(&self, p: usize) -> u8 {
+        let o = 1 - p;
+        let pl = &self.p[o];
+        let ob = &self.p[p];
+        let mut m = 0u8;
+        for k in 0..pl.prizes.len() {
+            let seen = ob.pz_seen & (1 << k) != 0 && ob.pz_c[k] == pl.prizes.c[k];
+            if pl.prize_up & (1 << k) == 0 && !seen {
+                m |= 1 << k;
+            }
+        }
+        m
+    }
+
+    /// Bug Out: reveal my bottom n cards; X = those matching `count`; those matching `keep` are shuffled back
+    /// into my deck (a shuffle only if there is one), the others go to the discard pile.
+    fn reveal_bottom(&mut self, pool: &Pool, p: usize, n: usize, count: FRef, keep: FRef) {
+        let k = n.min(self.p[p].deck.len());
+        let mut cards = [NONE; 60];
+        cards[..k].copy_from_slice(&self.p[p].deck.c[..k]);
+        {
+            let pl = &mut self.p[p];
+            let d = pl.deck.len();
+            pl.deck.c.copy_within(k..d, 0);
+            pl.deck.len -= k as u8;
+        }
+        self.deck_changed(p, 0, true);
+        let pk = &mut self.p[1 - p];
+        if pk.peek_n != 0 {
+            if pk.peek_lo as usize >= k {
+                pk.peek_lo -= k as u8;
+            } else {
+                pk.peek_n = 0;
+            }
+        }
+        let (mut x, mut kept) = (0u8, 0usize);
+        for &c in &cards[..k] {
+            if self.cmatch_r(pool, count, c) {
+                x += 1;
+            }
+            if self.cmatch_r(pool, keep, c) {
+                self.p[p].deck.push(c);
+                self.mark_public(p, c);
+                kept += 1;
+            } else {
+                self.p[p].discard.push(c);
+            }
+        }
+        if kept > 0 {
+            self.shuffle_deck(p);
+        }
+        self.x = x;
     }
 }

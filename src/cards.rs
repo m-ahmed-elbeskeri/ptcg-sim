@@ -448,6 +448,23 @@ struct RawFilter {
     // ---- R5 P3 ----
     // ---- R5 P4 ----
     // ---- R5 P5 ----
+    // ---- FINAL B ----
+    /// [Final B] the card name is one of these (at most 4): `["Honedge", "Doublade", "Aegislash"]`
+    #[serde(default, deserialize_with = "de_names")]
+    names: Option<[Name32; 4]>,
+}
+
+/// [Final B] `"names": [...]` (1–4 card names; unused entries stay empty)
+fn de_names<'de, D: Deserializer<'de>>(d: D) -> Result<Option<[Name32; 4]>, D::Error> {
+    let v: Vec<String> = Vec::deserialize(d)?;
+    if v.is_empty() || v.len() > 4 {
+        return Err(serde::de::Error::custom(format!("`names` takes 1 to 4 card names, got {}", v.len())));
+    }
+    let mut o = [Name32::default(); 4];
+    for (i, n) in v.iter().enumerate() {
+        o[i] = Name32::new(n);
+    }
+    Ok(Some(o))
 }
 
 impl From<RawFilter> for CardFilter {
@@ -478,6 +495,8 @@ impl From<RawFilter> for CardFilter {
             // ---- R5 P3 ----
             // ---- R5 P4 ----
             // ---- R5 P5 ----
+            // ---- FINAL B ----
+            names: r.names,
         };
         let x = if x == XFilter::default() {
             SRef::NONE
@@ -553,6 +572,9 @@ pub struct XFilter {
     // ---- R5 P3 ----
     // ---- R5 P4 ----
     // ---- R5 P5 ----
+    // ---- FINAL B ----
+    /// the card name is one of these (empty entries unused)
+    pub names: Option<[Name32; 4]>,
 }
 
 impl CardFilter {
@@ -1092,6 +1114,10 @@ pub enum Dst {
     /// the picked card replaces the target Pokémon's card (everything attached stays); the
     /// replaced card goes to the zone the pick came from (Transformation Tome, Ditto)
     Swap,
+    // ---- FINAL B ----
+    /// [Final B] `from: Hand` only: "reveal any number of … from your hand": each pick is shown to the opponent
+    /// and stays in the hand (held aside until the search ends, so it isn't offered again); X = cards revealed
+    Reveal,
 }
 
 /// What happens to the looked-at cards a `from: Top` search did not take.
@@ -1317,6 +1343,10 @@ pub enum Effect {
         /// [R5 P4] up to X cards (n = X)
         #[serde(default)]
         per_x: bool,
+        /// [Final B] `dest: Bench`: Evolution Pokémon matching `filter` may be put onto the Bench too
+        /// (Familial March: "put them onto your Bench")
+        #[serde(default)]
+        any_stage: bool,
     },
     // legacy shorthands (still used by the test pool)
     SearchBasic { n: u8 },
@@ -2518,6 +2548,10 @@ pub enum Effect {
         filter: FRef,
         #[serde(default)]
         optional: bool,
+        /// [Final B] a Supporter with modes (each legal mode is an option) or a discard cost (the player
+        /// discards that many cards from hand first) may be used too (Supernatural Shapeshifter)
+        #[serde(default)]
+        costs: bool,
     },
     /// [P4] F49: the opponent shuffles their deck
     OppShuffleDeck,
@@ -2548,6 +2582,25 @@ pub enum Effect {
     ToolStatusImmune {
         #[serde(default = "all_statuses", deserialize_with = "de_statuses")]
         statuses: u8,
+    },
+    // ---- FINAL B ---- hidden information, reveals (Final round B)
+    /// [Final B] look at the top `look` cards of the opponent's deck: the player knows them (in order) until
+    /// their deck is shuffled (Mischievous Tentacles)
+    PeekOppTop {
+        #[serde(default = "one")]
+        look: u8,
+    },
+    /// [Final B] look at 1 of the opponent's face-down Prize cards (the player picks which): known to the
+    /// player from then on (Searching Eyes)
+    LookPrize,
+    /// [Final B] reveal the bottom `n` cards of my deck: X = the revealed cards matching `count`; the ones
+    /// matching `keep` are shuffled back into my deck (no shuffle if none), the others are discarded (Bug Out)
+    RevealBottom {
+        n: u8,
+        #[serde(default)]
+        count: FRef,
+        #[serde(default)]
+        keep: FRef,
     },
 }
 
@@ -2794,6 +2847,10 @@ impl Effect {
             return true;
         }
         // ---- R5 P5 ----
+        // ---- FINAL B ----
+        if matches!(self, Effect::RevealBottom { .. }) {
+            return true;
+        }
         false
     }
     pub fn is_search(&self) -> bool {
@@ -4296,6 +4353,14 @@ impl Pool {
             c.rule_ops = feat.trainer_rule && rule_ops(c);
         }
         let any_status_immune = any_status_immune || feat.fossils || feat.tool_status;
+        // ---- FINAL B ----
+        if let Some(c) = cards.iter().find(|c| {
+            c.effects.iter().chain(c.attacks.iter().flat_map(|a| a.effects.iter())).chain(c.modes.iter().flatten()).chain(c.ability.iter().flat_map(|a| a.effects.iter())).any(|e| {
+                matches!(*e, Effect::Search { dest: Dst::Reveal, from, .. } if from != Src::Hand) || matches!(*e, Effect::Search { any_stage: true, dest, .. } if dest != Dst::Bench)
+            })
+        }) {
+            return Err(format!("card {}: Search `dest: Reveal` needs `from: Hand`, `any_stage` needs `dest: Bench`", c.name));
+        }
 
         // root of each evolution line (Stage 2 -> its Basic) for Rare Candy
         let by_nid: HashMap<u16, usize> = cards.iter().enumerate().map(|(i, c)| (c.name_id, i)).collect();

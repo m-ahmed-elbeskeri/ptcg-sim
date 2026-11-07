@@ -1171,8 +1171,17 @@
  "rsv10pt5-42": {
   "attacks": {
    "Fortunate Eye": {
-    "effects": [],
-    "approx": "look at / reorder the opponent's top 5 not modeled; no effect"
+    "effects": [
+     {
+      "op": "Search",
+      "from": "OppTop",
+      "look": 5,
+      "n": 5,
+      "min": 5,
+      "dest": "Top",
+      "rest": "Keep"
+     }
+    ]
    }
   }
  },
@@ -2319,8 +2328,17 @@
  "sv10-88": {
   "attacks": {
    "Disruptive Radar": {
-    "effects": [],
-    "approx": "look at / reorder the opponent's top 5 not modeled; no effect"
+    "effects": [
+     {
+      "op": "Search",
+      "from": "OppTop",
+      "look": 5,
+      "n": 5,
+      "min": 5,
+      "dest": "Top",
+      "rest": "Keep"
+     }
+    ]
    }
   }
  },
