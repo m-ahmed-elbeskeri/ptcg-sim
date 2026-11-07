@@ -489,7 +489,7 @@ fn score_move(pool: &Pool, g: &Game, a: Action) -> f32 {
         if d.play_as != NONE_ID {
             let t = pool.card(d.play_as);
             let n = g.p[p].n;
-            let has_line = pool.cards.iter().any(|e| e.from == t.name_id) as u8 as f32;
+            let has_line = pool.has_line(t.name_id) as u8 as f32;
             return (if n <= 2 {
                 70.0
             } else if n < 5 {
@@ -530,7 +530,7 @@ fn score_move(pool: &Pool, g: &Game, a: Action) -> f32 {
                             20.0 + d.stage as f32
                         }
                     } else {
-                        let lines = pool.cards.iter().any(|e| e.from == d.name_id) as u8 as f32;
+                        let lines = pool.has_line(d.name_id) as u8 as f32;
                         (if pl.n < 4 { 45.0 } else { 15.0 }) + lines * 8.0 + d.hp as f32 / 40.0 - already * 10.0
                     }
                 }
@@ -548,7 +548,7 @@ fn score_move(pool: &Pool, g: &Game, a: Action) -> f32 {
         Action::StopPick => 0.0,
         Action::PlayBasic(h) => {
             let d = pool.card(pl.hand.c[h as usize]);
-            let has_line = pool.cards.iter().any(|e| e.from == d.name_id) as u8 as f32;
+            let has_line = pool.has_line(d.name_id) as u8 as f32;
             (if pl.n <= 2 {
                 70.0
             } else if pl.n < 5 {

@@ -12,7 +12,10 @@ const HELP: &str = "ptcg — fast Pokemon-TCG-style simulator, bots and deck bui
 
 USAGE: ptcg <command> [--options]
 
-  bench     [--games 20000]                          engine speed (random + heuristic play)
+  bench     [--games 20000 --decks DIR --pilots random,heuristic --info]   engine speed (random decks, or every
+            deck under DIR and its sub-folders; --info turns on track_info)
+  trace     [--decks decks/real --games 2000 --pilot random --info]   per-game winner/turns/decisions/action-hash
+            (determinism check across engine versions)
   play      --a P --b P --deck-a F --deck-b F [--seed S]   one game with a full log
   arena     --a P --b P --deck-a F --deck-b F [--games 1000]
   evolve    [--pop 48 --gens 30 --elite 6]           surrogate-assisted GA, co-evolving Nash-weighted field
@@ -69,7 +72,38 @@ fn main() {
         }
     };
     match cmd.as_str() {
-        "bench" => bench(&pool, a.num("--games", 20000), th),
+        "bench" => {
+            let decks: Vec<Deck> = match a.get("--decks") {
+                Some(d) => load_tree(&pool, d),
+                None => {
+                    let mut rng = Rng::new(7);
+                    (0..32).map(|_| deck::random_deck(&pool, &mut rng)).collect()
+                }
+            };
+            let kinds: Vec<AgentKind> = a.str("--pilots", "random,heuristic").split(',').map(|p| AgentKind::parse(p).unwrap_or_else(|e| die(e))).collect();
+            bench(&pool, &decks, &kinds, a.num("--games", 20000), th, raw_has(&a, "--info"));
+        }
+        "trace" => {
+            // determinism check: one line per game (winner, turns, decisions, hash of every action and, with
+            // --info, of the F29 public-information fields after every step)
+            let decks = load_tree(&pool, &a.str("--decks", "decks/real"));
+            let kind = pilot("--pilot", "random");
+            let info = raw_has(&a, "--info");
+            let n: u64 = a.num("--games", 2000);
+            let ks: Vec<u64> = (0..n).collect();
+            let res = par_map(&ks, th, |&k| {
+                let nd = decks.len() as u64;
+                let mut x = kind.make(k);
+                let mut y = kind.make(k + 77);
+                run_game(&pool, &decks[(k % nd) as usize], &decks[((k * 7 + 3) % nd) as usize], x.as_mut(), y.as_mut(), k, info, true)
+            });
+            let mut all = 0xcbf2_9ce4_8422_2325u64;
+            for (k, (r, h)) in res.iter().enumerate() {
+                println!("{k} {} {} {} {h:016x}", r.winner, r.turns, r.decisions);
+                all = (all ^ h).wrapping_mul(0x100_0000_01b3);
+            }
+            eprintln!("trace: {} games, {} decks, combined hash {all:016x}", n, decks.len());
+        }
         "cards" => {
             for c in &pool.cards {
                 println!("{:>3}  {:<22} {:?}{}", c.id, c.name, c.kind, if c.is_pokemon() { format!(" stage {} {:?} {}hp", c.stage, c.ptype, c.hp) } else { String::new() });
@@ -324,10 +358,86 @@ fn surrogate_report(pool: &Pool, sur: &Surrogate, best: &Deck, top: &[Deck], fie
     println!("  best answers   : {}", ctr.join(", "));
 }
 
-fn bench(pool: &Pool, games: u64, th: usize) {
-    let mut rng = Rng::new(7);
-    let decks: Vec<Deck> = (0..32).map(|_| deck::random_deck(pool, &mut rng)).collect();
-    for kind in [AgentKind::Random, AgentKind::Heuristic] {
+fn raw_has(a: &Args, k: &str) -> bool {
+    a.0.iter().any(|x| x == k)
+}
+
+/// Every deck under DIR and its sub-folders (sorted), like the opponent model loads them.
+fn load_tree(pool: &Pool, dir: &str) -> Vec<Deck> {
+    let mut dirs = vec![std::path::PathBuf::from(dir)];
+    if let Ok(rd) = std::fs::read_dir(dir) {
+        let mut sub: Vec<_> = rd.flatten().map(|e| e.path()).filter(|p| p.is_dir()).collect();
+        sub.sort();
+        dirs.extend(sub);
+    }
+    let mut out = Vec::new();
+    for d in dirs {
+        let Ok(rd) = std::fs::read_dir(&d) else { continue };
+        let mut files: Vec<_> = rd.flatten().map(|e| e.path()).filter(|p| p.extension().map_or(false, |x| x == "txt")).collect();
+        files.sort();
+        for f in files {
+            if let Ok(dk) = deck::load(pool, &f.to_string_lossy()) {
+                out.push(dk);
+            }
+        }
+    }
+    if out.is_empty() {
+        die(format!("no decks under {dir}"));
+    }
+    out
+}
+
+/// `play_game` with optional `track_info` and an optional hash of the whole action sequence (and of the
+/// public-information fields after each step when `info`).
+fn run_game(pool: &Pool, d0: &[u16], d1: &[u16], a0: &mut dyn ptcg::bots::Agent, a1: &mut dyn ptcg::bots::Agent, seed: u64, info: bool, hash: bool) -> (ptcg::bots::GameResult, u64) {
+    let mut g = Game::new(pool, d0, d1, seed);
+    if info || a0.wants_info() || a1.wants_info() {
+        g.track_info = true;
+        g.update_info();
+    }
+    let mut list = ActList::new();
+    let mut decisions = 0u32;
+    let mut h = 0xcbf2_9ce4_8422_2325u64;
+    let put = |h: &mut u64, x: u64| *h = (*h ^ x).wrapping_mul(0x100_0000_01b3);
+    while !g.is_over() && decisions < 20_000 {
+        g.legal(pool, &mut list);
+        if list.n == 0 {
+            break;
+        }
+        let act = if g.actor() == 0 { a0.act(pool, &g, list.as_slice()) } else { a1.act(pool, &g, list.as_slice()) };
+        if hash {
+            put(&mut h, list.n as u64);
+            let (v, s, t) = act.parts();
+            put(&mut h, (v as u64) << 32 | (s as u64) << 16 | t as u64);
+        }
+        g.step(pool, act);
+        if hash && g.track_info {
+            for pl in &g.p {
+                for i in 0..pl.n_seen as usize {
+                    put(&mut h, (pl.seen_c[i] as u64) << 8 | pl.seen_n[i] as u64);
+                }
+                for &c in pl.known_hand.as_slice() {
+                    put(&mut h, c as u64 | 1 << 20);
+                }
+            }
+        }
+        decisions += 1;
+    }
+    let winner = if g.is_over() { g.winner } else { DRAW };
+    if hash {
+        put(&mut h, (winner as u64) << 32 | g.turn as u64);
+    }
+    (ptcg::bots::GameResult { winner, turns: g.turn, decisions }, h)
+}
+
+fn bench(pool: &Pool, decks: &[Deck], kinds: &[AgentKind], games: u64, th: usize, info: bool) {
+    let nd = decks.len() as u64;
+    println!("bench: {} decks{}", nd, if info { ", track_info on" } else { "" });
+    for &kind in kinds {
+        let games = match kind {
+            AgentKind::Greedy(_) | AgentKind::Mcts(_) => (games / 100).max(40),
+            _ => games,
+        };
         // single core
         let n1 = games / 4;
         let t0 = Instant::now();
@@ -336,7 +446,7 @@ fn bench(pool: &Pool, games: u64, th: usize) {
         for k in 0..n1 {
             let mut x = kind.make(k);
             let mut y = kind.make(k + 77);
-            let r = play_game(pool, &decks[(k % 32) as usize], &decks[((k * 7 + 3) % 32) as usize], x.as_mut(), y.as_mut(), k);
+            let (r, _) = run_game(pool, &decks[(k % nd) as usize], &decks[((k * 7 + 3) % nd) as usize], x.as_mut(), y.as_mut(), k, info, false);
             dec += r.decisions as u64;
             turns += r.turns as u64;
         }
@@ -355,7 +465,7 @@ fn bench(pool: &Pool, games: u64, th: usize) {
         let r = par_map(&ks, th, |&k| {
             let mut x = kind.make(k);
             let mut y = kind.make(k + 77);
-            play_game(pool, &decks[(k % 32) as usize], &decks[((k * 7 + 3) % 32) as usize], x.as_mut(), y.as_mut(), k).decisions
+            run_game(pool, &decks[(k % nd) as usize], &decks[((k * 7 + 3) % nd) as usize], x.as_mut(), y.as_mut(), k, info, false).0.decisions
         });
         let dt = t0.elapsed().as_secs_f64();
         println!("{:<10} {th} cores: {:>9.0} games/s  {:>11.0} decisions/s", format!("{kind:?}"), games as f64 / dt, r.iter().map(|&x| x as f64).sum::<f64>() / dt);

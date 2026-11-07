@@ -140,9 +140,29 @@ impl Name32 {
         &self.b[..self.n as usize]
     }
     /// substring test ("Team Rocket's Mewtwo ex" contains "Mewtwo")
+    #[inline]
     pub fn contains(&self, sub: &Name32) -> bool {
         let (h, n) = (self.as_bytes(), sub.as_bytes());
-        n.is_empty() || h.windows(n.len()).any(|w| w == n)
+        if n.is_empty() {
+            return true;
+        }
+        if n.len() > h.len() {
+            return false;
+        }
+        // [perf] first-byte scan, then a byte loop (no memcmp call per window)
+        let f = n[0];
+        'outer: for i in 0..=h.len() - n.len() {
+            if h[i] != f {
+                continue;
+            }
+            for j in 1..n.len() {
+                if h[i + j] != n[j] {
+                    continue 'outer;
+                }
+            }
+            return true;
+        }
+        false
     }
 }
 impl<'de> Deserialize<'de> for Name32 {
@@ -3589,11 +3609,83 @@ pub struct Pool {
     pub xfilters: Vec<XFilter>,
     /// [P0] operand lists of `Count::Sum` (`CRef`, F32)
     pub count_lists: Vec<Vec<Count>>,
+    /// [perf] `line_from[n]`: some card has `from == n` (an evolution line continues from name id n)
+    pub line_from: Vec<bool>,
+    /// [perf] per card: `pf::*` bits about its Passive ability (cached at load; read by hot engine checks)
+    pub pflags: Vec<u32>,
     // ---- R5 P1 ----
     // ---- R5 P2 ----
     // ---- R5 P3 ----
     // ---- R5 P4 ----
     // ---- R5 P5 ----
+}
+
+/// [perf] Cached facts about a card's ability (`Pool.pflags`). A bit is set iff the card has an ability with the
+/// Passive trigger whose effect list holds that effect (so a check that only acts on that effect can skip the
+/// card when the bit is clear: same result, no `passive_on` work).
+pub mod pf {
+    use super::{CardDef, Effect, Trigger};
+    /// a Passive ability at all
+    pub const PASSIVE: u32 = 1;
+    /// PassiveAbilityLock
+    pub const ABILITY_LOCK: u32 = 2;
+    /// PassiveHp
+    pub const HP: u32 = 4;
+    /// PassiveHpAll, or `no_stack` (it takes part in the no-stack bookkeeping of `Game::hp`)
+    pub const HP_ALL: u32 = 8;
+    /// CostSet / CostLess
+    pub const COST: u32 = 16;
+    /// PassiveOppCost
+    pub const OPP_COST: u32 = 32;
+    /// PassivePreventEffectsAll
+    pub const PREVENT_ALL: u32 = 64;
+    /// PassivePreventEffects
+    pub const PREVENT: u32 = 128;
+    /// PassiveFirstTurnAttack
+    pub const FIRST_TURN_ATTACK: u32 = 256;
+    /// PassiveUseBenchAttacks / PassiveUsePrevEvoAttacks
+    pub const BENCH_ATTACKS: u32 = 512;
+    /// PassiveEvolvesInto / PassiveEvolveEarly
+    pub const EVOLVE: u32 = 1024;
+    /// CantAttackUnless
+    pub const CANT_ATTACK: u32 = 2048;
+    /// PassiveOppCantPlay
+    pub const OPP_CANT_PLAY: u32 = 4096;
+    /// PassiveNoRetreatBasic
+    pub const NO_RETREAT_BASIC: u32 = 8192;
+    /// PassiveEnergyBoost
+    pub const ENERGY_BOOST: u32 = 16384;
+
+    pub fn of(d: &CardDef) -> u32 {
+        let Some(ab) = &d.ability else { return 0 };
+        if !ab.has_trigger(Trigger::Passive) {
+            return 0;
+        }
+        let mut f = PASSIVE;
+        if ab.no_stack {
+            f |= HP_ALL;
+        }
+        for e in &ab.effects {
+            f |= match e {
+                Effect::PassiveAbilityLock { .. } => ABILITY_LOCK,
+                Effect::PassiveHp { .. } => HP,
+                Effect::PassiveHpAll { .. } => HP_ALL,
+                Effect::CostSet { .. } | Effect::CostLess { .. } => COST,
+                Effect::PassiveOppCost { .. } => OPP_COST,
+                Effect::PassivePreventEffectsAll { .. } => PREVENT_ALL,
+                Effect::PassivePreventEffects { .. } => PREVENT,
+                Effect::PassiveFirstTurnAttack => FIRST_TURN_ATTACK,
+                Effect::PassiveUseBenchAttacks { .. } | Effect::PassiveUsePrevEvoAttacks => BENCH_ATTACKS,
+                Effect::PassiveEvolvesInto { .. } | Effect::PassiveEvolveEarly => EVOLVE,
+                Effect::CantAttackUnless { .. } => CANT_ATTACK,
+                Effect::PassiveOppCantPlay { .. } => OPP_CANT_PLAY,
+                Effect::PassiveNoRetreatBasic => NO_RETREAT_BASIC,
+                Effect::PassiveEnergyBoost { .. } => ENERGY_BOOST,
+                _ => 0,
+            };
+        }
+        f
+    }
 }
 
 fn count_types(v: &[EType]) -> [u8; N_TYPES] {
@@ -4221,7 +4313,13 @@ impl Pool {
                 cards[i].root = cards[cur].name_id;
             }
         }
-        Ok(Pool { cards, by_name, names, ambiguous, any_passive_weakness, any_cant_attack_unless, filters, any_status_immune, any_ability_lock, any_play_lock, any_no_counter_move, feat, xfilters, count_lists })
+        // [perf] name ids some card evolves from (`has_line`)
+        let mut line_from = vec![false; cards.iter().map(|c| c.from as usize + 1).max().unwrap_or(0)];
+        for c in &cards {
+            line_from[c.from as usize] = true;
+        }
+        let pflags = cards.iter().map(pf::of).collect();
+        Ok(Pool { cards, by_name, names, ambiguous, any_passive_weakness, any_cant_attack_unless, filters, any_status_immune, any_ability_lock, any_play_lock, any_no_counter_move, feat, xfilters, count_lists, line_from, pflags })
     }
 
     /// The filter an `FRef` points at (`FRef::NONE` = match everything).
@@ -4262,5 +4360,15 @@ impl Pool {
     }
     pub fn len(&self) -> usize {
         self.cards.len()
+    }
+    /// `pf::*` bits of card `id`.
+    #[inline]
+    pub fn pf(&self, id: u16) -> u32 {
+        self.pflags[id as usize]
+    }
+    /// Does some card evolve from name id `nid` (`cards.iter().any(|e| e.from == nid)`, cached)?
+    #[inline]
+    pub fn has_line(&self, nid: u16) -> bool {
+        self.line_from.get(nid as usize).copied().unwrap_or(false)
     }
 }

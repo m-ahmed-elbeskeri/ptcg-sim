@@ -320,6 +320,27 @@ struct PickRule {
     avoid: u16,
 }
 
+/// [perf] the public cards gathered by `update_info` (the first 160; `big`: some id is past the count table)
+struct InfoBuf {
+    c: [u16; 160],
+    m: usize,
+    big: bool,
+}
+impl InfoBuf {
+    #[inline(always)]
+    fn new() -> Self {
+        InfoBuf { c: [0; 160], m: 0, big: false }
+    }
+    #[inline(always)]
+    fn add(&mut self, c: u16) {
+        if self.m < self.c.len() {
+            self.c[self.m] = c;
+            self.m += 1;
+        }
+        self.big |= c as usize >= Game::INFO_IDS;
+    }
+}
+
 impl Game {
     pub fn new(pool: &Pool, d0: &[u16], d1: &[u16], seed: u64) -> Game {
         let mut g = Game {
@@ -956,7 +977,7 @@ impl Game {
                     hp += ed.hp_bonus as i32;
                 }
             }
-            if let Some(ab) = self.passive_on(pool, q, s) {
+            if let Some(ab) = if pool.pf(sl.top()) & pf::HP != 0 { self.passive_on(pool, q, s) } else { None } {
                 for e in &ab.effects {
                     if let Effect::PassiveHp { amount, .. } = *e {
                         hp += amount as i32;
@@ -968,6 +989,9 @@ impl Game {
         if pool.feat.hp_all {
             let mut seen = [u16::MAX; MAX_SLOTS];
             for t in 0..self.p[q].n as usize {
+                if pool.pf(self.p[q].slots[t].top()) & pf::HP_ALL == 0 {
+                    continue;
+                }
                 if let Some(ab) = self.passive_on(pool, q, t) {
                     if ab.no_stack {
                         let nid = pool.card(self.p[q].slots[t].top()).name_id;
@@ -1074,8 +1098,18 @@ impl Game {
     }
 
     /// The passive ability of q's slot s, if it is working (not locked, Require conditions met).
+    #[inline]
     pub fn passive_on<'a>(&self, pool: &'a Pool, q: usize, s: usize) -> Option<&'a AbilityDef> {
-        let d = pool.card(self.p[q].slots[s].top());
+        let top = self.p[q].slots[s].top();
+        if pool.pf(top) & pf::PASSIVE == 0 {
+            return None;
+        }
+        self.passive_on_slow(pool, q, s, top)
+    }
+
+    /// `passive_on` when the card has a Passive ability: is it working?
+    fn passive_on_slow<'a>(&self, pool: &'a Pool, q: usize, s: usize, top: u16) -> Option<&'a AbilityDef> {
+        let d = pool.card(top);
         match &d.ability {
             Some(a) if a.has_trigger(Trigger::Passive) && !self.ability_off(pool, q, s) && self.requires_ok(pool, &a.effects, q, s) => Some(a),
             _ => None,
@@ -1084,7 +1118,11 @@ impl Game {
 
     /// Does player q have a Pokémon in play whose (working) passive ability matches?
     pub fn has_passive(&self, pool: &Pool, q: usize, f: impl Fn(&Effect) -> bool) -> bool {
-        (0..self.p[q].n as usize).any(|s| self.passive_on(pool, q, s).map_or(false, |a| a.effects.iter().any(&f)))
+        // [perf] the (pure) effect test first, then whether the ability is working
+        (0..self.p[q].n as usize).any(|s| {
+            let top = self.p[q].slots[s].top();
+            pool.pf(top) & pf::PASSIVE != 0 && pool.card(top).ability.as_ref().map_or(false, |a| a.effects.iter().any(&f)) && self.passive_on_slow(pool, q, s, top).is_some()
+        })
     }
 
     /// Retreat cost of q's Active `s` including passive abilities and (F20) Stadium "set", Gravity
@@ -1280,6 +1318,10 @@ impl Game {
         let active = s == 0 && !self.p[q].need_active;
         for r in 0..2 {
             for t in 0..self.p[r].n as usize {
+                // [perf] only Pokémon whose Passive ability holds a PassiveAbilityLock can lock
+                if pool.pf(self.p[r].slots[t].top()) & pf::ABILITY_LOCK == 0 {
+                    continue;
+                }
                 let sd = pool.card(self.p[r].slots[t].top());
                 let Some(ab) = &sd.ability else { continue };
                 if !ab.has_trigger(Trigger::Passive) {
@@ -1549,6 +1591,9 @@ impl Game {
         let mut boost = EffRef::NONE;
         for s in 0..self.p[q].n as usize {
             let top = self.p[q].slots[s].top();
+            if pool.pf(top) & pf::ENERGY_BOOST == 0 {
+                continue;
+            }
             let Some(ab) = &pool.card(top).ability else { continue };
             if !ab.has_trigger(Trigger::Passive) {
                 continue;
@@ -1692,6 +1737,9 @@ impl Game {
                 return true;
             }
             for t in 0..self.p[q].n as usize {
+                if pool.pf(self.p[q].slots[t].top()) & pf::PREVENT_ALL == 0 {
+                    continue;
+                }
                 if let Some(ab) = self.passive_on(pool, q, t) {
                     if ab.effects.iter().any(|e| matches!(*e, Effect::PassivePreventEffectsAll { filter } if self.pmatch_r(pool, filter, q, s))) {
                         return true;
@@ -1699,7 +1747,7 @@ impl Game {
                 }
             }
         }
-        if let Some(ab) = self.passive_on(pool, q, s) {
+        if let Some(ab) = if pool.pf(sl.top()) & pf::PREVENT != 0 { self.passive_on(pool, q, s) } else { None } {
             for e in &ab.effects {
                 if let Effect::PassivePreventEffects { from, attacker, .. } = *e {
                     if from & kind != 0 && (kind != fx::ATTACK || src_ok(attacker)) {
@@ -1710,7 +1758,7 @@ impl Game {
         }
         // ---- R5 P5 ---- "prevent all effects of that card done to all of your Pokémon" (F52 Wide Wall)
         for t in 0..if pool.feat.fx_all_mine { self.p[q].n as usize } else { 0 } {
-            if t == s {
+            if t == s || pool.pf(self.p[q].slots[t].top()) & pf::PREVENT == 0 {
                 continue;
             }
             if let Some(ab) = self.passive_on(pool, q, t) {
@@ -1809,7 +1857,7 @@ impl Game {
         // [R5 P1] "ignore all Colorless" (`CostLess{n >= 99}`): applied after every addition
         let mut no_colorless = false;
         let name_ok = |n: &Option<Name32>| n.map_or(true, |n| Name32::new(&atk.name) == n);
-        if let Some(ab) = self.passive_on(pool, q, s) {
+        if let Some(ab) = if pool.pf(sl.top()) & pf::COST != 0 { self.passive_on(pool, q, s) } else { None } {
             for e in &ab.effects {
                 match *e {
                     Effect::CostSet { ref attack, cost: c } if name_ok(attack) => cost = c,
@@ -1829,6 +1877,9 @@ impl Game {
         if pool.feat.opp_cost {
             let o = 1 - q;
             for r in 0..self.p[o].n as usize {
+                if pool.pf(self.p[o].slots[r].top()) & pf::OPP_COST == 0 {
+                    continue;
+                }
                 if let Some(ab) = self.passive_on(pool, o, r) {
                     for e in &ab.effects {
                         if let Effect::PassiveOppCost { delta, filter } = *e {
@@ -2113,21 +2164,21 @@ impl Game {
             Cond::OppActiveHasAbility => opp_active && pool.card(op.slots[0].top()).ability.is_some(),
             Cond::OppActiveDamaged => opp_active && op.slots[0].damage > 0,
             Cond::OppPrizesGe { n } => op.prizes.len() >= n as usize,
-            Cond::HandHas { n, ref filter } => me.hand.as_slice().iter().filter(|&&c| self.cmatch(pool, filter, c)).count() >= n as usize,
-            Cond::DiscardHas { n, ref filter } => me.discard.as_slice().iter().filter(|&&c| self.cmatch(pool, filter, c)).count() >= n as usize,
-            Cond::InPlayHas { n, ref filter } => (0..me.n as usize).filter(|&s| self.pmatch(pool, filter, p, s)).count() >= n as usize,
+            Cond::HandHas { n, ref filter } => me.hand.as_slice().iter().filter(|&&c| self.cmatch(pool, filter, c)).take(n as usize).count() >= n as usize,
+            Cond::DiscardHas { n, ref filter } => me.discard.as_slice().iter().filter(|&&c| self.cmatch(pool, filter, c)).take(n as usize).count() >= n as usize,
+            Cond::InPlayHas { n, ref filter } => (0..me.n as usize).filter(|&s| self.pmatch(pool, filter, p, s)).take(n as usize).count() >= n as usize,
             Cond::SelfHasEnergy { etype } => target < me.n as usize && me.slots[target].ecount[etype as usize] > 0,
             Cond::MyDeckGe { n } => me.deck.len() >= n as usize,
             Cond::ActiveMatch { ref filter } => me.n > 0 && !me.need_active && self.pmatch(pool, filter, p, 0),
             Cond::BenchHas { n, ref filter } => {
                 let lo = if me.need_active { 0 } else { 1 };
-                (lo.min(me.n as usize)..me.n as usize).filter(|&s| self.pmatch(pool, filter, p, s)).count() >= n as usize
+                (lo.min(me.n as usize)..me.n as usize).filter(|&s| self.pmatch(pool, filter, p, s)).take(n as usize).count() >= n as usize
             }
             Cond::AllInPlay { ref filter } => (0..me.n as usize).all(|s| self.pmatch(pool, filter, p, s)),
             Cond::MyFirstTurn => (self.turn == 1 && self.first as usize == p) || (self.turn == 2 && self.first as usize != p),
             Cond::WentFirst => self.first as usize == p,
             Cond::OppActiveCountersEq { n } => opp_active && op.slots[0].damage == n as u16 * 10,
-            Cond::OppDiscardHas { n, ref filter } => op.discard.as_slice().iter().filter(|&&c| self.cmatch(pool, filter, c)).count() >= n as usize,
+            Cond::OppDiscardHas { n, ref filter } => op.discard.as_slice().iter().filter(|&&c| self.cmatch(pool, filter, c)).take(n as usize).count() >= n as usize,
             Cond::PlayedSupporter { ref filter } => me.supporter_card != NONE && self.cmatch(pool, filter, me.supporter_card),
             Cond::SelfMovedUp => target == 0 && !me.need_active && me.n > 0 && me.slots[0].up_turn == self.turn,
             Cond::SelfHealed => target < me.n as usize && me.slots[target].healed_turn == self.turn,
@@ -2801,7 +2852,8 @@ impl Game {
     fn play_locked(&self, pool: &Pool, p: usize, d: &CardDef) -> bool {
         let o = 1 - p;
         (0..self.p[o].n as usize).any(|s| {
-            self.passive_on(pool, o, s).map_or(false, |ab| {
+            pool.pf(self.p[o].slots[s].top()) & pf::OPP_CANT_PLAY != 0
+                && self.passive_on(pool, o, s).map_or(false, |ab| {
                 ab.effects.iter().any(|e| matches!(e, Effect::PassiveOppCantPlay { filter, active_only } if (!active_only || (s == 0 && !self.p[o].need_active)) && self.cmatch(pool, filter, d.id)))
             })
         })
@@ -3148,7 +3200,7 @@ impl Game {
             return;
         }
         // "If you go first, this Pokémon can use attacks during your first turn" (Meloetta ex, F47)
-        let all_first = turn == 1 && pool.feat.locks2 && self.passive_on(pool, p, 0).map_or(false, |ab| ab.effects.iter().any(|e| matches!(e, Effect::PassiveFirstTurnAttack)));
+        let all_first = turn == 1 && pool.feat.locks2 && pool.pf(a.top()) & pf::FIRST_TURN_ATTACK != 0 && self.passive_on(pool, p, 0).map_or(false, |ab| ab.effects.iter().any(|e| matches!(e, Effect::PassiveFirstTurnAttack)));
         if turn == 1 && !all_first && can_move && self.may_attack(pool, p) {
             // "If you go first, you can use this attack during your first turn" (Exeggcute)
             for (i, atk) in pool.card(a.top()).attacks.iter().enumerate() {
@@ -3187,7 +3239,7 @@ impl Game {
                 }
             }
             // Memory Helix (F25): the attacks of my Benched Pokémon, paid by the Active
-            if pool.feat.bench_attacks {
+            if pool.feat.bench_attacks && pool.pf(a.top()) & pf::BENCH_ATTACKS != 0 {
                 if let Some(f) = self.passive_on(pool, p, 0).and_then(|ab| ab.effects.iter().find_map(|e| if let Effect::PassiveUseBenchAttacks { filter } = *e { Some(filter) } else { None })) {
                     let mut seen = Seen::new();
                     for b in 1..pl.n as usize {
@@ -3519,7 +3571,7 @@ impl Game {
             return false;
         }
         if d.from != top.name_id
-            && !(pool.feat.evolve_mod && self.passive_on(pool, q, s).map_or(false, |ab| ab.effects.iter().any(|e| matches!(*e, Effect::PassiveEvolvesInto { filter } if self.cmatch_r(pool, filter, card)))))
+            && !(pool.feat.evolve_mod && pool.pf(sl.top()) & pf::EVOLVE != 0 && self.passive_on(pool, q, s).map_or(false, |ab| ab.effects.iter().any(|e| matches!(*e, Effect::PassiveEvolvesInto { filter } if self.cmatch_r(pool, filter, card)))))
         {
             return false;
         }
@@ -3530,7 +3582,7 @@ impl Game {
             return false;
         }
         // "can evolve during your first turn or the turn you play it" (Eevee, Karrablast)
-        if self.passive_on(pool, q, s).map_or(false, |ab| ab.effects.iter().any(|e| matches!(e, Effect::PassiveEvolveEarly))) {
+        if pool.pf(sl.top()) & pf::EVOLVE != 0 && self.passive_on(pool, q, s).map_or(false, |ab| ab.effects.iter().any(|e| matches!(e, Effect::PassiveEvolveEarly))) {
             return true;
         }
         // Forest of Vitality: also the turn it was played, but not during the player's first turn
@@ -3573,7 +3625,7 @@ impl Game {
     #[inline]
     fn may_attack(&self, pool: &Pool, p: usize) -> bool {
         // ---- R5 P3 ----
-        if !pool.any_cant_attack_unless {
+        if !pool.any_cant_attack_unless || pool.pf(self.p[p].slots[0].top()) & pf::CANT_ATTACK == 0 {
             return true;
         }
         match self.passive_on(pool, p, 0) {
@@ -3764,9 +3816,15 @@ impl Game {
     /// its `on_attach` once that effect list is done (F51 rule fix).
     fn p5_after_step(&mut self, pool: &Pool) {
         if pool.feat.fossils {
+            // [perf] twins are the ids first_twin.. (NONE excluded): a branch-free (vectorised) test per zone first
+            let lo = pool.feat.first_twin;
+            let span = NONE.wrapping_sub(lo);
             for q in 0..2 {
                 let pl = &mut self.p[q];
                 for z in [pl.hand.as_mut_slice(), pl.deck.as_mut_slice(), pl.discard.as_mut_slice(), pl.prizes.as_mut_slice(), pl.known_hand.as_mut_slice()] {
+                    if !z.iter().fold(false, |a, &c| a | (c.wrapping_sub(lo) < span)) {
+                        continue;
+                    }
                     for c in z.iter_mut() {
                         if pool.feat.is_twin(*c) {
                             *c = pool.card(*c).twin_of;
@@ -3804,13 +3862,15 @@ impl Game {
     /// running maximum, so unchanged inputs change nothing). `update_info_full` is the plain rescan.
     pub fn update_info(&mut self) {
         // ---- R5 P4 ----
+        // [perf] one pass over the public cards both fingerprints them and gathers them for the update
         for q in 0..2 {
-            let fp = self.info_fingerprint(q);
+            let mut buf = InfoBuf::new();
+            let fp = self.info_gather(q, &mut buf);
             if fp == self.info_fp[q] {
                 continue;
             }
             let k = self.p[q].known_hand.len();
-            self.update_info_player(q);
+            self.update_info_from(q, &mut buf);
             // the inputs changed only if known hand cards were dropped
             self.info_fp[q] = if self.p[q].known_hand.len() == k { fp } else { self.info_fingerprint(q) };
         }
@@ -3825,24 +3885,34 @@ impl Game {
 
     /// Multiset fingerprint of player q's `update_info` inputs (never 0, so a fresh `info_fp` always differs).
     fn info_fingerprint(&self, q: usize) -> u64 {
-        #[inline]
-        fn mix(c: u16, k: u64) -> u64 {
-            let x = (c as u64 + 1).wrapping_mul(k);
-            x ^ (x >> 29)
-        }
+        let mut buf = InfoBuf::new();
+        self.info_gather(q, &mut buf)
+    }
+
+    #[inline(always)]
+    fn info_mix(c: u16, k: u64) -> u64 {
+        let x = (c as u64 + 1).wrapping_mul(k);
+        x ^ (x >> 29)
+    }
+
+    /// Player q's public cards (`public_cards(q, false)`) into `buf` (the first 160; `big`: some id is past the
+    /// count table), and the fingerprint of q's `update_info` inputs (public cards, `known_hand`, and the hand
+    /// while `known_hand` is not empty).
+    fn info_gather(&self, q: usize, buf: &mut InfoBuf) -> u64 {
         let mut h = 0u64;
         let mut n = 0u64;
         self.public_cards(q, false, &mut |c| {
-            h = h.wrapping_add(mix(c, 0x9E37_79B9_7F4A_7C15));
+            h = h.wrapping_add(Game::info_mix(c, 0x9E37_79B9_7F4A_7C15));
             n += 1;
+            buf.add(c);
         });
         let pl = &self.p[q];
         for &c in pl.known_hand.as_slice() {
-            h = h.wrapping_add(mix(c, 0xC2B2_AE3D_27D4_EB4F));
+            h = h.wrapping_add(Game::info_mix(c, 0xC2B2_AE3D_27D4_EB4F));
         }
         if !pl.known_hand.is_empty() {
             for &c in pl.hand.as_slice() {
-                h = h.wrapping_add(mix(c, 0x1656_67B1_9E37_79F9));
+                h = h.wrapping_add(Game::info_mix(c, 0x1656_67B1_9E37_79F9));
             }
         }
         (h ^ (n << 56) ^ ((pl.known_hand.len() as u64) << 48) ^ ((pl.hand.len() as u64) << 40)) | 1
@@ -3850,6 +3920,13 @@ impl Game {
 
     /// The F29 update of one player: known_hand ⊆ hand, then the public multiset (+ known hand) into `seen`.
     fn update_info_player(&mut self, q: usize) {
+        let mut buf = InfoBuf::new();
+        self.info_gather(q, &mut buf);
+        self.update_info_from(q, &mut buf);
+    }
+
+    /// `update_info_player` with q's public cards already gathered in `buf`.
+    fn update_info_from(&mut self, q: usize, buf: &mut InfoBuf) {
         // known_hand ⊆ hand (as multisets)
         {
             let pl = &mut self.p[q];
@@ -3866,20 +3943,11 @@ impl Game {
             }
         }
         // the public multiset (+ known hand), counted per card id; new ids are appended in order of first appearance
-        let mut buf = [0u16; 160];
-        let mut m = 0usize;
-        let mut big = false;
-        let mut add = |c: u16| {
-            if m < buf.len() {
-                buf[m] = c;
-                m += 1;
-            }
-            big |= c as usize >= Game::INFO_IDS;
-        };
-        self.public_cards(q, false, &mut add);
         for &c in self.p[q].known_hand.as_slice() {
-            add(c);
+            buf.add(c);
         }
+        let (m, big) = (buf.m, buf.big);
+        let buf = &buf.c;
         let pl = &mut self.p[q];
         if big {
             // ids past the table: the plain quadratic count
