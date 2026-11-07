@@ -229,8 +229,40 @@
  "sv5-138": {
   "attacks": {
    "Raging Cannon": {
-    "effects": [],
-    "approx": "no condition for 'all of your Benched Pokémon have damage counters'; the +120 is left out (weaker)"
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Cmp",
+       "a": {
+        "k": "Bench"
+       },
+       "op": "Ge",
+       "b": 1
+      },
+      "n": 2
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Cmp",
+       "a": {
+        "k": "InPlay",
+        "where": "Bench",
+        "filter": {
+         "damaged": false
+        }
+       },
+       "op": "Eq",
+       "b": 0
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 120
+     }
+    ]
    }
   }
  },
@@ -309,16 +341,42 @@
  "sv7-123": {
   "attacks": {
    "Aero Chase": {
-    "effects": [],
-    "approx": "no condition on the Defending Pokémon's Retreat Cost; the +110 is left out (weaker)"
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Cmp",
+       "a": {
+        "k": "Retreat",
+        "side": "Opp",
+        "where": "Active"
+       },
+       "op": "Ge",
+       "b": 2
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 110
+     }
+    ]
    }
   }
  },
  "me3-66": {
   "attacks": {
    "Chirp": {
-    "effects": [],
-    "approx": "no card filter for 'Pokémon with Fighting Resistance'; does nothing"
+    "effects": [
+     {
+      "op": "Search",
+      "n": 2,
+      "filter": {
+       "kind": "Pokemon",
+       "resistance": "Fighting"
+      }
+     }
+    ]
    }
   }
  },
@@ -556,8 +614,25 @@
  "me2pt5-170": {
   "attacks": {
    "Facade": {
-    "effects": [],
-    "approx": "no condition for 'this Pokémon is Burned or Poisoned' (SelfHasStatus is any condition: stronger); the +100 is left out (weaker)"
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "SelfMatch",
+       "filter": {
+        "status": [
+         "Burned",
+         "Poisoned"
+        ]
+       }
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 100
+     }
+    ]
    },
    "Feathery Strike": {
     "effects": [
@@ -690,19 +765,21 @@
    "Special Roll": {
     "effects": [
      {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "SelfHasSpecialEnergy"
-      },
-      "n": 1
+      "op": "CountX",
+      "count": {
+       "k": "EnergyCards",
+       "where": "Self",
+       "card": {
+        "kind": "SpecialEnergy"
+       }
+      }
      },
      {
-      "op": "BonusDamage",
-      "amount": 70
+      "op": "PerX",
+      "per": 70
      }
     ],
-    "damage": 0,
-    "approx": "no per-Special-Energy-card scaler: does 70 if at least 1 Special Energy is attached (weaker with 2+)"
+    "damage": 0
    }
   }
  },
@@ -756,8 +833,27 @@
  "sv9-128": {
   "ability": {
    "trigger": "Passive",
-   "effects": [],
-   "approx": "no condition for 'same number of cards in hand as the opponent' (free_if); left out (weaker)"
+   "effects": [
+    {
+     "op": "Require",
+     "cond": {
+      "c": "Cmp",
+      "a": {
+       "k": "Hand"
+      },
+      "op": "Eq",
+      "b": {
+       "k": "Hand",
+       "side": "Opp"
+      }
+     }
+    },
+    {
+     "op": "CostSet",
+     "attack": "Frightening Howl",
+     "cost": []
+    }
+   ]
   },
   "attacks": {
    "Frightening Howl": {
@@ -1608,11 +1704,19 @@
     {
      "op": "CantAttackUnless",
      "cond": {
-      "c": "OppActiveEx"
+      "c": "Cmp",
+      "a": {
+       "k": "InPlay",
+       "side": "Opp",
+       "filter": {
+        "ex": true
+       }
+      },
+      "op": "Ge",
+      "b": 1
      }
     }
-   ],
-   "approx": "checks only the opponent's Active (no condition for 'any Pokémon ex in play'): can attack less often than printed (weaker)"
+   ]
   },
   "attacks": {
    "Great Swing": {
@@ -1997,8 +2101,29 @@
  "sv7-92": {
   "attacks": {
    "Devouring Mouth": {
-    "effects": [],
-    "approx": "no condition comparing this Pokémon's Energy with the opponent's Active's; the +160 is left out (weaker)"
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Cmp",
+       "a": {
+        "k": "EnergyUnits",
+        "where": "Self"
+       },
+       "op": "Gt",
+       "b": {
+        "k": "EnergyUnits",
+        "side": "Opp",
+        "where": "Active"
+       }
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 160
+     }
+    ]
    },
    "Venomous Hit": {
     "effects": [
@@ -2261,8 +2386,25 @@
     ]
    },
    "Cursed Slug": {
-    "effects": [],
-    "approx": "no condition for 'the opponent has 3 or fewer cards in hand'; the +120 is left out (weaker)"
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Cmp",
+       "a": {
+        "k": "Hand",
+        "side": "Opp"
+       },
+       "op": "Le",
+       "b": 3
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 120
+     }
+    ]
    }
   }
  },
@@ -2347,24 +2489,82 @@
  "mep-90": {
   "attacks": {
    "Dusk Raid": {
-    "effects": [],
-    "approx": "no condition for 'your Benched Pokémon have any damage counters'; the +110 is left out (weaker)"
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "BenchHas",
+       "n": 1,
+       "filter": {
+        "damaged": true
+       }
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 110
+     }
+    ]
    },
    "Abyss Eye": {
-    "effects": [],
-    "approx": "no condition for 'the opponent's Active is affected by a Special Condition'; the Knock Out is left out (does nothing)"
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "OppActiveMatch",
+       "filter": {
+        "status": []
+       }
+      },
+      "n": 1
+     },
+     {
+      "op": "KnockOut",
+      "where": "OppActive"
+     }
+    ]
    }
   }
  },
  "me5-48": {
   "attacks": {
    "Dusk Raid": {
-    "effects": [],
-    "approx": "no condition for 'your Benched Pokémon have any damage counters'; the +110 is left out (weaker)"
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "BenchHas",
+       "n": 1,
+       "filter": {
+        "damaged": true
+       }
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 110
+     }
+    ]
    },
    "Abyss Eye": {
-    "effects": [],
-    "approx": "no condition for 'the opponent's Active is affected by a Special Condition'; the Knock Out is left out (does nothing)"
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "OppActiveMatch",
+       "filter": {
+        "status": []
+       }
+      },
+      "n": 1
+     },
+     {
+      "op": "KnockOut",
+      "where": "OppActive"
+     }
+    ]
    }
   }
  },
@@ -2598,8 +2798,24 @@
     ]
    },
    "Chain-Crazed": {
-    "effects": [],
-    "approx": "no condition for 'this Pokémon is Poisoned' (SelfHasStatus is any condition: stronger); the +130 is left out (weaker)"
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "SelfMatch",
+       "filter": {
+        "status": [
+         "Poisoned"
+        ]
+       }
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 130
+     }
+    ]
    }
   }
  },

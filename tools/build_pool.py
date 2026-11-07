@@ -43,6 +43,7 @@ ABILITY_KEYS = ("limit", "limit_group", "optional", "active_only", "ko_only",
 ATTACK_KEYS = ("free_if",)
 # ---- round 5: each package adds the override keys it introduces to the sets above, below its anchor ----
 # ---- R5 P1 ----
+ATTACK_KEYS = ATTACK_KEYS + ("cost_if",)  # F32 §10: the cost while a condition holds
 # ---- R5 P2 ----
 # ---- R5 P3 ----
 # ---- R5 P4 ----

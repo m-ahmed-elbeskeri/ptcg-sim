@@ -560,12 +560,127 @@ impl Game {
         x.is_none() || self.xmatch_fields(pool, x, slot, card)
     }
 
-    /// ---- R5 P1: evaluate `pool.xfilters[x]` (F31) here ----
-    /// Unreachable until then: the loader rejects every filter with an `XFilter` part (`PENDING`).
-    #[cold]
+    /// [R5 P1] The fields of `pool.xfilters[x]` (F31). In-play fields need `slot`; card fields read `card`.
+    /// "Me" / "Opp" (`name_in_play`) and the effect's own Pokémon (`type_attached`) are relative to the
+    /// player whose turn it is (`cur`, slot `fx_self`).
     fn xmatch_fields(&self, pool: &Pool, x: SRef, slot: Option<(usize, usize)>, card: u16) -> bool {
-        let _ = (pool.xfilters.get(x.0 as usize), slot, card, self.fx_self);
-        unreachable!("XFilter fields are evaluated by Round 5 P1")
+        let x = &pool.xfilters[x.0 as usize];
+        let d = pool.card(card);
+        // ---- card fields
+        if let Some(t) = x.resistance {
+            if d.resistance != Some(t) {
+                return false;
+            }
+        }
+        if let Some(o) = x.not_owner {
+            if d.owner == o {
+                return false;
+            }
+        }
+        if let Some(n) = x.attack {
+            if !d.attacks.iter().any(|a| Name32::new(&a.name) == n) {
+                return false;
+            }
+        }
+        if let Some(side) = x.name_in_play {
+            let q = if side == Side::Me { self.cur as usize } else { 1 - self.cur as usize };
+            if !self.p[q].in_play().iter().any(|s| pool.card(s.top()).name_id == d.name_id) {
+                return false;
+            }
+        }
+        if x.type_attached.is_some() {
+            let pl = &self.p[self.cur as usize];
+            let f = self.fx_self as usize;
+            let ok = d.is_pokemon()
+                && f < pl.n as usize
+                && pl.slots[f].energy[..pl.slots[f].n_energy as usize].iter().any(|&c| {
+                    let e = pool.card(c);
+                    e.basic_energy && e.provides[d.ptype as usize] > 0
+                });
+            if !ok {
+                return false;
+            }
+        }
+        // ---- in-play fields
+        let in_play = x.damaged.is_some()
+            || x.counters.is_some()
+            || x.counters_ge.is_some()
+            || x.hp_left_le.is_some()
+            || x.hp_left_ge.is_some()
+            || x.energy_le.is_some()
+            || x.energy_ge.is_some()
+            || x.has_energy.is_some()
+            || !x.has_card.is_none()
+            || x.status.is_some()
+            || x.retreat.is_some()
+            || x.retreat_le.is_some()
+            || x.retreat_ge.is_some()
+            || x.evolved_this_turn.is_some()
+            || x.position.is_some();
+        if !in_play {
+            return true;
+        }
+        let Some((q, s)) = slot else { return false };
+        let pl = &self.p[q];
+        let sl = &pl.slots[s];
+        let active = s == 0 && !pl.need_active;
+        if let Some(w) = x.damaged {
+            if (sl.damage > 0) != w {
+                return false;
+            }
+        }
+        if let Some(n) = x.counters {
+            if sl.damage / 10 != n as u16 {
+                return false;
+            }
+        }
+        if let Some(n) = x.counters_ge {
+            if sl.damage / 10 < n as u16 {
+                return false;
+            }
+        }
+        if x.hp_left_le.is_some() || x.hp_left_ge.is_some() {
+            let left = self.hp(pool, q, s).saturating_sub(sl.damage);
+            if x.hp_left_le.map_or(false, |n| left > n) || x.hp_left_ge.map_or(false, |n| left < n) {
+                return false;
+            }
+        }
+        // Energy *units* provided (PRIORITY_PLAN spec correction)
+        if x.energy_le.map_or(false, |n| sl.etotal > n) || x.energy_ge.map_or(false, |n| sl.etotal < n) {
+            return false;
+        }
+        if let Some(t) = x.has_energy {
+            if sl.ecount[t as usize] == 0 && sl.eany == 0 {
+                return false;
+            }
+        }
+        if !x.has_card.is_none() && !(sl.energy[..sl.n_energy as usize].iter().any(|&c| self.cmatch_r(pool, x.has_card, c)) || (sl.tool != NONE && self.cmatch_r(pool, x.has_card, sl.tool))) {
+            return false;
+        }
+        if let Some(m) = x.status {
+            // Special Conditions live on the Active; `[]` (0) = any
+            if !active || pl.status == 0 || (m != 0 && pl.status & m == 0) {
+                return false;
+            }
+        }
+        if x.retreat.is_some() || x.retreat_le.is_some() || x.retreat_ge.is_some() {
+            let r = self.retreat_cost_of(pool, q, sl);
+            if x.retreat.map_or(false, |n| r != n) || x.retreat_le.map_or(false, |n| r > n) || x.retreat_ge.map_or(false, |n| r < n) {
+                return false;
+            }
+        }
+        if let Some(w) = x.evolved_this_turn {
+            // "evolved from <its printed pre-evolution> during this turn" (not via Rare Candy from a Basic)
+            let evolved = sl.depth > 1 && sl.entered == self.turn && pool.card(sl.stack[sl.depth as usize - 2]).name_id == pool.card(sl.top()).from;
+            if evolved != w {
+                return false;
+            }
+        }
+        match x.position {
+            Some(Where::Active) if !active => false,
+            Some(Where::Bench) if active => false,
+            _ => true,
+        }
     }
 
     // ------------------------------------------------- counts (R5 P0, F32 interface)
@@ -574,17 +689,139 @@ impl Game {
     /// P0 evaluates `Const` and `X`; P1 adds the other kinds below its anchor (until then the loader
     /// rejects them).
     pub fn count(&self, pool: &Pool, p: usize, me_slot: usize, c: &Count) -> i32 {
-        let _ = (pool, p, me_slot);
+        let sides = |side: CSide| -> (usize, usize) {
+            match side {
+                CSide::Me => (p, p),
+                CSide::Opp => (1 - p, 1 - p),
+                CSide::Both => (0, 1),
+            }
+        };
+        let zone = |side: CSide, f: &dyn Fn(&Player) -> usize| -> i32 {
+            let (a, b) = sides(side);
+            (a..=b).map(|q| f(&self.p[q])).sum::<usize>() as i32
+        };
+        // sum of `f(q, s)` over the Pokémon a (side, where) pair selects
+        let slots = |side: CSide, wh: CWhere, f: &dyn Fn(usize, usize) -> i32| -> i32 {
+            self.count_slots(p, me_slot, side, wh, f)
+        };
         match *c {
             Count::Const { n } => n as i32,
             Count::X => self.x as i32,
             // ---- R5 P1 ----
+            Count::Hand { side, filter, .. } => zone(side, &|pl| pl.hand.as_slice().iter().filter(|&&c| self.cmatch_r(pool, filter, c)).count()),
+            Count::Deck { side } => zone(side, &|pl| pl.deck.len()),
+            Count::Prizes { side } => zone(side, &|pl| pl.prizes.len()),
+            Count::PrizesTaken { side } => zone(side, &|pl| 6usize.saturating_sub(pl.prizes.len())),
+            Count::PrizesTakenLastTurn { side } => zone(side, &|pl| pl.prize_last as usize),
+            Count::Discard { side, filter } => zone(side, &|pl| pl.discard.as_slice().iter().filter(|&&c| self.cmatch_r(pool, filter, c)).count()),
+            Count::Bench { side } => zone(side, &|pl| if pl.need_active { pl.n as usize } else { (pl.n as usize).saturating_sub(1) }),
+            Count::InPlay { side, wh, filter, except_self } => slots(side, wh, &|q, s| (self.pmatch_r(pool, filter, q, s) && !(except_self && q == p && s == me_slot)) as i32),
+            Count::EnergyCards { side, wh, pokemon, card } => slots(side, wh, &|q, s| {
+                if !self.pmatch_r(pool, pokemon, q, s) {
+                    return 0;
+                }
+                let sl = &self.p[q].slots[s];
+                sl.energy[..sl.n_energy as usize].iter().filter(|&&c| self.cmatch_r(pool, card, c)).count() as i32
+            }),
+            Count::EnergyUnits { side, wh, pokemon, etype } => slots(side, wh, &|q, s| {
+                if !self.pmatch_r(pool, pokemon, q, s) {
+                    return 0;
+                }
+                let sl = &self.p[q].slots[s];
+                match etype {
+                    None | Some(EType::Colorless) => sl.etotal as i32,
+                    Some(t) => sl.ecount[t as usize] as i32 + sl.eany as i32,
+                }
+            }),
+            Count::EnergyTypes { side, wh, basic_only } => {
+                let mask = std::cell::Cell::new(0u16);
+                slots(side, wh, &|q, s| {
+                    let sl = &self.p[q].slots[s];
+                    let mut m = mask.get();
+                    if basic_only {
+                        for &c in &sl.energy[..sl.n_energy as usize] {
+                            let e = pool.card(c);
+                            if e.basic_energy {
+                                for t in 0..COLORLESS {
+                                    if e.provides[t] > 0 {
+                                        m |= 1 << t;
+                                    }
+                                }
+                            }
+                        }
+                    } else {
+                        for t in 0..COLORLESS {
+                            if sl.ecount[t] > 0 {
+                                m |= 1 << t;
+                            }
+                        }
+                    }
+                    mask.set(m);
+                    0
+                });
+                mask.get().count_ones() as i32
+            }
+            Count::Tools { side, wh } => slots(side, wh, &|q, s| (self.p[q].slots[s].tool != NONE) as i32),
+            Count::Statuses { side, wh } => slots(side, wh, &|q, s| {
+                let pl = &self.p[q];
+                if s == 0 && !pl.need_active {
+                    let st = pl.status;
+                    (st & POISON != 0) as i32 + (st & BURN != 0) as i32 + (st & (ASLEEP | PARA | CONF) != 0) as i32
+                } else {
+                    0
+                }
+            }),
+            Count::Retreat { side, wh } => slots(side, wh, &|q, s| self.retreat_cost_of(pool, q, &self.p[q].slots[s]) as i32),
+            Count::HpLeft { side, wh } => slots(side, wh, &|q, s| self.hp(pool, q, s).saturating_sub(self.p[q].slots[s].damage) as i32),
+            Count::Counters { side, wh } => slots(side, wh, &|q, s| (self.p[q].slots[s].damage / 10) as i32),
+            Count::Sum { of } => pool.count_lists[of.0 as usize].iter().map(|c| self.count(pool, p, me_slot, c)).sum(),
             // ---- R5 P2 ----
             // ---- R5 P3 ----
             // ---- R5 P4 ----
             // ---- R5 P5 ----
-            _ => unreachable!("Count kinds other than Const / X are evaluated by Round 5 P1"),
+            // DamageTakenLastTurn: P2 (F37); the loader rejects it until then
+            #[allow(unreachable_patterns)]
+            _ => unreachable!("Count DamageTakenLastTurn is evaluated by Round 5 P2"),
         }
+    }
+
+    /// [R5 P1] The sum of `f(q, s)` over the Pokémon that a `Count`'s (side, where) selects for player p
+    /// (`Self` = p's slot `me_slot`; `Sel` = the Sel register, either side).
+    fn count_slots(&self, p: usize, me_slot: usize, side: CSide, wh: CWhere, f: &dyn Fn(usize, usize) -> i32) -> i32 {
+        match wh {
+            CWhere::Me => return if me_slot < self.p[p].n as usize { f(p, me_slot) } else { 0 },
+            CWhere::Sel => {
+                return self.sel[..self.n_sel as usize]
+                    .iter()
+                    .map(|&code| {
+                        let q = if code >> 4 == 0 { p } else { 1 - p };
+                        let s = (code & 15) as usize;
+                        if s < self.p[q].n as usize { f(q, s) } else { 0 }
+                    })
+                    .sum();
+            }
+            _ => {}
+        }
+        let (a, b) = match side {
+            CSide::Me => (p, p),
+            CSide::Opp => (1 - p, 1 - p),
+            CSide::Both => (0, 1),
+        };
+        let mut t = 0;
+        for q in a..=b {
+            let pl = &self.p[q];
+            let n = pl.n as usize;
+            let act = n > 0 && !pl.need_active;
+            let (lo, hi) = match wh {
+                CWhere::Active => (0, act as usize),
+                CWhere::Bench => (act as usize, n),
+                _ => (0, n),
+            };
+            for s in lo..hi {
+                t += f(q, s);
+            }
+        }
+        t
     }
 
     /// Current HP of q's slot s (card + Tool + Stadium + energy `hp_bonus` + PassiveHp, F09).
@@ -613,7 +850,7 @@ impl Game {
             }
             if let Some(ab) = self.passive_on(pool, q, s) {
                 for e in &ab.effects {
-                    if let Effect::PassiveHp { amount } = *e {
+                    if let Effect::PassiveHp { amount, .. } = *e {
                         hp += amount as i32;
                     }
                 }
@@ -1334,19 +1571,48 @@ impl Game {
                 return ([0; N_TYPES], 0);
             }
         }
+        // [R5 P1] `cost_if`: the cost while the condition holds (as a CostSet)
+        if let Some(ci) = &atk.cost_if {
+            if self.cond(pool, q, s, &ci.cond) {
+                cost = ci.cost;
+            }
+        }
         let (mut plus, mut minus, mut any_less) = (0i32, 0i32, 0u8);
+        // [R5 P1] "ignore all Colorless" (`CostLess{n >= 99}`): applied after every addition
+        let mut no_colorless = false;
         let name_ok = |n: &Option<Name32>| n.map_or(true, |n| Name32::new(&atk.name) == n);
         if let Some(ab) = self.passive_on(pool, q, s) {
             for e in &ab.effects {
                 match *e {
                     Effect::CostSet { ref attack, cost: c } if name_ok(attack) => cost = c,
-                    Effect::CostLess { ref attack, n, per } if name_ok(attack) => {
-                        minus += n as i32;
-                        if per == Some(CostPer::OppPrizesTaken) {
-                            minus += 6 - self.p[1 - q].prizes.len() as i32;
+                    Effect::CostLess { ref attack, n, per } if name_ok(attack) => match per {
+                        _ if n >= 99 => no_colorless = true,
+                        // Blood Moon: n + 1 per Prize the opponent has taken
+                        Some(CostPer::OppPrizesTaken) => minus += n as i32 + 6 - self.p[1 - q].prizes.len() as i32,
+                        // F32: n × count
+                        Some(CostPer::Count(ref c)) => minus += n as i32 * self.count(pool, q, s, c).max(0),
+                        None => minus += n as i32,
+                    },
+                    _ => {}
+                }
+            }
+        }
+        // [R5 P1] GAP-A: the opponent's passives that make this attacker's attacks cost more
+        if pool.feat.opp_cost {
+            let o = 1 - q;
+            for r in 0..self.p[o].n as usize {
+                if let Some(ab) = self.passive_on(pool, o, r) {
+                    for e in &ab.effects {
+                        if let Effect::PassiveOppCost { delta, filter } = *e {
+                            if self.pmatch_r(pool, filter, q, s) {
+                                if delta > 0 {
+                                    plus += delta as i32;
+                                } else {
+                                    minus -= delta as i32;
+                                }
+                            }
                         }
                     }
-                    _ => {}
                 }
             }
         }
@@ -1375,7 +1641,7 @@ impl Game {
         if sl.cost_up_turn == self.turn && self.turn > 0 {
             plus += sl.cost_up_atk as i32;
         }
-        cost[COLORLESS] = (cost[COLORLESS] as i32 + plus - minus).clamp(0, 30) as u8;
+        cost[COLORLESS] = if no_colorless { 0 } else { (cost[COLORLESS] as i32 + plus - minus).clamp(0, 30) as u8 };
         (cost, any_less)
     }
 
@@ -1627,9 +1893,11 @@ impl Game {
             Cond::StadiumMine => self.stadium != NONE && self.stadium_owner as usize == p,
             Cond::ToolInPlay => self.p.iter().any(|q| q.in_play().iter().any(|s| s.tool != NONE)),
             Cond::SelfHpLeftLe { n } => target < me.n as usize && self.hp(pool, p, target).saturating_sub(me.slots[target].damage) <= n,
-            // ---- R5 P0: declared, evaluated by P1 (the loader rejects them until then) ----
-            Cond::Cmp { .. } | Cond::SelfMatch { .. } | Cond::OppActiveMatch { .. } => unreachable!("evaluated by Round 5 P1"),
+            // ---- R5 P0: declared, evaluated by P1 ----
             // ---- R5 P1 ----
+            Cond::Cmp { ref a, op, ref b } => op.test(self.count(pool, p, target, a), self.count(pool, p, target, b)),
+            Cond::SelfMatch { ref filter } => target < me.n as usize && self.pmatch(pool, filter, p, target),
+            Cond::OppActiveMatch { ref filter } => opp_active && self.pmatch(pool, filter, 1 - p, 0),
             // ---- R5 P2 ----
             // ---- R5 P3 ----
             // ---- R5 P4 ----
@@ -4093,8 +4361,25 @@ impl Game {
                 let k = (0..self.p[p].n as usize).filter(|&s| self.pmatch(pool, filter, p, s)).count();
                 while self.p[p].hand.len() < k && self.draw(p) {}
             }
-            Effect::CoinCount { flips } => {
-                self.x = (0..flips).filter(|_| self.rng.coin()).count() as u8;
+            Effect::CoinCount { ref flips, until_tails, count, .. } => {
+                // [R5 P1] flips: a Count (F32); until_tails: flip until a tails, no cap (X ≤ 255)
+                let (mut heads, mut tails) = (0u32, 0u32);
+                if until_tails {
+                    while heads < 255 && self.rng.coin() {
+                        heads += 1;
+                    }
+                    tails = 1;
+                } else {
+                    let k = self.count(pool, p, self.fx_self as usize, flips).clamp(0, 255);
+                    for _ in 0..k {
+                        if self.rng.coin() {
+                            heads += 1;
+                        } else {
+                            tails += 1;
+                        }
+                    }
+                }
+                self.x = (if count == CoinFace::Tails { tails } else { heads }).min(255) as u8;
             }
             Effect::Attach { from, n, ref filter, to, one_target, per_x, .. } => {
                 let n = if per_x > 0 { per_x.saturating_mul(self.x) } else { n };
@@ -4462,7 +4747,9 @@ impl Game {
                 }
             }
             Effect::OppItemLock => self.p[o].item_lock_turn = self.turn + 1,
-            Effect::MillOpp { n } => {
+            Effect::MillOpp { n, per_x } => {
+                // [R5 P1] per_x: n × X cards
+                let n = if per_x { n.saturating_mul(self.x) } else { n };
                 for _ in 0..n {
                     match self.p[o].deck.pop() {
                         Some(c) => self.p[o].discard.push(c),
@@ -4571,6 +4858,41 @@ impl Game {
             }
             // ---- round 5: new ops of Trainers / abilities / attack side effects (pass 1 falls through to here) ----
             // ---- R5 P1 ----
+            Effect::CountX { ref count } => {
+                self.x = self.count(pool, p, self.fx_self as usize, count).clamp(0, 255) as u8;
+                // `Hand{reveal}`: that hand is revealed (F29 information; P4's F49 hook may replace this)
+                if let Count::Hand { side, reveal: true, .. } = *count {
+                    if self.track_info {
+                        for q in [p, o] {
+                            if (q == p && side == CSide::Opp) || (q == o && side == CSide::Me) {
+                                continue;
+                            }
+                            let pl = &mut self.p[q];
+                            pl.known_hand.clear();
+                            for i in 0..pl.hand.len().min(16) {
+                                let c = pl.hand.c[i];
+                                pl.known_hand.push_capped(c);
+                            }
+                        }
+                    }
+                }
+            }
+            Effect::MillBoth { n, count } => {
+                let mut k = 0u8;
+                for q in [p, o] {
+                    for _ in 0..n {
+                        match self.p[q].deck.pop() {
+                            Some(c) => {
+                                k = k.saturating_add(self.cmatch_r(pool, count, c) as u8);
+                                self.p[q].discard.push(c);
+                            }
+                            None => break,
+                        }
+                    }
+                    self.deck_changed(q, n, false);
+                }
+                self.x = k;
+            }
             // ---- R5 P2 ----
             // ---- R5 P3 ----
             // ---- R5 P4 ----
@@ -5752,6 +6074,14 @@ impl Game {
 
     fn next_turn(&mut self) {
         // ---- R5 P1 ----
+        {
+            // Prizes taken during the turn that ends (incl. its Checkup); mark the next player's start
+            let c = self.cur as usize;
+            let pl = &mut self.p[c];
+            pl.prize_last = pl.prize_mark.saturating_sub(pl.prizes.len() as u8);
+            let nx = &mut self.p[1 - c];
+            nx.prize_mark = nx.prizes.len() as u8;
+        }
         // ---- R5 P3 ----
         self.down_uid = 0;
         self.up_uid = 0;

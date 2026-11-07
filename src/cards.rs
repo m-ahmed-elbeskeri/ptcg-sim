@@ -459,7 +459,6 @@ impl From<RawFilter> for CardFilter {
         let x = if x == XFilter::default() {
             SRef::NONE
         } else {
-            PENDING.with(|t| t.borrow_mut().push("in-play filter fields (F31, Round 5 P1)"));
             XFILTERS.with(|t| {
                 let mut t = t.borrow_mut();
                 t.push(x);
@@ -755,25 +754,19 @@ pub enum Cond {
     StadiumMine,
     /// a Pokémon Tool is attached to any Pokémon in play (either player's; Tool Scrapper)
     ToolInPlay,
-    // ---- R5 P0: declared; `Game::cond` evaluates them in P1 (a card using them is a load error until then) ----
+    // ---- R5 P0: declared; evaluated by `Game::cond` (P1) ----
     /// `a op b` (F32)
     Cmp {
-        #[serde(deserialize_with = "de_count_cond")]
+        #[serde(deserialize_with = "de_count")]
         a: Count,
         op: CmpOp,
         #[serde(deserialize_with = "de_count")]
         b: Count,
     },
     /// the effect's own Pokémon (`Game.fx_self`) matches (F31)
-    SelfMatch {
-        #[serde(deserialize_with = "de_filter_cond")]
-        filter: CardFilter,
-    },
+    SelfMatch { filter: CardFilter },
     /// the opponent's Active Pokémon matches (F31)
-    OppActiveMatch {
-        #[serde(deserialize_with = "de_filter_cond")]
-        filter: CardFilter,
-    },
+    OppActiveMatch { filter: CardFilter },
     // ---- R5 P1 ----
     // ---- R5 P2 ----
     // ---- R5 P3 ----
@@ -998,9 +991,9 @@ fn count_from_value(v: serde_json::Value) -> Result<Count, String> {
         return i16::try_from(n).map(|n| Count::Const { n }).map_err(|_| format!("count {n} out of range"));
     }
     let c = Count::deserialize(v).map_err(|e| e.to_string())?;
-    if !matches!(c, Count::Const { .. } | Count::X) {
-        // ---- R5 P1: remove this guard once `Game::count` evaluates every kind ----
-        PENDING.with(|t| t.borrow_mut().push("Count kinds other than Const / X (F32, Round 5 P1)"));
+    // [R5 P1] `Game::count` evaluates every kind except P2's damage memory
+    if matches!(c, Count::DamageTakenLastTurn) {
+        PENDING.with(|t| t.borrow_mut().push("Count DamageTakenLastTurn (F37 damage memory, Round 5 P2)"));
     }
     Ok(c)
 }
@@ -1008,16 +1001,6 @@ fn count_from_value(v: serde_json::Value) -> Result<Count, String> {
 /// A `Count` field: a bare number or a tagged object.
 pub fn de_count<'de, D: Deserializer<'de>>(d: D) -> Result<Count, D::Error> {
     count_from_value(serde_json::Value::deserialize(d)?).map_err(serde::de::Error::custom)
-}
-
-// ---- R5 P1: drop these two guards (and use plain fields) once `Game::cond` evaluates the new conds ----
-fn de_count_cond<'de, D: Deserializer<'de>>(d: D) -> Result<Count, D::Error> {
-    PENDING.with(|t| t.borrow_mut().push("conditions Cmp / SelfMatch / OppActiveMatch (F31 / F32, Round 5 P1)"));
-    de_count(d)
-}
-fn de_filter_cond<'de, D: Deserializer<'de>>(d: D) -> Result<CardFilter, D::Error> {
-    PENDING.with(|t| t.borrow_mut().push("conditions Cmp / SelfMatch / OppActiveMatch (F31 / F32, Round 5 P1)"));
-    CardFilter::deserialize(d)
 }
 
 /// An optional `Count` field.
@@ -1468,8 +1451,12 @@ pub enum Effect {
         #[serde(default)]
         min_to_draw: Option<u8>,
     },
-    /// discard the top n cards of the opponent's deck
-    MillOpp { n: u8 },
+    /// discard the top n cards of the opponent's deck (`per_x`: n × X cards, F32)
+    MillOpp {
+        n: u8,
+        #[serde(default)]
+        per_x: bool,
+    },
     /// heal `amount` from each of my Pokémon (`where`: Any | Active | Bench)
     HealAll {
         amount: u16,
@@ -1588,15 +1575,26 @@ pub enum Effect {
     OppDiscardFromHand { n: u8 },
     /// draw per × X cards
     DrawX { per: u8 },
-    /// flip `flips` coins: X = heads
-    CoinCount { flips: u8 },
+    /// flip `flips` coins (a number or a Count, F32; `until_tails`: until a tails, no cap): X = heads
+    /// (`count: "Tails"`: X = tails; `who: "Opp"`: the opponent flips)
+    CoinCount {
+        #[serde(default, deserialize_with = "de_count")]
+        flips: Count,
+        #[serde(default)]
+        until_tails: bool,
+        #[serde(default)]
+        who: Side,
+        #[serde(default)]
+        count: CoinFace,
+    },
     /// draw until my hand has as many cards as I have Pokémon in play matching `filter`
     DrawUntilInPlay {
         #[serde(default)]
         filter: CardFilter,
     },
-    /// attack damage scaler: per × X (X from an earlier counting effect of this attack)
-    PerX { per: u16 },
+    /// attack damage scaler: per × X (X from an earlier counting effect of this attack); `per` may be
+    /// negative (F32: final damage ≥ 0)
+    PerX { per: i16 },
     /// each player (`both`) / I shuffle the hand and put it on the bottom of the deck; X = cards moved
     HandToBottom {
         #[serde(default)]
@@ -1774,8 +1772,13 @@ pub enum Effect {
     },
     /// stadium: no damage counters are put on Benched Pokémon by effects of the opponent's attacks / abilities
     NoBenchCounters,
-    /// passive: this Pokémon gets +amount HP
-    PassiveHp { amount: u16 },
+    /// passive: this Pokémon gets +amount HP (`per`: amount × this count, F32 §10; parsed by P1, the
+    /// multiplier is applied in P2's `hp()` — a load error until then)
+    PassiveHp {
+        amount: u16,
+        #[serde(default, deserialize_with = "de_hp_per")]
+        per: Option<Count>,
+    },
     /// stadium: attacks of Pokémon matching `filter` do `amount` more damage to the opponent's Active
     StadiumBoost {
         amount: u16,
@@ -1814,14 +1817,15 @@ pub enum Effect {
         #[serde(default)]
         discard_after: bool,
     },
-    /// passive: this Pokémon's attack `attack` (all if absent) costs n (+1 per Prize the opponent has taken
-    /// with `per: "OppPrizesTaken"`) Colorless less
+    /// passive: this Pokémon's attack `attack` (all if absent) costs n Colorless less; `per: "OppPrizesTaken"`:
+    /// n + 1 per Prize the opponent has taken; `per: Count` (F32): n × count; `n >= 99`: ignore all Colorless
+    /// (applied after every Colorless addition)
     CostLess {
         #[serde(default)]
         attack: Option<Name32>,
         #[serde(default)]
         n: u8,
-        #[serde(default)]
+        #[serde(default, deserialize_with = "de_cost_per")]
         per: Option<CostPer>,
     },
     /// passive: this Pokémon's attack `attack` (all if absent) costs `cost` instead
@@ -2009,6 +2013,24 @@ pub enum Effect {
     BeforeDamage { n: u8 },
     // Each package adds its ops below its own anchor (and nowhere else in this enum).
     // ---- R5 P1 ---- counts, conditions, filters (F31, F32, F57a)
+    /// X = clamp(count, 0, 255) (F32; an X producer: before a later `PerX` it resolves in pass 0)
+    CountX {
+        #[serde(deserialize_with = "de_count")]
+        count: Count,
+    },
+    /// passive (GAP-A, Antique Root Fossil): attacks of the opponent's Pokémon matching `filter` cost
+    /// `delta` Colorless more (each working copy adds)
+    PassiveOppCost {
+        delta: i8,
+        #[serde(default)]
+        filter: FRef,
+    },
+    /// each player discards the top n cards of their deck; X = milled cards matching `count` (Ground Burn)
+    MillBoth {
+        n: u8,
+        #[serde(default)]
+        count: FRef,
+    },
     // ---- R5 P2 ---- damage pipeline, counters, Checkup (F34-F38, F53)
     // ---- R5 P3 ---- turn structure, triggers, locks (F42-F44, F47)
     // ---- R5 P4 ---- removal, Prizes, hands, zones, hidden info (F33, F39, F40, F46, F49)
@@ -2054,10 +2076,62 @@ pub enum DevolveTarget {
     All,
 }
 
-/// `CostLess.per`
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Deserialize)]
+/// `CostLess.per`: `"OppPrizesTaken"` (adds 1 per Prize the opponent has taken to `n`: Blood Moon) or a
+/// `Count` (R5 P1, F32: the reduction is `n × count`).
+#[derive(Clone, Copy, Debug, PartialEq)]
 pub enum CostPer {
     OppPrizesTaken,
+    Count(Count),
+}
+
+fn de_cost_per<'de, D: Deserializer<'de>>(d: D) -> Result<Option<CostPer>, D::Error> {
+    let v = serde_json::Value::deserialize(d)?;
+    match v.as_str() {
+        _ if v.is_null() => Ok(None),
+        Some("OppPrizesTaken") => Ok(Some(CostPer::OppPrizesTaken)),
+        Some(o) => Err(serde::de::Error::custom(format!("per: {o} (\"OppPrizesTaken\" or a Count)"))),
+        None => count_from_value(v).map(|c| Some(CostPer::Count(c))).map_err(serde::de::Error::custom),
+    }
+}
+
+/// `CoinCount.count`: which face X counts (R5 P1)
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Default, Deserialize)]
+pub enum CoinFace {
+    #[default]
+    Heads,
+    Tails,
+}
+
+/// `PassiveHp.per` (R5 P1 parses it; P2 multiplies it in `hp()` and removes this guard)
+fn de_hp_per<'de, D: Deserializer<'de>>(d: D) -> Result<Option<Count>, D::Error> {
+    let c = de_count_opt(d)?;
+    if c.is_some() {
+        PENDING.with(|t| t.borrow_mut().push("PassiveHp.per (multiplied in hp(), Round 5 P2)"));
+    }
+    Ok(c)
+}
+
+impl Effect {
+    /// [R5 P1] reads a `Count` beyond Const / X (sets `Feat.counts`; informational)
+    pub fn uses_count(&self) -> bool {
+        let cmp = |c: &Cond| matches!(c, Cond::Cmp { .. });
+        match self {
+            Effect::CountX { .. } | Effect::MillBoth { .. } => true,
+            Effect::CostLess { per: Some(CostPer::Count(_)), .. } | Effect::PassiveBoost { per: Some(_), .. } => true,
+            Effect::CoinCount { flips, until_tails, .. } => *until_tails || !matches!(flips, Count::Const { .. }),
+            Effect::SkipUnless { cond, .. } | Effect::SkipIf { cond, .. } | Effect::Require { cond } | Effect::RequireNot { cond } | Effect::FailUnless { cond } | Effect::CantAttackUnless { cond } => cmp(cond),
+            _ => false,
+        }
+    }
+}
+
+/// Attack field `cost_if` (R5 P1, F32 §10): the attack costs `cost` instead while `cond` holds.
+#[derive(Clone, Copy, Debug, PartialEq, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct CostIf {
+    pub cond: Cond,
+    #[serde(deserialize_with = "de_cost")]
+    pub cost: [u8; N_TYPES],
 }
 
 /// `ToolCost.symbol`
@@ -2147,6 +2221,9 @@ impl Effect {
     #[inline]
     fn sets_x_r5(&self) -> bool {
         // ---- R5 P1 ----
+        if matches!(self, Effect::CountX { .. } | Effect::MillBoth { .. }) {
+            return true;
+        }
         // ---- R5 P2 ----
         // ---- R5 P3 ----
         // ---- R5 P4 ----
@@ -2249,6 +2326,8 @@ pub struct AttackDef {
     /// "ignore all Energy in this attack's cost" while this holds (F20)
     pub free_if: Option<Cond>,
     // ---- R5 P1 ----
+    /// [R5 P1] the cost is `cost_if.cost` while `cost_if.cond` holds (F32 §10)
+    pub cost_if: Option<CostIf>,
     // ---- R5 P2 ----
     // ---- R5 P3 ----
     // ---- R5 P4 ----
@@ -2505,6 +2584,8 @@ struct RawAttack {
     #[serde(default)]
     free_if: Option<Cond>,
     // ---- R5 P1 ----
+    #[serde(default)]
+    cost_if: Option<CostIf>,
     // ---- R5 P2 ----
     // ---- R5 P3 ----
     // ---- R5 P4 ----
@@ -2717,6 +2798,8 @@ pub struct Feat {
     /// [P5] Antique Fossils (Items played as Pokémon)
     pub fossils: bool,
     // ---- R5 P1 ----
+    /// [P1] some card has `PassiveOppCost` (GAP-A): `attack_cost_of` scans the opponent's passives
+    pub opp_cost: bool,
     // ---- R5 P2 ----
     // ---- R5 P3 ----
     // ---- R5 P4 ----
@@ -2984,6 +3067,7 @@ impl Pool {
                     pass0,
                     free_if: a.free_if,
                     // ---- R5 P1 ----
+                    cost_if: a.cost_if,
                     // ---- R5 P2 ----
                     // ---- R5 P3 ----
                     // ---- R5 P4 ----
@@ -3206,6 +3290,9 @@ impl Pool {
         feat.xfilter = !xfilters.is_empty();
         feat.energy_effects = cards.iter().any(|c| c.kind == Kind::Energy && !c.effects.is_empty());
         // ---- R5 P1 ----
+        feat.counts = any_eff(&|e| e.uses_count()) || cards.iter().any(|c| c.attacks.iter().any(|a| a.cost_if.is_some()));
+        feat.opp_cost = any_eff(&|e| matches!(e, Effect::PassiveOppCost { .. }));
+        feat.cost_mod |= feat.opp_cost || cards.iter().any(|c| c.attacks.iter().any(|a| a.cost_if.is_some()));
         // ---- R5 P2 ----
         // ---- R5 P3 ----
         // ---- R5 P4 ----

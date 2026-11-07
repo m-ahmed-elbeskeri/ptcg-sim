@@ -620,6 +620,53 @@ deck (Grimsley's Move). `rest: "Keep"` / `"Top"` are F49 (P4).
 
 ### P1: counts, conditions, filters
 
+Everything "declared" above is implemented except `Count` `DamageTakenLastTurn` (P2 damage memory) and the
+`PassiveHp.per` multiplier (P2 `hp()`): both are still load errors.
+
+**Filter fields (F31)** go into any filter object next to the card fields. In-play fields need a Pokémon in play
+(matched against a card in a zone they fail): `damaged`, `counters` / `counters_ge`, `hp_left_le` / `hp_left_ge`
+(remaining HP), `energy_le` / `energy_ge` (Energy **units** provided), `has_energy: Type` (an attached Energy
+provides it; any-type units count), `has_card: filter` (an attached Energy or Tool matches), `status:
+["Poisoned", …]` (Special Conditions are on the Active only; `[]` = any), `retreat` / `retreat_le` / `retreat_ge`
+(current Retreat Cost), `evolved_this_turn` (evolved this turn **from its printed pre-evolution**: a Stage 2
+put onto a Basic by Rare Candy does not count; every printed card says "evolved from X"), `position:
+Active|Bench`. Card fields: `resistance: Type`, `not_owner: "Team Rocket"`, `attack: "Round"` (has an attack with
+that name), `name_in_play: Me|Opp` (same name as a Pokémon that player has in play), `type_attached: "Self"` (the
+Pokémon's type is a type of Basic Energy attached to the effect's own Pokémon). `Me` / `Opp` / `Self` are relative
+to the player whose turn it is.
+
+**Conditions**
+- `{"c":"SelfMatch","filter":…}` (the effect's own Pokémon), `{"c":"OppActiveMatch","filter":…}`.
+- `{"c":"Cmp","a":Count,"op":"Eq|Ne|Lt|Le|Gt|Ge","b":Count}`: `{"c":"Cmp","a":{"k":"Hand"},"op":"Eq","b":{"k":"Hand","side":"Opp"}}`.
+
+**Counts (F32)** `{"k": …, "side": "Me"|"Opp"|"Both", "where": "Self"|"Active"|"Bench"|"All"|"Sel"}` or a bare
+number: `Hand{filter, reveal}` (`reveal`: that hand becomes known, F29), `Deck`, `Prizes`, `PrizesTaken` (6 −
+remaining), `PrizesTakenLastTurn` (Prizes that player took during their last turn), `Discard{filter}`, `Bench`,
+`InPlay{filter, except_self}` (where default Any), `EnergyCards{pokemon, card}` (cards), `EnergyUnits{pokemon,
+etype}` (units; with `etype` the units of that type + any-type units), `EnergyTypes{basic_only}` (distinct types,
+Colorless not counted), `Tools`, `Statuses` (0–3), `Retreat`, `HpLeft`, `Counters`, `Sum{of: [Count, …]}`.
+Write "Energy" as units and "Energy card(s)" as `EnergyCards`.
+
+**Ops**
+- `{"op":"CountX","count":Count}`: X = the count (0..255); before a later `PerX` it resolves before the damage:
+  `[CountX{EnergyCards, side Opp, where All, card {kind SpecialEnergy}}, PerX 40]` (Diancie).
+- `PerX{per}`: `per` may be negative (`damage 240, [CountX{EnergyUnits Opp Active}, PerX -60]`, Tinkaton);
+  the damage never goes below 0.
+- `CoinCount{flips: n|Count, until_tails, count: "Heads"|"Tails", who: "Me"|"Opp"}`: X = heads (or tails);
+  `until_tails`: flip until tails, no cap (Wreak Havoc `[CoinCount{until_tails}, MillOpp{n 1, per_x}]`).
+- `MillOpp{n, per_x}`: n × X cards. `MillBoth{n, count: filter}`: each player discards the top n cards of their
+  deck; X = the milled cards matching `count` (Ground Burn).
+- `CostLess{n, per: Count}`: n × count Colorless less (`per: "OppPrizesTaken"` keeps its n + count meaning);
+  `CostLess{n: 99}` ignores all Colorless, also Colorless added by Stadiums / Tools / debuffs / `PassiveOppCost`.
+- Passive `PassiveOppCost{delta, filter}`: attacks of the opponent's Pokémon matching `filter` cost `delta` Colorless
+  more (each working copy adds; Antique Root Fossil with `Require SelfActive`).
+- Attack field `"cost_if": {"cond": Cond, "cost": ["Darkness"]}`: the cost while the condition holds (Crawdaunt).
+- Passive `PassiveHp{amount, per: Count}`: parsed; the multiplier lands with P2.
+
+**Bindings (F57a).** `ptcg::N_SLOTS`, `ptcg::BENCH_SIZE`, `Phase::index()`, `Action::parts()` /
+`Action::from_parts()` (verb ids `state::VERBS`), `Action::trainer_target()` / `Game::trainer_target(pool, a)`,
+`Agent: Send`, `AgentKind::make_send`.
+
 ### P2: damage pipeline, counters, Checkup
 
 ### P3: turn structure, triggers, locks

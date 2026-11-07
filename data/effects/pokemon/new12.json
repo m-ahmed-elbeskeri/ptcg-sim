@@ -321,9 +321,20 @@
  "sv8-55": {
   "attacks": {
    "Gusting Collision": {
-    "effects": [],
-    "damage": 0,
-    "approx": "needs-R5: '50 less damage for each Colorless in the opponent's Active's Retreat Cost' scaler; encoded as 0 damage so it is never stronger"
+    "effects": [
+     {
+      "op": "CountX",
+      "count": {
+       "k": "Retreat",
+       "side": "Opp",
+       "where": "Active"
+      }
+     },
+     {
+      "op": "PerX",
+      "per": -50
+     }
+    ]
    }
   }
  },
@@ -641,26 +652,20 @@
    "Round": {
     "effects": [
      {
-      "op": "BonusDamage",
-      "amount": 70
-     },
-     {
-      "op": "PerInPlay",
-      "per": 70,
-      "filter": {
-       "name": "Tympole"
+      "op": "CountX",
+      "count": {
+       "k": "InPlay",
+       "filter": {
+        "attack": "Round"
+       }
       }
      },
      {
-      "op": "PerInPlay",
-      "per": 70,
-      "filter": {
-       "name": "Palpitoad"
-      }
+      "op": "PerX",
+      "per": 70
      }
     ],
-    "damage": 0,
-    "approx": "needs-R5: filter 'has an attack named Round'; counts this Pokémon plus my Tympole and Palpitoad only (other Round users, e.g. Seismitoad zsv10pt5-21 or Wigglytuff me2-77, are not counted; weaker)"
+    "damage": 0
    }
   }
  },
@@ -1102,8 +1107,26 @@
  "sv10-60": {
   "attacks": {
    "Frozen Wood": {
-    "effects": [],
-    "approx": "needs-R5: condition 'this Pokémon has 2 or more Grass Energy attached' (typed energy count); the +120 is left out (weaker)"
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Cmp",
+       "a": {
+        "k": "EnergyUnits",
+        "where": "Self",
+        "etype": "Grass"
+       },
+       "op": "Ge",
+       "b": 2
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 120
+     }
+    ]
    }
   }
  },
@@ -1122,8 +1145,26 @@
  "me2-26": {
   "attacks": {
    "Crystal Fall": {
-    "effects": [],
-    "approx": "needs-R5: condition 'at least 4 Water Energy in play' (typed energy count over all my Pokémon); the +90 is left out (weaker)"
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Cmp",
+       "a": {
+        "k": "EnergyUnits",
+        "where": "All",
+        "etype": "Water"
+       },
+       "op": "Ge",
+       "b": 4
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 90
+     }
+    ]
    }
   }
  },
@@ -1208,22 +1249,20 @@
    "Round": {
     "effects": [
      {
-      "op": "PerInPlay",
-      "per": 40,
-      "filter": {
-       "name": "Tympole"
+      "op": "CountX",
+      "count": {
+       "k": "InPlay",
+       "filter": {
+        "attack": "Round"
+       }
       }
      },
      {
-      "op": "PerInPlay",
-      "per": 40,
-      "filter": {
-       "name": "Palpitoad"
-      }
+      "op": "PerX",
+      "per": 40
      }
     ],
-    "damage": 0,
-    "approx": "needs-R5: filter 'has an attack named Round'; counts my Tympole and Palpitoad only (other Round users, e.g. Seismitoad zsv10pt5-21 or Wigglytuff me2-77, are not counted; weaker)"
+    "damage": 0
    }
   }
  },
@@ -1232,22 +1271,20 @@
    "Round": {
     "effects": [
      {
-      "op": "PerInPlay",
-      "per": 20,
-      "filter": {
-       "name": "Tympole"
+      "op": "CountX",
+      "count": {
+       "k": "InPlay",
+       "filter": {
+        "attack": "Round"
+       }
       }
      },
      {
-      "op": "PerInPlay",
-      "per": 20,
-      "filter": {
-       "name": "Palpitoad"
-      }
+      "op": "PerX",
+      "per": 20
      }
     ],
-    "damage": 0,
-    "approx": "needs-R5: filter 'has an attack named Round'; counts my Tympole and Palpitoad only (other Round users, e.g. Seismitoad zsv10pt5-21 or Wigglytuff me2-77, are not counted; weaker)"
+    "damage": 0
    }
   }
  },
@@ -1308,8 +1345,18 @@
  "sv7-45": {
   "ability": {
    "trigger": "Passive",
-   "effects": [],
-   "approx": "needs-R5: cost reduction of 1 Colorless per Kofu card in my discard pile (CostLess has no per-discard count); left out (weaker)"
+   "effects": [
+    {
+     "op": "CostLess",
+     "n": 1,
+     "per": {
+      "k": "Discard",
+      "filter": {
+       "name": "Kofu"
+      }
+     }
+    }
+   ]
   },
   "attacks": {
    "Sonic Edge": {
@@ -1348,21 +1395,19 @@
    "Powerful Steam": {
     "effects": [
      {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "SelfHasEnergy",
+      "op": "CoinCount",
+      "flips": {
+       "k": "EnergyUnits",
+       "where": "Self",
        "etype": "Water"
-      },
-      "n": 1
+      }
      },
      {
-      "op": "CoinDamage",
-      "flips": 1,
+      "op": "PerX",
       "per": 90
      }
     ],
-    "damage": 0,
-    "approx": "needs-R5: one coin per Water Energy attached (no typed energy count); flips only 1 coin if any Water Energy is attached (weaker)"
+    "damage": 0
    }
   }
  },
@@ -1402,9 +1447,20 @@
     ]
    },
    "Gadget Show": {
-    "effects": [],
-    "damage": 0,
-    "approx": "needs-R5: scaler 'per Pokémon Tool attached to all of your Pokémon'; does 0 damage"
+    "effects": [
+     {
+      "op": "CountX",
+      "count": {
+       "k": "Tools",
+       "where": "All"
+      }
+     },
+     {
+      "op": "PerX",
+      "per": 30
+     }
+    ],
+    "damage": 0
    }
   }
  },

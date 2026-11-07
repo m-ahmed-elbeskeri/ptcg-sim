@@ -15,7 +15,8 @@ use crate::rng::Rng;
 use crate::state::*;
 use std::sync::Arc;
 
-pub trait Agent {
+/// [R5 P1, F57a] every agent is `Send` (bindings move agents to worker threads).
+pub trait Agent: Send {
     fn act(&mut self, pool: &Pool, g: &Game, legal: &[Action]) -> Action;
     /// The agent reads the F29 public-information fields (`play_game` turns on `Game.track_info`).
     fn wants_info(&self) -> bool {
@@ -69,6 +70,10 @@ impl AgentKind {
     }
     pub fn make(&self, seed: u64) -> Box<dyn Agent> {
         self.make_with(seed, None)
+    }
+    /// [R5 P1, F57a] `make_with` as an explicitly `Send` box (every `Agent` is `Send`).
+    pub fn make_send(&self, seed: u64, model: Option<Arc<DeckModel>>) -> Box<dyn Agent + Send> {
+        self.make_with(seed, model)
     }
     /// `model`: opponent-decklist prediction for the searching agents (F29); None = oracle determinize.
     pub fn make_with(&self, seed: u64, model: Option<Arc<DeckModel>>) -> Box<dyn Agent> {
@@ -247,6 +252,10 @@ fn max_x(pool: &Pool, g: &Game, p: usize, effs: &[Effect]) -> u32 {
                 x = if all { k } else { k.min(n as u32) };
             }
             Effect::DiscardFromHand { n, ref filter, .. } => x = (pl.hand.as_slice().iter().filter(|&&c| filter.matches(pool.card(c))).count() as u32).min(n as u32),
+            // [R5 P1] counts are exact; coins by expectation (until tails: 1, k coins: k / 2)
+            Effect::CountX { ref count } => x = g.count(pool, p, 0, count).clamp(0, 255) as u32,
+            Effect::CoinCount { ref flips, until_tails, .. } => x = if until_tails { 1 } else { (g.count(pool, p, 0, flips).clamp(0, 255) as u32).div_ceil(2) },
+            Effect::MillBoth { n, .. } => x = n as u32,
             _ => {}
         }
     }

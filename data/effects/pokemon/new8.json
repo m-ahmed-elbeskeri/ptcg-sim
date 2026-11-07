@@ -95,8 +95,24 @@
  "zsv10pt5-55": {
   "attacks": {
    "Venoshock": {
-    "effects": [],
-    "approx": "needs-R5: no condition 'the opponent's Active is Poisoned'; the bonus is left out (weaker)"
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "OppActiveMatch",
+       "filter": {
+        "status": [
+         "Poisoned"
+        ]
+       }
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 60
+     }
+    ]
    }
   }
  },
@@ -118,9 +134,18 @@
  "me5-50": {
   "attacks": {
    "Bone Sniper": {
-    "effects": [],
-    "damage": 0,
-    "approx": "needs-R5: target filter 'opponent's Pokémon with any Special Energy attached' not in the language (DamageAny filter reads the card, not attachments); does nothing (weaker)"
+    "effects": [
+     {
+      "op": "DamageAny",
+      "amount": 70,
+      "filter": {
+       "has_card": {
+        "kind": "SpecialEnergy"
+       }
+      }
+     }
+    ],
+    "damage": 0
    }
   }
  },
@@ -520,9 +545,23 @@
  "sv8-136": {
   "attacks": {
    "Space Crash": {
-    "effects": [],
-    "damage": 0,
-    "approx": "needs-R5: no scaler counting only Basic Energy cards on this Pokémon (PerEnergy counts all units incl. Special Energy, which would be stronger); does nothing (weaker)"
+    "effects": [
+     {
+      "op": "CountX",
+      "count": {
+       "k": "EnergyCards",
+       "where": "Self",
+       "card": {
+        "kind": "BasicEnergy"
+       }
+      }
+     },
+     {
+      "op": "PerX",
+      "per": 40
+     }
+    ],
+    "damage": 0
    }
   }
  },
@@ -673,7 +712,14 @@
   "attacks": {
    "Raging Tentacles": {
     "effects": [],
-    "approx": "needs-R5: conditional cost change ('can be used for [F]' while damaged) on an attack of a Pokémon without an Ability; left out (weaker)"
+    "cost_if": {
+     "cond": {
+      "c": "SelfDamaged"
+     },
+     "cost": [
+      "Fighting"
+     ]
+    }
    }
   }
  },
@@ -744,8 +790,24 @@
     ]
    },
    "Bone Vengeance": {
-    "effects": [],
-    "approx": "needs-R5: no condition 'a Benched Cubone has damage counters'; the +120 is left out (weaker)"
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "BenchHas",
+       "n": 1,
+       "filter": {
+        "name": "Cubone",
+        "damaged": true
+       }
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 120
+     }
+    ]
    }
   }
  },
@@ -807,8 +869,15 @@
  "zsv10pt5-46": {
   "attacks": {
    "Piercing Drill": {
-    "effects": [],
-    "approx": "needs-R5: snipe filter 'Benched Pokémon with damage counters' not in the language (an unrestricted Snipe would be stronger); the 60 bench damage is left out (weaker)"
+    "effects": [
+     {
+      "op": "Snipe",
+      "amount": 60,
+      "filter": {
+       "damaged": true
+      }
+     }
+    ]
    },
    "Rock Tumble": {
     "effects": [
@@ -908,8 +977,24 @@
     ]
    },
    "Venoshock": {
-    "effects": [],
-    "approx": "needs-R5: no condition 'the opponent's Active is Poisoned'; the bonus is left out (weaker)"
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "OppActiveMatch",
+       "filter": {
+        "status": [
+         "Poisoned"
+        ]
+       }
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 100
+     }
+    ]
    }
   }
  },
@@ -957,8 +1042,23 @@
  "sv5-96": {
   "attacks": {
    "Wrathful Charge": {
-    "effects": [],
-    "approx": "needs-R5: no condition 'my Benched Pokémon have damage counters'; the bonus is left out (weaker)"
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "BenchHas",
+       "n": 1,
+       "filter": {
+        "damaged": true
+       }
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 80
+     }
+    ]
    }
   }
  },
@@ -1027,8 +1127,23 @@
  "me3-46": {
   "attacks": {
    "Vengeful Kick": {
-    "effects": [],
-    "approx": "needs-R5: no condition 'my Benched Pokémon have damage counters'; the bonus is left out (weaker)"
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "BenchHas",
+       "n": 1,
+       "filter": {
+        "damaged": true
+       }
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 60
+     }
+    ]
    }
   }
  },
@@ -1312,8 +1427,29 @@
  "sv10-100": {
   "attacks": {
    "Harmonious Spirit Palm": {
-    "effects": [],
-    "approx": "needs-R5: no condition 'this Pokémon and the opponent's Active have the same amount of Energy'; the +120 is left out (weaker)"
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Cmp",
+       "a": {
+        "k": "EnergyUnits",
+        "where": "Self"
+       },
+       "op": "Eq",
+       "b": {
+        "k": "EnergyUnits",
+        "side": "Opp",
+        "where": "Active"
+       }
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 120
+     }
+    ]
    }
   }
  },
@@ -1429,8 +1565,25 @@
  "sv7-84": {
   "attacks": {
    "Gale Roundhouse": {
-    "effects": [],
-    "approx": "needs-R5: no condition 'the opponent has 5 or fewer cards in hand'; the +60 is left out (weaker)"
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Cmp",
+       "a": {
+        "k": "Hand",
+        "side": "Opp"
+       },
+       "op": "Le",
+       "b": 5
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 60
+     }
+    ]
    }
   }
  },
@@ -1503,25 +1656,66 @@
  "sv6-102": {
   "attacks": {
    "Assault Laser": {
-    "effects": [],
-    "approx": "needs-R5: no condition 'the opponent's Active has a Pokémon Tool attached'; the +80 is left out (weaker)"
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "OppActiveMatch",
+       "filter": {
+        "has_card": {
+         "kind": "Tool"
+        }
+       }
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 80
+     }
+    ]
    }
   }
  },
  "me2pt5-122": {
   "attacks": {
    "Settle the Score": {
-    "effects": [],
-    "approx": "needs-R5: no scaler 'per Prize card the opponent took during their last turn'; the +60 each is left out (weaker)"
+    "effects": [
+     {
+      "op": "CountX",
+      "count": {
+       "k": "PrizesTakenLastTurn",
+       "side": "Opp"
+      }
+     },
+     {
+      "op": "PerX",
+      "per": 60
+     }
+    ]
    }
   }
  },
  "me2-48": {
   "attacks": {
    "Raging Charge": {
-    "effects": [],
-    "damage": 0,
-    "approx": "needs-R5: no scaler 'per Pokémon of mine with Tauros in its name that has damage counters'; does nothing (weaker)"
+    "effects": [
+     {
+      "op": "CountX",
+      "count": {
+       "k": "InPlay",
+       "filter": {
+        "name_has": "Tauros",
+        "damaged": true
+       }
+      }
+     },
+     {
+      "op": "PerX",
+      "per": 40
+     }
+    ],
+    "damage": 0
    },
    "Double-Edge": {
     "effects": [
@@ -1684,8 +1878,22 @@
  "rsv10pt5-47": {
   "attacks": {
    "Smack Down": {
-    "effects": [],
-    "approx": "needs-R5: no condition 'the opponent's Active has Fighting Resistance'; the +50 is left out (weaker)"
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "OppActiveMatch",
+       "filter": {
+        "resistance": "Fighting"
+       }
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 50
+     }
+    ]
    }
   }
  },
@@ -1792,9 +2000,20 @@
  "zsv10pt5-50": {
   "attacks": {
    "Shoulder Throw": {
-    "effects": [],
-    "damage": 0,
-    "approx": "needs-R5: no negative scaler '30 less per Colorless in the opponent's Active's Retreat Cost'; the attack does nothing so it is never stronger than printed"
+    "effects": [
+     {
+      "op": "CountX",
+      "count": {
+       "k": "Retreat",
+       "side": "Opp",
+       "where": "Active"
+      }
+     },
+     {
+      "op": "PerX",
+      "per": -30
+     }
+    ]
    }
   }
  },

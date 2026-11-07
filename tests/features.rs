@@ -3338,17 +3338,17 @@ fn r5p0_strict_loading_names_card_op_and_field() {
     let e = Pool::from_json(r#"[{"name":"Y","kind":"Pokemon","hp":60,"attacks":[{"name":"Bonk","effects":[{"op":"SkipUnless","n":1,"cond":{"c":"XGe","n":1,"zz":2}}]}]}]"#).err().unwrap();
     assert!(e.contains("attack \"Bonk\"") && e.contains("c XGe") && e.contains("`zz`"), "{e}");
     // declared-but-unimplemented parts (later packages) are load errors, not runtime panics
-    for (j, what) in [
-        (r#"{"op":"SkipUnless","n":1,"cond":{"c":"ActiveMatch","filter":{"damaged":true}}}"#, "F31"),
-        (r#"{"op":"SkipUnless","n":1,"cond":{"c":"Cmp","a":{"k":"X"},"op":"Ge","b":1}}"#, "Cmp"),
-        (r#"{"op":"SkipUnless","n":1,"cond":{"c":"OppActiveMatch","filter":{}}}"#, "Cmp"),
+    // (R5 P1 implemented F31 / Cmp / the Count kinds; P2's DamageTakenLastTurn is still pending)
+    for j in [
+        r#"{"op":"SkipUnless","n":1,"cond":{"c":"ActiveMatch","filter":{"damaged":true}}}"#,
+        r#"{"op":"SkipUnless","n":1,"cond":{"c":"Cmp","a":{"k":"X"},"op":"Ge","b":1}}"#,
+        r#"{"op":"SkipUnless","n":1,"cond":{"c":"OppActiveMatch","filter":{}}}"#,
     ] {
         let text = format!(r#"[{{"name":"Y","kind":"Pokemon","hp":60,"attacks":[{{"name":"Bonk","effects":[{j}]}}]}}]"#);
-        let e = Pool::from_json(&text).err().unwrap_or_default();
-        assert!(e.contains(what) && e.contains("not implemented"), "{j}: {e}");
+        assert!(Pool::from_json(&text).is_ok(), "{j}");
     }
-    let e = Pool::from_json(r#"[{"name":"Y","kind":"Pokemon","hp":60,"ability":{"name":"A","trigger":"Passive","effects":[{"op":"PassiveBoost","amount":10,"per":{"k":"Hand","side":"Opp"}}]}}]"#).err().unwrap();
-    assert!(e.contains("Count kinds"), "{e}");
+    let e = Pool::from_json(r#"[{"name":"Y","kind":"Pokemon","hp":60,"ability":{"name":"A","trigger":"Passive","effects":[{"op":"PassiveBoost","amount":10,"per":{"k":"DamageTakenLastTurn"}}]}}]"#).err().unwrap();
+    assert!(e.contains("DamageTakenLastTurn") && e.contains("not implemented"), "{e}");
     // Count Const / X and a bare number parse
     assert!(Pool::from_json(r#"[{"name":"Y","kind":"Pokemon","hp":60,"ability":{"name":"A","trigger":"Passive","effects":[{"op":"PassiveBoost","amount":10,"per":3}]}}]"#).is_ok());
     let e = Pool::from_json(r#"[{"name":"Y","kind":"Pokemon","hp":60,"ability":{"name":"A","trigger":"OnBench","triggers":["OnEvolve"],"effects":[]}}]"#).err().unwrap();
@@ -3484,6 +3484,6 @@ fn r5p0_real_pool_cards() {
         assert!(pool.card(id(&pool, k)).searchable(), "{k}");
     }
     assert!(pool.feat.energy_effects, "Voltaic Lightning Energy");
-    assert!(!pool.feat.xfilter);
+    // (R5 P1 re-encoded real cards with F31 filters, so `feat.xfilter` is now on)
     assert_eq!(pool.card(id(&pool, "mep-16")).ability.as_ref().unwrap().trigger2, Some(Trigger::OnDamaged));
 }

@@ -805,8 +805,22 @@
  "sv10-47": {
   "attacks": {
    "Abrupt Flash": {
-    "effects": [],
-    "approx": "no condition for 'evolved from Misty's Staryu during this turn'; the +80 is left out (weaker)"
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "SelfMatch",
+       "filter": {
+        "evolved_this_turn": true
+       }
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 80
+     }
+    ]
    }
   }
  },

@@ -266,9 +266,24 @@
     ]
    },
    "Energy Straw": {
-    "effects": [],
-    "damage": 0,
-    "approx": "needs-R5: damage per Energy card in the opponent's (revealed) hand; does nothing"
+    "effects": [
+     {
+      "op": "CountX",
+      "count": {
+       "k": "Hand",
+       "side": "Opp",
+       "filter": {
+        "kind": "Energy"
+       },
+       "reveal": true
+      }
+     },
+     {
+      "op": "PerX",
+      "per": 80
+     }
+    ],
+    "damage": 0
    }
   }
  },
@@ -424,9 +439,22 @@
  "sv6-7": {
   "attacks": {
    "Redirected Sunlight": {
-    "effects": [],
-    "damage": 0,
-    "approx": "needs-R5: damage per Fire Energy attached to all of the opponent's Pokémon (PerOppEnergyAll counts every type); does nothing"
+    "effects": [
+     {
+      "op": "CountX",
+      "count": {
+       "k": "EnergyUnits",
+       "side": "Opp",
+       "where": "All",
+       "etype": "Fire"
+      }
+     },
+     {
+      "op": "PerX",
+      "per": 60
+     }
+    ],
+    "damage": 0
    },
    "Mega Drain": {
     "effects": [
@@ -521,9 +549,19 @@
   },
   "attacks": {
    "Loom Over": {
-    "effects": [],
-    "damage": 0,
-    "approx": "needs-R5: '150 minus 10 per damage counter on this Pokémon' (no negative scaler); does nothing so it is never stronger than printed"
+    "effects": [
+     {
+      "op": "CountX",
+      "count": {
+       "k": "Counters",
+       "where": "Self"
+      }
+     },
+     {
+      "op": "PerX",
+      "per": -10
+     }
+    ]
    }
   }
  },
@@ -892,8 +930,16 @@
      {
       "op": "SkipUnless",
       "cond": {
-       "c": "OppActiveType",
-       "etype": "Water"
+       "c": "Cmp",
+       "a": {
+        "k": "InPlay",
+        "side": "Opp",
+        "filter": {
+         "type": "Water"
+        }
+       },
+       "op": "Ge",
+       "b": 1
       },
       "n": 1
      },
@@ -901,8 +947,7 @@
       "op": "BonusDamage",
       "amount": 120
      }
-    ],
-    "approx": "needs-R5: condition 'opponent has any Water Pokémon in play'; only checks their Active (weaker)"
+    ]
    }
   }
  },
@@ -1021,12 +1066,21 @@
    "Voltaic Chain": {
     "effects": [
      {
-      "op": "PerEnergy",
-      "per": 20,
-      "etype": "Lightning"
+      "op": "CountX",
+      "count": {
+       "k": "EnergyUnits",
+       "where": "All",
+       "pokemon": {
+        "owner": "Iono"
+       },
+       "etype": "Lightning"
+      }
+     },
+     {
+      "op": "PerX",
+      "per": 20
      }
-    ],
-    "approx": "needs-R5: count Lightning Energy on all of your Iono's Pokémon (no owner filter on energy counts); counts only this Pokémon's (weaker)"
+    ]
    }
   }
  },
@@ -1435,29 +1489,22 @@
    "Charge-Up Dash": {
     "effects": [
      {
-      "op": "Flip"
+      "op": "CoinCount",
+      "until_tails": true
      },
      {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "Heads"
-      },
-      "n": 1
-     },
-     {
-      "op": "Search",
-      "n": 1,
+      "op": "Attach",
+      "from": "Deck",
       "filter": {
        "kind": "BasicEnergy",
        "type": "Lightning"
       },
-      "dest": "Attach",
       "to": {
        "where": "Self"
-      }
+      },
+      "per_x": 1
      }
-    ],
-    "approx": "needs-R5: 'up to the number of heads' from flipping until tails (CoinUntilTails sets no X); attaches at most 1 on a first heads (weaker)"
+    ]
    }
   }
  },
@@ -1635,8 +1682,26 @@
  "me1-48": {
   "attacks": {
    "Electro Fall": {
-    "effects": [],
-    "approx": "needs-R5: condition 'at least 4 Lightning Energy in play'; the +90 is left out (weaker)"
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Cmp",
+       "a": {
+        "k": "EnergyUnits",
+        "where": "All",
+        "etype": "Lightning"
+       },
+       "op": "Ge",
+       "b": 4
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 90
+     }
+    ]
    }
   }
  },

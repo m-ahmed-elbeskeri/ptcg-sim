@@ -299,9 +299,20 @@
  "me1-98": {
   "attacks": {
    "Windup Swing": {
-    "effects": [],
-    "damage": 0,
-    "approx": "needs a negative per-opponent-Active-Energy scaler (240 minus 60 each); encoded as 0 damage (weaker)"
+    "effects": [
+     {
+      "op": "CountX",
+      "count": {
+       "k": "EnergyUnits",
+       "side": "Opp",
+       "where": "Active"
+      }
+     },
+     {
+      "op": "PerX",
+      "per": -60
+     }
+    ]
    }
   }
  },
@@ -770,18 +781,44 @@
  "mep-100": {
   "attacks": {
    "Colorful Harmony": {
-    "effects": [],
-    "damage": 0,
-    "approx": "needs a per-distinct-Basic-Energy-type scaler over all my Pokemon; encoded as 0 damage (weaker)"
+    "effects": [
+     {
+      "op": "CountX",
+      "count": {
+       "k": "EnergyTypes",
+       "side": "Me",
+       "where": "All",
+       "basic_only": true
+      }
+     },
+     {
+      "op": "PerX",
+      "per": 50
+     }
+    ],
+    "damage": 0
    }
   }
  },
  "me55-71": {
   "attacks": {
    "Colorful Harmony": {
-    "effects": [],
-    "damage": 0,
-    "approx": "needs a per-distinct-Basic-Energy-type scaler over all my Pokemon; encoded as 0 damage (weaker)"
+    "effects": [
+     {
+      "op": "CountX",
+      "count": {
+       "k": "EnergyTypes",
+       "side": "Me",
+       "where": "All",
+       "basic_only": true
+      }
+     },
+     {
+      "op": "PerX",
+      "per": 50
+     }
+    ],
+    "damage": 0
    }
   }
  },
@@ -821,11 +858,9 @@
     },
     {
      "op": "CostLess",
-     "attack": "Rising Heart",
-     "n": 2
+     "n": 99
     }
-   ],
-   "approx": "removes the 2 printed Colorless; Colorless added to the cost by other effects is not ignored"
+   ]
   },
   "attacks": {
    "Rising Heart": {
@@ -1126,9 +1161,22 @@
  "sv8pt5-46": {
   "attacks": {
    "Adjusted Horn": {
-    "effects": [],
-    "damage": 0,
-    "approx": "needs an equal-hand-size condition (FailUnless); encoded as doing nothing (weaker)"
+    "effects": [
+     {
+      "op": "FailUnless",
+      "cond": {
+       "c": "Cmp",
+       "a": {
+        "k": "Hand"
+       },
+       "op": "Eq",
+       "b": {
+        "k": "Hand",
+        "side": "Opp"
+       }
+      }
+     }
+    ]
    }
   }
  },
@@ -1615,8 +1663,16 @@
  "sv7-65": {
   "attacks": {
    "Colorful Confection": {
-    "effects": [],
-    "approx": "search for Pokemon of the same type as a Basic Energy attached to this Pokemon not expressible; no effect (weaker)"
+    "effects": [
+     {
+      "op": "Search",
+      "n": 5,
+      "filter": {
+       "kind": "Pokemon",
+       "type_attached": "Self"
+      }
+     }
+    ]
    }
   }
  },
@@ -1795,9 +1851,20 @@
     ]
    },
    "Gadget Show": {
-    "effects": [],
-    "damage": 0,
-    "approx": "needs a per-attached-Tool scaler; encoded as 0 damage (weaker)"
+    "effects": [
+     {
+      "op": "CountX",
+      "count": {
+       "k": "Tools",
+       "where": "All"
+      }
+     },
+     {
+      "op": "PerX",
+      "per": 30
+     }
+    ],
+    "damage": 0
    }
   }
  },
@@ -2507,8 +2574,18 @@
  "sv7-42": {
   "ability": {
    "trigger": "Passive",
-   "effects": [],
-   "approx": "not encoded: needs CostLess per Kofu card in my discard pile; weaker"
+   "effects": [
+    {
+     "op": "CostLess",
+     "n": 1,
+     "per": {
+      "k": "Discard",
+      "filter": {
+       "name": "Kofu"
+      }
+     }
+    }
+   ]
   },
   "attacks": {
    "Haymaker": {

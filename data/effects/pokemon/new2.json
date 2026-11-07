@@ -73,8 +73,10 @@
      {
       "op": "SkipUnless",
       "cond": {
-       "c": "SelfCountersGe",
-       "n": 4
+       "c": "SelfMatch",
+       "filter": {
+        "hp_left_le": 50
+       }
       },
       "n": 1
      },
@@ -82,8 +84,7 @@
       "op": "BonusDamage",
       "amount": 170
      }
-    ],
-    "approx": "'remaining HP 50 or less' read as 4+ damage counters (printed 90 HP); wrong if its HP is modified"
+    ]
    }
   }
  },
@@ -149,8 +150,17 @@
  "sv10-113": {
   "ability": {
    "trigger": "Passive",
-   "effects": [],
-   "approx": "not encoded: the lock's exception 'except for Team Rocket's Pokémon' needs a not-owner filter; ability left out (weaker)"
+   "effects": [
+    {
+     "op": "PassiveOppCantPlay",
+     "filter": {
+      "kind": "Pokemon",
+      "has_ability": true,
+      "not_owner": "Team Rocket"
+     },
+     "active_only": true
+    }
+   ]
   },
   "attacks": {
    "Spinning Tail": {
@@ -240,9 +250,21 @@
     ]
    },
    "Hazardous Venom": {
-    "effects": [],
-    "damage": 0,
-    "approx": "not encoded: no per-Special-Condition-on-the-opponent's-Active scaler; does 0 damage"
+    "effects": [
+     {
+      "op": "CountX",
+      "count": {
+       "k": "Statuses",
+       "side": "Opp",
+       "where": "Active"
+      }
+     },
+     {
+      "op": "PerX",
+      "per": 100
+     }
+    ],
+    "damage": 0
    }
   }
  },
@@ -532,8 +554,24 @@
   },
   "attacks": {
    "Venoshock": {
-    "effects": [],
-    "approx": "not encoded: +90 if the opponent's Active is Poisoned: no opponent-Special-Condition condition; base 90 only"
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "OppActiveMatch",
+       "filter": {
+        "status": [
+         "Poisoned"
+        ]
+       }
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 90
+     }
+    ]
    }
   }
  },
@@ -555,8 +593,15 @@
  "sv6pt5-35": {
   "attacks": {
    "Corrosive Winds": {
-    "effects": [],
-    "approx": "not encoded: counters only on damaged Pokémon needs a 'damaged' filter for CountersEach; does nothing"
+    "effects": [
+     {
+      "op": "CountersEach",
+      "n": 2,
+      "filter": {
+       "damaged": true
+      }
+     }
+    ]
    },
    "Destructive Beam": {
     "effects": [
@@ -932,8 +977,24 @@
  "sv6pt5-46": {
   "attacks": {
    "Bring Down the Axe": {
-    "effects": [],
-    "approx": "not encoded: 'if the opponent's Active has Special Energy attached' has no condition; does nothing"
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "OppActiveMatch",
+       "filter": {
+        "has_card": {
+         "kind": "SpecialEnergy"
+        }
+       }
+      },
+      "n": 1
+     },
+     {
+      "op": "KnockOut",
+      "where": "OppActive"
+     }
+    ]
    },
    "Dragon Pulse": {
     "effects": [
@@ -1538,9 +1599,24 @@
  "sv7-86": {
   "attacks": {
    "Diffuse Reflection": {
-    "effects": [],
-    "damage": 0,
-    "approx": "not encoded: no per-Special-Energy-on-the-opponent's-Pokémon scaler; does 0 damage"
+    "effects": [
+     {
+      "op": "CountX",
+      "count": {
+       "k": "EnergyCards",
+       "side": "Opp",
+       "where": "All",
+       "card": {
+        "kind": "SpecialEnergy"
+       }
+      }
+     },
+     {
+      "op": "PerX",
+      "per": 40
+     }
+    ],
+    "damage": 0
    }
   }
  },
@@ -1700,8 +1776,23 @@
  "sv6-100": {
   "attacks": {
    "Proud Fangs": {
-    "effects": [],
-    "approx": "not encoded: +90 if your Benched Pokémon have damage counters: no 'damaged Benched Pokémon' condition; base 30 only"
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "BenchHas",
+       "n": 1,
+       "filter": {
+        "damaged": true
+       }
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 90
+     }
+    ]
    },
    "Searing Flame": {
     "effects": [
@@ -2529,10 +2620,26 @@
    "Magnetic Burst": {
     "effects": [
      {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Cmp",
+       "a": {
+        "k": "EnergyUnits",
+        "where": "All"
+       },
+       "op": "Ge",
+       "b": 3
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 70
+     },
+     {
       "op": "NoWeakness"
      }
-    ],
-    "approx": "+70 if you have 3 or more Energy in play: no 'energy in play' condition; only 'not affected by Weakness' encoded"
+    ]
    }
   }
  },
@@ -2546,8 +2653,28 @@
  "sv6pt5-26": {
   "attacks": {
    "Iron Smasher": {
-    "effects": [],
-    "approx": "not encoded: +120 if the opponent has a Future Pokémon in play: no opponent-in-play condition; base 20 only"
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Cmp",
+       "a": {
+        "k": "InPlay",
+        "side": "Opp",
+        "filter": {
+         "future": true
+        }
+       },
+       "op": "Ge",
+       "b": 1
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 120
+     }
+    ]
    },
    "Smashing Wing": {
     "effects": [
@@ -2630,147 +2757,15 @@
    "Relentless Burrowing": {
     "effects": [
      {
-      "op": "Flip"
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "Heads"
-      },
-      "n": 28
+      "op": "CoinCount",
+      "until_tails": true
      },
      {
       "op": "MillOpp",
-      "n": 1
-     },
-     {
-      "op": "Flip"
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "Heads"
-      },
-      "n": 25
-     },
-     {
-      "op": "MillOpp",
-      "n": 1
-     },
-     {
-      "op": "Flip"
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "Heads"
-      },
-      "n": 22
-     },
-     {
-      "op": "MillOpp",
-      "n": 1
-     },
-     {
-      "op": "Flip"
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "Heads"
-      },
-      "n": 19
-     },
-     {
-      "op": "MillOpp",
-      "n": 1
-     },
-     {
-      "op": "Flip"
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "Heads"
-      },
-      "n": 16
-     },
-     {
-      "op": "MillOpp",
-      "n": 1
-     },
-     {
-      "op": "Flip"
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "Heads"
-      },
-      "n": 13
-     },
-     {
-      "op": "MillOpp",
-      "n": 1
-     },
-     {
-      "op": "Flip"
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "Heads"
-      },
-      "n": 10
-     },
-     {
-      "op": "MillOpp",
-      "n": 1
-     },
-     {
-      "op": "Flip"
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "Heads"
-      },
-      "n": 7
-     },
-     {
-      "op": "MillOpp",
-      "n": 1
-     },
-     {
-      "op": "Flip"
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "Heads"
-      },
-      "n": 4
-     },
-     {
-      "op": "MillOpp",
-      "n": 1
-     },
-     {
-      "op": "Flip"
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "Heads"
-      },
-      "n": 1
-     },
-     {
-      "op": "MillOpp",
-      "n": 1
+      "n": 1,
+      "per_x": true
      }
-    ],
-    "approx": "flips stop after 10 heads (unrolled coin loop)"
+    ]
    }
   }
  },

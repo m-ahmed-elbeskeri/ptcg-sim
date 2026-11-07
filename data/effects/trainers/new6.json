@@ -640,8 +640,23 @@
   }
  },
  "Jett": {
-  "effects": [],
-  "approx": "no way to count the opponent's Mega Evolution Pokémon ex in play; draws nothing (weaker)"
+  "effects": [
+   {
+    "op": "CountX",
+    "count": {
+     "k": "InPlay",
+     "side": "Opp",
+     "filter": {
+      "mega": true,
+      "ex": true
+     }
+    }
+   },
+   {
+    "op": "DrawX",
+    "per": 1
+   }
+  ]
  },
  "Kofu": {
   "effects": [
@@ -702,8 +717,16 @@
   ]
  },
  "Love Ball": {
-  "effects": [],
-  "approx": "no filter for 'same name as 1 of the opponent's Pokémon in play'; does nothing (weaker)"
+  "effects": [
+   {
+    "op": "Search",
+    "n": 1,
+    "filter": {
+     "kind": "Pokemon",
+     "name_in_play": "Opp"
+    }
+   }
+  ]
  },
  "Lt. Surge's Bargain": {
   "effects": [],

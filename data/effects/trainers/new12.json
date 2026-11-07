@@ -281,8 +281,23 @@
   ]
  },
  "Emma": {
-  "effects": [],
-  "approx": "needs-R5: draw 1 card per Pokémon in the opponent's revealed hand (no count of the opponent's hand by filter); does nothing"
+  "effects": [
+   {
+    "op": "CountX",
+    "count": {
+     "k": "Hand",
+     "side": "Opp",
+     "filter": {
+      "kind": "Pokemon"
+     },
+     "reveal": true
+    }
+   },
+   {
+    "op": "DrawX",
+    "per": 1
+   }
+  ]
  },
  "Energy Coin": {
   "effects": [

@@ -342,6 +342,10 @@ pub struct Player {
     pub trainer_coin_turn: u16,
     // ---- round 5: each package adds its Player fields below its anchor (and in `Player::new`) ----
     // ---- R5 P1 ----
+    /// [P1] Prizes remaining at the start of this player's current / last turn, and the Prizes this
+    /// player took during their last turn (Count `PrizesTakenLastTurn`, set in `next_turn`)
+    pub prize_mark: u8,
+    pub prize_last: u8,
     // ---- R5 P2 ----
     // ---- R5 P3 ----
     // ---- R5 P4 ----
@@ -417,6 +421,8 @@ impl Player {
             clock_turn: 0,
             trainer_coin_turn: 0,
             // ---- R5 P1 ----
+            prize_mark: 6,
+            prize_last: 0,
             // ---- R5 P2 ----
             // ---- R5 P3 ----
             // ---- R5 P4 ----
@@ -804,5 +810,112 @@ impl ActList {
 impl Default for ActList {
     fn default() -> Self {
         Self::new()
+    }
+}
+
+// ======================================================================== R5 P1: bindings API (F57a)
+
+/// Pokémon slots per player (the Active + the largest Bench), for bindings.
+pub const N_SLOTS: usize = MAX_SLOTS;
+/// The normal Bench size, for bindings.
+pub const BENCH_SIZE: usize = BENCH;
+
+impl Phase {
+    /// (kind, player): Setup 0, Main 1, Promote 2, Choose 3, Over 4; the player is 0 for Main / Over.
+    /// Unique per phase.
+    pub fn index(&self) -> (u8, u8) {
+        match *self {
+            Phase::Setup(q) => (0, q),
+            Phase::Main => (1, 0),
+            Phase::Promote(q) => (2, q),
+            Phase::Choose(q) => (3, q),
+            Phase::Over => (4, 0),
+        }
+    }
+}
+
+/// `Action::parts` verb ids, in table order (stable: append only).
+pub const VERBS: [&str; 18] = [
+    "SetupActive", "SetupBench", "SetupDone", "PlayBasic", "Evolve", "Attach", "Trainer", "Ability", "HandAbility", "Retreat", "Attack", "EndTurn", "Promote", "Pick", "StopPick", "PickSlot",
+    "PickOpt", "StadiumAct",
+];
+
+impl Action {
+    /// A stable (verb id, source, target) form (verb ids: `VERBS`). Exhaustive on purpose: a new
+    /// variant without an id does not compile.
+    pub fn parts(&self) -> (u8, u16, u16) {
+        match *self {
+            Action::SetupActive(h) => (0, h as u16, 0),
+            Action::SetupBench(h) => (1, h as u16, 0),
+            Action::SetupDone => (2, 0, 0),
+            Action::PlayBasic(h) => (3, h as u16, 0),
+            Action::Evolve(h, s) => (4, h as u16, s as u16),
+            Action::Attach(h, s) => (5, h as u16, s as u16),
+            Action::Trainer(h, t) => (6, h as u16, t as u16),
+            Action::Ability(s) => (7, s as u16, 0),
+            Action::HandAbility(h) => (8, h as u16, 0),
+            Action::Retreat(s) => (9, s as u16, 0),
+            Action::Attack(i) => (10, i as u16, 0),
+            Action::EndTurn => (11, 0, 0),
+            Action::Promote(s) => (12, s as u16, 0),
+            Action::Pick(c) => (13, c, 0),
+            Action::StopPick => (14, 0, 0),
+            Action::PickSlot(x) => (15, 0, x as u16),
+            Action::PickOpt(k) => (16, k as u16, 0),
+            Action::StadiumAct => (17, 0, 0),
+        }
+    }
+
+    /// The inverse of `parts` (None for an unknown verb id or out-of-range parts).
+    pub fn from_parts(verb: u8, src: u16, tgt: u16) -> Option<Action> {
+        let b = |x: u16| u8::try_from(x).ok();
+        Some(match verb {
+            0 => Action::SetupActive(b(src)?),
+            1 => Action::SetupBench(b(src)?),
+            2 => Action::SetupDone,
+            3 => Action::PlayBasic(b(src)?),
+            4 => Action::Evolve(b(src)?, b(tgt)?),
+            5 => Action::Attach(b(src)?, b(tgt)?),
+            6 => Action::Trainer(b(src)?, b(tgt)?),
+            7 => Action::Ability(b(src)?),
+            8 => Action::HandAbility(b(src)?),
+            9 => Action::Retreat(b(src)?),
+            10 => Action::Attack(b(src)?),
+            11 => Action::EndTurn,
+            12 => Action::Promote(b(src)?),
+            13 => Action::Pick(src),
+            14 => Action::StopPick,
+            15 => Action::PickSlot(b(tgt)?),
+            16 => Action::PickOpt(b(src)?),
+            17 => Action::StadiumAct,
+            _ => return None,
+        })
+    }
+
+    /// `Trainer(h, t)` decoded: (target slot bits `t & 31`, mode `t >> 5`). The slot's side depends on
+    /// the card's target kind (`Game::trainer_target` resolves it).
+    pub fn trainer_target(&self) -> Option<(u8, u8)> {
+        match *self {
+            Action::Trainer(_, t) => Some((t & 31, t >> 5)),
+            _ => None,
+        }
+    }
+}
+
+impl Game {
+    /// `Trainer(h, t)` of the current player: Some((side, slot, mode)), side 0 = own, 1 = the opponent's
+    /// (as in `PickSlot`); (NO_TARGET, NO_TARGET, mode) for a Trainer without a target.
+    pub fn trainer_target(&self, pool: &crate::cards::Pool, a: Action) -> Option<(u8, u8, u8)> {
+        use crate::cards::Target;
+        let Action::Trainer(h, t) = a else { return None };
+        let c = *self.p[self.cur as usize].hand.as_slice().get(h as usize)?;
+        let d = pool.card(c);
+        let mode = t >> 5;
+        let tk = if d.modes.is_empty() { d.target } else { d.mode_targets.get(mode as usize).copied().unwrap_or(Target::None) };
+        Some(match tk {
+            Target::None => (NO_TARGET, NO_TARGET, mode),
+            Target::OppBench | Target::OppWithEnergy | Target::OppToolOrSpecial => (1, t & 31, mode),
+            _ => (0, t & 31, mode),
+        })
     }
 }

@@ -11,8 +11,7 @@
 use ptcg::cards::{tag, Kind, Pool, Src, Target, N_TYPES};
 use ptcg::state::*;
 
-/// Pokémon slots per player (Active + Bench), read from the engine.
-pub const N_SLOTS: usize = Player::new().slots.len();
+// Pokémon slots per player (Active + Bench): `ptcg::state::N_SLOTS` (R5 P1, F57a), via `ptcg::state::*`.
 
 // ---- observation token layout -------------------------------------------------
 /// int fields per observation token

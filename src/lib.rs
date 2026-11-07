@@ -8,3 +8,6 @@ pub mod par;
 pub mod rng;
 pub mod state;
 pub mod surrogate;
+
+// R5 P1 (F57a): bindings constants
+pub use state::{BENCH_SIZE, N_SLOTS};
