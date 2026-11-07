@@ -1378,8 +1378,11 @@
  "me55-26": {
   "attacks": {
    "Peer At": {
-    "effects": [],
-    "approx": "needs-R5: revealing the opponent's hand (information only); does nothing"
+    "effects": [
+     {
+      "op": "RevealOppHand"
+     }
+    ]
    }
   }
  },
@@ -1751,8 +1754,11 @@
  "sv6-66": {
   "attacks": {
    "Curiosity": {
-    "effects": [],
-    "approx": "needs-R5: revealing the opponent's hand (information only); does nothing"
+    "effects": [
+     {
+      "op": "RevealOppHand"
+     }
+    ]
    }
   }
  },

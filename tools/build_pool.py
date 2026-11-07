@@ -53,6 +53,8 @@ ENGINE_KEYS |= {"attacks", "user", "stadium_after"}
 # event-trigger abilities (F43): the Pokémon whose move fires AllyMovedUp
 ABILITY_KEYS = ABILITY_KEYS + ("watch_moved",)
 # ---- R5 P4 ----
+ENGINE_KEYS |= {"no_recover"}  # GAP-B: Neutralization Zone
+ABILITY_KEYS += ("no_stack",)  # F40: "The effect of <ability> doesn't stack"
 # ---- R5 P5 ----
 ENGINE_KEYS |= {"play_as"}  # F48: an Item played as a Pokémon (its twin card)
 # override keys that are notes for the build, not engine fields

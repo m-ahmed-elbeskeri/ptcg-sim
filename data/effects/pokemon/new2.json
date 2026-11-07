@@ -535,11 +535,11 @@
    "Vulture Claw": {
     "effects": [
      {
-      "op": "OppDiscardFromHand",
-      "n": 1
+      "op": "OppHandRandom",
+      "n": 1,
+      "dest": "Discard"
      }
-    ],
-    "approx": "the opponent picks the discarded card instead of a random one"
+    ]
    }
   }
  },
@@ -760,8 +760,18 @@
  "rsv10pt5-67": {
   "ability": {
    "trigger": "Passive",
-   "effects": [],
-   "approx": "not encoded: +1 Prize only for the opponent's Basic Pokémon KO'd by this Pokémon: no passive prize bonus with a defender filter"
+   "effects": [
+    {
+     "op": "PassivePrize",
+     "delta": 1,
+     "side": "Opp",
+     "ko": {
+      "stage": 0
+     },
+     "by_self": true,
+     "by_attack": true
+    }
+   ]
   },
   "attacks": {
    "Dark Bite": {
@@ -979,9 +989,24 @@
      {
       "op": "KnockOut",
       "where": "OppActive"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Tails"
+      },
+      "n": 1
+     },
+     {
+      "op": "KnockOut",
+      "where": "Choose",
+      "side": "Opp",
+      "filter": {
+       "stage": 0
+      },
+      "bench_only": true
      }
-    ],
-    "approx": "tails part (Knock Out 1 of the opponent's Benched Basic Pokémon) has no op; only heads is encoded"
+    ]
    }
   }
  },

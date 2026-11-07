@@ -5,11 +5,11 @@
    "Knock Off": {
     "effects": [
      {
-      "op": "OppDiscardFromHand",
-      "n": 1
+      "op": "OppHandRandom",
+      "n": 1,
+      "dest": "Discard"
      }
-    ],
-    "approx": "needs-R5: random discard from the opponent's hand; the opponent chooses the discarded card instead (weaker)"
+    ]
    }
   }
  },
@@ -1602,11 +1602,11 @@
    "Knock Off": {
     "effects": [
      {
-      "op": "OppDiscardFromHand",
-      "n": 1
+      "op": "OppHandRandom",
+      "n": 1,
+      "dest": "Discard"
      }
-    ],
-    "approx": "needs-R5: random discard from the opponent's hand; the opponent chooses the discarded card instead (weaker)"
+    ]
    }
   }
  },
@@ -1931,10 +1931,9 @@
       "from": "Top",
       "look": 1,
       "dest": "Discard",
-      "reveal": false
+      "rest": "Keep"
      }
-    ],
-    "approx": "needs-R5: a 'rest: Top' option; if the looked-at card is kept it is shuffled back into the deck instead of staying on top (weaker)"
+    ]
    }
   }
  },

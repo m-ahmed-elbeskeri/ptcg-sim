@@ -37,8 +37,20 @@
   ]
  },
  "Accompanying Flute": {
-  "effects": [],
-  "approx": "putting Basic Pokémon from the top 5 cards of the opponent's deck onto their Bench not expressible; does nothing"
+  "effects": [
+   {
+    "op": "Search",
+    "from": "OppTop",
+    "look": 5,
+    "n": 5,
+    "filter": {
+     "kind": "Pokemon",
+     "stage": 0
+    },
+    "dest": "Bench",
+    "rest": "Shuffle"
+   }
+  ]
  },
  "Adventure Lantern": {
   "effects": [
@@ -904,8 +916,23 @@
   ]
  },
  "Lt. Surge's Bargain": {
-  "effects": [],
-  "approx": "the opponent's yes/no decision (each player takes a Prize vs. you draw 4) not expressible; does nothing"
+  "effects": [
+   {
+    "op": "Optional",
+    "who": "Opp",
+    "n": 1,
+    "else": 1
+   },
+   {
+    "op": "TakePrizes",
+    "n": 1,
+    "both": true
+   },
+   {
+    "op": "Draw",
+    "n": 4
+   }
+  ]
  },
  "Master Ball": {
   "effects": [
@@ -919,8 +946,19 @@
   ]
  },
  "Meddling Memo": {
-  "effects": [],
-  "approx": "'opponent puts their hand on the bottom of their deck and draws that many' not expressible (OppHandBottomDraw draws a fixed n); does nothing"
+  "effects": [
+   {
+    "op": "ByOpp",
+    "n": 2
+   },
+   {
+    "op": "HandToBottom"
+   },
+   {
+    "op": "DrawX",
+    "per": 1
+   }
+  ]
  },
  "Mega Rayquaza Cap": {
   "effects": [],
@@ -1147,8 +1185,11 @@
   ]
  },
  "Team Rocket's Bother-Bot": {
-  "effects": [],
-  "approx": "face-up Prize / hand card exchange not expressible; does nothing"
+  "effects": [
+   {
+    "op": "PrizeHandSwap"
+   }
+  ]
  },
  "Team Rocket's Great Ball": {
   "effects": [

@@ -1042,6 +1042,11 @@ pub enum Src {
     Hand,
     /// the choosing player's opponent's hand (revealed)
     OppHand,
+    /// [R5 P4] the opponent's top `look` cards / deck / discard pile (F46): the zone owner's Bench / Pokémon
+    /// receive what is put into play; the effect's player chooses
+    OppTop,
+    OppDeck,
+    OppDiscard,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Default, Deserialize)]
@@ -1080,6 +1085,8 @@ pub enum Rest {
     Discard,
     /// shuffled, then put on the bottom (the owner doesn't know their order)
     ShuffleBottom,
+    /// [R5 P4] the cards not taken stay where they are, in order (F49 `Rest::Keep`); the chooser knows them
+    Keep,
 }
 
 /// A Pokémon position relative to the effect's player and its own Pokémon ("Self").
@@ -1289,6 +1296,9 @@ pub enum Effect {
         /// the picked cards are shown to the opponent (default: when `filter` / `alt` restrict the search)
         #[serde(default)]
         reveal: Option<bool>,
+        /// [R5 P4] up to X cards (n = X)
+        #[serde(default)]
+        per_x: bool,
     },
     // legacy shorthands (still used by the test pool)
     SearchBasic { n: u8 },
@@ -1426,8 +1436,12 @@ pub enum Effect {
     // ---- moving Pokémon ----
     /// attack: switch the attacker with my best Benched Pokémon
     SwitchSelf,
-    /// attack: put the attacker and all attached cards into my hand
-    SelfToHand,
+    /// attack: put the attacker and all attached cards into my hand ([R5 P4] `discard_attached`: the attached
+    /// cards are discarded instead)
+    SelfToHand {
+        #[serde(default)]
+        discard_attached: bool,
+    },
     /// ability: shuffle the ability's Pokémon and attached cards into my deck
     ShuffleSelfIntoDeck,
     /// ability: Knock Out the ability's Pokémon (Cursed Blast); gives prizes
@@ -1590,7 +1604,15 @@ pub enum Effect {
     // ---- round 1 (FEATURES.md F02-F17) ----
     /// "you may": the player decides (YesNo) whether the next `n` effects happen.
     /// Auto-declined when the next effect can't be done.
-    Optional { n: u8 },
+    Optional {
+        n: u8,
+        /// [R5 P4] whose decision it is (F46: `"Opp"`, Lt. Surge's Bargain)
+        #[serde(default)]
+        who: Side,
+        /// [R5 P4] "if not": No skips the n effects and runs the next `else`; Yes runs n and skips `else`
+        #[serde(default, rename = "else")]
+        els: u8,
+    },
     /// the card/ability/attack can only be used if `cond` is false
     RequireNot { cond: Cond },
     /// if `cond` is true, skip the next n effects
@@ -1599,10 +1621,20 @@ pub enum Effect {
     FailUnless { cond: Cond },
     /// attack flag: Resistance is not applied
     IgnoreResistance,
-    /// Knock Out the opponent's Active (`OppActive`) or both Active Pokémon (`BothActive`); not damage
+    /// Knock Out the opponent's Active (`OppActive`) or both Active Pokémon (`BothActive`); not damage.
+    /// [R5 P4] F39: `Choose` (1 of `side`'s Pokémon matching `filter`, `bench_only`), `Each` (every matching one),
+    /// `LeastHp` (the least remaining HP; ties picked), `Attacker` (the Attacking Pokémon, from a trigger)
     KnockOut {
         #[serde(default)]
         r#where: KoWhere,
+        #[serde(default = "sides_opp")]
+        side: Sides,
+        #[serde(default)]
+        filter: FRef,
+        #[serde(default)]
+        bench_only: bool,
+        #[serde(default)]
+        except_self: bool,
     },
     /// passive on a Pokémon: it can't attack unless `cond` holds
     CantAttackUnless { cond: Cond },
@@ -2373,6 +2405,122 @@ pub enum Effect {
     EventHeal { amount: u16 },
     EventStatus { status: Status },
     // ---- R5 P4 ---- removal, Prizes, hands, zones, hidden info (F33, F39, F40, F46, F49)
+    /// [P4] F33: random cards of the opponent's hand go to `dest` (Discard | Deck (shuffled) | Bottom): `n`
+    /// cards, or until they have `until` cards, or (`per_x`) X cards. Not a choice. X = cards moved.
+    OppHandRandom {
+        #[serde(default)]
+        n: u8,
+        #[serde(default)]
+        until: Option<u8>,
+        #[serde(default)]
+        per_x: bool,
+        #[serde(default)]
+        dest: HandDest,
+        /// the card is shown (F29 `seen`)
+        #[serde(default)]
+        reveal: bool,
+    },
+    /// [P4] F39: `who` (OppActive | Self) and its attached cards go to the discard pile: not a Knock Out, no Prizes
+    DiscardFromPlay {
+        #[serde(default)]
+        who: ESlot,
+    },
+    /// [P4] F39: the effect's own Pokémon goes on top of (`top`) / into its owner's deck; `discard_attached`
+    SelfToDeck {
+        #[serde(default)]
+        top: bool,
+        #[serde(default)]
+        discard_attached: bool,
+    },
+    /// [P4] F39 passive: when this Pokémon (or, with `ko`, my Pokémon matching `ko`) is Knocked Out (`by_attack`:
+    /// by damage from an attack), its Pokémon cards (or the attached cards matching `cards`) go to `dest`
+    PassiveKoTo {
+        #[serde(default = "edest_hand")]
+        dest: EDest,
+        #[serde(default)]
+        by_attack: bool,
+        #[serde(default)]
+        cards: FRef,
+        #[serde(default)]
+        ko: FRef,
+    },
+    /// [P4] F40 passive: Prize modifier on a Knock Out. `side` Me: Pokémon of mine KO'd (`self_only`: this one;
+    /// `ko`: matching) give `delta` (or `set`) Prizes to the taker; Opp: my opponent's Pokémon KO'd (`where`,
+    /// `ko`) give me `delta` more (`coin`: on heads; `by_self`: KO'd by this Pokémon's attack). `by`: the
+    /// attacker matches; `by_attack`: only a KO by damage from an attack. `no_stack` (ability): once per name.
+    PassivePrize {
+        #[serde(default)]
+        delta: i8,
+        #[serde(default)]
+        set: Option<u8>,
+        #[serde(default)]
+        side: Side,
+        #[serde(default)]
+        ko: FRef,
+        #[serde(default)]
+        by: FRef,
+        #[serde(default)]
+        by_attack: bool,
+        #[serde(default)]
+        self_only: bool,
+        #[serde(default)]
+        by_self: bool,
+        #[serde(rename = "where", default)]
+        wh: Where,
+        #[serde(default)]
+        coin: bool,
+    },
+    /// [P4] F40 stadium: a Pokémon matching `ko` (KO'd by an attacker matching `by`; `by_attack`) gives `delta` Prizes
+    StadiumPrize {
+        delta: i8,
+        #[serde(default)]
+        ko: FRef,
+        #[serde(default)]
+        by: FRef,
+        #[serde(default)]
+        by_attack: bool,
+    },
+    /// [P4] F40: take n Prize cards (`both`: each player, the current one first); a player with none left wins
+    TakePrizes {
+        #[serde(default = "one")]
+        n: u8,
+        #[serde(default)]
+        both: bool,
+    },
+    /// [P4] F40: the effect's player wins the game
+    WinGame,
+    /// [P4] F46: the next n effects are done by the opponent (their zones, their choices)
+    ByOpp { n: u8 },
+    /// [P4] F46: use the effect of a Trainer (Supporter) from `from` (OppHand | MillTop) matching `filter` as this
+    /// effect; the card stays where it is (it is not played). `optional`: the player may decline.
+    UseTrainer {
+        #[serde(default)]
+        from: UseFrom,
+        #[serde(default)]
+        filter: FRef,
+        #[serde(default)]
+        optional: bool,
+    },
+    /// [P4] F49: the opponent shuffles their deck
+    OppShuffleDeck,
+    /// [P4] F49: the opponent reveals their hand (it becomes known)
+    RevealOppHand,
+    /// [P4] F49: turn 1 of my face-down Prize cards face up (`optional`: you may); X = 1 if one was
+    PrizeFaceUp {
+        #[serde(default)]
+        optional: bool,
+    },
+    /// [P4] F49 (Bother-Bot): a random face-down Prize of the opponent turns face up, a random card of their hand
+    /// is revealed; the player may have them switched
+    PrizeHandSwap,
+    /// [P4] F49 (Gumshoos): switch a card from my hand with the top card of my deck
+    HandTopSwap,
+    /// [P4] F49 passive: Pokémon in play of `side` (Opp: my opponent's) and their attached cards can't be put into
+    /// their owner's hand
+    PassiveNoReturnToHand {
+        #[serde(default = "side_opp")]
+        side: Side,
+    },
     // ---- R5 P5 ---- attached cards, Trainers, fossils, small ops (F45, F48, F50-F52, F54)
     /// [P5] internal (the loader gives a `play_as` Item this effect list, F48): the Item is put onto my
     /// Bench as its Pokémon twin
@@ -2387,6 +2535,30 @@ pub enum Effect {
 
 fn edest_hand() -> EDest {
     EDest::Hand
+}
+
+/// [R5 P4] `OppHandRandom.dest`
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Default, Deserialize)]
+pub enum HandDest {
+    #[default]
+    Discard,
+    /// shuffled into the deck
+    Deck,
+    Bottom,
+}
+
+/// [R5 P4] `UseTrainer.from`
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Default, Deserialize)]
+pub enum UseFrom {
+    /// a card of the opponent's (revealed) hand
+    #[default]
+    OppHand,
+    /// discard the top card of my deck; use it if it matches
+    MillTop,
+}
+
+fn side_opp() -> Side {
+    Side::Opp
 }
 
 /// `CopyAttack.from`
@@ -2523,6 +2695,11 @@ pub enum KoWhere {
     #[default]
     OppActive,
     BothActive,
+    // ---- R5 P4 ----
+    Choose,
+    Each,
+    LeastHp,
+    Attacker,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Default, Deserialize)]
@@ -2599,6 +2776,9 @@ impl Effect {
         // ---- R5 P2 ----
         // ---- R5 P3 ----
         // ---- R5 P4 ----
+        if matches!(self, Effect::PrizeFaceUp { .. } | Effect::OppHandRandom { .. }) {
+            return true;
+        }
         // ---- R5 P5 ----
         false
     }
@@ -2795,7 +2975,7 @@ pub struct AbilityDef {
     pub watch_moved: FRef,
     /// [P3] event triggers (F43): only while this Pokémon is the Active (JSON `"active_only": true`)
     pub ev_active_only: bool,
-    // ---- R5 P4 ----
+    // ---- R5 P4 ----  (no_stack: shared with P2 above)
     // ---- R5 P5 ----
 }
 
@@ -2971,6 +3151,8 @@ pub struct CardDef {
     /// [P3] stadium: may be played during the same turn as a Stadium with this name (Ange Floette, F47)
     pub stadium_after: Option<u16>,
     // ---- R5 P4 ----
+    /// "This card can't be put into your hand or deck from the discard pile" (GAP-B, Neutralization Zone)
+    pub no_recover: bool,
     // ---- R5 P5 ----
     /// [P5] F48: an Item played as a Pokémon (`play_as`): the id of its Pokémon twin (`NONE_ID` = none). In
     /// play the slot holds the twin; in every zone the card is the Item.
@@ -3271,6 +3453,8 @@ struct RawCard {
     #[serde(default)]
     stadium_after: Option<String>,
     // ---- R5 P4 ----
+    #[serde(default)]
+    no_recover: bool,
     // ---- R5 P5 ----
     /// F48: this Item is played as a Pokémon (its twin card)
     #[serde(default, deserialize_with = "de_play_as")]
@@ -3351,6 +3535,9 @@ pub struct Feat {
     pub watch: bool,
     // ---- R5 P3 ----
     // ---- R5 P4 ----
+    /// [P4] some card has PassiveNoReturnToHand (Milotic) / `no_recover` (Neutralization Zone)
+    pub no_return: bool,
+    pub no_recover: bool,
     // ---- R5 P5 ----
     /// [P5] some Item / Supporter has an op the public-zone legality rule checks (F54)
     pub trainer_rule: bool,
@@ -3803,6 +3990,7 @@ impl Pool {
                     None => None,
                 },
                 // ---- R5 P4 ----
+                no_recover: r.no_recover,
                 // ---- R5 P5 ----
                 play_as: NONE_ID,
                 twin_of: NONE_ID,
@@ -3990,6 +4178,11 @@ impl Pool {
             }
         }
         // ---- R5 P4 ----
+        feat.prize_mod = any_eff(&|e| matches!(e, Effect::PassivePrize { .. } | Effect::StadiumPrize { .. } | Effect::PassiveKoTo { .. }));
+        feat.opp_actions = any_eff(&|e| matches!(e, Effect::ByOpp { .. } | Effect::UseTrainer { .. }));
+        feat.info_ops = any_eff(&|e| matches!(e, Effect::PrizeFaceUp { .. } | Effect::PrizeHandSwap));
+        feat.no_return = any_eff(&|e| matches!(e, Effect::PassiveNoReturnToHand { .. }));
+        feat.no_recover = cards.iter().any(|c| c.no_recover);
         // ---- R5 P5 ----
         let rule_ops = |c: &CardDef| matches!(c.kind, Kind::Item | Kind::Supporter) && c.effects.iter().chain(c.modes.iter().flatten()).any(Effect::public_rule_op);
         feat.trainer_rule = cards.iter().any(rule_ops);

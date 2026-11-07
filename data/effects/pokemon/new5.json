@@ -548,8 +548,16 @@
     ]
    },
    "Crescent Purge": {
-    "effects": [],
-    "approx": "face-up Prize cards not modeled; the optional +80 is left out (weaker)"
+    "effects": [
+     {
+      "op": "PrizeFaceUp",
+      "optional": true
+     },
+     {
+      "op": "PerX",
+      "per": 80
+     }
+    ]
    }
   }
  },
@@ -727,11 +735,11 @@
    "Psych Out": {
     "effects": [
      {
-      "op": "OppDiscardFromHand",
-      "n": 1
+      "op": "OppHandRandom",
+      "n": 1,
+      "dest": "Discard"
      }
-    ],
-    "approx": "the opponent chooses the discarded card instead of a random one (weaker)"
+    ]
    },
    "Amazez": {
     "effects": [
@@ -893,8 +901,11 @@
  "sv8-84": {
   "attacks": {
    "See Through": {
-    "effects": [],
-    "approx": "reveal only; hidden information is not modeled, no game effect"
+    "effects": [
+     {
+      "op": "RevealOppHand"
+     }
+    ]
    }
   }
  },
@@ -1767,8 +1778,21 @@
  "sv5-63": {
   "attacks": {
    "Look-Alike Show": {
-    "effects": [],
-    "approx": "using the effect of a Supporter in the opponent's hand not expressible; no effect"
+    "effects": [
+     {
+      "op": "Search",
+      "from": "OppHand",
+      "n": 0
+     },
+     {
+      "op": "UseTrainer",
+      "from": "OppHand",
+      "filter": {
+       "kind": "Supporter"
+      },
+      "optional": true
+     }
+    ]
    },
    "Eerie Wave": {
     "effects": [
@@ -1783,16 +1807,36 @@
  "sv9-64": {
   "attacks": {
    "Victory Symbol": {
-    "effects": [],
-    "approx": "'you win this game' not expressible; no effect (weaker)"
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "MyPrizesEq",
+       "n": 1
+      },
+      "n": 1
+     },
+     {
+      "op": "WinGame"
+     }
+    ]
    }
   }
  },
  "me1-61": {
   "ability": {
    "trigger": "Passive",
-   "effects": [],
-   "approx": "not encoded: needs a passive 'no Prizes when KO'd by damage from a Pokemon ex' (prize_reduce exists only on Tools / Energy); weaker"
+   "effects": [
+    {
+     "op": "PassivePrize",
+     "set": 0,
+     "self_only": true,
+     "by": {
+      "ex": true
+     },
+     "by_attack": true
+    }
+   ]
   },
   "attacks": {
    "Damage Beat": {
@@ -2213,11 +2257,11 @@
    "Chiming Commotion": {
     "effects": [
      {
-      "op": "OppDiscardFromHand",
-      "n": 1
+      "op": "OppHandRandom",
+      "n": 1,
+      "dest": "Discard"
      }
-    ],
-    "approx": "the opponent chooses the discarded card instead of a random one (weaker)"
+    ]
    }
   }
  },
@@ -2262,8 +2306,16 @@
  "me2pt5-82": {
   "ability": {
    "trigger": "Passive",
-   "effects": [],
-   "approx": "not encoded: needs a coin-flip extra Prize when the opponent's Active is Knocked Out; weaker"
+   "no_stack": true,
+   "effects": [
+    {
+     "op": "PassivePrize",
+     "delta": 1,
+     "side": "Opp",
+     "where": "Active",
+     "coin": true
+    }
+   ]
   }
  },
  "sv8-78": {

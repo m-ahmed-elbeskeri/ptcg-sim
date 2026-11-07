@@ -138,11 +138,11 @@
      "n": 1
     },
     {
-     "op": "OppDiscardFromHand",
-     "n": 1
+     "op": "OppHandRandom",
+     "n": 1,
+     "dest": "Discard"
     }
-   ],
-   "approx": "needs-R5: random discard from the opponent's hand; the opponent chooses the discarded card instead (weaker)"
+   ]
   }
  },
  "mep-62": {
@@ -627,8 +627,16 @@
  "rsv10pt5-16": {
   "attacks": {
    "Brighten and Burn": {
-    "effects": [],
-    "approx": "needs-R5: look at the top card and optionally discard it, else it stays on top (Search from Top would shuffle the deck); left out (weaker)"
+    "effects": [
+     {
+      "op": "Search",
+      "n": 1,
+      "from": "Top",
+      "look": 1,
+      "dest": "Discard",
+      "rest": "Keep"
+     }
+    ]
    }
   }
  },
@@ -1743,15 +1751,15 @@
    "Two-Headed Crushing": {
     "effects": [
      {
-      "op": "OppDiscardFromHand",
-      "n": 1
+      "op": "OppHandRandom",
+      "n": 1,
+      "dest": "Discard"
      },
      {
       "op": "MillOpp",
       "n": 1
      }
-    ],
-    "approx": "needs-R5: random discard from the opponent's hand; the opponent chooses the discarded card instead (weaker)"
+    ]
    }
   }
  },
