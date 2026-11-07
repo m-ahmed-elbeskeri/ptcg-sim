@@ -628,6 +628,74 @@ deck (Grimsley's Move). `rest: "Keep"` / `"Top"` are F49 (P4).
 
 ### P5: attached cards, Trainers, fossils, small ops
 
+**Trainer legality from public zones (F54, automatic).** An Item / Supporter (or one of its `modes`) can't be
+played when every effect of its list (`Require` lines aside) acts on a public zone that has nothing for it:
+`Search` / `RecoverEnergy` / `RecoverPokemon` / `BenchFromDiscard` / `SwapFromDiscard` / `Attach` /
+`AccelFromDiscard` from my discard pile with no matching card, an `Attach` / `AccelFromDiscard` with no legal
+recipient (a Tool needs a Pokémon without a Tool), a `Search{dest: Bench}` with a full Bench, `Heal{target:
+Choose}` / `HealAll` with no damaged matching Pokémon, `DiscardTools` with no (unprotected) Tool, `DiscardEnergy`
+/ `MoveEnergy` with no legal holder, `GustChoose` / `OppSwitchOut` with nothing to switch, `SwitchOwn` with no
+matching Benched Pokémon, `DiscardStadium` with no (opponent's) Stadium. Any other effect (a draw, a deck search,
+a coin flip, an `Optional` …) keeps the card playable; so does a deck search with nothing to find. Targeted
+Trainers already need a legal target. The `Require` lines written for this before R5 still work (harmless).
+
+**Heal v2 (F45)**
+- `Heal{amount | full: true, target: "Choose", where: Any|Active|Bench, filter}`: heal 1 of my Pokémon the player
+  picks among the damaged ones in `where` matching `filter` (Healing Fluff `full, where Bench`; Supportive Singing
+  `amount 100, where Bench, filter {ancient}`). `Heal` (any target) sets X = 1 if it healed damage.
+- `HealAll{amount | full, where, filter, side: Me|Opp|Both}`: every damaged matching Pokémon (`side: Both`: the
+  opponent's too; healing their Pokémon is an effect: a Pokémon protected from my effects isn't healed). The healed
+  Pokémon go into Sel (the first 4) and `SelAll`; X = Pokémon healed ("if you healed any damage": `SkipUnless XGe 1`).
+- `DiscardEnergy{who: "SelAll", all: true}`: from every Pokémon of mine the last `HealAll` healed (Dachsbun ex).
+
+**Antique Fossils: Items played as Pokémon (F48).**
+```json
+"Antique Root Fossil": {"play_as": {"hp": 60, "type": "Colorless", "no_retreat": true, "status_immune": true,
+   "ability": {"name": "Primal Root", "trigger": "Passive", "effects": [{"op": "Require", "cond": {"c": "SelfActive"}},
+   {"op": "PassiveOppCost", "delta": 1, "filter": {"stage": 0}}]}}}
+```
+- `play_as` takes any Pokémon card field (`hp`, `type`, `weakness`, `attacks`, `ability`, …) plus `no_retreat` (it
+  can't retreat, whatever lowers Retreat Costs) and `status_immune` (it can't be affected by Special Conditions). The
+  loader builds a twin Pokémon card (a Basic with the Item's name, so `"from": "Antique Root Fossil"` evolution lines
+  work; never added by the deck builder). The Item itself gets no other effects.
+- The Item is played like any Item (`Action::Trainer`; Item locks, Quaking Fist, `PassiveOppCantPlay` apply; not
+  during setup) when my Bench has room: its twin goes onto my Bench. In play the slot holds the twin: every in-play
+  rule sees a 60-HP Basic Colorless Pokémon (1 Prize). In every other zone the card is the Item again (after each step).
+- `Action::DiscardFossil(slot)`: "at any time during your turn, you may discard this card from play" (with its attached
+  cards, no Prizes; the owner promotes if it was the Active).
+- `Search{dest: "Bench"}` may take a `play_as` Item (Fossil Quarry `filter {kind: Item, name_has: "Antique"}`); a
+  Basic-Pokémon search (Nest Ball, Ultra Ball) can't.
+- `PassiveOppCost{delta, filter}` (PRIORITY_PLAN GAP-A): attacks used by the opponent's Pokémon matching `filter` cost
+  `delta` Colorless more (negative: less) while the passive works.
+
+**"Before doing damage" Tool discards (F50).** `DiscardTools{who: ESlot, all: true}`: every Tool on those Pokémon, no
+choice (effect prevention per Pokémon); X = Tools discarded. `who` overrides `sides` (also without `all`: a pick among
+those Pokémon). With `BeforeDamage`: `[{"op":"BeforeDamage","n":1},{"op":"DiscardTools","who":"OppActive","all":true}]`;
+Reforged Axe `[BeforeDamage 1, DiscardTools{who: Self, all}, FailUnless XGe 1]`; Zapping Short adds
+`SkipUnless XGe 1` + `Status Paralyzed`.
+
+**Attach / move v3 (F51)**
+- `Attach{filter: {kind: Tool}}` attaches Pokémon Tools (only to a Pokémon without a Tool); Farfetch'd Impromptu
+  Carrier `OnBench [Attach{from: Deck, n: 1, filter {kind: Tool}, to {where: Self}}]`.
+- `Attach.each_target: true`: exactly 1 card to each legal recipient; no early stop while cards and recipients remain
+  (Mud Stock, Reboot Pod; give `n` ≥ the most recipients).
+- `MoveEnergy.all: true`: every matching card (`n` / `min` ignored); with `one_target` all go to 1 Pokémon (Castform
+  Sunny Assist `{from: Self, to: OwnBench, one_target, all}`).
+- Rule fix: a Special Energy's `on_attach` ("when you attach this card from your hand") also runs when an effect
+  (`Attach{from: Hand}`, `AttachFromHand`) attaches it from the hand, once that effect list is done (`optional`: YesNo).
+
+**Effect-source scopes (F52)**
+- `PassivePreventEffects.from` also takes `"Items"` / `"Supporters"`: effects of the opponent's Items / Supporters done
+  to this Pokémon are prevented (gusts, Energy / Tool discards, switches, counters, heals; their Pokémon targets aren't
+  offered). `all_mine: true`: to all of my Pokémon (Rhyperior Wide Wall, with `Require SelfActive`).
+- `PassiveAbilityLock{where: "Bench", bench_holder: true}`: only Benched Pokémon lose their Abilities, only while the
+  source is on the Bench (Gastrodon Sticky Bind `side Both, filter {stage: 2}`).
+- Tool `ToolStatusImmune{statuses?}` (empty / absent = all): the holder can't be affected and recovers at once
+  (Ancient Booster Energy Capsule, with `holder {ancient}`).
+- Energy `"boomerang": "Hand"`: discarded by an effect of its holder's attack while the holder matches `holder` -> into
+  the hand (Nitro Fire Energy `holder {type: Fire}`).
+- Not done: Rotom ex Multi Adapter (2 Tools), Legendary Trench (`HealMult`: `heal()` has no `Pool` and P3 edits it).
+
 ## Not yet in the language
 
 If a card needs one of these, encode what you can, add an `approx` note, and list the missing op in your report:

@@ -201,7 +201,10 @@ fn de_fx<'de, D: Deserializer<'de>>(d: D) -> Result<u8, D::Error> {
         m |= match x.as_str() {
             "Attacks" => fx::ATTACK,
             "Abilities" => fx::ABILITY,
-            o => return Err(serde::de::Error::custom(format!("from: {o} (Attacks | Abilities)"))),
+            // [R5 P5] effects of the opponent's Item / Supporter cards (F52)
+            "Items" => fx::ITEM,
+            "Supporters" => fx::SUPPORTER,
+            o => return Err(serde::de::Error::custom(format!("from: {o} (Attacks | Abilities | Items | Supporters)"))),
         };
     }
     Ok(m)
@@ -1109,6 +1112,8 @@ pub enum ESlot {
     OppBench,
     /// the opponent's Pokémon other than the source (MoveEnergy `to`)
     OppOther,
+    /// [R5 P5] every Pokémon of mine the last `HealAll` healed (F45; all of them: Sel holds only 4)
+    SelAll,
 }
 impl ESlot {
     #[inline]
@@ -1174,6 +1179,8 @@ pub enum LockWhere {
     Active,
     #[default]
     All,
+    /// [R5 P5] only Benched Pokémon (F52 Sticky Bind)
+    Bench,
 }
 
 /// The effect vocabulary (see EFFECTS.md).
@@ -1289,9 +1296,18 @@ pub enum Effect {
     CoinGust,
     Switch,
     Heal {
+        #[serde(default)]
         amount: u16,
         #[serde(default)]
         target: EffTarget,
+        /// [R5 P5] heal all damage (F45)
+        #[serde(default)]
+        full: bool,
+        /// [R5 P5] `target: Choose`: which of my Pokémon may be picked (position, filter)
+        #[serde(rename = "where", default)]
+        wh: Where,
+        #[serde(default)]
+        filter: FRef,
     },
     /// discard an energy from the target opponent Pokémon
     OppEnergyDiscard {
@@ -1472,9 +1488,18 @@ pub enum Effect {
     MillOpp { n: u8 },
     /// heal `amount` from each of my Pokémon (`where`: Any | Active | Bench)
     HealAll {
+        #[serde(default)]
         amount: u16,
         #[serde(default)]
         r#where: Where,
+        /// [R5 P5] (F45) all damage; only Pokémon matching `filter`; `side: Both` also the opponent's
+        /// Pokémon. The healed Pokémon go into Sel (and `SelAll`); X = Pokémon healed.
+        #[serde(default)]
+        full: bool,
+        #[serde(default)]
+        filter: FRef,
+        #[serde(default)]
+        side: CSide,
     },
     // ---- exactness round ----
     /// flip a coin; later effects branch with SkipUnless Heads / Tails
@@ -1575,6 +1600,9 @@ pub enum Effect {
         distinct_targets: bool,
         #[serde(default)]
         per_x: u8,
+        /// [R5 P5] exactly 1 card to each legal recipient: no early stop while cards and recipients remain (F51)
+        #[serde(default)]
+        each_target: bool,
     },
     /// put n damage counters on my own Pokémon (`target`: Sel | the effect's own)
     PlaceOwnCounters {
@@ -1647,6 +1675,9 @@ pub enum Effect {
         /// every unit goes to the same recipient ("to 1 of your Benched Pokémon")
         #[serde(default)]
         one_target: bool,
+        /// [R5 P5] every matching card ("move all Energy", F51): `n` / `min` / `upto` are ignored
+        #[serde(default)]
+        all: bool,
     },
     /// ability: this Pokémon switches with my Active Pokémon
     SwitchSelfIn,
@@ -1676,6 +1707,9 @@ pub enum Effect {
         filter: CardFilter,
         #[serde(default)]
         self_active: bool,
+        /// [R5 P5] only while this Pokémon is on the Bench (F52 Sticky Bind)
+        #[serde(default)]
+        bench_holder: bool,
     },
     /// passive: damage counters can't be moved (both sides)
     PassiveNoCounterMove,
@@ -1713,11 +1747,18 @@ pub enum Effect {
     GustChoose,
     /// discard up to n Pokémon Tools from Pokémon of `sides` (the player picks)
     DiscardTools {
+        #[serde(default = "one")]
         n: u8,
         #[serde(default)]
         upto: bool,
         #[serde(default)]
         sides: Sides,
+        /// [R5 P5] only from these Pokémon (overrides `sides`, F50)
+        #[serde(default)]
+        who: Option<ESlot>,
+        /// [R5 P5] every Tool there, no choice; X = Tools discarded
+        #[serde(default)]
+        all: bool,
     },
     /// discard the Tool of the target opponent's Pokémon
     DiscardTargetTool,
@@ -1766,6 +1807,9 @@ pub enum Effect {
         from: u8,
         #[serde(default)]
         attacker: FRef,
+        /// [R5 P5] for all of my Pokémon, not only this one (Rhyperior Wide Wall, F52)
+        #[serde(default)]
+        all_mine: bool,
     },
     /// passive: prevent all effects of the opponent's attacks done to my Pokémon matching `filter`
     PassivePreventEffectsAll {
@@ -2013,6 +2057,22 @@ pub enum Effect {
     // ---- R5 P3 ---- turn structure, triggers, locks (F42-F44, F47)
     // ---- R5 P4 ---- removal, Prizes, hands, zones, hidden info (F33, F39, F40, F46, F49)
     // ---- R5 P5 ---- attached cards, Trainers, fossils, small ops (F45, F48, F50-F52, F54)
+    /// [P5] internal (the loader gives a `play_as` Item this effect list, F48): the Item is put onto my
+    /// Bench as its Pokémon twin
+    PlayAsPokemon,
+    /// [P5] tool: the holder can't be affected by these Special Conditions (empty = all) and recovers from
+    /// them (Ancient Booster Energy Capsule, F52)
+    ToolStatusImmune {
+        #[serde(default = "all_statuses", deserialize_with = "de_statuses")]
+        statuses: u8,
+    },
+    /// [P5] passive: attacks used by the opponent's Pokémon matching `filter` cost `delta` Colorless more
+    /// (Antique Root Fossil Primal Root, PRIORITY_PLAN GAP-A)
+    PassiveOppCost {
+        delta: i8,
+        #[serde(default)]
+        filter: FRef,
+    },
 }
 
 fn edest_hand() -> EDest {
@@ -2460,6 +2520,98 @@ pub struct CardDef {
     // ---- R5 P3 ----
     // ---- R5 P4 ----
     // ---- R5 P5 ----
+    /// [P5] F48: an Item played as a Pokémon (`play_as`): the id of its Pokémon twin (`NONE_ID` = none). In
+    /// play the slot holds the twin; in every zone the card is the Item.
+    pub play_as: u16,
+    /// [P5] F48: the twin's Item (`NONE_ID` = not a twin)
+    pub twin_of: u16,
+    /// [P5] F48: this Pokémon can't be affected by any Special Conditions (a fossil twin)
+    pub no_status: bool,
+    /// [P5] energy: discarded by an effect of its holder's attack -> into the hand (`"boomerang": "Hand"`,
+    /// F52 Nitro Fire Energy; only while the holder matches `holder`)
+    pub boomerang_hand: bool,
+    /// [P5] F54: an Item / Supporter whose effects (or modes) have an op the public-zone legality rule checks
+    pub rule_ops: bool,
+}
+
+/// [R5 P5] every Special Condition: the default of `ToolStatusImmune.statuses`
+fn all_statuses() -> u8 {
+    0x1f
+}
+
+/// [R5 P5] "no card" for the card-id fields `play_as` / `twin_of`
+pub const NONE_ID: u16 = u16::MAX;
+/// [R5 P5] Retreat Cost of a Pokémon that can't retreat (a fossil twin, `play_as.no_retreat`)
+pub const NO_RETREAT: u8 = 255;
+
+/// [R5 P5] F48 `play_as`: the twin Pokémon card (any Pokémon card field; `name` / `kind` come from the Item)
+struct PlayAs {
+    card: Box<RawCard>,
+    status_immune: bool,
+}
+
+/// `"play_as": {"hp": 60, "type": "Colorless", "no_retreat": true, "status_immune": true, "ability": {…}}`
+fn de_play_as<'de, D: Deserializer<'de>>(d: D) -> Result<Option<PlayAs>, D::Error> {
+    use serde::de::Error;
+    let mut v = serde_json::Value::deserialize(d)?;
+    let m = v.as_object_mut().ok_or_else(|| D::Error::custom("play_as: an object"))?;
+    let flag = |m: &mut serde_json::Map<String, serde_json::Value>, k: &str| -> Result<bool, D::Error> {
+        match m.remove(k) {
+            None => Ok(false),
+            Some(serde_json::Value::Bool(b)) => Ok(b),
+            Some(x) => Err(D::Error::custom(format!("play_as: {k}: a bool, not {x}"))),
+        }
+    };
+    let no_retreat = flag(m, "no_retreat")?;
+    let status_immune = flag(m, "status_immune")?;
+    for k in ["name", "kind", "id", "play_as"] {
+        if m.contains_key(k) {
+            return Err(D::Error::custom(format!("play_as: {k} is taken from the Item")));
+        }
+    }
+    m.insert("name".into(), "".into());
+    m.insert("kind".into(), "Pokemon".into());
+    let mut card = RawCard::deserialize(v).map_err(|e| D::Error::custom(format!("play_as: {e}")))?;
+    if no_retreat {
+        card.retreat = NO_RETREAT;
+    }
+    Ok(Some(PlayAs { card: Box::new(card), status_immune }))
+}
+
+/// `"boomerang"`: true (re-attached after the attack, F23) = 1 | "Hand" (into the hand, R5 P5) = 2
+fn de_boomerang<'de, D: Deserializer<'de>>(d: D) -> Result<u8, D::Error> {
+    match serde_json::Value::deserialize(d)? {
+        serde_json::Value::Bool(b) => Ok(b as u8),
+        serde_json::Value::String(s) if s == "Hand" => Ok(2),
+        x => Err(serde::de::Error::custom(format!("boomerang: true | false | \"Hand\", not {x}"))),
+    }
+}
+
+impl Effect {
+    /// [R5 P5] Ops of a Trainer that act on a public zone (my discard pile, the Pokémon in play, the Stadium) and
+    /// can have nothing to act on there: the F54 legality rule (`Game::trainer_playable`) checks them.
+    pub fn public_rule_op(&self) -> bool {
+        matches!(
+            self,
+            Effect::Search { from: Src::Discard, .. }
+                | Effect::Search { dest: Dst::Bench, .. }
+                | Effect::RecoverEnergy { .. }
+                | Effect::RecoverPokemon { .. }
+                | Effect::BenchFromDiscard { .. }
+                | Effect::SwapFromDiscard { .. }
+                | Effect::Attach { .. }
+                | Effect::AccelFromDiscard { .. }
+                | Effect::Heal { target: EffTarget::Choose, .. }
+                | Effect::HealAll { .. }
+                | Effect::DiscardTools { .. }
+                | Effect::MoveEnergy { .. }
+                | Effect::DiscardEnergy { .. }
+                | Effect::GustChoose
+                | Effect::SwitchOwn { .. }
+                | Effect::OppSwitchOut
+                | Effect::DiscardStadium { .. }
+        )
+    }
 }
 
 impl CardDef {
@@ -2644,8 +2796,8 @@ struct RawCard {
     attach_only: Option<CardFilter>,
     #[serde(default)]
     end_turn_discard: bool,
-    #[serde(default)]
-    boomerang: bool,
+    #[serde(default, deserialize_with = "de_boomerang")]
+    boomerang: u8,
     #[serde(default)]
     damage_minus: u16,
     #[serde(default)]
@@ -2656,6 +2808,9 @@ struct RawCard {
     // ---- R5 P3 ----
     // ---- R5 P4 ----
     // ---- R5 P5 ----
+    /// F48: this Item is played as a Pokémon (its twin card)
+    #[serde(default, deserialize_with = "de_play_as")]
+    play_as: Option<PlayAs>,
 }
 
 /// Pool-level feature flags (F18-F24): per-step checks are skipped when no card needs them.
@@ -2721,6 +2876,28 @@ pub struct Feat {
     // ---- R5 P3 ----
     // ---- R5 P4 ----
     // ---- R5 P5 ----
+    /// [P5] some Item / Supporter has an op the public-zone legality rule checks (F54)
+    pub trainer_rule: bool,
+    /// [P5] PassiveOppCost (GAP-A)
+    pub opp_cost: bool,
+    /// [P5] ToolStatusImmune (F52)
+    pub tool_status: bool,
+    /// [P5] Energy `"boomerang": "Hand"` (F52)
+    pub boomerang_hand: bool,
+    /// [P5] a Special Energy with `on_attach` can be attached from hand by an effect (F51 rule fix)
+    pub hand_on_attach: bool,
+    /// [P5] some PassivePreventEffects has `all_mine` (F52)
+    pub fx_all_mine: bool,
+    /// [P5] F48: the fossil twins are the cards with ids >= this (they are appended last; valid when `fossils`)
+    pub first_twin: u16,
+}
+
+impl Feat {
+    /// [R5 P5] Is card `c` a fossil twin (F48)? No card lookup.
+    #[inline]
+    pub fn is_twin(&self, c: u16) -> bool {
+        self.fossils && c >= self.first_twin && c != u16::MAX
+    }
 }
 
 pub struct Pool {
@@ -2923,6 +3100,23 @@ impl Pool {
                 by_name.entry(name.clone()).or_insert(first);
             }
         }
+        // ---- R5 P5 (F48): each `play_as` Item gets a Pokémon twin, appended after every card (so card ids and
+        // names stay as they are) and converted like any card; its name (and name id) is the Item's.
+        let mut raw = raw;
+        let mut twins: Vec<(usize, usize, bool)> = Vec::new();
+        for i in 0..raw.len() {
+            if let Some(pa) = raw[i].play_as.take() {
+                if raw[i].kind != "Item" || !raw[i].effects.is_empty() || !raw[i].modes.is_empty() {
+                    return Err(format!("{}: play_as: only an Item without effects / modes", raw[i].name));
+                }
+                raw[i].effects = vec![Effect::PlayAsPokemon];
+                let mut t = *pa.card;
+                t.name = raw[i].name.clone();
+                t.id = Some(format!("{}#pokemon", raw[i].id.clone().unwrap_or_else(|| raw[i].name.clone())));
+                twins.push((i, raw.len(), pa.status_immune));
+                raw.push(t);
+            }
+        }
         let mut cards = Vec::with_capacity(raw.len());
         let mut name_limits: Vec<String> = Vec::new();
         let mut group_limits: Vec<String> = Vec::new();
@@ -3116,7 +3310,7 @@ impl Pool {
                 provides_flex,
                 attach_only: r.attach_only,
                 end_turn_discard: r.end_turn_discard,
-                boomerang: r.boomerang,
+                boomerang: r.boomerang == 1,
                 damage_minus: r.damage_minus,
                 end_turn: r.end_turn,
                 // ---- R5 P1 ----
@@ -3124,6 +3318,11 @@ impl Pool {
                 // ---- R5 P3 ----
                 // ---- R5 P4 ----
                 // ---- R5 P5 ----
+                play_as: NONE_ID,
+                twin_of: NONE_ID,
+                no_status: false,
+                boomerang_hand: r.boomerang == 2,
+                rule_ops: false,
             });
         }
         // once-per-turn groups (F02): "limit_group": X covers every ability whose name contains X;
@@ -3210,6 +3409,28 @@ impl Pool {
         // ---- R5 P3 ----
         // ---- R5 P4 ----
         // ---- R5 P5 ----
+        let rule_ops = |c: &CardDef| matches!(c.kind, Kind::Item | Kind::Supporter) && c.effects.iter().chain(c.modes.iter().flatten()).any(Effect::public_rule_op);
+        feat.trainer_rule = cards.iter().any(rule_ops);
+        feat.opp_cost = any_eff(&|e| matches!(e, Effect::PassiveOppCost { .. }));
+        feat.cost_mod |= feat.opp_cost;
+        feat.tool_status = any_eff(&|e| matches!(e, Effect::ToolStatusImmune { .. }));
+        feat.boomerang_hand = cards.iter().any(|c| c.boomerang_hand);
+        feat.hand_on_attach = cards.iter().any(|c| c.kind == Kind::Energy && !c.on_attach.is_empty())
+            && any_eff(&|e| matches!(e, Effect::Attach { from: Src::Hand, .. } | Effect::AttachFromHand { .. }));
+        feat.fx_all_mine = any_eff(&|e| matches!(e, Effect::PassivePreventEffects { all_mine: true, .. }));
+        feat.fossils = !twins.is_empty();
+        feat.first_twin = twins.first().map_or(u16::MAX, |&(_, t, _)| t as u16);
+        for &(i, t, si) in &twins {
+            cards[i].play_as = t as u16;
+            cards[t].twin_of = i as u16;
+            cards[t].no_status = si;
+            // the twin is not a card of its own: the deck builder never adds it
+            cards[t].stronger = true;
+        }
+        for c in cards.iter_mut() {
+            c.rule_ops = feat.trainer_rule && rule_ops(c);
+        }
+        let any_status_immune = any_status_immune || feat.fossils || feat.tool_status;
 
         // root of each evolution line (Stage 2 -> its Basic) for Rare Candy
         let by_nid: HashMap<u16, usize> = cards.iter().enumerate().map(|(i, c)| (c.name_id, i)).collect();

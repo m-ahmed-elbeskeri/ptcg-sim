@@ -10,7 +10,10 @@
   "provides": [
    "Fire"
   ],
-  "approx": "needs-R5: returning to the hand after being discarded by the Fire holder's attack is not in the language (boomerang re-attaches: stronger); only the provision is encoded (weaker)"
+  "boomerang": "Hand",
+  "holder": {
+   "type": "Fire"
+  }
  },
  "Shadowy Darkness Energy": {
   "provides": [

@@ -321,8 +321,15 @@
  "rsv10pt5-3": {
   "attacks": {
    "Healing Wrapping": {
-    "effects": [],
-    "approx": "HealAll has no filter for 'each of your Basic Pokémon'; the heal is left out"
+    "effects": [
+     {
+      "op": "HealAll",
+      "amount": 100,
+      "filter": {
+       "stage": 0
+      }
+     }
+    ]
    },
    "X-Scissor": {
     "effects": [
@@ -1600,10 +1607,27 @@
    "Zapping Short": {
     "effects": [
      {
-      "op": "DiscardTargetTool"
+      "op": "BeforeDamage",
+      "n": 1
+     },
+     {
+      "op": "DiscardTools",
+      "who": "OppActive",
+      "all": true
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "XGe",
+       "n": 1
+      },
+      "n": 1
+     },
+     {
+      "op": "Status",
+      "status": "Paralyzed"
      }
-    ],
-    "approx": "the Tool is discarded after the damage (printed: before); the conditional Paralysis is left out"
+    ]
    }
   }
  },

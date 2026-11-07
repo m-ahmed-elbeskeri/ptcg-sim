@@ -47,6 +47,7 @@ ATTACK_KEYS = ("free_if",)
 # ---- R5 P3 ----
 # ---- R5 P4 ----
 # ---- R5 P5 ----
+ENGINE_KEYS |= {"play_as"}  # F48: an Item played as a Pokémon (its twin card)
 # override keys that are notes for the build, not engine fields
 META_KEYS = {"approx", "_doc"}
 # Pokémon override keys (besides the per-attack / ability keys)

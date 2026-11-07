@@ -484,8 +484,14 @@
  "mep-19": {
   "attacks": {
    "Healing Fluff": {
-    "effects": [],
-    "approx": "Benched-only chosen full heal not expressible (Heal target Choose includes the Active); left out (weaker)"
+    "effects": [
+     {
+      "op": "Heal",
+      "full": true,
+      "target": "Choose",
+      "where": "Bench"
+     }
+    ]
    },
    "U-turn": {
     "effects": [
@@ -882,9 +888,21 @@
  },
  "sv7-67": {
   "ability": {
-   "trigger": "Passive",
-   "effects": [],
-   "approx": "not encoded: needs heal-all on Evolution Pokemon only plus discarding all Energy from the healed ones; weaker"
+   "trigger": "OnEvolve",
+   "effects": [
+    {
+     "op": "HealAll",
+     "full": true,
+     "filter": {
+      "evolution": true
+     }
+    },
+    {
+     "op": "DiscardEnergy",
+     "who": "SelAll",
+     "all": true
+    }
+   ]
   },
   "attacks": {
    "Wonder Shine": {
@@ -1434,8 +1452,13 @@
  "me4-35": {
   "attacks": {
    "Gentle Light": {
-    "effects": [],
-    "approx": "heal 30 from each Pokemon of both players: healing the opponent's Pokemon not expressible, so left out entirely"
+    "effects": [
+     {
+      "op": "HealAll",
+      "amount": 30,
+      "side": "Both"
+     }
+    ]
    },
    "Eternity Bloom": {
     "effects": [
@@ -1827,8 +1850,17 @@
  "sv5-77": {
   "attacks": {
    "Supportive Singing": {
-    "effects": [],
-    "approx": "heal on 1 chosen Benched Ancient Pokemon not expressible (Heal Choose has no filter); left out (weaker)"
+    "effects": [
+     {
+      "op": "Heal",
+      "amount": 100,
+      "target": "Choose",
+      "where": "Bench",
+      "filter": {
+       "ancient": true
+      }
+     }
+    ]
    }
   }
  },
@@ -2399,8 +2431,15 @@
  "sv10-65": {
   "ability": {
    "trigger": "Passive",
-   "effects": [],
-   "approx": "not encoded: needs protection from effects of the opponent's Item / Supporter cards; weaker"
+   "effects": [
+    {
+     "op": "PassivePreventEffects",
+     "from": [
+      "Items",
+      "Supporters"
+     ]
+    }
+   ]
   },
   "attacks": {
    "Crushing Press": {

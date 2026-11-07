@@ -327,8 +327,15 @@
  "sv6pt5-45": {
   "ability": {
    "trigger": "Passive",
-   "effects": [],
-   "approx": "needs-R5: preventing effects of the opponent's Item / Supporter cards on this Pokémon (PassivePreventEffects covers only attacks / abilities); ability does nothing (weaker)"
+   "effects": [
+    {
+     "op": "PassivePreventEffects",
+     "from": [
+      "Items",
+      "Supporters"
+     ]
+    }
+   ]
   },
   "attacks": {
    "Dragon Pulse": {
@@ -1860,8 +1867,15 @@
     ]
    },
    "Sunny Assist": {
-    "effects": [],
-    "approx": "needs-R5: 'move all Energy from this Pokémon to 1 of your Benched Pokémon' (all cards, one recipient) not expressible (MoveEnergy lets each unit go to a different Pokémon: stronger); left out (weaker)"
+    "effects": [
+     {
+      "op": "MoveEnergy",
+      "from": "Self",
+      "to": "OwnBench",
+      "one_target": true,
+      "all": true
+     }
+    ]
    }
   }
  },
