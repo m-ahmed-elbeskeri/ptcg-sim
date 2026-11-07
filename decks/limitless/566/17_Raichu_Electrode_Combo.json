@@ -1,0 +1,196 @@
+{
+ "placing": 17,
+ "archetype": "Raichu Electrode Combo",
+ "list_id": "27420",
+ "cards": [
+  {
+   "count": 4,
+   "name": "Unown",
+   "set": "AOR",
+   "number": "30",
+   "pool_index": 1870
+  },
+  {
+   "count": 2,
+   "name": "Voltorb",
+   "set": "ROS",
+   "number": "21",
+   "pool_index": null
+  },
+  {
+   "count": 3,
+   "name": "Electrode-GX",
+   "set": "CES",
+   "number": "48",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Pikachu",
+   "set": "XY",
+   "number": "42",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "Alolan Raichu",
+   "set": "UNM",
+   "number": "57",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "Squawkabilly ex",
+   "set": "PAL",
+   "number": "169",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Gengar & Mimikyu-GX",
+   "set": "TEU",
+   "number": "53",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Marshadow",
+   "set": "UNB",
+   "number": "81",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Klefki",
+   "set": "SVI",
+   "number": "96",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Ditto",
+   "set": "LOT",
+   "number": "154",
+   "pool_index": 403
+  },
+  {
+   "count": 3,
+   "name": "Professor's Research",
+   "set": "JTG",
+   "number": "155",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Carmine",
+   "set": "TWM",
+   "number": "145",
+   "pool_index": 2051
+  },
+  {
+   "count": 4,
+   "name": "Battle VIP Pass",
+   "set": "FST",
+   "number": "225",
+   "pool_index": null
+  },
+  {
+   "count": 4,
+   "name": "Battle Compressor",
+   "set": "PHF",
+   "number": "92",
+   "pool_index": null
+  },
+  {
+   "count": 4,
+   "name": "Rescue Carrier",
+   "set": "EVS",
+   "number": "154",
+   "pool_index": null
+  },
+  {
+   "count": 3,
+   "name": "Rescue Stretcher",
+   "set": "GRI",
+   "number": "130",
+   "pool_index": null
+  },
+  {
+   "count": 3,
+   "name": "Escape Rope",
+   "set": "BST",
+   "number": "125",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "Trainers' Mail",
+   "set": "ROS",
+   "number": "92",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Redeemable Ticket",
+   "set": "JTG",
+   "number": "156",
+   "pool_index": 2207
+  },
+  {
+   "count": 1,
+   "name": "Secret Box",
+   "set": "TWM",
+   "number": "163",
+   "pool_index": 2222
+  },
+  {
+   "count": 1,
+   "name": "Hisuian Heavy Ball",
+   "set": "ASR",
+   "number": "146",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "U-Turn Board",
+   "set": "UNM",
+   "number": "211",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Telescopic Sight",
+   "set": "VIV",
+   "number": "160",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "PokéStop",
+   "set": "PGO",
+   "number": "68",
+   "pool_index": null
+  },
+  {
+   "count": 4,
+   "name": "Reversal Energy",
+   "set": "PAL",
+   "number": "192",
+   "pool_index": null
+  },
+  {
+   "count": 4,
+   "name": "Counter Energy",
+   "set": "CIN",
+   "number": "100",
+   "pool_index": null
+  },
+  {
+   "count": 4,
+   "name": "Unit Energy LPM",
+   "set": "UPR",
+   "number": "138",
+   "pool_index": null
+  }
+ ]
+}

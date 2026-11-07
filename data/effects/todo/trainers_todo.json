@@ -1,0 +1,375 @@
+[
+ {
+  "name": "Eri",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Supporter"
+  ],
+  "decks_playing": 34,
+  "text": "Your opponent reveals their hand, and you discard up to 2 Item cards you find there. You may play only 1 Supporter card during your turn."
+ },
+ {
+  "name": "Binding Mochi",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Pokémon Tool"
+  ],
+  "decks_playing": 31,
+  "text": "Attacks used by the Poisoned Pokémon this card is attached to do 40 more damage to your opponent's Active Pokémon (before applying Weakness and Resistance). You may attach any number of Pokémon Tools to your Pokémon during your turn. You may attach only 1 Pokémon Tool to each Pokémon, and it stays attached."
+ },
+ {
+  "name": "Academy at Night",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Stadium"
+  ],
+  "decks_playing": 30,
+  "text": "Once during each player's turn, that player may put a card from their hand on top of their deck. You may play only 1 Stadium card during your turn. Put it next to the Active Spot, and discard it if another Stadium comes into play. A Stadium with the same name can't be played."
+ },
+ {
+  "name": "Tool Scrapper",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Item"
+  ],
+  "decks_playing": 30,
+  "text": "Choose up to 2 Pokémon Tools attached to Pokémon (yours or your opponent's) and discard them. You may play any number of Item cards during your turn."
+ },
+ {
+  "name": "Gwynn",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Supporter"
+  ],
+  "decks_playing": 28,
+  "text": "Discard up to 2 Pokémon that don't have a Rule Box from your hand, and draw 3 cards for each card you discarded in this way. (Pokémon ex, Pokémon V_atk, etc. have Rule Boxes.)"
+ },
+ {
+  "name": "Lillie's Pearl",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Pokémon Tool"
+  ],
+  "decks_playing": 28,
+  "text": "If the Lillie's Pokémon this card is attached to is Knocked Out by damage from an attack from your opponent's Pokémon, that player takes 1 fewer Prize card. You may attach any number of Pokémon Tools to your Pokémon during your turn. You may attach only 1 Pokémon Tool to each Pokémon, and it stays attached."
+ },
+ {
+  "name": "Wally's Compassion",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Supporter"
+  ],
+  "decks_playing": 24,
+  "text": "Heal all damage from 1 of your Mega Evolution Pokémon ex. If you healed any damage in this way, put all Energy attached to that Pokémon into your hand. You may play only 1 Supporter card during your turn."
+ },
+ {
+  "name": "Prism Tower",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Stadium"
+  ],
+  "decks_playing": 17,
+  "text": "Once during each player's turn, that player may discard 2 cards from their hand in order to draw a card."
+ },
+ {
+  "name": "Lumiose City",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Stadium"
+  ],
+  "decks_playing": 15,
+  "text": "Once during each player's turn, that player may search their deck for a Basic Pokémon and put it onto their Bench. Then, that player shuffles their deck. If a player searches their deck in this way, their turn ends. You may play only 1 Stadium card during your turn. Put it next to the Active Spot, and discard it if another Stadium comes into play. A Stadium with the same name can’t be played."
+ },
+ {
+  "name": "Nighttime Mine",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Stadium"
+  ],
+  "decks_playing": 15,
+  "text": "Attacks used by each Tera Pokémon in play (both yours and your opponent's) cost Colorless more. You may play only 1 Stadium card during your turn. Put it next to the Active Spot, and discard it if another Stadium comes into play. A Stadium with the same name can’t be played."
+ },
+ {
+  "name": "Strange Timepiece",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Item"
+  ],
+  "decks_playing": 10,
+  "text": "Devolve 1 of your evolved Psychic Pokémon by putting any number of Evolution cards on it into your hand. (That Pokémon can't evolve this turn.) You may play any number of Item cards during your turn."
+ },
+ {
+  "name": "Bianca's Devotion",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Supporter"
+  ],
+  "decks_playing": 10,
+  "text": "Heal all damage from 1 of your Pokémon that has 30 HP or less remaining. You may play only 1 Supporter card during your turn."
+ },
+ {
+  "name": "Transformation Tome",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Item"
+  ],
+  "decks_playing": 8,
+  "text": "You must play 2 Transformation Tome cards at once. (This effect works one time for 2 cards.)\n \nChoose a Basic Pokémon in your discard pile and switch it with 1 of your Basic Pokémon in play. Any attached cards, damage counters, Special Conditions, turns in play, and any other effects remain on the new Pokémon."
+ },
+ {
+  "name": "Morty's Conviction",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Supporter"
+  ],
+  "decks_playing": 7,
+  "text": "You can use this card only if you discard another card from your hand.  Draw a card for each of your opponent's Benched Pokémon. You may play only 1 Supporter card during your turn."
+ },
+ {
+  "name": "Acerola's Mischief",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Supporter"
+  ],
+  "decks_playing": 6,
+  "text": "You can use this card only if your opponent has 2 or fewer Prize cards remaining.  Choose 1 of your Pokémon in play. During your opponent's next turn, prevent all damage from and effects of attacks done to that Pokémon by your opponent's Pokémon ex. You may play only 1 Supporter card during your turn."
+ },
+ {
+  "name": "Salvatore",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Supporter"
+  ],
+  "decks_playing": 6,
+  "text": "Search your deck for a card that has no Abilities and evolves from 1 of your Pokémon, and put it onto that Pokémon to evolve it. Then, shuffle your deck. You can use this card on a Pokémon you put down when you were setting up to play or on a Pokémon that was put into play this turn. You may play only 1 Supporter card during your turn."
+ },
+ {
+  "name": "Grand Tree",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Stadium",
+   "ACE SPEC"
+  ],
+  "decks_playing": 5,
+  "text": "You can't have more than 1 ACE SPEC card in your deck. Once during each player's turn, that player may search their deck for a Stage 1 Pokémon that evolves from 1 of their Basic Pokémon and put it onto that Pokémon to evolve it. If that Pokémon was evolved in this way, that player may search their deck for a Stage 2 Pokémon that evolves from that Pokémon and put it onto that Pokémon to evolve it. Then, that player shuffles their deck. (Players can't evolve a Basic Pokémon during their first turn or a Basic Pokémon that was put into play this turn.) You may play only 1 Stadium card during your turn. Put it next to the Active Spot, and discard it if another Stadium comes into play. A Stadium with the same name can't be played."
+ },
+ {
+  "name": "Powerglass",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Pokémon Tool"
+  ],
+  "decks_playing": 5,
+  "text": "At the end of your turn (after your attack), if the Pokémon this card is attached to is in the Active Spot, you may attach a Basic Energy card from your discard pile to it. You may attach any number of Pokémon Tools to your Pokémon during your turn. You may attach only 1 Pokémon Tool to each Pokémon, and it stays attached."
+ },
+ {
+  "name": "Lisia's Appeal",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Supporter"
+  ],
+  "decks_playing": 4,
+  "text": "Switch in 1 of your opponent's Benched Basic Pokémon to the Active Spot. If you do, the new Active Pokémon is now Confused. You may play only 1 Supporter card during your turn."
+ },
+ {
+  "name": "Hand Trimmer",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Item"
+  ],
+  "decks_playing": 4,
+  "text": "Each player discards cards from their hand until they have 5 cards in their hand. Your opponent discards first. (If a player has 5 or fewer cards in their hand, they do not discard.) You may play any number of Item cards during your turn."
+ },
+ {
+  "name": "Lucian",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Supporter"
+  ],
+  "decks_playing": 4,
+  "text": "Each player shuffles their hand and puts it on the bottom of their deck. If either player put any cards on the bottom of their deck in this way, each player flips a coin. If heads, that player draws 6 cards. If tails, they draw 3 cards. You may play only 1 Supporter card during your turn."
+ },
+ {
+  "name": "Sparkling Crystal",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Pokémon Tool",
+   "ACE SPEC"
+  ],
+  "decks_playing": 4,
+  "text": "You can't have more than 1 ACE SPEC card in your deck. When the Tera Pokémon this card is attached to uses an attack, that attack costs 1 Energy less. (The Energy can be of any type.) You may attach any number of Pokémon Tools to your Pokémon during your turn. You may attach only 1 Pokémon Tool to each Pokémon, and it stays attached."
+ },
+ {
+  "name": "Community Center",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Stadium"
+  ],
+  "decks_playing": 3,
+  "text": "Once during each player's turn, if they played a Supporter card from their hand this turn, they may heal 10 damage from each of their Pokémon. You may play only 1 Stadium card during your turn. Put it next to the Active Spot, and discard it if another Stadium comes into play. A Stadium with the same name can't be played. You may play only 1 Stadium card during your turn. Put it into the Active Spot, and discard it if another Stadium comes into play. A Stadium with the same name can't be played."
+ },
+ {
+  "name": "Ruffian",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Supporter"
+  ],
+  "decks_playing": 3,
+  "text": "Discard a Pokémon Tool and a Special Energy from 1 of your opponent's Pokémon. You may play only 1 Supporter card during your turn."
+ },
+ {
+  "name": "Counter Gain",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Pokémon Tool"
+  ],
+  "decks_playing": 3,
+  "text": "If you have more Prize cards remaining than your opponent, attacks used by the Pokémon this card is attached to cost Colorless less. You may attach any number of Pokémon Tools to your Pokémon during your turn. You may attach only 1 Pokémon Tool to each Pokémon, and it stays attached. Attach a Pokémon Tool to 1 of your Pokémon that doesn't already have a Pokémon Tool attached."
+ },
+ {
+  "name": "Scoop Up Cyclone",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Item",
+   "ACE SPEC"
+  ],
+  "decks_playing": 3,
+  "text": "You can't have more than 1 ACE SPEC card in your deck. Put 1 of your Pokémon and all attached cards into your hand. You may play any number of Item cards during your turn. ACE SPEC: You can't have more than 1 ACE SPEC card in your deck."
+ },
+ {
+  "name": "N's Plan",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Supporter"
+  ],
+  "decks_playing": 3,
+  "text": "Move up to 2 Energy from your Benched Pokémon to your Active Pokémon. You may play only 1 Supporter card during your turn."
+ },
+ {
+  "name": "Survival Brace",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Pokémon Tool",
+   "ACE SPEC"
+  ],
+  "decks_playing": 3,
+  "text": "You can't have more than 1 ACE SPEC card in your deck. If the Pokémon this card is attached to has full HP and would be Knocked Out by damage from an attack from your opponent's Pokémon, it is not Knocked Out, and its remaining HP becomes 10. Then, discard this card. You may attach any number of Pokémon Tools to your Pokémon during your turn. You may attach only 1 Pokémon Tool to each Pokémon, and it stays attached. Attach a Pokémon Tool to 1 of your Pokémon that doesn't already have a Pokémon Tool attached. ACE SPEC: You can't have more than 1 ACE SPEC card in your deck."
+ },
+ {
+  "name": "Sacred Charm",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Pokémon Tool"
+  ],
+  "decks_playing": 2,
+  "text": "The Pokémon this card is attached to takes 30 less damage from attacks from your opponent's Pokémon that have an Ability (after applying Weakness and Resistance). You may attach any number of Pokémon Tools to your Pokémon during your turn. You may attach only 1 Pokémon Tool to each Pokémon, and it stays attached."
+ },
+ {
+  "name": "Spikemuth Gym",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Stadium"
+  ],
+  "decks_playing": 2,
+  "text": "Once during each player's turn, that player may search their deck for a Marnie's Pokémon, reveal it, and put it into their hand. Then, that player shuffles their deck. You may play only 1 Stadium card during your turn. Put it next to the Active Spot, and discard it if another Stadium comes into play. A Stadium with the same name can't be played."
+ },
+ {
+  "name": "Hop's Choice Band",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Pokémon Tool"
+  ],
+  "decks_playing": 2,
+  "text": "Attacks used by the Hop's Pokémon this card is attached to cost Colorless less and do 30 more damage to your opponent's Active Pokémon (before applying Weakness and Resistance). You may attach any number of Pokémon Tools to your Pokémon during your turn. You may attach only 1 Pokémon Tool to each Pokémon, and it stays attached."
+ },
+ {
+  "name": "Postwick",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Stadium"
+  ],
+  "decks_playing": 2,
+  "text": "Attacks used by Hop's Pokémon (both yours and your opponent's) do 30 more damage to the opponent's Active Pokémon (before applying Weakness and Resistance). You may play only 1 Stadium card during your turn. Put it next to the Active Spot, and discard it if another Stadium comes into play. A Stadium with the same name can't be played."
+ },
+ {
+  "name": "Redeemable Ticket",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Item"
+  ],
+  "decks_playing": 2,
+  "text": "Count your Prize cards, shuffle them, and put them on the bottom of your deck. Then, take that many cards from the top of your deck and put them face down as your Prize cards. You may play any number of Item cards during your turn."
+ },
+ {
+  "name": "Mystery Garden",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Stadium"
+  ],
+  "decks_playing": 1,
+  "text": "Once during each player's turn, that player may discard an Energy card from their hand in order to draw cards until they have as many cards in their hand as they have Psychic Pokémon in play. You may play only 1 Stadium card during your turn. Put it next to the Active Spot, and discard it if another Stadium comes into play. A Stadium with the same name can't be played."
+ },
+ {
+  "name": "Payapa Berry",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Pokémon Tool"
+  ],
+  "decks_playing": 1,
+  "text": "If the Pokémon this card is attached to is damaged by an attack from your opponent's Psychic Pokémon, it takes 60 less damage (after applying Weakness and Resistance), and discard this card. You may attach any number of Pokémon Tools to your Pokémon during your turn. You may attach only 1 Pokémon Tool to each Pokémon, and it stays attached."
+ },
+ {
+  "name": "Iris's Fighting Spirit",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Supporter"
+  ],
+  "decks_playing": 1,
+  "text": "You can use this card only if you discard another card from your hand.  Draw cards until you have 6 cards in your hand. You may play only 1 Supporter card during your turn."
+ },
+ {
+  "name": "Light Ball",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Pokémon Tool"
+  ],
+  "decks_playing": 1,
+  "text": "Attacks used by the Pikachu ex this card is attached to do 50 more damage to your opponent's Active Pokémon ex (before applying Weakness and Resistance). You may attach any number of Pokémon Tools to your Pokémon during your turn. You may attach only 1 Pokémon Tool to each Pokémon, and it stays attached."
+ },
+ {
+  "name": "Team Rocket's Venture Bomb",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Item"
+  ],
+  "decks_playing": 1,
+  "text": "Flip a coin. If heads, put 2 damage counters on 1 of your opponent's Pokémon. If tails, put 2 damage counters on your Active Pokémon. You may play any number of Item cards during your turn."
+ },
+ {
+  "name": "Iron Defender",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Item"
+  ],
+  "decks_playing": 1,
+  "text": "During your opponent's next turn, all of your Metal Pokémon take 30 less damage from attacks from your opponent's Pokémon (after applying Weakness and Resistance). (This includes new Pokémon that come into play.) You may play any number of Item cards during your turn."
+ },
+ {
+  "name": "Surfing Beach",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Stadium"
+  ],
+  "decks_playing": 1,
+  "text": "Once during each player's turn, that player may switch their Active Water Pokémon with 1 of their Benched Water Pokémon. You may play only 1 Stadium card during your turn. Put it next to the Active Spot, and discard it if another Stadium comes into play. A Stadium with the same name can't be played."
+ },
+ {
+  "name": "Gravity Gemstone",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Pokémon Tool"
+  ],
+  "decks_playing": 1,
+  "text": "As long as the Pokémon this card is attached to is in the Active Spot, the Retreat Cost of both Active Pokémon is Colorless more. You may attach any number of Pokémon Tools to your Pokémon during your turn. You may attach only 1 Pokémon Tool to each Pokémon, and it stays attached."
+ }
+]

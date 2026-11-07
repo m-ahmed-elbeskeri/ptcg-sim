@@ -1,0 +1,119 @@
+{
+ "placing": 27,
+ "archetype": "Raging Bolt Ogerpon",
+ "list_id": "27429",
+ "cards": [
+  {
+   "count": 4,
+   "name": "Raging Bolt ex",
+   "set": "TEF",
+   "number": "123",
+   "pool_index": 1422
+  },
+  {
+   "count": 4,
+   "name": "Teal Mask Ogerpon ex",
+   "set": "TWM",
+   "number": "25",
+   "pool_index": 1727
+  },
+  {
+   "count": 1,
+   "name": "Fezandipiti ex",
+   "set": "ASC",
+   "number": "142",
+   "pool_index": 547
+  },
+  {
+   "count": 1,
+   "name": "Koraidon",
+   "set": "SSP",
+   "number": "116",
+   "pool_index": 870
+  },
+  {
+   "count": 4,
+   "name": "Crispin",
+   "set": "SCR",
+   "number": "133",
+   "pool_index": 2065
+  },
+  {
+   "count": 4,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 4,
+   "name": "Bug Catching Set",
+   "set": "TWM",
+   "number": "143",
+   "pool_index": 2047
+  },
+  {
+   "count": 4,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 4,
+   "name": "Pokémon Catcher",
+   "set": "POR",
+   "number": "82",
+   "pool_index": 2194
+  },
+  {
+   "count": 3,
+   "name": "Pokégear 3.0",
+   "set": "SVI",
+   "number": "186",
+   "pool_index": 2192
+  },
+  {
+   "count": 2,
+   "name": "Tera Orb",
+   "set": "SSP",
+   "number": "189",
+   "pool_index": 2250
+  },
+  {
+   "count": 2,
+   "name": "Energy Retrieval",
+   "set": "SVI",
+   "number": "171",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Unfair Stamp",
+   "set": "TWM",
+   "number": "165",
+   "pool_index": 2259
+  },
+  {
+   "count": 12,
+   "name": "Grass Energy",
+   "set": "MEE",
+   "number": "9",
+   "pool_index": 19
+  },
+  {
+   "count": 5,
+   "name": "Lightning Energy",
+   "set": "MEE",
+   "number": "12",
+   "pool_index": 25
+  },
+  {
+   "count": 5,
+   "name": "Fighting Energy",
+   "set": "MEE",
+   "number": "14",
+   "pool_index": 17
+  }
+ ]
+}

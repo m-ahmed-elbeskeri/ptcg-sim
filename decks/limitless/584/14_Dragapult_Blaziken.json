@@ -1,0 +1,182 @@
+{
+ "placing": 14,
+ "archetype": "Dragapult Blaziken",
+ "list_id": "31089",
+ "cards": [
+  {
+   "count": 4,
+   "name": "Dreepy",
+   "set": "TWM",
+   "number": "128",
+   "pool_index": 419
+  },
+  {
+   "count": 4,
+   "name": "Drakloak",
+   "set": "TWM",
+   "number": "129",
+   "pool_index": 412
+  },
+  {
+   "count": 2,
+   "name": "Dragapult ex",
+   "set": "TWM",
+   "number": "130",
+   "pool_index": 410
+  },
+  {
+   "count": 2,
+   "name": "Torchic",
+   "set": "DRI",
+   "number": "40",
+   "pool_index": 1813
+  },
+  {
+   "count": 1,
+   "name": "Combusken",
+   "set": "DRI",
+   "number": "41",
+   "pool_index": 298
+  },
+  {
+   "count": 2,
+   "name": "Blaziken ex",
+   "set": "JTG",
+   "number": "24",
+   "pool_index": 160
+  },
+  {
+   "count": 2,
+   "name": "Munkidori",
+   "set": "TWM",
+   "number": "95",
+   "pool_index": 1198
+  },
+  {
+   "count": 1,
+   "name": "Budew",
+   "set": "ASC",
+   "number": "16",
+   "pool_index": 197
+  },
+  {
+   "count": 1,
+   "name": "Chi-Yu",
+   "set": "TWM",
+   "number": "39",
+   "pool_index": 266
+  },
+  {
+   "count": 1,
+   "name": "Fezandipiti ex",
+   "set": "ASC",
+   "number": "142",
+   "pool_index": 547
+  },
+  {
+   "count": 1,
+   "name": "Meowth ex",
+   "set": "POR",
+   "number": "62",
+   "pool_index": 1125
+  },
+  {
+   "count": 4,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 3,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 2,
+   "name": "Crispin",
+   "set": "SCR",
+   "number": "133",
+   "pool_index": 2065
+  },
+  {
+   "count": 2,
+   "name": "Judge",
+   "set": "POR",
+   "number": "76",
+   "pool_index": 2138
+  },
+  {
+   "count": 4,
+   "name": "Buddy-Buddy Poffin",
+   "set": "TEF",
+   "number": "144",
+   "pool_index": 2046
+  },
+  {
+   "count": 4,
+   "name": "Poké Pad",
+   "set": "POR",
+   "number": "81",
+   "pool_index": 2190
+  },
+  {
+   "count": 4,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 3,
+   "name": "Rare Candy",
+   "set": "MEG",
+   "number": "125",
+   "pool_index": 2205
+  },
+  {
+   "count": 2,
+   "name": "Night Stretcher",
+   "set": "ASC",
+   "number": "196",
+   "pool_index": 2177
+  },
+  {
+   "count": 1,
+   "name": "Unfair Stamp",
+   "set": "TWM",
+   "number": "165",
+   "pool_index": 2259
+  },
+  {
+   "count": 2,
+   "name": "Team Rocket's Watchtower",
+   "set": "DRI",
+   "number": "180",
+   "pool_index": 2248
+  },
+  {
+   "count": 3,
+   "name": "Fire Energy",
+   "set": "MEE",
+   "number": "10",
+   "pool_index": 18
+  },
+  {
+   "count": 3,
+   "name": "Psychic Energy",
+   "set": "MEE",
+   "number": "13",
+   "pool_index": 34
+  },
+  {
+   "count": 2,
+   "name": "Darkness Energy",
+   "set": "MEE",
+   "number": "15",
+   "pool_index": 14
+  }
+ ]
+}

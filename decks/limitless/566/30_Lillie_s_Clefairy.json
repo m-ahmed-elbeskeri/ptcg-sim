@@ -1,0 +1,231 @@
+{
+ "placing": 30,
+ "archetype": "Lillie's Clefairy",
+ "list_id": "27418",
+ "cards": [
+  {
+   "count": 3,
+   "name": "Lillie's Clefairy ex",
+   "set": "JTG",
+   "number": "56",
+   "pool_index": 927
+  },
+  {
+   "count": 3,
+   "name": "Unown",
+   "set": "AOR",
+   "number": "30",
+   "pool_index": 1870
+  },
+  {
+   "count": 1,
+   "name": "Latias ex",
+   "set": "SSP",
+   "number": "76",
+   "pool_index": 912
+  },
+  {
+   "count": 1,
+   "name": "Tapu Lele-GX",
+   "set": "GRI",
+   "number": "60",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Dedenne-GX",
+   "set": "UNB",
+   "number": "57",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Squawkabilly ex",
+   "set": "PAL",
+   "number": "169",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Crobat V",
+   "set": "DAA",
+   "number": "104",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Fezandipiti ex",
+   "set": "ASC",
+   "number": "142",
+   "pool_index": 547
+  },
+  {
+   "count": 1,
+   "name": "Empoleon V",
+   "set": "BST",
+   "number": "40",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Mimikyu",
+   "set": "GRI",
+   "number": "58",
+   "pool_index": 1152
+  },
+  {
+   "count": 1,
+   "name": "Dialga-GX",
+   "set": "UPR",
+   "number": "100",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Minior",
+   "set": "PAR",
+   "number": "99",
+   "pool_index": 1158
+  },
+  {
+   "count": 3,
+   "name": "Guzma",
+   "set": "BUS",
+   "number": "115",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Marnie",
+   "set": "SSH",
+   "number": "169",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Raihan",
+   "set": "EVS",
+   "number": "152",
+   "pool_index": null
+  },
+  {
+   "count": 4,
+   "name": "Wondrous Patch",
+   "set": "PFL",
+   "number": "94",
+   "pool_index": 2263
+  },
+  {
+   "count": 4,
+   "name": "Quick Ball",
+   "set": "FST",
+   "number": "237",
+   "pool_index": null
+  },
+  {
+   "count": 3,
+   "name": "Field Blower",
+   "set": "GRI",
+   "number": "125",
+   "pool_index": null
+  },
+  {
+   "count": 3,
+   "name": "Rescue Carrier",
+   "set": "EVS",
+   "number": "154",
+   "pool_index": null
+  },
+  {
+   "count": 3,
+   "name": "Battle VIP Pass",
+   "set": "FST",
+   "number": "225",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "Trainers' Mail",
+   "set": "ROS",
+   "number": "92",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "VS Seeker",
+   "set": "PHF",
+   "number": "109",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "Battle Compressor",
+   "set": "PHF",
+   "number": "92",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Rescue Stretcher",
+   "set": "GRI",
+   "number": "130",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 1,
+   "name": "Hisuian Heavy Ball",
+   "set": "ASR",
+   "number": "146",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Secret Box",
+   "set": "TWM",
+   "number": "163",
+   "pool_index": 2222
+  },
+  {
+   "count": 1,
+   "name": "Forest Seal Stone",
+   "set": "SIT",
+   "number": "156",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Float Stone",
+   "set": "BKT",
+   "number": "137",
+   "pool_index": null
+  },
+  {
+   "count": 3,
+   "name": "Sky Field",
+   "set": "ROS",
+   "number": "89",
+   "pool_index": null
+  },
+  {
+   "count": 5,
+   "name": "Psychic Energy",
+   "set": "MEE",
+   "number": "13",
+   "pool_index": 34
+  },
+  {
+   "count": 2,
+   "name": "Telepathic Psychic Energy",
+   "set": "POR",
+   "number": "88",
+   "pool_index": 39
+  }
+ ]
+}

@@ -1,0 +1,5540 @@
+[
+ {
+  "id": "dlr-1",
+  "name": "Heracross",
+  "number": "1",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Grass"
+  ],
+  "hp": "130",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Spike Draw",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "20",
+    "text": "Draw 2 cards."
+   },
+   {
+    "name": "High Horsepower",
+    "cost": [
+     "Grass",
+     "Grass",
+     "Colorless"
+    ],
+    "damage": "130",
+    "text": "This Pokémon also does 30 damage to itself."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Fire",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless",
+   "Colorless",
+   "Colorless"
+  ],
+  "subtypes": [
+   "Basic"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-2",
+  "name": "Surskit",
+  "number": "2",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Grass"
+  ],
+  "hp": "50",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Multiply",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Search your deck for up to 2 Surskit and put them onto your Bench. Then, shuffle your deck."
+   },
+   {
+    "name": "Bug Bite",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "10",
+    "text": ""
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Fire",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless"
+  ],
+  "subtypes": [
+   "Basic"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-3",
+  "name": "Masquerain",
+  "number": "3",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "evolvesFrom": "Surskit",
+  "types": [
+   "Grass"
+  ],
+  "hp": "110",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Frightening Pattern",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "30",
+    "text": "During your opponent's next turn, the Defending Pokémon can't use attacks."
+   },
+   {
+    "name": "Bug Out",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "50×",
+    "text": "Reveal the bottom 7 cards of your deck, and this attack does 50 damage for each Pokémon you find there that has the Bug Out attack. Then, shuffle any revealed Pokémon back into your deck. Discard the other cards."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Fire",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless"
+  ],
+  "subtypes": [
+   "Stage 1"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-4",
+  "name": "Cacnea",
+  "number": "4",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Grass"
+  ],
+  "hp": "70",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Knock Away",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "10+",
+    "text": "Flip a coin. If heads, this attack does 10 more damage."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Fire",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless",
+   "Colorless"
+  ],
+  "subtypes": [
+   "Basic"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-5",
+  "name": "Cacturne",
+  "number": "5",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "evolvesFrom": "Cacnea",
+  "types": [
+   "Grass"
+  ],
+  "hp": "130",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Linear Attack",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "This attack does 30 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+   },
+   {
+    "name": "Punishing Needles",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "10+",
+    "text": "This attack does 50 more damage for each of your opponent's Pokémon in play that has an Ability."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Fire",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless",
+   "Colorless"
+  ],
+  "subtypes": [
+   "Stage 1"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-6",
+  "name": "Combee",
+  "number": "6",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Grass"
+  ],
+  "hp": "50",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Fade Out",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "10",
+    "text": "Put this Pokémon and all attached cards into your hand."
+   },
+   {
+    "name": "Bug Out",
+    "cost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "50×",
+    "text": "Reveal the bottom 7 cards of your deck, and this attack does 50 damage for each Pokémon you find there that has the Bug Out attack. Then, shuffle any revealed Pokémon back into your deck. Discard the other cards."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Fire",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless"
+  ],
+  "subtypes": [
+   "Basic"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-7",
+  "name": "Vespiquen",
+  "number": "7",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "evolvesFrom": "Combee",
+  "types": [
+   "Grass"
+  ],
+  "hp": "120",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Pierce",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "40",
+    "text": ""
+   },
+   {
+    "name": "Clean Hit",
+    "cost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "80+",
+    "text": "If your opponent's Active Pokémon is an Evolution Pokémon, this attack does 80 more damage."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Fire",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless"
+  ],
+  "subtypes": [
+   "Stage 1"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-8",
+  "name": "Shaymin",
+  "number": "8",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Grass"
+  ],
+  "hp": "80",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Overrun",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "20",
+    "text": "This attack also does 20 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Fire",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless"
+  ],
+  "subtypes": [
+   "Basic"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-9",
+  "name": "Virizion",
+  "number": "9",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Grass"
+  ],
+  "hp": "120",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Double Draw",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Draw 2 cards."
+   },
+   {
+    "name": "Solar Beam",
+    "cost": [
+     "Grass",
+     "Grass",
+     "Colorless"
+    ],
+    "damage": "110",
+    "text": ""
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Fire",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless"
+  ],
+  "subtypes": [
+   "Basic"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-10",
+  "name": "Wimpod",
+  "number": "10",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Grass"
+  ],
+  "hp": "70",
+  "abilities": [
+   {
+    "name": "Punk Out",
+    "text": "If your opponent has any Pokémon ex in play, this Pokémon has no Retreat Cost.",
+    "type": "Ability"
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Ram",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "10",
+    "text": ""
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Fire",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless",
+   "Colorless",
+   "Colorless"
+  ],
+  "subtypes": [
+   "Basic"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-11",
+  "name": "Mega Golisopod ex",
+  "number": "11",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "evolvesFrom": "Wimpod",
+  "types": [
+   "Grass"
+  ],
+  "hp": "340",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Finishing Blow",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "60+",
+    "text": "If your opponent's Active Pokémon already has any damage counters on it, this attack does 160 more damage."
+   },
+   {
+    "name": "Quadruple Hold",
+    "cost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "160",
+    "text": "During your opponent's next turn, the Defending Pokémon can't retreat."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Fire",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless",
+   "Colorless",
+   "Colorless"
+  ],
+  "subtypes": [
+   "Stage 1",
+   "ex",
+   "MEGA"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-12",
+  "name": "Sprigatito",
+  "number": "12",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Grass"
+  ],
+  "hp": "70",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Play Rough",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "10+",
+    "text": "Flip a coin. If heads, this attack does 20 more damage."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Fire",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless"
+  ],
+  "subtypes": [
+   "Basic"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-13",
+  "name": "Floragato",
+  "number": "13",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "evolvesFrom": "Sprigatito",
+  "types": [
+   "Grass"
+  ],
+  "hp": "90",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Slash",
+    "cost": [
+     "Grass",
+     "Grass"
+    ],
+    "damage": "60",
+    "text": ""
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Fire",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless"
+  ],
+  "subtypes": [
+   "Stage 1"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-14",
+  "name": "Meowscarada ex",
+  "number": "14",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "evolvesFrom": "Sprigatito",
+  "types": [
+   "Grass"
+  ],
+  "hp": "320",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Magical Bullet",
+    "cost": [
+     "Grass",
+     "Grass"
+    ],
+    "damage": "120",
+    "text": "This attack also does 120 damage to 1 of your opponent's Benched Pokémon that has any damage counters on it. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Fire",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless",
+   "Colorless"
+  ],
+  "subtypes": [
+   "Stage 2",
+   "ex"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-15",
+  "name": "Smoliv",
+  "number": "15",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Grass"
+  ],
+  "hp": "60",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Spray Fluid",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "20",
+    "text": ""
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Fire",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless"
+  ],
+  "subtypes": [
+   "Basic"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-16",
+  "name": "Dolliv",
+  "number": "16",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "evolvesFrom": "Smoliv",
+  "types": [
+   "Grass"
+  ],
+  "hp": "90",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Leaf Step",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "40",
+    "text": ""
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Fire",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless"
+  ],
+  "subtypes": [
+   "Stage 1"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-17",
+  "name": "Arboliva",
+  "number": "17",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "evolvesFrom": "Smoliv",
+  "types": [
+   "Grass"
+  ],
+  "hp": "150",
+  "abilities": [
+   {
+    "name": "Slippery Oil",
+    "text": "Once during your turn, you may use this Ability. Switch out your opponent's Active Pokémon to the Bench. (Your opponent chooses the new Active Pokémon.)",
+    "type": "Ability"
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Mega Drain",
+    "cost": [
+     "Grass",
+     "Colorless"
+    ],
+    "damage": "100",
+    "text": "Heal 30 damage from this Pokémon."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Fire",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless",
+   "Colorless"
+  ],
+  "subtypes": [
+   "Stage 2"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-18",
+  "name": "Growlithe",
+  "number": "18",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Fire"
+  ],
+  "hp": "80",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Roar",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Switch out your opponent's Active Pokémon to the Bench. (Your opponent chooses the new Active Pokémon.)"
+   },
+   {
+    "name": "Rear Kick",
+    "cost": [
+     "Fire",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "50",
+    "text": ""
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Water",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless",
+   "Colorless"
+  ],
+  "subtypes": [
+   "Basic"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-19",
+  "name": "Arcanine",
+  "number": "19",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "evolvesFrom": "Growlithe",
+  "types": [
+   "Fire"
+  ],
+  "hp": "150",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Fervent Fang",
+    "cost": [
+     "Fire",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "90+",
+    "text": "If your opponent has 4 or fewer Prize cards remaining, this attack does 90 more damage."
+   },
+   {
+    "name": "Heat Tackle",
+    "cost": [
+     "Fire",
+     "Fire",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "200",
+    "text": "This Pokémon also does 50 damage to itself."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Water",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless",
+   "Colorless",
+   "Colorless",
+   "Colorless"
+  ],
+  "subtypes": [
+   "Stage 1"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-20",
+  "name": "Magmar",
+  "number": "20",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Fire"
+  ],
+  "hp": "90",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Gather Strength",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Search your deck for up to 2 Basic Energy cards, reveal them, and put them into your hand. Then, shuffle your deck."
+   },
+   {
+    "name": "Combustion",
+    "cost": [
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "30",
+    "text": ""
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Water",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless",
+   "Colorless"
+  ],
+  "subtypes": [
+   "Basic"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-21",
+  "name": "Magmortar",
+  "number": "21",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "evolvesFrom": "Magmar",
+  "types": [
+   "Fire"
+  ],
+  "hp": "140",
+  "abilities": [
+   {
+    "name": "Buddy Boost",
+    "text": "Once during your turn, you may use this Ability. Attach a Basic Fire Energy card, a Basic Lightning Energy card, or 1 of each from your hand to your Electivire and Magmortar in any way you like.",
+    "type": "Ability"
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Heat Crash",
+    "cost": [
+     "Fire",
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "80",
+    "text": ""
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Water",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless",
+   "Colorless",
+   "Colorless"
+  ],
+  "subtypes": [
+   "Stage 1"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-22",
+  "name": "Torkoal",
+  "number": "22",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Fire"
+  ],
+  "hp": "130",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Searing Flame",
+    "cost": [
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "30",
+    "text": "Your opponent's Active Pokémon is now Burned."
+   },
+   {
+    "name": "Combustion Blast",
+    "cost": [
+     "Fire",
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "120",
+    "text": "During your next turn, this Pokémon can't use Combustion Blast."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Water",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless",
+   "Colorless",
+   "Colorless"
+  ],
+  "subtypes": [
+   "Basic"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-23",
+  "name": "Heat Rotom ex",
+  "number": "23",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Fire"
+  ],
+  "hp": "190",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Rewarm",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "30×",
+    "text": "This attack does 30 damage for each Basic Fire Energy card in your discard pile. Then, shuffle those cards into your deck."
+   },
+   {
+    "name": "Strong Flare",
+    "cost": [
+     "Fire",
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "170",
+    "text": "Discard 2 Energy from this Pokémon."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Water",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless"
+  ],
+  "subtypes": [
+   "Basic",
+   "ex"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-24",
+  "name": "Heatmor",
+  "number": "24",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Fire"
+  ],
+  "hp": "110",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Destructive Flame",
+    "cost": [
+     "Fire"
+    ],
+    "damage": "30",
+    "text": "Flip a coin. If heads, discard an Energy from your opponent's Active Pokémon."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Water",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless"
+  ],
+  "subtypes": [
+   "Basic"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-25",
+  "name": "Mantine",
+  "number": "25",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Water"
+  ],
+  "hp": "110",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Make Waves",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Each player shuffles their hand into their deck and draws 4 cards."
+   },
+   {
+    "name": "Bubble Drain",
+    "cost": [
+     "Water",
+     "Colorless"
+    ],
+    "damage": "30",
+    "text": "Heal 30 damage from this Pokémon."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Lightning",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless"
+  ],
+  "subtypes": [
+   "Basic"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-26",
+  "name": "Kyogre",
+  "number": "26",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Water"
+  ],
+  "hp": "150",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Waterfall",
+    "cost": [
+     "Water",
+     "Colorless"
+    ],
+    "damage": "40",
+    "text": ""
+   },
+   {
+    "name": "Brutal Whirlpool",
+    "cost": [
+     "Water",
+     "Water",
+     "Colorless"
+    ],
+    "damage": "100",
+    "text": "If a Stadium that has \"Legendary\" in its name is in play, this attack also does 50 damage to each of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Lightning",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless",
+   "Colorless",
+   "Colorless"
+  ],
+  "subtypes": [
+   "Basic"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-27",
+  "name": "Frillish",
+  "number": "27",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Water"
+  ],
+  "hp": "80",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Hook",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "10",
+    "text": ""
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Lightning",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless",
+   "Colorless"
+  ],
+  "subtypes": [
+   "Basic"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-28",
+  "name": "Jellicent",
+  "number": "28",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "evolvesFrom": "Frillish",
+  "types": [
+   "Water"
+  ],
+  "hp": "120",
+  "abilities": [
+   {
+    "name": "Deep Sea Draw",
+    "text": "Once during your turn, you may use this Ability. Draw a card. If you do, you may put a card from your hand on the bottom of your deck.",
+    "type": "Ability"
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Gentle Slap",
+    "cost": [
+     "Water",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "100",
+    "text": ""
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Lightning",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless",
+   "Colorless"
+  ],
+  "subtypes": [
+   "Stage 1"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-29",
+  "name": "Wishiwashi ex",
+  "number": "29",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Water"
+  ],
+  "hp": "260",
+  "abilities": [
+   {
+    "name": "Oceanic Gain",
+    "text": "Once during your turn, if this Pokémon is in the Active Spot, you may use this Ability. Heal 50 damage from this Pokémon.",
+    "type": "Ability"
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Hydro Splash",
+    "cost": [
+     "Water",
+     "Water",
+     "Water",
+     "Colorless"
+    ],
+    "damage": "220",
+    "text": ""
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Lightning",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless",
+   "Colorless",
+   "Colorless"
+  ],
+  "subtypes": [
+   "Basic",
+   "ex"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-30",
+  "name": "Electabuzz",
+  "number": "30",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Lightning"
+  ],
+  "hp": "90",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Call for Family",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Search your deck for up to 2 Basic Pokémon and put them onto your Bench. Then, shuffle your deck."
+   },
+   {
+    "name": "Headbutt",
+    "cost": [
+     "Lightning",
+     "Lightning",
+     "Colorless"
+    ],
+    "damage": "60",
+    "text": ""
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Fighting",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless",
+   "Colorless"
+  ],
+  "subtypes": [
+   "Basic"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-31",
+  "name": "Electivire",
+  "number": "31",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "evolvesFrom": "Electabuzz",
+  "types": [
+   "Lightning"
+  ],
+  "hp": "140",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Body Slam",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "30",
+    "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+   },
+   {
+    "name": "Voltaic Hammer",
+    "cost": [
+     "Lightning",
+     "Lightning",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "60×",
+    "text": "Discard any amount of Basic Energy from this Pokémon, and this attack does 60 damage for each card you discarded in this way."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Fighting",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless",
+   "Colorless",
+   "Colorless"
+  ],
+  "subtypes": [
+   "Stage 1"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-32",
+  "name": "Jolteon",
+  "number": "32",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "evolvesFrom": "Eevee",
+  "types": [
+   "Lightning"
+  ],
+  "hp": "110",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Tackle",
+    "cost": [
+     "Lightning"
+    ],
+    "damage": "30",
+    "text": ""
+   },
+   {
+    "name": "Thunderbolt",
+    "cost": [
+     "Lightning",
+     "Lightning",
+     "Lightning"
+    ],
+    "damage": "220",
+    "text": "Discard all Energy from this Pokémon."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Fighting",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [],
+  "subtypes": [
+   "Stage 1"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-33",
+  "name": "Raikou ex",
+  "number": "33",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Lightning"
+  ],
+  "hp": "200",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Thunder-Clad",
+    "cost": [
+     "Lightning"
+    ],
+    "damage": "",
+    "text": "If you go first, you can use this attack during your first turn. Search your deck for an Energy card and attach it to this Pokémon. Then, shuffle your deck."
+   },
+   {
+    "name": "Power Rush",
+    "cost": [
+     "Lightning",
+     "Lightning",
+     "Colorless"
+    ],
+    "damage": "200",
+    "text": "Flip a coin. If tails, during your next turn, this Pokémon can't use attacks."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Fighting",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [],
+  "subtypes": [
+   "Basic",
+   "ex"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-34",
+  "name": "Rotom",
+  "number": "34",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Lightning"
+  ],
+  "hp": "80",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Thunder Shock",
+    "cost": [
+     "Lightning",
+     "Colorless"
+    ],
+    "damage": "50",
+    "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Fighting",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless"
+  ],
+  "subtypes": [
+   "Basic"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-35",
+  "name": "Thundurus",
+  "number": "35",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Lightning"
+  ],
+  "hp": "120",
+  "abilities": [
+   {
+    "name": "Incarnate Solidarity",
+    "text": "If you have Tornadus, Thundurus, Landorus, and Enamorus in play, ignore all Colorless Energy in the costs of attacks used by this Pokémon.",
+    "type": "Ability"
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Thunderous Edge",
+    "cost": [
+     "Lightning",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "90",
+    "text": "This attack's damage isn't affected by any effects on your opponent's Active Pokémon."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Fighting",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless"
+  ],
+  "subtypes": [
+   "Basic"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-36",
+  "name": "Pincurchin",
+  "number": "36",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Lightning"
+  ],
+  "hp": "80",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Energy Crush",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "20×",
+    "text": "This attack does 20 damage for each Energy attached to all of your opponent's Pokémon."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Fighting",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless"
+  ],
+  "subtypes": [
+   "Basic"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-37",
+  "name": "Pawmi",
+  "number": "37",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Lightning"
+  ],
+  "hp": "60",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Quick Attack",
+    "cost": [
+     "Lightning"
+    ],
+    "damage": "10+",
+    "text": "Flip a coin. If heads, this attack does 20 more damage."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Fighting",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless"
+  ],
+  "subtypes": [
+   "Basic"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-38",
+  "name": "Pawmo",
+  "number": "38",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "evolvesFrom": "Pawmi",
+  "types": [
+   "Lightning"
+  ],
+  "hp": "90",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Electro Ball",
+    "cost": [
+     "Lightning"
+    ],
+    "damage": "40",
+    "text": ""
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Fighting",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless"
+  ],
+  "subtypes": [
+   "Stage 1"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-39",
+  "name": "Pawmot",
+  "number": "39",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "evolvesFrom": "Pawmi",
+  "types": [
+   "Lightning"
+  ],
+  "hp": "150",
+  "abilities": [
+   {
+    "name": "Generator's Touch",
+    "text": "Once during your turn, you may use this Ability. Attach a Basic Lightning Energy card from your discard pile to 1 of your Pokémon.",
+    "type": "Ability"
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Electric Punch",
+    "cost": [
+     "Lightning",
+     "Colorless"
+    ],
+    "damage": "100",
+    "text": ""
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Fighting",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless"
+  ],
+  "subtypes": [
+   "Stage 2"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-40",
+  "name": "Wattrel",
+  "number": "40",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Lightning"
+  ],
+  "hp": "60",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Agility",
+    "cost": [
+     "Lightning"
+    ],
+    "damage": "10",
+    "text": "Flip a coin. If heads, during your opponent's next turn, prevent all damage from and effects of attacks done to this Pokémon."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Lightning",
+    "value": "×2"
+   }
+  ],
+  "resistances": [
+   {
+    "type": "Fighting",
+    "value": "-30"
+   }
+  ],
+  "retreatCost": [
+   "Colorless"
+  ],
+  "subtypes": [
+   "Basic"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-41",
+  "name": "Kilowattrel",
+  "number": "41",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "evolvesFrom": "Wattrel",
+  "types": [
+   "Lightning"
+  ],
+  "hp": "120",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Raid",
+    "cost": [
+     "Lightning"
+    ],
+    "damage": "30+",
+    "text": "If this Pokémon evolved from Wattrel during this turn, this attack does 90 more damage."
+   },
+   {
+    "name": "Speed Dive",
+    "cost": [
+     "Lightning",
+     "Colorless"
+    ],
+    "damage": "70",
+    "text": ""
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Lightning",
+    "value": "×2"
+   }
+  ],
+  "resistances": [
+   {
+    "type": "Fighting",
+    "value": "-30"
+   }
+  ],
+  "retreatCost": [
+   "Colorless"
+  ],
+  "subtypes": [
+   "Stage 1"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-42",
+  "name": "Miraidon",
+  "number": "42",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Lightning"
+  ],
+  "hp": "120",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Claw Slash",
+    "cost": [
+     "Lightning",
+     "Colorless"
+    ],
+    "damage": "50",
+    "text": ""
+   },
+   {
+    "name": "Flashing Bolt",
+    "cost": [
+     "Lightning",
+     "Lightning",
+     "Colorless"
+    ],
+    "damage": "120",
+    "text": "During your next turn, this Pokémon can't use Flashing Bolt."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Fighting",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless"
+  ],
+  "subtypes": [
+   "Basic"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-43",
+  "name": "Drowzee",
+  "number": "43",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Psychic"
+  ],
+  "hp": "80",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Pound",
+    "cost": [
+     "Psychic"
+    ],
+    "damage": "20",
+    "text": ""
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Darkness",
+    "value": "×2"
+   }
+  ],
+  "resistances": [
+   {
+    "type": "Fighting",
+    "value": "-30"
+   }
+  ],
+  "retreatCost": [
+   "Colorless",
+   "Colorless"
+  ],
+  "subtypes": [
+   "Basic"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-44",
+  "name": "Hypno",
+  "number": "44",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "evolvesFrom": "Drowzee",
+  "types": [
+   "Psychic"
+  ],
+  "hp": "120",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Mind Ruler",
+    "cost": [
+     "Psychic"
+    ],
+    "damage": "20×",
+    "text": "This attack does 20 damage for each card in your opponent's hand."
+   },
+   {
+    "name": "Hypnoblast",
+    "cost": [
+     "Psychic",
+     "Colorless"
+    ],
+    "damage": "50",
+    "text": "Your opponent's Active Pokémon is now Asleep."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Darkness",
+    "value": "×2"
+   }
+  ],
+  "resistances": [
+   {
+    "type": "Fighting",
+    "value": "-30"
+   }
+  ],
+  "retreatCost": [
+   "Colorless",
+   "Colorless"
+  ],
+  "subtypes": [
+   "Stage 1"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-45",
+  "name": "Giratina",
+  "number": "45",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Psychic"
+  ],
+  "hp": "130",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Chaos Crawler",
+    "cost": [
+     "Psychic",
+     "Psychic",
+     "Colorless"
+    ],
+    "damage": "120",
+    "text": "During your opponent's next turn, prevent all damage from attacks done to this Pokémon. If 1 of your Pokémon used Chaos Crawler during your last turn, this attack can't be used."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Darkness",
+    "value": "×2"
+   }
+  ],
+  "resistances": [
+   {
+    "type": "Fighting",
+    "value": "-30"
+   }
+  ],
+  "retreatCost": [
+   "Colorless",
+   "Colorless",
+   "Colorless"
+  ],
+  "subtypes": [
+   "Basic"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-46",
+  "name": "Golett",
+  "number": "46",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Psychic"
+  ],
+  "hp": "90",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Light Punch",
+    "cost": [
+     "Psychic",
+     "Psychic"
+    ],
+    "damage": "50",
+    "text": ""
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Darkness",
+    "value": "×2"
+   }
+  ],
+  "resistances": [
+   {
+    "type": "Fighting",
+    "value": "-30"
+   }
+  ],
+  "retreatCost": [
+   "Colorless",
+   "Colorless",
+   "Colorless"
+  ],
+  "subtypes": [
+   "Basic"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-47",
+  "name": "Mega Golurk ex",
+  "number": "47",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "evolvesFrom": "Golett",
+  "types": [
+   "Psychic"
+  ],
+  "hp": "350",
+  "abilities": [
+   {
+    "name": "Restricted Activation",
+    "text": "This Pokémon can't use attacks unless you have 10 or more cards in your hand.",
+    "type": "Ability"
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Goliath's Punch",
+    "cost": [
+     "Psychic",
+     "Psychic"
+    ],
+    "damage": "300",
+    "text": "This Pokémon also does 30 damage to itself."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Darkness",
+    "value": "×2"
+   }
+  ],
+  "resistances": [
+   {
+    "type": "Fighting",
+    "value": "-30"
+   }
+  ],
+  "retreatCost": [
+   "Colorless",
+   "Colorless",
+   "Colorless"
+  ],
+  "subtypes": [
+   "Stage 1",
+   "ex",
+   "MEGA"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-48",
+  "name": "Enamorus",
+  "number": "48",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Psychic"
+  ],
+  "hp": "120",
+  "abilities": [
+   {
+    "name": "Incarnate Solidarity",
+    "text": "If you have Tornadus, Thundurus, Landorus, and Enamorus in play, ignore all Colorless Energy in the costs of attacks used by this Pokémon.",
+    "type": "Ability"
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Rising Heart",
+    "cost": [
+     "Psychic",
+     "Psychic",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "100+",
+    "text": "If your opponent's Active Pokémon is a Pokémon ex, this attack does 100 more damage."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Metal",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless"
+  ],
+  "subtypes": [
+   "Basic"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-49",
+  "name": "Sandshrew",
+  "number": "49",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Fighting"
+  ],
+  "hp": "60",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Ascension",
+    "cost": [
+     "Fighting"
+    ],
+    "damage": "",
+    "text": "Search your deck for a card that evolves from this Pokémon and put it onto this Pokémon to evolve it. Then, shuffle your deck."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Grass",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless"
+  ],
+  "subtypes": [
+   "Basic"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-50",
+  "name": "Sandslash",
+  "number": "50",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "evolvesFrom": "Sandshrew",
+  "types": [
+   "Fighting"
+  ],
+  "hp": "110",
+  "abilities": [
+   {
+    "name": "Counterattack Quills",
+    "text": "If this Pokémon is in the Active Spot and is damaged by an attack from your opponent's Pokémon (even if this Pokémon is Knocked Out), place 3 damage counters on the Attacking Pokémon.",
+    "type": "Ability"
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Digging Claw",
+    "cost": [
+     "Fighting"
+    ],
+    "damage": "60",
+    "text": "Discard the top card of your opponent's deck."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Grass",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless"
+  ],
+  "subtypes": [
+   "Stage 1"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-51",
+  "name": "Onix",
+  "number": "51",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Fighting"
+  ],
+  "hp": "120",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Guard Press",
+    "cost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "80",
+    "text": "During your opponent's next turn, this Pokémon takes 30 less damage from attacks (after applying Weakness and Resistance)."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Grass",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless",
+   "Colorless",
+   "Colorless",
+   "Colorless"
+  ],
+  "subtypes": [
+   "Basic"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-52",
+  "name": "Steelix",
+  "number": "52",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "evolvesFrom": "Onix",
+  "types": [
+   "Fighting"
+  ],
+  "hp": "190",
+  "abilities": [
+   {
+    "name": "High Density Armor",
+    "text": "If this Pokémon has full HP, it takes 60 less damage from attacks from your opponent's Pokémon (after applying Weakness and Resistance).",
+    "type": "Ability"
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Tough Swing",
+    "cost": [
+     "Fighting",
+     "Fighting",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "150",
+    "text": "This attack's damage isn't affected by Resistance."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Grass",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless",
+   "Colorless",
+   "Colorless",
+   "Colorless"
+  ],
+  "subtypes": [
+   "Stage 1"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-53",
+  "name": "Groudon",
+  "number": "53",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Fighting"
+  ],
+  "hp": "150",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Strength",
+    "cost": [
+     "Fighting",
+     "Colorless"
+    ],
+    "damage": "40",
+    "text": ""
+   },
+   {
+    "name": "Brutal Lands",
+    "cost": [
+     "Fighting",
+     "Fighting",
+     "Colorless"
+    ],
+    "damage": "100+",
+    "text": "If a Stadium that has \"Legendary\" in its name is in play, this attack does 170 more damage."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Grass",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless",
+   "Colorless",
+   "Colorless",
+   "Colorless"
+  ],
+  "subtypes": [
+   "Basic"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-54",
+  "name": "Landorus",
+  "number": "54",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Fighting"
+  ],
+  "hp": "130",
+  "abilities": [
+   {
+    "name": "Incarnate Solidarity",
+    "text": "If you have Tornadus, Thundurus, Landorus, and Enamorus in play, ignore all Colorless Energy in the costs of attacks used by this Pokémon.",
+    "type": "Ability"
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Gaia Crush",
+    "cost": [
+     "Fighting",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "110",
+    "text": "Discard a Stadium in play."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Grass",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless",
+   "Colorless"
+  ],
+  "subtypes": [
+   "Basic"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-55",
+  "name": "Nidoran♀",
+  "number": "55",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Darkness"
+  ],
+  "hp": "60",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Find a Friend",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Search your deck for a Pokémon, reveal it, and put it into your hand. Then, shuffle your deck."
+   },
+   {
+    "name": "Gnaw",
+    "cost": [
+     "Darkness"
+    ],
+    "damage": "10",
+    "text": ""
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Fighting",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless"
+  ],
+  "subtypes": [
+   "Basic"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-56",
+  "name": "Nidorina",
+  "number": "56",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "evolvesFrom": "Nidoran♀",
+  "types": [
+   "Darkness"
+  ],
+  "hp": "90",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Tackle",
+    "cost": [
+     "Darkness",
+     "Colorless"
+    ],
+    "damage": "60",
+    "text": ""
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Fighting",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless",
+   "Colorless"
+  ],
+  "subtypes": [
+   "Stage 1"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-57",
+  "name": "Nidoqueen",
+  "number": "57",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "evolvesFrom": "Nidoran♀",
+  "types": [
+   "Darkness"
+  ],
+  "hp": "170",
+  "abilities": [
+   {
+    "name": "Maternal Call",
+    "text": "Once during your turn, you may use this Ability. Flip a coin. If heads, switch in 1 of your opponent's Benched Pokémon to the Active Spot.",
+    "type": "Ability"
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Giga Impact",
+    "cost": [
+     "Darkness",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "150",
+    "text": "During your next turn, this Pokémon can't use attacks."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Fighting",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless",
+   "Colorless",
+   "Colorless"
+  ],
+  "subtypes": [
+   "Stage 2"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-58",
+  "name": "Spinarak",
+  "number": "58",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Darkness"
+  ],
+  "hp": "60",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Poison Sting",
+    "cost": [
+     "Darkness"
+    ],
+    "damage": "",
+    "text": "Your opponent's Active Pokémon is now Poisoned."
+   },
+   {
+    "name": "Bug Out",
+    "cost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "50×",
+    "text": "Reveal the bottom 7 cards of your deck, and this attack does 50 damage for each Pokémon you find there that has the Bug Out attack. Then, shuffle any revealed Pokémon back into your deck. Discard the other cards."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Fighting",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless"
+  ],
+  "subtypes": [
+   "Basic"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-59",
+  "name": "Ariados",
+  "number": "59",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "evolvesFrom": "Spinarak",
+  "types": [
+   "Darkness"
+  ],
+  "hp": "100",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Tormenting Poison",
+    "cost": [
+     "Darkness"
+    ],
+    "damage": "",
+    "text": "Your opponent's Active Pokémon is now Poisoned. During Pokémon Checkup, place 4 damage counters on that Pokémon instead of 1."
+   },
+   {
+    "name": "Stealthy Sting",
+    "cost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "80",
+    "text": "During your opponent's next turn, prevent all damage done to this Pokémon by attacks from Basic Pokémon."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Fighting",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless"
+  ],
+  "subtypes": [
+   "Stage 1"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-60",
+  "name": "Sableye",
+  "number": "60",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Darkness"
+  ],
+  "hp": "80",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Lure Out",
+    "cost": [
+     "Darkness"
+    ],
+    "damage": "",
+    "text": "Reveal the top 5 cards of your opponent's deck. You may choose any number of Basic Pokémon you find there and put those Pokémon onto their Bench. Your opponent shuffles the other cards back into their deck."
+   },
+   {
+    "name": "Ominous Eyes",
+    "cost": [
+     "Darkness",
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Place 5 damage counters on 1 of your opponent's Pokémon."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Grass",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless"
+  ],
+  "subtypes": [
+   "Basic"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-61",
+  "name": "Carvanha",
+  "number": "61",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Darkness"
+  ],
+  "hp": "70",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Ambush",
+    "cost": [
+     "Darkness",
+     "Colorless"
+    ],
+    "damage": "20+",
+    "text": "Flip a coin. If heads, this attack does 20 more damage."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Grass",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless"
+  ],
+  "subtypes": [
+   "Basic"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-62",
+  "name": "Sharpedo",
+  "number": "62",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "evolvesFrom": "Carvanha",
+  "types": [
+   "Darkness"
+  ],
+  "hp": "120",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Crunch",
+    "cost": [
+     "Darkness",
+     "Colorless"
+    ],
+    "damage": "60",
+    "text": "Flip a coin. If heads, discard an Energy from your opponent's Active Pokémon."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Grass",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless"
+  ],
+  "subtypes": [
+   "Stage 1"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-63",
+  "name": "Darkrai",
+  "number": "63",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Darkness"
+  ],
+  "hp": "120",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Shadow-Clad",
+    "cost": [
+     "Darkness"
+    ],
+    "damage": "",
+    "text": "Search your deck for up to 2 Basic Darkness Energy cards and attach them to this Pokémon. Then, shuffle your deck."
+   },
+   {
+    "name": "Dark Cutter",
+    "cost": [
+     "Darkness",
+     "Darkness",
+     "Colorless"
+    ],
+    "damage": "110",
+    "text": ""
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Grass",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless",
+   "Colorless"
+  ],
+  "subtypes": [
+   "Basic"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-64",
+  "name": "Purrloin",
+  "number": "64",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Darkness"
+  ],
+  "hp": "60",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Dig Claws",
+    "cost": [
+     "Darkness"
+    ],
+    "damage": "20",
+    "text": ""
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Grass",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless"
+  ],
+  "subtypes": [
+   "Basic"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-65",
+  "name": "Liepard",
+  "number": "65",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "evolvesFrom": "Purrloin",
+  "types": [
+   "Darkness"
+  ],
+  "hp": "110",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Follow-Up Claw",
+    "cost": [
+     "Darkness"
+    ],
+    "damage": "20×",
+    "text": "This attack does 20 damage for each damage counter on your opponent's Active Pokémon."
+   },
+   {
+    "name": "Slash",
+    "cost": [
+     "Darkness",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "90",
+    "text": ""
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Grass",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless"
+  ],
+  "subtypes": [
+   "Stage 1"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-66",
+  "name": "Zorua",
+  "number": "66",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Darkness"
+  ],
+  "hp": "70",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Stampede",
+    "cost": [
+     "Darkness"
+    ],
+    "damage": "10",
+    "text": ""
+   },
+   {
+    "name": "Scratch",
+    "cost": [
+     "Darkness",
+     "Colorless"
+    ],
+    "damage": "30",
+    "text": ""
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Grass",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless"
+  ],
+  "subtypes": [
+   "Basic"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-67",
+  "name": "Zoroark ex",
+  "number": "67",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "evolvesFrom": "Zorua",
+  "types": [
+   "Darkness"
+  ],
+  "hp": "270",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Riotous Beating",
+    "cost": [
+     "Darkness"
+    ],
+    "damage": "20×",
+    "text": "This attack does 20 damage for each of your Pokémon in play."
+   },
+   {
+    "name": "Slashing Strike",
+    "cost": [
+     "Darkness",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "210",
+    "text": "During your next turn, this Pokémon can't use Slashing Strike."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Grass",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless",
+   "Colorless"
+  ],
+  "subtypes": [
+   "Stage 1",
+   "ex"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-68",
+  "name": "Inkay",
+  "number": "68",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Darkness"
+  ],
+  "hp": "60",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Knock Off",
+    "cost": [
+     "Darkness"
+    ],
+    "damage": "10",
+    "text": "Discard a random card from your opponent's hand."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Grass",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless"
+  ],
+  "subtypes": [
+   "Basic"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-69",
+  "name": "Mega Malamar ex",
+  "number": "69",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "evolvesFrom": "Inkay",
+  "types": [
+   "Darkness"
+  ],
+  "hp": "320",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Psychic Marionette",
+    "cost": [
+     "Darkness",
+     "Darkness"
+    ],
+    "damage": "70×",
+    "text": "This attack does 70 damage for each of your opponent's Benched Pokémon."
+   },
+   {
+    "name": "Eerie Wave",
+    "cost": [
+     "Darkness",
+     "Darkness",
+     "Darkness"
+    ],
+    "damage": "200",
+    "text": "Your opponent's Active Pokémon is now Confused."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Grass",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless",
+   "Colorless"
+  ],
+  "subtypes": [
+   "Stage 1",
+   "ex",
+   "MEGA"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-70",
+  "name": "Morpeko",
+  "number": "70",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Darkness"
+  ],
+  "hp": "80",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Call for Family",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Search your deck for up to 2 Basic Pokémon and put them onto your Bench. Then, shuffle your deck."
+   },
+   {
+    "name": "Slap",
+    "cost": [
+     "Darkness"
+    ],
+    "damage": "30",
+    "text": ""
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Grass",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless"
+  ],
+  "subtypes": [
+   "Basic"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-71",
+  "name": "Zarude",
+  "number": "71",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Darkness"
+  ],
+  "hp": "130",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Corkscrew Punch",
+    "cost": [
+     "Darkness"
+    ],
+    "damage": "20",
+    "text": ""
+   },
+   {
+    "name": "Deadly Whip",
+    "cost": [
+     "Darkness",
+     "Colorless"
+    ],
+    "damage": "50+",
+    "text": "Flip 2 coins. If both of them are heads, this attack does 150 more damage."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Grass",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless",
+   "Colorless"
+  ],
+  "subtypes": [
+   "Basic"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-72",
+  "name": "Druddigon",
+  "number": "72",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Dragon"
+  ],
+  "hp": "120",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Drag Off",
+    "cost": [
+     "Fire",
+     "Water"
+    ],
+    "damage": "",
+    "text": "Switch in 1 of your opponent's Benched Pokémon to the Active Spot. This attack does 40 damage to the new Active Pokémon."
+   },
+   {
+    "name": "Claw Slash",
+    "cost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "80",
+    "text": ""
+   }
+  ],
+  "weaknesses": [],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless",
+   "Colorless"
+  ],
+  "subtypes": [
+   "Basic"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-73",
+  "name": "Jangmo-o",
+  "number": "73",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Dragon"
+  ],
+  "hp": "70",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Hard Head",
+    "cost": [
+     "Lightning",
+     "Fighting"
+    ],
+    "damage": "30",
+    "text": "During your opponent's next turn, this Pokémon takes 30 less damage from attacks (after applying Weakness and Resistance)."
+   }
+  ],
+  "weaknesses": [],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless"
+  ],
+  "subtypes": [
+   "Basic"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-74",
+  "name": "Hakamo-o",
+  "number": "74",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "evolvesFrom": "Jangmo-o",
+  "types": [
+   "Dragon"
+  ],
+  "hp": "100",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Double Smash",
+    "cost": [
+     "Lightning",
+     "Fighting"
+    ],
+    "damage": "70×",
+    "text": "Flip 2 coins. This attack does 70 damage for each heads."
+   }
+  ],
+  "weaknesses": [],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless",
+   "Colorless"
+  ],
+  "subtypes": [
+   "Stage 1"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-75",
+  "name": "Kommo-o",
+  "number": "75",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "evolvesFrom": "Jangmo-o",
+  "types": [
+   "Dragon"
+  ],
+  "hp": "160",
+  "abilities": [
+   {
+    "name": "Beat Scales",
+    "text": "Once during your turn, you may use this Ability. Look at the top 6 cards of your deck and attach any number of Basic Energy cards you find there to your Dragon Pokémon in any way you like. Shuffle the other cards back into your deck.",
+    "type": "Ability"
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Hammer In",
+    "cost": [
+     "Lightning",
+     "Fighting",
+     "Colorless"
+    ],
+    "damage": "170",
+    "text": ""
+   }
+  ],
+  "weaknesses": [],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless",
+   "Colorless"
+  ],
+  "subtypes": [
+   "Stage 2"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-76",
+  "name": "Cyclizar",
+  "number": "76",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Dragon"
+  ],
+  "hp": "120",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Bite",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "30",
+    "text": ""
+   },
+   {
+    "name": "Break Through",
+    "cost": [
+     "Grass",
+     "Darkness",
+     "Colorless"
+    ],
+    "damage": "110",
+    "text": "This attack also does 30 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+   }
+  ],
+  "weaknesses": [],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless"
+  ],
+  "subtypes": [
+   "Basic"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-77",
+  "name": "Tauros",
+  "number": "77",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Colorless"
+  ],
+  "hp": "130",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Raging Horns",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "50+",
+    "text": "This attack does 10 more damage for each damage counter on this Pokémon."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Fighting",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless",
+   "Colorless"
+  ],
+  "subtypes": [
+   "Basic"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-78",
+  "name": "Eevee",
+  "number": "78",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Colorless"
+  ],
+  "hp": "70",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Nap",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Heal 20 damage from this Pokémon."
+   },
+   {
+    "name": "Headbutt",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "10",
+    "text": ""
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Fighting",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless"
+  ],
+  "subtypes": [
+   "Basic"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-79",
+  "name": "Delibird",
+  "number": "79",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Colorless"
+  ],
+  "hp": "90",
+  "abilities": [
+   {
+    "name": "Energizing Present",
+    "text": "Once during your turn, if this Pokémon is in the Active Spot, you may use this Ability. Look at the top 6 cards of your deck, reveal an Energy card you find there, and put it into your hand. Shuffle the other cards and put them on the bottom of your deck.",
+    "type": "Ability"
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Beat",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "10",
+    "text": ""
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Lightning",
+    "value": "×2"
+   }
+  ],
+  "resistances": [
+   {
+    "type": "Fighting",
+    "value": "-30"
+   }
+  ],
+  "retreatCost": [
+   "Colorless"
+  ],
+  "subtypes": [
+   "Basic"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-80",
+  "name": "Azurill",
+  "number": "80",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Colorless"
+  ],
+  "hp": "30",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Bouncy-Bounce Charge",
+    "cost": [],
+    "damage": "",
+    "text": "Search your deck for an Energy card and attach it to 1 of your Benched Pokémon. Then, shuffle your deck."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Fighting",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [],
+  "subtypes": [
+   "Basic"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-81",
+  "name": "Swablu",
+  "number": "81",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Colorless"
+  ],
+  "hp": "50",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Run Around",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Switch this Pokémon with 1 of your Benched Pokémon."
+   },
+   {
+    "name": "Peck",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "20",
+    "text": ""
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Lightning",
+    "value": "×2"
+   }
+  ],
+  "resistances": [
+   {
+    "type": "Fighting",
+    "value": "-30"
+   }
+  ],
+  "retreatCost": [
+   "Colorless"
+  ],
+  "subtypes": [
+   "Basic"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-82",
+  "name": "Altaria",
+  "number": "82",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "evolvesFrom": "Swablu",
+  "types": [
+   "Colorless"
+  ],
+  "hp": "110",
+  "abilities": [
+   {
+    "name": "Cottony Carrier",
+    "text": "Your Basic Pokémon in play have no Retreat Cost.",
+    "type": "Ability"
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Flap",
+    "cost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "80",
+    "text": ""
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Lightning",
+    "value": "×2"
+   }
+  ],
+  "resistances": [
+   {
+    "type": "Fighting",
+    "value": "-30"
+   }
+  ],
+  "retreatCost": [
+   "Colorless"
+  ],
+  "subtypes": [
+   "Stage 1"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-83",
+  "name": "Kecleon",
+  "number": "83",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Colorless"
+  ],
+  "hp": "90",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Colorful Whip",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "30×",
+    "text": "Reveal any number of Pokémon from your hand, and this attack does 30 damage for each different type of Pokémon you revealed in this way."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Fighting",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless",
+   "Colorless"
+  ],
+  "subtypes": [
+   "Basic"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-84",
+  "name": "Mega Rayquaza ex",
+  "number": "84",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Colorless"
+  ],
+  "hp": "280",
+  "abilities": [
+   {
+    "name": "Ruler's Roar",
+    "text": "Once during your turn, when you play this Pokémon from your hand onto your Bench, you may use this Ability. Look at the top 4 cards of your deck and attach a Basic Energy card you find there to this Pokémon. Shuffle the other cards and put them on the bottom of your deck.",
+    "type": "Ability"
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Storm Emerald",
+    "cost": [
+     "Fire",
+     "Lightning",
+     "Colorless"
+    ],
+    "damage": "50×",
+    "text": "This attack does 50 damage for each Fire Energy and each Lightning Energy attached to all of your Pokémon."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Lightning",
+    "value": "×2"
+   }
+  ],
+  "resistances": [
+   {
+    "type": "Fighting",
+    "value": "-30"
+   }
+  ],
+  "retreatCost": [
+   "Colorless",
+   "Colorless"
+  ],
+  "subtypes": [
+   "Basic",
+   "ex",
+   "MEGA"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-85",
+  "name": "Tornadus",
+  "number": "85",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Colorless"
+  ],
+  "hp": "110",
+  "abilities": [
+   {
+    "name": "Incarnate Solidarity",
+    "text": "If you have Tornadus, Thundurus, Landorus, and Enamorus in play, ignore all Colorless Energy in the costs of attacks used by this Pokémon.",
+    "type": "Ability"
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Corkscrew Dive",
+    "cost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "70",
+    "text": "You may draw cards until you have 6 cards in your hand."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Lightning",
+    "value": "×2"
+   }
+  ],
+  "resistances": [
+   {
+    "type": "Fighting",
+    "value": "-30"
+   }
+  ],
+  "retreatCost": [
+   "Colorless"
+  ],
+  "subtypes": [
+   "Basic"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-86",
+  "name": "Fletchling",
+  "number": "86",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Colorless"
+  ],
+  "hp": "60",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Surprise Attack",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "30",
+    "text": "Flip a coin. If tails, this attack does nothing."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Lightning",
+    "value": "×2"
+   }
+  ],
+  "resistances": [
+   {
+    "type": "Fighting",
+    "value": "-30"
+   }
+  ],
+  "retreatCost": [
+   "Colorless"
+  ],
+  "subtypes": [
+   "Basic"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-87",
+  "name": "Fletchinder",
+  "number": "87",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "evolvesFrom": "Fletchling",
+  "types": [
+   "Colorless"
+  ],
+  "hp": "80",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Clutch",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "40",
+    "text": "During your opponent's next turn, the Defending Pokémon can't retreat."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Lightning",
+    "value": "×2"
+   }
+  ],
+  "resistances": [
+   {
+    "type": "Fighting",
+    "value": "-30"
+   }
+  ],
+  "retreatCost": [],
+  "subtypes": [
+   "Stage 1"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-88",
+  "name": "Talonflame ex",
+  "number": "88",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "evolvesFrom": "Fletchling",
+  "types": [
+   "Colorless"
+  ],
+  "hp": "280",
+  "abilities": [
+   {
+    "name": "Excited Dive",
+    "text": "Once during your turn, if this Pokémon is in your hand, and if you have any Colorless Mega Evolution Pokémon ex in play, you may use this Ability. Put this Pokémon onto your Bench.",
+    "type": "Ability"
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Talon Hunt",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "150",
+    "text": "You may search your deck for up to 2 cards and put them into your hand. Then, shuffle your deck."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Lightning",
+    "value": "×2"
+   }
+  ],
+  "resistances": [
+   {
+    "type": "Fighting",
+    "value": "-30"
+   }
+  ],
+  "retreatCost": [],
+  "subtypes": [
+   "Stage 2",
+   "ex"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-89",
+  "name": "Aarune",
+  "number": "89",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Supporter"
+  ],
+  "rules": [
+   "Search your deck for up to 3 in any combination of Supporter and Stadium cards, reveal them, and put them into your hand. Then, shuffle your deck."
+  ]
+ },
+ {
+  "id": "dlr-90",
+  "name": "Adventure Lantern",
+  "number": "90",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Item"
+  ],
+  "rules": [
+   "Search your deck for a Basic Fire Energy card and a Basic Lightning Energy card, reveal them, and put them into your hand. Then, shuffle your deck."
+  ]
+ },
+ {
+  "id": "dlr-91",
+  "name": "Custom Vest",
+  "number": "91",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Pokémon Tool"
+  ],
+  "rules": [
+   "If the Pokémon this card is attached to isn't a Mega Evolution Pokémon ex, it takes 60 less damage from attacks from your opponent's Mega Evolution Pokémon ex (after applying Weakness and Resistance)."
+  ]
+ },
+ {
+  "id": "dlr-92",
+  "name": "Emcee's Hype",
+  "number": "92",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Supporter"
+  ],
+  "rules": [
+   "Draw 2 cards. If your opponent has 3 or fewer Prize cards remaining, draw 2 more cards."
+  ]
+ },
+ {
+  "id": "dlr-93",
+  "name": "Grisham",
+  "number": "93",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Supporter"
+  ],
+  "rules": [
+   "Heal 50 damage from each Pokémon (both yours and your opponent's)."
+  ]
+ },
+ {
+  "id": "dlr-94",
+  "name": "Legendary Pyroduct",
+  "number": "94",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Stadium"
+  ],
+  "rules": [
+   "Evolution Pokémon in play (both yours and your opponent's) have no Abilities."
+  ]
+ },
+ {
+  "id": "dlr-95",
+  "name": "Legendary Pyroduct",
+  "number": "95",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Stadium"
+  ],
+  "rules": [
+   "Evolution Pokémon in play (both yours and your opponent's) have no Abilities."
+  ]
+ },
+ {
+  "id": "dlr-96",
+  "name": "Legendary Summit",
+  "number": "96",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Stadium"
+  ],
+  "rules": [
+   "Whenever a Colorless Pokémon (yours or your opponent's) is Knocked Out by damage from an attack from the opponent's Pokémon, that player takes 1 fewer Prize card."
+  ]
+ },
+ {
+  "id": "dlr-97",
+  "name": "Legendary Summit",
+  "number": "97",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Stadium"
+  ],
+  "rules": [
+   "Whenever a Colorless Pokémon (yours or your opponent's) is Knocked Out by damage from an attack from the opponent's Pokémon, that player takes 1 fewer Prize card."
+  ]
+ },
+ {
+  "id": "dlr-98",
+  "name": "Legendary Trench",
+  "number": "98",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Stadium"
+  ],
+  "rules": [
+   "Whenever a Pokémon (yours or your opponent's) is healed, double the amount of damage healed."
+  ]
+ },
+ {
+  "id": "dlr-99",
+  "name": "Legendary Trench",
+  "number": "99",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Stadium"
+  ],
+  "rules": [
+   "Whenever a Pokémon (yours or your opponent's) is healed, double the amount of damage healed."
+  ]
+ },
+ {
+  "id": "dlr-100",
+  "name": "Mega Rayquaza Cap",
+  "number": "100",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Pokémon Tool"
+  ],
+  "rules": [
+   "The Pokémon this card is attached to can use the attack on this card. (You still need the necessary Energy to use this attack.) C Delta Gift For each of your Pokémon that has a Mega Rayquaza Cap attached, search your deck for a Basic Energy card and attach it to that Pokémon. Then, shuffle your deck."
+  ]
+ },
+ {
+  "id": "dlr-101",
+  "name": "Tasty Rice Ball",
+  "number": "101",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Item"
+  ],
+  "rules": [
+   "Heal 30 damage from your Active Pokémon. For each Tasty Rice Ball card (not including this card) in your discard pile, heal 30 more damage."
+  ]
+ },
+ {
+  "id": "dlr-102",
+  "name": "Tate & Liza's Training",
+  "number": "102",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Supporter"
+  ],
+  "rules": [
+   "Draw 2 cards. If you drew any cards in this way, and if a Stadium that has \"Legendary\" in its name is in play, put this Tate & Liza's Training into your hand instead of the discard pile."
+  ]
+ },
+ {
+  "id": "dlr-103",
+  "name": "Zinnia's Trust",
+  "number": "103",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Supporter"
+  ],
+  "rules": [
+   "Switch your Active Pokémon with 1 of your Benched Pokémon. If you do, move an Energy from the Pokémon you moved to your Bench to the new Active Pokémon."
+  ]
+ },
+ {
+  "id": "dlr-104",
+  "name": "Masquerain",
+  "number": "104",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "evolvesFrom": "Surskit",
+  "types": [
+   "Grass"
+  ],
+  "hp": "110",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Frightening Pattern",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "30",
+    "text": "During your opponent's next turn, the Defending Pokémon can't use attacks."
+   },
+   {
+    "name": "Bug Out",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "50×",
+    "text": "Reveal the bottom 7 cards of your deck, and this attack does 50 damage for each Pokémon you find there that has the Bug Out attack. Then, shuffle any revealed Pokémon back into your deck. Discard the other cards."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Fire",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless"
+  ],
+  "subtypes": [
+   "Stage 1"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-105",
+  "name": "Sprigatito",
+  "number": "105",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Grass"
+  ],
+  "hp": "70",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Play Rough",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "10+",
+    "text": "Flip a coin. If heads, this attack does 20 more damage."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Fire",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless"
+  ],
+  "subtypes": [
+   "Basic"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-106",
+  "name": "Growlithe",
+  "number": "106",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Fire"
+  ],
+  "hp": "80",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Roar",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Switch out your opponent's Active Pokémon to the Bench. (Your opponent chooses the new Active Pokémon.)"
+   },
+   {
+    "name": "Rear Kick",
+    "cost": [
+     "Fire",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "50",
+    "text": ""
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Water",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless",
+   "Colorless"
+  ],
+  "subtypes": [
+   "Basic"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-107",
+  "name": "Magmortar",
+  "number": "107",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "evolvesFrom": "Magmar",
+  "types": [
+   "Fire"
+  ],
+  "hp": "140",
+  "abilities": [
+   {
+    "name": "Buddy Boost",
+    "text": "Once during your turn, you may use this Ability. Attach a Basic Fire Energy card, a Basic Lightning Energy card, or 1 of each from your hand to your Electivire and Magmortar in any way you like.",
+    "type": "Ability"
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Heat Crash",
+    "cost": [
+     "Fire",
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "80",
+    "text": ""
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Water",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless",
+   "Colorless",
+   "Colorless"
+  ],
+  "subtypes": [
+   "Stage 1"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-108",
+  "name": "Electivire",
+  "number": "108",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "evolvesFrom": "Electabuzz",
+  "types": [
+   "Lightning"
+  ],
+  "hp": "140",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Body Slam",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "30",
+    "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+   },
+   {
+    "name": "Voltaic Hammer",
+    "cost": [
+     "Lightning",
+     "Lightning",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "60×",
+    "text": "Discard any amount of Basic Energy from this Pokémon, and this attack does 60 damage for each card you discarded in this way."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Fighting",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless",
+   "Colorless",
+   "Colorless"
+  ],
+  "subtypes": [
+   "Stage 1"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-109",
+  "name": "Pincurchin",
+  "number": "109",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Lightning"
+  ],
+  "hp": "80",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Energy Crush",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "20×",
+    "text": "This attack does 20 damage for each Energy attached to all of your opponent's Pokémon."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Fighting",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless"
+  ],
+  "subtypes": [
+   "Basic"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-110",
+  "name": "Enamorus",
+  "number": "110",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Psychic"
+  ],
+  "hp": "120",
+  "abilities": [
+   {
+    "name": "Incarnate Solidarity",
+    "text": "If you have Tornadus, Thundurus, Landorus, and Enamorus in play, ignore all Colorless Energy in the costs of attacks used by this Pokémon.",
+    "type": "Ability"
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Rising Heart",
+    "cost": [
+     "Psychic",
+     "Psychic",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "100+",
+    "text": "If your opponent's Active Pokémon is a Pokémon ex, this attack does 100 more damage."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Metal",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless"
+  ],
+  "subtypes": [
+   "Basic"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-111",
+  "name": "Groudon",
+  "number": "111",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Fighting"
+  ],
+  "hp": "150",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Strength",
+    "cost": [
+     "Fighting",
+     "Colorless"
+    ],
+    "damage": "40",
+    "text": ""
+   },
+   {
+    "name": "Brutal Lands",
+    "cost": [
+     "Fighting",
+     "Fighting",
+     "Colorless"
+    ],
+    "damage": "100+",
+    "text": "If a Stadium that has \"Legendary\" in its name is in play, this attack does 170 more damage."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Grass",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless",
+   "Colorless",
+   "Colorless",
+   "Colorless"
+  ],
+  "subtypes": [
+   "Basic"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-112",
+  "name": "Zorua",
+  "number": "112",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Darkness"
+  ],
+  "hp": "70",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Stampede",
+    "cost": [
+     "Darkness"
+    ],
+    "damage": "10",
+    "text": ""
+   },
+   {
+    "name": "Scratch",
+    "cost": [
+     "Darkness",
+     "Colorless"
+    ],
+    "damage": "30",
+    "text": ""
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Grass",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless"
+  ],
+  "subtypes": [
+   "Basic"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-113",
+  "name": "Inkay",
+  "number": "113",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Darkness"
+  ],
+  "hp": "60",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Knock Off",
+    "cost": [
+     "Darkness"
+    ],
+    "damage": "10",
+    "text": "Discard a random card from your opponent's hand."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Grass",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless"
+  ],
+  "subtypes": [
+   "Basic"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-114",
+  "name": "Eevee",
+  "number": "114",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Colorless"
+  ],
+  "hp": "70",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Nap",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Heal 20 damage from this Pokémon."
+   },
+   {
+    "name": "Headbutt",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "10",
+    "text": ""
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Fighting",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless"
+  ],
+  "subtypes": [
+   "Basic"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-115",
+  "name": "Azurill",
+  "number": "115",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Colorless"
+  ],
+  "hp": "30",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Bouncy-Bounce Charge",
+    "cost": [],
+    "damage": "",
+    "text": "Search your deck for an Energy card and attach it to 1 of your Benched Pokémon. Then, shuffle your deck."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Fighting",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [],
+  "subtypes": [
+   "Basic"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-116",
+  "name": "Altaria",
+  "number": "116",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "evolvesFrom": "Swablu",
+  "types": [
+   "Colorless"
+  ],
+  "hp": "110",
+  "abilities": [
+   {
+    "name": "Cottony Carrier",
+    "text": "Your Basic Pokémon in play have no Retreat Cost.",
+    "type": "Ability"
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Flap",
+    "cost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "80",
+    "text": ""
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Lightning",
+    "value": "×2"
+   }
+  ],
+  "resistances": [
+   {
+    "type": "Fighting",
+    "value": "-30"
+   }
+  ],
+  "retreatCost": [
+   "Colorless"
+  ],
+  "subtypes": [
+   "Stage 1"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-117",
+  "name": "Kecleon",
+  "number": "117",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Colorless"
+  ],
+  "hp": "90",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Colorful Whip",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "30×",
+    "text": "Reveal any number of Pokémon from your hand, and this attack does 30 damage for each different type of Pokémon you revealed in this way."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Fighting",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless",
+   "Colorless"
+  ],
+  "subtypes": [
+   "Basic"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-118",
+  "name": "Mega Golisopod ex",
+  "number": "118",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "evolvesFrom": "Wimpod",
+  "types": [
+   "Grass"
+  ],
+  "hp": "340",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Finishing Blow",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "60+",
+    "text": "If your opponent's Active Pokémon already has any damage counters on it, this attack does 160 more damage."
+   },
+   {
+    "name": "Quadruple Hold",
+    "cost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "160",
+    "text": "During your opponent's next turn, the Defending Pokémon can't retreat."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Fire",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless",
+   "Colorless",
+   "Colorless"
+  ],
+  "subtypes": [
+   "Stage 1",
+   "ex",
+   "MEGA"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-119",
+  "name": "Heat Rotom ex",
+  "number": "119",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Fire"
+  ],
+  "hp": "190",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Rewarm",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "30×",
+    "text": "This attack does 30 damage for each Basic Fire Energy card in your discard pile. Then, shuffle those cards into your deck."
+   },
+   {
+    "name": "Strong Flare",
+    "cost": [
+     "Fire",
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "170",
+    "text": "Discard 2 Energy from this Pokémon."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Water",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless"
+  ],
+  "subtypes": [
+   "Basic",
+   "ex"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-120",
+  "name": "Wishiwashi ex",
+  "number": "120",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Water"
+  ],
+  "hp": "260",
+  "abilities": [
+   {
+    "name": "Oceanic Gain",
+    "text": "Once during your turn, if this Pokémon is in the Active Spot, you may use this Ability. Heal 50 damage from this Pokémon.",
+    "type": "Ability"
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Hydro Splash",
+    "cost": [
+     "Water",
+     "Water",
+     "Water",
+     "Colorless"
+    ],
+    "damage": "220",
+    "text": ""
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Lightning",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless",
+   "Colorless",
+   "Colorless"
+  ],
+  "subtypes": [
+   "Basic",
+   "ex"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-121",
+  "name": "Raikou ex",
+  "number": "121",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Lightning"
+  ],
+  "hp": "200",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Thunder-Clad",
+    "cost": [
+     "Lightning"
+    ],
+    "damage": "",
+    "text": "If you go first, you can use this attack during your first turn. Search your deck for an Energy card and attach it to this Pokémon. Then, shuffle your deck."
+   },
+   {
+    "name": "Power Rush",
+    "cost": [
+     "Lightning",
+     "Lightning",
+     "Colorless"
+    ],
+    "damage": "200",
+    "text": "Flip a coin. If tails, during your next turn, this Pokémon can't use attacks."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Fighting",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [],
+  "subtypes": [
+   "Basic",
+   "ex"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-122",
+  "name": "Mega Golurk ex",
+  "number": "122",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "evolvesFrom": "Golett",
+  "types": [
+   "Psychic"
+  ],
+  "hp": "350",
+  "abilities": [
+   {
+    "name": "Restricted Activation",
+    "text": "This Pokémon can't use attacks unless you have 10 or more cards in your hand.",
+    "type": "Ability"
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Goliath's Punch",
+    "cost": [
+     "Psychic",
+     "Psychic"
+    ],
+    "damage": "300",
+    "text": "This Pokémon also does 30 damage to itself."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Darkness",
+    "value": "×2"
+   }
+  ],
+  "resistances": [
+   {
+    "type": "Fighting",
+    "value": "-30"
+   }
+  ],
+  "retreatCost": [
+   "Colorless",
+   "Colorless",
+   "Colorless"
+  ],
+  "subtypes": [
+   "Stage 1",
+   "ex",
+   "MEGA"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-123",
+  "name": "Mega Malamar ex",
+  "number": "123",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "evolvesFrom": "Inkay",
+  "types": [
+   "Darkness"
+  ],
+  "hp": "320",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Psychic Marionette",
+    "cost": [
+     "Darkness",
+     "Darkness"
+    ],
+    "damage": "70×",
+    "text": "This attack does 70 damage for each of your opponent's Benched Pokémon."
+   },
+   {
+    "name": "Eerie Wave",
+    "cost": [
+     "Darkness",
+     "Darkness",
+     "Darkness"
+    ],
+    "damage": "200",
+    "text": "Your opponent's Active Pokémon is now Confused."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Grass",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless",
+   "Colorless"
+  ],
+  "subtypes": [
+   "Stage 1",
+   "ex",
+   "MEGA"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-124",
+  "name": "Talonflame ex",
+  "number": "124",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "evolvesFrom": "Fletchling",
+  "types": [
+   "Colorless"
+  ],
+  "hp": "280",
+  "abilities": [
+   {
+    "name": "Excited Dive",
+    "text": "Once during your turn, if this Pokémon is in your hand, and if you have any Colorless Mega Evolution Pokémon ex in play, you may use this Ability. Put this Pokémon onto your Bench.",
+    "type": "Ability"
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Talon Hunt",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "150",
+    "text": "You may search your deck for up to 2 cards and put them into your hand. Then, shuffle your deck."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Lightning",
+    "value": "×2"
+   }
+  ],
+  "resistances": [
+   {
+    "type": "Fighting",
+    "value": "-30"
+   }
+  ],
+  "retreatCost": [],
+  "subtypes": [
+   "Stage 2",
+   "ex"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-125",
+  "name": "Aarune",
+  "number": "125",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Supporter"
+  ],
+  "rules": [
+   "Search your deck for up to 3 in any combination of Supporter and Stadium cards, reveal them, and put them into your hand. Then, shuffle your deck."
+  ]
+ },
+ {
+  "id": "dlr-126",
+  "name": "Adventure Lantern",
+  "number": "126",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Item"
+  ],
+  "rules": [
+   "Search your deck for a Basic Fire Energy card and a Basic Lightning Energy card, reveal them, and put them into your hand. Then, shuffle your deck."
+  ]
+ },
+ {
+  "id": "dlr-127",
+  "name": "Custom Vest",
+  "number": "127",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Pokémon Tool"
+  ],
+  "rules": [
+   "If the Pokémon this card is attached to isn't a Mega Evolution Pokémon ex, it takes 60 less damage from attacks from your opponent's Mega Evolution Pokémon ex (after applying Weakness and Resistance)."
+  ]
+ },
+ {
+  "id": "dlr-128",
+  "name": "Emcee's Hype",
+  "number": "128",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Supporter"
+  ],
+  "rules": [
+   "Draw 2 cards. If your opponent has 3 or fewer Prize cards remaining, draw 2 more cards."
+  ]
+ },
+ {
+  "id": "dlr-129",
+  "name": "Pokémon Catcher",
+  "number": "129",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Item"
+  ],
+  "rules": [
+   "Flip a coin. If heads, switch in 1 of your opponent's Benched Pokémon to the Active Spot."
+  ]
+ },
+ {
+  "id": "dlr-130",
+  "name": "Tate & Liza's Training",
+  "number": "130",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Supporter"
+  ],
+  "rules": [
+   "Draw 2 cards. If you drew any cards in this way, and if a Stadium that has \"Legendary\" in its name is in play, put this Tate & Liza's Training into your hand instead of the discard pile."
+  ]
+ },
+ {
+  "id": "dlr-131",
+  "name": "Zinnia's Trust",
+  "number": "131",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Supporter"
+  ],
+  "rules": [
+   "Switch your Active Pokémon with 1 of your Benched Pokémon. If you do, move an Energy from the Pokémon you moved to your Bench to the new Active Pokémon."
+  ]
+ },
+ {
+  "id": "dlr-132",
+  "name": "Bubbly Water Energy",
+  "number": "132",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Energy",
+  "subtypes": [
+   "Special Energy"
+  ],
+  "rules": [
+   "As long as this card is attached to a Pokémon, it provides Water Energy.The Water Pokémon this card is attached to recovers from all Special Conditions and can't be affected by any Special Conditions."
+  ]
+ },
+ {
+  "id": "dlr-133",
+  "name": "Growing Grass Energy",
+  "number": "133",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Energy",
+  "subtypes": [
+   "Special Energy"
+  ],
+  "rules": [
+   "As long as this card is attached to a Pokémon, it provides Grass Energy.The Grass Pokémon this card is attached to gets +20 HP."
+  ]
+ },
+ {
+  "id": "dlr-134",
+  "name": "Nitro Fire Energy",
+  "number": "134",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Energy",
+  "subtypes": [
+   "Special Energy"
+  ],
+  "rules": [
+   "As long as this card is attached to a Pokémon, it provides Fire Energy. If this card is discarded by an effect of an attack used by the Fire Pokémon this card is attached to, put this card into your hand after attack damage and effects."
+  ]
+ },
+ {
+  "id": "dlr-135",
+  "name": "Mega Golisopod ex",
+  "number": "135",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "evolvesFrom": "Wimpod",
+  "types": [
+   "Grass"
+  ],
+  "hp": "340",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Finishing Blow",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "60+",
+    "text": "If your opponent's Active Pokémon already has any damage counters on it, this attack does 160 more damage."
+   },
+   {
+    "name": "Quadruple Hold",
+    "cost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "160",
+    "text": "During your opponent's next turn, the Defending Pokémon can't retreat."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Fire",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [
+   "Colorless",
+   "Colorless",
+   "Colorless"
+  ],
+  "subtypes": [
+   "Stage 1",
+   "ex",
+   "MEGA"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-136",
+  "name": "Raikou ex",
+  "number": "136",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Lightning"
+  ],
+  "hp": "200",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Thunder-Clad",
+    "cost": [
+     "Lightning"
+    ],
+    "damage": "",
+    "text": "If you go first, you can use this attack during your first turn. Search your deck for an Energy card and attach it to this Pokémon. Then, shuffle your deck."
+   },
+   {
+    "name": "Power Rush",
+    "cost": [
+     "Lightning",
+     "Lightning",
+     "Colorless"
+    ],
+    "damage": "200",
+    "text": "Flip a coin. If tails, during your next turn, this Pokémon can't use attacks."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Fighting",
+    "value": "×2"
+   }
+  ],
+  "resistances": [],
+  "retreatCost": [],
+  "subtypes": [
+   "Basic",
+   "ex"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-137",
+  "name": "Mega Golurk ex",
+  "number": "137",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "evolvesFrom": "Golett",
+  "types": [
+   "Psychic"
+  ],
+  "hp": "350",
+  "abilities": [
+   {
+    "name": "Restricted Activation",
+    "text": "This Pokémon can't use attacks unless you have 10 or more cards in your hand.",
+    "type": "Ability"
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Goliath's Punch",
+    "cost": [
+     "Psychic",
+     "Psychic"
+    ],
+    "damage": "300",
+    "text": "This Pokémon also does 30 damage to itself."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Darkness",
+    "value": "×2"
+   }
+  ],
+  "resistances": [
+   {
+    "type": "Fighting",
+    "value": "-30"
+   }
+  ],
+  "retreatCost": [
+   "Colorless",
+   "Colorless",
+   "Colorless"
+  ],
+  "subtypes": [
+   "Stage 1",
+   "ex",
+   "MEGA"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-138",
+  "name": "Mega Rayquaza ex",
+  "number": "138",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Colorless"
+  ],
+  "hp": "280",
+  "abilities": [
+   {
+    "name": "Ruler's Roar",
+    "text": "Once during your turn, when you play this Pokémon from your hand onto your Bench, you may use this Ability. Look at the top 4 cards of your deck and attach a Basic Energy card you find there to this Pokémon. Shuffle the other cards and put them on the bottom of your deck.",
+    "type": "Ability"
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Storm Emerald",
+    "cost": [
+     "Fire",
+     "Lightning",
+     "Colorless"
+    ],
+    "damage": "50×",
+    "text": "This attack does 50 damage for each Fire Energy and each Lightning Energy attached to all of your Pokémon."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Lightning",
+    "value": "×2"
+   }
+  ],
+  "resistances": [
+   {
+    "type": "Fighting",
+    "value": "-30"
+   }
+  ],
+  "retreatCost": [
+   "Colorless",
+   "Colorless"
+  ],
+  "subtypes": [
+   "Basic",
+   "ex",
+   "MEGA"
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-139",
+  "name": "Aarune",
+  "number": "139",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Supporter"
+  ],
+  "rules": [
+   "Search your deck for up to 3 in any combination of Supporter and Stadium cards, reveal them, and put them into your hand. Then, shuffle your deck."
+  ]
+ },
+ {
+  "id": "dlr-140",
+  "name": "Zinnia's Trust",
+  "number": "140",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Supporter"
+  ],
+  "rules": [
+   "Switch your Active Pokémon with 1 of your Benched Pokémon. If you do, move an Energy from the Pokémon you moved to your Bench to the new Active Pokémon."
+  ]
+ },
+ {
+  "id": "dlr-141",
+  "name": "Mega Rayquaza ex",
+  "number": "141",
+  "set": "DLR",
+  "regulationMark": "J",
+  "supertype": "Pokémon",
+  "types": [
+   "Colorless"
+  ],
+  "hp": "280",
+  "abilities": [
+   {
+    "name": "Ruler's Roar",
+    "text": "Once during your turn, when you play this Pokémon from your hand onto your Bench, you may use this Ability. Look at the top 4 cards of your deck and attach a Basic Energy card you find there to this Pokémon. Shuffle the other cards and put them on the bottom of your deck.",
+    "type": "Ability"
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Storm Emerald",
+    "cost": [
+     "Fire",
+     "Lightning",
+     "Colorless"
+    ],
+    "damage": "50×",
+    "text": "This attack does 50 damage for each Fire Energy and each Lightning Energy attached to all of your Pokémon."
+   }
+  ],
+  "weaknesses": [
+   {
+    "type": "Lightning",
+    "value": "×2"
+   }
+  ],
+  "resistances": [
+   {
+    "type": "Fighting",
+    "value": "-30"
+   }
+  ],
+  "retreatCost": [
+   "Colorless",
+   "Colorless"
+  ],
+  "subtypes": [
+   "Basic",
+   "ex",
+   "MEGA"
+  ],
+  "rules": []
+ }
+]

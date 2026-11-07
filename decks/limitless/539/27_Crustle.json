@@ -1,0 +1,182 @@
+{
+ "placing": 27,
+ "archetype": "Crustle",
+ "list_id": "26244",
+ "cards": [
+  {
+   "count": 4,
+   "name": "Dwebble",
+   "set": "DRI",
+   "number": "11",
+   "pool_index": 455
+  },
+  {
+   "count": 3,
+   "name": "Crustle",
+   "set": "DRI",
+   "number": "12",
+   "pool_index": 334
+  },
+  {
+   "count": 2,
+   "name": "Mega Kangaskhan ex",
+   "set": "MEG",
+   "number": "104",
+   "pool_index": 1083
+  },
+  {
+   "count": 1,
+   "name": "Cornerstone Mask Ogerpon ex",
+   "set": "TWM",
+   "number": "112",
+   "pool_index": 307
+  },
+  {
+   "count": 4,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 4,
+   "name": "Team Rocket's Petrel",
+   "set": "DRI",
+   "number": "176",
+   "pool_index": 2244
+  },
+  {
+   "count": 4,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 2,
+   "name": "Hilda",
+   "set": "WHT",
+   "number": "84",
+   "pool_index": 2124
+  },
+  {
+   "count": 2,
+   "name": "Colress's Tenacity",
+   "set": "SFA",
+   "number": "57",
+   "pool_index": 2059
+  },
+  {
+   "count": 1,
+   "name": "Xerosic's Machinations",
+   "set": "SFA",
+   "number": "64",
+   "pool_index": 2264
+  },
+  {
+   "count": 1,
+   "name": "Pokémon Center Lady",
+   "set": "MEG",
+   "number": "123",
+   "pool_index": 2195
+  },
+  {
+   "count": 4,
+   "name": "Pokégear 3.0",
+   "set": "SVI",
+   "number": "186",
+   "pool_index": 2192
+  },
+  {
+   "count": 4,
+   "name": "Jumbo Ice Cream",
+   "set": "PFL",
+   "number": "91",
+   "pool_index": 2140
+  },
+  {
+   "count": 2,
+   "name": "Buddy-Buddy Poffin",
+   "set": "TEF",
+   "number": "144",
+   "pool_index": 2046
+  },
+  {
+   "count": 2,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 1,
+   "name": "Switch",
+   "set": "MEG",
+   "number": "130",
+   "pool_index": 2232
+  },
+  {
+   "count": 1,
+   "name": "Super Potion",
+   "set": "JTG",
+   "number": "158",
+   "pool_index": 2227
+  },
+  {
+   "count": 1,
+   "name": "Hero's Cape",
+   "set": "TEF",
+   "number": "152",
+   "pool_index": 2123
+  },
+  {
+   "count": 1,
+   "name": "Team Rocket's Factory",
+   "set": "DRI",
+   "number": "173",
+   "pool_index": 2240
+  },
+  {
+   "count": 1,
+   "name": "Forest of Vitality",
+   "set": "MEG",
+   "number": "117",
+   "pool_index": 2102
+  },
+  {
+   "count": 4,
+   "name": "Growing Grass Energy",
+   "set": "POR",
+   "number": "86",
+   "pool_index": 21
+  },
+  {
+   "count": 4,
+   "name": "Mist Energy",
+   "set": "TEF",
+   "number": "161",
+   "pool_index": 29
+  },
+  {
+   "count": 4,
+   "name": "Spiky Energy",
+   "set": "JTG",
+   "number": "159",
+   "pool_index": 37
+  },
+  {
+   "count": 2,
+   "name": "Rocky Fighting Energy",
+   "set": "POR",
+   "number": "87",
+   "pool_index": 35
+  },
+  {
+   "count": 1,
+   "name": "Grass Energy",
+   "set": "MEE",
+   "number": "9",
+   "pool_index": 19
+  }
+ ]
+}

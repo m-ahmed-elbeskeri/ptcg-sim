@@ -1,0 +1,700 @@
+//! Game state: plain fixed-size data (no heap), so a whole game is `Copy` and
+//! cloning it for search is a ~2 KB memcpy.
+
+use crate::cards::{Dst, Src, N_TYPES};
+use crate::rng::Rng;
+
+pub const NONE: u16 = u16::MAX;
+pub const MAX_ENERGY: usize = 16;
+pub const NO_WINNER: u8 = 255;
+pub const DRAW: u8 = 2;
+
+// special-condition bits (they live on the player because only the Active has them)
+pub const POISON: u8 = 1;
+pub const BURN: u8 = 2;
+pub const ASLEEP: u8 = 4;
+pub const PARA: u8 = 8;
+pub const CONF: u8 = 16;
+
+#[derive(Clone, Copy)]
+pub struct Zone<const N: usize> {
+    pub len: u8,
+    pub c: [u16; N],
+}
+
+impl<const N: usize> Zone<N> {
+    pub const fn new() -> Self {
+        Zone { len: 0, c: [NONE; N] }
+    }
+    #[inline]
+    pub fn len(&self) -> usize {
+        self.len as usize
+    }
+    #[inline]
+    pub fn is_empty(&self) -> bool {
+        self.len == 0
+    }
+    #[inline]
+    pub fn push(&mut self, x: u16) {
+        debug_assert!((self.len as usize) < N, "zone overflow");
+        if (self.len as usize) < N {
+            self.c[self.len as usize] = x;
+            self.len += 1;
+        }
+    }
+    /// push, or drop the card if the zone is full (bounded memories such as `known_hand`)
+    #[inline]
+    pub fn push_capped(&mut self, x: u16) {
+        if (self.len as usize) < N {
+            self.c[self.len as usize] = x;
+            self.len += 1;
+        }
+    }
+    #[inline]
+    pub fn pop(&mut self) -> Option<u16> {
+        if self.len == 0 {
+            None
+        } else {
+            self.len -= 1;
+            Some(self.c[self.len as usize])
+        }
+    }
+    #[inline]
+    pub fn swap_remove(&mut self, i: usize) -> u16 {
+        let x = self.c[i];
+        self.len -= 1;
+        self.c[i] = self.c[self.len as usize];
+        x
+    }
+    #[inline]
+    pub fn as_slice(&self) -> &[u16] {
+        &self.c[..self.len as usize]
+    }
+    #[inline]
+    pub fn as_mut_slice(&mut self) -> &mut [u16] {
+        let n = self.len as usize;
+        &mut self.c[..n]
+    }
+    #[inline]
+    pub fn position(&self, x: u16) -> Option<usize> {
+        self.as_slice().iter().position(|&y| y == x)
+    }
+    pub fn clear(&mut self) {
+        self.len = 0;
+    }
+}
+
+/// A Pokémon in play (Active = slot 0, Bench = 1..n).
+#[derive(Clone, Copy)]
+pub struct Slot {
+    pub stack: [u16; 3], // evolution stack, top = current card
+    pub depth: u8,
+    pub energy: [u16; MAX_ENERGY],
+    pub n_energy: u8,
+    pub ecount: [u8; N_TYPES], // energy units provided, by type
+    pub eany: u8,              // units that count as any type
+    pub etotal: u8,
+    pub damage: u16,
+    pub tool: u16,
+    pub entered: u16, // turn it was played or last evolved
+    pub no_attack_turn: u16,
+    pub ability_turn: u16,
+    /// can't retreat during this turn number
+    pub no_retreat_turn: u16,
+    /// shield (F19) during this turn number: `shield_flags` (`sh::*`) from attackers matching the
+    /// `attacker` filter of the Shield / ShieldTarget effect at `shield_ref`
+    pub shield_turn: u16,
+    pub shield_flags: u8,
+    pub shield_ref: EffRef,
+    /// takes `reduce_amt` less attack damage during this turn number
+    pub reduce_turn: u16,
+    pub reduce_amt: u16,
+    /// its attacks do `weaken_amt` less damage during this turn number
+    pub weaken_turn: u16,
+    pub weaken_amt: u16,
+    /// identity of this Pokémon while in play (per-player counter, kept through evolution)
+    pub uid: u8,
+    /// turn it moved from the Bench to the Active Spot during its owner's turn
+    pub up_turn: u16,
+    /// turn it was last healed (by at least 10)
+    pub healed_turn: u16,
+    /// has no Weakness during this turn number
+    pub no_weak_turn: u16,
+    /// attacks (bit i = attack i) it can't use during turn `atk_lock_turn` (F06)
+    pub atk_lock: u8,
+    pub atk_lock_turn: u16,
+    /// turn it last took damage from an attack (F07)
+    pub atk_hit_turn: u16,
+    // ---- round 3 ----
+    /// during this turn its attacks cost `cost_up_atk` and its Retreat `cost_up_ret` more Colorless (F20)
+    pub cost_up_turn: u16,
+    pub cost_up_atk: u8,
+    pub cost_up_ret: u8,
+    /// during this turn: when damaged by an attack, `retal_n` counters on the Attacking Pokémon (F24)
+    pub retal_turn: u16,
+    pub retal_n: u8,
+    /// flexible energy units (F21): `flex_n[k]` units, each paying one of the types in `flex_m[k]`
+    pub flex_m: [u16; 2],
+    pub flex_n: [u8; 2],
+}
+
+/// Slot.shield_flags bits
+pub mod sh {
+    /// prevent damage from attacks
+    pub const DMG: u8 = 1;
+    /// prevent effects of attacks
+    pub const FX: u8 = 2;
+    /// not an effect of an attack (Trainer-granted): stays when the Pokémon moves to the Bench
+    pub const KEEP: u8 = 4;
+}
+
+impl Slot {
+    pub const EMPTY: Slot = Slot {
+        stack: [NONE; 3],
+        depth: 0,
+        energy: [NONE; MAX_ENERGY],
+        n_energy: 0,
+        ecount: [0; N_TYPES],
+        eany: 0,
+        etotal: 0,
+        damage: 0,
+        tool: NONE,
+        entered: 0,
+        no_attack_turn: 0,
+        ability_turn: 0,
+        no_retreat_turn: 0,
+        shield_turn: 0,
+        shield_flags: 0,
+        shield_ref: EffRef::NONE,
+        reduce_turn: 0,
+        reduce_amt: 0,
+        weaken_turn: 0,
+        weaken_amt: 0,
+        uid: 0,
+        up_turn: 0,
+        healed_turn: 0,
+        no_weak_turn: 0,
+        atk_lock: 0,
+        atk_lock_turn: 0,
+        atk_hit_turn: 0,
+        cost_up_turn: 0,
+        cost_up_atk: 0,
+        cost_up_ret: 0,
+        retal_turn: 0,
+        retal_n: 0,
+        flex_m: [0; 2],
+        flex_n: [0; 2],
+    };
+    pub fn new(card: u16, turn: u16) -> Slot {
+        let mut s = Slot::EMPTY;
+        s.stack[0] = card;
+        s.depth = 1;
+        s.entered = turn;
+        s
+    }
+    #[inline]
+    pub fn top(&self) -> u16 {
+        self.stack[self.depth as usize - 1]
+    }
+    /// It can't use attack i during turn `turn` (locks for the same turn add up).
+    #[inline]
+    pub fn lock_attack(&mut self, turn: u16, i: u8) {
+        if self.atk_lock_turn != turn {
+            self.atk_lock = 0;
+            self.atk_lock_turn = turn;
+        }
+        self.atk_lock |= 1 << i.min(7);
+    }
+    /// Effects of attacks end when the Pokémon moves to the Bench or evolves (F06).
+    #[inline]
+    pub fn clear_attack_effects(&mut self) {
+        self.no_attack_turn = 0;
+        self.no_retreat_turn = 0;
+        if self.shield_flags & sh::KEEP == 0 {
+            self.shield_turn = 0;
+        }
+        self.reduce_turn = 0;
+        self.weaken_turn = 0;
+        self.atk_lock_turn = 0;
+        self.no_weak_turn = 0;
+        self.cost_up_turn = 0;
+        self.retal_turn = 0;
+    }
+}
+
+#[derive(Clone, Copy)]
+pub struct Player {
+    pub deck: Zone<60>, // top of deck = last element
+    pub hand: Zone<60>,
+    pub discard: Zone<60>,
+    pub prizes: Zone<6>,
+    pub slots: [Slot; 6],
+    pub n: u8, // Pokémon in play
+    /// true when the Active was KO'd and a new one has not been promoted yet
+    /// (then slots[0..n] are all Bench Pokémon).
+    pub need_active: bool,
+    pub status: u8,
+    pub attached: bool,
+    pub supporter: bool,
+    pub retreated: bool,
+    pub stadium_played: bool,
+    /// a Pokémon of mine was KO'd during the opponent's turn (in progress / last)
+    pub ko_flag: bool,
+    pub ko_last_turn: bool,
+    /// the Pokémon (top cards) KO'd during the opponent's turn in progress / last turn
+    pub ko_cards: [u16; 4],
+    pub ko_last_cards: [u16; 4],
+    pub bonuses: [Bonus; 4],
+    pub n_bonus: u8,
+    /// can't play Item cards during this turn number
+    pub item_lock_turn: u16,
+    /// ability once-per-turn groups used this turn (F02)
+    pub groups_used: [u16; 4],
+    pub n_groups: u8,
+    /// uses of "as often as you like" abilities this turn (safety cap)
+    pub unlimited_uses: u8,
+    /// the Supporter played from hand this turn (NONE = none)
+    pub supporter_card: u16,
+    /// next Slot.uid
+    pub next_uid: u8,
+    /// last attack used by this player: attacker uid, card, attack index, turn
+    pub last_atk_uid: u8,
+    pub last_atk_card: u16,
+    pub last_atk_idx: u8,
+    pub last_atk_turn: u16,
+    // ---- round 2 ----
+    /// can't play Pokémon from hand to evolve / Stadium cards during this turn number (F06)
+    pub evolve_lock_turn: u16,
+    pub stadium_lock_turn: u16,
+    /// this turn: extra Prizes when the opponent's Active is KO'd by an attack of a matching attacker
+    /// (`prize_bonus_ref` = the TurnPrizeBonus effect) (F07)
+    pub prize_bonus: u8,
+    pub prize_bonus_ref: EffRef,
+    /// a once-per-game prize reduction (Legacy Energy) was applied
+    pub legacy_used: bool,
+    /// bit k: ko_cards[k] / ko_last_cards[k] was KO'd by damage from an attack
+    pub ko_by_atk: u8,
+    pub ko_last_by_atk: u8,
+    /// the Stadium's once-per-turn action was used this turn (F16)
+    pub stadium_used: bool,
+    /// deck cards whose identity and position the owner knows: top / bottom (F11)
+    pub known_top: u8,
+    pub known_bottom: u8,
+    /// F29 public information (maintained when `Game.track_info`): for each card id, the most copies
+    /// ever public at once (in play, discard, stadium, revealed hand)
+    pub seen_c: [u16; MAX_SEEN],
+    pub seen_n: [u8; MAX_SEEN],
+    pub n_seen: u8,
+    /// cards in this player's hand that the opponent has seen (revealed searches, cards returned from play)
+    pub known_hand: Zone<16>,
+    // ---- round 3 ----
+    /// during this turn my Pokémon matching the TeamReduceNext effect at `team_red_ref` take `team_red_amt` less damage (F09)
+    pub team_red_turn: u16,
+    pub team_red_amt: u16,
+    pub team_red_ref: EffRef,
+    /// attacks used this turn (F22)
+    pub attacks_done: u8,
+    /// energy provision state of the last recount (F21): the working PassiveEnergyBoost (`e_boost`) and
+    /// "I have more Prizes remaining than the opponent" (`e_more`)
+    pub e_boost: EffRef,
+    pub e_more: bool,
+}
+
+pub const MAX_SEEN: usize = 48;
+
+/// "During this turn, attacks do N more damage…" effects.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct Bonus {
+    pub amount: u16,
+    pub vs_ex: bool,
+    pub etype: u8, // 255 = any
+    pub no_rule_box: bool,
+}
+
+impl Player {
+    pub const fn new() -> Player {
+        Player {
+            deck: Zone::new(),
+            hand: Zone::new(),
+            discard: Zone::new(),
+            prizes: Zone::new(),
+            slots: [Slot::EMPTY; 6],
+            n: 0,
+            need_active: false,
+            status: 0,
+            attached: false,
+            supporter: false,
+            retreated: false,
+            stadium_played: false,
+            ko_flag: false,
+            ko_last_turn: false,
+            ko_cards: [NONE; 4],
+            ko_last_cards: [NONE; 4],
+            bonuses: [Bonus { amount: 0, vs_ex: false, etype: 255, no_rule_box: false }; 4],
+            n_bonus: 0,
+            item_lock_turn: 0,
+            groups_used: [0; 4],
+            n_groups: 0,
+            unlimited_uses: 0,
+            supporter_card: NONE,
+            next_uid: 0,
+            last_atk_uid: 0,
+            last_atk_card: NONE,
+            last_atk_idx: 0,
+            last_atk_turn: 0,
+            evolve_lock_turn: 0,
+            stadium_lock_turn: 0,
+            prize_bonus: 0,
+            prize_bonus_ref: EffRef::NONE,
+            legacy_used: false,
+            ko_by_atk: 0,
+            ko_last_by_atk: 0,
+            stadium_used: false,
+            known_top: 0,
+            known_bottom: 0,
+            seen_c: [NONE; MAX_SEEN],
+            seen_n: [0; MAX_SEEN],
+            n_seen: 0,
+            known_hand: Zone::new(),
+            team_red_turn: 0,
+            team_red_amt: 0,
+            team_red_ref: EffRef::NONE,
+            attacks_done: 0,
+            e_boost: EffRef::NONE,
+            e_more: false,
+        }
+    }
+    /// Most copies of card `c` ever public at once (F29).
+    pub fn seen(&self, c: u16) -> u8 {
+        self.seen_c[..self.n_seen as usize].iter().position(|&x| x == c).map_or(0, |i| self.seen_n[i])
+    }
+    #[inline]
+    pub fn bench(&self) -> &[Slot] {
+        &self.slots[1..self.n as usize]
+    }
+    #[inline]
+    pub fn in_play(&self) -> &[Slot] {
+        &self.slots[..self.n as usize]
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Phase {
+    Setup(u8),
+    Main,
+    Promote(u8),
+    Choose(u8),
+    Over,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum After {
+    Checkup,
+    NextTurn,
+    /// a KO happened mid-turn (ability/trainer): go back to the main phase
+    ResumeMain,
+    /// after the first attack: a second attack may follow (Festival Lead, F22), else Checkup
+    SecondAttack,
+}
+
+/// What kind of decision the chooser faces (FEATURES.md F10). Every multi-card or
+/// multi-target decision is a sequence of single picks.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum ChoiceKind {
+    /// a card from zone `zone` of player `who`              -> Action::Pick(card id) / StopPick
+    PickCard,
+    /// a Pokémon (sides / bench-only / per-effect rules)     -> Action::PickSlot(side<<4 | slot) / StopPick
+    PickSlot,
+    /// a card attached to slot `ctx_slot` of player `who`    -> Action::Pick(card id) / StopPick
+    PickEnergy,
+    /// "you may"                                             -> Action::PickOpt(0 = no | 1 = yes)
+    YesNo,
+    /// a number lo ..= lo + n_opts - 1                       -> Action::PickOpt(k) means lo + k
+    PickAmount,
+    /// one of `n_opts` options                               -> Action::PickOpt(i)
+    PickOpt,
+}
+
+/// Why the choice was opened: an effect (read through `Choice.eff`) or an engine rule.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u8)]
+pub enum Purpose {
+    /// the effect at `Choice.eff` (step `Choice.step`) decides what a pick does
+    Effect,
+    /// retreat cost payment: `left` = units still owed, `aux` = Bench slot to switch in
+    RetreatPay,
+    /// a Trainer's "discard n cards from your hand" cost; then the Trainer resolves
+    TrainerCost,
+    /// mulligan bonus: "may draw up to that many"; `aux` = player
+    MulliganDraw,
+    /// "you may" before running the effect list on top of the resume stack (OnBench / OnEvolve
+    /// abilities, optional on_attach energy); `aux` = 1 if the ability's group must be recorded on yes
+    RunYesNo,
+    /// recipient of the card in `Choice.pending` (Dst::AttachChosen)
+    AttachRecipient,
+}
+
+/// Pointer to an immutable effect in the Pool: `list` 0 trainer effects, 1 ability,
+/// 2 on_attach, 3 + i attack i.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct EffRef {
+    pub card: u16,
+    pub list: u8,
+    pub idx: u8,
+}
+impl EffRef {
+    pub const NONE: EffRef = EffRef { card: NONE, list: 0, idx: 0 };
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Choice {
+    pub kind: ChoiceKind,
+    pub purpose: Purpose,
+    /// PickCard: where to look (relative to `who`)
+    pub zone: Src,
+    pub dest: Dst,
+    pub eff: EffRef,
+    /// multi-step effects: which step this pick is
+    pub step: u8,
+    /// player whose zones / Pokémon the pick reads (PickCard, PickEnergy)
+    pub who: u8,
+    pub look: u8,
+    /// picks (or units) still allowed / owed
+    pub left: u8,
+    /// StopPick is illegal while `picked < min` (and a candidate remains)
+    pub min: u8,
+    pub picked: u8,
+    /// PickSlot: bit0 = chooser's own side, bit1 = chooser's opponent
+    pub sides: u8,
+    /// PickSlot: 0 = Active allowed, 1 = Bench only; PickAmount: low bound
+    pub lo: u8,
+    /// PickOpt / PickAmount: number of options
+    pub n_opts: u8,
+    /// card waiting for its recipient (AttachChosen)
+    pub pending: u16,
+    /// PickEnergy: slot whose attached cards are picked; effects: their target slot
+    pub ctx_slot: u8,
+    /// purpose-specific value
+    pub aux: u8,
+    /// Search with `alt`: picks counted toward the alt pool (F11)
+    pub picked_alt: u8,
+    /// multi-step effects: a card picked earlier that is still in place (MoveEnergy)
+    pub cardx: u16,
+}
+
+impl Choice {
+    pub const EMPTY: Choice = Choice {
+        kind: ChoiceKind::PickCard,
+        purpose: Purpose::Effect,
+        zone: Src::Deck,
+        dest: Dst::Hand,
+        eff: EffRef::NONE,
+        step: 0,
+        who: 0,
+        look: 0,
+        left: 0,
+        min: 0,
+        picked: 0,
+        sides: 0,
+        lo: 0,
+        n_opts: 0,
+        pending: NONE,
+        ctx_slot: 0,
+        aux: 0,
+        picked_alt: 0,
+        cardx: NONE,
+    };
+}
+
+/// Where to continue a card's effect list after a choice finishes.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Resume {
+    pub card: u16, // NONE = nothing to resume
+    pub list: u8,  // 0 trainer effects, 1 ability, 2 on_attach, 3+i attack i
+    pub idx: u8,
+    pub target: u8,
+    pub player: u8,
+}
+impl Resume {
+    pub const NONE: Resume = Resume { card: NONE, list: 0, idx: 0, target: 0, player: 0 };
+}
+
+/// attack flags (AttackCtx.flags)
+pub mod af {
+    pub const NO_WEAK: u8 = 1;
+    pub const NO_RES: u8 = 2;
+    pub const IGNORE_FX: u8 = 4;
+    pub const FAIL: u8 = 8;
+    /// not affected by any effects on any target (DamageMulti `ignore_fx_all`)
+    pub const IGNORE_FX_ALL: u8 = 16;
+}
+
+/// AttackCtx.target: the attack's damage has no target (ToTarget found none)
+pub const NO_TARGET: u8 = 255;
+pub const MAX_PEND: usize = 6;
+
+/// A resumable attack (FEATURES.md F17): pass 0 = before damage, pass 1 = side effects.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct AttackCtx {
+    pub active: bool,
+    /// card whose AttackDef is used and attack index
+    pub card: u16,
+    pub atk: u8,
+    pub pass: u8,
+    /// next effect index to process
+    pub idx: u8,
+    pub flags: u8,
+    pub dmg: i32,
+    /// effect i is on iff bit i is set (effects past 32 are always on)
+    pub on: u32,
+    // ---- round 3 ----
+    /// the opponent's slot the main damage goes to (ToTarget; default the Active) or NO_TARGET
+    pub target: u8,
+    /// the Attacking Pokémon: Slot.uid and top card
+    pub uid: u8,
+    pub attacker: u16,
+    /// Boomerang Energy discarded by this attack from the attacker (F23)
+    pub boomer: [u16; 2],
+    pub n_boomer: u8,
+    /// opponent's Pokémon damaged by this attack (F24): uid | 0x100 if it was the Active
+    pub pend: [u16; MAX_PEND],
+    pub n_pend: u8,
+    /// pass 2 (on-damaged triggers): record and trigger source being resolved
+    pub pidx: u8,
+    pub psrc: u8,
+}
+impl AttackCtx {
+    pub const NONE: AttackCtx = AttackCtx {
+        active: false,
+        card: NONE,
+        atk: 0,
+        pass: 0,
+        idx: 0,
+        flags: 0,
+        dmg: 0,
+        on: u32::MAX,
+        target: 0,
+        uid: 0,
+        attacker: NONE,
+        boomer: [NONE; 2],
+        n_boomer: 0,
+        pend: [0; MAX_PEND],
+        n_pend: 0,
+        pidx: 0,
+        psrc: 0,
+    };
+}
+
+pub const MAX_HOLD: usize = 8;
+
+#[derive(Clone, Copy)]
+pub struct Game {
+    pub p: [Player; 2],
+    pub turn: u16, // global turn counter, 1 = first player's first turn
+    pub cur: u8,
+    pub first: u8,
+    pub phase: Phase,
+    pub winner: u8,
+    pub rng: Rng,
+    pub choice: Choice,
+    /// effect lists paused by a choice (innermost last)
+    pub resume: [Resume; 2],
+    pub n_resume: u8,
+    pub atk: AttackCtx,
+    /// registers (reset when a card / ability / attack starts resolving):
+    /// Sel = slot codes chosen (side<<4 | slot, side 0 = the resolving player), X = last count
+    pub sel: [u8; 4],
+    pub n_sel: u8,
+    pub x: u8,
+    /// cards held out of their zone until the choice closes (Dst::Top / Bottom, AccelFromTop); owner = choice.who
+    pub hold: [u16; MAX_HOLD],
+    pub n_hold: u8,
+    /// the Trainer being played (out of hand, not yet in the discard pile), owner = cur
+    pub in_flight: u16,
+    /// mulligan bonus draws still to be decided, per player
+    pub mull_pend: [u8; 2],
+    pub after: After,
+    pub max_turns: u16,
+    pub stadium: u16,
+    pub stadium_owner: u8,
+    pub last_coin: bool,
+    // ---- round 2 ----
+    /// types of the cards picked by searches of the resolving card / ability / attack (`ctypes`: this choice)
+    pub ptypes: u16,
+    pub ctypes: u16,
+    /// extra Prizes per opponent's Pokémon KO'd by damage from the current attack (F07)
+    pub atk_extra_prize: u8,
+    /// an `EndTurn` effect resolved: the turn ends once the effect list is done (F16)
+    pub end_turn_pending: bool,
+    /// maintain the F29 public-information fields (`Player.seen_*`, `known_hand`)
+    pub track_info: bool,
+    // ---- round 3 ----
+    /// multi-target picks of the resolving effect: hits per opponent slot (DamageMulti, MultiplyCounters)
+    pub mhits: [u8; 6],
+    /// a second attack this turn is allowed and nothing else (Festival Lead, F22)
+    pub attack_only: bool,
+    /// end-of-turn effects in progress (F23): 0 = idle, 1 + slot = next slot to process
+    pub eot: u8,
+}
+
+/// Every decision in the game is one of these. Hand indices refer to the
+/// hand at the time `legal()` was called.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum Action {
+    SetupActive(u8),
+    SetupBench(u8),
+    SetupDone,
+    PlayBasic(u8),
+    Evolve(u8, u8),
+    Attach(u8, u8),
+    Trainer(u8, u8),
+    Ability(u8),
+    Retreat(u8),
+    Attack(u8),
+    EndTurn,
+    Promote(u8),
+    Pick(u16),
+    StopPick,
+    /// a Pokémon: side<<4 | slot, side 0 = the chooser's own
+    PickSlot(u8),
+    /// YesNo (0 no, 1 yes), PickAmount (lo + k), PickOpt (index)
+    PickOpt(u8),
+    /// use the Stadium in play's once-per-turn action (F16)
+    StadiumAct,
+}
+
+
+pub const MAX_ACTIONS: usize = 256;
+
+pub struct ActList {
+    pub n: usize,
+    pub a: [Action; MAX_ACTIONS],
+}
+
+impl ActList {
+    pub fn new() -> Self {
+        ActList { n: 0, a: [Action::EndTurn; MAX_ACTIONS] }
+    }
+    #[inline]
+    pub fn clear(&mut self) {
+        self.n = 0;
+    }
+    #[inline]
+    pub fn push(&mut self, a: Action) {
+        if self.n < MAX_ACTIONS {
+            self.a[self.n] = a;
+            self.n += 1;
+        }
+    }
+    #[inline]
+    pub fn as_slice(&self) -> &[Action] {
+        &self.a[..self.n]
+    }
+}
+
+impl Default for ActList {
+    fn default() -> Self {
+        Self::new()
+    }
+}

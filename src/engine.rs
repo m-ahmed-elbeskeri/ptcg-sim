@@ -1,0 +1,5062 @@
+//! Rules engine: setup, legal moves, applying actions, attacks, KOs, prizes,
+//! special conditions, Pokémon Checkup, Stadiums, special Energy, triggers.
+//! No allocation in the hot path.
+//!
+//! The engine never makes a decision that belongs to a player (FEATURES.md F28):
+//! every "choose", "you may", "up to" and every cost payment with alternatives opens
+//! a `Phase::Choose` decision (`state::Choice`) that is answered by single-pick Actions
+//! (`Pick`, `PickSlot`, `PickOpt`, `StopPick`). A decision with exactly one legal
+//! answer is applied automatically (`settle`). Randomness stays in the RNG.
+
+use crate::cards::*;
+use crate::rng::Rng;
+use crate::state::*;
+
+struct Seen {
+    n: usize,
+    a: [u16; 64],
+}
+impl Seen {
+    #[inline]
+    fn new() -> Self {
+        Seen { n: 0, a: [0; 64] }
+    }
+    #[inline]
+    fn insert(&mut self, c: u16) -> bool {
+        if self.a[..self.n].contains(&c) {
+            return false;
+        }
+        if self.n < 64 {
+            self.a[self.n] = c;
+            self.n += 1;
+        }
+        true
+    }
+}
+
+/// Energy units still missing to pay `cost` with the given attached energy.
+/// `eany` units can pay any one type each.
+#[inline]
+pub fn missing(ecount: &[u8; N_TYPES], eany: u8, etotal: u8, cost: &[u8; N_TYPES]) -> u8 {
+    let mut deficit = 0u8;
+    let mut used = 0u8;
+    for t in 0..COLORLESS {
+        let need = cost[t];
+        let have = ecount[t];
+        if have >= need {
+            used += need;
+        } else {
+            used += have;
+            deficit += need - have;
+        }
+    }
+    let any_used = eany.min(deficit);
+    deficit -= any_used;
+    let left = etotal.saturating_sub(used + any_used);
+    let cc = cost[COLORLESS];
+    if left < cc {
+        deficit += cc - left;
+    }
+    deficit
+}
+
+/// `missing` with flexible units (F21): `flex_n[k]` units that each pay one of the types in `flex_m[k]`
+/// (both pool orders are tried). `etotal` includes the flexible units.
+pub fn missing_flex(ecount: &[u8; N_TYPES], eany: u8, etotal: u8, flex_m: &[u16; 2], flex_n: &[u8; 2], cost: &[u8; N_TYPES]) -> u8 {
+    if flex_n[0] == 0 && flex_n[1] == 0 {
+        return missing(ecount, eany, etotal, cost);
+    }
+    let mut best = u8::MAX;
+    for order in [[0usize, 1], [1, 0]] {
+        let mut fl = *flex_n;
+        let mut deficit = 0u8;
+        let mut used = 0u8;
+        for t in 0..COLORLESS {
+            let need = cost[t];
+            let take = ecount[t].min(need);
+            used += take;
+            let mut d = need - take;
+            for &k in &order {
+                if d > 0 && flex_m[k] & (1 << t) != 0 {
+                    let x = d.min(fl[k]);
+                    fl[k] -= x;
+                    d -= x;
+                    used += x;
+                }
+            }
+            deficit += d;
+        }
+        let any_used = eany.min(deficit);
+        deficit -= any_used;
+        let left = etotal.saturating_sub(used + any_used);
+        let cc = cost[COLORLESS];
+        if left < cc {
+            deficit += cc - left;
+        }
+        best = best.min(deficit);
+        if flex_n[1] == 0 {
+            break;
+        }
+    }
+    best
+}
+
+#[inline]
+pub fn slot_missing(s: &Slot, cost: &[u8; N_TYPES]) -> u8 {
+    missing_flex(&s.ecount, s.eany, s.etotal, &s.flex_m, &s.flex_n, cost)
+}
+
+/// Does the holder `top` satisfy a Tool's / Special Energy's `holder` restriction?
+#[inline]
+pub fn holder_ok(pool: &Pool, card: u16, top: u16) -> bool {
+    pool.card(card).holder.as_ref().map_or(true, |f| f.matches(pool.card(top)))
+}
+
+/// What one attached energy card provides on holder `top`, ignoring game-wide conditions (F21):
+/// (units by type, total units, any-type units, flexible (mask, units)).
+pub fn energy_units(pool: &Pool, top: u16, c: u16, other_special: bool) -> ([u8; N_TYPES], u8, u8, (u16, u8)) {
+    let d = pool.card(c);
+    let h = pool.card(top);
+    if d.any_if_basic && h.stage == 0 && h.is_pokemon() {
+        return ([0; N_TYPES], 1, 1, (0, 0));
+    }
+    if let Some(pi) = &d.provides_if {
+        if pi.holder.as_ref().map_or(true, |f| f.matches(h)) && (!pi.other_special || other_special) && pi.cond.is_none() {
+            return (pi.provides, pi.provides_total + pi.provides_any, pi.provides_any, (0, 0));
+        }
+    }
+    let flex = d.provides_flex.unwrap_or((0, 0));
+    (d.provides, d.provides_total + d.provides_any + flex.1, d.provides_any, flex)
+}
+
+/// Tool HP / retreat bonus ignoring Stadiums (used by bots for estimates).
+#[inline]
+pub fn tool_mods(pool: &Pool, s: &Slot) -> (u16, u8) {
+    let (mut hp, mut ret) = (0u16, 0u8);
+    if s.tool != NONE && holder_ok(pool, s.tool, s.top()) {
+        for e in &pool.card(s.tool).effects {
+            match *e {
+                Effect::ToolHp { amount } => hp += amount,
+                Effect::ToolRetreat { n } => ret += n,
+                _ => {}
+            }
+        }
+    }
+    (hp, ret)
+}
+
+/// Max HP ignoring Stadiums (bots' estimate).
+#[inline]
+pub fn max_hp(pool: &Pool, s: &Slot) -> u16 {
+    pool.card(s.top()).hp + tool_mods(pool, s).0
+}
+
+/// First effect list index of attacks in `EffRef.list` / `Resume.list` (attack i = ATK_LIST + i).
+pub const ATK_LIST: u8 = 3;
+/// Trainer mode m ("Choose 1:") = MODE_LIST + m.
+pub const MODE_LIST: u8 = 240;
+/// The Stadium's once-per-turn action.
+pub const STADIUM_LIST: u8 = 250;
+/// A Tool's / Energy's `on_damaged` triggers (F24).
+pub const ON_DAMAGED_LIST: u8 = 251;
+/// A Tool's `end_turn` effects (F23).
+pub const END_TURN_LIST: u8 = 252;
+
+/// Is this effect list an attack?
+#[inline]
+pub fn is_attack_list(l: u8) -> bool {
+    (ATK_LIST..MODE_LIST).contains(&l)
+}
+
+/// Type bits of a card for "different types" searches: a Pokémon's type, or the types an energy provides.
+#[inline]
+pub fn type_mask(d: &CardDef) -> u16 {
+    if d.is_pokemon() {
+        1 << d.ptype as u16
+    } else if d.kind == Kind::Energy {
+        (0..N_TYPES).filter(|&t| d.provides[t] > 0).fold(0u16, |m, t| m | 1 << t)
+    } else {
+        0
+    }
+}
+
+/// The card filter a card-picking effect uses (legacy shorthands included).
+fn pick_filter(e: &Effect) -> CardFilter {
+    let energy = |etype: EType| CardFilter { kind: Some(FKind::BasicEnergy), etype: if etype == EType::Colorless { None } else { Some(etype) }, ..Default::default() };
+    match *e {
+        Effect::Search { filter, .. } => filter,
+        Effect::SearchBasic { .. } | Effect::SearchBasicToBench { .. } => CardFilter { stage: Some(0), ..Default::default() },
+        Effect::SearchPokemon { .. } | Effect::RecoverPokemon { .. } => CardFilter { kind: Some(FKind::Pokemon), ..Default::default() },
+        Effect::SearchEvolution { .. } => CardFilter { evolution: Some(true), ..Default::default() },
+        Effect::SearchEnergy { .. } | Effect::RecoverEnergy { .. } => CardFilter { kind: Some(FKind::BasicEnergy), ..Default::default() },
+        Effect::BenchFromDiscard { filter, .. } | Effect::DiscardFromHand { filter, .. } | Effect::Attach { filter, .. } | Effect::SwapFromDiscard { filter } | Effect::SwapFromDeck { filter } => filter,
+        Effect::AttachFromHand { etype } | Effect::AccelFromDeck { etype, .. } | Effect::AccelFromDiscard { etype, .. } => energy(etype),
+        _ => CardFilter::default(),
+    }
+}
+
+/// Is effect i of this attack resolved before the damage (pass 0)? (`AttackDef.pass0`)
+#[inline]
+fn is_pass0(a: &AttackDef, i: usize) -> bool {
+    i < 32 && a.pass0 & (1 << i) != 0
+}
+
+/// Where legal decision answers go: the agent's list, or a counter (`settle`).
+trait Sink {
+    fn put(&mut self, a: Action);
+    fn count(&self) -> usize;
+}
+impl Sink for ActList {
+    #[inline]
+    fn put(&mut self, a: Action) {
+        self.push(a)
+    }
+    #[inline]
+    fn count(&self) -> usize {
+        self.n
+    }
+}
+/// Counts answers and remembers the first one.
+struct Count(usize, Action);
+impl Sink for Count {
+    #[inline]
+    fn put(&mut self, a: Action) {
+        if self.0 == 0 {
+            self.1 = a;
+        }
+        self.0 += 1;
+    }
+    #[inline]
+    fn count(&self) -> usize {
+        self.0
+    }
+}
+
+/// What a PickCard choice accepts (computed once per `legal()` / pick).
+struct PickRule {
+    filter: CardFilter,
+    basic_only: bool,
+    bench_room: bool,
+    /// Rare Candy: Stage 2 whose line starts at this name id
+    candy_root: u16,
+    /// AttachChosen: is there any legal recipient?
+    recipient: bool,
+    /// Search v2 (F11): second pool, caps, exclusivity, type rules
+    alt: Option<CardFilter>,
+    main_left: u8,
+    alt_left: u8,
+    /// types a pick must avoid
+    avoid: u16,
+}
+
+impl Game {
+    pub fn new(pool: &Pool, d0: &[u16], d1: &[u16], seed: u64) -> Game {
+        let mut g = Game {
+            p: [Player::new(), Player::new()],
+            turn: 0,
+            cur: 0,
+            first: 0,
+            phase: Phase::Setup(0),
+            winner: NO_WINNER,
+            rng: Rng::new(seed),
+            choice: Choice::EMPTY,
+            resume: [Resume::NONE; 2],
+            n_resume: 0,
+            atk: AttackCtx::NONE,
+            sel: [0; 4],
+            n_sel: 0,
+            x: 0,
+            hold: [NONE; MAX_HOLD],
+            n_hold: 0,
+            in_flight: NONE,
+            mull_pend: [0; 2],
+            mhits: [0; 6],
+            attack_only: false,
+            eot: 0,
+            after: After::Checkup,
+            max_turns: 300,
+            stadium: NONE,
+            stadium_owner: 0,
+            last_coin: false,
+            ptypes: 0,
+            ctypes: 0,
+            atk_extra_prize: 0,
+            end_turn_pending: false,
+            track_info: false,
+        };
+
+        for &c in d0.iter().take(60) {
+            g.p[0].deck.push(c);
+        }
+        for &c in d1.iter().take(60) {
+            g.p[1].deck.push(c);
+        }
+        let hb = [d0.iter().any(|&c| pool.is_basic(c)), d1.iter().any(|&c| pool.is_basic(c))];
+        if !hb[0] || !hb[1] {
+            g.winner = match (hb[0], hb[1]) {
+                (true, false) => 0,
+                (false, true) => 1,
+                _ => DRAW,
+            };
+            g.phase = Phase::Over;
+            return g;
+        }
+        let mut mull = [0u8; 2];
+        for i in 0..2 {
+            loop {
+                while let Some(c) = g.p[i].hand.pop() {
+                    g.p[i].deck.push(c);
+                }
+                g.shuffle_deck(i);
+                for _ in 0..7 {
+                    g.draw(i);
+                }
+                if g.p[i].hand.as_slice().iter().any(|&c| pool.is_basic(c)) {
+                    break;
+                }
+                mull[i] += 1;
+            }
+        }
+        // "the opponent may draw up to that many cards": a decision of each player (F28 row 1)
+        for i in 0..2 {
+            g.mull_pend[i] = mull[1 - i].min(6);
+            if g.mull_pend[i] == 0 {
+                g.place_prizes(i);
+            }
+        }
+        g.first = (g.rng.next() & 1) as u8;
+        g.phase = Phase::Setup(g.first);
+        g.open_mulligan();
+        g.settle(pool);
+        g
+    }
+
+    fn place_prizes(&mut self, i: usize) {
+        for _ in 0..6 {
+            if let Some(c) = self.p[i].deck.pop() {
+                self.p[i].prizes.push(c);
+            }
+        }
+    }
+
+    /// Open the next pending mulligan-draw decision, or start setup.
+    fn open_mulligan(&mut self) {
+        for i in 0..2 {
+            let k = self.mull_pend[i];
+            if k > 0 {
+                self.choice = Choice { kind: ChoiceKind::PickAmount, purpose: Purpose::MulliganDraw, aux: i as u8, lo: 0, n_opts: k + 1, who: i as u8, ..Choice::EMPTY };
+                self.phase = Phase::Choose(i as u8);
+                return;
+            }
+        }
+        self.phase = Phase::Setup(self.first);
+    }
+
+    #[inline]
+    pub fn is_over(&self) -> bool {
+        self.phase == Phase::Over
+    }
+
+    /// The player who must decide now.
+    #[inline]
+    pub fn actor(&self) -> usize {
+        match self.phase {
+            Phase::Setup(q) | Phase::Promote(q) | Phase::Choose(q) => q as usize,
+            _ => self.cur as usize,
+        }
+    }
+
+    // ------------------------------------------------------- passive effects
+
+    #[inline]
+    fn stadium_effects<'a>(&self, pool: &'a Pool) -> &'a [Effect] {
+        if self.stadium == NONE {
+            &[]
+        } else {
+            &pool.card(self.stadium).effects
+        }
+    }
+
+    #[inline]
+    pub fn tools_off(&self, pool: &Pool) -> bool {
+        self.stadium_effects(pool).iter().any(|e| matches!(e, Effect::NoTools))
+    }
+
+    /// The effects of slot s's Tool, if it works (no NoTools stadium, the holder matches its `holder` rule).
+    #[inline]
+    fn tool_effects<'a>(&self, pool: &'a Pool, s: &Slot) -> &'a [Effect] {
+        if s.tool == NONE || self.tools_off(pool) || !holder_ok(pool, s.tool, s.top()) {
+            &[]
+        } else {
+            &pool.card(s.tool).effects
+        }
+    }
+
+    /// Current HP of q's slot s (card + Tool + Stadium + energy `hp_bonus` + PassiveHp, F09).
+    pub fn hp(&self, pool: &Pool, q: usize, s: usize) -> u16 {
+        let sl = &self.p[q].slots[s];
+        let d = pool.card(sl.top());
+        let mut hp = d.hp as i32;
+        for e in self.tool_effects(pool, sl) {
+            if let Effect::ToolHp { amount } = *e {
+                hp += amount as i32;
+            }
+        }
+        for e in self.stadium_effects(pool) {
+            if let Effect::StadiumHp { amount, ref filter } = *e {
+                if filter.matches(d) {
+                    hp += amount as i32;
+                }
+            }
+        }
+        if pool.feat.hp_mod {
+            for &c in &sl.energy[..sl.n_energy as usize] {
+                let ed = pool.card(c);
+                if ed.hp_bonus > 0 && holder_ok(pool, c, sl.top()) {
+                    hp += ed.hp_bonus as i32;
+                }
+            }
+            if let Some(ab) = self.passive_on(pool, q, s) {
+                for e in &ab.effects {
+                    if let Effect::PassiveHp { amount } = *e {
+                        hp += amount as i32;
+                    }
+                }
+            }
+        }
+        hp.max(10) as u16
+    }
+
+    /// Is q's slot s Knocked Out (damage >= HP)?
+    #[inline]
+    pub fn is_ko(&self, pool: &Pool, q: usize, s: usize) -> bool {
+        let dmg = self.p[q].slots[s].damage;
+        dmg > 0 && dmg >= self.hp(pool, q, s)
+    }
+
+    pub fn retreat_cost(&self, pool: &Pool, s: &Slot) -> u8 {
+        let mut r = pool.card(s.top()).retreat;
+        for e in self.tool_effects(pool, s) {
+            if let Effect::ToolRetreat { n } = *e {
+                r = r.saturating_sub(n);
+            }
+        }
+        r
+    }
+
+    /// All `Require` conditions hold and no `RequireNot` condition does.
+    #[inline]
+    pub fn requires_ok(&self, pool: &Pool, effs: &[Effect], p: usize, s: usize) -> bool {
+        effs.iter().all(|e| match e {
+            Effect::Require { cond } => self.cond(pool, p, s, cond),
+            Effect::RequireNot { cond } => !self.cond(pool, p, s, cond),
+            _ => true,
+        })
+    }
+
+    /// The passive ability of q's slot s, if it is working (not locked, Require conditions met).
+    pub fn passive_on<'a>(&self, pool: &'a Pool, q: usize, s: usize) -> Option<&'a AbilityDef> {
+        let d = pool.card(self.p[q].slots[s].top());
+        match &d.ability {
+            Some(a) if a.trigger == Trigger::Passive && !self.ability_off(pool, q, s) && self.requires_ok(pool, &a.effects, q, s) => Some(a),
+            _ => None,
+        }
+    }
+
+    /// Does player q have a Pokémon in play whose (working) passive ability matches?
+    pub fn has_passive(&self, pool: &Pool, q: usize, f: impl Fn(&Effect) -> bool) -> bool {
+        (0..self.p[q].n as usize).any(|s| self.passive_on(pool, q, s).map_or(false, |a| a.effects.iter().any(&f)))
+    }
+
+    /// Retreat cost of q's Active `s` including passive abilities and (F20) Stadium "set", Gravity
+    /// Gemstone-style "+N for both Actives" and the Drum Beating debuff; then Tool reductions.
+    pub fn retreat_cost_of(&self, pool: &Pool, q: usize, s: &Slot) -> u8 {
+        let d = pool.card(s.top());
+        let mut base = d.retreat;
+        if d.stage == 0 && self.has_passive(pool, q, |e| matches!(e, Effect::PassiveNoRetreatBasic)) {
+            base = 0;
+        }
+        if !pool.feat.retreat_mod {
+            if base == 0 {
+                return 0;
+            }
+            return self.retreat_cost(pool, s);
+        }
+        for e in self.stadium_effects(pool) {
+            if let Effect::StadiumRetreat { set, filter } = *e {
+                if pool.fmatch(filter, s.top()) {
+                    base = base.min(set);
+                }
+            }
+        }
+        let mut plus = 0u8;
+        for r in 0..2 {
+            let pl = &self.p[r];
+            if pl.n > 0 && !pl.need_active {
+                for e in self.tool_effects(pool, &pl.slots[0]) {
+                    if let Effect::ToolRetreatBoth { delta } = *e {
+                        plus += delta;
+                    }
+                }
+            }
+        }
+        if s.cost_up_turn == self.turn && self.turn > 0 {
+            plus += s.cost_up_ret;
+        }
+        let mut r = base + plus;
+        for e in self.tool_effects(pool, s) {
+            if let Effect::ToolRetreat { n } = *e {
+                r = r.saturating_sub(n);
+            }
+        }
+        r
+    }
+
+    /// Benched Pokémon that attack damage can't touch (Tera; damage-preventing bench shields such as
+    /// Shaymin's / Rabsca's, unless `ignore_fx`: the damage isn't affected by effects on the target).
+    pub fn bench_protected(&self, pool: &Pool, q: usize, s: usize) -> bool {
+        self.bench_protected_x(pool, q, s, false)
+    }
+
+    pub fn bench_protected_x(&self, pool: &Pool, q: usize, s: usize, ignore_fx: bool) -> bool {
+        let d = pool.card(self.p[q].slots[s].top());
+        d.has(tag::TERA) || (!ignore_fx && self.bench_shield(pool, q, s, false))
+    }
+
+    /// A working PassiveBenchShield of q protects q's Benched slot s from damage (`effects`: from effects).
+    fn bench_shield(&self, pool: &Pool, q: usize, s: usize, effects: bool) -> bool {
+        if s == 0 && !self.p[q].need_active {
+            return false;
+        }
+        let top = self.p[q].slots[s].top();
+        (0..self.p[q].n as usize).any(|t| {
+            self.passive_on(pool, q, t).map_or(false, |ab| {
+                ab.effects.iter().any(|e| match *e {
+                    Effect::PassiveBenchShield { damage, effects: fx, filter } => (if effects { fx } else { damage }) && pool.fmatch(filter, top),
+                    _ => false,
+                })
+            })
+        })
+    }
+
+    /// Weakness of q's slot s right now (F04): none during a NoWeaknessNext turn, else the
+    /// first matching PassiveWeakness of q's opponent, else the printed one.
+    pub fn weakness_of(&self, pool: &Pool, q: usize, s: usize) -> Option<EType> {
+        let sl = &self.p[q].slots[s];
+        if sl.no_weak_turn == self.turn && self.turn > 0 {
+            return None;
+        }
+        let d = pool.card(sl.top());
+        if pool.any_passive_weakness {
+            let o = 1 - q;
+            for t in 0..self.p[o].n as usize {
+                if let Some(ab) = self.passive_on(pool, o, t) {
+                    for e in &ab.effects {
+                        if let Effect::PassiveWeakness { ref filter, etype } = *e {
+                            if filter.matches(d) {
+                                return Some(etype);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        d.weakness
+    }
+
+    /// Take slot s out of play: its cards go to hand (to_hand) or deck.
+    fn remove_from_play(&mut self, q: usize, s: usize, to_hand: bool) {
+        let pl = &mut self.p[q];
+        if s >= pl.n as usize {
+            return;
+        }
+        let sl = pl.slots[s];
+        let mut cards = [NONE; 3 + MAX_ENERGY + 1];
+        let mut k = 0;
+        for i in 0..sl.depth as usize {
+            cards[k] = sl.stack[i];
+            k += 1;
+        }
+        for i in 0..sl.n_energy as usize {
+            cards[k] = sl.energy[i];
+            k += 1;
+        }
+        if sl.tool != NONE {
+            cards[k] = sl.tool;
+            k += 1;
+        }
+        let track = self.track_info;
+        for &c in &cards[..k] {
+            if to_hand {
+                pl.hand.push(c);
+                if track {
+                    pl.known_hand.push_capped(c);
+                }
+            } else {
+                pl.deck.push(c);
+            }
+        }
+        let n = pl.n as usize;
+        for i in s..n - 1 {
+            pl.slots[i] = pl.slots[i + 1];
+        }
+        pl.n -= 1;
+        if s == 0 && !pl.need_active {
+            pl.need_active = true;
+            pl.status = 0;
+        }
+        if !to_hand {
+            self.shuffle_deck(q);
+        }
+    }
+
+    /// KOs that happen in the middle of a turn (abilities, trainers): resolve them,
+    /// let players promote, then go back to the main phase.
+    fn midturn(&mut self, pool: &Pool) {
+        if self.phase != Phase::Main || self.atk.active {
+            return;
+        }
+        let ko = (0..2).any(|q| (0..self.p[q].n as usize).any(|s| self.is_ko(pool, q, s)) || (self.p[q].need_active));
+        if !ko {
+            return;
+        }
+        self.process_kos(pool, false);
+        if self.is_over() {
+            return;
+        }
+        self.after = After::ResumeMain;
+        self.next_promote(pool);
+    }
+
+    /// A Stadium turns off this card's ability.
+    #[inline]
+    fn stadium_no_ability(&self, pool: &Pool, d: &CardDef) -> bool {
+        self.stadium != NONE && self.stadium_effects(pool).iter().any(|e| matches!(e, Effect::NoAbilities { filter } if filter.matches(d)))
+    }
+
+    /// Does q's slot s have no Ability right now (Stadium, or a working PassiveAbilityLock in play, F06)?
+    /// A lock source's own working status is judged by Stadium locks only (no recursion).
+    pub fn ability_off(&self, pool: &Pool, q: usize, s: usize) -> bool {
+        let d = pool.card(self.p[q].slots[s].top());
+        if self.stadium_no_ability(pool, d) {
+            return true;
+        }
+        if !pool.any_ability_lock {
+            return false;
+        }
+        let active = s == 0 && !self.p[q].need_active;
+        for r in 0..2 {
+            for t in 0..self.p[r].n as usize {
+                let sd = pool.card(self.p[r].slots[t].top());
+                let Some(ab) = &sd.ability else { continue };
+                if ab.trigger != Trigger::Passive {
+                    continue;
+                }
+                for e in &ab.effects {
+                    if let Effect::PassiveAbilityLock { side, wh, ref filter, self_active } = *e {
+                        let src_active = t == 0 && !self.p[r].need_active;
+                        if (side == Sides::Opp && r == q)
+                            || (side == Sides::Own && r != q)
+                            || (wh == LockWhere::Active && !active)
+                            || (self_active && !src_active)
+                            || !filter.matches(d)
+                            || self.stadium_no_ability(pool, sd)
+                            || !self.requires_ok(pool, &ab.effects, r, t)
+                        {
+                            continue;
+                        }
+                        return true;
+                    }
+                }
+            }
+        }
+        false
+    }
+
+    // ------------------------------------------------------------ primitives
+
+    #[inline]
+    fn shuffle_deck(&mut self, i: usize) {
+        let Game { p, rng, .. } = self;
+        rng.shuffle(p[i].deck.as_mut_slice());
+        p[i].known_top = 0;
+        p[i].known_bottom = 0;
+    }
+
+    #[inline]
+    fn draw(&mut self, i: usize) -> bool {
+        let pl = &mut self.p[i];
+        match pl.deck.pop() {
+            Some(c) => {
+                pl.hand.push(c);
+                pl.known_top = pl.known_top.saturating_sub(1);
+                if pl.known_bottom > pl.deck.len {
+                    pl.known_bottom = pl.deck.len;
+                }
+                true
+            }
+            None => false,
+        }
+    }
+
+    /// Cards were taken off the top of q's deck / put under it: keep the known regions valid.
+    #[inline]
+    fn deck_changed(&mut self, q: usize, top_removed: u8, bottom_unknown: bool) {
+        let pl = &mut self.p[q];
+        pl.known_top = pl.known_top.saturating_sub(top_removed);
+        if bottom_unknown {
+            pl.known_bottom = 0;
+        }
+        let len = pl.deck.len;
+        pl.known_top = pl.known_top.min(len);
+        pl.known_bottom = pl.known_bottom.min(len - pl.known_top);
+    }
+
+    fn hand_to_deck(&mut self, i: usize) {
+        while let Some(c) = self.p[i].hand.pop() {
+            self.p[i].deck.push(c);
+        }
+        self.p[i].known_hand.clear();
+        self.shuffle_deck(i);
+    }
+
+    /// Card c (now in q's hand) is known to the opponent (F29).
+    #[inline]
+    fn reveal_in_hand(&mut self, q: usize, c: u16) {
+        if self.track_info {
+            self.p[q].known_hand.push_capped(c);
+        }
+    }
+
+    fn put_in_play(&mut self, q: usize, c: u16, turn: u16) {
+        let pl = &mut self.p[q];
+        if (pl.n as usize) < 6 {
+            let mut sl = Slot::new(c, turn);
+            sl.uid = pl.next_uid;
+            pl.next_uid = pl.next_uid.wrapping_add(1);
+            pl.slots[pl.n as usize] = sl;
+            pl.n += 1;
+        } else {
+            pl.discard.push(c);
+        }
+    }
+
+    /// Bench a Pokémon from hand/deck during its owner's turn (Risky Ruins etc.).
+    fn bench_from_effect(&mut self, pool: &Pool, q: usize, c: u16) {
+        let before = self.p[q].n;
+        self.put_in_play(q, c, self.turn);
+        if self.p[q].n > before {
+            let s = self.p[q].n as usize - 1;
+            for e in self.stadium_effects(pool) {
+                if let Effect::BenchPenalty { amount, ref filter } = *e {
+                    if filter.matches(pool.card(c)) {
+                        self.p[q].slots[s].damage += amount;
+                    }
+                }
+            }
+        }
+    }
+
+    /// Switch q's Active with Benched slot b (gust, switch, retreat): the new Active has no
+    /// Special Conditions; during its owner's turn it "moved up" (F03 SelfMovedUp).
+    fn swap_active(&mut self, q: usize, b: usize) {
+        let turn = self.turn;
+        let mine = q == self.cur as usize;
+        let pl = &mut self.p[q];
+        if b == 0 || b >= pl.n as usize {
+            return;
+        }
+        pl.slots.swap(0, b);
+        pl.status = 0;
+        if mine {
+            pl.slots[0].up_turn = turn;
+        }
+        // effects of attacks end when the Pokémon moves to the Bench (F06)
+        pl.slots[b].clear_attack_effects();
+    }
+
+    /// Recompute energy units of a slot (depends on the Pokémon, e.g. Prism Energy).
+    fn recount(&mut self, pool: &Pool, q: usize, s: usize) {
+        if pool.feat.energy_mod {
+            self.recount_mod(pool, q, s);
+        } else {
+            let sl = &mut self.p[q].slots[s];
+            let basic = pool.card(sl.top()).stage == 0;
+            sl.ecount = [0; N_TYPES];
+            sl.eany = 0;
+            sl.etotal = 0;
+            for k in 0..sl.n_energy as usize {
+                let d = pool.card(sl.energy[k]);
+                if d.any_if_basic && basic {
+                    sl.eany += 1;
+                    sl.etotal += 1;
+                } else {
+                    for t in 0..N_TYPES {
+                        sl.ecount[t] += d.provides[t];
+                    }
+                    sl.eany += d.provides_any;
+                    sl.etotal += d.provides_total + d.provides_any;
+                }
+            }
+        }
+        if s == 0 && pool.any_status_immune {
+            self.cure_if_immune(pool, q);
+        }
+    }
+
+    /// F21 recount: `attach_only` cards on a wrong holder are discarded; conditional provision
+    /// (`provides_if`), flexible units (`provides_flex`) and the player's PassiveEnergyBoost (`Player.e_boost`).
+    fn recount_mod(&mut self, pool: &Pool, q: usize, s: usize) {
+        // "If this card is attached to anything other than …, discard this card."
+        loop {
+            let sl = &self.p[q].slots[s];
+            let top = pool.card(sl.top());
+            let bad = (0..sl.n_energy as usize).find(|&k| pool.card(sl.energy[k]).attach_only.as_ref().map_or(false, |f| !f.matches(top)));
+            match bad {
+                Some(k) => {
+                    let pl = &mut self.p[q];
+                    let sl = &mut pl.slots[s];
+                    let c = sl.energy[k];
+                    sl.n_energy -= 1;
+                    sl.energy[k] = sl.energy[sl.n_energy as usize];
+                    pl.discard.push(c);
+                }
+                None => break,
+            }
+        }
+        let boost = match Game::eff_at(pool, self.p[q].e_boost) {
+            Some(&Effect::PassiveEnergyBoost { filter, provides_each }) => Some((filter, provides_each)),
+            _ => None,
+        };
+        let sl = self.p[q].slots[s];
+        let n = sl.n_energy as usize;
+        let n_special = sl.energy[..n].iter().filter(|&&c| !pool.card(c).basic_energy).count();
+        let (mut ec, mut any, mut tot, mut fm, mut fnn) = ([0u8; N_TYPES], 0u8, 0u8, [0u16; 2], [0u8; 2]);
+        for &c in &sl.energy[..n] {
+            let d = pool.card(c);
+            let other_special = n_special > (!d.basic_energy) as usize;
+            let (mut pr, mut t, mut a, fl) = energy_units(pool, sl.top(), c, other_special);
+            if let Some(pi) = &d.provides_if {
+                if let Some(cond) = &pi.cond {
+                    if pi.holder.as_ref().map_or(true, |f| f.matches(pool.card(sl.top()))) && (!pi.other_special || other_special) && self.cond(pool, q, s, cond) {
+                        pr = pi.provides;
+                        t = pi.provides_total + pi.provides_any;
+                        a = pi.provides_any;
+                    }
+                }
+            }
+            if let Some((f, each)) = boost {
+                if pool.fmatch(f, c) {
+                    for x in pr.iter_mut() {
+                        if *x > 0 {
+                            t = t + each - *x;
+                            *x = each;
+                        }
+                    }
+                }
+            }
+            for k in 0..N_TYPES {
+                ec[k] += pr[k];
+            }
+            any += a;
+            tot += t;
+            if fl.1 > 0 {
+                let k = if fm[0] == 0 || fm[0] == fl.0 { 0 } else { 1 };
+                fm[k] = fl.0;
+                fnn[k] += fl.1;
+            }
+        }
+        let sl = &mut self.p[q].slots[s];
+        sl.ecount = ec;
+        sl.eany = any;
+        sl.etotal = tot;
+        sl.flex_m = fm;
+        sl.flex_n = fnn;
+    }
+
+    /// The working PassiveEnergyBoost of player q (the first one found), and the prize comparison read by
+    /// conditional energy (F21).
+    fn energy_state(&self, pool: &Pool, q: usize) -> (EffRef, bool) {
+        let mut boost = EffRef::NONE;
+        for s in 0..self.p[q].n as usize {
+            let top = self.p[q].slots[s].top();
+            let Some(ab) = &pool.card(top).ability else { continue };
+            if ab.trigger != Trigger::Passive {
+                continue;
+            }
+            if let Some(i) = ab.effects.iter().position(|e| matches!(e, Effect::PassiveEnergyBoost { .. })) {
+                if self.passive_on(pool, q, s).is_some() {
+                    boost = EffRef { card: top, list: 1, idx: i as u8 };
+                    break;
+                }
+            }
+        }
+        (boost, self.p[q].prizes.len() > self.p[1 - q].prizes.len())
+    }
+
+    /// Recount every Pokémon of a player whose game-wide energy state changed (F21; after every step).
+    fn refresh_energy(&mut self, pool: &Pool) {
+        for q in 0..2 {
+            let st = self.energy_state(pool, q);
+            if st != (self.p[q].e_boost, self.p[q].e_more) {
+                self.p[q].e_boost = st.0;
+                self.p[q].e_more = st.1;
+                for s in 0..self.p[q].n as usize {
+                    self.recount(pool, q, s);
+                }
+            }
+        }
+    }
+
+    /// Can q's Active not be affected by this Special Condition bit right now (F05)?
+    pub fn status_immune(&self, pool: &Pool, q: usize, bit: u8) -> bool {
+        if !pool.any_status_immune {
+            return false;
+        }
+        let pl = &self.p[q];
+        if pl.n == 0 || pl.need_active {
+            return false;
+        }
+        let sl = &pl.slots[0];
+        let d = pool.card(sl.top());
+        for e in self.stadium_effects(pool) {
+            if let Effect::NoStatus { ref filter, has_energy } = *e {
+                if filter.matches(d) && (!has_energy || sl.n_energy > 0) {
+                    return true;
+                }
+            }
+        }
+        for &c in &sl.energy[..sl.n_energy as usize] {
+            if let Some(f) = &pool.card(c).status_immune {
+                if f.matches(d) {
+                    return true;
+                }
+            }
+        }
+        if let Some(ab) = self.passive_on(pool, q, 0) {
+            for e in &ab.effects {
+                if let Effect::PassiveStatusImmune { statuses } = *e {
+                    if statuses & bit != 0 {
+                        return true;
+                    }
+                }
+            }
+        }
+        false
+    }
+
+    /// The Active recovers from the Special Conditions it is immune to (F05).
+    fn cure_if_immune(&mut self, pool: &Pool, q: usize) {
+        let st = self.p[q].status;
+        if st == 0 {
+            return;
+        }
+        let mut keep = st;
+        for bit in [POISON, BURN, ASLEEP, PARA, CONF] {
+            if st & bit != 0 && self.status_immune(pool, q, bit) {
+                keep &= !bit;
+            }
+        }
+        self.p[q].status = keep;
+    }
+
+    // ------------------------------------------------- effect immunity (F19)
+
+    /// Source of the effect list `er` for effect prevention: `fx::ATTACK`, `fx::ABILITY`, or 0 (Trainers etc.).
+    #[inline]
+    pub fn fx_kind(er: EffRef) -> u8 {
+        if is_attack_list(er.list) {
+            fx::ATTACK
+        } else if er.list == 1 {
+            fx::ABILITY
+        } else {
+            0
+        }
+    }
+
+    /// The Pokémon attacking now for player `by` (the attack's attacker, else `by`'s Active).
+    #[inline]
+    pub fn attacker_card(&self, by: usize) -> u16 {
+        if self.atk.active && by == self.cur as usize && self.atk.attacker != NONE {
+            self.atk.attacker
+        } else if self.p[by].n > 0 && !self.p[by].need_active {
+            self.p[by].slots[0].top()
+        } else {
+            NONE
+        }
+    }
+
+    /// Are effects of `by`'s attacks (`kind` = fx::ATTACK, by the Pokémon `src`) / abilities (fx::ABILITY)
+    /// prevented on q's slot s? Damage is not an effect (`dmg_blocked`).
+    pub fn fx_blocked(&self, pool: &Pool, by: usize, kind: u8, src: u16, q: usize, s: usize) -> bool {
+        if kind == 0 || by == q || !pool.feat.fx_shield || s >= self.p[q].n as usize {
+            return false;
+        }
+        let sl = &self.p[q].slots[s];
+        let top = sl.top();
+        let src_ok = |f: FRef| src == NONE || pool.fmatch(f, src);
+        if kind == fx::ATTACK {
+            if sl.shield_turn == self.turn && self.turn > 0 && sl.shield_flags & sh::FX != 0 && src_ok(self.shield_attacker(pool, sl)) {
+                return true;
+            }
+            if sl.energy[..sl.n_energy as usize].iter().any(|&c| pool.card(c).prevent_effects && holder_ok(pool, c, top)) {
+                return true;
+            }
+            if self.bench_shield(pool, q, s, true) {
+                return true;
+            }
+            for t in 0..self.p[q].n as usize {
+                if let Some(ab) = self.passive_on(pool, q, t) {
+                    if ab.effects.iter().any(|e| matches!(*e, Effect::PassivePreventEffectsAll { filter } if pool.fmatch(filter, top))) {
+                        return true;
+                    }
+                }
+            }
+        }
+        if let Some(ab) = self.passive_on(pool, q, s) {
+            for e in &ab.effects {
+                if let Effect::PassivePreventEffects { from, attacker } = *e {
+                    if from & kind != 0 && (kind != fx::ATTACK || src_ok(attacker)) {
+                        return true;
+                    }
+                }
+            }
+        }
+        false
+    }
+
+    /// The attacker filter of slot `sl`'s shield (`FRef::NONE` = every attacker).
+    #[inline]
+    fn shield_attacker(&self, pool: &Pool, sl: &Slot) -> FRef {
+        match Game::eff_at(pool, sl.shield_ref) {
+            Some(&Effect::Shield { attacker, .. }) | Some(&Effect::ShieldTarget { attacker, .. }) => attacker,
+            _ => FRef::NONE,
+        }
+    }
+
+    /// May an effect from source `kind` used by player `by` affect player t's slot s?
+    #[inline]
+    fn fx_ok(&self, pool: &Pool, kind: u8, by: usize, t: usize, s: usize) -> bool {
+        t == by || kind == 0 || !pool.feat.fx_shield || !self.fx_blocked(pool, by, kind, self.attacker_src(kind, by), t, s)
+    }
+
+    /// The source Pokémon read by attacker filters: the attacker for attacks, none for abilities.
+    #[inline]
+    fn attacker_src(&self, kind: u8, by: usize) -> u16 {
+        if kind == fx::ATTACK {
+            self.attacker_card(by)
+        } else {
+            NONE
+        }
+    }
+
+    /// May an effect from source `kind` used by player `by` put damage counters on player t's slot s
+    /// (effect prevention, and Battle Cage's NoBenchCounters for the Bench)?
+    #[inline]
+    fn counters_ok(&self, pool: &Pool, kind: u8, by: usize, t: usize, s: usize) -> bool {
+        self.fx_ok(pool, kind, by, t, s) && !(pool.feat.no_bench_counters && kind != 0 && t != by && (s > 0 || self.p[t].need_active) && self.no_bench_counters(pool))
+    }
+
+    #[inline]
+    fn no_bench_counters(&self, pool: &Pool) -> bool {
+        self.stadium_effects(pool).iter().any(|e| matches!(e, Effect::NoBenchCounters))
+    }
+
+    /// Is the damage of the current attack of player p to player q's slot s prevented by a shield /
+    /// immunity on it (F19 step 5 prevention)? `src` = the attacking card.
+    pub fn dmg_shielded(&self, pool: &Pool, q: usize, s: usize, src: u16) -> bool {
+        let sl = &self.p[q].slots[s];
+        if sl.shield_turn == self.turn && self.turn > 0 && sl.shield_flags & sh::DMG != 0 && pool.fmatch(self.shield_attacker(pool, sl), src) {
+            return true;
+        }
+        if let Some(ab) = self.passive_on(pool, q, s) {
+            if ab.effects.iter().any(|e| matches!(e, Effect::PassiveImmune { filter } if filter.matches(pool.card(src)))) {
+                return true;
+            }
+        }
+        false
+    }
+
+    // ------------------------------------------------- costs (F20)
+
+    /// The cost of q's slot s's attack i right now: (cost by type, "n Energy of any type less").
+    pub fn attack_cost(&self, pool: &Pool, q: usize, s: usize, i: usize) -> ([u8; N_TYPES], u8) {
+        let sl = &self.p[q].slots[s];
+        let d = pool.card(sl.top());
+        let atk = &d.attacks[i];
+        let mut cost = atk.cost;
+        if !pool.feat.cost_mod {
+            return (cost, 0);
+        }
+        if let Some(c) = &atk.free_if {
+            if self.cond(pool, q, s, c) {
+                return ([0; N_TYPES], 0);
+            }
+        }
+        let (mut plus, mut minus, mut any_less) = (0i32, 0i32, 0u8);
+        let name_ok = |n: &Option<Name32>| n.map_or(true, |n| Name32::new(&atk.name) == n);
+        if let Some(ab) = self.passive_on(pool, q, s) {
+            for e in &ab.effects {
+                match *e {
+                    Effect::CostSet { ref attack, cost: c } if name_ok(attack) => cost = c,
+                    Effect::CostLess { ref attack, n, per } if name_ok(attack) => {
+                        minus += n as i32;
+                        if per == Some(CostPer::OppPrizesTaken) {
+                            minus += 6 - self.p[1 - q].prizes.len() as i32;
+                        }
+                    }
+                    _ => {}
+                }
+            }
+        }
+        for e in self.stadium_effects(pool) {
+            if let Effect::StadiumCost { delta, filter } = *e {
+                if pool.fmatch(filter, sl.top()) {
+                    if delta > 0 {
+                        plus += delta as i32;
+                    } else {
+                        minus -= delta as i32;
+                    }
+                }
+            }
+        }
+        for e in self.tool_effects(pool, sl) {
+            if let Effect::ToolCost { delta, symbol, ref cond } = *e {
+                if cond.as_ref().map_or(true, |c| self.cond(pool, q, s, c)) {
+                    match symbol {
+                        CostSym::Any if delta < 0 => any_less += (-delta) as u8,
+                        _ if delta > 0 => plus += delta as i32,
+                        _ => minus -= delta as i32,
+                    }
+                }
+            }
+        }
+        if sl.cost_up_turn == self.turn && self.turn > 0 {
+            plus += sl.cost_up_atk as i32;
+        }
+        cost[COLORLESS] = (cost[COLORLESS] as i32 + plus - minus).clamp(0, 30) as u8;
+        (cost, any_less)
+    }
+
+    /// Energy units q's slot s still misses to use attack i (F20 cost modifiers; "any type less" picks the
+    /// best symbol to drop).
+    pub fn attack_missing(&self, pool: &Pool, q: usize, s: usize, i: usize) -> u8 {
+        let sl = &self.p[q].slots[s];
+        if !pool.feat.cost_mod {
+            return slot_missing(sl, &pool.card(sl.top()).attacks[i].cost);
+        }
+        let (mut cost, any_less) = self.attack_cost(pool, q, s, i);
+        for _ in 0..any_less {
+            let mut best: Option<(u8, usize)> = None;
+            for t in 0..N_TYPES {
+                if cost[t] > 0 {
+                    cost[t] -= 1;
+                    let m = slot_missing(sl, &cost);
+                    cost[t] += 1;
+                    if best.map_or(true, |(bm, _)| m < bm) {
+                        best = Some((m, t));
+                    }
+                }
+            }
+            if let Some((_, t)) = best {
+                cost[t] -= 1;
+            }
+        }
+        slot_missing(sl, &cost)
+    }
+
+    fn cure_both(&mut self, pool: &Pool) {
+        if pool.any_status_immune {
+            self.cure_if_immune(pool, 0);
+            self.cure_if_immune(pool, 1);
+        }
+    }
+
+    fn attach_energy(&mut self, pool: &Pool, q: usize, s: usize, c: u16) {
+        let pl = &mut self.p[q];
+        let sl = &mut pl.slots[s];
+        if sl.n_energy as usize >= MAX_ENERGY {
+            pl.discard.push(c);
+            return;
+        }
+        sl.energy[sl.n_energy as usize] = c;
+        sl.n_energy += 1;
+        self.recount(pool, q, s);
+    }
+
+    fn remove_energy(&mut self, pool: &Pool, q: usize, s: usize, k: usize) -> u16 {
+        let pl = &mut self.p[q];
+        let sl = &mut pl.slots[s];
+        let c = sl.energy[k];
+        sl.n_energy -= 1;
+        sl.energy[k] = sl.energy[sl.n_energy as usize];
+        self.recount(pool, q, s);
+        c
+    }
+
+    /// Index of the last attached copy of card `c` (picks are by card id; equal ids are equivalent).
+    #[inline]
+    fn energy_index(&self, q: usize, s: usize, c: u16) -> Option<usize> {
+        let sl = &self.p[q].slots[s];
+        (0..sl.n_energy as usize).rev().find(|&k| sl.energy[k] == c)
+    }
+
+    fn discard_energy(&mut self, pool: &Pool, q: usize, s: usize, k: usize) {
+        let uid = self.p[q].slots[s].uid;
+        let c = self.remove_energy(pool, q, s, k);
+        self.energy_discarded(pool, q, uid, c);
+    }
+
+    /// Energy card c, just removed from q's Pokémon with Slot.uid `uid`, goes to the discard pile. Boomerang
+    /// Energy discarded by an effect of its holder's attack is remembered for re-attaching (F23).
+    fn energy_discarded(&mut self, pool: &Pool, q: usize, uid: u8, c: u16) {
+        self.p[q].discard.push(c);
+        if pool.feat.boomerang && self.atk.active && q == self.cur as usize && uid == self.atk.uid && pool.card(c).boomerang && (self.atk.n_boomer as usize) < 2 {
+            self.atk.boomer[self.atk.n_boomer as usize] = c;
+            self.atk.n_boomer += 1;
+        }
+    }
+
+    fn inflict(&mut self, pool: &Pool, q: usize, st: Status) {
+        if self.p[q].n == 0 || self.p[q].need_active || self.status_immune(pool, q, st.bit()) {
+            return;
+        }
+        let s = &mut self.p[q].status;
+        match st {
+            Status::Poisoned => *s |= POISON,
+            Status::Burned => *s |= BURN,
+            Status::Asleep => *s = (*s & (POISON | BURN)) | ASLEEP,
+            Status::Paralyzed => *s = (*s & (POISON | BURN)) | PARA,
+            Status::Confused => *s = (*s & (POISON | BURN)) | CONF,
+        }
+    }
+
+    /// Heal q's slot s; a heal of at least 10 marks it "healed this turn".
+    fn heal(&mut self, q: usize, s: usize, amount: u16) {
+        let turn = self.turn;
+        let sl = &mut self.p[q].slots[s];
+        let before = sl.damage;
+        sl.damage = sl.damage.saturating_sub(amount);
+        if before - sl.damage >= 10 {
+            sl.healed_turn = turn;
+        }
+    }
+
+    fn evolve_slot(&mut self, pool: &Pool, q: usize, s: usize, c: u16) {
+        let turn = self.turn;
+        let pl = &mut self.p[q];
+        let sl = &mut pl.slots[s];
+        if (sl.depth as usize) < 3 {
+            sl.stack[sl.depth as usize] = c;
+            sl.depth += 1;
+        } else {
+            pl.discard.push(c);
+        }
+        sl.entered = turn;
+        sl.clear_attack_effects();
+        if s == 0 {
+            pl.status = 0;
+        }
+        self.recount(pool, q, s);
+    }
+
+
+    #[inline]
+    fn group_used(&self, q: usize, g: u16) -> bool {
+        g != 0 && self.p[q].groups_used[..self.p[q].n_groups as usize].contains(&g)
+    }
+
+    fn use_group(&mut self, q: usize, g: u16) {
+        if g != 0 && !self.group_used(q, g) {
+            let pl = &mut self.p[q];
+            if (pl.n_groups as usize) < pl.groups_used.len() {
+                pl.groups_used[pl.n_groups as usize] = g;
+                pl.n_groups += 1;
+            }
+        }
+    }
+
+    #[inline]
+    fn reset_registers(&mut self) {
+        self.n_sel = 0;
+        self.x = 0;
+        self.ptypes = 0;
+    }
+
+    pub fn cond(&self, pool: &Pool, p: usize, target: usize, c: &Cond) -> bool {
+        let me = &self.p[p];
+        let op = &self.p[1 - p];
+        let opp_active = op.n > 0 && !op.need_active;
+        match *c {
+            Cond::MyPrizesEq { n } => me.prizes.len() == n as usize,
+            Cond::MyPrizesLe { n } => me.prizes.len() <= n as usize,
+            Cond::OppPrizesEq { n } => op.prizes.len() == n as usize,
+            Cond::OppPrizesLe { n } => op.prizes.len() <= n as usize,
+            Cond::MorePrizesThanOpp => me.prizes.len() > op.prizes.len(),
+            Cond::KoLastTurn { by_attack } => {
+                if by_attack {
+                    me.ko_last_by_atk != 0
+                } else {
+                    me.ko_last_turn
+                }
+            }
+            Cond::LastCardInHand => me.hand.len() <= 1,
+            Cond::TargetIsType { etype } => target < me.n as usize && pool.card(me.slots[target].top()).ptype == etype,
+            Cond::HaveTera => me.in_play().iter().any(|s| pool.card(s.top()).has(tag::TERA)),
+            Cond::OppBenchGe { n } => op.n as usize > n as usize,
+            Cond::ActiveEnergyGe { n } => me.n > 0 && me.slots[0].etotal >= n,
+            Cond::SelfActive => target == 0 && !me.need_active,
+            Cond::SelfDamaged => target < me.n as usize && me.slots[target].damage > 0,
+            Cond::SelfCountersGe { n } => target < me.n as usize && me.slots[target].damage >= n as u16 * 10,
+            Cond::KoLastTurnMatch { ref filter, by_attack } => {
+                me.ko_last_cards.iter().enumerate().any(|(k, &c)| c != NONE && (!by_attack || me.ko_last_by_atk & (1 << k) != 0) && filter.matches(pool.card(c)))
+            }
+            Cond::Heads => self.last_coin,
+            Cond::Tails => !self.last_coin,
+            Cond::SelfEnergyGe { n } => target < me.n as usize && me.slots[target].etotal >= n,
+            Cond::SelfHasSpecialEnergy => target < me.n as usize && me.slots[target].energy[..me.slots[target].n_energy as usize].iter().any(|&c| !pool.card(c).basic_energy),
+            Cond::StadiumInPlay => self.stadium != NONE,
+            Cond::OppActiveEx => opp_active && pool.card(op.slots[0].top()).has(tag::EX),
+            Cond::OppActiveTera => opp_active && pool.card(op.slots[0].top()).has(tag::TERA),
+            Cond::OppActiveStage { n } => opp_active && pool.card(op.slots[0].top()).stage == n,
+            Cond::OppActiveEvolution => opp_active && pool.card(op.slots[0].top()).stage > 0,
+            Cond::OppActiveType { etype } => opp_active && pool.card(op.slots[0].top()).ptype == etype,
+            Cond::OppActiveHasAbility => opp_active && pool.card(op.slots[0].top()).ability.is_some(),
+            Cond::OppActiveDamaged => opp_active && op.slots[0].damage > 0,
+            Cond::OppPrizesGe { n } => op.prizes.len() >= n as usize,
+            Cond::HandHas { n, ref filter } => me.hand.as_slice().iter().filter(|&&c| filter.matches(pool.card(c))).count() >= n as usize,
+            Cond::DiscardHas { n, ref filter } => me.discard.as_slice().iter().filter(|&&c| filter.matches(pool.card(c))).count() >= n as usize,
+            Cond::InPlayHas { n, ref filter } => me.in_play().iter().filter(|s| filter.matches(pool.card(s.top()))).count() >= n as usize,
+            Cond::SelfHasEnergy { etype } => target < me.n as usize && me.slots[target].ecount[etype as usize] > 0,
+            Cond::MyDeckGe { n } => me.deck.len() >= n as usize,
+            Cond::ActiveMatch { ref filter } => me.n > 0 && !me.need_active && filter.matches(pool.card(me.slots[0].top())),
+            Cond::BenchHas { n, ref filter } => {
+                let lo = if me.need_active { 0 } else { 1 };
+                me.slots[lo.min(me.n as usize)..me.n as usize].iter().filter(|s| filter.matches(pool.card(s.top()))).count() >= n as usize
+            }
+            Cond::AllInPlay { ref filter } => me.in_play().iter().all(|s| filter.matches(pool.card(s.top()))),
+            Cond::MyFirstTurn => (self.turn == 1 && self.first as usize == p) || (self.turn == 2 && self.first as usize != p),
+            Cond::WentFirst => self.first as usize == p,
+            Cond::OppActiveCountersEq { n } => opp_active && op.slots[0].damage == n as u16 * 10,
+            Cond::OppDiscardHas { n, ref filter } => op.discard.as_slice().iter().filter(|&&c| filter.matches(pool.card(c))).count() >= n as usize,
+            Cond::PlayedSupporter { ref filter } => me.supporter_card != NONE && filter.matches(pool.card(me.supporter_card)),
+            Cond::SelfMovedUp => target == 0 && !me.need_active && me.n > 0 && me.slots[0].up_turn == self.turn,
+            Cond::SelfHealed => target < me.n as usize && me.slots[target].healed_turn == self.turn,
+            Cond::SharedTypeInPlay => {
+                let mask = |pl: &Player| pl.in_play().iter().fold(0u16, |m, s| m | 1 << pool.card(s.top()).ptype as u16);
+                mask(me) & mask(op) != 0
+            }
+            Cond::AllyAttackedLastTurn { ref filter } => {
+                me.last_atk_card != NONE
+                    && self.turn >= 2
+                    && me.last_atk_turn == self.turn - 2
+                    && filter.matches(pool.card(me.last_atk_card))
+                    && (target >= me.n as usize || me.slots[target].uid != me.last_atk_uid)
+                    && me.in_play().iter().any(|s| s.uid == me.last_atk_uid)
+            }
+            Cond::UsedAttackLastTurn { name } | Cond::AnyUsedAttackLastTurn { name } => {
+                let any = matches!(c, Cond::AnyUsedAttackLastTurn { .. });
+                me.last_atk_card != NONE
+                    && self.turn >= 2
+                    && me.last_atk_turn == self.turn - 2
+                    && (any || (target < me.n as usize && me.slots[target].uid == me.last_atk_uid))
+                    && pool.card(me.last_atk_card).attacks.get(me.last_atk_idx as usize).map_or(false, |a| Name32::new(&a.name) == name)
+            }
+            Cond::SelfHasCard { ref filter } => {
+                target < me.n as usize && {
+                    let sl = &me.slots[target];
+                    sl.energy[..sl.n_energy as usize].iter().any(|&c| filter.matches(pool.card(c))) || (sl.tool != NONE && filter.matches(pool.card(sl.tool)))
+                }
+            }
+            Cond::SelfHasStatus => target == 0 && !me.need_active && me.status != 0,
+            Cond::StadiumIs { ref filter } => self.stadium != NONE && filter.matches(pool.card(self.stadium)),
+            Cond::XGe { n } => self.x >= n,
+            Cond::SelHasActive => self.sel[..self.n_sel as usize].contains(&0),
+            Cond::BenchSpace => me.n < 6,
+        }
+    }
+
+    // ------------------------------------------------------------------ legal
+
+    pub fn legal(&self, pool: &Pool, out: &mut ActList) {
+        out.clear();
+        match self.phase {
+            Phase::Over => {}
+            Phase::Setup(q) => {
+                let pl = &self.p[q as usize];
+                let mut seen = Seen::new();
+                for (h, &c) in pl.hand.as_slice().iter().enumerate() {
+                    if pool.is_basic(c) && seen.insert(c) {
+                        if pl.n == 0 {
+                            out.push(Action::SetupActive(h as u8));
+                        } else if pl.n < 6 {
+                            out.push(Action::SetupBench(h as u8));
+                        }
+                    }
+                }
+                if pl.n > 0 {
+                    out.push(Action::SetupDone);
+                }
+            }
+            Phase::Promote(q) => {
+                for i in 0..self.p[q as usize].n {
+                    out.push(Action::Promote(i));
+                }
+            }
+            Phase::Choose(q) => self.legal_choice(pool, q as usize, out),
+            Phase::Main => self.legal_main(pool, out),
+        }
+    }
+
+    fn legal_choice<S: Sink>(&self, pool: &Pool, q: usize, out: &mut S) {
+        let ch = &self.choice;
+        match ch.kind {
+            ChoiceKind::PickCard => {
+                let rule = self.pick_rule(pool);
+                let mut seen = Seen::new();
+                let (zone, lo, hi) = self.choice_region();
+                for &c in &zone[lo..hi] {
+                    if self.card_ok(pool, &rule, c) && seen.insert(c) {
+                        out.put(Action::Pick(c));
+                    }
+                }
+                if ch.picked >= ch.min || out.count() == 0 {
+                    out.put(Action::StopPick);
+                }
+            }
+            ChoiceKind::PickEnergy => {
+                let sl = &self.p[ch.who as usize].slots[ch.ctx_slot as usize];
+                let mut seen = Seen::new();
+                for k in 0..sl.n_energy as usize {
+                    let c = sl.energy[k];
+                    if self.energy_ok(pool, c) && seen.insert(c) {
+                        out.put(Action::Pick(c));
+                    }
+                }
+                if ch.picked >= ch.min || out.count() == 0 {
+                    out.put(Action::StopPick);
+                }
+            }
+            ChoiceKind::PickSlot => {
+                for side in 0..2u8 {
+                    if ch.sides & (1 << side) == 0 {
+                        continue;
+                    }
+                    let t = if side == 0 { q } else { 1 - q };
+                    for s in ch.lo as usize..self.p[t].n as usize {
+                        if self.slot_ok(pool, q, t, s) {
+                            out.put(Action::PickSlot(side << 4 | s as u8));
+                        }
+                    }
+                }
+                if (ch.picked >= ch.min && ch.purpose != Purpose::AttachRecipient) || out.count() == 0 {
+                    out.put(Action::StopPick);
+                }
+            }
+            ChoiceKind::YesNo => {
+                out.put(Action::PickOpt(0));
+                out.put(Action::PickOpt(1));
+            }
+            ChoiceKind::PickAmount | ChoiceKind::PickOpt => {
+                for k in 0..ch.n_opts.max(1) {
+                    out.put(Action::PickOpt(k));
+                }
+            }
+        }
+    }
+
+    /// The effect a choice / resume entry points at.
+    pub fn eff_at<'a>(pool: &'a Pool, er: EffRef) -> Option<&'a Effect> {
+        if er.card == NONE {
+            return None;
+        }
+        Game::effect_list(pool, er.card, er.list).get(er.idx as usize)
+    }
+
+    /// The effect that opened the current choice (None for engine-rule choices).
+    pub fn choice_effect<'a>(&self, pool: &'a Pool) -> Option<&'a Effect> {
+        if self.choice.purpose == Purpose::Effect || self.choice.purpose == Purpose::AttachRecipient {
+            Game::eff_at(pool, self.choice.eff)
+        } else {
+            None
+        }
+    }
+
+    /// Cards a PickCard choice looks at: (zone, lo, hi).
+    pub fn choice_region(&self) -> (&[u16], usize, usize) {
+        let pl = &self.p[self.choice.who as usize];
+        match self.choice.zone {
+            Src::Deck => (pl.deck.as_slice(), 0, pl.deck.len()),
+            Src::Discard => (pl.discard.as_slice(), 0, pl.discard.len()),
+            Src::Top => {
+                let n = pl.deck.len();
+                (pl.deck.as_slice(), n.saturating_sub(self.choice.look as usize), n)
+            }
+            Src::Bottom => (pl.deck.as_slice(), 0, (self.choice.look as usize).min(pl.deck.len())),
+            Src::Hand | Src::OppHand => (pl.hand.as_slice(), 0, pl.hand.len()),
+        }
+    }
+
+    fn pick_rule(&self, pool: &Pool) -> PickRule {
+        let ch = &self.choice;
+        let who = ch.who as usize;
+        let mut r = PickRule { filter: CardFilter::default(), basic_only: false, bench_room: false, candy_root: NONE, recipient: true, alt: None, main_left: u8::MAX, alt_left: 0, avoid: 0 };
+        if ch.purpose == Purpose::Effect {
+            if let Some(e) = Game::eff_at(pool, ch.eff) {
+                r.filter = pick_filter(e);
+                match *e {
+                    Effect::Search { n, alt, n_main, n_alt, exclusive, distinct_types, distinct_from_prev, .. } => {
+                        let picked_main = ch.picked - ch.picked_alt;
+                        if let Some(f) = pool.f(alt) {
+                            r.alt = Some(*f);
+                            r.alt_left = if exclusive && picked_main > 0 { 0 } else { n_alt.unwrap_or(n).saturating_sub(ch.picked_alt) };
+                        }
+                        r.main_left = if exclusive && ch.picked_alt > 0 { 0 } else { n_main.unwrap_or(n).saturating_sub(picked_main) };
+                        if distinct_types {
+                            r.avoid |= self.ctypes;
+                        }
+                        if distinct_from_prev {
+                            r.avoid |= self.ptypes;
+                        }
+                    }
+                    _ => {}
+                }
+                match e {
+                    Effect::BenchFromDiscard { .. } => r.basic_only = true,
+                    Effect::RareCandy => {
+                        let s = ch.ctx_slot as usize;
+                        r.candy_root = if s < self.p[who].n as usize { pool.card(self.p[who].slots[s].top()).name_id } else { NONE - 1 };
+                    }
+                    _ => {}
+                }
+            }
+        }
+        match ch.dest {
+            Dst::Bench => {
+                r.basic_only = true;
+                r.bench_room = true;
+            }
+            Dst::AttachChosen => r.recipient = (0..self.p[who].n as usize).any(|s| self.recipient_ok(pool, who, s)),
+            _ => {}
+        }
+        r
+    }
+
+    #[inline]
+    fn card_ok(&self, pool: &Pool, r: &PickRule, c: u16) -> bool {
+        let d = pool.card(c);
+        if (r.basic_only && !d.is_basic()) || !r.recipient {
+            return false;
+        }
+        let main = r.main_left > 0 && r.filter.matches(d);
+        if !main && !(r.alt_left > 0 && r.alt.as_ref().map_or(false, |f| f.matches(d))) {
+            return false;
+        }
+        if r.avoid != 0 && type_mask(d) & r.avoid != 0 {
+            return false;
+        }
+        if r.bench_room && self.p[self.choice.who as usize].n >= 6 {
+            return false;
+        }
+        if r.candy_root != NONE && !(d.is_pokemon() && d.stage == 2 && d.root == r.candy_root) {
+            return false;
+        }
+        true
+    }
+
+    fn has_candidate(&self, pool: &Pool) -> bool {
+        let rule = self.pick_rule(pool);
+        let (zone, lo, hi) = self.choice_region();
+        zone[lo..hi].iter().any(|&c| self.card_ok(pool, &rule, c))
+    }
+
+    /// May the attached card `c` be picked in the current PickEnergy choice?
+    fn energy_ok(&self, pool: &Pool, c: u16) -> bool {
+        match self.choice_effect(pool) {
+            Some(Effect::OppEnergyDiscard { special_only: true, .. }) => !pool.card(c).basic_energy,
+            Some(Effect::MoveBasicEnergy) => pool.card(c).basic_energy,
+            Some(Effect::DiscardEnergy { filter, .. } | Effect::MoveEnergy { filter, .. }) => filter.matches(pool.card(c)),
+            _ => true,
+        }
+    }
+
+    fn any_energy(&self, pool: &Pool) -> bool {
+        let sl = &self.p[self.choice.who as usize].slots[self.choice.ctx_slot as usize];
+        (0..sl.n_energy as usize).any(|k| self.energy_ok(pool, sl.energy[k]))
+    }
+
+    /// Recipient rules of the effect behind an AttachChosen pick (player q's slot s).
+    fn recipient_ok(&self, pool: &Pool, q: usize, s: usize) -> bool {
+        let pl = &self.p[q];
+        if s >= pl.n as usize || (s == 0 && pl.need_active) {
+            return false;
+        }
+        // "This card can only be attached to …" (F21)
+        let c = self.choice.pending;
+        if c != NONE && pool.card(c).attach_only.as_ref().map_or(false, |f| !f.matches(pool.card(pl.slots[s].top()))) {
+            return false;
+        }
+        match Game::eff_at(pool, self.choice.eff) {
+            Some(&Effect::AccelFromDiscard { bench_only, recipient, .. }) => (!bench_only || s > 0) && recipient.map_or(true, |r| pool.card(pl.slots[s].top()).ptype == r),
+            Some(&Effect::Attach { to, distinct_targets, .. }) => self.to_ok(pool, to, q, s) && !(distinct_targets && self.sel[..self.n_sel as usize].contains(&(s as u8))),
+            Some(&Effect::Search { to, .. }) => self.to_ok(pool, to, q, s),
+            _ => true,
+        }
+    }
+
+    /// An attach's `to` rules (position + recipient filter) for q's slot s.
+    #[inline]
+    fn to_ok(&self, pool: &Pool, to: AttachTo, q: usize, s: usize) -> bool {
+        (match to.wh {
+            ToWhere::Any => true,
+            ToWhere::Bench => s > 0,
+            ToWhere::Active => s == 0,
+            ToWhere::Itself => s == self.choice.ctx_slot as usize,
+        }) && pool.fmatch(to.filter, self.p[q].slots[s].top())
+    }
+
+    /// Does q's slot s (relative to the effect's own Pokémon `me`, Sel, and `src` for "Other") satisfy `w`?
+    /// `t` is the player the slot belongs to.
+    fn eslot_ok(&self, w: ESlot, p: usize, t: usize, s: usize, me: usize, src: Option<(usize, usize)>) -> bool {
+        let pl = &self.p[t];
+        if s >= pl.n as usize || (s == 0 && pl.need_active) {
+            return false;
+        }
+        let own = t == p;
+        match w {
+            ESlot::Itself => own && s == me,
+            ESlot::OwnAny => own,
+            ESlot::OwnBench => own && s > 0,
+            ESlot::OwnActive => own && s == 0,
+            ESlot::OwnOther => own && src.map_or(s != me, |(st, ss)| !(st == t && ss == s)),
+            ESlot::Sel => own && self.n_sel > 0 && self.sel[0] & 0xf0 == 0 && (self.sel[0] & 15) as usize == s,
+            ESlot::OppAny => !own,
+            ESlot::OppActive => !own && s == 0,
+            ESlot::OppBench => !own && s > 0,
+            ESlot::OppOther => !own && src.map_or(true, |(st, ss)| !(st == t && ss == s)),
+        }
+    }
+
+    /// Number of attached cards on player t's slot s matching `f`.
+    #[inline]
+    fn matching_energy(&self, pool: &Pool, t: usize, s: usize, f: &CardFilter) -> u8 {
+        let sl = &self.p[t].slots[s];
+        sl.energy[..sl.n_energy as usize].iter().filter(|&&c| f.matches(pool.card(c))).count() as u8
+    }
+
+    /// DiscardEnergy / MoveEnergy: may player t's slot s be the holder (F14)? `me` = the effect's own Pokémon.
+    /// `kind`: the effect's source (`fx::*`, 0 = a Trainer) for effect prevention on the opponent's Pokémon.
+    #[allow(clippy::too_many_arguments)]
+    fn de_holder_ok(&self, pool: &Pool, e: &Effect, kind: u8, p: usize, t: usize, s: usize, me: usize) -> bool {
+        if !self.fx_ok(pool, kind, p, t, s) {
+            return false;
+        }
+        match *e {
+            Effect::DiscardEnergy { who, ref filter, .. } => self.eslot_ok(who, p, t, s, me, None) && self.matching_energy(pool, t, s, filter) > 0,
+            Effect::MoveEnergy { from, to, ref filter, .. } => {
+                self.eslot_ok(from, p, t, s, me, None) && self.matching_energy(pool, t, s, filter) > 0 && {
+                    let rt = if to.opp() { 1 - p } else { p };
+                    (0..self.p[rt].n as usize).any(|r| self.eslot_ok(to, p, rt, r, me, Some((t, s))) && self.fx_ok(pool, kind, p, rt, r))
+                }
+            }
+            _ => false,
+        }
+    }
+
+
+    /// May the chooser q pick player t's slot s in the current PickSlot choice?
+    fn slot_ok(&self, pool: &Pool, q: usize, t: usize, s: usize) -> bool {
+        let pl = &self.p[t];
+        if s >= pl.n as usize || (s == 0 && pl.need_active) {
+            return false;
+        }
+        let ch = &self.choice;
+        if ch.purpose == Purpose::AttachRecipient {
+            return self.recipient_ok(pool, t, s);
+        }
+        let Some(e) = Game::eff_at(pool, ch.eff) else { return true };
+        let sl = &pl.slots[s];
+        let kind = Game::fx_kind(ch.eff);
+        // effects (not damage) of attacks / abilities on the opponent's Pokémon may be prevented (F19)
+        let fx = |me: &Game| me.fx_ok(pool, kind, q, t, s);
+        let counters = |me: &Game| me.counters_ok(pool, kind, q, t, s);
+        let wh_ok = |w: Where| match w {
+            Where::Any => true,
+            Where::Active => s == 0,
+            Where::Bench => s > 0,
+        };
+        match (e, ch.step) {
+            (Effect::Gust | Effect::CoinGust | Effect::GustAndSwitch | Effect::GustChoose, 0) => s > 0 && fx(self),
+            (Effect::Attach { .. }, 1) => t == q && self.recipient_ok(pool, t, s),
+            (Effect::DiscardEnergy { .. } | Effect::MoveEnergy { .. }, 1) => self.de_holder_ok(pool, e, kind, q, t, s, ch.aux as usize),
+            (&Effect::MoveEnergy { to, .. }, 3) => {
+                let (hs, hslot) = ((ch.ctx_slot >> 4) as usize, (ch.ctx_slot & 15) as usize);
+                let ht = if hs == 0 { q } else { 1 - q };
+                self.eslot_ok(to, q, t, s, ch.aux as usize, Some((ht, hslot))) && fx(self)
+            }
+            (Effect::DiscardTools { .. }, 1) => sl.tool != NONE && fx(self),
+            (Effect::ShuffleOwnBench, 1) => s > 0,
+            (&Effect::OppEnergyDiscard { special_only, .. }, 0) => (0..sl.n_energy as usize).any(|k| !special_only || !pool.card(sl.energy[k]).basic_energy) && fx(self),
+            (Effect::GustAndSwitch | Effect::SwitchSelf, 1) => s > 0,
+            (Effect::SwitchOwn { filter }, 1) => s > 0 && filter.matches(pool.card(sl.top())),
+            (Effect::MoveBasicEnergy, 1) => s != ch.ctx_slot as usize && (0..sl.n_energy as usize).any(|k| pool.card(sl.energy[k]).basic_energy),
+            (&Effect::PlaceCounters { r#where, .. } | &Effect::DistributeCounters { r#where, .. }, 1) => wh_ok(r#where) && counters(self),
+            (Effect::MoveCounters { .. }, 1) => sl.damage >= 10,
+            (Effect::MoveCounters { .. }, 2) => counters(self),
+            (&Effect::Snipe { filter, .. }, 1) => s > 0 && !self.bench_protected(pool, t, s) && pool.fmatch(filter, sl.top()),
+            (&Effect::DamageAny { wh, filter, .. }, 1) => wh_ok(wh) && (s == 0 || !self.bench_protected(pool, t, s)) && pool.fmatch(filter, sl.top()),
+            // ---- round 3 ----
+            (&Effect::ToTarget { wh, .. }, 1) => t != q && wh_ok(wh) && (s == 0 || !self.bench_protected(pool, t, s)),
+            (&Effect::DamageMulti { wh, distinct, ignore_fx_all, .. }, 1) => {
+                t != q && wh_ok(wh) && !(distinct && self.mhits[s] > 0) && (s == 0 || !self.bench_protected_x(pool, t, s, ignore_fx_all))
+            }
+            (Effect::MultiplyCounters { .. }, 1) => t != q && self.mhits[s] == 0 && counters(self),
+            (Effect::ShuffleOppBench { .. }, 1) => t != q && s > 0 && fx(self),
+            (&Effect::MoveCountersChoose { from, to, from_filter, .. }, 1) => {
+                sl.damage >= 10
+                    && self.eslot_ok(from, q, t, s, 0, None)
+                    && pool.fmatch(from_filter, sl.top())
+                    && fx(self)
+                    && {
+                        let rt = if to.opp() { 1 - q } else { q };
+                        (0..self.p[rt].n as usize).any(|r| self.eslot_ok(to, q, rt, r, 0, Some((t, s))) && self.counters_ok(pool, kind, q, rt, r))
+                    }
+            }
+            (&Effect::MoveCountersChoose { to, .. }, 2) => {
+                let (hs, hslot) = ((ch.ctx_slot >> 4) as usize, (ch.ctx_slot & 15) as usize);
+                let ht = if hs == 0 { q } else { 1 - q };
+                self.eslot_ok(to, q, t, s, 0, Some((ht, hslot))) && counters(self)
+            }
+            (Effect::Heal { target: EffTarget::Choose, .. }, 1) => t == q && sl.damage > 0,
+            (Effect::MoveAttackerEnergyToBench, 2) => t != q && s > 0 && s != ch.ctx_slot as usize,
+            _ => true,
+        }
+    }
+
+    fn any_slot(&self, pool: &Pool, q: usize) -> bool {
+        let ch = &self.choice;
+        (0..2usize).any(|side| {
+            ch.sides & (1 << side) != 0 && {
+                let t = if side == 0 { q } else { 1 - q };
+                (ch.lo as usize..self.p[t].n as usize).any(|s| self.slot_ok(pool, q, t, s))
+            }
+        })
+    }
+
+    /// The only legal answer of the current decision, if there is exactly one.
+    fn single_option(&self, pool: &Pool) -> Option<Action> {
+        let mut c = Count(0, Action::StopPick);
+        self.legal_choice(pool, self.actor(), &mut c);
+        if c.0 == 1 {
+            Some(c.1)
+        } else {
+            None
+        }
+    }
+
+    /// Apply decisions that have exactly one legal answer (they are not decisions).
+    fn settle(&mut self, pool: &Pool) {
+        let mut guard = 0;
+        while let Phase::Choose(_) = self.phase {
+            let Some(a) = self.single_option(pool) else { break };
+            self.choose(pool, a);
+            guard += 1;
+            if guard > 200 {
+                break;
+            }
+        }
+    }
+
+    /// The effect list of a Trainer played with `Action::Trainer(_, t)` (modes: t >> 5).
+    pub fn trainer_list(d: &CardDef, t: u8) -> (u8, &[Effect]) {
+        if d.modes.is_empty() {
+            (0, &d.effects)
+        } else {
+            let m = ((t >> 5) as usize).min(d.modes.len() - 1);
+            (MODE_LIST + m as u8, &d.modes[m])
+        }
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn trainer_targets(&self, pool: &Pool, p: usize, d: &CardDef, h: u8, target: Target, effects: &[Effect], mode: u8, out: &mut ActList) {
+        let pl = &self.p[p];
+        let op = &self.p[1 - p];
+        let n = pl.n as usize;
+        let m = mode << 5;
+        // restrictions on which of my Pokémon may be the target
+        let own_ok = |s: usize| -> bool {
+            let sl = &pl.slots[s];
+            d.target_filter.as_ref().map_or(true, |f| f.matches(pool.card(sl.top())))
+                && d.target_max_left.map_or(true, |m| self.hp(pool, p, s).saturating_sub(sl.damage) <= m)
+                && (!d.target_active || s == 0)
+                && sl.n_energy >= d.target_min_energy
+        };
+        match target {
+            Target::None => out.push(Action::Trainer(h, m)),
+            Target::OppBench => {
+                for s in 1..op.n {
+                    if d.opp_target_filter.as_ref().map_or(true, |f| f.matches(pool.card(op.slots[s as usize].top()))) {
+                        out.push(Action::Trainer(h, s | m));
+                    }
+                }
+            }
+            Target::OppToolOrSpecial => {
+                for s in 0..op.n as usize {
+                    let sl = &op.slots[s];
+                    if sl.tool != NONE || sl.energy[..sl.n_energy as usize].iter().any(|&c| !pool.card(c).basic_energy) {
+                        out.push(Action::Trainer(h, s as u8 | m));
+                    }
+                }
+            }
+            Target::OwnPokemon => {
+                if n > 1 {
+                    for s in 0..n {
+                        if own_ok(s) {
+                            out.push(Action::Trainer(h, s as u8 | m));
+                        }
+                    }
+                }
+            }
+            Target::OwnInPlay => {
+                for s in 0..n {
+                    if own_ok(s) {
+                        out.push(Action::Trainer(h, s as u8 | m));
+                    }
+                }
+            }
+            Target::OwnBasic => {
+                for s in 0..n {
+                    if pl.slots[s].depth == 1 && pool.card(pl.slots[s].top()).is_basic() && own_ok(s) {
+                        out.push(Action::Trainer(h, s as u8 | m));
+                    }
+                }
+            }
+            Target::OppWithEnergy => {
+                let special = effects.iter().any(|e| matches!(e, Effect::OppEnergyDiscard { special_only: true, .. }));
+                for s in 0..op.n as usize {
+                    let sl = &op.slots[s];
+                    if (0..sl.n_energy as usize).any(|k| !special || !pool.card(sl.energy[k]).basic_energy) {
+                        out.push(Action::Trainer(h, s as u8 | m));
+                    }
+                }
+            }
+            Target::OwnBench => {
+                for s in 1..pl.n {
+                    if own_ok(s as usize) {
+                        out.push(Action::Trainer(h, s | m));
+                    }
+                }
+            }
+            Target::OwnDamaged => {
+                for s in 0..n {
+                    // a cure makes a Pokémon with a Special Condition (only the Active has one) a target too
+                    let hurt = pl.slots[s].damage > 0 || (d.cures && s == 0 && pl.status != 0);
+                    if hurt && own_ok(s) {
+                        out.push(Action::Trainer(h, s as u8 | m));
+                    }
+                }
+            }
+            Target::OwnNoTool => {
+                for s in 0..n {
+                    if pl.slots[s].tool == NONE {
+                        out.push(Action::Trainer(h, s as u8 | m));
+                    }
+                }
+            }
+            Target::OwnAny => {
+                // Energy Switch: recipient s, needs a basic energy on another Pokémon
+                for s in 0..n {
+                    let src = (0..n).any(|o| o != s && (0..pl.slots[o].n_energy as usize).any(|k| pool.card(pl.slots[o].energy[k]).basic_energy));
+                    if src {
+                        out.push(Action::Trainer(h, s as u8 | m));
+                    }
+                }
+            }
+            Target::OwnCandy => {
+                if self.turn >= 3 && pl.evolve_lock_turn != self.turn {
+                    for s in 0..n {
+                        let sl = &pl.slots[s];
+                        let top = pool.card(sl.top());
+                        if top.stage == 0
+                            && sl.entered < self.turn
+                            && pl.hand.as_slice().iter().any(|&c| {
+                                let e = pool.card(c);
+                                e.is_pokemon() && e.stage == 2 && e.root == top.name_id
+                            })
+                        {
+                            out.push(Action::Trainer(h, s as u8 | m));
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    /// Play locks from the opponent's working PassiveOppCantPlay abilities (F06): does one stop card d?
+    fn play_locked(&self, pool: &Pool, p: usize, d: &CardDef) -> bool {
+        let o = 1 - p;
+        (0..self.p[o].n as usize).any(|s| {
+            self.passive_on(pool, o, s).map_or(false, |ab| {
+                ab.effects.iter().any(|e| matches!(e, Effect::PassiveOppCantPlay { filter, active_only } if (!active_only || (s == 0 && !self.p[o].need_active)) && filter.matches(d)))
+            })
+        })
+    }
+
+    fn legal_main(&self, pool: &Pool, out: &mut ActList) {
+        let p = self.cur as usize;
+        let pl = &self.p[p];
+        let turn = self.turn;
+        let n = pl.n as usize;
+        if self.attack_only {
+            // the second attack of Festival Lead (F22): attack again, or end the turn
+            self.legal_attacks(pool, out);
+            out.push(Action::EndTurn);
+            return;
+        }
+        let mut seen = Seen::new();
+        let locks = pool.any_play_lock && {
+            let o = &self.p[1 - p];
+            (0..o.n as usize).any(|s| pool.card(o.slots[s].top()).ability.as_ref().map_or(false, |a| a.effects.iter().any(|e| matches!(e, Effect::PassiveOppCantPlay { .. }))))
+        };
+        for (h, &c) in pl.hand.as_slice().iter().enumerate() {
+            if !seen.insert(c) {
+                continue;
+            }
+            let h = h as u8;
+            let d = pool.card(c);
+            if locks && self.play_locked(pool, p, d) {
+                continue;
+            }
+            match d.kind {
+                Kind::Pokemon => {
+                    if d.stage == 0 {
+                        if n < 6 {
+                            out.push(Action::PlayBasic(h));
+                        }
+                    } else if turn >= 3 && pl.evolve_lock_turn != turn {
+                        for s in 0..n {
+                            let sl = &pl.slots[s];
+                            if pool.card(sl.top()).name_id == d.from && sl.entered < turn {
+                                out.push(Action::Evolve(h, s as u8));
+                            }
+                        }
+                    }
+                }
+                Kind::Energy => {
+                    if !pl.attached {
+                        for s in 0..n {
+                            // "This card can only be attached to …" (F21)
+                            if d.attach_only.as_ref().map_or(true, |f| f.matches(pool.card(pl.slots[s].top()))) {
+                                out.push(Action::Attach(h, s as u8));
+                            }
+                        }
+                    }
+                }
+                Kind::Item | Kind::Supporter | Kind::Tool | Kind::Stadium => {
+                    if d.kind == Kind::Item && pl.item_lock_turn == turn {
+                        continue;
+                    }
+                    if d.kind == Kind::Supporter {
+                        let first_ok = match d.first_turn_ok {
+                            FirstTurn::No => false,
+                            FirstTurn::Yes => true,
+                            FirstTurn::IfFirst => self.first as usize == p,
+                        };
+                        if pl.supporter || (turn == 1 && !first_ok) {
+                            continue;
+                        }
+                    }
+                    if d.kind == Kind::Stadium && (pl.stadium_played || pl.stadium_lock_turn == turn || (self.stadium != NONE && pool.card(self.stadium).name_id == d.name_id)) {
+                        continue;
+                    }
+                    let pair = d.play_pair as usize;
+                    if pl.hand.len() - 1 < d.discard_cost as usize + pair {
+                        continue;
+                    }
+                    if pair == 1 && pl.hand.as_slice().iter().filter(|&&x| pool.card(x).name_id == d.name_id).count() < 2 {
+                        continue;
+                    }
+                    if d.modes.is_empty() {
+                        if self.requires_ok(pool, &d.effects, p, 0) {
+                            self.trainer_targets(pool, p, d, h, d.target, &d.effects, 0, out);
+                        }
+                    } else {
+                        for (m, effs) in d.modes.iter().enumerate() {
+                            if self.requires_ok(pool, effs, p, 0) {
+                                self.trainer_targets(pool, p, d, h, d.mode_targets[m], effs, m as u8, out);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        if self.stadium != NONE && !pl.stadium_used {
+            let sd = pool.card(self.stadium);
+            if !sd.action.is_empty() && self.requires_ok(pool, &sd.action, p, 0) {
+                out.push(Action::StadiumAct);
+            }
+        }
+        for s in 0..n {
+            let sl = &pl.slots[s];
+            let d = pool.card(sl.top());
+            if let Some(ab) = &d.ability {
+                if ab.trigger == Trigger::Activated
+                    && !ab.effects.is_empty()
+                    && (if ab.unlimited { pl.unlimited_uses < 16 } else { sl.ability_turn != turn })
+                    && !self.group_used(p, ab.group)
+                    && !self.ability_off(pool, p, s)
+                    && self.requires_ok(pool, &ab.effects, p, s)
+                {
+                    out.push(Action::Ability(s as u8));
+                }
+            }
+        }
+        let a = &pl.slots[0];
+        let can_move = pl.status & (ASLEEP | PARA) == 0;
+        if !pl.retreated && n > 1 && can_move && a.no_retreat_turn != turn && a.etotal >= self.retreat_cost_of(pool, p, a) {
+            for b in 1..n {
+                out.push(Action::Retreat(b as u8));
+            }
+        }
+        self.legal_attacks(pool, out);
+        out.push(Action::EndTurn);
+    }
+
+    fn legal_attacks(&self, pool: &Pool, out: &mut ActList) {
+        let p = self.cur as usize;
+        let pl = &self.p[p];
+        let turn = self.turn;
+        let a = &pl.slots[0];
+        let can_move = pl.status & (ASLEEP | PARA) == 0;
+        if turn != 1 && can_move && a.no_attack_turn != turn && self.may_attack(pool, p) {
+            let lock = if a.atk_lock_turn == turn { a.atk_lock } else { 0 };
+            for (i, atk) in pool.card(a.top()).attacks.iter().enumerate() {
+                if self.attack_missing(pool, p, 0, i) == 0 && lock & (1 << i.min(7)) == 0 && self.requires_ok(pool, &atk.effects, p, 0) {
+                    out.push(Action::Attack(i as u8));
+                }
+            }
+        }
+    }
+
+    /// CantAttackUnless passives on the Active (F03).
+    #[inline]
+    fn may_attack(&self, pool: &Pool, p: usize) -> bool {
+        if !pool.any_cant_attack_unless {
+            return true;
+        }
+        match self.passive_on(pool, p, 0) {
+            Some(ab) => ab.effects.iter().all(|e| match e {
+                Effect::CantAttackUnless { cond } => self.cond(pool, p, 0, cond),
+                _ => true,
+            }),
+            None => true,
+        }
+    }
+
+    // ------------------------------------------------------------------- step
+
+    pub fn step(&mut self, pool: &Pool, a: Action) {
+        match a {
+            Action::SetupActive(h) | Action::SetupBench(h) => {
+                let q = self.actor();
+                let c = self.p[q].hand.swap_remove(h as usize);
+                self.put_in_play(q, c, 0);
+            }
+            Action::SetupDone => {
+                if let Phase::Setup(q) = self.phase {
+                    if q == self.first {
+                        self.phase = Phase::Setup(1 - q);
+                    } else {
+                        self.cur = self.first;
+                        self.turn = 1;
+                        self.begin_turn();
+                    }
+                }
+            }
+            Action::PlayBasic(h) => {
+                let p = self.cur as usize;
+                let c = self.p[p].hand.swap_remove(h as usize);
+                let before = self.p[p].n;
+                self.bench_from_effect(pool, p, c);
+                if self.p[p].n > before {
+                    self.trigger(pool, p, c, Trigger::OnBench, before as usize);
+                }
+            }
+            Action::Evolve(h, s) => {
+                let p = self.cur as usize;
+                let c = self.p[p].hand.swap_remove(h as usize);
+                self.evolve_slot(pool, p, s as usize, c);
+                self.trigger(pool, p, c, Trigger::OnEvolve, s as usize);
+            }
+            Action::Attach(h, s) => {
+                let p = self.cur as usize;
+                let c = self.p[p].hand.swap_remove(h as usize);
+                self.p[p].attached = true;
+                self.attach_energy(pool, p, s as usize, c);
+                let d = pool.card(c);
+                if !d.on_attach.is_empty() {
+                    self.reset_registers();
+                    if d.on_attach_optional {
+                        self.push_resume(Resume { card: c, list: 2, idx: 0, target: s, player: p as u8 });
+                        self.open_yesno(p, Purpose::RunYesNo, EffRef::NONE, 0);
+                    } else {
+                        self.run_effects(pool, p, c, 2, 0, s as usize);
+                    }
+                }
+            }
+            Action::Trainer(h, t) => self.play_trainer(pool, h as usize, t as usize),
+            Action::Ability(s) => {
+                let p = self.cur as usize;
+                let top = self.p[p].slots[s as usize].top();
+                if let Some(ab) = &pool.card(top).ability {
+                    if ab.unlimited {
+                        self.p[p].unlimited_uses += 1;
+                    } else {
+                        self.p[p].slots[s as usize].ability_turn = self.turn;
+                    }
+                    self.use_group(p, ab.group);
+                }
+                self.reset_registers();
+                self.run_effects(pool, p, top, 1, 0, s as usize);
+            }
+            Action::Retreat(b) => self.retreat(pool, b as usize),
+            Action::Attack(i) => self.do_attack(pool, i as usize),
+            Action::EndTurn => self.checkup(pool),
+            Action::Promote(i) => {
+                let q = self.actor();
+                let mine = q == self.cur as usize;
+                let turn = self.turn;
+                let pl = &mut self.p[q];
+                pl.slots[..=i as usize].rotate_right(1);
+                pl.need_active = false;
+                pl.status = 0;
+                if mine {
+                    pl.slots[0].up_turn = turn;
+                }
+                self.next_promote(pool);
+            }
+            Action::Pick(_) | Action::StopPick | Action::PickSlot(_) | Action::PickOpt(_) => self.choose(pool, a),
+            Action::StadiumAct => {
+                let p = self.cur as usize;
+                self.p[p].stadium_used = true;
+                self.reset_registers();
+                self.run_effects(pool, p, self.stadium, STADIUM_LIST, 0, 0);
+            }
+        }
+        self.settle(pool);
+        if !matches!(a, Action::Attack(_) | Action::EndTurn | Action::Promote(_) | Action::SetupActive(_) | Action::SetupBench(_) | Action::SetupDone) {
+            self.midturn(pool);
+        }
+        if self.end_turn_pending && self.phase == Phase::Main {
+            // "your turn ends" (F16): after the effect list and any mid-turn KOs
+            self.end_turn_pending = false;
+            self.checkup(pool);
+            self.settle(pool);
+        }
+        if pool.feat.energy_global {
+            self.refresh_energy(pool);
+        }
+        if self.track_info {
+            self.update_info();
+        }
+    }
+
+    /// F29: fold the current public cards into `seen`, and drop known hand cards that left the hand.
+    pub fn update_info(&mut self) {
+        for q in 0..2 {
+            // known_hand ⊆ hand (as multisets)
+            {
+                let pl = &mut self.p[q];
+                let mut k = 0;
+                while k < pl.known_hand.len() {
+                    let c = pl.known_hand.c[k];
+                    let in_hand = pl.hand.as_slice().iter().filter(|&&x| x == c).count();
+                    let known = pl.known_hand.as_slice().iter().filter(|&&x| x == c).count();
+                    if known > in_hand {
+                        pl.known_hand.swap_remove(k);
+                    } else {
+                        k += 1;
+                    }
+                }
+            }
+            let mut ids = [NONE; 96];
+            let mut cnt = [0u8; 96];
+            let mut m = 0usize;
+            let mut add = |c: u16| {
+                if let Some(i) = ids[..m].iter().position(|&x| x == c) {
+                    cnt[i] += 1;
+                } else if m < ids.len() {
+                    ids[m] = c;
+                    cnt[m] = 1;
+                    m += 1;
+                }
+            };
+            self.public_cards(q, false, &mut add);
+            for &c in self.p[q].known_hand.as_slice() {
+                add(c);
+            }
+            let pl = &mut self.p[q];
+            for i in 0..m {
+                let c = ids[i];
+                match pl.seen_c[..pl.n_seen as usize].iter().position(|&x| x == c) {
+                    Some(j) => pl.seen_n[j] = pl.seen_n[j].max(cnt[i]),
+                    None => {
+                        if (pl.n_seen as usize) < MAX_SEEN {
+                            pl.seen_c[pl.n_seen as usize] = c;
+                            pl.seen_n[pl.n_seen as usize] = cnt[i];
+                            pl.n_seen += 1;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    /// Every card of player q both players can see right now (in play, discard, stadium, the Trainer being
+    /// played, a card waiting for its attach recipient), not counting `known_hand`. `held`: also the cards
+    /// held out of their zone by a decision that the opponent may not have seen (a secret deck search).
+    pub fn public_cards(&self, q: usize, held: bool, f: &mut impl FnMut(u16)) {
+        let pl = &self.p[q];
+        for &c in pl.discard.as_slice() {
+            f(c);
+        }
+        for sl in pl.in_play() {
+            for &c in &sl.stack[..sl.depth as usize] {
+                f(c);
+            }
+            for &c in &sl.energy[..sl.n_energy as usize] {
+                f(c);
+            }
+            if sl.tool != NONE {
+                f(sl.tool);
+            }
+        }
+        if self.stadium != NONE && self.stadium_owner as usize == q {
+            f(self.stadium);
+        }
+        if self.in_flight != NONE && self.cur as usize == q {
+            f(self.in_flight);
+        }
+        if matches!(self.phase, Phase::Choose(_)) && self.choice.who as usize == q {
+            if self.choice.pending != NONE {
+                f(self.choice.pending);
+            }
+            // held cards are seen when they came from the discard or the opponent's revealed hand
+            let seen = self.choice.zone == Src::Discard || (self.choice.zone == Src::Hand && self.actor() != q);
+            if held || seen {
+                for &c in &self.hold[..self.n_hold as usize] {
+                    f(c);
+                }
+            }
+        }
+    }
+
+    fn retreat(&mut self, pool: &Pool, b: usize) {
+        let p = self.cur as usize;
+        let cost = self.retreat_cost_of(pool, p, &self.p[p].slots[0]);
+        let a = &self.p[p].slots[0];
+        if cost > 0 && a.n_energy > 0 {
+            if a.etotal <= cost {
+                // every attached card is needed: no decision
+                while self.p[p].slots[0].n_energy > 0 {
+                    let k = self.p[p].slots[0].n_energy as usize - 1;
+                    self.discard_energy(pool, p, 0, k);
+                }
+            } else {
+                self.choice = Choice { kind: ChoiceKind::PickEnergy, purpose: Purpose::RetreatPay, who: p as u8, ctx_slot: 0, left: cost, min: u8::MAX, aux: b as u8, ..Choice::EMPTY };
+                self.phase = Phase::Choose(p as u8);
+                return;
+            }
+        }
+        self.finish_retreat(p, b);
+    }
+
+    fn finish_retreat(&mut self, p: usize, b: usize) {
+        self.swap_active(p, b);
+        self.p[p].retreated = true;
+    }
+
+    /// Run an on-bench / on-evolve ability of the card just played.
+    fn trigger(&mut self, pool: &Pool, p: usize, c: u16, t: Trigger, slot: usize) {
+        let d = pool.card(c);
+        if let Some(ab) = &d.ability {
+            if ab.trigger == t && self.phase == Phase::Main && !self.ability_off(pool, p, slot) && !self.group_used(p, ab.group) && self.requires_ok(pool, &ab.effects, p, slot) {
+                self.reset_registers();
+                if ab.optional {
+                    self.push_resume(Resume { card: c, list: 1, idx: 0, target: slot as u8, player: p as u8 });
+                    self.open_yesno(p, Purpose::RunYesNo, EffRef::NONE, 1);
+                } else {
+                    self.use_group(p, ab.group);
+                    self.run_effects(pool, p, c, 1, 0, slot);
+                }
+            }
+        }
+    }
+
+    #[inline]
+    fn push_resume(&mut self, r: Resume) {
+        debug_assert!((self.n_resume as usize) < self.resume.len(), "resume stack overflow");
+        let k = (self.n_resume as usize).min(self.resume.len() - 1);
+        self.resume[k] = r;
+        self.n_resume = k as u8 + 1;
+    }
+
+    // ------------------------------------------------------------- choices
+
+    fn open_yesno(&mut self, chooser: usize, purpose: Purpose, eff: EffRef, aux: u8) {
+        self.choice = Choice { kind: ChoiceKind::YesNo, purpose, eff, aux, who: chooser as u8, n_opts: 2, ..Choice::EMPTY };
+        self.phase = Phase::Choose(chooser as u8);
+    }
+
+    /// Open a card pick from `who`'s `zone`; false (after the usual shuffle) if nothing can be picked.
+    #[allow(clippy::too_many_arguments)]
+    fn open_pick(&mut self, pool: &Pool, chooser: usize, who: usize, zone: Src, look: u8, dest: Dst, n: u8, min: u8, eff: EffRef, ctx: usize) -> bool {
+        let (who, zone) = if zone == Src::OppHand {
+            // the opponent reveals their hand (F29: all of it is now known)
+            let o = 1 - who;
+            if self.track_info {
+                let pl = &mut self.p[o];
+                pl.known_hand.clear();
+                for i in 0..pl.hand.len().min(16) {
+                    let c = pl.hand.c[i];
+                    pl.known_hand.push_capped(c);
+                }
+            }
+            (o, Src::Hand)
+        } else {
+            (who, zone)
+        };
+        self.choice = Choice { kind: ChoiceKind::PickCard, purpose: Purpose::Effect, zone, dest, eff, who: who as u8, look, left: n, min, ctx_slot: ctx as u8, ..Choice::EMPTY };
+        self.ctypes = 0;
+        if n == 0 || !self.has_candidate(pool) {
+            if matches!(zone, Src::Deck | Src::Top | Src::Bottom) {
+                self.rest_of_look(pool, who);
+            }
+            return false;
+        }
+        self.phase = Phase::Choose(chooser as u8);
+        true
+    }
+
+    /// A deck search is over: shuffle, or (from Top with `rest`) put the looked-at cards not taken
+    /// on the bottom / into the discard pile (F11).
+    fn rest_of_look(&mut self, pool: &Pool, q: usize) {
+        let rest = match (self.choice.zone, Game::eff_at(pool, self.choice.eff)) {
+            (Src::Top, Some(&Effect::Search { rest, .. })) => rest,
+            _ => Rest::Shuffle,
+        };
+        let k = (self.choice.look as usize).min(self.p[q].deck.len());
+        match rest {
+            Rest::Shuffle => self.shuffle_deck(q),
+            Rest::Discard => {
+                for _ in 0..k {
+                    let c = self.p[q].deck.pop().unwrap();
+                    self.p[q].discard.push(c);
+                }
+                self.deck_changed(q, k as u8, false);
+            }
+            Rest::Bottom => {
+                // the top k cards go under the deck (keeping their order); the owner knows them
+                let pl = &mut self.p[q];
+                let d = pl.deck.len();
+                pl.deck.c[..d].rotate_right(k);
+                let kt = pl.known_top.saturating_sub(k as u8);
+                pl.known_top = kt;
+                pl.known_bottom = (pl.known_bottom + k as u8).min(pl.deck.len - kt);
+            }
+        }
+    }
+
+    /// Open a Pokémon pick; false if there is no candidate.
+    #[allow(clippy::too_many_arguments)]
+    fn open_slot(&mut self, pool: &Pool, chooser: usize, sides: u8, bench_only: bool, eff: EffRef, step: u8, ctx: u8, left: u8) -> bool {
+        self.choice = Choice { kind: ChoiceKind::PickSlot, purpose: Purpose::Effect, eff, step, sides, lo: bench_only as u8, min: 1, who: chooser as u8, ctx_slot: ctx, left, ..Choice::EMPTY };
+        if !self.any_slot(pool, chooser) {
+            return false;
+        }
+        self.phase = Phase::Choose(chooser as u8);
+        true
+    }
+
+    /// Open a pick among the cards attached to `who`'s slot s; false if none qualifies.
+    #[allow(clippy::too_many_arguments)]
+    fn open_energy(&mut self, pool: &Pool, chooser: usize, who: usize, s: usize, n: u8, min: u8, eff: EffRef, step: u8, aux: u8) -> bool {
+        self.choice = Choice { kind: ChoiceKind::PickEnergy, purpose: Purpose::Effect, eff, step, who: who as u8, ctx_slot: s as u8, left: n, min, aux, ..Choice::EMPTY };
+        if n == 0 || s >= self.p[who].n as usize || !self.any_energy(pool) {
+            return false;
+        }
+        self.phase = Phase::Choose(chooser as u8);
+        true
+    }
+
+    fn open_amount(&mut self, chooser: usize, lo: u8, hi: u8, step: u8) {
+        let ch = &mut self.choice;
+        ch.kind = ChoiceKind::PickAmount;
+        ch.lo = lo;
+        ch.n_opts = hi.saturating_sub(lo) + 1;
+        ch.step = step;
+        self.phase = Phase::Choose(chooser as u8);
+    }
+
+    /// Apply one answer to the current decision.
+    fn choose(&mut self, pool: &Pool, a: Action) {
+        match (self.choice.kind, a) {
+            (ChoiceKind::PickCard, Action::Pick(c)) => self.pick_card(pool, c),
+            (ChoiceKind::PickCard, Action::StopPick) => self.close_pick(pool),
+            (ChoiceKind::PickEnergy, Action::Pick(c)) => self.pick_energy(pool, c),
+            (ChoiceKind::PickEnergy, Action::StopPick) => {
+                if let Some(Effect::DiscardEnergy { .. } | Effect::MoveEnergy { .. }) = self.choice_effect(pool) {
+                    self.de_finish(pool);
+                } else {
+                    self.x = self.choice.picked;
+                    self.end_choice(pool);
+                }
+            }
+            (ChoiceKind::PickSlot, Action::PickSlot(code)) => self.pick_slot(pool, code),
+            (ChoiceKind::PickSlot, Action::StopPick) => {
+                if self.choice.purpose == Purpose::AttachRecipient {
+                    // no recipient: the card goes back where it came from
+                    let c = self.choice.pending;
+                    self.choice.pending = NONE;
+                    self.choice.kind = ChoiceKind::PickCard;
+                    self.choice.purpose = Purpose::Effect;
+                    self.choice.picked = self.choice.picked.saturating_sub(1);
+                    self.return_to_zone(c);
+                    self.close_pick(pool);
+                } else {
+                    match self.choice_effect(pool) {
+                        Some(Effect::AccelFromTop { .. }) => {
+                            self.unattached_to_bottom();
+                            self.end_choice(pool);
+                        }
+                        Some(Effect::DiscardEnergy { .. } | Effect::MoveEnergy { .. }) => self.de_finish(pool),
+                        Some(Effect::DiscardTools { .. }) => {
+                            self.x = self.choice.picked;
+                            self.end_choice(pool);
+                        }
+                        Some(&Effect::DamageMulti { amount, ignore_wr, ignore_fx_all, .. }) => {
+                            self.multi_damage(pool, amount, ignore_wr, ignore_fx_all);
+                            self.end_choice(pool);
+                        }
+                        Some(Effect::MultiplyCounters { .. }) => {
+                            self.mhits = [0; 6];
+                            self.end_choice(pool);
+                        }
+                        _ => self.end_choice(pool),
+                    }
+                }
+            }
+
+            (ChoiceKind::YesNo | ChoiceKind::PickAmount | ChoiceKind::PickOpt, Action::PickOpt(k)) => self.pick_opt(pool, k),
+            _ => debug_assert!(false, "action {a:?} does not answer {:?}", self.choice.kind),
+        }
+    }
+
+    /// AccelFromTop stopped early: the energy not attached joins the other looked-at cards,
+    /// shuffled on the bottom of the deck (`aux` = how many are already there).
+    fn unattached_to_bottom(&mut self) {
+        let q = self.choice.who as usize;
+        let k = self.n_hold as usize;
+        let nr = self.choice.aux as usize;
+        let pl = &mut self.p[q];
+        let d = pl.deck.len();
+        for i in (0..d).rev() {
+            pl.deck.c[i + k] = pl.deck.c[i];
+        }
+        pl.deck.c[..k].copy_from_slice(&self.hold[..k]);
+        pl.deck.len += k as u8;
+        self.n_hold = 0;
+        let Game { p, rng, .. } = self;
+        rng.shuffle(&mut p[q].deck.as_mut_slice()[..(nr + k).min(d + k)]);
+    }
+
+    fn return_to_zone(&mut self, c: u16) {
+        let q = self.choice.who as usize;
+        match self.choice.zone {
+            Src::Discard => self.p[q].discard.push(c),
+            Src::Hand | Src::OppHand => self.p[q].hand.push(c),
+            _ => self.p[q].deck.push(c),
+        }
+    }
+
+    /// The decision is over: back to the main phase and continue whatever was paused.
+    fn end_choice(&mut self, pool: &Pool) {
+        self.choice.pending = NONE;
+        self.n_hold = 0;
+        if matches!(self.phase, Phase::Choose(_)) {
+            self.phase = Phase::Main;
+        }
+        self.resume_pending(pool);
+    }
+
+    /// Continue paused effect lists (innermost first), then a paused attack.
+    fn resume_pending(&mut self, pool: &Pool) {
+        loop {
+            if self.is_over() || matches!(self.phase, Phase::Choose(_)) {
+                return;
+            }
+            if self.n_resume > 0 {
+                self.n_resume -= 1;
+                let r = self.resume[self.n_resume as usize];
+                self.run_effects(pool, r.player as usize, r.card, r.list, r.idx as usize, r.target as usize);
+                continue;
+            }
+            if self.atk.active {
+                self.attack_run(pool);
+            } else if self.eot != 0 && self.phase == Phase::Main {
+                // end-of-turn effects paused by a choice (F23): continue them, then the Checkup
+                self.checkup(pool);
+            }
+            return;
+        }
+    }
+
+    fn pick_card(&mut self, pool: &Pool, c: u16) {
+        let q = self.choice.who as usize;
+        let (lo, hi) = {
+            let (_, lo, hi) = self.choice_region();
+            (lo, hi)
+        };
+        let pos = {
+            let (zone, _, _) = self.choice_region();
+            zone[lo..hi].iter().position(|&x| x == c).map(|i| i + lo)
+        };
+        let Some(i) = pos else {
+            debug_assert!(false, "pick of a card not in the zone: {c} {:?} {:?}", self.choice, self.p[q].hand.as_slice());
+            return;
+        };
+        match self.choice.zone {
+            Src::Discard => {
+                self.p[q].discard.swap_remove(i);
+            }
+            Src::Hand | Src::OppHand => {
+                self.p[q].hand.swap_remove(i);
+            }
+            Src::Top => {
+                // the top `look` cards stay the top `look - 1` cards
+                self.p[q].deck.swap_remove(i);
+                self.choice.look -= 1;
+                self.deck_changed(q, 1, false);
+            }
+            Src::Bottom => {
+                let pl = &mut self.p[q];
+                let d = pl.deck.len();
+                pl.deck.c.copy_within(i + 1..d, i);
+                pl.deck.len -= 1;
+                self.choice.look -= 1;
+                self.deck_changed(q, 0, true);
+            }
+            Src::Deck => {
+                self.p[q].deck.swap_remove(i);
+            }
+        }
+        // which pool the pick counts toward (Search alt), and its types (distinct-type searches)
+        let mut reveal = self.choice.zone == Src::Discard;
+        if let Some(&Effect::Search { ref filter, alt, reveal: rv, .. }) = Game::eff_at(pool, self.choice.eff).filter(|_| self.choice.purpose == Purpose::Effect) {
+            let d = pool.card(c);
+            if !alt.is_none() {
+                let main_left = self.pick_rule(pool).main_left;
+                if !(main_left > 0 && filter.matches(d)) {
+                    self.choice.picked_alt += 1;
+                }
+            }
+            let tm = type_mask(d);
+            self.ptypes |= tm;
+            self.ctypes |= tm;
+            reveal |= rv.unwrap_or(*filter != CardFilter::default() || !alt.is_none());
+        }
+        self.choice.picked += 1;
+        self.choice.left = self.choice.left.saturating_sub(1);
+        let ctx = self.choice.ctx_slot as usize;
+        match self.choice.dest {
+            Dst::Hand => {
+                self.p[q].hand.push(c);
+                if reveal && self.choice.zone != Src::Hand {
+                    self.reveal_in_hand(q, c);
+                }
+            }
+            Dst::Swap => {
+                // the picked card replaces the Pokémon; the replaced card goes where the pick came from
+                if ctx < self.p[q].n as usize {
+                    let sl = &mut self.p[q].slots[ctx];
+                    let k = sl.depth as usize - 1;
+                    let old = sl.stack[k];
+                    sl.stack[k] = c;
+                    match self.choice.zone {
+                        Src::Discard => self.p[q].discard.push(old),
+                        _ => self.p[q].deck.push(old),
+                    }
+                    self.recount(pool, q, ctx);
+                } else {
+                    self.return_to_zone(c);
+                }
+            }
+
+            Dst::Bench => self.bench_from_effect(pool, q, c),
+            Dst::Deck => self.p[q].deck.push(c),
+            Dst::Discard => self.p[q].discard.push(c),
+            Dst::Top | Dst::Bottom => {
+                if (self.n_hold as usize) < MAX_HOLD {
+                    self.hold[self.n_hold as usize] = c;
+                    self.n_hold += 1;
+                } else {
+                    self.p[q].deck.push(c);
+                }
+            }
+            Dst::AttachSelf => {
+                if ctx < self.p[q].n as usize {
+                    self.attach_energy(pool, q, ctx, c);
+                } else {
+                    self.p[q].discard.push(c);
+                }
+            }
+            Dst::AttachSel => {
+                let s = if self.n_sel > 0 { (self.sel[0] & 15) as usize } else { 0 };
+                if s < self.p[q].n as usize {
+                    self.attach_energy(pool, q, s, c);
+                } else {
+                    self.p[q].discard.push(c);
+                }
+            }
+            Dst::Evolve => {
+                if ctx < self.p[q].n as usize {
+                    self.evolve_slot(pool, q, ctx, c);
+                } else {
+                    self.p[q].discard.push(c);
+                }
+            }
+            Dst::AttachChosen => {
+                let ch = &mut self.choice;
+                ch.pending = c;
+                ch.kind = ChoiceKind::PickSlot;
+                ch.purpose = Purpose::AttachRecipient;
+                ch.sides = 1;
+                ch.lo = 0;
+                return;
+            }
+        }
+        self.after_card_pick(pool);
+    }
+
+    fn after_card_pick(&mut self, pool: &Pool) {
+        if self.choice.left == 0 || !self.has_candidate(pool) {
+            self.close_pick(pool);
+        }
+    }
+
+    /// A card pick is over: shuffle a searched deck, place held cards, continue.
+    fn close_pick(&mut self, pool: &Pool) {
+        let ch = self.choice;
+        let q = ch.who as usize;
+        if matches!(ch.zone, Src::Top | Src::Bottom) {
+            self.rest_of_look(pool, q);
+        } else if ch.zone == Src::Deck || ch.dest == Dst::Deck {
+            self.shuffle_deck(q);
+        }
+        let k = self.n_hold as usize;
+        if k > 0 {
+            let pl = &mut self.p[q];
+            match ch.dest {
+                Dst::Bottom => {
+                    let d = pl.deck.len();
+                    for i in (0..d).rev() {
+                        pl.deck.c[i + k] = pl.deck.c[i];
+                    }
+                    pl.deck.c[..k].copy_from_slice(&self.hold[..k]);
+                    pl.deck.len += k as u8;
+                    // the owner knows the order of what they put there (F11)
+                    pl.known_bottom = (pl.known_bottom + k as u8).min(pl.deck.len - pl.known_top);
+                }
+                _ => {
+                    for i in (0..k).rev() {
+                        pl.deck.push(self.hold[i]);
+                    }
+                    pl.known_top = (pl.known_top + k as u8).min(pl.deck.len);
+                    pl.known_bottom = pl.known_bottom.min(pl.deck.len - pl.known_top);
+                }
+            }
+            self.n_hold = 0;
+        }
+
+        self.x = ch.picked;
+        if ch.purpose == Purpose::TrainerCost && self.in_flight != NONE {
+            let c = self.in_flight;
+            self.in_flight = NONE;
+            self.p[self.cur as usize].discard.push(c);
+        }
+        self.end_choice(pool);
+    }
+
+    fn pick_energy(&mut self, pool: &Pool, c: u16) {
+        let ch = self.choice;
+        let (q, s) = (ch.who as usize, ch.ctx_slot as usize);
+        let Some(k) = self.energy_index(q, s, c) else {
+            debug_assert!(false, "pick of an energy not attached");
+            return;
+        };
+        if ch.purpose == Purpose::RetreatPay {
+            let before = self.p[q].slots[s].etotal;
+            self.discard_energy(pool, q, s, k);
+            let paid = before - self.p[q].slots[s].etotal;
+            self.choice.left = ch.left.saturating_sub(paid.max(1));
+            if self.choice.left == 0 || self.p[q].slots[s].n_energy == 0 {
+                self.finish_retreat(q, ch.aux as usize);
+                self.end_choice(pool);
+            }
+            return;
+        }
+        let Some(e) = Game::eff_at(pool, ch.eff) else {
+            self.end_choice(pool);
+            return;
+        };
+        match *e {
+            Effect::DiscardEnergy { dest, .. } => {
+                let uid = self.p[q].slots[s].uid;
+                let c = self.remove_energy(pool, q, s, k);
+                match dest {
+                    EDest::Discard => self.energy_discarded(pool, q, uid, c),
+                    EDest::Deck => self.p[q].deck.push(c),
+                    EDest::Hand => {
+                        self.p[q].hand.push(c);
+                        self.reveal_in_hand(q, c);
+                    }
+                }
+                let p = self.actor();
+                if !self.de_unit(pool, p, ch.eff, ch.aux as usize, ch.picked + 1) {
+                    self.end_choice(pool);
+                }
+            }
+            Effect::MoveEnergy { to, .. } => {
+                // the card stays attached until its recipient is picked
+                let p = self.actor();
+                let side = (q != p) as u8;
+                let ch2 = Choice {
+                    kind: ChoiceKind::PickSlot,
+                    purpose: Purpose::Effect,
+                    eff: ch.eff,
+                    step: 3,
+                    sides: if to.opp() { 2 } else { 1 },
+                    who: p as u8,
+                    ctx_slot: side << 4 | s as u8,
+                    cardx: c,
+                    picked: ch.picked,
+                    min: u8::MAX,
+                    left: ch.left,
+                    aux: ch.aux,
+                    ..Choice::EMPTY
+                };
+                self.choice = ch2;
+                if !self.any_slot(pool, p) && !self.de_unit(pool, p, ch.eff, ch.aux as usize, ch.picked) {
+                    self.end_choice(pool);
+                }
+            }
+            Effect::OppEnergyDiscard { .. } => {
+                self.discard_energy(pool, q, s, k);
+                self.end_choice(pool);
+            }
+            Effect::MoveAttackerEnergyToBench => {
+                // the card stays on the Attacking Pokémon until its Benched recipient is picked
+                let p = self.actor();
+                self.choice = Choice { kind: ChoiceKind::PickSlot, purpose: Purpose::Effect, eff: ch.eff, step: 2, sides: 2, lo: 1, min: 1, who: p as u8, ctx_slot: s as u8, cardx: c, ..Choice::EMPTY };
+                if !self.any_slot(pool, p) {
+                    self.end_choice(pool);
+                }
+            }
+            Effect::MoveBasicEnergy => {
+                let c = self.remove_energy(pool, q, s, k);
+                let to = ch.aux as usize;
+                if to < self.p[q].n as usize {
+                    self.attach_energy(pool, q, to, c);
+                } else {
+                    self.p[q].discard.push(c);
+                }
+                self.end_choice(pool);
+            }
+            _ => {
+                // SelfEnergyToHand / DiscardSelfEnergy / DiscardOppEnergy: n picks
+                let uid = self.p[q].slots[s].uid;
+                let c = self.remove_energy(pool, q, s, k);
+                if matches!(e, Effect::SelfEnergyToHand { .. }) {
+                    self.p[q].hand.push(c);
+                    self.reveal_in_hand(q, c);
+                } else {
+                    self.energy_discarded(pool, q, uid, c);
+                }
+                self.choice.picked += 1;
+                self.choice.left = self.choice.left.saturating_sub(1);
+                if self.choice.left == 0 || !self.any_energy(pool) {
+                    self.x = self.choice.picked;
+                    self.end_choice(pool);
+                }
+            }
+        }
+    }
+
+    fn pick_slot(&mut self, pool: &Pool, code: u8) {
+        let chooser = self.actor();
+        let (side, s) = ((code >> 4) as usize, (code & 15) as usize);
+        let t = if side == 0 { chooser } else { 1 - chooser };
+        let ch = self.choice;
+        let picks_pokemon = !matches!(self.choice_effect(pool), Some(Effect::DiscardEnergy { .. } | Effect::MoveEnergy { .. } | Effect::DiscardTools { .. }));
+        if picks_pokemon && (self.n_sel as usize) < self.sel.len() {
+            self.sel[self.n_sel as usize] = code;
+            self.n_sel += 1;
+        }
+        if ch.purpose == Purpose::AttachRecipient {
+            let c = ch.pending;
+            self.choice.pending = NONE;
+            self.choice.kind = ChoiceKind::PickCard;
+            self.choice.purpose = Purpose::Effect;
+            self.attach_energy(pool, t, s, c);
+            self.after_card_pick(pool);
+            return;
+        }
+        let Some(e) = Game::eff_at(pool, ch.eff) else {
+            self.end_choice(pool);
+            return;
+        };
+        let p = chooser;
+        let o = 1 - p;
+        match (e, ch.step) {
+            // target of a targeted effect used outside a Trainer (abilities)
+            (Effect::Gust | Effect::CoinGust | Effect::GustAndSwitch | Effect::OppEnergyDiscard { .. }, 0) => {
+                if !self.apply_effect(pool, p, e, s, ch.eff) {
+                    self.end_choice(pool);
+                }
+            }
+            (Effect::GustChoose, 0) => {
+                self.swap_active(t, s);
+                self.end_choice(pool);
+            }
+            (&Effect::Attach { from, .. }, 1) => {
+                // the one recipient (Sel) is chosen; now up to `left` cards
+                if !self.open_pick(pool, p, p, from, 0, Dst::AttachSel, ch.left, 0, ch.eff, ch.ctx_slot as usize) {
+                    self.x = 0;
+                    self.end_choice(pool);
+                }
+            }
+            (Effect::DiscardEnergy { .. } | Effect::MoveEnergy { .. }, 1) => {
+                // holder picked: now the card on it (must pick one)
+                self.choice = Choice {
+                    kind: ChoiceKind::PickEnergy,
+                    purpose: Purpose::Effect,
+                    eff: ch.eff,
+                    step: 2,
+                    who: t as u8,
+                    ctx_slot: s as u8,
+                    picked: ch.picked,
+                    min: ch.picked + 1,
+                    left: ch.left,
+                    aux: ch.aux,
+                    ..Choice::EMPTY
+                };
+            }
+            (Effect::MoveEnergy { .. }, 3) => {
+                let (hs, hslot) = ((ch.ctx_slot >> 4) as usize, (ch.ctx_slot & 15) as usize);
+                let ht = if hs == 0 { p } else { o };
+                if let Some(k) = self.energy_index(ht, hslot, ch.cardx) {
+                    let c = self.remove_energy(pool, ht, hslot, k);
+                    self.attach_energy(pool, t, s, c);
+                }
+                if !self.de_unit(pool, p, ch.eff, ch.aux as usize, ch.picked + 1) {
+                    self.end_choice(pool);
+                }
+            }
+            (Effect::DiscardTools { .. }, 1) => {
+                let tool = self.p[t].slots[s].tool;
+                if tool != NONE {
+                    self.p[t].slots[s].tool = NONE;
+                    self.p[t].discard.push(tool);
+                }
+                self.choice.picked += 1;
+                self.choice.left = self.choice.left.saturating_sub(1);
+                if self.choice.left == 0 || !self.any_slot(pool, p) {
+                    self.x = self.choice.picked;
+                    self.end_choice(pool);
+                }
+            }
+            (Effect::ShuffleOwnBench, 1) => {
+                self.remove_from_play(t, s, false);
+                self.end_choice(pool);
+            }
+            (Effect::GustAndSwitch | Effect::SwitchSelf | Effect::SwitchOwn { .. }, 1) => {
+                self.swap_active(t, s);
+                self.end_choice(pool);
+            }
+            (Effect::MoveBasicEnergy, 1) => {
+                // source picked; now the energy card on it (aux = recipient)
+                if !self.open_energy(pool, p, p, s, 1, 1, ch.eff, 2, ch.ctx_slot) {
+                    self.end_choice(pool);
+                }
+            }
+            (&Effect::PlaceCounters { n, .. }, 1) => {
+                self.p[t].slots[s].damage += n as u16 * 10;
+                self.end_choice(pool);
+            }
+            (Effect::DistributeCounters { .. }, 1) => {
+                // how many of the remaining counters go here ("in any way you like")
+                let only = {
+                    let mut k = 0;
+                    for side in 0..2usize {
+                        if ch.sides & (1 << side) != 0 {
+                            let tt = if side == 0 { p } else { o };
+                            k += (ch.lo as usize..self.p[tt].n as usize).filter(|&x| self.slot_ok(pool, p, tt, x)).count();
+                        }
+                    }
+                    k <= 1
+                };
+                if only || ch.left <= 1 {
+                    self.p[t].slots[s].damage += ch.left as u16 * 10;
+                    self.end_choice(pool);
+                } else {
+                    self.choice.ctx_slot = code;
+                    self.open_amount(p, 1, ch.left, 2);
+                }
+            }
+            (Effect::MoveCounters { .. }, 1) => {
+                // source (mine) picked; now the destination
+                let src = s as u8;
+                if !self.open_slot(pool, p, 2, false, ch.eff, 2, src, 0) {
+                    self.end_choice(pool);
+                }
+            }
+            (&Effect::MoveCounters { n }, 2) => {
+                let src = ch.ctx_slot as usize;
+                let have = (self.p[p].slots[src].damage / 10).min(255) as u8;
+                self.choice.aux = s as u8;
+                self.open_amount(p, 0, n.min(have), 3);
+            }
+            (&Effect::Snipe { amount, .. }, 1) | (&Effect::DamageAny { amount, .. }, 1) => {
+                // W/R only on the Active; everything else per §3.0
+                self.hit(pool, t, s, amount as i32, 0);
+                self.end_choice(pool);
+            }
+            (&Effect::ToTarget { per_target_counter, .. }, 1) => {
+                self.atk.target = s as u8;
+                if per_target_counter > 0 {
+                    self.atk.dmg += per_target_counter as i32 * (self.p[t].slots[s].damage / 10) as i32;
+                }
+                self.end_choice(pool);
+            }
+            (&Effect::DamageMulti { amount, ignore_wr, ignore_fx_all, .. }, 1) => {
+                self.mhits[s] = self.mhits[s].saturating_add(1);
+                self.choice.picked += 1;
+                self.choice.left = self.choice.left.saturating_sub(1);
+                if self.choice.left == 0 || !self.any_slot(pool, p) {
+                    self.multi_damage(pool, amount, ignore_wr, ignore_fx_all);
+                    self.end_choice(pool);
+                }
+            }
+            (&Effect::MultiplyCounters { factor, .. }, 1) => {
+                self.mhits[s] = 1;
+                let sl = &mut self.p[t].slots[s];
+                sl.damage = sl.damage.saturating_mul(factor as u16);
+                self.choice.picked += 1;
+                self.choice.left = self.choice.left.saturating_sub(1);
+                if self.choice.left == 0 || !self.any_slot(pool, p) {
+                    self.mhits = [0; 6];
+                    self.end_choice(pool);
+                }
+            }
+            (Effect::ShuffleOppBench { .. }, 1) => {
+                self.remove_from_play(t, s, false);
+                self.choice.picked += 1;
+                self.choice.left = self.choice.left.saturating_sub(1);
+                if self.choice.left == 0 || !self.any_slot(pool, p) {
+                    self.end_choice(pool);
+                }
+            }
+            (&Effect::MoveCountersChoose { to, .. }, 1) => {
+                // source picked; now the destination
+                let left = self.choice.left;
+                let min = self.choice.min;
+                let sides = if to.opp() { 2 } else { 1 };
+                if self.open_slot(pool, p, sides, matches!(to, ESlot::OwnBench | ESlot::OppBench), ch.eff, 2, code, left) {
+                    self.choice.min = 1;
+                    self.choice.aux = min;
+                } else {
+                    self.end_choice(pool);
+                }
+            }
+            (&Effect::MoveCountersChoose { all, .. }, 2) => {
+                let (hs, hslot) = ((ch.ctx_slot >> 4) as usize, (ch.ctx_slot & 15) as usize);
+                let ht = if hs == 0 { p } else { o };
+                let amt = if all { self.p[ht].slots[hslot].damage } else { 10.min(self.p[ht].slots[hslot].damage) };
+                self.p[ht].slots[hslot].damage -= amt;
+                self.p[t].slots[s].damage += amt;
+                let left = ch.left.saturating_sub(1);
+                // "any number … in any way you like": 1 counter per (source, destination) pick, until StopPick
+                if all || left == 0 || !self.open_slot(pool, p, if matches!(Game::eff_at(pool, ch.eff), Some(Effect::MoveCountersChoose { from, .. }) if from.opp()) { 2 } else { 1 }, false, ch.eff, 1, 0, left) {
+                    self.end_choice(pool);
+                } else {
+                    self.choice.min = 0;
+                }
+            }
+            (&Effect::Heal { amount, .. }, 1) => {
+                self.heal(t, s, amount);
+                self.end_choice(pool);
+            }
+            (Effect::MoveAttackerEnergyToBench, 2) => {
+                let (a, sa) = (1 - p, ch.ctx_slot as usize);
+                if let Some(k) = self.energy_index(a, sa, ch.cardx) {
+                    let c = self.remove_energy(pool, a, sa, k);
+                    self.attach_energy(pool, a, s, c);
+                }
+                self.end_choice(pool);
+            }
+            (Effect::AccelFromTop { .. }, 1) => {
+                let c = self.hold[0];
+                let k = self.n_hold as usize;
+                self.hold.copy_within(1..k, 0);
+                self.n_hold -= 1;
+                self.attach_energy(pool, t, s, c);
+                if self.n_hold == 0 {
+                    self.end_choice(pool);
+                }
+            }
+            _ => self.end_choice(pool),
+        }
+    }
+
+    fn pick_opt(&mut self, pool: &Pool, k: u8) {
+        let ch = self.choice;
+        match ch.purpose {
+            Purpose::MulliganDraw => {
+                let i = ch.aux as usize;
+                for _ in 0..k.min(ch.n_opts.saturating_sub(1)) {
+                    self.draw(i);
+                }
+                self.place_prizes(i);
+                self.mull_pend[i] = 0;
+                self.open_mulligan();
+            }
+            Purpose::RunYesNo => {
+                if k == 0 {
+                    self.n_resume = self.n_resume.saturating_sub(1);
+                } else if ch.aux == 1 && self.n_resume > 0 {
+                    let r = self.resume[self.n_resume as usize - 1];
+                    if let Some(ab) = &pool.card(r.card).ability {
+                        self.use_group(r.player as usize, ab.group);
+                    }
+                }
+                self.end_choice(pool);
+            }
+            _ => {
+                let Some(e) = Game::eff_at(pool, ch.eff) else {
+                    self.end_choice(pool);
+                    return;
+                };
+                let p = self.actor();
+                match (*e, ch.step) {
+                    (Effect::Optional { n }, _) => {
+                        if k == 0 {
+                            self.decline(ch.eff, n);
+                        }
+                        self.end_choice(pool);
+                    }
+                    (Effect::DistributeCounters { r#where, .. }, 2) => {
+                        let amt = ch.lo + k;
+                        let (side, s) = ((ch.ctx_slot >> 4) as usize, (ch.ctx_slot & 15) as usize);
+                        let t = if side == 0 { p } else { 1 - p };
+                        self.p[t].slots[s].damage += amt as u16 * 10;
+                        let left = ch.left.saturating_sub(amt);
+                        if left == 0 || !self.open_slot(pool, p, ch.sides, r#where == Where::Bench, ch.eff, 1, 0, left) {
+                            self.end_choice(pool);
+                        }
+                    }
+                    (Effect::MoveCounters { .. }, 3) => {
+                        let amt = (ch.lo + k) as u16 * 10;
+                        let (src, dst) = (ch.ctx_slot as usize, ch.aux as usize);
+                        let amt = amt.min(self.p[p].slots[src].damage);
+                        self.p[p].slots[src].damage -= amt;
+                        self.p[1 - p].slots[dst].damage += amt;
+                        self.end_choice(pool);
+                    }
+                    (Effect::CureOne, _) => {
+                        // option k = the k-th condition the Active has
+                        let st = self.p[p].status;
+                        if let Some(bit) = [POISON, BURN, ASLEEP, PARA, CONF].into_iter().filter(|&b| st & b != 0).nth(k as usize) {
+                            self.p[p].status &= !bit;
+                        }
+                        self.end_choice(pool);
+                    }
+                    (Effect::LockDefenderAttack, _) => {
+                        let o = 1 - p;
+                        if self.p[o].n > 0 && !self.p[o].need_active {
+                            let turn = self.turn + 1;
+                            self.p[o].slots[0].lock_attack(turn, k);
+                        }
+                        self.end_choice(pool);
+                    }
+
+                    _ => self.end_choice(pool),
+                }
+            }
+        }
+    }
+
+    /// "You may" answered no: the next n effects after the Optional at `er` don't happen.
+    fn decline(&mut self, er: EffRef, n: u8) {
+        if er.list >= ATK_LIST && self.atk.active {
+            self.atk_off(er.idx as usize + 1, n as usize);
+        } else if self.n_resume > 0 {
+            let r = &mut self.resume[self.n_resume as usize - 1];
+            r.idx = r.idx.saturating_add(n);
+        }
+    }
+
+    #[inline]
+    fn atk_off(&mut self, from: usize, n: usize) {
+        for k in from..(from + n).min(32) {
+            self.atk.on &= !(1u32 << k);
+        }
+    }
+
+    /// Can effect `e` (the one after an `Optional`) be done at all? (slot = the effect's own Pokémon)
+    fn feasible(&self, pool: &Pool, p: usize, e: &Effect, slot: usize, kind: u8) -> bool {
+        let pl = &self.p[p];
+        let sl = &pl.slots[slot.min(5)];
+        match *e {
+            Effect::DiscardSelfEnergy { n } | Effect::SelfEnergyToHand { n } => slot < pl.n as usize && sl.n_energy >= n,
+            Effect::DiscardFromHand { n, ref filter, min, upto, .. } => {
+                let k = pl.hand.as_slice().iter().filter(|&&c| filter.matches(pool.card(c))).count();
+                k >= min.unwrap_or(if upto { 0 } else { n }).max(1) as usize
+            }
+            Effect::DiscardEnergy { who, n, ref filter, min, upto, all, .. } => {
+                let t = if who.opp() { 1 - p } else { p };
+                let k: usize = (0..self.p[t].n as usize).filter(|&s| self.eslot_ok(who, p, t, s, slot, None) && self.fx_ok(pool, kind, p, t, s)).map(|s| self.matching_energy(pool, t, s, filter) as usize).sum();
+                k > 0 && (all || k >= min.unwrap_or(if upto { 0 } else { n }) as usize)
+            }
+            Effect::MoveEnergy { from, .. } => {
+                let t = if from.opp() { 1 - p } else { p };
+                (0..self.p[t].n as usize).any(|s| self.de_holder_ok(pool, e, kind, p, t, s, slot))
+            }
+            Effect::DiscardOppEnergy { n } => {
+                let op = &self.p[1 - p];
+                op.n > 0 && op.slots[0].n_energy >= n.min(1)
+            }
+            Effect::SwitchSelf => pl.n > 1,
+            Effect::Attach { from: from @ (Src::Discard | Src::Hand), ref filter, .. } => {
+                let zone = if from == Src::Discard { pl.discard.as_slice() } else { pl.hand.as_slice() };
+                zone.iter().any(|&c| filter.matches(pool.card(c)))
+            }
+            _ => true,
+        }
+    }
+
+    pub fn effect_list<'a>(pool: &'a Pool, card: u16, list: u8) -> &'a [Effect] {
+        let d = pool.card(card);
+        match list {
+            0 => &d.effects,
+            1 => d.ability.as_ref().map_or(&[][..], |a| &a.effects[..]),
+            2 => &d.on_attach,
+            STADIUM_LIST => &d.action,
+            ON_DAMAGED_LIST => &d.on_damaged,
+            END_TURN_LIST => &d.end_turn,
+            l if l >= MODE_LIST => d.modes.get((l - MODE_LIST) as usize).map_or(&[][..], |m| &m[..]),
+            l => d.attacks.get((l - ATK_LIST) as usize).map_or(&[][..], |a| &a.effects[..]),
+        }
+    }
+
+    /// Run a card's effect list from `start`; pauses (and records where) on a choice.
+    fn run_effects(&mut self, pool: &Pool, p: usize, card: u16, list: u8, start: usize, target: usize) {
+        let effs = Game::effect_list(pool, card, list);
+        let mut target = target;
+        let mut i = start;
+        while i < effs.len() {
+            if self.is_over() {
+                return;
+            }
+            let e = &effs[i];
+            let er = EffRef { card, list, idx: i as u8 };
+            match e {
+                Effect::SkipUnless { cond, n } => {
+                    if !self.cond(pool, p, target, cond) {
+                        i += *n as usize + 1;
+                        continue;
+                    }
+                }
+                Effect::SkipIf { cond, n } => {
+                    if self.cond(pool, p, target, cond) {
+                        i += *n as usize + 1;
+                        continue;
+                    }
+                }
+                Effect::Require { .. } | Effect::RequireNot { .. } => {}
+                Effect::SwitchSelfIn => {
+                    // the effect's own Pokémon becomes the Active: later effects follow it
+                    if target > 0 && target < self.p[p].n as usize && !self.p[p].need_active {
+                        self.swap_active(p, target);
+                        target = 0;
+                    }
+                }
+                Effect::Optional { n } => {
+                    if effs.get(i + 1).map_or(true, |nx| !self.feasible(pool, p, nx, target, Game::fx_kind(er))) {
+                        i += *n as usize + 1;
+                        continue;
+                    }
+                    self.open_yesno(p, Purpose::Effect, er, 0);
+                    self.push_resume(Resume { card, list, idx: (i + 1) as u8, target: target as u8, player: p as u8 });
+                    return;
+                }
+                _ => {
+                    // targeted effects outside a Trainer: the player picks the target
+                    let paused = if list != 0 && matches!(e, Effect::Gust | Effect::CoinGust | Effect::GustAndSwitch | Effect::OppEnergyDiscard { .. }) {
+                        self.open_slot(pool, p, 2, !matches!(e, Effect::OppEnergyDiscard { .. }), er, 0, 0, 0)
+                    } else {
+                        self.apply_effect(pool, p, e, target, er)
+                    };
+                    if paused {
+                        self.push_resume(Resume { card, list, idx: (i + 1) as u8, target: target as u8, player: p as u8 });
+                        return;
+                    }
+                }
+            }
+            i += 1;
+        }
+    }
+
+    fn play_trainer(&mut self, pool: &Pool, h: usize, tm: usize) {
+        let p = self.cur as usize;
+        let c = self.p[p].hand.swap_remove(h);
+        let d = pool.card(c);
+        let (list, _) = Game::trainer_list(d, tm as u8);
+        let t = tm & 31;
+        self.reset_registers();
+        if d.play_pair {
+            // "You must play 2 <this card> at once": the other copy goes with it
+            if let Some(k) = self.p[p].hand.as_slice().iter().position(|&x| pool.card(x).name_id == d.name_id) {
+                let c2 = self.p[p].hand.swap_remove(k);
+                self.p[p].discard.push(c2);
+            }
+        }
+        match d.kind {
+            Kind::Supporter => {
+                self.p[p].supporter = true;
+                self.p[p].supporter_card = c;
+            }
+            Kind::Tool => {
+                self.p[p].slots[t].tool = c;
+                return;
+            }
+            Kind::Stadium => {
+                if self.stadium != NONE {
+                    let o = self.stadium_owner as usize;
+                    let old = self.stadium;
+                    self.p[o].discard.push(old);
+                }
+                self.stadium = c;
+                self.stadium_owner = p as u8;
+                self.p[p].stadium_played = true;
+                self.cure_both(pool);
+                return;
+            }
+            _ => {}
+        }
+        let n = d.discard_cost;
+        if n > 0 {
+            if self.p[p].hand.len() <= n as usize {
+                // the whole hand is the cost: no decision
+                while let Some(x) = self.p[p].hand.pop() {
+                    self.p[p].discard.push(x);
+                }
+            } else {
+                // the player picks the cards to discard before the Trainer resolves (F28 row 3)
+                self.in_flight = c;
+                self.push_resume(Resume { card: c, list, idx: 0, target: t as u8, player: p as u8 });
+                self.choice = Choice { kind: ChoiceKind::PickCard, purpose: Purpose::TrainerCost, zone: Src::Hand, dest: Dst::Discard, who: p as u8, left: n, min: n, ..Choice::EMPTY };
+                self.phase = Phase::Choose(p as u8);
+                return;
+            }
+        }
+        self.p[p].discard.push(c);
+        self.run_effects(pool, p, c, list, 0, t);
+    }
+
+    /// The own slot an `EffTarget` names: the effect's target, or the first Pokémon in Sel.
+    #[inline]
+    fn eff_slot(&self, p: usize, tg: EffTarget, target: usize) -> Option<usize> {
+        let s = match tg {
+            EffTarget::Target => target,
+            EffTarget::Sel => {
+                if self.n_sel == 0 || self.sel[0] & 0xf0 != 0 {
+                    return None;
+                }
+                (self.sel[0] & 15) as usize
+            }
+            EffTarget::Choose => return None,
+        };
+        (s < self.p[p].n as usize).then_some(s)
+    }
+
+    /// A working PassiveNoCounterMove is in play (F06).
+    fn counters_locked(&self, pool: &Pool) -> bool {
+        pool.any_no_counter_move && (0..2).any(|q| self.has_passive(pool, q, |e| matches!(e, Effect::PassiveNoCounterMove)))
+    }
+
+    /// DiscardEnergy / MoveEnergy (F14): open the next unit — a holder pick, or (one holder) the card
+    /// pick on it — or finish. `me` = the effect's own Pokémon, `done` = units already done.
+    /// Returns true if a choice is open.
+    fn de_unit(&mut self, pool: &Pool, p: usize, eff: EffRef, me: usize, done: u8) -> bool {
+        let Some(e) = Game::eff_at(pool, eff) else { return false };
+        let (opp, n, min) = match *e {
+            Effect::DiscardEnergy { who, n, min, upto, .. } => (who.opp(), n, min.unwrap_or(if upto { 0 } else { n })),
+            Effect::MoveEnergy { from, n, min, upto, .. } => (from.opp(), n, min.unwrap_or(if upto { 0 } else { n })),
+            _ => return false,
+        };
+        let t = if opp { 1 - p } else { p };
+        if done < n {
+            let mut cnt = 0;
+            let mut only = 0;
+            for s in 0..self.p[t].n as usize {
+                if self.de_holder_ok(pool, e, Game::fx_kind(eff), p, t, s, me) {
+                    cnt += 1;
+                    only = s;
+                }
+            }
+            let base = Choice { purpose: Purpose::Effect, eff, picked: done, left: n - done, min, aux: me as u8, ..Choice::EMPTY };
+            if cnt == 1 {
+                self.choice = Choice { kind: ChoiceKind::PickEnergy, step: 2, who: t as u8, ctx_slot: only as u8, ..base };
+                self.phase = Phase::Choose(p as u8);
+                return true;
+            } else if cnt > 1 {
+                self.choice = Choice { kind: ChoiceKind::PickSlot, step: 1, sides: if opp { 2 } else { 1 }, who: p as u8, ..base };
+                self.phase = Phase::Choose(p as u8);
+                return true;
+            }
+        }
+        self.x = done;
+        if let Effect::DiscardEnergy { dest: EDest::Deck, .. } = *e {
+            self.shuffle_deck(t);
+        }
+        false
+    }
+
+    /// The player stopped a DiscardEnergy / MoveEnergy early.
+    fn de_finish(&mut self, pool: &Pool) {
+        let ch = self.choice;
+        let p = self.actor();
+        if let Some(e) = Game::eff_at(pool, ch.eff) {
+            self.x = ch.picked;
+            if let Effect::DiscardEnergy { who, dest: EDest::Deck, .. } = *e {
+                self.shuffle_deck(if who.opp() { 1 - p } else { p });
+            }
+        }
+        self.end_choice(pool);
+    }
+
+
+    /// Effects usable outside attacks (also called for general effects inside attacks).
+    /// Returns true if the effect opened a choice (processing must pause).
+    fn apply_effect(&mut self, pool: &Pool, p: usize, e: &Effect, target: usize, er: EffRef) -> bool {
+        let o = 1 - p;
+        match *e {
+            Effect::Draw { n } => {
+                for _ in 0..n {
+                    self.draw(p);
+                }
+            }
+            Effect::DrawUntil { n } => while self.p[p].hand.len() < n as usize && self.draw(p) {},
+            Effect::DiscardHandDraw { n } => {
+                while let Some(c) = self.p[p].hand.pop() {
+                    self.p[p].discard.push(c);
+                }
+                for _ in 0..n {
+                    self.draw(p);
+                }
+            }
+            Effect::ShuffleHandDraw { n } => {
+                self.hand_to_deck(p);
+                for _ in 0..n {
+                    self.draw(p);
+                }
+            }
+            Effect::OppShuffleHandDraw { n } => {
+                self.hand_to_deck(o);
+                for _ in 0..n {
+                    self.draw(o);
+                }
+            }
+            Effect::BothShuffleDraw { me, opp } => {
+                self.hand_to_deck(p);
+                self.hand_to_deck(o);
+                for _ in 0..me {
+                    self.draw(p);
+                }
+                for _ in 0..opp {
+                    self.draw(o);
+                }
+            }
+            Effect::OppHandBottomDraw { n } => {
+                let k = self.p[o].hand.len();
+                if k > 0 {
+                    let Game { p: pls, rng, .. } = self;
+                    rng.shuffle(pls[o].hand.as_mut_slice());
+                    let pl = &mut pls[o];
+                    // put hand under the deck: shift the deck up by k
+                    let d = pl.deck.len();
+                    for i in (0..d).rev() {
+                        pl.deck.c[i + k] = pl.deck.c[i];
+                    }
+                    for i in 0..k {
+                        pl.deck.c[i] = pl.hand.c[i];
+                    }
+                    pl.deck.len += k as u8;
+                    pl.hand.clear();
+                    pl.known_hand.clear();
+                    self.deck_changed(o, 0, true);
+                    for _ in 0..n {
+                        self.draw(o);
+                    }
+                }
+            }
+            Effect::HandToBottom { both } => {
+                self.x = 0;
+                for q in [p, o] {
+                    if q == o && !both {
+                        continue;
+                    }
+                    let k = self.p[q].hand.len();
+                    if k == 0 {
+                        continue;
+                    }
+                    let Game { p: pls, rng, .. } = self;
+                    rng.shuffle(pls[q].hand.as_mut_slice());
+                    let pl = &mut pls[q];
+                    let d = pl.deck.len();
+                    for i in (0..d).rev() {
+                        pl.deck.c[i + k] = pl.deck.c[i];
+                    }
+                    pl.deck.c[..k].copy_from_slice(&pl.hand.c[..k]);
+                    pl.deck.len += k as u8;
+                    pl.hand.clear();
+                    pl.known_hand.clear();
+                    self.deck_changed(q, 0, true);
+                    self.x = self.x.saturating_add(k as u8);
+                }
+            }
+            Effect::CoinDraw { heads, tails, both, if_any } => {
+                if !if_any || self.x > 0 {
+                    for q in [p, o] {
+                        if q == o && !both {
+                            continue;
+                        }
+                        let k = if self.rng.coin() { heads } else { tails };
+                        for _ in 0..k {
+                            self.draw(q);
+                        }
+                    }
+                }
+            }
+            Effect::ReplacePrizes => {
+                let Game { p: pls, rng, .. } = self;
+                let pl = &mut pls[p];
+                let k = pl.prizes.len();
+                rng.shuffle(pl.prizes.as_mut_slice());
+                let d = pl.deck.len();
+                for i in (0..d).rev() {
+                    pl.deck.c[i + k] = pl.deck.c[i];
+                }
+                pl.deck.c[..k].copy_from_slice(&pl.prizes.c[..k]);
+                pl.deck.len += k as u8;
+                pl.prizes.clear();
+                for _ in 0..k {
+                    if let Some(c) = pl.deck.pop() {
+                        pl.prizes.push(c);
+                    }
+                }
+                self.deck_changed(p, k as u8, true);
+            }
+            Effect::DiscardTo { n } => {
+                let k = self.p[p].hand.len();
+                if k > n as usize {
+                    let m = (k - n as usize) as u8;
+                    return self.open_pick(pool, p, p, Src::Hand, 0, Dst::Discard, m, m, er, 0);
+                }
+            }
+            Effect::OppDiscardFromHand { n } => {
+                let m = n.min(self.p[o].hand.len() as u8);
+                if m > 0 {
+                    return self.open_pick(pool, o, o, Src::Hand, 0, Dst::Discard, m, m, er, 0);
+                }
+            }
+            Effect::DrawX { per } => {
+                for _ in 0..per as u16 * self.x as u16 {
+                    self.draw(p);
+                }
+            }
+            Effect::DrawUntilInPlay { ref filter } => {
+                let k = self.p[p].in_play().iter().filter(|s| filter.matches(pool.card(s.top()))).count();
+                while self.p[p].hand.len() < k && self.draw(p) {}
+            }
+            Effect::CoinCount { flips } => {
+                self.x = (0..flips).filter(|_| self.rng.coin()).count() as u8;
+            }
+            Effect::Attach { from, n, ref filter, to, one_target, per_x, .. } => {
+                let n = if per_x > 0 { per_x.saturating_mul(self.x) } else { n };
+                self.x = 0;
+                if to.wh == ToWhere::Itself {
+                    if target < self.p[p].n as usize {
+                        return self.open_pick(pool, p, p, from, 0, Dst::AttachSelf, n, 0, er, target);
+                    }
+                } else if one_target {
+                    // the recipient first, if there is anything to attach
+                    let zone = match from {
+                        Src::Discard => self.p[p].discard.as_slice(),
+                        Src::Hand => self.p[p].hand.as_slice(),
+                        _ => self.p[p].deck.as_slice(),
+                    };
+                    if n > 0 && zone.iter().any(|&c| filter.matches(pool.card(c))) {
+                        return self.open_slot(pool, p, 1, to.wh == ToWhere::Bench, er, 1, target as u8, n);
+                    }
+                    if from == Src::Deck {
+                        self.shuffle_deck(p);
+                    }
+                } else {
+                    return self.open_pick(pool, p, p, from, 0, Dst::AttachChosen, n, 0, er, target);
+                }
+            }
+            Effect::PlaceOwnCounters { n, target: tg } => {
+                let s = self.eff_slot(p, tg, target);
+                if let Some(s) = s {
+                    self.p[p].slots[s].damage += n as u16 * 10;
+                }
+            }
+            Effect::DiscardEnergy { who, n, ref filter, min, upto, all, dest } => {
+                let t = if who.opp() { o } else { p };
+                let lo = min.unwrap_or(if upto { 0 } else { n });
+                let kind = Game::fx_kind(er);
+                let total: usize = (0..self.p[t].n as usize).filter(|&s| self.eslot_ok(who, p, t, s, target, None) && self.fx_ok(pool, kind, p, t, s)).map(|s| self.matching_energy(pool, t, s, filter) as usize).sum();
+                if all || total <= lo as usize {
+                    // every matching card goes: no decision
+                    let mut k = 0u8;
+                    for s in 0..self.p[t].n as usize {
+                        if !self.eslot_ok(who, p, t, s, target, None) || !self.fx_ok(pool, kind, p, t, s) {
+                            continue;
+                        }
+                        let mut i = self.p[t].slots[s].n_energy as usize;
+                        while i > 0 {
+                            i -= 1;
+                            let c = self.p[t].slots[s].energy[i];
+                            if filter.matches(pool.card(c)) && (all || k < n) {
+                                let uid = self.p[t].slots[s].uid;
+                                self.remove_energy(pool, t, s, i);
+                                match dest {
+                                    EDest::Discard => self.energy_discarded(pool, t, uid, c),
+                                    EDest::Deck => self.p[t].deck.push(c),
+                                    EDest::Hand => {
+                                        self.p[t].hand.push(c);
+                                        self.reveal_in_hand(t, c);
+                                    }
+                                }
+                                k += 1;
+                            }
+                        }
+                    }
+                    self.x = k;
+                    if dest == EDest::Deck {
+                        self.shuffle_deck(t);
+                    }
+                } else {
+                    return self.de_unit(pool, p, er, target, 0);
+                }
+            }
+            Effect::MoveEnergy { .. } => return self.de_unit(pool, p, er, target, 0),
+            Effect::OppEvolveLock => self.p[o].evolve_lock_turn = self.turn + 1,
+            Effect::OppStadiumLock => self.p[o].stadium_lock_turn = self.turn + 1,
+            Effect::TurnPrizeBonus { n, .. } => {
+                self.p[p].prize_bonus = n;
+                self.p[p].prize_bonus_ref = er;
+            }
+            Effect::CureStatus => {
+                if target == 0 {
+                    self.p[p].status = 0;
+                }
+            }
+            Effect::CureOne => {
+                let k = self.p[p].status.count_ones() as u8;
+                if k > 0 && self.p[p].n > 0 && !self.p[p].need_active {
+                    self.choice = Choice { kind: ChoiceKind::PickOpt, purpose: Purpose::Effect, eff: er, who: p as u8, n_opts: k, ..Choice::EMPTY };
+                    self.phase = Phase::Choose(p as u8);
+                    return true;
+                }
+            }
+            Effect::SelfCure => self.p[p].status = 0,
+            Effect::OppStatus { status } => {
+                if self.fx_ok(pool, Game::fx_kind(er), p, o, 0) {
+                    self.inflict(pool, o, status);
+                }
+            }
+            Effect::GustChoose => return self.open_slot(pool, p, 2, true, er, 0, 0, 0),
+            Effect::DiscardTools { n, upto, sides } => {
+                let mask = match sides {
+                    Sides::Own => 1,
+                    Sides::Opp => 2,
+                    Sides::Both => 3,
+                };
+                if self.open_slot(pool, p, mask, false, er, 1, 0, n) {
+                    self.choice.min = if upto { 0 } else { n };
+                    return true;
+                }
+            }
+            Effect::DiscardTargetTool => {
+                if target < self.p[o].n as usize && self.fx_ok(pool, Game::fx_kind(er), p, o, target) {
+                    let tool = self.p[o].slots[target].tool;
+                    if tool != NONE {
+                        self.p[o].slots[target].tool = NONE;
+                        self.p[o].discard.push(tool);
+                    }
+                }
+            }
+            Effect::ToHand => {
+                if target < self.p[p].n as usize {
+                    self.remove_from_play(p, target, true);
+                }
+            }
+            Effect::ShuffleOwnBench => return self.open_slot(pool, p, 1, true, er, 1, 0, 0),
+            Effect::SwapFromDiscard { .. } => {
+                if target < self.p[p].n as usize {
+                    return self.open_pick(pool, p, p, Src::Discard, 0, Dst::Swap, 1, 1, er, target);
+                }
+            }
+            Effect::SwapFromDeck { .. } => {
+                if target < self.p[p].n as usize {
+                    return self.open_pick(pool, p, p, Src::Deck, 0, Dst::Swap, 1, 0, er, target);
+                }
+            }
+            Effect::EndTurn => self.end_turn_pending = true,
+            Effect::ExtraPrizeIfKo { n } => self.atk_extra_prize = self.atk_extra_prize.saturating_add(n),
+            Effect::OppDiscardTo { n } => {
+                // the opponent chooses which cards they keep (F28 row 20)
+                let k = self.p[o].hand.len();
+                if k > n as usize {
+                    let m = (k - n as usize) as u8;
+                    return self.open_pick(pool, o, o, Src::Hand, 0, Dst::Discard, m, m, er, 0);
+                }
+            }
+            Effect::Search { n, from, look, dest, min, .. } => {
+                self.x = 0;
+                return self.open_pick(pool, p, p, from, look, dest, n, min, er, target);
+            }
+            Effect::SearchBasic { n } | Effect::SearchPokemon { n } | Effect::SearchEvolution { n } | Effect::SearchEnergy { n } => return self.open_pick(pool, p, p, Src::Deck, 0, Dst::Hand, n, 0, er, target),
+            Effect::SearchBasicToBench { n } => return self.open_pick(pool, p, p, Src::Deck, 0, Dst::Bench, n, 0, er, target),
+            Effect::RecoverEnergy { n } | Effect::RecoverPokemon { n } => return self.open_pick(pool, p, p, Src::Discard, 0, Dst::Hand, n, 0, er, target),
+            Effect::BenchFromDiscard { n, .. } => return self.open_pick(pool, p, p, Src::Discard, 0, Dst::Bench, n, 0, er, target),
+            Effect::AttachFromHand { .. } => {
+                if target < self.p[p].n as usize {
+                    return self.open_pick(pool, p, p, Src::Hand, 0, Dst::AttachSelf, 1, 1, er, target);
+                }
+            }
+            Effect::DiscardFromHand { n, min, upto, min_to_draw, .. } => {
+                let mut lo = min.unwrap_or(if upto { 0 } else { n });
+                if let Some(m) = min_to_draw {
+                    // discard until the hand is below m
+                    lo = lo.max((self.p[p].hand.len() + 1).saturating_sub(m as usize) as u8);
+                }
+                self.x = 0;
+                return self.open_pick(pool, p, p, Src::Hand, 0, Dst::Discard, n, lo, er, target);
+            }
+            Effect::AccelFromDeck { n, .. } => return self.open_pick(pool, p, p, Src::Deck, 0, Dst::AttachChosen, n, 0, er, target),
+            Effect::AccelFromDiscard { n, .. } => return self.open_pick(pool, p, p, Src::Discard, 0, Dst::AttachChosen, n, 0, er, target),
+            Effect::RareCandy => {
+                if target < self.p[p].n as usize {
+                    return self.open_pick(pool, p, p, Src::Hand, 0, Dst::Evolve, 1, 1, er, target);
+                }
+            }
+            Effect::Gust => self.swap_active(o, target),
+            Effect::CoinGust => {
+                if self.rng.coin() {
+                    self.swap_active(o, target);
+                }
+            }
+            Effect::GustAndSwitch => {
+                if target > 0 && target < self.p[o].n as usize {
+                    self.swap_active(o, target);
+                    // then switch my Active with 1 of my Benched Pokémon (my choice)
+                    return self.open_slot(pool, p, 1, true, er, 1, 0, 0);
+                }
+            }
+            Effect::Switch | Effect::PromoteTarget => self.swap_active(p, target),
+            Effect::SwitchOwn { .. } => return self.open_slot(pool, p, 1, true, er, 1, 0, 0),
+            Effect::Heal { amount, target: tg } => {
+                if tg == EffTarget::Choose {
+                    // "heal N damage from 1 of your Pokémon" (F18)
+                    return self.open_slot(pool, p, 1, false, er, 1, 0, 0);
+                }
+                if let Some(s) = self.eff_slot(p, tg, target) {
+                    self.heal(p, s, amount);
+                }
+            }
+            Effect::ShieldTarget { damage, effects, .. } => {
+                if target < self.p[p].n as usize {
+                    let turn = self.turn + 1;
+                    let sl = &mut self.p[p].slots[target];
+                    sl.shield_turn = turn;
+                    sl.shield_flags = (damage as u8 * sh::DMG) | (effects as u8 * sh::FX) | sh::KEEP;
+                    sl.shield_ref = er;
+                }
+            }
+            Effect::TeamReduceNext { amount, .. } => {
+                let pl = &mut self.p[p];
+                pl.team_red_turn = self.turn + 1;
+                pl.team_red_amt = amount;
+                pl.team_red_ref = er;
+            }
+            Effect::MoveCountersChoose { from, all, .. } => {
+                if !self.counters_locked(pool) {
+                    let sides = if from.opp() { 2 } else { 1 };
+                    let bench = matches!(from, ESlot::OwnBench | ESlot::OppBench);
+                    if self.open_slot(pool, p, sides, bench, er, 1, 0, 0) {
+                        // "move all counters from 1 of …" must pick; "any number" may stop
+                        self.choice.min = all as u8;
+                        self.choice.left = 30;
+                        return true;
+                    }
+                }
+            }
+            Effect::DamageAttacker { amount } => {
+                // trigger of player p's Pokémon `target`: counters on the Attacking Pokémon (F24)
+                if let Some(sa) = self.attacker_slot() {
+                    let a = 1 - p;
+                    let src = self.p[p].slots[target.min(5)].top();
+                    if !self.fx_blocked(pool, p, Game::fx_kind(er), src, a, sa) {
+                        self.p[a].slots[sa].damage += amount;
+                    }
+                }
+            }
+            Effect::StatusAttacker { status } => {
+                if let Some(sa) = self.attacker_slot() {
+                    let a = 1 - p;
+                    let src = self.p[p].slots[target.min(5)].top();
+                    if sa == 0 && !self.fx_blocked(pool, p, Game::fx_kind(er), src, a, 0) {
+                        self.inflict(pool, a, status);
+                    }
+                }
+            }
+            Effect::MoveAttackerEnergyToBench => {
+                // the holder's owner (p) moves an Energy from the Attacking Pokémon to 1 of its owner's Benched Pokémon
+                if let Some(sa) = self.attacker_slot() {
+                    let a = 1 - p;
+                    if self.p[a].n > 1 && self.p[a].slots[sa].n_energy > 0 && self.open_energy(pool, p, a, sa, 1, 1, er, 1, 0) {
+                        return true;
+                    }
+                }
+            }
+            Effect::OppEnergyDiscard { coin, .. } => {
+                if (!coin || self.rng.coin()) && target < self.p[o].n as usize && self.fx_ok(pool, Game::fx_kind(er), p, o, target) {
+                    return self.open_energy(pool, p, o, target, 1, 1, er, 1, 0);
+                }
+            }
+            Effect::MoveBasicEnergy => {
+                if target < self.p[p].n as usize {
+                    return self.open_slot(pool, p, 1, false, er, 1, target as u8, 0);
+                }
+            }
+            Effect::TurnBonus { amount, vs_ex, etype, no_rule_box } => {
+                let pl = &mut self.p[p];
+                if (pl.n_bonus as usize) < pl.bonuses.len() {
+                    pl.bonuses[pl.n_bonus as usize] = Bonus { amount, vs_ex, etype: etype.map_or(255, |t| t as u8), no_rule_box };
+                    pl.n_bonus += 1;
+                }
+            }
+            Effect::PlaceCounters { r#where, .. } => return self.open_slot(pool, p, 2, r#where == Where::Bench, er, 1, 0, 0),
+            Effect::DistributeCounters { n, r#where } => return self.open_slot(pool, p, 2, r#where == Where::Bench, er, 1, 0, n),
+            Effect::MoveCounters { .. } => {
+                // "damage counters can't be moved" (F06)
+                if !self.counters_locked(pool) {
+                    return self.open_slot(pool, p, 1, false, er, 1, 0, 0);
+                }
+            }
+
+            Effect::KnockOutSelf => {
+                if target < self.p[p].n as usize {
+                    let hp = self.hp(pool, p, target);
+                    self.p[p].slots[target].damage = self.p[p].slots[target].damage.max(hp);
+                }
+            }
+            Effect::ShuffleSelfIntoDeck => self.remove_from_play(p, target, false),
+            Effect::OppSwitchOut => {
+                let blocked = !self.fx_ok(pool, Game::fx_kind(er), p, o, 0);
+                let op = &mut self.p[o];
+                if op.n > 1 && !op.need_active && !blocked {
+                    let n = op.n as usize;
+                    op.slots[..n].rotate_left(1);
+                    op.need_active = true;
+                    op.status = 0;
+                }
+            }
+            Effect::DiscardStadium { opp_only } => {
+                self.x = 0;
+                if self.stadium != NONE && (!opp_only || self.stadium_owner as usize != p) {
+                    let ow = self.stadium_owner as usize;
+                    let st = self.stadium;
+                    self.p[ow].discard.push(st);
+                    self.stadium = NONE;
+                    self.x = 1;
+                }
+            }
+            Effect::OppItemLock => self.p[o].item_lock_turn = self.turn + 1,
+            Effect::MillOpp { n } => {
+                for _ in 0..n {
+                    match self.p[o].deck.pop() {
+                        Some(c) => self.p[o].discard.push(c),
+                        None => break,
+                    }
+                }
+                self.deck_changed(o, n, false);
+            }
+            Effect::Flip => self.last_coin = self.rng.coin(),
+            Effect::SelfCounters { n } => {
+                if self.p[p].n > 0 && !self.p[p].need_active {
+                    self.p[p].slots[0].damage += n as u16 * 10;
+                }
+            }
+            Effect::CountersEach { n, both, ref filter } => {
+                let kind = Game::fx_kind(er);
+                for q in [o, p] {
+                    if q == p && !both {
+                        continue;
+                    }
+                    for s in 0..self.p[q].n as usize {
+                        if filter.as_ref().map_or(true, |f| f.matches(pool.card(self.p[q].slots[s].top()))) && self.counters_ok(pool, kind, p, q, s) {
+                            self.p[q].slots[s].damage += n as u16 * 10;
+                        }
+                    }
+                }
+            }
+            Effect::HealFull => {
+                if target < self.p[p].n as usize {
+                    let d = self.p[p].slots[target].damage;
+                    self.heal(p, target, d);
+                }
+            }
+            Effect::TargetEnergyToHand => {
+                while target < self.p[p].n as usize && self.p[p].slots[target].n_energy > 0 {
+                    let k = self.p[p].slots[target].n_energy as usize - 1;
+                    let c = self.remove_energy(pool, p, target, k);
+                    self.p[p].hand.push(c);
+                    self.reveal_in_hand(p, c);
+                }
+            }
+            Effect::AccelFromTop { etype, look } => {
+                let d = self.p[p].deck.len();
+                let lo = d.saturating_sub(look as usize);
+                let mut rest = [NONE; 64];
+                let mut nr = 0;
+                self.n_hold = 0;
+                for i in lo..d {
+                    let c = self.p[p].deck.c[i];
+                    let cd = pool.card(c);
+                    if cd.basic_energy && cd.provides[etype as usize] > 0 && (self.n_hold as usize) < MAX_HOLD {
+                        self.hold[self.n_hold as usize] = c;
+                        self.n_hold += 1;
+                    } else {
+                        rest[nr] = c;
+                        nr += 1;
+                    }
+                }
+                self.p[p].deck.len = lo as u8;
+                // shuffle the others and put them on the bottom
+                {
+                    let Game { rng, .. } = self;
+                    rng.shuffle(&mut rest[..nr]);
+                }
+                let pl = &mut self.p[p];
+                let dl = pl.deck.len();
+                for i in (0..dl).rev() {
+                    pl.deck.c[i + nr] = pl.deck.c[i];
+                }
+                pl.deck.c[..nr].copy_from_slice(&rest[..nr]);
+                pl.deck.len += nr as u8;
+                self.deck_changed(p, look, true);
+                // "attach any number of them in any way you like": a recipient per card, or stop
+                if self.n_hold > 0 {
+                    if self.open_slot(pool, p, 1, false, er, 1, 0, 0) {
+                        self.choice.min = 0;
+                        self.choice.aux = nr as u8;
+                        return true;
+                    }
+                    for i in 0..self.n_hold as usize {
+                        let c = self.hold[i];
+                        self.p[p].discard.push(c);
+                    }
+                    self.n_hold = 0;
+                }
+            }
+            Effect::HealAll { amount, r#where } => {
+                let lo = if r#where == Where::Bench { 1 } else { 0 };
+                let hi = if r#where == Where::Active { 1 } else { self.p[p].n as usize };
+                for s in lo..hi.min(self.p[p].n as usize) {
+                    self.heal(p, s, amount);
+                }
+            }
+            Effect::OwnActiveStatus { status } => self.inflict(pool, p, status),
+            Effect::KnockOut { r#where } => {
+                let kind = Game::fx_kind(er);
+                for q in [o, p] {
+                    if q == p && r#where != KoWhere::BothActive {
+                        continue;
+                    }
+                    if self.p[q].n > 0 && !self.p[q].need_active && self.fx_ok(pool, kind, p, q, 0) {
+                        let hp = self.hp(pool, q, 0);
+                        self.p[q].slots[0].damage = self.p[q].slots[0].damage.max(hp);
+                    }
+                }
+            }
+            _ => {}
+        }
+        false
+    }
+
+    /// The Attacking Pokémon's slot (found by uid: it may have moved during the attack).
+    fn attacker_slot(&self) -> Option<usize> {
+        if self.atk.attacker == NONE {
+            return None;
+        }
+        let pl = &self.p[self.cur as usize];
+        (0..pl.n as usize).find(|&s| pl.slots[s].uid == self.atk.uid && !(s == 0 && pl.need_active))
+    }
+
+    /// F24: queue an on-damaged record for player q's slot s (damaged by the current attack).
+    fn push_pend(&mut self, pool: &Pool, q: usize, s: usize) {
+        if !pool.feat.on_damaged || q == self.cur as usize {
+            return;
+        }
+        let uid = self.p[q].slots[s].uid as u16;
+        let rec = uid | if s == 0 && !self.p[q].need_active { 0x100 } else { 0 };
+        let n = self.atk.n_pend as usize;
+        if self.atk.pend[..n].iter().any(|&r| r & 0xff == uid) {
+            return;
+        }
+        if n < MAX_PEND {
+            self.atk.pend[n] = rec;
+            self.atk.n_pend += 1;
+        }
+    }
+
+    /// F24 pass 2: resolve the on-damaged triggers of every Pokémon the attack damaged (Tool, Energy,
+    /// OnDamaged ability, RetaliateNext), in order. Returns true if a trigger opened a choice.
+    fn resolve_pend(&mut self, pool: &Pool) -> bool {
+        let o = 1 - self.cur as usize;
+        while (self.atk.pidx as usize) < self.atk.n_pend as usize {
+            let rec = self.atk.pend[self.atk.pidx as usize];
+            let (uid, was_active) = ((rec & 0xff) as u8, rec & 0x100 != 0);
+            let Some(s) = (0..self.p[o].n as usize).find(|&s| self.p[o].slots[s].uid == uid) else {
+                self.atk.pidx += 1;
+                self.atk.psrc = 0;
+                continue;
+            };
+            let k = self.atk.psrc;
+            self.atk.psrc += 1;
+            let sl = self.p[o].slots[s];
+            let n_e = sl.n_energy;
+            // sources: 0 = Tool, 1..=MAX_ENERGY = attached card k-1, 17 = Ability, 18 = retaliation
+            let (card, list) = match k {
+                0 => {
+                    if sl.tool == NONE || self.tools_off(pool) || !holder_ok(pool, sl.tool, sl.top()) {
+                        continue;
+                    }
+                    (sl.tool, ON_DAMAGED_LIST)
+                }
+                1..=16 => {
+                    if k > n_e {
+                        continue;
+                    }
+                    let c = sl.energy[k as usize - 1];
+                    if !holder_ok(pool, c, sl.top()) {
+                        continue;
+                    }
+                    (c, ON_DAMAGED_LIST)
+                }
+                17 => {
+                    let top = sl.top();
+                    match &pool.card(top).ability {
+                        Some(ab) if ab.trigger == Trigger::OnDamaged && !self.ability_off(pool, o, s) && (!ab.ko_only || self.is_ko(pool, o, s)) && (!ab.active_only || was_active) && self.requires_ok(pool, &ab.effects, o, s) => {
+                            (top, 1)
+                        }
+                        _ => continue,
+                    }
+                }
+                18 => {
+                    if sl.retal_turn == self.turn && sl.retal_n > 0 {
+                        if let Some(sa) = self.attacker_slot() {
+                            let a = self.cur as usize;
+                            // an effect of the defender's attack (Ready to Ram) done to the attacker
+                            if !self.fx_blocked(pool, o, fx::ATTACK, sl.top(), a, sa) {
+                                self.p[a].slots[sa].damage += sl.retal_n as u16 * 10;
+                            }
+                        }
+                    }
+                    continue;
+                }
+                _ => {
+                    self.atk.pidx += 1;
+                    self.atk.psrc = 0;
+                    continue;
+                }
+            };
+            if list == ON_DAMAGED_LIST && (pool.card(card).on_damaged.is_empty() || (pool.card(card).on_damaged_active_only && !was_active)) {
+                continue;
+            }
+            self.run_effects(pool, o, card, list, 0, s);
+            if self.is_over() || matches!(self.phase, Phase::Choose(_)) {
+                return true;
+            }
+        }
+        false
+    }
+
+    // ----------------------------------------------------------------- attack
+
+    fn do_attack(&mut self, pool: &Pool, i: usize) {
+        let p = self.cur as usize;
+        let top = self.p[p].slots[0].top();
+        self.attack_only = false;
+        {
+            let turn = self.turn;
+            let pl = &mut self.p[p];
+            pl.last_atk_uid = pl.slots[0].uid;
+            pl.last_atk_card = top;
+            pl.last_atk_idx = i as u8;
+            pl.last_atk_turn = turn;
+            pl.attacks_done = pl.attacks_done.saturating_add(1);
+        }
+        let uid = self.p[p].slots[0].uid;
+        if self.p[p].status & CONF != 0 && !self.rng.coin() {
+            self.p[p].slots[0].damage += 30;
+            self.atk = AttackCtx { uid, attacker: top, ..AttackCtx::NONE };
+            self.after_attack(pool);
+            return;
+        }
+        self.reset_registers();
+        self.atk_extra_prize = 0;
+        let base = pool.card(top).attacks[i].damage as i32;
+        self.atk = AttackCtx { active: true, card: top, atk: i as u8, dmg: base, uid, attacker: top, ..AttackCtx::NONE };
+        self.attack_run(pool);
+    }
+
+    #[inline]
+    fn atk_is_on(&self, i: usize) -> bool {
+        i >= 32 || self.atk.on & (1u32 << i) != 0
+    }
+
+    /// Run (or resume) the attack in `self.atk`; returns when it pauses for a choice or ends.
+    /// Passes: 0 = scalers / targets, then the main damage; 1 = side effects; 2 = on-damaged triggers (F24);
+    /// then Boomerang Energy returns (F23) and the attack ends.
+    fn attack_run(&mut self, pool: &Pool) {
+        let ad: &AttackDef = &pool.card(self.atk.card).attacks[self.atk.atk as usize];
+        let effs: &[Effect] = &ad.effects;
+        let list = ATK_LIST + self.atk.atk;
+        let p = self.cur as usize;
+        if self.atk.pass == 0 {
+            while (self.atk.idx as usize) < effs.len() {
+                let i = self.atk.idx as usize;
+                self.atk.idx += 1;
+                if !self.atk_is_on(i) {
+                    continue;
+                }
+                let er = EffRef { card: self.atk.card, list, idx: i as u8 };
+                let e = &effs[i];
+                match e {
+                    Effect::SkipUnless { cond, n } | Effect::SkipIf { cond, n } => {
+                        // register conditions guarding side effects are read where they stand (pass 1)
+                        let deferred = cond.reads_registers() && i + 1 < effs.len() && !is_pass0(ad, i + 1);
+                        if !deferred {
+                            let want = matches!(e, Effect::SkipUnless { .. });
+                            if self.cond(pool, p, 0, cond) != want {
+                                self.atk_off(i + 1, *n as usize);
+                            }
+                        }
+                    }
+                    Effect::Optional { n } => {
+                        if effs.get(i + 1).map_or(true, |nx| !self.feasible(pool, p, nx, 0, fx::ATTACK)) {
+                            self.atk_off(i + 1, *n as usize);
+                        } else {
+                            self.open_yesno(p, Purpose::Effect, er, 0);
+                            return;
+                        }
+                    }
+                    _ if is_pass0(ad, i) => {
+                        if e.is_scaler() {
+                            self.attack_pass0(pool, e);
+                        } else if self.attack_pass1(pool, e, er) {
+                            // an X-producing effect read by a later PerX / a target pick: resolved before the damage
+                            return;
+                        }
+                    }
+                    _ => {}
+                }
+            }
+            self.atk.pass = 1;
+            self.atk.idx = 0;
+            if self.atk.flags & af::FAIL == 0 {
+                self.main_damage(pool);
+            }
+        }
+        if self.atk.pass == 1 {
+            if self.atk.flags & af::FAIL == 0 {
+                while (self.atk.idx as usize) < effs.len() {
+                    if self.is_over() {
+                        break;
+                    }
+                    let i = self.atk.idx as usize;
+                    self.atk.idx += 1;
+                    if !self.atk_is_on(i) {
+                        continue;
+                    }
+                    let er = EffRef { card: self.atk.card, list, idx: i as u8 };
+                    let e = &effs[i];
+                    match e {
+                        Effect::SkipUnless { cond, n } | Effect::SkipIf { cond, n } => {
+                            let deferred = cond.reads_registers() && i + 1 < effs.len() && !is_pass0(ad, i + 1);
+                            if deferred {
+                                let want = matches!(e, Effect::SkipUnless { .. });
+                                if self.cond(pool, p, 0, cond) != want {
+                                    self.atk_off(i + 1, *n as usize);
+                                }
+                            }
+                        }
+                        _ if is_pass0(ad, i) => {}
+                        _ => {
+                            if self.attack_pass1(pool, e, er) {
+                                return;
+                            }
+                        }
+                    }
+                }
+            }
+            self.atk.pass = 2;
+            self.atk.pidx = 0;
+            self.atk.psrc = 0;
+        }
+        if self.atk.pass == 2 && self.atk.n_pend > 0 && !self.is_over() && self.resolve_pend(pool) {
+            return;
+        }
+        // Boomerang Energy: back onto the attacker if it is still in play (F23)
+        if self.atk.n_boomer > 0 {
+            if let Some(sa) = self.attacker_slot() {
+                for k in 0..self.atk.n_boomer as usize {
+                    let c = self.atk.boomer[k];
+                    if let Some(i) = self.p[p].discard.position(c) {
+                        let d = &mut self.p[p].discard;
+                        let n = d.len();
+                        d.c.copy_within(i + 1..n, i);
+                        d.len -= 1;
+                        self.attach_energy(pool, p, sa, c);
+                    }
+                }
+            }
+            self.atk.n_boomer = 0;
+        }
+        self.atk.active = false;
+        self.after_attack(pool);
+    }
+
+    /// Damage scalers and flags (before damage).
+    fn attack_pass0(&mut self, pool: &Pool, e: &Effect) {
+        let p = self.cur as usize;
+        let o = 1 - p;
+        let mut dmg = self.atk.dmg;
+        match *e {
+            Effect::Flip => self.last_coin = self.rng.coin(),
+            Effect::NoWeakness => self.atk.flags |= af::NO_WEAK,
+            Effect::IgnoreWR => self.atk.flags |= af::NO_WEAK | af::NO_RES,
+            Effect::IgnoreResistance => self.atk.flags |= af::NO_RES,
+            Effect::IgnoreEffects => self.atk.flags |= af::IGNORE_FX,
+            Effect::FailUnless { ref cond } => {
+                if !self.cond(pool, p, 0, cond) {
+                    self.atk.flags |= af::FAIL;
+                }
+            }
+            Effect::BonusDamage { amount } => dmg += amount as i32,
+            Effect::PerSelfCounter { per } => dmg += per as i32 * (self.p[p].slots[0].damage / 10) as i32,
+            Effect::PerOppCounter { per } => dmg += per as i32 * (self.p[o].slots[0].damage / 10) as i32,
+            Effect::PerOppBench { per } => dmg += per as i32 * (self.p[o].n as i32 - 1),
+            Effect::PerOppHand { per } => dmg += per as i32 * self.p[o].hand.len() as i32,
+            Effect::PerTypeEnergyAll { per, etype } => {
+                let k: u32 = self.p[p].in_play().iter().map(|s| if etype == EType::Colorless { s.etotal as u32 } else { s.ecount[etype as usize] as u32 + s.eany as u32 }).sum();
+                dmg += per as i32 * k as i32;
+            }
+            Effect::PerOppEnergyAll { per } => dmg += per as i32 * self.p[o].in_play().iter().map(|s| s.etotal as i32).sum::<i32>(),
+            Effect::PerDiscard { per, ref filter } => dmg += per as i32 * self.p[p].discard.as_slice().iter().filter(|&&c| filter.matches(pool.card(c))).count() as i32,
+            Effect::CoinDamage { flips, per } => {
+                for _ in 0..flips {
+                    if self.rng.coin() {
+                        dmg += per as i32;
+                    }
+                }
+            }
+            Effect::CoinOrFail => {
+                if !self.rng.coin() {
+                    self.atk.flags |= af::FAIL;
+                }
+            }
+            Effect::PerEnergy { per, etype } => {
+                let s = &self.p[p].slots[0];
+                let k = match etype {
+                    None => s.etotal as i32,
+                    Some(t) => s.ecount[t as usize] as i32 + s.eany as i32,
+                };
+                dmg += per as i32 * k;
+            }
+            Effect::PerOppEnergy { per } => dmg += per as i32 * self.p[o].slots[0].etotal as i32,
+            Effect::PerBench { per } => dmg += per as i32 * (self.p[p].n as i32 - 1),
+            Effect::BonusIfDamaged { amount } => {
+                if self.p[o].slots[0].damage > 0 {
+                    dmg += amount as i32
+                }
+            }
+            Effect::BonusIfOppEx { amount } => {
+                if pool.card(self.p[o].slots[0].top()).has(tag::EX) {
+                    dmg += amount as i32
+                }
+            }
+            Effect::PerBenchBoth { per } => dmg += per as i32 * (self.p[p].n as i32 - 1 + self.p[o].n as i32 - 1),
+            Effect::PerEnergyBoth { per } => dmg += per as i32 * (self.p[p].slots[0].etotal as i32 + self.p[o].slots[0].etotal as i32),
+            Effect::CoinUntilTails { per } => {
+                let mut k = 0;
+                while self.rng.coin() && k < 30 {
+                    dmg += per as i32;
+                    k += 1;
+                }
+            }
+            Effect::PerOppEx { per } => dmg += per as i32 * self.p[o].in_play().iter().filter(|s| pool.card(s.top()).has(tag::EX)).count() as i32,
+            Effect::PerOppPrizesTaken { per } => dmg += per as i32 * (6 - self.p[o].prizes.len() as i32),
+            Effect::PerMyBasic { per } => dmg += per as i32 * self.p[p].in_play().iter().filter(|s| pool.card(s.top()).stage == 0).count() as i32,
+            Effect::PerInPlay { per, ref filter, side } => {
+                let q = if side == Side::Me { p } else { o };
+                dmg += per as i32 * self.p[q].in_play().iter().filter(|s| filter.matches(pool.card(s.top()))).count() as i32;
+            }
+            Effect::PerOppDiscard { per, ref filter } => dmg += per as i32 * self.p[o].discard.as_slice().iter().filter(|&&c| filter.matches(pool.card(c))).count() as i32,
+            Effect::PerBenchCounters { per, ref filter } => {
+                let k: u32 = self.p[p].bench().iter().filter(|s| filter.matches(pool.card(s.top()))).map(|s| (s.damage / 10) as u32).sum();
+                dmg += per as i32 * k as i32;
+            }
+            Effect::PerX { per } => dmg += per as i32 * self.x as i32,
+            _ => {}
+        }
+        self.atk.dmg = dmg;
+    }
+
+    /// §3.0 canonical damage: the damage of player p's current attack (base = the attack's own damage incl.
+    /// pass-0 scalers) to player q's slot s, in rules order:
+    /// 1. base; 2. the attacker's "+N" (Tool, TurnBonus, PassiveBoost, StadiumBoost; opponent's Active only),
+    /// "−N" on the attacker (WeakenDefender, Double Turbo); 3. Weakness, 4. Resistance (Active only, unless
+    /// flagged off); 5. unless the attack ignores effects on the target: reductions (ReduceDamageNext,
+    /// PassiveReduce(All), ToolReduce, TeamReduceNext) and prevention (shields, PassiveImmune, bench shields);
+    /// 6. clamp ≥ 0. Returns (damage, a ToolReduce with `discard_after` applied).
+    pub fn attack_damage(&self, pool: &Pool, p: usize, base: i32, q: usize, s: usize, flags: u8) -> (i32, bool) {
+        if base <= 0 || s >= self.p[q].n as usize {
+            return (0, false);
+        }
+        let opp = q != p;
+        let active = s == 0 && !self.p[q].need_active;
+        let src = self.attacker_card(p);
+        if src == NONE {
+            return (0, false);
+        }
+        let ad = pool.card(src);
+        let dsl = &self.p[q].slots[s];
+        let dd = pool.card(dsl.top());
+        // Tera rule: no damage from attacks while on the Bench
+        if !active && dd.has(tag::TERA) {
+            return (0, false);
+        }
+        let mut dmg = base;
+        let att = &self.p[p].slots[0];
+        if opp && active {
+            let def_ex = dd.has(tag::EX);
+            let rule_box = ad.has(tag::RULE_BOX);
+            let poisoned = self.p[p].status & POISON != 0;
+            for e in self.tool_effects(pool, att) {
+                if let Effect::ToolDamage { amount, vs_ex, no_rule_box, ref holder, if_poisoned } = *e {
+                    if (!vs_ex || def_ex) && (!no_rule_box || !rule_box) && holder.as_ref().map_or(true, |f| f.matches(ad)) && (!if_poisoned || poisoned) {
+                        dmg += amount as i32;
+                    }
+                }
+            }
+            let pl = &self.p[p];
+            for b in &pl.bonuses[..pl.n_bonus as usize] {
+                if (!b.vs_ex || def_ex) && (b.etype == 255 || b.etype == ad.ptype as u8) && (!b.no_rule_box || !rule_box) {
+                    dmg += b.amount as i32;
+                }
+            }
+            // passive boosts on my side (each ability name counts once: "doesn't stack")
+            let mut seen = [u16::MAX; 6];
+            for t in 0..self.p[p].n as usize {
+                if let Some(ab) = self.passive_on(pool, p, t) {
+                    let nid = pool.card(self.p[p].slots[t].top()).name_id;
+                    if seen.contains(&nid) {
+                        continue;
+                    }
+                    seen[t] = nid;
+                    for e in &ab.effects {
+                        if let Effect::PassiveBoost { amount, ref filter, self_only, ref vs } = *e {
+                            if filter.matches(ad) && (!self_only || t == 0) && vs.as_ref().map_or(true, |f| f.matches(dd)) {
+                                dmg += amount as i32;
+                            }
+                        }
+                    }
+                }
+            }
+            for e in self.stadium_effects(pool) {
+                if let Effect::StadiumBoost { amount, filter } = *e {
+                    if pool.fmatch(filter, src) {
+                        dmg += amount as i32;
+                    }
+                }
+            }
+        }
+        if opp {
+            if att.weaken_turn == self.turn {
+                dmg -= att.weaken_amt as i32;
+            }
+            for &c in &att.energy[..att.n_energy as usize] {
+                dmg -= pool.card(c).damage_minus as i32;
+            }
+        }
+        if active {
+            if flags & af::NO_WEAK == 0 && self.weakness_of(pool, q, s) == Some(ad.ptype) {
+                dmg *= 2;
+            }
+            if flags & af::NO_RES == 0 && dd.resistance == Some(ad.ptype) {
+                dmg -= 30;
+            }
+        }
+        let mut berry = false;
+        let ignore = flags & af::IGNORE_FX_ALL != 0 || (active && flags & af::IGNORE_FX != 0);
+        if opp && !ignore {
+            if dsl.reduce_turn == self.turn {
+                dmg -= dsl.reduce_amt as i32;
+            }
+            if let Some(ab) = self.passive_on(pool, q, s) {
+                for e in &ab.effects {
+                    if let Effect::PassiveReduce { amount } = *e {
+                        dmg -= amount as i32;
+                    }
+                }
+            }
+            let mut seen = [u16::MAX; 6];
+            for t in 0..self.p[q].n as usize {
+                if let Some(ab) = self.passive_on(pool, q, t) {
+                    let nid = pool.card(self.p[q].slots[t].top()).name_id;
+                    if seen.contains(&nid) {
+                        continue;
+                    }
+                    seen[t] = nid;
+                    for e in &ab.effects {
+                        if let Effect::PassiveReduceAll { amount, ref filter } = *e {
+                            if filter.matches(dd) {
+                                dmg -= amount as i32;
+                            }
+                        }
+                    }
+                }
+            }
+            for e in self.tool_effects(pool, dsl) {
+                if let Effect::ToolReduce { amount, vs, discard_after } = *e {
+                    if pool.fmatch(vs, src) {
+                        dmg -= amount as i32;
+                        berry |= discard_after;
+                    }
+                }
+            }
+            let dp = &self.p[q];
+            if dp.team_red_turn == self.turn && self.turn > 0 {
+                if let Some(&Effect::TeamReduceNext { filter, .. }) = Game::eff_at(pool, dp.team_red_ref) {
+                    if pool.fmatch(filter, dsl.top()) {
+                        dmg -= dp.team_red_amt as i32;
+                    }
+                }
+            }
+            if self.dmg_shielded(pool, q, s, src) || self.bench_shield(pool, q, s, false) {
+                dmg = 0;
+            }
+        }
+        (dmg.max(0), berry)
+    }
+
+    /// Put the attack damage `amount` on player q's slot s (§3.0 `deal_attack_damage`): coin prevention,
+    /// survive-a-KO (F08), atk_hit_turn (F07), the on-damaged queue (F24). `berry`: discard the holder's
+    /// ToolReduce tool afterwards.
+    fn deal_attack_damage(&mut self, pool: &Pool, p: usize, q: usize, s: usize, amount: i32, berry: bool) {
+        if s >= self.p[q].n as usize {
+            return;
+        }
+        if berry {
+            let t = self.p[q].slots[s].tool;
+            if t != NONE {
+                self.p[q].slots[s].tool = NONE;
+                self.p[q].discard.push(t);
+            }
+        }
+        if amount <= 0 {
+            return;
+        }
+        let mut amount = amount as u16;
+        if q != p {
+            if let Some(ab) = self.passive_on(pool, q, s) {
+                if ab.effects.iter().any(|e| matches!(e, Effect::PassiveCoinPrevent)) && self.rng.coin() {
+                    return;
+                }
+            }
+            if pool.feat.survive {
+                let hp = self.hp(pool, q, s);
+                let before = self.p[q].slots[s].damage;
+                if before + amount >= hp && hp > 10 {
+                    let mut saved = false;
+                    if let Some(ab) = self.passive_on(pool, q, s) {
+                        for e in &ab.effects {
+                            if let Effect::PassiveSurvive { full_hp_only, coin } = *e {
+                                if (!full_hp_only || before == 0) && !saved && (!coin || self.rng.coin()) {
+                                    saved = true;
+                                }
+                            }
+                        }
+                    }
+                    if !saved {
+                        let sl = self.p[q].slots[s];
+                        for e in self.tool_effects(pool, &sl) {
+                            if let Effect::ToolSurvive { full_hp_only, discard_after } = *e {
+                                if !full_hp_only || before == 0 {
+                                    saved = true;
+                                    if discard_after {
+                                        self.p[q].slots[s].tool = NONE;
+                                        self.p[q].discard.push(sl.tool);
+                                    }
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                    if saved {
+                        amount = (hp - 10).saturating_sub(before);
+                    }
+                }
+            }
+        }
+        let turn = self.turn;
+        let sl = &mut self.p[q].slots[s];
+        sl.damage += amount;
+        sl.atk_hit_turn = turn;
+        self.push_pend(pool, q, s);
+    }
+
+    /// Compute and deal the current attack's damage `base` to player q's slot s with the attack's flags.
+    fn hit(&mut self, pool: &Pool, q: usize, s: usize, base: i32, extra_flags: u8) {
+        let p = self.cur as usize;
+        let (dmg, berry) = self.attack_damage(pool, p, base, q, s, self.atk.flags | extra_flags);
+        self.deal_attack_damage(pool, p, q, s, dmg, berry);
+    }
+
+    /// The attack's damage to its target (the opponent's Active, or the ToTarget pick).
+    fn main_damage(&mut self, pool: &Pool) {
+        let p = self.cur as usize;
+        let o = 1 - p;
+        let t = self.atk.target;
+        if t == NO_TARGET || self.atk.dmg <= 0 || (t == 0 && self.p[o].need_active) {
+            return;
+        }
+        self.hit(pool, o, t as usize, self.atk.dmg, 0);
+    }
+
+    /// DamageMulti: deal the picked hits (F18).
+    fn multi_damage(&mut self, pool: &Pool, amount: u16, ignore_wr: bool, ignore_fx_all: bool) {
+        let o = 1 - self.cur as usize;
+        let mut extra = 0u8;
+        if ignore_wr {
+            extra |= af::NO_WEAK | af::NO_RES;
+        }
+        if ignore_fx_all {
+            extra |= af::IGNORE_FX_ALL;
+        }
+        for s in 0..6 {
+            let h = self.mhits[s];
+            if h > 0 && s < self.p[o].n as usize {
+                self.hit(pool, o, s, amount as i32 * h as i32, extra);
+            }
+        }
+        self.mhits = [0; 6];
+    }
+
+    /// Side effects (after damage). Returns true if a choice was opened.
+    fn attack_pass1(&mut self, pool: &Pool, e: &Effect, er: EffRef) -> bool {
+        let p = self.cur as usize;
+        let o = 1 - p;
+        // effects done to the opponent's Active (F19: effect immunity)
+        let opp_fx = |me: &Game| me.p[o].n > 0 && !me.p[o].need_active && me.fx_ok(pool, fx::ATTACK, p, o, 0);
+        match *e {
+            Effect::SelfStatus { status } => self.inflict(pool, p, status),
+            Effect::LockThisAttackNext => {
+                let (turn, i) = (self.turn + 2, self.atk.atk);
+                self.p[p].slots[0].lock_attack(turn, i);
+            }
+            Effect::LockDefenderAttack => {
+                let k = if opp_fx(self) { pool.card(self.p[o].slots[0].top()).attacks.len().min(8) as u8 } else { 0 };
+                if k > 0 {
+                    self.choice = Choice { kind: ChoiceKind::PickOpt, purpose: Purpose::Effect, eff: er, who: p as u8, n_opts: k, ..Choice::EMPTY };
+                    self.phase = Phase::Choose(p as u8);
+                    return true;
+                }
+            }
+            Effect::ReduceDamageNext { amount } => {
+                let s = &mut self.p[p].slots[0];
+                s.reduce_turn = self.turn + 1;
+                s.reduce_amt = amount;
+            }
+            Effect::WeakenDefender { amount } => {
+                if opp_fx(self) {
+                    let s = &mut self.p[o].slots[0];
+                    s.weaken_turn = self.turn + 1;
+                    s.weaken_amt = amount;
+                }
+            }
+            Effect::NoWeaknessNext => self.p[p].slots[0].no_weak_turn = self.turn + 1,
+            Effect::Status { status } => {
+                if opp_fx(self) {
+                    self.inflict(pool, o, status)
+                }
+            }
+            Effect::CoinStatus { status } => {
+                if self.rng.coin() && opp_fx(self) {
+                    self.inflict(pool, o, status)
+                }
+            }
+            Effect::SelfDamage { amount } => self.p[p].slots[0].damage += amount,
+            Effect::Snipe { .. } => return self.open_slot(pool, p, 2, true, er, 1, 0, 0),
+            Effect::DamageAny { wh, .. } => return self.open_slot(pool, p, 2, wh == Where::Bench, er, 1, 0, 0),
+            Effect::SpreadBench { amount, both } => {
+                for q in [o, p] {
+                    if q == p && !both {
+                        continue;
+                    }
+                    for s in 1..self.p[q].n as usize {
+                        self.hit(pool, q, s, amount as i32, 0);
+                    }
+                }
+            }
+            Effect::CountersPerHand { per } => {
+                if opp_fx(self) {
+                    self.p[o].slots[0].damage += per as u16 * 10 * self.p[p].hand.len() as u16;
+                }
+            }
+            Effect::OppNoRetreat => {
+                if opp_fx(self) {
+                    self.p[o].slots[0].no_retreat_turn = self.turn + 1;
+                }
+            }
+            Effect::DefenderCostUp { attack, retreat } => {
+                if opp_fx(self) {
+                    let s = &mut self.p[o].slots[0];
+                    s.cost_up_turn = self.turn + 1;
+                    s.cost_up_atk = attack;
+                    s.cost_up_ret = retreat;
+                }
+            }
+            Effect::CoinProtect | Effect::Protect | Effect::Shield { .. } => {
+                // Protect / CoinProtect: "prevent all damage from and effects of attacks done to this Pokémon"
+                let (dmg, fxb, coin) = match *e {
+                    Effect::Shield { damage, effects, coin, .. } => (damage, effects, coin),
+                    Effect::CoinProtect => (true, true, true),
+                    _ => (true, true, false),
+                };
+                if !coin || self.rng.coin() {
+                    let turn = self.turn + 1;
+                    let s = &mut self.p[p].slots[0];
+                    s.shield_turn = turn;
+                    s.shield_flags = (dmg as u8 * sh::DMG) | (fxb as u8 * sh::FX);
+                    s.shield_ref = er;
+                }
+            }
+            Effect::RetaliateNext { counters } => {
+                let s = &mut self.p[p].slots[0];
+                s.retal_turn = self.turn + 1;
+                s.retal_n = counters;
+            }
+            Effect::ToTarget { wh, .. } => {
+                // pass 0: the attacker picks the Pokémon the damage goes to
+                if self.open_slot(pool, p, 2, wh == Where::Bench, er, 1, 0, 0) {
+                    return true;
+                }
+                self.atk.target = NO_TARGET;
+            }
+            Effect::DamageMulti { targets, amount, distinct, ignore_wr, ignore_fx_all, .. } => {
+                self.mhits = [0; 6];
+                if self.open_slot(pool, p, 2, false, er, 1, 0, targets) {
+                    // all `targets` picks (fewer if there aren't enough different Pokémon)
+                    let cand = (0..self.p[o].n as usize).filter(|&s| self.slot_ok(pool, p, o, s)).count() as u8;
+                    self.choice.min = if distinct { targets.min(cand) } else { targets };
+                    let _ = (amount, ignore_wr, ignore_fx_all);
+                    return true;
+                }
+            }
+            Effect::MultiplyCounters { targets, .. } | Effect::ShuffleOppBench { targets } => {
+                self.mhits = [0; 6];
+                let bench = matches!(e, Effect::ShuffleOppBench { .. });
+                if self.open_slot(pool, p, 2, bench, er, 1, 0, targets) {
+                    let cand = (0..self.p[o].n as usize).filter(|&s| self.slot_ok(pool, p, o, s)).count() as u8;
+                    self.choice.min = targets.min(cand);
+                    return true;
+                }
+            }
+            Effect::SwitchSelf => return self.open_slot(pool, p, 1, true, er, 1, 0, 0),
+            Effect::SelfToHand => self.remove_from_play(p, 0, true),
+            Effect::HealSelf { amount } => self.heal(p, 0, amount),
+            Effect::SelfEnergyToHand { n } | Effect::DiscardSelfEnergy { n } => {
+                let k = self.p[p].slots[0].n_energy;
+                if n >= k {
+                    // all of them: no decision
+                    let to_hand = matches!(e, Effect::SelfEnergyToHand { .. });
+                    let uid = self.p[p].slots[0].uid;
+                    while self.p[p].slots[0].n_energy > 0 {
+                        let i = self.p[p].slots[0].n_energy as usize - 1;
+                        let c = self.remove_energy(pool, p, 0, i);
+                        if to_hand {
+                            self.p[p].hand.push(c);
+                            self.reveal_in_hand(p, c);
+                        } else {
+                            self.energy_discarded(pool, p, uid, c);
+                        }
+                    }
+                    self.x = k;
+                } else {
+                    return self.open_energy(pool, p, p, 0, n, n, er, 0, 0);
+                }
+            }
+            Effect::DiscardOppEnergy { n } => {
+                if !opp_fx(self) {
+                    self.x = 0;
+                    return false;
+                }
+                let k = self.p[o].slots[0].n_energy;
+                if n >= k {
+                    while self.p[o].slots[0].n_energy > 0 {
+                        let i = self.p[o].slots[0].n_energy as usize - 1;
+                        self.discard_energy(pool, o, 0, i);
+                    }
+                    self.x = k;
+                } else {
+                    return self.open_energy(pool, p, o, 0, n, n, er, 0, 0);
+                }
+            }
+            Effect::CantAttackNext => self.p[p].slots[0].no_attack_turn = self.turn + 2,
+            ref e => return self.apply_effect(pool, p, e, 0, er),
+        }
+        false
+    }
+
+    fn after_attack(&mut self, pool: &Pool) {
+        self.atk.active = false;
+        self.process_kos(pool, true);
+        if self.is_over() {
+            return;
+        }
+        self.after = if pool.feat.attack_twice { After::SecondAttack } else { After::Checkup };
+        self.next_promote(pool);
+    }
+
+    /// Festival Lead (F22): after the first attack (KOs and promotions done), may the same Pokémon attack again?
+    fn second_attack_ok(&self, pool: &Pool) -> bool {
+        let p = self.cur as usize;
+        let pl = &self.p[p];
+        pl.attacks_done == 1
+            && pl.n > 0
+            && !pl.need_active
+            && pl.slots[0].uid == self.atk.uid
+            && self.passive_on(pool, p, 0).map_or(false, |ab| ab.effects.iter().any(|e| matches!(e, Effect::AttackTwice)))
+    }
+
+    fn next_promote(&mut self, pool: &Pool) {
+        let c = self.cur as usize;
+        for q in [1 - c, c] {
+            if self.p[q].need_active && self.p[q].n > 0 {
+                self.phase = Phase::Promote(q as u8);
+                return;
+            }
+        }
+        match self.after {
+            After::Checkup => self.checkup(pool),
+            After::NextTurn => self.next_turn(),
+            After::ResumeMain => self.phase = Phase::Main,
+            After::SecondAttack => {
+                if self.second_attack_ok(pool) {
+                    self.phase = Phase::Main;
+                    self.attack_only = true;
+                } else {
+                    self.checkup(pool);
+                }
+            }
+        }
+    }
+
+    /// End-of-turn effects of the current player (F23), before the Checkup: Ignition-style energy is
+    /// discarded, then Tool `end_turn` lists run (they may pause; `Game.eot` remembers the next slot).
+    /// Returns true if a choice is open.
+    fn end_of_turn(&mut self, pool: &Pool) -> bool {
+        let p = self.cur as usize;
+        if self.eot == 0 {
+            for s in 0..self.p[p].n as usize {
+                let mut k = self.p[p].slots[s].n_energy as usize;
+                while k > 0 {
+                    k -= 1;
+                    let c = self.p[p].slots[s].energy[k];
+                    if pool.card(c).end_turn_discard {
+                        self.discard_energy(pool, p, s, k);
+                    }
+                }
+            }
+            self.eot = 1;
+        }
+        while ((self.eot - 1) as usize) < self.p[p].n as usize {
+            let s = (self.eot - 1) as usize;
+            self.eot += 1;
+            let sl = self.p[p].slots[s];
+            if sl.tool != NONE && !pool.card(sl.tool).end_turn.is_empty() && !self.tools_off(pool) && holder_ok(pool, sl.tool, sl.top()) && self.requires_ok(pool, &pool.card(sl.tool).end_turn, p, s) {
+                self.reset_registers();
+                self.run_effects(pool, p, sl.tool, END_TURN_LIST, 0, s);
+                if self.is_over() || matches!(self.phase, Phase::Choose(_)) {
+                    return true;
+                }
+            }
+        }
+        false
+    }
+
+    /// Pokémon Checkup between turns.
+    fn checkup(&mut self, pool: &Pool) {
+        let c = self.cur as usize;
+        self.attack_only = false;
+        if pool.feat.end_turn {
+            if self.end_of_turn(pool) {
+                return;
+            }
+            self.eot = 0;
+        }
+        self.cure_both(pool);
+        {
+            let Game { p, rng, .. } = self;
+            for q in [c, 1 - c] {
+                let pl = &mut p[q];
+                if pl.n == 0 || pl.need_active {
+                    continue;
+                }
+                let st = pl.status;
+                if st & POISON != 0 {
+                    pl.slots[0].damage += 10;
+                }
+                if st & BURN != 0 {
+                    pl.slots[0].damage += 20;
+                    if rng.coin() {
+                        pl.status &= !BURN;
+                    }
+                }
+                if st & ASLEEP != 0 && rng.coin() {
+                    pl.status &= !ASLEEP;
+                }
+                if st & PARA != 0 && q == c {
+                    pl.status &= !PARA;
+                }
+            }
+        }
+        for q in 0..2 {
+            let mut n = 0u8;
+            for s in 0..self.p[q].n as usize {
+                let d = pool.card(self.p[q].slots[s].top());
+                if let Some(ab) = &d.ability {
+                    if ab.trigger == Trigger::Passive && !self.ability_off(pool, q, s) {
+                        for e in &ab.effects {
+                            if let Effect::PassiveCheckupCounters { n: k } = *e {
+                                n = n.max(k);
+                            }
+                        }
+                    }
+                }
+            }
+            if n > 0 {
+                for r in 0..2 {
+                    for s in 0..self.p[r].n as usize {
+                        let d = pool.card(self.p[r].slots[s].top());
+                        let has_ab = d.ability.as_ref().map_or(false, |a| !a.effects.iter().any(|e| matches!(e, Effect::PassiveCheckupCounters { .. })));
+                        if has_ab && !self.ability_off(pool, r, s) {
+                            self.p[r].slots[s].damage += n as u16 * 10;
+                        }
+                    }
+                }
+            }
+        }
+        self.process_kos(pool, false);
+        if self.is_over() {
+            return;
+        }
+        self.after = After::NextTurn;
+        self.next_promote(pool);
+    }
+
+    fn next_turn(&mut self) {
+        self.cur ^= 1;
+        self.turn += 1;
+        if self.turn > self.max_turns {
+            self.winner = DRAW;
+            self.phase = Phase::Over;
+            return;
+        }
+        self.begin_turn();
+    }
+
+    fn begin_turn(&mut self) {
+        let p = self.cur as usize;
+        let pl = &mut self.p[p];
+        pl.attached = false;
+        pl.supporter = false;
+        pl.supporter_card = NONE;
+        pl.retreated = false;
+        pl.stadium_played = false;
+        pl.n_bonus = 0;
+        pl.n_groups = 0;
+        pl.unlimited_uses = 0;
+        pl.ko_last_turn = pl.ko_flag;
+        pl.ko_flag = false;
+        pl.ko_last_cards = pl.ko_cards;
+        pl.ko_cards = [NONE; 4];
+        pl.ko_last_by_atk = pl.ko_by_atk;
+        pl.ko_by_atk = 0;
+        pl.prize_bonus = 0;
+        pl.stadium_used = false;
+        pl.attacks_done = 0;
+        if !self.draw(p) {
+            self.winner = 1 - p as u8;
+            self.phase = Phase::Over;
+            return;
+        }
+        self.phase = Phase::Main;
+    }
+
+    /// Knock Out every Pokémon with damage >= HP and take Prizes. `by_attack`: right after an attack,
+    /// so a Pokémon of the defender damaged by it is "Knocked Out by damage from an attack" (F07).
+    fn process_kos(&mut self, pool: &Pool, by_attack: bool) {
+        let mut take = [0u8; 2];
+        let cur = self.cur as usize;
+        for q in 0..2 {
+            let mut i = 0;
+            while i < self.p[q].n as usize {
+                let sl = self.p[q].slots[i];
+                if self.is_ko(pool, q, i) {
+                    let mut pz = pool.card(sl.top()).prizes as i32;
+                    let atk_ko = by_attack && q != cur && sl.atk_hit_turn == self.turn;
+                    if atk_ko {
+                        pz += self.atk_extra_prize as i32;
+                        let was_active = i == 0 && !self.p[q].need_active;
+                        let bonus = self.p[cur].prize_bonus;
+                        if bonus > 0 && was_active {
+                            if let Some(Effect::TurnPrizeBonus { attacker, .. }) = Game::eff_at(pool, self.p[cur].prize_bonus_ref) {
+                                if self.atk.card != NONE && attacker.matches(pool.card(self.atk.card)) {
+                                    pz += bonus as i32;
+                                }
+                            }
+                        }
+                        if sl.tool != NONE && !self.tools_off(pool) {
+                            if let Some(r) = &pool.card(sl.tool).prize_reduce {
+                                if r.holder.as_ref().map_or(true, |f| f.matches(pool.card(sl.top()))) {
+                                    pz -= r.n as i32;
+                                }
+                            }
+                        }
+                        for &c in &sl.energy[..sl.n_energy as usize] {
+                            if let Some(r) = &pool.card(c).prize_reduce {
+                                if r.once_per_game {
+                                    if self.p[q].legacy_used {
+                                        continue;
+                                    }
+                                    self.p[q].legacy_used = true;
+                                }
+                                pz -= r.n as i32;
+                            }
+                        }
+                    }
+                    take[1 - q] += pz.max(0) as u8;
+                    if cur != q {
+                        self.p[q].ko_flag = true;
+                        if let Some(k) = self.p[q].ko_cards.iter().position(|&c| c == NONE) {
+                            self.p[q].ko_cards[k] = sl.top();
+                            if atk_ko {
+                                self.p[q].ko_by_atk |= 1 << k;
+                            }
+                        }
+                    }
+
+                    let pl = &mut self.p[q];
+                    for k in 0..sl.depth as usize {
+                        pl.discard.push(sl.stack[k]);
+                    }
+                    for k in 0..sl.n_energy as usize {
+                        pl.discard.push(sl.energy[k]);
+                    }
+                    if sl.tool != NONE {
+                        pl.discard.push(sl.tool);
+                    }
+                    let n = pl.n as usize;
+                    for k in i..n - 1 {
+                        pl.slots[k] = pl.slots[k + 1];
+                    }
+                    pl.n -= 1;
+                    if i == 0 && !pl.need_active {
+                        pl.need_active = true;
+                        pl.status = 0;
+                    }
+                    continue;
+                }
+                i += 1;
+            }
+        }
+        for q in 0..2 {
+            for _ in 0..take[q] {
+                if let Some(c) = self.p[q].prizes.pop() {
+                    self.p[q].hand.push(c);
+                }
+            }
+        }
+        let w0 = (take[0] > 0 && self.p[0].prizes.is_empty()) || self.p[1].n == 0;
+        let w1 = (take[1] > 0 && self.p[1].prizes.is_empty()) || self.p[0].n == 0;
+        if w0 || w1 {
+            self.winner = match (w0, w1) {
+                (true, true) => DRAW,
+                (true, false) => 0,
+                _ => 1,
+            };
+            self.phase = Phase::Over;
+        }
+    }
+
+    // ------------------------------------------------------- hidden information
+
+    /// A copy of the game where everything `obs` cannot see is re-dealt at random:
+    /// opponent hand + deck + prizes, and obs's own deck + prizes. The game RNG is
+    /// re-seeded so future coin flips/draws are not the real ones.
+    ///
+    /// Kept fixed: obs's deck while obs is searching it (`Phase::Choose(obs)` on a deck zone),
+    /// the opponent's hand while obs is picking from it (revealed), and every card out of
+    /// its zone in the middle of a resolution (in-flight Trainer, pending / held cards).
+    pub fn determinize(&self, obs: usize, seed: u64) -> Game {
+        let mut g = *self;
+        let mut r = Rng::new(seed);
+        let mut buf = [0u16; 128];
+        let choosing = self.phase == Phase::Choose(obs as u8);
+        let ch = &self.choice;
+        let searching_deck = choosing && ch.kind == ChoiceKind::PickCard && ch.who as usize == obs && matches!(ch.zone, Src::Deck | Src::Top | Src::Bottom);
+        if !searching_deck {
+            // obs's own deck: the cards it knows on top / at the bottom stay (F11)
+            let pl = &mut g.p[obs];
+            let (len, z) = (pl.deck.len(), pl.prizes.len());
+            let kt = (pl.known_top as usize).min(len);
+            let kb = (pl.known_bottom as usize).min(len - kt);
+            let d = len - kt - kb;
+            buf[..d].copy_from_slice(&pl.deck.as_slice()[kb..kb + d]);
+            buf[d..d + z].copy_from_slice(pl.prizes.as_slice());
+            r.shuffle(&mut buf[..d + z]);
+            pl.deck.as_mut_slice()[kb..kb + d].copy_from_slice(&buf[..d]);
+            pl.prizes.as_mut_slice().copy_from_slice(&buf[d..d + z]);
+        }
+        let opp_hand_seen = choosing && ch.kind == ChoiceKind::PickCard && ch.who as usize != obs && matches!(ch.zone, Src::Hand | Src::OppHand);
+        {
+            let pl = &mut g.p[1 - obs];
+            let h = if opp_hand_seen { 0 } else { pl.hand.len() };
+            let (d, z) = (pl.deck.len(), pl.prizes.len());
+            if !opp_hand_seen {
+                buf[..h].copy_from_slice(pl.hand.as_slice());
+            }
+            buf[h..h + d].copy_from_slice(pl.deck.as_slice());
+            buf[h + d..h + d + z].copy_from_slice(pl.prizes.as_slice());
+            r.shuffle(&mut buf[..h + d + z]);
+            if !opp_hand_seen {
+                pl.hand.as_mut_slice().copy_from_slice(&buf[..h]);
+            }
+            pl.deck.as_mut_slice().copy_from_slice(&buf[h..h + d]);
+            pl.prizes.as_mut_slice().copy_from_slice(&buf[h + d..h + d + z]);
+        }
+        g.rng = Rng::new(r.next());
+        g
+    }
+
+    /// Total cards owned by player q across all zones (must always be the deck size).
+    pub fn card_count(&self, q: usize) -> usize {
+        let pl = &self.p[q];
+        let mut n = pl.deck.len() + pl.hand.len() + pl.discard.len() + pl.prizes.len();
+        for s in pl.in_play() {
+            n += s.depth as usize + s.n_energy as usize + (s.tool != NONE) as usize;
+        }
+        if self.stadium != NONE && self.stadium_owner as usize == q {
+            n += 1;
+        }
+        if self.in_flight != NONE && self.cur as usize == q {
+            n += 1;
+        }
+        if matches!(self.phase, Phase::Choose(_)) && self.choice.who as usize == q {
+            n += (self.choice.pending != NONE) as usize + self.n_hold as usize;
+        }
+        n
+    }
+
+    pub fn describe(&self, pool: &Pool, a: Action) -> String {
+        let p = self.actor();
+        let pl = &self.p[p];
+        let hand = |h: u8| pool.card(pl.hand.c[h as usize]).name.clone();
+        let slot = |q: usize, s: u8| {
+            let sl = &self.p[q].slots[s as usize];
+            if sl.depth == 0 {
+                "?".to_string()
+            } else {
+                pool.card(sl.top()).name.clone()
+            }
+        };
+        match a {
+            Action::SetupActive(h) => format!("sets {} active", hand(h)),
+            Action::SetupBench(h) => format!("benches {}", hand(h)),
+            Action::SetupDone => "finishes setup".into(),
+            Action::PlayBasic(h) => format!("plays {} to bench", hand(h)),
+            Action::Evolve(h, s) => format!("evolves {} into {}", slot(p, s), hand(h)),
+            Action::Attach(h, s) => format!("attaches {} to {}", hand(h), slot(p, s)),
+            Action::Trainer(h, tm) => {
+                let d = pool.card(pl.hand.c[h as usize]);
+                let (t, m) = (tm & 31, (tm >> 5) as usize);
+                let (target, name) = if d.modes.is_empty() { (d.target, d.name.clone()) } else { (d.mode_targets[m.min(d.modes.len() - 1)], format!("{} (mode {})", d.name, m + 1)) };
+                match target {
+                    Target::None => format!("plays {name}"),
+                    Target::OppBench | Target::OppWithEnergy | Target::OppToolOrSpecial => format!("plays {name} on {}", slot(1 - p, t)),
+                    _ => format!("plays {name} on {}", slot(p, t)),
+                }
+            }
+            Action::Ability(s) => format!(
+                "uses {}'s ability {}",
+                slot(p, s),
+                pool.card(pl.slots[s as usize].top()).ability.as_ref().map(|a| a.name.as_str()).unwrap_or("?")
+            ),
+            Action::Retreat(b) => format!("retreats {} for {}", slot(p, 0), slot(p, b)),
+            Action::Attack(i) => format!(
+                "{} attacks with {} -> {}",
+                slot(p, 0),
+                pool.card(pl.slots[0].top()).attacks[i as usize].name,
+                slot(1 - p, 0)
+            ),
+            Action::EndTurn => "ends turn".into(),
+            Action::Promote(i) => format!("promotes {}", slot(p, i)),
+            Action::Pick(c) => match (self.choice.kind, self.choice.purpose, self.choice.dest) {
+                (ChoiceKind::PickEnergy, Purpose::RetreatPay, _) => format!("pays {}", pool.card(c).name),
+                (ChoiceKind::PickEnergy, _, _) => format!("picks attached {}", pool.card(c).name),
+                (_, Purpose::TrainerCost, _) | (_, _, Dst::Discard) => format!("discards {}", pool.card(c).name),
+                _ => format!("takes {}", pool.card(c).name),
+            },
+            Action::StopPick => "stops picking".into(),
+            Action::StadiumAct => format!("uses {}", if self.stadium == NONE { "?" } else { &pool.card(self.stadium).name }),
+            Action::PickSlot(code) => {
+                let side = (code >> 4) as usize;
+                let q = if side == 0 { p } else { 1 - p };
+                format!("picks {}{}", if side == 0 { "own " } else { "opponent's " }, slot(q, code & 15))
+            }
+            Action::PickOpt(k) => match self.choice.kind {
+                ChoiceKind::YesNo => (if k == 1 { "yes" } else { "no" }).into(),
+                ChoiceKind::PickAmount => format!("picks {}", self.choice.lo + k),
+                _ => format!("picks option {k}"),
+            },
+        }
+    }
+}

@@ -1,0 +1,1922 @@
+{
+ "me1-15": {
+  "v": "unsure",
+  "why": "Coin-flip bench shuffle; decent disruption",
+  "better": ""
+ },
+ "sv5-5": {
+  "v": "keep",
+  "why": "Expelling Tornado: shuffles all but 3 opposing benched Pokemon for 1 energy",
+  "better": ""
+ },
+ "me2-10": {
+  "v": "keep",
+  "why": "150 for CCC and shuffles itself away (prize denial)",
+  "better": ""
+ },
+ "sv7-16": {
+  "v": "unsure",
+  "why": "Cheap 50 for C, weak but cheap",
+  "better": ""
+ },
+ "me2-9": {
+  "v": "unsure",
+  "why": "Weak, but no card dominates it in every respect (Coin-flip 10x3 on G cost; Nymble sv9-19 same stats, reliable C attack)",
+  "better": ""
+ },
+ "sv9-19": {
+  "v": "unsure",
+  "why": "Best Nymble pre-evo",
+  "better": ""
+ },
+ "sv7-15": {
+  "v": "cut",
+  "why": "Tackle 10; same HP/retreat as Nymble sv9-19 with weaker attack",
+  "better": "Nymble (sv9-19)"
+ },
+ "zsv10pt5-4": {
+  "v": "unsure",
+  "why": "Weak, but no card dominates it in every respect (Vanilla-ish Basic only feeding a weak Simisage)",
+  "better": ""
+ },
+ "zsv10pt5-5": {
+  "v": "unsure",
+  "why": "Weak, but no card dominates it in every respect (100HP Stage 1, 70 for 2, no ability/unique effect)",
+  "better": ""
+ },
+ "sv9-4": {
+  "v": "unsure",
+  "why": "Weak, but no card dominates it in every respect (Weak Basic only feeding weak Parasect)",
+  "better": ""
+ },
+ "sv9-5": {
+  "v": "unsure",
+  "why": "Weak, but no card dominates it in every respect (Filler Stage 1: sleep + coin-flip damage, no niche)",
+  "better": ""
+ },
+ "zsv10pt5-7": {
+  "v": "unsure",
+  "why": "Weak, but no card dominates it in every respect (Same-name Lilligant with Sunny Day is strictly more useful)",
+  "better": ""
+ },
+ "sv6-12": {
+  "v": "unsure",
+  "why": "Weak, but no card dominates it in every respect (Weak Basic feeding only vanilla Trevenant)",
+  "better": ""
+ },
+ "sv6-13": {
+  "v": "unsure",
+  "why": "Weak, but no card dominates it in every respect (130 for 3 vanilla Stage 1, no unique effect)",
+  "better": ""
+ },
+ "sv10-4": {
+  "v": "unsure",
+  "why": "Pineco pre-evo for Forretress",
+  "better": ""
+ },
+ "sv5-2": {
+  "v": "unsure",
+  "why": "Pineco pre-evo for Forretress",
+  "better": ""
+ },
+ "sv8pt5-3": {
+  "v": "unsure",
+  "why": "Weak, but no card dominates it in every respect (Vanilla 120HP Basic, 60 for 2)",
+  "better": ""
+ },
+ "sv6-3": {
+  "v": "keep",
+  "why": "Slow Crunch delayed KO of any defender",
+  "better": ""
+ },
+ "sv6-20": {
+  "v": "unsure",
+  "why": "Bench-immune Poltchageist pre-evo",
+  "better": ""
+ },
+ "sv6-21": {
+  "v": "unsure",
+  "why": "Grass energy recovery pre-evo",
+  "better": ""
+ },
+ "sv6-22": {
+  "v": "keep",
+  "why": "Cursed Drop 4 counters / Spill the Tea 210 for one Grass",
+  "better": ""
+ },
+ "sv6-23": {
+  "v": "keep",
+  "why": "Re-Brew counter placement scaling with Grass in discard",
+  "better": ""
+ },
+ "me4-7": {
+  "v": "keep",
+  "why": "Needly Armor heavy damage retaliation",
+  "better": ""
+ },
+ "sv8-14": {
+  "v": "unsure",
+  "why": "Draw 3 / deck-out finisher",
+  "better": ""
+ },
+ "sv10-25": {
+  "v": "keep",
+  "why": "Bottom-of-deck draw + scales with opponent energy",
+  "better": ""
+ },
+ "sv5-8": {
+  "v": "unsure",
+  "why": "Poison Point Roselia (Budew line)",
+  "better": ""
+ },
+ "sv5-9": {
+  "v": "unsure",
+  "why": "Weak, but no card dominates it in every respect (Weak Stage 1: Poison Point + 70 for 2, nothing unique)",
+  "better": ""
+ },
+ "mep-43": {
+  "v": "unsure",
+  "why": "Weak, but no card dominates it in every respect (70HP Tackle 20; played Rowlets have 80HP Find a Friend / Add On)",
+  "better": ""
+ },
+ "sv8-5": {
+  "v": "keep",
+  "why": "Call for Family pre-evo for played Vivillon line",
+  "better": ""
+ },
+ "sv8-6": {
+  "v": "unsure",
+  "why": "Spewpa pivot",
+  "better": ""
+ },
+ "me1-14": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv5-4": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me1-13": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv5-3": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "mep-64": {
+  "v": "keep",
+  "why": "Rosa's Encouragement synergy, Regal Command spread scaling",
+  "better": ""
+ },
+ "me3-6": {
+  "v": "keep",
+  "why": "Reprint of Serperior (Rosa's synergy)",
+  "better": ""
+ },
+ "zsv10pt5-3": {
+  "v": "keep",
+  "why": "Regal Cheer +20 for all attackers, search 3",
+  "better": ""
+ },
+ "rsv10pt5-1": {
+  "v": "unsure",
+  "why": "Leavanny line pre-evo",
+  "better": ""
+ },
+ "rsv10pt5-2": {
+  "v": "unsure",
+  "why": "Healing Leaves ability",
+  "better": ""
+ },
+ "dlr-8": {
+  "v": "unsure",
+  "why": "Bench ping",
+  "better": ""
+ },
+ "me3-3": {
+  "v": "keep",
+  "why": "Send Flowers energy acceleration, free retreat",
+  "better": ""
+ },
+ "sv5-13": {
+  "v": "keep",
+  "why": "Snipe 60 at benched ex/V, free retreat",
+  "better": ""
+ },
+ "rsv10pt5-9": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv9-13": {
+  "v": "keep",
+  "why": "Confuse+poison then switch out",
+  "better": ""
+ },
+ "rsv10pt5-8": {
+  "v": "keep",
+  "why": "Stimulated Evolution (evolve turn 1 with Karrablast)",
+  "better": ""
+ },
+ "sv9-12": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv10-6": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv5-7": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv10-5": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv5-6": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me2pt5-13": {
+  "v": "unsure",
+  "why": "Energy Straw hand-dependent",
+  "better": ""
+ },
+ "dlr-17": {
+  "v": "keep",
+  "why": "Slippery Oil ability switches opponent's Active each turn",
+  "better": ""
+ },
+ "dlr-16": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "dlr-15": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me3-5": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "zsv10pt5-2": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "mep-49": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me3-4": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "zsv10pt5-1": {
+  "v": "unsure",
+  "why": "Weak, but no card dominates it in every respect (Tackle 10 / Vine Whip 30; Snivy me3-4 same HP does 30 for G)",
+  "better": ""
+ },
+ "me55-8": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv8-7": {
+  "v": "keep",
+  "why": "Evo-Powder evolves entire bench",
+  "better": ""
+ },
+ "me3-2": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv6-5": {
+  "v": "keep",
+  "why": "Big Net retreat tax + scaling damage",
+  "better": ""
+ },
+ "me3-1": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv6-4": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "dlr-13": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv9-17": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "dlr-14": {
+  "v": "keep",
+  "why": "320HP ex, 120 + 120 bench snipe for GG",
+  "better": ""
+ },
+ "dlr-12": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "mep-61": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv9-16": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me2pt5-251": {
+  "v": "unsure",
+  "why": "Weak, but no card dominates it in every respect (200HP 2-prizer doing 100 for 3; can't evolve (ex name))",
+  "better": ""
+ },
+ "sv6-7": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv6-6": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "dlr-3": {
+  "v": "keep",
+  "why": "Frightening Pattern attack lock for 1 energy",
+  "better": ""
+ },
+ "dlr-2": {
+  "v": "keep",
+  "why": "Multiply bench filler for Masquerain",
+  "better": ""
+ },
+ "rsv10pt5-3": {
+  "v": "keep",
+  "why": "Heals 100 from each Basic",
+  "better": ""
+ },
+ "me1-6": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv6-1": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me1-7": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv6-2": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv10-26": {
+  "v": "keep",
+  "why": "Grass Kagura deck energy acceleration",
+  "better": ""
+ },
+ "sv10-15": {
+  "v": "keep",
+  "why": "Team Rocket's synergy; prize peek",
+  "better": ""
+ },
+ "sv7-18": {
+  "v": "unsure",
+  "why": "Weak, but no card dominates it in every respect (140HP vanilla Stage 1; Toedscruel ex is the reason to play Toedscool)",
+  "better": ""
+ },
+ "mep-55": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me55-5": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me5-1": {
+  "v": "keep",
+  "why": "Fruity Aroma Pokemon search",
+  "better": ""
+ },
+ "sv5-11": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "mep-40": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv5-10": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "dlr-9": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "rsv10pt5-10": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv9-15": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me55-3": {
+  "v": "keep",
+  "why": "Luring Glow gust attack",
+  "better": ""
+ },
+ "dlr-11": {
+  "v": "keep",
+  "why": "340HP Mega, 220 vs damaged targets",
+  "better": ""
+ },
+ "dlr-10": {
+  "v": "keep",
+  "why": "Pre-evo for Mega Golisopod; free retreat vs ex",
+  "better": ""
+ },
+ "sv8-15": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me2pt5-14": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me2pt5-12": {
+  "v": "unsure",
+  "why": "Multiplying Cocoon thins deck",
+  "better": ""
+ },
+ "me2pt5-11": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv9-44": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv9-45": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv9-46": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "rsv10pt5-31": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv8-62": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "rsv10pt5-32": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv8-63": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me5-26": {
+  "v": "keep",
+  "why": "Giga Railgun 260 for 2 with played Voltaic Lightning Energy",
+  "better": ""
+ },
+ "me2pt5-66": {
+  "v": "keep",
+  "why": "Volt Switch 90 for 1 hit-and-run, 240 big attack",
+  "better": ""
+ },
+ "sv5-56": {
+  "v": "keep",
+  "why": "Circuit Cannon up to 280 for LL",
+  "better": ""
+ },
+ "sv7-48": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv7-49": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me3-29": {
+  "v": "keep",
+  "why": "Tail Generator energy acceleration",
+  "better": ""
+ },
+ "zsv10pt5-32": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "dlr-32": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "dlr-30": {
+  "v": "keep",
+  "why": "Call for Family 2; best Electabuzz pre-evo",
+  "better": ""
+ },
+ "sv10-68": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv7-46": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv5-53": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "dlr-31": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv7-47": {
+  "v": "keep",
+  "why": "220 for LL",
+  "better": ""
+ },
+ "sv5-54": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv10-69": {
+  "v": "keep",
+  "why": "Spread 50x2 / 280 nuke",
+  "better": ""
+ },
+ "me5-23": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv10-75": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv10-76": {
+  "v": "keep",
+  "why": "120 for 2 on Stage 1",
+  "better": ""
+ },
+ "me4-30": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "zsv10pt5-29": {
+  "v": "keep",
+  "why": "Call for Family 2, free retreat starter",
+  "better": ""
+ },
+ "sv6-69": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "mep-75": {
+  "v": "keep",
+  "why": "Synchro Pulse +80 (hand-size parity combo)",
+  "better": ""
+ },
+ "me4-29": {
+  "v": "keep",
+  "why": "Synchro Pulse +80 (reprint)",
+  "better": ""
+ },
+ "svp-109": {
+  "v": "unsure",
+  "why": "Weak, but no card dominates it in every respect (Vanilla Ampharos; Synchro Pulse versions strictly better)",
+  "better": ""
+ },
+ "me5-25": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me2pt5-65": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv7-52": {
+  "v": "keep",
+  "why": "Parallel Placement fetches 3 Charjabug for Vikavolt sv5-56",
+  "better": ""
+ },
+ "me2pt5-64": {
+  "v": "keep",
+  "why": "Frilled Generator with played Canari energy accel",
+  "better": ""
+ },
+ "me1-53": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv6-71": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me2pt5-63": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me1-52": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv6-70": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me2pt5-68": {
+  "v": "keep",
+  "why": "Hop's synergy; retaliation ex",
+  "better": ""
+ },
+ "me2pt5-70": {
+  "v": "keep",
+  "why": "Iono's energy acceleration engine",
+  "better": ""
+ },
+ "me2pt5-69": {
+  "v": "keep",
+  "why": "Pre-evo for Iono's Bellibolt ex",
+  "better": ""
+ },
+ "sv9-48": {
+  "v": "keep",
+  "why": "Iono's synergy; coin-flip OHKO, free retreat",
+  "better": ""
+ },
+ "sv9-47": {
+  "v": "keep",
+  "why": "Iono's synergy scaling attacker",
+  "better": ""
+ },
+ "sv5-61": {
+  "v": "keep",
+  "why": "Future synergy, 160 vs ex",
+  "better": ""
+ },
+ "sv5-62": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "rsv10pt5-34": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "rsv10pt5-33": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me3-28": {
+  "v": "keep",
+  "why": "Free retreat, 70x prizes taken / 200",
+  "better": ""
+ },
+ "me1-46": {
+  "v": "unsure",
+  "why": "Weak, but no card dominates it in every respect (Played Magneton has 100HP + Overvolt Discharge; this is 90HP vanilla)",
+  "better": ""
+ },
+ "me1-47": {
+  "v": "keep",
+  "why": "Upper Spark 170 on evolve turn",
+  "better": ""
+ },
+ "sv8-60": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me4-28": {
+  "v": "keep",
+  "why": "Disconnect item lock",
+  "better": ""
+ },
+ "svp-108": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me4-27": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "svp-107": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "mep-89": {
+  "v": "keep",
+  "why": "Mega attacker scaling with Lightning energy",
+  "better": ""
+ },
+ "me5-27": {
+  "v": "keep",
+  "why": "Mega attacker (reprint)",
+  "better": ""
+ },
+ "dlr-42": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "mep-82": {
+  "v": "keep",
+  "why": "Photon Cord energy carryover",
+  "better": ""
+ },
+ "me55-62": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me5-28": {
+  "v": "keep",
+  "why": "Photon Cord energy carryover (reprint)",
+  "better": ""
+ },
+ "sv8-69": {
+  "v": "keep",
+  "why": "Future protection attack",
+  "better": ""
+ },
+ "svp-148": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me2pt5-73": {
+  "v": "keep",
+  "why": "240 vs ex for 3",
+  "better": ""
+ },
+ "me55-61": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv9-49": {
+  "v": "keep",
+  "why": "N's synergy; tool discard + paralysis",
+  "better": ""
+ },
+ "me1-51": {
+  "v": "keep",
+  "why": "Electrified Incisors punishes energy attachment",
+  "better": ""
+ },
+ "svp-158": {
+  "v": "keep",
+  "why": "Crackling Charge energy acceleration from discard",
+  "better": ""
+ },
+ "dlr-37": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me2-32": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv7-56": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "dlr-38": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me2-33": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "dlr-39": {
+  "v": "keep",
+  "why": "Generator's Touch energy acceleration ability",
+  "better": ""
+ },
+ "me55-23": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me55-24": {
+  "v": "unsure",
+  "why": "Weak, but no card dominates it in every respect (Vanilla 80 for 3 with recoil on a 70HP Basic; many better Pikachu)",
+  "better": ""
+ },
+ "me55-25": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me55-26": {
+  "v": "unsure",
+  "why": "Weak, but no card dominates it in every respect (Only attack reveals hand; R2; many better Pikachu)",
+  "better": ""
+ },
+ "me55-27": {
+  "v": "unsure",
+  "why": "Weak, but no card dominates it in every respect (R3 Nap-only Pikachu; no damage)",
+  "better": ""
+ },
+ "me55-28": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me55-29": {
+  "v": "keep",
+  "why": "Find a Friend search; best Pikachu pre-evo",
+  "better": ""
+ },
+ "me55-30": {
+  "v": "unsure",
+  "why": "Weak, but no card dominates it in every respect (Vanilla Mach Bolt 30; many better Pikachu)",
+  "better": ""
+ },
+ "me55-31": {
+  "v": "unsure",
+  "why": "Weak, but no card dominates it in every respect (50HP Gnaw 10; many better Pikachu)",
+  "better": ""
+ },
+ "me55-32": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me55-33": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me55-34": {
+  "v": "keep",
+  "why": "Pika Chain scaling with Pikachu count",
+  "better": ""
+ },
+ "me55-35": {
+  "v": "unsure",
+  "why": "Weak, but no card dominates it in every respect (60HP vanilla Rollout 30)",
+  "better": ""
+ },
+ "me55-36": {
+  "v": "unsure",
+  "why": "Weak, but no card dominates it in every respect (Vanilla 40 with recoil, R2)",
+  "better": ""
+ },
+ "me55-37": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me55-38": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me55-39": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me55-40": {
+  "v": "keep",
+  "why": "Overwriting Bolt changes Weakness",
+  "better": ""
+ },
+ "me55-41": {
+  "v": "unsure",
+  "why": "Weak, but no card dominates it in every respect (Hang Down 10 / Zap Kick 40 for 3, vanilla)",
+  "better": ""
+ },
+ "me55-42": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me55-43": {
+  "v": "keep",
+  "why": "Draw to 6 attack",
+  "better": ""
+ },
+ "me55-44": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me55-45": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me55-46": {
+  "v": "unsure",
+  "why": "Weak, but no card dominates it in every respect (Get Some Air / Smash Kick 20, nothing relevant)",
+  "better": ""
+ },
+ "me55-47": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me55-48": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me55-49": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me55-50": {
+  "v": "unsure",
+  "why": "Weak, but no card dominates it in every respect (R3 vanilla 100 for 4)",
+  "better": ""
+ },
+ "me55-51": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me55-52": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me2pt5-55": {
+  "v": "unsure",
+  "why": "Weak, but no card dominates it in every respect (Vanilla Tail Smack/Tiny Bolt)",
+  "better": ""
+ },
+ "sv5-51": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me2pt5-56": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv5-52": {
+  "v": "keep",
+  "why": "Collateral Bolts spread",
+  "better": ""
+ },
+ "me55-53": {
+  "v": "keep",
+  "why": "Bench any number of Basics",
+  "better": ""
+ },
+ "me55-54": {
+  "v": "keep",
+  "why": "Zip-Zap Frenzy energy acceleration",
+  "better": ""
+ },
+ "me2pt5-276": {
+  "v": "unsure",
+  "why": "Weak, but no card dominates it in every respect (Vanilla 120 for 3 on a 2-prizer; other Pikachu ex far better)",
+  "better": ""
+ },
+ "sv8pt5-28": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv8pt5-179": {
+  "v": "keep",
+  "why": "Reprint of played Pikachu ex",
+  "better": ""
+ },
+ "dlr-36": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me1-48": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "dlr-33": {
+  "v": "keep",
+  "why": "Turn-1 energy search, 200 for 3, free retreat",
+  "better": ""
+ },
+ "dlr-34": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv10-77": {
+  "v": "keep",
+  "why": "Tool-scaling attacker for Rotom ex",
+  "better": ""
+ },
+ "me2-29": {
+  "v": "keep",
+  "why": "Multi Adapter double tools",
+  "better": ""
+ },
+ "me3-27": {
+  "v": "keep",
+  "why": "Fighting Roar: evolves immediately vs ex",
+  "better": ""
+ },
+ "sv6-67": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me3-26": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv6-66": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "rsv10pt5-35": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv8-64": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv6-74": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv6-73": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me2pt5-67": {
+  "v": "keep",
+  "why": "Turn-1 hand refresh",
+  "better": ""
+ },
+ "sv8-65": {
+  "v": "keep",
+  "why": "Searches 2 Lightning Pokemon",
+  "better": ""
+ },
+ "sv10-74": {
+  "v": "keep",
+  "why": "Team Rocket's; Darkest Impulse punishes evolving",
+  "better": ""
+ },
+ "sv10-73": {
+  "v": "keep",
+  "why": "Team Rocket's Ampharos pre-evo",
+  "better": ""
+ },
+ "sv10-72": {
+  "v": "keep",
+  "why": "Team Rocket's; Procurement Item search",
+  "better": ""
+ },
+ "dlr-35": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "zsv10pt5-33": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv9-50": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv7-54": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me55-58": {
+  "v": "unsure",
+  "why": "Weak, but no card dominates it in every respect (Ram 10 Toxel; played Toxel has Call for Family)",
+  "better": ""
+ },
+ "me55-59": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me55-60": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv6pt5-15": {
+  "v": "keep",
+  "why": "Bench-to-active burst / 250",
+  "better": ""
+ },
+ "me2pt5-58": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "dlr-41": {
+  "v": "keep",
+  "why": "Raid 120 on evolve turn",
+  "better": ""
+ },
+ "sv8-67": {
+  "v": "keep",
+  "why": "Storm Bolt 160 moving energy",
+  "better": ""
+ },
+ "sv6-76": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv8-68": {
+  "v": "keep",
+  "why": "Pivot + energy attach attack",
+  "better": ""
+ },
+ "dlr-40": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv8-66": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv6-75": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv5-60": {
+  "v": "keep",
+  "why": "Tricolor Pump snipe",
+  "better": ""
+ },
+ "me2-31": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv5-59": {
+  "v": "keep",
+  "why": "Electrifying Dash energy acceleration",
+  "better": ""
+ },
+ "me2-30": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv5-58": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "mep-98": {
+  "v": "keep",
+  "why": "Birds synergy energy accel, 210",
+  "better": ""
+ },
+ "me55-55": {
+  "v": "keep",
+  "why": "Birds synergy (reprint)",
+  "better": ""
+ },
+ "svp-157": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me55-56": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me55-57": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv5-57": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv8-122": {
+  "v": "keep",
+  "why": "Pre-evo for Alolan Dugtrio",
+  "better": ""
+ },
+ "sv8-123": {
+  "v": "keep",
+  "why": "120 for zero energy with 3-card hand",
+  "better": ""
+ },
+ "me5-61": {
+  "v": "keep",
+  "why": "Pre-evo for played Bastiodon",
+  "better": ""
+ },
+ "sv6-120": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv6-121": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me4-60": {
+  "v": "unsure",
+  "why": "Weak, but no card dominates it in every respect (Vanilla Metang; played Metang has Metal Maker)",
+  "better": ""
+ },
+ "me2pt5-148": {
+  "v": "keep",
+  "why": "Supreme Overlord scaling",
+  "better": ""
+ },
+ "me5-64": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me2-72": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv8pt5-67": {
+  "v": "keep",
+  "why": "Protective Bell team damage reduction",
+  "better": ""
+ },
+ "sv8-127": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me5-63": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me2-71": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "zsv10pt5-66": {
+  "v": "keep",
+  "why": "Discards Special Energy for 1",
+  "better": ""
+ },
+ "me4-64": {
+  "v": "keep",
+  "why": "Metal Road energy movement",
+  "better": ""
+ },
+ "me55-105": {
+  "v": "keep",
+  "why": "Sunrise self energy acceleration",
+  "better": ""
+ },
+ "sv9-110": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv6pt5-42": {
+  "v": "keep",
+  "why": "Massive Body stadium lock",
+  "better": ""
+ },
+ "sv9-109": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me55-103": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me3-58": {
+  "v": "keep",
+  "why": "230 for 4",
+  "better": ""
+ },
+ "rsv10pt5-70": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me4-62": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "rsv10pt5-68": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me55-104": {
+  "v": "keep",
+  "why": "50 spread to all opponent's Pokemon",
+  "better": ""
+ },
+ "me4-63": {
+  "v": "keep",
+  "why": "Startling Drop mills 8 from opponent",
+  "better": ""
+ },
+ "rsv10pt5-69": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me55-101": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv9-106": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me55-108": {
+  "v": "keep",
+  "why": "Celebration alternative win-con (2 prizes)",
+  "better": ""
+ },
+ "me1-99": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv8pt5-68": {
+  "v": "unsure",
+  "why": "Weak, but no card dominates it in every respect (130HP vanilla; played Heatran has 140HP + Incandescent Body)",
+  "better": ""
+ },
+ "mep-67": {
+  "v": "keep",
+  "why": "Weaponized Swords scaling",
+  "better": ""
+ },
+ "me3-57": {
+  "v": "keep",
+  "why": "Weaponized Swords (reprint)",
+  "better": ""
+ },
+ "me3-56": {
+  "v": "keep",
+  "why": "Honedge pre-evo for Aegislash line",
+  "better": ""
+ },
+ "sv9-108": {
+  "v": "keep",
+  "why": "Hop's synergy; bench snipe + bulk",
+  "better": ""
+ },
+ "sv8-132": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv7-98": {
+  "v": "keep",
+  "why": "Swelling Wish energy accel",
+  "better": ""
+ },
+ "zsv10pt5-60": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv9-102": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "zsv10pt5-63": {
+  "v": "keep",
+  "why": "Gear Coating team damage reduction",
+  "better": ""
+ },
+ "sv7-101": {
+  "v": "keep",
+  "why": "Emergency Rotation + 130 for CC",
+  "better": ""
+ },
+ "me3-59": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv8-128": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "zsv10pt5-62": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv7-100": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "zsv10pt5-61": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv7-99": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv6-122": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv9-107": {
+  "v": "keep",
+  "why": "Auto Heal 90 on attach",
+  "better": ""
+ },
+ "me2pt5-144": {
+  "v": "keep",
+  "why": "Call for Family 2",
+  "better": ""
+ },
+ "sv5-112": {
+  "v": "keep",
+  "why": "Gust + damage attack",
+  "better": ""
+ },
+ "sv7-104": {
+  "v": "keep",
+  "why": "250 for 3 with tool",
+  "better": ""
+ },
+ "sv5-117": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv7-105": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv7-102": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv7-103": {
+  "v": "keep",
+  "why": "Knickknack Carrying tool search",
+  "better": ""
+ },
+ "sv5-116": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv9-105": {
+  "v": "keep",
+  "why": "N's synergy",
+  "better": ""
+ },
+ "sv9-104": {
+  "v": "keep",
+  "why": "N's synergy pre-evo",
+  "better": ""
+ },
+ "sv9-103": {
+  "v": "keep",
+  "why": "N's synergy pre-evo",
+  "better": ""
+ },
+ "sv7-110": {
+  "v": "keep",
+  "why": "Retaliation ex with retreat lock",
+  "better": ""
+ },
+ "me2pt5-147": {
+  "v": "keep",
+  "why": "Rapid Draw 50 + draw 2",
+  "better": ""
+ },
+ "zsv10pt5-65": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me2pt5-146": {
+  "v": "keep",
+  "why": "Push Down switch",
+  "better": ""
+ },
+ "zsv10pt5-64": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv10-140": {
+  "v": "keep",
+  "why": "Iron Shake-Up Metal energy movement",
+  "better": ""
+ },
+ "sv5-110": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv8-125": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me2pt5-145": {
+  "v": "keep",
+  "why": "Regi Charge energy accel",
+  "better": ""
+ },
+ "mep-85": {
+  "v": "keep",
+  "why": "Reprint of played Bastiodon",
+  "better": ""
+ },
+ "me5-60": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv10-141": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv8-124": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv6-119": {
+  "v": "keep",
+  "why": "Big Storm stadium removal",
+  "better": ""
+ },
+ "sv10-142": {
+  "v": "keep",
+  "why": "Steven's synergy; spread 50x2",
+  "better": ""
+ },
+ "me1-97": {
+  "v": "keep",
+  "why": "Energy discard on evolve",
+  "better": ""
+ },
+ "me1-98": {
+  "v": "keep",
+  "why": "240 for 1 energy",
+  "better": ""
+ },
+ "me2-73": {
+  "v": "keep",
+  "why": "Find a Friend search",
+  "better": ""
+ },
+ "me2pt5-149": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv7-109": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv6-125": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv7-108": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv6-124": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me55-106": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me55-107": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv10-146": {
+  "v": "keep",
+  "why": "Mirror-damage retaliation",
+  "better": ""
+ },
+ "sv6-81": {
+  "v": "unsure",
+  "why": "Weak, but no card dominates it in every respect (Played Kadabra has Psychic Draw on evolve; this one vanilla)",
+  "better": ""
+ },
+ "sv8-80": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv9-61": {
+  "v": "unsure",
+  "why": "Weak, but no card dominates it in every respect (60HP vanilla Beldum; played Beldum 70HP)",
+  "better": ""
+ },
+ "sv9-62": {
+  "v": "unsure",
+  "why": "Weak, but no card dominates it in every respect (Vanilla Psychic Metang)",
+  "better": ""
+ },
+ "me2-47": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me2-46": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me2pt5-74": {
+  "v": "unsure",
+  "why": "Weak, but no card dominates it in every respect (60HP Moon Kick; played Clefairy 70HP with Follow Me gust)",
+  "better": ""
+ },
+ "mep-72": {
+  "v": "keep",
+  "why": "Mega Clefable ex: ability immunity, scaling",
+  "better": ""
+ },
+ "me3-31": {
+  "v": "keep",
+  "why": "Mega Clefable ex (reprint)",
+  "better": ""
+ },
+ "me55-77": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me55-80": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me55-79": {
+  "v": "keep",
+  "why": "Pre-evo for Solgaleo/Lunala",
+  "better": ""
+ },
+ "me55-78": {
+  "v": "keep",
+  "why": "Pre-evo for Solgaleo/Lunala",
+  "better": ""
+ },
+ "mep-19": {
+  "v": "keep",
+  "why": "Full bench heal + U-turn",
+  "better": ""
+ },
+ "me55-74": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me2-39": {
+  "v": "keep",
+  "why": "Swelling Light self energy accel",
+  "better": ""
+ },
+ "sv9-57": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv5-75": {
+  "v": "keep",
+  "why": "Pre-evo for Ribombee",
+  "better": ""
+ },
+ "sv5-76": {
+  "v": "keep",
+  "why": "Plentiful Pollen: take 2 extra prizes",
+  "better": ""
+ },
+ "me4-31": {
+  "v": "keep",
+  "why": "Self energy accel + scaling",
+  "better": ""
+ },
+ "me4-34": {
+  "v": "keep",
+  "why": "Draw to 5, free retreat",
+  "better": ""
+ },
+ "mep-84": {
+  "v": "keep",
+  "why": "Reprint of played Dhelmise",
+  "better": ""
+ },
+ "mep-6": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv7-61": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "mep-5": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "me55-73": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv7-60": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "dlr-43": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv6pt5-16": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "dlr-44": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "sv6pt5-17": {
+  "v": "unsure",
+  "why": "Filler or line member; no strict dominance or clear unique role",
+  "better": ""
+ },
+ "zsv10pt5-39": {
+  "v": "keep",
+  "why": "Cellular Ascension evolves bench",
+  "better": ""
+ },
+ "sv5-72": {
+  "v": "keep",
+  "why": "Summoning Gate bench from top 8",
+  "better": ""
+ },
+ "sv6pt5-22": {
+  "v": "keep",
+  "why": "Bench shuffle disruption",
+  "better": ""
+ },
+ "mep-100": {
+  "v": "keep",
+  "why": "Reprint of played Sylveon ex",
+  "better": ""
+ }
+}

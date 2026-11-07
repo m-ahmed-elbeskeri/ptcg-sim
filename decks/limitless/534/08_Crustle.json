@@ -1,0 +1,189 @@
+{
+ "placing": 8,
+ "archetype": "Crustle",
+ "list_id": "25066",
+ "cards": [
+  {
+   "count": 4,
+   "name": "Dwebble",
+   "set": "DRI",
+   "number": "11",
+   "pool_index": 455
+  },
+  {
+   "count": 4,
+   "name": "Crustle",
+   "set": "DRI",
+   "number": "12",
+   "pool_index": 334
+  },
+  {
+   "count": 4,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 4,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 4,
+   "name": "Colress's Tenacity",
+   "set": "SFA",
+   "number": "57",
+   "pool_index": 2059
+  },
+  {
+   "count": 3,
+   "name": "Arven",
+   "set": "OBF",
+   "number": "186",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Morty's Conviction",
+   "set": "TEF",
+   "number": "155",
+   "pool_index": 2170
+  },
+  {
+   "count": 1,
+   "name": "Lisia's Appeal",
+   "set": "SSP",
+   "number": "179",
+   "pool_index": 2153
+  },
+  {
+   "count": 4,
+   "name": "Pokégear 3.0",
+   "set": "SVI",
+   "number": "186",
+   "pool_index": 2192
+  },
+  {
+   "count": 4,
+   "name": "Jumbo Ice Cream",
+   "set": "PFL",
+   "number": "91",
+   "pool_index": 2140
+  },
+  {
+   "count": 1,
+   "name": "Buddy-Buddy Poffin",
+   "set": "TEF",
+   "number": "144",
+   "pool_index": 2046
+  },
+  {
+   "count": 1,
+   "name": "Poké Pad",
+   "set": "ASC",
+   "number": "198",
+   "pool_index": 2190
+  },
+  {
+   "count": 1,
+   "name": "Earthen Vessel",
+   "set": "PAR",
+   "number": "163",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Enhanced Hammer",
+   "set": "TWM",
+   "number": "148",
+   "pool_index": 2093
+  },
+  {
+   "count": 1,
+   "name": "Night Stretcher",
+   "set": "ASC",
+   "number": "196",
+   "pool_index": 2177
+  },
+  {
+   "count": 1,
+   "name": "Poké Vital A",
+   "set": "SFA",
+   "number": "62",
+   "pool_index": 2191
+  },
+  {
+   "count": 3,
+   "name": "Luxurious Cape",
+   "set": "PAR",
+   "number": "166",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Artazon",
+   "set": "PAL",
+   "number": "171",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Town Store",
+   "set": "OBF",
+   "number": "196",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Gravity Mountain",
+   "set": "SSP",
+   "number": "177",
+   "pool_index": 2112
+  },
+  {
+   "count": 1,
+   "name": "Pokémon League Headquarters",
+   "set": "OBF",
+   "number": "192",
+   "pool_index": null
+  },
+  {
+   "count": 4,
+   "name": "Grass Energy",
+   "set": "MEE",
+   "number": "9",
+   "pool_index": 19
+  },
+  {
+   "count": 4,
+   "name": "Spiky Energy",
+   "set": "JTG",
+   "number": "159",
+   "pool_index": 37
+  },
+  {
+   "count": 3,
+   "name": "Mist Energy",
+   "set": "TEF",
+   "number": "161",
+   "pool_index": 29
+  },
+  {
+   "count": 2,
+   "name": "Reversal Energy",
+   "set": "PAL",
+   "number": "192",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Jet Energy",
+   "set": "PAL",
+   "number": "190",
+   "pool_index": 23
+  }
+ ]
+}

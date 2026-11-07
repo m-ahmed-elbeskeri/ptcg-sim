@@ -1,0 +1,1526 @@
+{
+ "zsv10pt5-41": {
+  "v": "unsure",
+  "why": "Alt Beheeyem; scaling vs opponent energy"
+ },
+ "sv5-73": {
+  "v": "unsure",
+  "why": "Alt Elgyem (Hide)"
+ },
+ "dlr-48": {
+  "v": "keep",
+  "why": "Forces of Nature combo; 200 vs ex"
+ },
+ "me4-36": {
+  "v": "unsure",
+  "why": "Emma synergy Espurr"
+ },
+ "me3-33": {
+  "v": "unsure",
+  "why": "Alt Espurr"
+ },
+ "sv8-84": {
+  "v": "keep",
+  "why": "Espurr for Meowstic line; reveals hand"
+ },
+ "me4-37": {
+  "v": "unsure",
+  "why": "Meowstic alt attacks"
+ },
+ "me3-34": {
+  "v": "unsure",
+  "why": "Meowstic alt attacks"
+ },
+ "sv8-85": {
+  "v": "keep",
+  "why": "Beckoning Tail: gust ability (discard Chill Teaser Toy)"
+ },
+ "sv7-67": {
+  "v": "keep",
+  "why": "Heals all damage from Evolution Pokemon on evolve; 130 for 2"
+ },
+ "sv6-86": {
+  "v": "keep",
+  "why": "Pre-evolution of Florges; heal attack"
+ },
+ "sv6-87": {
+  "v": "keep",
+  "why": "Minor Errand-Running: search 3 Basic Energy"
+ },
+ "sv8-95": {
+  "v": "keep",
+  "why": "Mystical Eyes: devolve for 1 Colorless"
+ },
+ "sv7-69": {
+  "v": "unsure",
+  "why": "Vanilla Espathra; weak, but no card dominates it in every respect"
+ },
+ "sv6-88": {
+  "v": "keep",
+  "why": "Captivating Invitation: coin-flip gust + confuse ability"
+ },
+ "sv8-96": {
+  "v": "keep",
+  "why": "Perplexing Transfer: move damage counters from Ancient to opponent"
+ },
+ "me55-81": {
+  "v": "unsure",
+  "why": "Coin-flip any-card search"
+ },
+ "sv6-84": {
+  "v": "unsure",
+  "why": "Stage 1 count scaling"
+ },
+ "dlr-46": {
+  "v": "keep",
+  "why": "Golett for Mega Golurk ex"
+ },
+ "zsv10pt5-42": {
+  "v": "unsure",
+  "why": "Alt Golett"
+ },
+ "zsv10pt5-43": {
+  "v": "unsure",
+  "why": "5-energy vanilla, coin flips; weak, but no card dominates it in every respect"
+ },
+ "dlr-47": {
+  "v": "keep",
+  "why": "300 damage for 2 with 10+ hand combo"
+ },
+ "rsv10pt5-41": {
+  "v": "keep",
+  "why": "Gothitelle line pre-evolutions"
+ },
+ "rsv10pt5-42": {
+  "v": "keep",
+  "why": "Gothitelle line pre-evolutions"
+ },
+ "rsv10pt5-43": {
+  "v": "keep",
+  "why": "Distorted Future: opponent hand reset to 3 each turn"
+ },
+ "me1-65": {
+  "v": "unsure",
+  "why": "Greavard/Houndstone line, mediocre"
+ },
+ "sv7-70": {
+  "v": "unsure",
+  "why": "Greavard/Houndstone line, mediocre"
+ },
+ "me1-66": {
+  "v": "unsure",
+  "why": "Greavard/Houndstone line, mediocre"
+ },
+ "svp-162": {
+  "v": "unsure",
+  "why": "Greavard/Houndstone line, mediocre"
+ },
+ "sv9-71": {
+  "v": "unsure",
+  "why": "Non-Marnie Grimmsnarl line; retreat-cost scaling"
+ },
+ "sv9-72": {
+  "v": "unsure",
+  "why": "Non-Marnie Grimmsnarl line; retreat-cost scaling"
+ },
+ "sv8-93": {
+  "v": "unsure",
+  "why": "Heal 30 on bench"
+ },
+ "sv5-79": {
+  "v": "unsure",
+  "why": "Bench ping + 120"
+ },
+ "sv5-80": {
+  "v": "unsure",
+  "why": "200 with Future Supporter"
+ },
+ "me5-32": {
+  "v": "keep",
+  "why": "Intense Kiss: discards Defending Pokemon and all attached cards"
+ },
+ "me1-57": {
+  "v": "unsure",
+  "why": "Energy-scaling attacker"
+ },
+ "mep-3": {
+  "v": "keep",
+  "why": "Reprint of a competitively played card (same effect)"
+ },
+ "mep-32": {
+  "v": "keep",
+  "why": "Reprint of a competitively played card (same effect)"
+ },
+ "me1-60": {
+  "v": "keep",
+  "why": "Reprint of a competitively played card (same effect)"
+ },
+ "me55-75": {
+  "v": "unsure",
+  "why": "Psychic Chandelure 130 + burn/confuse for 2"
+ },
+ "me5-115": {
+  "v": "keep",
+  "why": "Reprint of a competitively played card (same effect)"
+ },
+ "sv5-67": {
+  "v": "unsure",
+  "why": "Draw-2 attack"
+ },
+ "sv8-77": {
+  "v": "unsure",
+  "why": "50 snipe for 2"
+ },
+ "sv9-68": {
+  "v": "keep",
+  "why": "Lillie's synergy: bench any number of Lillie's Basics"
+ },
+ "sv9-66": {
+  "v": "keep",
+  "why": "Pre-evolution of Lillie's Ribombee"
+ },
+ "sv9-67": {
+  "v": "keep",
+  "why": "Inviting Wink: put opponent's Basics onto their bench (bench flooding combo)"
+ },
+ "me55-68": {
+  "v": "unsure",
+  "why": "Weaker Azumarill; played version has Tera synergy; weak, but no card dominates it in every respect"
+ },
+ "sv5-65": {
+  "v": "unsure",
+  "why": "Weaker Azumarill; played version has Tera synergy; weak, but no card dominates it in every respect"
+ },
+ "me55-67": {
+  "v": "unsure",
+  "why": "Weaker Marill version; weak, but no card dominates it in every respect"
+ },
+ "sv8-73": {
+  "v": "unsure",
+  "why": "Weaker Marill version; weak, but no card dominates it in every respect"
+ },
+ "sv5-64": {
+  "v": "unsure",
+  "why": "Weaker Marill version; weak, but no card dominates it in every respect"
+ },
+ "me5-40": {
+  "v": "unsure",
+  "why": "Retreat-cost scaling"
+ },
+ "me3-32": {
+  "v": "unsure",
+  "why": "Double Eater 120 for 2"
+ },
+ "me4-35": {
+  "v": "keep",
+  "why": "Basic Mega 250HP; Eternity Bloom 200 + accelerate 4 Energy"
+ },
+ "mep-26": {
+  "v": "unsure",
+  "why": "Heal 120 on benched Psychic"
+ },
+ "me2-40": {
+  "v": "unsure",
+  "why": "Heal 120 on benched Psychic"
+ },
+ "sv8-79": {
+  "v": "keep",
+  "why": "Full Heart energy attach; Lake trio 160 for 2"
+ },
+ "sv9-63": {
+  "v": "keep",
+  "why": "280 for 2 with Beldum+Metang on bench"
+ },
+ "me55-65": {
+  "v": "unsure",
+  "why": "60HP energy-scaling"
+ },
+ "me55-63": {
+  "v": "keep",
+  "why": "Empower: attach 2 Basic Energy from discard"
+ },
+ "sv7-59": {
+  "v": "unsure",
+  "why": "Vanilla Mewtwo; weak, but no card dominates it in every respect"
+ },
+ "me55-64": {
+  "v": "keep",
+  "why": "Photon Bullets: 50 to each opponent ex; 230 for 3"
+ },
+ "me2-44": {
+  "v": "unsure",
+  "why": "Bench-count scaling 20x for 1 energy, low HP"
+ },
+ "sv7-65": {
+  "v": "keep",
+  "why": "Colorful Confection searches up to 5 Pokemon - deck search engine"
+ },
+ "sv9-75": {
+  "v": "unsure",
+  "why": "250HP ex with heal-30 ability; 160 for 3"
+ },
+ "me2-43": {
+  "v": "unsure",
+  "why": "Alt Milcery"
+ },
+ "sv9-74": {
+  "v": "unsure",
+  "why": "Alt Milcery"
+ },
+ "sv7-64": {
+  "v": "keep",
+  "why": "Milcery for Alcremie lines"
+ },
+ "me2-42": {
+  "v": "unsure",
+  "why": "Call for Family Basic"
+ },
+ "sv9-69": {
+  "v": "keep",
+  "why": "Mischievous Hands: 3 counters on 2 Pokemon for 2"
+ },
+ "me2pt5-85": {
+  "v": "keep",
+  "why": "Ascension: evolve from deck"
+ },
+ "me2-35": {
+  "v": "unsure",
+  "why": "Alt Misdreavus"
+ },
+ "me2pt5-86": {
+  "v": "unsure",
+  "why": "6 counters bench snipe with Special Condition"
+ },
+ "me2-36": {
+  "v": "keep",
+  "why": "150 + draw to 6; confuse-on-switch ability"
+ },
+ "sv9-73": {
+  "v": "unsure",
+  "why": "Non-Marnie Grimmsnarl line; retreat-cost scaling"
+ },
+ "sv9-58": {
+  "v": "unsure",
+  "why": "Mimic hand reset attack"
+ },
+ "zsv10pt5-35": {
+  "v": "unsure",
+  "why": "Musharna searches Fennel cards"
+ },
+ "zsv10pt5-36": {
+  "v": "unsure",
+  "why": "Musharna searches Fennel cards"
+ },
+ "me1-61": {
+  "v": "keep",
+  "why": "Fragile Husk: no prizes when KO'd by ex"
+ },
+ "sv9-65": {
+  "v": "unsure",
+  "why": "Call for Family x2"
+ },
+ "sv8-89": {
+  "v": "keep",
+  "why": "Energy Assist: attach 2 Basic Energy from discard to bench"
+ },
+ "me4-38": {
+  "v": "keep",
+  "why": "Spiteful Evolution: evolve in place from hand"
+ },
+ "me4-39": {
+  "v": "unsure",
+  "why": "Energy-attach lock + damage-counter scaling"
+ },
+ "me4-41": {
+  "v": "unsure",
+  "why": "Gourgeist ex bench-damage scaling + hand discard"
+ },
+ "me4-40": {
+  "v": "unsure",
+  "why": "Gourgeist ex bench-damage scaling + hand discard"
+ },
+ "me2pt5-92": {
+  "v": "keep",
+  "why": "Roto Call: bench any number of Rotom"
+ },
+ "sv6-92": {
+  "v": "unsure",
+  "why": "Palossand non-ex"
+ },
+ "sv8-91": {
+  "v": "keep",
+  "why": "Barite Jail: bench spread to 100 HP remaining"
+ },
+ "sv8-90": {
+  "v": "unsure",
+  "why": "Alt Sandygast"
+ },
+ "sv6-91": {
+  "v": "keep",
+  "why": "Sandygast for Palossand ex"
+ },
+ "me2pt5-91": {
+  "v": "unsure",
+  "why": "Cursed Words: opponent shuffles 3 hand cards into deck (disruption)"
+ },
+ "me2pt5-90": {
+  "v": "unsure",
+  "why": "Vanilla Shuppet; weak, but no card dominates it in every respect"
+ },
+ "rsv10pt5-38": {
+  "v": "unsure",
+  "why": "70 snipe ignoring W/R"
+ },
+ "sv8-81": {
+  "v": "unsure",
+  "why": "Draw-2 attack"
+ },
+ "mep-83": {
+  "v": "keep",
+  "why": "All Out: 210 for 1 with empty hand"
+ },
+ "me5-30": {
+  "v": "keep",
+  "why": "All Out: 210 for 1 with empty hand"
+ },
+ "me2-38": {
+  "v": "unsure",
+  "why": "Granbull 180 for 3 vs damaged"
+ },
+ "me2-37": {
+  "v": "unsure",
+  "why": "Granbull 180 for 3 vs damaged"
+ },
+ "zsv10pt5-38": {
+  "v": "keep",
+  "why": "Cellular Evolution: search and evolve from deck"
+ },
+ "sv5-71": {
+  "v": "unsure",
+  "why": "Coin-flip Duosion; weak, but no card dominates it in every respect"
+ },
+ "zsv10pt5-37": {
+  "v": "unsure",
+  "why": "Solosis pre-evolution"
+ },
+ "sv5-70": {
+  "v": "unsure",
+  "why": "Solosis pre-evolution"
+ },
+ "me1-63": {
+  "v": "keep",
+  "why": "Grumpig Energized Steps energy acceleration on evolve"
+ },
+ "me1-62": {
+  "v": "keep",
+  "why": "Grumpig Energized Steps energy acceleration on evolve"
+ },
+ "me3-36": {
+  "v": "keep",
+  "why": "Scent Collection: search 2 Basic Psychic Energy every turn"
+ },
+ "sv8pt5-39": {
+  "v": "unsure",
+  "why": "Stage 1 with no ability; confuse attack only; weak, but no card dominates it in every respect"
+ },
+ "me3-35": {
+  "v": "keep",
+  "why": "Spritzee for Aromatisse; heal attack"
+ },
+ "sv8pt5-38": {
+  "v": "unsure",
+  "why": "Alt Spritzee"
+ },
+ "sv10-86": {
+  "v": "keep",
+  "why": "Stone Palace: Steven's Pokemon take -30"
+ },
+ "me2pt5-94": {
+  "v": "unsure",
+  "why": "Vanilla Slurpuff; weak, but no card dominates it in every respect"
+ },
+ "sv6-90": {
+  "v": "unsure",
+  "why": "Coin-flip Slurpuff"
+ },
+ "me2pt5-93": {
+  "v": "unsure",
+  "why": "Alt Swirlix"
+ },
+ "sv6-89": {
+  "v": "keep",
+  "why": "Festival Lead + damage counter placement"
+ },
+ "sv8-92": {
+  "v": "unsure",
+  "why": "Confuse + 180 combo"
+ },
+ "sv10-88": {
+  "v": "keep",
+  "why": "Pre-evolution of TR Orbeetle; Team Rocket's synergy"
+ },
+ "sv10-89": {
+  "v": "keep",
+  "why": "Rocket Brain: free damage counter movement"
+ },
+ "sv10-79": {
+  "v": "unsure",
+  "why": "Team Rocket's Hypno line"
+ },
+ "sv10-80": {
+  "v": "unsure",
+  "why": "Team Rocket's Hypno line"
+ },
+ "me2pt5-77": {
+  "v": "unsure",
+  "why": "Team Rocket's Exeggutor line"
+ },
+ "me2pt5-78": {
+  "v": "unsure",
+  "why": "Team Rocket's Exeggutor line"
+ },
+ "sv8-78": {
+  "v": "keep",
+  "why": "Painful Memories: 2 counters on every opponent Pokemon for 1"
+ },
+ "rsv10pt5-37": {
+  "v": "unsure",
+  "why": "Swoobat Happy Return bench bounce"
+ },
+ "rsv10pt5-36": {
+  "v": "unsure",
+  "why": "Swoobat Happy Return bench bounce"
+ },
+ "me55-76": {
+  "v": "unsure",
+  "why": "Geonavigation: search 2 Stadiums"
+ },
+ "me4-42": {
+  "v": "unsure",
+  "why": "Psychic energy scaling"
+ },
+ "me1-64": {
+  "v": "keep",
+  "why": "Geo Gate: bench 3 Basic Psychic"
+ },
+ "sv8-88": {
+  "v": "unsure",
+  "why": "Plain 130HP attacker"
+ },
+ "rsv10pt5-39": {
+  "v": "keep",
+  "why": "Yamask for played Cofagrigus"
+ },
+ "sv8-82": {
+  "v": "unsure",
+  "why": "Alt Yamask"
+ },
+ "mep-15": {
+  "v": "keep",
+  "why": "Reprint of a competitively played card (same effect)"
+ },
+ "zsv10pt5-24": {
+  "v": "keep",
+  "why": "Gentle Fin recovers Basic <=70HP from discard to bench"
+ },
+ "me3-24": {
+  "v": "keep",
+  "why": "Tundra Wall: -50 damage to all Water-energized Pokemon; attack lock"
+ },
+ "sv7-37": {
+  "v": "keep",
+  "why": "Tirtouga with Splashing Turn 70 + switch; feeds Carracosta"
+ },
+ "me3-23": {
+  "v": "keep",
+  "why": "Pre-evolution of Aurorus (Tundra Wall)"
+ },
+ "sv10-62": {
+  "v": "unsure",
+  "why": "Vanilla Basic only feeding weak Barraskewda; weak, but no card dominates it in every respect"
+ },
+ "sv10-63": {
+  "v": "unsure",
+  "why": "Weak Stage 1, coin-flip protection only; weak, but no card dominates it in every respect"
+ },
+ "mep-97": {
+  "v": "unsure",
+  "why": "Legendary birds combo ability (needs Moltres+Zapdos), 30 spread"
+ },
+ "me55-18": {
+  "v": "unsure",
+  "why": "Legendary birds combo ability (needs Moltres+Zapdos), 30 spread"
+ },
+ "sv9-32": {
+  "v": "keep",
+  "why": "Frigid Fluttering: attach 2 Water Energy from deck (acceleration)"
+ },
+ "rsv10pt5-24": {
+  "v": "unsure",
+  "why": "Weak vanilla-ish Basic, conditional attack; weak, but no card dominates it in every respect"
+ },
+ "me4-24": {
+  "v": "unsure",
+  "why": "Self-mill 60x per Water Energy; mill synergy"
+ },
+ "me4-23": {
+  "v": "unsure",
+  "why": "Pre-evolution of Avalugg"
+ },
+ "me5-20": {
+  "v": "keep",
+  "why": "Enriching Melody: heal all damage on evolve; Aqua Return 120 for 2"
+ },
+ "sv8-49": {
+  "v": "unsure",
+  "why": "Counterattack ability: 3 damage counters on attacker"
+ },
+ "sv10-57": {
+  "v": "unsure",
+  "why": "Floatzel line: energy discard / 140 attack; mediocre"
+ },
+ "sv10-58": {
+  "v": "unsure",
+  "why": "Floatzel line: energy discard / 140 attack; mediocre"
+ },
+ "sv5-42": {
+  "v": "unsure",
+  "why": "50HP Carvanha; weak, but no card dominates it in every respect"
+ },
+ "sv5-43": {
+  "v": "unsure",
+  "why": "Chew Off random hand discard"
+ },
+ "sv8-54": {
+  "v": "unsure",
+  "why": "180HP Stage 1 with -30 damage"
+ },
+ "sv10-65": {
+  "v": "keep",
+  "why": "Immune to opponent Items/Supporters, 300HP, 280 with Stadium discard"
+ },
+ "sv10-64": {
+  "v": "keep",
+  "why": "Pre-evolution of Cetitan ex"
+ },
+ "sv8-53": {
+  "v": "unsure",
+  "why": "Alt Cetoddle"
+ },
+ "sv7-43": {
+  "v": "keep",
+  "why": "Pre-evolution of Drednaw"
+ },
+ "sv7-44": {
+  "v": "keep",
+  "why": "Impervious Shell blocks 200+ hits; 160 for 3 Colorless"
+ },
+ "sv10-54": {
+  "v": "keep",
+  "why": "Pre-evolution of Gorebyss/Huntail"
+ },
+ "sv10-56": {
+  "v": "keep",
+  "why": "Crescendo Wave: attach any Water from hand, 30x - 1-energy scaling"
+ },
+ "sv10-55": {
+  "v": "unsure",
+  "why": "Diver's Catch: recover Water Energy on KO"
+ },
+ "me1-37": {
+  "v": "keep",
+  "why": "Pre-evolution of Clawitzer"
+ },
+ "me1-38": {
+  "v": "keep",
+  "why": "210 for 3, self-reload ability attaches 2 Energy on retreat"
+ },
+ "me1-33": {
+  "v": "unsure",
+  "why": "Pre-evolution of Crawdaunt"
+ },
+ "sv6-47": {
+  "v": "unsure",
+  "why": "Pre-evolution of Crawdaunt"
+ },
+ "sv6-48": {
+  "v": "unsure",
+  "why": "Mill coin-flips + 180 for 3"
+ },
+ "sv6-58": {
+  "v": "keep",
+  "why": "Spit Shot: 120 snipe for 3 Colorless"
+ },
+ "mep-36": {
+  "v": "keep",
+  "why": "370HP Mega; 400 for 3 vs damaged"
+ },
+ "me2pt5-43": {
+  "v": "keep",
+  "why": "370HP Mega; 400 for 3 vs damaged"
+ },
+ "zsv10pt5-27": {
+  "v": "keep",
+  "why": "Drag Off: 1-energy gust attack"
+ },
+ "sv8-47": {
+  "v": "keep",
+  "why": "Call Sign: search any Pokemon for 1 energy"
+ },
+ "zsv10pt5-26": {
+  "v": "unsure",
+  "why": "Weak Stage 1, 4-energy attack; weak, but no card dominates it in every respect"
+ },
+ "zsv10pt5-25": {
+  "v": "unsure",
+  "why": "1-energy attack lock (Defending can't attack next turn)"
+ },
+ "sv10-52": {
+  "v": "unsure",
+  "why": "Cynthia's owner-name synergy; Milotic bench spread"
+ },
+ "sv10-53": {
+  "v": "unsure",
+  "why": "Cynthia's owner-name synergy; Milotic bench spread"
+ },
+ "me4-18": {
+  "v": "keep",
+  "why": "Pleasing Present: attach up to 3 Basic Energy from hand"
+ },
+ "rsv10pt5-23": {
+  "v": "keep",
+  "why": "Torrential Whirlpool: free switch + force opponent switch every turn"
+ },
+ "sv10-66": {
+  "v": "unsure",
+  "why": "260HP, up to 240 for 4 with recoil"
+ },
+ "mep-2": {
+  "v": "keep",
+  "why": "Bring Down: 1-energy KO of lowest-HP Pokemon; 110 for 1"
+ },
+ "me1-41": {
+  "v": "keep",
+  "why": "Bring Down: 1-energy KO of lowest-HP Pokemon; 110 for 1"
+ },
+ "rsv10pt5-25": {
+  "v": "unsure",
+  "why": "Swanna 120 for 3 Colorless; mediocre"
+ },
+ "rsv10pt5-26": {
+  "v": "unsure",
+  "why": "Swanna 120 for 3 Colorless; mediocre"
+ },
+ "sv8pt5-25": {
+  "v": "keep",
+  "why": "Permeating Chill: delayed 90 damage for 1 energy"
+ },
+ "sv8pt5-26": {
+  "v": "keep",
+  "why": "Euclase KO + bench snipe; Eevee ex line"
+ },
+ "sv8pt5-23": {
+  "v": "keep",
+  "why": "Severe Squall: 60 to each opponent ex for 2"
+ },
+ "me1-44": {
+  "v": "unsure",
+  "why": "Vanilla-ish Basic, no role; weak, but no card dominates it in every respect"
+ },
+ "me5-21": {
+  "v": "unsure",
+  "why": "80HP Finizen alternatives"
+ },
+ "sv5-48": {
+  "v": "unsure",
+  "why": "80HP Finizen alternatives"
+ },
+ "me5-22": {
+  "v": "unsure",
+  "why": "Knuckle Justice 280 vs last prize"
+ },
+ "sv7-35": {
+  "v": "unsure",
+  "why": "Pre-evolution of Lumineon"
+ },
+ "sv7-36": {
+  "v": "unsure",
+  "why": "Return: draw to 6 for 1 Colorless"
+ },
+ "dlr-27": {
+  "v": "unsure",
+  "why": "Alt Frillish for Jellicent"
+ },
+ "dlr-28": {
+  "v": "keep",
+  "why": "Deep Sea Draw: draw-a-card ability with bottom-deck filter"
+ },
+ "mep-60": {
+  "v": "unsure",
+  "why": "Vanilla Froakie; weak, but no card dominates it in every respect"
+ },
+ "mep-99": {
+  "v": "keep",
+  "why": "Reprint of a competitively played card (same effect)"
+ },
+ "sv7-41": {
+  "v": "unsure",
+  "why": "Coin-flip Greninja ex; weak, but no card dominates it in every respect"
+ },
+ "mep-81": {
+  "v": "keep",
+  "why": "Reprint of a competitively played card (same effect)"
+ },
+ "me2pt5-54": {
+  "v": "unsure",
+  "why": "130HP with bench ping"
+ },
+ "me5-14": {
+  "v": "unsure",
+  "why": "Hydro Jet snipe scaling"
+ },
+ "sv6-45": {
+  "v": "unsure",
+  "why": "Tool removal attack"
+ },
+ "sv6pt5-10": {
+  "v": "keep",
+  "why": "Kingdra line; Seadra searches 3 Pokemon"
+ },
+ "sv6pt5-11": {
+  "v": "keep",
+  "why": "Kingdra line; Seadra searches 3 Pokemon"
+ },
+ "sv8-55": {
+  "v": "unsure",
+  "why": "Future synergy Iron Bundle"
+ },
+ "sv6-62": {
+  "v": "unsure",
+  "why": "Future synergy Iron Bundle"
+ },
+ "sv6-46": {
+  "v": "unsure",
+  "why": "Inviting Kiss: bench a Basic + move energy"
+ },
+ "me4-19": {
+  "v": "unsure",
+  "why": "Keldeo utility attacks"
+ },
+ "sv5-44": {
+  "v": "unsure",
+  "why": "Keldeo utility attacks"
+ },
+ "rsv10pt5-30": {
+  "v": "keep",
+  "why": "Gale Thrust 120 for 2 on switch-in; switch synergy"
+ },
+ "dlr-26": {
+  "v": "unsure",
+  "why": "Legendary stadium bench spread"
+ },
+ "me55-19": {
+  "v": "unsure",
+  "why": "4-Colorless Hydro Pump; weak, but no card dominates it in every respect"
+ },
+ "me1-34": {
+  "v": "unsure",
+  "why": "Riptide scaling + recycle"
+ },
+ "zsv10pt5-28": {
+  "v": "unsure",
+  "why": "Kyurem ex spread scaling with prizes"
+ },
+ "me55-17": {
+  "v": "keep",
+  "why": "Ferry Across: search Supporter for 1"
+ },
+ "sv7-31": {
+  "v": "unsure",
+  "why": "Vanilla Lapras; weak, but no card dominates it in every respect"
+ },
+ "me3-22": {
+  "v": "unsure",
+  "why": "Hydro Turn scaling + switch"
+ },
+ "sv7-32": {
+  "v": "keep",
+  "why": "Larimar Rain: attach Energy from top 20 cards"
+ },
+ "sv9-37": {
+  "v": "keep",
+  "why": "Vibrant Dance: +40 HP to all your Pokemon"
+ },
+ "sv9-36": {
+  "v": "keep",
+  "why": "Ludicolo line pre-evolution"
+ },
+ "sv9-35": {
+  "v": "keep",
+  "why": "Ludicolo line pre-evolution"
+ },
+ "dlr-25": {
+  "v": "keep",
+  "why": "Make Waves: both shuffle hand, draw 4 (disruption)"
+ },
+ "me1-32": {
+  "v": "unsure",
+  "why": "Call for Family x2"
+ },
+ "sv8-40": {
+  "v": "unsure",
+  "why": "50 snipe"
+ },
+ "sv7-34": {
+  "v": "unsure",
+  "why": "Weaker Azumarill; played version has Tera synergy; weak, but no card dominates it in every respect"
+ },
+ "sv7-33": {
+  "v": "unsure",
+  "why": "Weaker Marill version; weak, but no card dominates it in every respect"
+ },
+ "sv10-50": {
+  "v": "keep",
+  "why": "Misty's owner-name synergy line (search, mill, protection)"
+ },
+ "sv10-49": {
+  "v": "keep",
+  "why": "Misty's owner-name synergy line (search, mill, protection)"
+ },
+ "sv10-48": {
+  "v": "keep",
+  "why": "Misty's owner-name synergy line (search, mill, protection)"
+ },
+ "sv10-45": {
+  "v": "keep",
+  "why": "Misty's owner-name synergy line (search, mill, protection)"
+ },
+ "sv10-47": {
+  "v": "keep",
+  "why": "Misty's owner-name synergy line (search, mill, protection)"
+ },
+ "sv10-46": {
+  "v": "keep",
+  "why": "Misty's owner-name synergy line (search, mill, protection)"
+ },
+ "mep-57": {
+  "v": "unsure",
+  "why": "Mudkip pre-evolution"
+ },
+ "me2pt5-50": {
+  "v": "keep",
+  "why": "N's Vanilluxe (played) pre-evolutions; N's synergy"
+ },
+ "me2pt5-49": {
+  "v": "keep",
+  "why": "N's Vanilluxe (played) pre-evolutions; N's synergy"
+ },
+ "rsv10pt5-22": {
+  "v": "keep",
+  "why": "Pre-evolution of Samurott"
+ },
+ "mep-51": {
+  "v": "unsure",
+  "why": "Alt Oshawott"
+ },
+ "rsv10pt5-21": {
+  "v": "keep",
+  "why": "Oshawott for Samurott line"
+ },
+ "me55-20": {
+  "v": "unsure",
+  "why": "Wormhole: 100 + switch + force switch"
+ },
+ "zsv10pt5-21": {
+  "v": "unsure",
+  "why": "Round synergy line (counts Round attackers)"
+ },
+ "zsv10pt5-17": {
+  "v": "unsure",
+  "why": "Vanilla Simipour line; weak, but no card dominates it in every respect"
+ },
+ "zsv10pt5-18": {
+  "v": "unsure",
+  "why": "Vanilla Simipour line; weak, but no card dominates it in every respect"
+ },
+ "sv6-55": {
+  "v": "keep",
+  "why": "Beckon: recover Supporter from discard"
+ },
+ "me2-25": {
+  "v": "unsure",
+  "why": "Wreck 240 with Stadium"
+ },
+ "mep-42": {
+  "v": "unsure",
+  "why": "Vanilla Piplup; weak, but no card dominates it in every respect"
+ },
+ "me2-28": {
+  "v": "unsure",
+  "why": "70 bench snipe"
+ },
+ "sv6-41": {
+  "v": "unsure",
+  "why": "Poliwrath 240 for 2 with shuffle-back"
+ },
+ "sv6-42": {
+  "v": "unsure",
+  "why": "Poliwrath 240 for 2 with shuffle-back"
+ },
+ "sv6-43": {
+  "v": "unsure",
+  "why": "Poliwrath 240 for 2 with shuffle-back"
+ },
+ "me5-19": {
+  "v": "keep",
+  "why": "Pre-evolution of Primarina (full heal on evolve)"
+ },
+ "mep-45": {
+  "v": "unsure",
+  "why": "Popplio alternative (2-energy confuse)"
+ },
+ "me5-18": {
+  "v": "keep",
+  "why": "Popplio for Primarina line (1-energy attack)"
+ },
+ "mep-8": {
+  "v": "keep",
+  "why": "Reprint of a competitively played card (same effect)"
+ },
+ "mep-7": {
+  "v": "keep",
+  "why": "Reprint of a competitively played card (same effect)"
+ },
+ "mep-63": {
+  "v": "keep",
+  "why": "Quaquaval line pre-evolution"
+ },
+ "sv8-50": {
+  "v": "unsure",
+  "why": "Alt Quaxly"
+ },
+ "sv8-51": {
+  "v": "keep",
+  "why": "Quaquaval line pre-evolution"
+ },
+ "sv8-52": {
+  "v": "keep",
+  "why": "Up-Tempo: draw to 5 ability each turn"
+ },
+ "sv9-42": {
+  "v": "unsure",
+  "why": "Regice bench spread"
+ },
+ "me2pt5-48": {
+  "v": "unsure",
+  "why": "Regi Charge recovery + paralysis"
+ },
+ "me5-17": {
+  "v": "unsure",
+  "why": "Antique fossil synergy attacker"
+ },
+ "me4-17": {
+  "v": "unsure",
+  "why": "Octillery line; mediocre"
+ },
+ "sv9-34": {
+  "v": "unsure",
+  "why": "Octillery line; mediocre"
+ },
+ "me4-16": {
+  "v": "unsure",
+  "why": "Octillery line; mediocre"
+ },
+ "sv9-33": {
+  "v": "unsure",
+  "why": "Octillery line; mediocre"
+ },
+ "sv6pt5-12": {
+  "v": "keep",
+  "why": "King's Order revives 3 Water Pokemon; scaling for 2"
+ },
+ "me3-19": {
+  "v": "keep",
+  "why": "Wash Out: unlimited Water Energy movement"
+ },
+ "me2-22": {
+  "v": "unsure",
+  "why": "Coin-flip Dewgong, Thick Fat only; weak, but no card dominates it in every respect"
+ },
+ "me3-18": {
+  "v": "keep",
+  "why": "Pre-evolution of Dewgong (Wash Out)"
+ },
+ "me2-21": {
+  "v": "unsure",
+  "why": "Alt Seel"
+ },
+ "sv8pt5-19": {
+  "v": "unsure",
+  "why": "Energy bounce attack"
+ },
+ "me55-16": {
+  "v": "unsure",
+  "why": "Alt Slowpoke"
+ },
+ "me2pt5-44": {
+  "v": "unsure",
+  "why": "Weavile paralysis attack"
+ },
+ "me2pt5-45": {
+  "v": "unsure",
+  "why": "Weavile paralysis attack"
+ },
+ "me2pt5-53": {
+  "v": "unsure",
+  "why": "Alluring Wings symmetric draw"
+ },
+ "me1-43": {
+  "v": "unsure",
+  "why": "20 spread + Sleep for 1"
+ },
+ "sv5-46": {
+  "v": "unsure",
+  "why": "100 + attack lock for 2"
+ },
+ "me2pt5-52": {
+  "v": "unsure",
+  "why": "Snom pre-evolution"
+ },
+ "me1-42": {
+  "v": "unsure",
+  "why": "Snom pre-evolution"
+ },
+ "sv5-45": {
+  "v": "unsure",
+  "why": "Snom pre-evolution"
+ },
+ "sv10-60": {
+  "v": "unsure",
+  "why": "Weak Stage 1; 4-energy attack, Grass condition off-type; weak, but no card dominates it in every respect"
+ },
+ "me1-36": {
+  "v": "keep",
+  "why": "350HP Mega; Hammer-lanche mill scaling"
+ },
+ "me1-35": {
+  "v": "keep",
+  "why": "Snover for Mega Abomasnow ex"
+ },
+ "sv10-59": {
+  "v": "unsure",
+  "why": "Alt Snover"
+ },
+ "me1-40": {
+  "v": "keep",
+  "why": "Pre-evolution of Inteleon (Bring Down)"
+ },
+ "mep-54": {
+  "v": "unsure",
+  "why": "Alt Sobble"
+ },
+ "me1-39": {
+  "v": "keep",
+  "why": "Sobble for Inteleon line"
+ },
+ "sv8-44": {
+  "v": "keep",
+  "why": "Pre-evolutions of played Walrein"
+ },
+ "sv8-43": {
+  "v": "keep",
+  "why": "Pre-evolutions of played Walrein"
+ },
+ "mep-39": {
+  "v": "unsure",
+  "why": "Squirtle pre-evolution"
+ },
+ "me2-26": {
+  "v": "unsure",
+  "why": "Suicune conditional/spread attacker"
+ },
+ "sv8pt5-24": {
+  "v": "unsure",
+  "why": "Suicune conditional/spread attacker"
+ },
+ "me2-24": {
+  "v": "unsure",
+  "why": "Water Piloswine alt"
+ },
+ "me2-23": {
+  "v": "unsure",
+  "why": "Vanilla Swinub; weak, but no card dominates it in every respect"
+ },
+ "zsv10pt5-23": {
+  "v": "unsure",
+  "why": "Mighty Shell: immune to Pokemon with Special Energy"
+ },
+ "sv7-38": {
+  "v": "keep",
+  "why": "Primal Knowledge: +30 damage vs Evolution Pokemon for whole team"
+ },
+ "me2pt5-42": {
+  "v": "unsure",
+  "why": "Croconaw with 100HP, for Mega Feraligatr line"
+ },
+ "mep-48": {
+  "v": "unsure",
+  "why": "80HP Totodile alts for Mega Feraligatr"
+ },
+ "me2pt5-41": {
+  "v": "unsure",
+  "why": "80HP Totodile alts for Mega Feraligatr"
+ },
+ "zsv10pt5-20": {
+  "v": "unsure",
+  "why": "Round synergy line (counts Round attackers)"
+ },
+ "zsv10pt5-19": {
+  "v": "unsure",
+  "why": "Round synergy line (counts Round attackers)"
+ },
+ "rsv10pt5-29": {
+  "v": "unsure",
+  "why": "Vanilluxe line paralysis"
+ },
+ "rsv10pt5-28": {
+  "v": "unsure",
+  "why": "Vanilluxe line paralysis"
+ },
+ "rsv10pt5-27": {
+  "v": "unsure",
+  "why": "Vanilluxe line paralysis"
+ },
+ "sv7-45": {
+  "v": "unsure",
+  "why": "Kofu synergy"
+ },
+ "sv9-43": {
+  "v": "unsure",
+  "why": "240 for 3 discarding hand"
+ },
+ "me3-25": {
+  "v": "unsure",
+  "why": "Coin-flip Basic, no role; weak, but no card dominates it in every respect"
+ },
+ "me5-15": {
+  "v": "unsure",
+  "why": "Wailmer pre-evolution"
+ },
+ "sv9-40": {
+  "v": "unsure",
+  "why": "Wailmer pre-evolution"
+ },
+ "sv9-41": {
+  "v": "unsure",
+  "why": "240HP Stage 1"
+ },
+ "me5-16": {
+  "v": "unsure",
+  "why": "380HP ex, 270 for 5"
+ },
+ "sv10-61": {
+  "v": "unsure",
+  "why": "Team heal 10 + tool scaling"
+ },
+ "sv10-67": {
+  "v": "keep",
+  "why": "Water Kagura: energy acceleration from deck"
+ },
+ "sv5-47": {
+  "v": "keep",
+  "why": "Lucky Find: search Item"
+ },
+ "me4-26": {
+  "v": "unsure",
+  "why": "Golisopod 150 for 3 Colorless"
+ },
+ "me4-25": {
+  "v": "unsure",
+  "why": "Golisopod 150 for 3 Colorless"
+ },
+ "sv9-39": {
+  "v": "unsure",
+  "why": "Vanilla Pelipper line; weak, but no card dominates it in every respect"
+ },
+ "sv9-38": {
+  "v": "unsure",
+  "why": "Vanilla Pelipper line; weak, but no card dominates it in every respect"
+ },
+ "me55-22": {
+  "v": "unsure",
+  "why": "Wishiwashi team counterattack"
+ },
+ "dlr-29": {
+  "v": "keep",
+  "why": "260HP with heal-50 ability, 220 attack"
+ },
+ "svp-156": {
+  "v": "unsure",
+  "why": "Self-mill Quagsire line"
+ },
+ "svp-155": {
+  "v": "unsure",
+  "why": "Self-mill Quagsire line"
+ },
+ "dlr-89": {
+  "v": "keep",
+  "why": "Search 3 Supporters/Stadiums"
+ },
+ "me4-74": {
+  "v": "unsure",
+  "why": "Conditional draw 3 tool"
+ },
+ "zsv10pt5-79": {
+  "v": "keep",
+  "why": "Reprint of a competitively played card (same effect)"
+ },
+ "sv8pt5-93": {
+  "v": "keep",
+  "why": "Draw 4 Supporter (aggressive hand dump)"
+ },
+ "sv8-162": {
+  "v": "unsure",
+  "why": "ACE SPEC search 3 on KO"
+ },
+ "sv5-140": {
+  "v": "keep",
+  "why": "+60 HP and status immunity for Ancient"
+ },
+ "me4-75": {
+  "v": "keep",
+  "why": "Mega Floette ex +150 HP"
+ },
+ "me2pt5-182": {
+  "v": "unsure",
+  "why": "N's combo: take 3 extra prizes"
+ },
+ "zsv10pt5-80": {
+  "v": "keep",
+  "why": "Fossil for Tirtouga/Carracosta; effect-immune wall"
+ },
+ "sv7-129": {
+  "v": "keep",
+  "why": "Fossil for Tirtouga/Carracosta; effect-immune wall"
+ },
+ "me3-68": {
+  "v": "keep",
+  "why": "Fossil with -30 damage wall"
+ },
+ "rsv10pt5-79": {
+  "v": "keep",
+  "why": "Fossil; bench damage immunity"
+ },
+ "me3-69": {
+  "v": "keep",
+  "why": "Fossil for Amaura/Aurorus"
+ },
+ "me5-73": {
+  "v": "keep",
+  "why": "Fossil with counterattack"
+ },
+ "sv10-161": {
+  "v": "unsure",
+  "why": "Heal 30 / 100 for Arven's"
+ },
+ "sv9-142": {
+  "v": "unsure",
+  "why": "Draw 2-4; 10-card hand synergy (Mega Golurk)"
+ },
+ "sv6-144": {
+  "v": "unsure",
+  "why": "Recurring draw 2 with Community Center"
+ },
+ "mep-28": {
+  "v": "unsure",
+  "why": "Heal 10 each, ends turn - self-harming Stadium; weak, but no card dominates it in every respect"
+ },
+ "sv8-166": {
+  "v": "keep",
+  "why": "Going-second energy bounce; enables Meowstic"
+ },
+ "sv8-167": {
+  "v": "unsure",
+  "why": "Heal 60 to each Lightning"
+ },
+ "sv8-168": {
+  "v": "unsure",
+  "why": "Type-resist berry tech"
+ },
+ "me3-70": {
+  "v": "keep",
+  "why": "Required Mega Zygarde ex attack tool"
+ },
+ "sv8-171": {
+  "v": "unsure",
+  "why": "Top-deck manipulation"
+ },
+ "sv7-134": {
+  "v": "keep",
+  "why": "ACE SPEC 12 damage counter retaliation"
+ },
+ "me2-88": {
+  "v": "unsure",
+  "why": "Confusion-persist Stadium"
+ },
+ "sv8-172": {
+  "v": "unsure",
+  "why": "Heal 60 Dragon"
+ },
+ "sv8-173": {
+  "v": "unsure",
+  "why": "Coin-flip shuffle draw 8/3"
+ },
+ "dlr-92": {
+  "v": "unsure",
+  "why": "Draw 2/4 late game"
+ },
+ "sv10-163": {
+  "v": "unsure",
+  "why": "Draw 2/4 late game"
+ },
+ "me4-77": {
+  "v": "unsure",
+  "why": "Draw per Pokemon in opponent hand; Espurr synergy"
+ },
+ "zsv10pt5-81": {
+  "v": "unsure",
+  "why": "25% chance energy accel; weak, but no card dominates it in every respect"
+ },
+ "rsv10pt5-82": {
+  "v": "keep",
+  "why": "Reprint of a competitively played card (same effect)"
+ },
+ "sv8pt5-109": {
+  "v": "unsure",
+  "why": "Plain draw 3 Supporter"
+ },
+ "sv5-149": {
+  "v": "keep",
+  "why": "Future Pokemon free retreat +20 damage"
+ },
+ "sv10-166": {
+  "v": "keep",
+  "why": "Steven's Pokemon -30 damage"
+ },
+ "dlr-93": {
+  "v": "unsure",
+  "why": "Global heal 50"
+ },
+ "me3-74": {
+  "v": "unsure",
+  "why": "Self-mill 2 enabler"
+ },
+ "sv10-243": {
+  "v": "keep",
+  "why": "Reprint of a competitively played card (same effect)"
+ },
+ "sv8-178": {
+  "v": "unsure",
+  "why": "Team -30 damage"
+ },
+ "me5-79": {
+  "v": "keep",
+  "why": "Draw per opponent Mega ex - strong vs Mega meta"
+ },
+ "dlr-96": {
+  "v": "unsure",
+  "why": "Legendary Stadium; Colorless prize reduction"
+ },
+ "dlr-98": {
+  "v": "unsure",
+  "why": "Legendary Stadium; heal doubling"
+ },
+ "dlr-100": {
+  "v": "keep",
+  "why": "Delta Gift energy acceleration tool"
+ },
+ "me5-80": {
+  "v": "keep",
+  "why": "Attach 4 Water Energy from deck"
+ },
+ "sv7-140": {
+  "v": "unsure",
+  "why": "Type-resist berry tech"
+ },
+ "mep-92": {
+  "v": "unsure",
+  "why": "Psyduck-only retreat reduction, near-zero effect; weak, but no card dominates it in every respect"
+ },
+ "svp-150": {
+  "v": "unsure",
+  "why": "Psyduck-only retreat reduction, near-zero effect; weak, but no card dominates it in every respect"
+ },
+ "sv8-184": {
+  "v": "unsure",
+  "why": "Type-resist berry tech"
+ },
+ "sv6-160": {
+  "v": "keep",
+  "why": "Swap Pokemon in hand for searched ones"
+ },
+ "svp-114": {
+  "v": "unsure",
+  "why": "Coin-flip draw"
+ },
+ "sv6-161": {
+  "v": "keep",
+  "why": "Look 5 discard any - deck filter / self-mill"
+ },
+ "sv6-225": {
+  "v": "keep",
+  "why": "Reprint of a competitively played card (same effect)"
+ },
+ "me4-81": {
+  "v": "unsure",
+  "why": "Poison trap"
+ },
+ "sv10-181": {
+  "v": "unsure",
+  "why": "Search Technical Machines"
+ },
+ "dlr-101": {
+  "v": "unsure",
+  "why": "Scaling heal (counts Tasty Rice Ball in discard)"
+ },
+ "dlr-102": {
+  "v": "unsure",
+  "why": "Recurring draw 2 with Legendary Stadium"
+ },
+ "me2pt5-205": {
+  "v": "keep",
+  "why": "Team Rocket's Pokemon search"
+ },
+ "me2pt5-206": {
+  "v": "unsure",
+  "why": "TR sleep retaliation"
+ },
+ "sv8-188": {
+  "v": "unsure",
+  "why": "Tera full heal TM"
+ },
+ "sv8pt5-131": {
+  "v": "unsure",
+  "why": "ACE SPEC search 5 Tools"
+ },
+ "me5-82": {
+  "v": "keep",
+  "why": "Anti-Mega 12-counter bomb (non-ACE)"
+ },
+ "sv8pt5-143": {
+  "v": "unsure",
+  "why": "Gamble draw 4"
+ },
+ "me2pt5-213": {
+  "v": "keep",
+  "why": "Reprint of a competitively played card (same effect)"
+ },
+ "me2pt5-214": {
+  "v": "unsure",
+  "why": "Plain draw 3 Supporter"
+ },
+ "me2pt5-215": {
+  "v": "keep",
+  "why": "Top-6 energy attach Supporter"
+ }
+}

@@ -1,0 +1,224 @@
+{
+ "placing": 31,
+ "archetype": "Kangaskhan Bouffalant",
+ "list_id": "27626",
+ "cards": [
+  {
+   "count": 2,
+   "name": "Bouffalant",
+   "set": "SCR",
+   "number": "119",
+   "pool_index": 173
+  },
+  {
+   "count": 1,
+   "name": "Bouffalant",
+   "set": "SSP",
+   "number": "151",
+   "pool_index": 172
+  },
+  {
+   "count": 2,
+   "name": "Joltik",
+   "set": "SCR",
+   "number": "50",
+   "pool_index": 829
+  },
+  {
+   "count": 1,
+   "name": "Galvantula",
+   "set": "SFA",
+   "number": "2",
+   "pool_index": 611
+  },
+  {
+   "count": 2,
+   "name": "Latias ex",
+   "set": "SSP",
+   "number": "76",
+   "pool_index": 912
+  },
+  {
+   "count": 2,
+   "name": "Mega Kangaskhan ex",
+   "set": "MEG",
+   "number": "104",
+   "pool_index": 1083
+  },
+  {
+   "count": 1,
+   "name": "Team Rocket's Articuno",
+   "set": "DRI",
+   "number": "51",
+   "pool_index": 1730
+  },
+  {
+   "count": 1,
+   "name": "Munkidori",
+   "set": "TWM",
+   "number": "95",
+   "pool_index": 1198
+  },
+  {
+   "count": 1,
+   "name": "Team Rocket's Kangaskhan ex",
+   "set": "ASC",
+   "number": "162",
+   "pool_index": 1748
+  },
+  {
+   "count": 1,
+   "name": "Pikachu ex",
+   "set": "SSP",
+   "number": "57",
+   "pool_index": 1365
+  },
+  {
+   "count": 1,
+   "name": "Bloodmoon Ursaluna ex",
+   "set": "TWM",
+   "number": "141",
+   "pool_index": 165
+  },
+  {
+   "count": 1,
+   "name": "Psyduck",
+   "set": "ASC",
+   "number": "39",
+   "pool_index": 1400
+  },
+  {
+   "count": 4,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 4,
+   "name": "Team Rocket's Petrel",
+   "set": "DRI",
+   "number": "176",
+   "pool_index": 2244
+  },
+  {
+   "count": 2,
+   "name": "Crispin",
+   "set": "SCR",
+   "number": "133",
+   "pool_index": 2065
+  },
+  {
+   "count": 2,
+   "name": "Ciphermaniac's Codebreaking",
+   "set": "TEF",
+   "number": "145",
+   "pool_index": 2056
+  },
+  {
+   "count": 4,
+   "name": "Jumbo Ice Cream",
+   "set": "PFL",
+   "number": "91",
+   "pool_index": 2140
+  },
+  {
+   "count": 3,
+   "name": "Pokégear 3.0",
+   "set": "SVI",
+   "number": "186",
+   "pool_index": 2192
+  },
+  {
+   "count": 2,
+   "name": "Super Potion",
+   "set": "JTG",
+   "number": "158",
+   "pool_index": 2227
+  },
+  {
+   "count": 2,
+   "name": "Team Rocket's Transceiver",
+   "set": "DRI",
+   "number": "178",
+   "pool_index": 2246
+  },
+  {
+   "count": 1,
+   "name": "Precious Trolley",
+   "set": "SSP",
+   "number": "185",
+   "pool_index": 2199
+  },
+  {
+   "count": 1,
+   "name": "Night Stretcher",
+   "set": "ASC",
+   "number": "196",
+   "pool_index": 2177
+  },
+  {
+   "count": 1,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 1,
+   "name": "Light Ball",
+   "set": "ASC",
+   "number": "191",
+   "pool_index": 2150
+  },
+  {
+   "count": 2,
+   "name": "Team Rocket's Factory",
+   "set": "DRI",
+   "number": "173",
+   "pool_index": 2240
+  },
+  {
+   "count": 1,
+   "name": "Gravity Mountain",
+   "set": "SSP",
+   "number": "177",
+   "pool_index": 2112
+  },
+  {
+   "count": 4,
+   "name": "Lightning Energy",
+   "set": "MEE",
+   "number": "12",
+   "pool_index": 25
+  },
+  {
+   "count": 4,
+   "name": "Grass Energy",
+   "set": "MEE",
+   "number": "9",
+   "pool_index": 19
+  },
+  {
+   "count": 2,
+   "name": "Metal Energy",
+   "set": "MEE",
+   "number": "16",
+   "pool_index": 28
+  },
+  {
+   "count": 2,
+   "name": "Darkness Energy",
+   "set": "MEE",
+   "number": "15",
+   "pool_index": 14
+  },
+  {
+   "count": 2,
+   "name": "Mist Energy",
+   "set": "TEF",
+   "number": "161",
+   "pool_index": 29
+  }
+ ]
+}

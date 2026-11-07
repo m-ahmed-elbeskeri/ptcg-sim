@@ -1,0 +1,523 @@
+# Card effect language
+
+Cards are JSON. Effects are lists of `{"op": ...}` objects, run in order by the
+engine (`src/engine.rs`). The types are defined in `src/cards.rs` (`Effect`, `CardFilter`, `Cond`).
+
+**Workflow for real cards:**
+1. Write the effect into one of these files:
+   - `data/effects/trainers.json` (by card name);
+   - `data/effects/energy.json` (by name);
+   - `data/effects/pokemon.json` (by printing id or name: `{"attacks": {"Attack Name": {"effects": [...]}}, "ability": {"effects": [...]}}`).
+2. Run:
+
+   ```bash
+   python -I tools/build_pool.py
+   ```
+3. Run:
+
+   ```bash
+   cargo test --release
+   ```
+
+Stats (HP, type, weakness, resistance, retreat, costs, base damage, stage, ex/Mega/Tera/ACE SPEC) are imported automatically. Only the text needs writing. Add `"approx": "what differs"` when the encoding is not exact.
+
+## Card filter (`filter`)
+
+All given fields must match:
+
+| Field | Values |
+|---|---|
+| `kind` | `Pokemon`, `Trainer`, `Item`, `Supporter`, `Tool`, `Stadium`, `Energy`, `BasicEnergy`, `SpecialEnergy`, `PokemonOrBasicEnergy`, `PokemonOrSupporter`, `ItemOrTool` |
+| `stage` | `0`, `1`, `2` |
+| `evolution` | true/false |
+| `max_hp` | number |
+| `rule_box`, `ex`, `tera`, `mega` | true/false |
+| `type`, `not_type` | `Grass` … `Colorless` (a Pokémon's type, or the type a basic energy provides) |
+| `owner` | `"Team Rocket"`, `"N"`, `"Lillie"`, `"Hop"`… (the name prefix before `'s`) |
+| `name`, `not_name` | exact card name is / is not this (`"Duskull"`, `"Pecharunt ex"`) |
+| `name_has` | the card name contains this text (`"Team Rocket"`, `"Colress"`) |
+| `ability`, `not_ability` | the Pokémon's Ability name is / is not this (`"Hide 'n' Sneak"`) |
+| `has_ability` | the Pokémon has (true) / has no (false) Ability |
+| `types` | the type is one of these: `["Psychic","Metal"]` |
+| `future`, `ancient` | true/false (tags) |
+| `ability_kos_self` | the Pokémon's Ability Knocks Out its own Pokémon (Damp) |
+| `evolves_from` | an Evolution Pokémon that evolves from this name |
+
+## Conditions (`cond`, used by `Require`, `RequireNot`, `SkipUnless`, `SkipIf`, `FailUnless`, `CantAttackUnless`)
+
+`{"c": X, ...}`, where X is one of:
+- `MyPrizesEq{n}`, `MyPrizesLe{n}`
+- `OppPrizesEq{n}`, `OppPrizesLe{n}`
+- `MorePrizesThanOpp`
+- `KoLastTurn`
+- `LastCardInHand`
+- `TargetIsType{etype}`
+- `HaveTera`
+- `OppBenchGe{n}`
+- `ActiveEnergyGe{n}`
+- `MyDeckGe{n}`: my deck has at least n cards
+- `ActiveMatch{filter}`: my Active Pokémon matches
+- `BenchHas{n,filter}`: at least n of my Benched Pokémon match
+- `AllInPlay{filter}`: every Pokémon I have in play matches
+- `MyFirstTurn`: it is my first turn of the game (turn 1 going first, turn 2 going second)
+- `WentFirst`
+- `OppActiveCountersEq{n}`: the opponent's Active has exactly n damage counters
+- `OppDiscardHas{n,filter}`
+- `PlayedSupporter{filter}`: I played a Supporter matching `filter` from my hand this turn
+- `SelfMovedUp`: this Pokémon moved from my Bench to the Active Spot this turn (retreat, switch, promotion)
+- `SelfHealed`: this Pokémon was healed (by at least 10) this turn
+- `SharedTypeInPlay`: a Pokémon of mine in play has the same type as one of the opponent's
+- `AllyAttackedLastTurn{filter}`: another Pokémon of mine matching `filter` used an attack during my last turn
+- `UsedAttackLastTurn{name}`: this Pokémon used the attack `name` during my last turn
+- `SelfHasCard{filter}`: an energy or tool attached to this Pokémon matches
+- `SelfHasStatus`: this Pokémon is Active and has a Special Condition
+- `StadiumIs{filter}`
+- `XGe{n}`: the X register is at least n. X = the number of cards picked by the last card / energy
+  decision of this card, ability or attack (e.g. how many were discarded or attached).
+- `SelHasActive`: the Sel register (the Pokémon picked so far by this card / ability / attack) contains my Active.
+
+- `{"op":"Require","cond":…}`: the card / ability / attack can only be used if true.
+- `{"op":"RequireNot","cond":…}`: … only if false.
+- `{"op":"SkipUnless","cond":…,"n":k}`: if false, skip the next k effects.
+- `{"op":"SkipIf","cond":…,"n":k}`: if true, skip the next k effects.
+
+Conditions are read in order, when reached. Inside attacks, see "Attack order" below.
+
+## Effects
+
+**Drawing and hands**
+- `Draw{n}`
+- `DrawUntil{n}`
+- `DiscardHandDraw{n}`
+- `ShuffleHandDraw{n}`
+- `OppShuffleHandDraw{n}`
+- `BothShuffleDraw{me,opp}`
+- `OppHandBottomDraw{n}`
+- `OppDiscardTo{n}`: the opponent picks the cards they discard until they have n
+
+**Search (a real decision for the player, also inside attacks)**
+- `Search{n, filter, from, look, dest}`: pick up to n cards one at a time (the player may stop):
+  - `from`: `Deck` (default), `Discard`, `Top`/`Bottom` (+ `look` = how many cards), `Hand`, `OppHand`
+    (the opponent's revealed hand);
+  - `dest`: `Hand` (default), `Bench`, `Deck` (shuffle in), `Discard`, `Top` (on top after the shuffle,
+    first pick on top), `Bottom` (on the bottom, in pick order), `AttachChosen` (attach each pick to one of
+    my Pokémon picked right after it), `AttachSel` (attach to the first Pokémon in Sel).
+  - Destinations belong to the owner of the zone searched.
+- Several `Search` effects in a row are fine (Dawn, Secret Box).
+
+**Targeted (the Trainer's target is a decision; at most one targeted effect per card)**
+
+| Effect | Target |
+|---|---|
+| `Gust` | opponent's Bench |
+| `CoinGust` | opponent's Bench |
+| `GustAndSwitch` | opponent's Bench; then the player picks the own Benched Pokémon to switch in |
+| `Switch` | own Bench |
+| `Heal{amount}` | own damaged Pokémon |
+| `OppEnergyDiscard{coin?,special_only?}` | opponent's Pokémon with energy; then the player picks the energy card |
+| `MoveBasicEnergy` | own recipient; then the player picks the source Pokémon and the basic energy card |
+| `RareCandy` | own Basic with a matching Stage 2 in hand; then the player picks the Stage 2 card |
+
+**Energy acceleration** (the player picks each energy card, then its recipient; "up to n")
+- `AccelFromDeck{etype,n}`
+- `AccelFromDiscard{etype,n,bench_only?,recipient?}` (`recipient`: the receiving Pokémon's type)
+
+`etype: Colorless` means any basic energy.
+
+**This turn**
+- `TurnBonus{amount, vs_ex?, etype?, no_rule_box?}`: attacks do +amount to the opponent's Active.
+
+**Tools (passive, attach to a Pokémon)**
+- `ToolHp{amount}`
+- `ToolDamage{amount,vs_ex?,no_rule_box?}`
+- `ToolRetreat{n}`
+- `on_damaged` triggers (below)
+
+**Stadiums (passive while in play)**
+- `StadiumHp{amount, filter}`
+- `NoTools`
+- `NoAbilities{filter}`
+- `BenchPenalty{amount, filter}`
+
+**Energy fields**
+- `provides: [types]`
+- `provides_any: n` (units of any type)
+- `any_if_basic: true` (Prism)
+- `on_attach: [effects]` (target = the Pokémon it was attached to: `PromoteTarget`, `Search`, `Draw`…)
+- `optional: true`: the on_attach effects are "you may" (the player answers Yes/No first)
+- `on_damaged: [effects]` (`DamageAttacker{amount}`, `Draw{n}`, …; Round 3 below)
+
+**Attacks**
+- Damage modifiers:
+  - `CoinDamage{flips,per}`
+  - `CoinOrFail`
+  - `PerEnergy{per}`
+  - `PerOppEnergy{per}`
+  - `PerBench{per}`
+  - `BonusIfDamaged{amount}`
+- Side effects (energy / target picks are the attacker's decisions):
+  - `Status{status}`
+  - `CoinStatus{status}`
+  - `SelfDamage{amount}`
+  - `Snipe{amount}`
+  - `SpreadBench{amount}`
+  - `HealSelf{amount}`
+  - `DiscardSelfEnergy{n}`
+  - `DiscardOppEnergy{n}`
+  - `CantAttackNext`
+- Attacks may also use draw and accel effects.
+
+**Card fields**
+- `discard: n` (cost to play; the player picks the n cards before the card resolves)
+- `first_turn: true` (Supporter usable on turn 1) or `"if_first"` ("If you go first, you may use this card
+  during your first turn"; in practice the same, since turn 1 is always the first player's)
+- `tags` (`ex`, `mega`, `tera`, `ace_spec`, `rule_box`, `ancient`, `future`)
+- `prizes` (override)
+
+## Pokémon (`data/effects/pokemon/*.json`)
+
+```json
+{
+  "sv6-130": {
+    "attacks": {"Phantom Dive": {"effects": [{"op": "DistributeCounters", "n": 6, "where": "Bench"}]}},
+    "ability": {"trigger": "Activated", "effects": [ ... ], "approx": "optional: what differs"}
+  }
+}
+```
+
+- The key is the card's id (`data/real_cards.json` `id`).
+- Attack names must match exactly. Base damage is imported from the printed number. Override it with `"damage": N`. For "N×" attacks, set `"damage": 0` and add a Per… effect.
+- Ability `trigger` is one of:
+  - `Activated` (once per turn, the default);
+  - `OnBench` (played from hand onto the Bench);
+  - `OnEvolve` (played from hand to evolve);
+  - `Passive`.
+- Ability fields:
+  - `"limit": "name"`: "You can't use more than 1 <this name> Ability each turn" (across all your Pokémon);
+  - `"limit_group": "Last-Ditch"`: "… more than 1 Ability that has Last-Ditch in its name" (every ability
+    whose name contains the text shares the limit); OnBench / OnEvolve triggers count when they resolve;
+  - `"limit": "unlimited"`: "as often as you like during your turn";
+  - `"optional"`: OnBench / OnEvolve abilities are "you may" by default (the player answers Yes/No);
+    set `false` for a mandatory one.
+- Inside an ability, `Require` conditions decide whether it can be used, and the ability's own Pokémon is the "target" (`SelfActive`, `SelfHasEnergy`, `KnockOutSelf`, `ShuffleSelfIntoDeck`, `AttachFromHand`).
+- "You may" inside an effect list: `{"op":"Optional","n":k}` (below). Using an Activated ability is already the player's choice.
+
+## Pokémon effects (in addition to the lists above)
+
+**Damage counters** (no Weakness/Resistance; `where`: `Any`, `Active`, `Bench`)
+- `PlaceCounters{n,where}`: on 1 of the opponent's Pokémon (player's pick).
+- `DistributeCounters{n,where}`: "in any way you like": the player repeatedly picks a Pokémon and how many of
+  the remaining counters go there.
+- `MoveCounters{n}`: the player picks one of my damaged Pokémon, an opponent's Pokémon, and how many
+  (0..n, "up to") counters move.
+- `CountersPerHand{per}`: per × cards in my hand, onto the opponent's Active.
+
+**Attack damage to a chosen target**
+- `DamageAny{amount, where?, filter?}`: "N damage to 1 of your opponent's Pokémon" (player's pick). Weakness/Resistance apply to the Active only; Tera and shielded Benches can't be picked. Use with base damage 0.
+
+**More damage modifiers**
+- `BonusIfOppEx{amount}`
+- `PerBenchBoth{per}`
+- `PerEnergyBoth{per}`
+- `CoinUntilTails{per}`
+- `PerOppEx{per}`
+- `PerOppPrizesTaken{per}`
+- `PerMyBasic{per}`
+
+**"During your opponent's next turn"**
+- `OppItemLock`
+- `OppNoRetreat` (the Defending Pokémon)
+- `Protect` ("prevent all damage from and effects of attacks done to this Pokémon"; = `Shield{damage, effects}`)
+- `CoinProtect` (the same on heads)
+
+**Moving Pokémon and cards**
+- `SwitchSelf` (attack; the player picks the Benched Pokémon)
+- `SwitchOwn{filter}`: switch my Active with 1 of my Benched Pokémon matching `filter` (player's pick; abilities)
+- `SelfToHand` (attack)
+- `ShuffleSelfIntoDeck` (ability)
+- `KnockOutSelf` (ability)
+- `OppSwitchOut` (the opponent picks the new Active)
+- `BenchFromDiscard{n,filter}`
+- `SelfEnergyToHand{n}` (the player picks which attached cards)
+- `AttachFromHand{etype}` (the player picks the energy card)
+- `DiscardStadium`
+
+**Passive abilities** (`"trigger": "Passive"`)
+- `PassiveNoRetreatBasic`
+- `PassiveBenchShield{damage?, effects?, filter?}`: my Benched Pokémon matching `filter` take no damage (default) /
+  effects from the opponent's attacks (Shaymin = `{"filter":{"rule_box":false}}`, Rabsca = `{"effects":true}`)
+- `PassiveCheckupCounters{n}`
+
+**Ability conditions**
+- `SelfActive`
+- `SelfHasEnergy{etype}`
+- plus all the conditions listed above (e.g. `KoLastTurn`)
+
+## Round 2 additions
+
+**Conditions now work inside attacks too**
+
+`SkipUnless` is evaluated before the attack resolves, and `Require` makes the attack unusable. Use them with:
+- `BonusDamage{amount}`, e.g. `[{"op":"SkipUnless","cond":{"c":"OppActiveEx"},"n":1},{"op":"BonusDamage","amount":90}]`.
+- New conditions:
+  - `SelfDamaged`, `SelfEnergyGe{n}`, `SelfHasSpecialEnergy`
+  - `StadiumInPlay`
+  - `OppActiveEx`, `OppActiveTera`, `OppActiveStage{n}`, `OppActiveEvolution`, `OppActiveType{etype}`, `OppActiveHasAbility`, `OppActiveDamaged`
+  - `OppPrizesGe{n}`
+  - `HandHas{n,filter}`, `DiscardHas{n,filter}`, `InPlayHas{n,filter}`
+- Conditions read the attacker (attack) or the ability's Pokémon (ability) as "self".
+
+**Scalers**
+- `PerSelfCounter{per}`
+- `PerOppCounter{per}`
+- `PerOppBench{per}`
+- `PerOppHand{per}`
+- `PerTypeEnergyAll{per,etype}`
+- `PerOppEnergyAll{per}`
+- `PerDiscard{per,filter}`
+
+**Next-turn defence**
+- `ReduceDamageNext{amount}` (this Pokémon takes less)
+- `WeakenDefender{amount}` (the Defending Pokémon's attacks do less, before W/R)
+
+**Passives** (`trigger: Passive`)
+- `PassiveReduce{amount}`
+- `PassiveImmune{filter}` (on attacker, e.g. `{"ex":true}`, `{"has_ability":true}`)
+- `PassiveBoost{amount,filter,self_only?,vs?}` (my attackers matching filter; `self_only`: only this Pokémon's
+  attacks; `vs`: only against a Defending Pokémon matching, e.g. `{"has_ability":true}`)
+- `PassiveWeakness{filter,etype}`: the Weakness of each of the opponent's Pokémon matching `filter` is now `etype`
+  (copies don't stack)
+- `CantAttackUnless{cond}`: this Pokémon can't attack unless `cond` holds
+
+**Costs and misc**
+- `DiscardFromHand{n,filter}`: an ability's discard cost (the player picks). Pair it with `Require` `HandHas`.
+- `SelfStatus{status}`
+- `MillOpp{n}`
+- `HealAll{amount,where?}` (`where`: `Any` default, `Bench`, `Active`)
+- `OwnActiveStatus{status}`: my Active Pokémon gets a Special Condition (trainers, abilities)
+
+**Search inside attacks is a real choice**
+
+Attacks pause for decisions (searches, targets, energy picks, "you may") and resume afterwards.
+
+**Ability targeting**
+
+In abilities, `Gust` / `CoinGust` / `GustAndSwitch` let the player pick the opponent's Benched Pokémon, and
+`OppEnergyDiscard` lets the player pick the opponent's Pokémon and then the energy card.
+
+## Round 1 additions (FEATURES.md F02–F17, F28)
+
+**Every choice is the player's.** The engine never decides for a player: whenever the text says choose, "you
+may", "up to", "1 of your…", "in any way you like", or a cost could be paid in several ways, the player gets a
+decision (sequential single picks: `Pick` a card, `PickSlot` a Pokémon, `PickOpt` Yes/No / an amount,
+`StopPick`). A decision with exactly one legal answer is applied automatically. Retreat costs, Trainer `discard`
+costs, mulligan bonus draws, OnBench / OnEvolve "you may" and `OppDiscardTo` (the opponent decides) are all
+decisions. Randomness (coins, shuffles, face-down Prizes) stays random.
+
+**"You may"**
+- `{"op":"Optional","n":k}`: the player answers Yes/No; No skips the next k effects. If the next effect can't be
+  done (e.g. `DiscardSelfEnergy` with too few energy attached), it is declined automatically.
+  Example (Metallic Hammer-style): `[{"op":"Optional","n":2},{"op":"DiscardSelfEnergy","n":3},{"op":"BonusDamage","amount":150}]`.
+
+**Attack order**
+- Pass 0 (before damage), in order: `SkipUnless` / `SkipIf`, `Flip`, `Optional`, `FailUnless`, the flags and every
+  damage modifier (`BonusDamage`, `Per…`, `Coin…`). So `Flip` then `SkipUnless Heads` works.
+- Then the damage to the opponent's Active (unless the attack failed).
+- Pass 1, in order: every other effect (status, snipes, searches, energy moves, …).
+- A `SkipUnless` / `SkipIf` on `XGe` / `SelHasActive` that guards a pass-1 effect is read in pass 1, after the
+  effects before it.
+
+**Attack effects**
+- `FailUnless{cond}`: if false, the attack does nothing (it stays usable; unlike `Require`)
+- `IgnoreResistance` (flag)
+- `KnockOut{where}`: `OppActive` (default) or `BothActive` are Knocked Out (not damage)
+- `PerEnergy{per,etype?}`: with `etype`, counts only that type's units on this Pokémon
+- `PerInPlay{per,filter,side}` (`side`: `Me` default | `Opp`)
+- `PerOppDiscard{per,filter}`
+- `PerBenchCounters{per,filter}`: per damage counter on my Benched Pokémon matching `filter`
+- `SpreadBench{amount,both?}`: `both` also damages my own Bench
+- `CountersEach{n,both?,filter?}`: n counters on each opponent's (and with `both`, my) Pokémon matching `filter`
+- `NoWeaknessNext`: during the opponent's next turn this Pokémon has no Weakness
+
+## FEATURES.md Round 2 additions (F05–F16)
+
+**New filter field / conditions**
+- filter `ace_spec: true/false`
+- `KoLastTurn{by_attack?}`, `KoLastTurnMatch{filter, by_attack?}`: `by_attack` = "Knocked Out by damage from an
+  attack from your opponent's Pokémon" (not counters, not Pokémon Checkup)
+- `BenchSpace`: my Bench has room
+
+**Registers.** X = the count produced by the last counting effect of the resolving card / ability / attack (cards
+picked by `Search`, `DiscardFromHand`, `Attach`, `DiscardEnergy`, `MoveEnergy`, `DiscardTools`; heads of `CoinCount`;
+1 if `DiscardStadium` discarded one; cards moved by `HandToBottom`). Sel = the Pokémon picked (attach recipients, …).
+
+**Search v2** — extra `Search` fields:
+
+| Field | Meaning |
+|---|---|
+| `alt: filter` | a card also qualifies if it matches `alt` ("Grass Pokémon and Stadium cards in any combination") |
+| `n_main`, `n_alt` | caps per pool (default `n`); `n` is the total |
+| `exclusive: true` | after the first pick only the same pool qualifies (Brock's: "2 Basic or 1 Evolution") |
+| `distinct_types: true` | no two picks of this search share a type (energy: the type it provides; Pokémon: its type) |
+| `distinct_from_prev: true` | the type differs from every card searched earlier by this card / ability / attack (Crispin) |
+| `min: k` | must pick at least k if possible |
+| `rest: Shuffle \| Bottom \| Discard` | `from: Top`: the looked-at cards not taken are shuffled back (default), put on the bottom, or discarded |
+| `dest: Attach` + `to: {filter, where}` | attach each pick to one of my Pokémon allowed by `to` (picked after each card) |
+| `reveal` | the picks are shown to the opponent (default: when `filter` / `alt` restrict the search; cards from the discard always) |
+
+`from: Hand, dest: Top` puts a hand card on top of the deck. `from: OppHand` (the opponent reveals their hand) with
+`dest: Discard` (Eri, Claw of Darkness) or `dest: Bottom` (the opponent's deck: N's Purrloin).
+The owner remembers cards put on top / at the bottom of their deck (`known_top`, `known_bottom`; `determinize` keeps them).
+
+**Attach** (energy acceleration with player-chosen recipients)
+- `{"op":"Attach","from":"Deck|Discard|Hand","n":2,"filter":{…},"to":{"filter":{…},"where":"Any|Bench|Active|Self"},"one_target":false,"distinct_targets":false,"per_x":0}`
+  - each card is picked, then its recipient (`to` rules); `where: Self` = the effect's own Pokémon, no choice
+  - `one_target`: the recipient is picked first, then up to n cards for it
+  - `distinct_targets`: each Pokémon at most once (Janine's)
+  - `per_x: k`: n = k × X (Kaleidowaltz after `CoinCount`)
+  - afterwards X = cards attached, Sel = the recipients
+- `Heal{amount, target: "Sel"}`, `PlaceOwnCounters{n, target: "Sel"}`: on the first Pokémon in Sel (e.g. "heal 30 from
+  that Pokémon"); `SkipUnless SelHasActive` + `OwnActiveStatus` for "if you attached to your Active…"
+- `CoinCount{flips}`: X = number of heads
+
+**Hand choices**
+- `DiscardFromHand{n, filter, min?, upto?, min_to_draw?}`: the player picks; `upto` = "up to n" (min 0 unless `min`);
+  `min_to_draw: k` forces enough discards that the hand ends below k (Naveen); X = cards discarded
+- `DiscardTo{n}` (me, my choice), `OppDiscardTo{n}` (the opponent's choice), `OppDiscardFromHand{n}` (the opponent picks
+  n). Hand Trimmer = `[OppDiscardTo 5, DiscardTo 5]`.
+- `DrawX{per}`: draw per × X; `DrawUntilInPlay{filter}`: draw until the hand has as many cards as I have matching Pokémon in play
+- `HandToBottom{both?}`: shuffle the hand and put it under the deck (X = cards moved);
+  `CoinDraw{heads, tails, both?, if_any?}`: each player flips and draws (Lucian: `if_any` = only if X > 0)
+- `ReplacePrizes`: Prizes shuffled under the deck, the top cards become the new Prizes
+
+**Energy discard / move** (each unit: the player picks the holder, then the card; for a move, then the recipient)
+- `{"op":"DiscardEnergy","who":"Self|OwnAny|OwnBench|OwnActive|Sel|OppAny|OppActive|OppBench","n":3,"filter":{…},"min":0,"upto":false,"all":false,"dest":"Discard|Deck|Hand"}`
+  (`Self` = the effect's own Pokémon, also written `Target` for a Trainer's target; `all` = every matching card, no choice)
+- `{"op":"MoveEnergy","from":…,"to":"Self|OwnBench|OwnActive|OwnAny|OwnOther|OppOther","n":1,"filter":{…},"upto":false}`
+  (`OwnOther` as `from` = my Pokémon other than this one, as `to` = other than the source; `OppOther` = another of the
+  opponent's Pokémon)
+- X = cards discarded / moved (cards, not energy units). `dest: Deck` shuffles.
+- `PerX{per}`: attack damage + per × X. An X-producing effect followed later by a `PerX` resolves before the damage.
+- `SwitchSelfIn` (ability): this Pokémon switches with my Active; later effects follow it
+
+**Locks**
+- attack: `LockThisAttackNext` ("during your next turn this Pokémon can't use <this attack>"),
+  `LockDefenderAttack` (Torment: the attacker picks 1 of the Defending Pokémon's attacks), `OppEvolveLock`,
+  `OppStadiumLock`; `DiscardStadium{opp_only?}` sets X = 1 if it discarded one
+- passives: `PassiveOppCantPlay{filter, active_only?}` (Oceanic Curse `{"kind":"ItemOrTool"}`, ACE Nullifier `{"ace_spec":true}` with
+  `Require SelfHasCard{filter:{kind:Tool}}`), `PassiveAbilityLock{side: Opp|Both, where: Active|All, filter, self_active?}`
+  (Flutter Mane, Iron Thorns ex, Damp), `PassiveNoCounterMove` (damage counters can't be moved)
+- Effects of attacks on a Pokémon (can't attack / retreat, protection, reductions, attack locks, no Weakness) end when
+  it moves to the Bench or evolves.
+
+**Prizes**
+- `TurnPrizeBonus{n, attacker: filter}` (Briar): this turn, n more Prizes when the opponent's Active is KO'd by damage
+  from an attack of a matching Pokémon of mine
+- `ExtraPrizeIfKo{n}` (attack): n more Prizes per opponent's Pokémon KO'd by damage from this attack
+- Tool / Energy field `"prize_reduce": {"n":1, "holder": {filter}?, "once_per_game": bool?}`: the opponent takes n fewer
+  Prizes when the holder is KO'd by damage from an attack (Lillie's Pearl, Legacy Energy)
+
+**Special Conditions**
+- Stadium `NoStatus{filter, has_energy?}` (Festival Grounds), Energy field `"status_immune": {holder filter}` (Bubbly Water),
+  passive `PassiveStatusImmune{statuses: ["Asleep"]}` (empty = all): can't be affected, and recovers at once
+- `CureStatus` (the Trainer's target, if Active), `CureOne` (my Active: the player picks which condition),
+  `SelfCure` (attack), `OppStatus{status}` (the opponent's Active, Trainers)
+
+**Trainers**
+- `"modes": [[effects…], [effects…]]` ("Choose 1:"): each mode is its own action (`Trainer(h, target | mode << 5)`)
+- `GustChoose` (gust with a picked target, also inside Trainers after another target)
+- target fields: `"target_where": "Active"`, `"target_min_energy": 3`, `"opp_target_filter": {…}`; a Trainer that cures
+  may target a Pokémon with a Special Condition and no damage
+- `DiscardTools{n, upto?, sides: Own|Opp|Both}`, `DiscardTargetTool` (target: opponent's Pokémon with a Tool or Special Energy)
+- `ToHand` (target: my Pokémon and attached cards to hand), `ShuffleOwnBench` (attack)
+- `SwapFromDiscard{filter}` (target: my unevolved Basic) / `SwapFromDeck{filter}`: the picked card replaces the Pokémon,
+  everything else stays; `"play_pair": true` = "you must play 2 of this card at once"
+
+**Stadium actions** — stadium field `"action": [effects…]`: once during each player's turn the player whose turn it is may
+use it (`Action::StadiumAct`); `Require`s decide when. `EndTurn` ends the turn after the list (Lumiose City).
+
+## FEATURES.md Round 3 additions (F18–F24)
+
+**Damage pipeline.** Every piece of attack damage (the main hit, `Snipe`, `DamageAny`, `SpreadBench`, `DamageMulti`,
+`ToTarget`) goes through one function, in rules order: the attack's damage (with its pass-0 scalers) → the attacker's
+"+N" (Tool, `TurnBonus`, `PassiveBoost`, `StadiumBoost`; to the opponent's Active only) and "−N" on the attacker
+(`WeakenDefender`, Energy `damage_minus`) → Weakness → Resistance (Active only) → unless the attack ignores effects on
+that target: the defender's "−N" (`ReduceDamageNext`, `PassiveReduce(All)`, `ToolReduce`, `TeamReduceNext`) and
+prevention (`Shield`, `PassiveImmune`, bench shields) → ≥ 0; then `PassiveCoinPrevent`, survive-a-KO, the
+on-damaged queue. A Tera Pokémon on the Bench takes no attack damage (from any attack).
+
+**Multi-target damage and counters (attacks; every target is the attacker's pick)**
+- `ToTarget{where?: Any|Bench, per_target_counter?}` (pass 0): the attack's damage goes to the picked Pokémon
+  instead of the Active (`per_target_counter`: + that much per counter on it). Raging Bolt `[PerEnergy 30, ToTarget]`.
+- `DamageMulti{targets, amount, where?, distinct? (default true), ignore_wr?, ignore_fx_all?}`: `amount` to each of
+  `targets` picks (`distinct: false`: the same Pokémon may be picked again, hits add up). W/R only on the Active.
+  `ignore_fx_all`: not affected by any effects on the targets (Twin Shotels).
+- `Snipe{amount, filter?}` (Zeraora: `{"ex":true}`), `DamageAny{amount, where?, filter?}`
+- `MultiplyCounters{targets, factor}`, `ShuffleOppBench{targets}`
+- `MoveCountersChoose{from, to, all?, from_filter?}` (`from` / `to` are `ESlot`s): `all` = all counters from 1 picked
+  Pokémon to 1 picked Pokémon; otherwise 1 counter per (source, destination) pick until the player stops (Alakazam).
+- `Heal{amount, target: "Choose"}`: heal 1 of my Pokémon (player's pick)
+- condition `AnyUsedAttackLastTurn{name}`: one of my Pokémon used that attack during my last turn (Angelite)
+
+**Effect immunity (effects of the opponent's attacks / abilities; damage is not an effect)**
+- attack `Shield{damage?, effects?, attacker?: filter, coin?}`: during the opponent's next turn (Dig, Crown Opal
+  `{"damage":true,"attacker":{"stage":0,"not_type":"Colorless"}}`); ends when the Pokémon moves to the Bench / evolves
+- Trainer `ShieldTarget{damage?, effects?, attacker?}` on the target Pokémon of mine (Acerola's Mischief; target: any
+  of my Pokémon; it stays when the Pokémon moves to the Bench)
+- passives `PassivePreventEffects{from: ["Attacks","Abilities"], attacker?}` (Hide 'n' Sneak; Empoleon ex
+  `["Attacks"]`; Milotic ex with `attacker: {"tera":true}` plus `PassiveImmune`), `PassivePreventEffectsAll{filter}`
+  (Repelling Veil: my matching Pokémon), `PassiveBenchShield{effects:true}`
+- Energy field `"prevent_effects": true` (Mist; Rocky Fighting Energy adds `"holder": {"type":"Fighting"}`)
+- Stadium `NoBenchCounters` (Battle Cage): no counters on Benched Pokémon from the opponent's attacks / abilities
+- `PassiveImmune{filter}` now protects this Pokémon in any position.
+- What is prevented: Special Conditions, energy discard / move, every counter placement, `KnockOut`, gusts /
+  `OppSwitchOut`, `OppNoRetreat`, `WeakenDefender`, `LockDefenderAttack`, `DefenderCostUp`, `ShuffleOppBench`, …;
+  a protected Pokémon is not a legal pick for such effects.
+
+**HP / damage passives**
+- `PassiveHp{amount}`, Energy field `"hp_bonus": n` (with `holder`), `ToolHp` (honours `holder`)
+- Stadium `StadiumBoost{amount, filter}` (Postwick), Tool `ToolReduce{amount, vs: filter, discard_after?}` (Sacred
+  Charm, Payapa Berry), Trainer `TeamReduceNext{amount, filter}` (Iron Defender), passive `PassiveCoinPrevent`
+  (Fezandipiti), Energy field `"damage_minus": n` (Double Turbo)
+- Survive a KO: passive `PassiveSurvive{full_hp_only?, coin?}`, Tool `ToolSurvive{full_hp_only?, discard_after?}`
+
+**Tool / Special Energy holder filter.** Card field `"holder": {filter}`: the card's effects (Tool effects,
+`on_damaged`, `hp_bonus`, `prevent_effects`) apply only while the Pokémon it is attached to matches (Cynthia's Power
+Weight `{"owner":"Cynthia"}`, Punk Helmet `{"type":"Darkness"}`, Hop's Choice Band, Sparkling Crystal).
+
+**Triggers (resolved after the attack's effects, before KOs are processed)**
+- Tool / Energy `on_damaged: [effects]` (only while the holder is the Active, unless `"active_only": false`)
+- Ability `{"trigger":"OnDamaged", "active_only"?: true, "ko_only"?: false, "effects":[…]}` (Heatran, Maractus)
+- attack `RetaliateNext{counters}` (Bouffalant, Mega Slowbro ex): counters on whoever damages it next turn
+- trigger effects: `DamageAttacker{amount}` (counters on the Attacking Pokémon), `StatusAttacker{status}`,
+  `MoveAttackerEnergyToBench` (Handheld Fan: the holder's owner picks the card and the recipient), `Draw{n}`
+
+**Costs**
+- attack field `"free_if": {cond}` (Gutsy Swing: ignore all Energy in the cost)
+- passives `CostLess{attack?, n?, per?: "OppPrizesTaken"}` (Blood Moon), `CostSet{attack?, cost: [types]}` (Plasma Bane)
+- Stadium `StadiumCost{delta, filter}` (Nighttime Mine), Tool `ToolCost{delta, symbol?: Colorless|Any, cond?}`
+  (Counter Gain; Sparkling Crystal `Any` = 1 Energy of any type less)
+- attack `DefenderCostUp{attack?, retreat?}` (Drum Beating)
+- Stadium `StadiumRetreat{set, filter}` (N's Castle), Tool `ToolRetreatBoth{delta}` (Gravity Gemstone)
+
+**Energy provision (Energy card fields)**
+- `"provides_if": {"holder"?, "cond"?, "other_special"?, "provides"?, "provides_any"?}`: replaces the normal
+  provision while it holds (Ignition, Neo Upper, Luminous, Reversal)
+- `"provides_flex": {"n": 2, "types": ["Psychic","Darkness"]}`: n units, each one of the types (Team Rocket's)
+- `"attach_only": {filter}`: can only be attached to matching Pokémon; discarded if the holder stops matching
+- passive `PassiveEnergyBoost{filter, provides_each}` (Wild Growth: each matching energy provides that many units)
+- `"end_turn_discard": true` (Ignition: discarded at the end of its owner's turn), `"boomerang": true` (re-attached
+  after an effect of its holder's attack discarded it)
+
+**End of turn / extra attack**
+- Tool field `"end_turn": [effects]` (Powerglass): runs at the end of its owner's turn (target = the holder)
+- passive `AttackTwice` (Festival Lead, with `Require StadiumIs`): after the first attack (and promotions) the same
+  Pokémon may attack again (`Attack` and `EndTurn` are the only actions)
+
+## Not yet in the language
+
+If a card needs one of these, encode what you can, add an `approx` note, and list the missing op in your report:
+- copying attacks;
+- 8-slot Bench;
+- devolving, same-turn evolution, evolving from the deck (FEATURES.md Round 4);
+- energy-type changes.

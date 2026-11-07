@@ -1,0 +1,19 @@
+[package]
+name = "ptcg"
+version = "0.1.0"
+edition = "2021"
+description = "Ultra-fast Pokemon-TCG-style rules engine, bots and deck builder for AI training"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+debug = false
+
+[profile.test]
+opt-level = 2

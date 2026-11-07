@@ -1,0 +1,634 @@
+{
+ "_doc": "extra trainers",
+ "Eri": {
+  "effects": [
+   {
+    "op": "Search",
+    "from": "OppHand",
+    "n": 2,
+    "filter": {
+     "kind": "Item"
+    },
+    "dest": "Discard"
+   }
+  ]
+ },
+ "Binding Mochi": {
+  "effects": [
+   {
+    "op": "ToolDamage",
+    "amount": 40,
+    "if_poisoned": true
+   }
+  ]
+ },
+ "Academy at Night": {
+  "effects": [],
+  "action": [
+   {
+    "op": "Require",
+    "cond": {
+     "c": "HandHas",
+     "n": 1,
+     "filter": {}
+    }
+   },
+   {
+    "op": "Search",
+    "from": "Hand",
+    "n": 1,
+    "min": 1,
+    "dest": "Top"
+   }
+  ]
+ },
+ "Tool Scrapper": {
+  "effects": [
+   {
+    "op": "DiscardTools",
+    "n": 2,
+    "upto": true,
+    "sides": "Both"
+   }
+  ]
+ },
+ "Gwynn": {
+  "effects": [
+   {
+    "op": "Require",
+    "cond": {
+     "c": "HandHas",
+     "n": 1,
+     "filter": {
+      "kind": "Pokemon",
+      "rule_box": false
+     }
+    }
+   },
+   {
+    "op": "DiscardFromHand",
+    "n": 2,
+    "min": 1,
+    "upto": true,
+    "filter": {
+     "kind": "Pokemon",
+     "rule_box": false
+    }
+   },
+   {
+    "op": "DrawX",
+    "per": 3
+   }
+  ]
+ },
+ "Lillie's Pearl": {
+  "effects": [],
+  "prize_reduce": {
+   "n": 1,
+   "holder": {
+    "owner": "Lillie"
+   }
+  }
+ },
+ "Wally's Compassion": {
+  "target_filter": {
+   "mega": true
+  },
+  "effects": [
+   {
+    "op": "HealFull"
+   },
+   {
+    "op": "TargetEnergyToHand"
+   }
+  ]
+ },
+ "Prism Tower": {
+  "effects": [],
+  "action": [
+   {
+    "op": "Require",
+    "cond": {
+     "c": "HandHas",
+     "n": 2,
+     "filter": {}
+    }
+   },
+   {
+    "op": "DiscardFromHand",
+    "n": 2
+   },
+   {
+    "op": "Draw",
+    "n": 1
+   }
+  ]
+ },
+ "Lumiose City": {
+  "effects": [],
+  "action": [
+   {
+    "op": "Require",
+    "cond": {
+     "c": "BenchSpace"
+    }
+   },
+   {
+    "op": "Search",
+    "n": 1,
+    "filter": {
+     "stage": 0
+    },
+    "dest": "Bench"
+   },
+   {
+    "op": "EndTurn"
+   }
+  ]
+ },
+ "Nighttime Mine": {
+  "effects": [
+   {
+    "op": "StadiumCost",
+    "delta": 1,
+    "filter": {
+     "tera": true
+    }
+   }
+  ]
+ },
+ "Strange Timepiece": {
+  "effects": [],
+  "approx": "not implemented: devolving"
+ },
+ "Bianca's Devotion": {
+  "target_max_left": 30,
+  "effects": [
+   {
+    "op": "HealFull"
+   }
+  ]
+ },
+ "Transformation Tome": {
+  "play_pair": true,
+  "effects": [
+   {
+    "op": "Require",
+    "cond": {
+     "c": "DiscardHas",
+     "n": 1,
+     "filter": {
+      "stage": 0
+     }
+    }
+   },
+   {
+    "op": "SwapFromDiscard",
+    "filter": {
+     "stage": 0
+    }
+   }
+  ]
+ },
+ "Morty's Conviction": {
+  "discard": 1,
+  "effects": [
+   {
+    "op": "SkipUnless",
+    "cond": {
+     "c": "OppBenchGe",
+     "n": 1
+    },
+    "n": 1
+   },
+   {
+    "op": "Draw",
+    "n": 1
+   },
+   {
+    "op": "SkipUnless",
+    "cond": {
+     "c": "OppBenchGe",
+     "n": 2
+    },
+    "n": 1
+   },
+   {
+    "op": "Draw",
+    "n": 1
+   },
+   {
+    "op": "SkipUnless",
+    "cond": {
+     "c": "OppBenchGe",
+     "n": 3
+    },
+    "n": 1
+   },
+   {
+    "op": "Draw",
+    "n": 1
+   },
+   {
+    "op": "SkipUnless",
+    "cond": {
+     "c": "OppBenchGe",
+     "n": 4
+    },
+    "n": 1
+   },
+   {
+    "op": "Draw",
+    "n": 1
+   },
+   {
+    "op": "SkipUnless",
+    "cond": {
+     "c": "OppBenchGe",
+     "n": 5
+    },
+    "n": 1
+   },
+   {
+    "op": "Draw",
+    "n": 1
+   }
+  ]
+ },
+ "Acerola's Mischief": {
+  "effects": [
+   {
+    "op": "Require",
+    "cond": {
+     "c": "OppPrizesLe",
+     "n": 2
+    }
+   },
+   {
+    "op": "ShieldTarget",
+    "damage": true,
+    "effects": true,
+    "attacker": {
+     "ex": true
+    }
+   }
+  ]
+ },
+ "Salvatore": {
+  "effects": [
+   {
+    "op": "Search",
+    "n": 1,
+    "filter": {
+     "evolution": true
+    }
+   }
+  ],
+  "approx": "puts the Evolution card into hand instead of evolving directly (no same-turn evolution), and does not require it to have no Abilities"
+ },
+ "Grand Tree": {
+  "effects": [],
+  "approx": "not implemented: once-per-turn stadium action (evolve Basic to Stage 1 and Stage 2 from deck)"
+ },
+ "Powerglass": {
+  "effects": [],
+  "end_turn": [
+   {
+    "op": "Require",
+    "cond": {
+     "c": "SelfActive"
+    }
+   },
+   {
+    "op": "Optional",
+    "n": 1
+   },
+   {
+    "op": "Attach",
+    "from": "Discard",
+    "n": 1,
+    "filter": {
+     "kind": "BasicEnergy"
+    },
+    "to": {
+     "where": "Self"
+    }
+   }
+  ]
+ },
+ "Lisia's Appeal": {
+  "opp_target_filter": {
+   "stage": 0
+  },
+  "effects": [
+   {
+    "op": "Gust"
+   },
+   {
+    "op": "OppStatus",
+    "status": "Confused"
+   }
+  ]
+ },
+ "Hand Trimmer": {
+  "effects": [
+   {
+    "op": "OppDiscardTo",
+    "n": 5
+   },
+   {
+    "op": "DiscardTo",
+    "n": 5
+   }
+  ]
+ },
+ "Lucian": {
+  "effects": [
+   {
+    "op": "HandToBottom",
+    "both": true
+   },
+   {
+    "op": "CoinDraw",
+    "heads": 6,
+    "tails": 3,
+    "both": true,
+    "if_any": true
+   }
+  ]
+ },
+ "Sparkling Crystal": {
+  "effects": [
+   {
+    "op": "ToolCost",
+    "delta": -1,
+    "symbol": "Any"
+   }
+  ],
+  "holder": {
+   "tera": true
+  }
+ },
+ "Community Center": {
+  "effects": [],
+  "action": [
+   {
+    "op": "Require",
+    "cond": {
+     "c": "PlayedSupporter",
+     "filter": {}
+    }
+   },
+   {
+    "op": "HealAll",
+    "amount": 10
+   }
+  ]
+ },
+ "Ruffian": {
+  "effects": [
+   {
+    "op": "DiscardTargetTool"
+   },
+   {
+    "op": "OppEnergyDiscard",
+    "special_only": true
+   }
+  ]
+ },
+ "Counter Gain": {
+  "effects": [
+   {
+    "op": "ToolCost",
+    "delta": -1,
+    "cond": {
+     "c": "MorePrizesThanOpp"
+    }
+   }
+  ]
+ },
+ "Scoop Up Cyclone": {
+  "effects": [
+   {
+    "op": "ToHand"
+   }
+  ]
+ },
+ "N's Plan": {
+  "effects": [
+   {
+    "op": "MoveEnergy",
+    "from": "OwnBench",
+    "to": "OwnActive",
+    "n": 2,
+    "upto": true
+   }
+  ]
+ },
+ "Survival Brace": {
+  "effects": [
+   {
+    "op": "ToolSurvive",
+    "full_hp_only": true,
+    "discard_after": true
+   }
+  ]
+ },
+ "Sacred Charm": {
+  "effects": [
+   {
+    "op": "ToolReduce",
+    "amount": 30,
+    "vs": {
+     "has_ability": true
+    }
+   }
+  ]
+ },
+ "Spikemuth Gym": {
+  "effects": [],
+  "action": [
+   {
+    "op": "Search",
+    "n": 1,
+    "filter": {
+     "kind": "Pokemon",
+     "owner": "Marnie"
+    }
+   }
+  ]
+ },
+ "Hop's Choice Band": {
+  "effects": [
+   {
+    "op": "ToolCost",
+    "delta": -1
+   },
+   {
+    "op": "ToolDamage",
+    "amount": 30
+   }
+  ],
+  "holder": {
+   "owner": "Hop"
+  }
+ },
+ "Postwick": {
+  "effects": [
+   {
+    "op": "StadiumBoost",
+    "amount": 30,
+    "filter": {
+     "owner": "Hop"
+    }
+   }
+  ]
+ },
+ "Redeemable Ticket": {
+  "effects": [
+   {
+    "op": "ReplacePrizes"
+   }
+  ]
+ },
+ "Mystery Garden": {
+  "effects": [],
+  "action": [
+   {
+    "op": "Require",
+    "cond": {
+     "c": "HandHas",
+     "n": 1,
+     "filter": {
+      "kind": "Energy"
+     }
+    }
+   },
+   {
+    "op": "DiscardFromHand",
+    "n": 1,
+    "filter": {
+     "kind": "Energy"
+    }
+   },
+   {
+    "op": "DrawUntilInPlay",
+    "filter": {
+     "type": "Psychic"
+    }
+   }
+  ]
+ },
+ "Payapa Berry": {
+  "effects": [
+   {
+    "op": "ToolReduce",
+    "amount": 60,
+    "vs": {
+     "type": "Psychic"
+    },
+    "discard_after": true
+   }
+  ]
+ },
+ "Iris's Fighting Spirit": {
+  "discard": 1,
+  "effects": [
+   {
+    "op": "DrawUntil",
+    "n": 6
+   }
+  ]
+ },
+ "Light Ball": {
+  "effects": [
+   {
+    "op": "ToolDamage",
+    "amount": 50,
+    "vs_ex": true,
+    "holder": {
+     "name": "Pikachu ex"
+    }
+   }
+  ]
+ },
+ "Team Rocket's Venture Bomb": {
+  "effects": [
+   {
+    "op": "Flip"
+   },
+   {
+    "op": "SkipUnless",
+    "cond": {
+     "c": "Heads"
+    },
+    "n": 1
+   },
+   {
+    "op": "PlaceCounters",
+    "n": 2,
+    "where": "Any"
+   },
+   {
+    "op": "SkipUnless",
+    "cond": {
+     "c": "Tails"
+    },
+    "n": 1
+   },
+   {
+    "op": "SelfCounters",
+    "n": 2
+   }
+  ]
+ },
+ "Iron Defender": {
+  "effects": [
+   {
+    "op": "TeamReduceNext",
+    "amount": 30,
+    "filter": {
+     "type": "Metal"
+    }
+   }
+  ]
+ },
+ "Surfing Beach": {
+  "effects": [],
+  "action": [
+   {
+    "op": "Require",
+    "cond": {
+     "c": "ActiveMatch",
+     "filter": {
+      "type": "Water"
+     }
+    }
+   },
+   {
+    "op": "Require",
+    "cond": {
+     "c": "BenchHas",
+     "n": 1,
+     "filter": {
+      "type": "Water"
+     }
+    }
+   },
+   {
+    "op": "SwitchOwn",
+    "filter": {
+     "type": "Water"
+    }
+   }
+  ]
+ },
+ "Gravity Gemstone": {
+  "effects": [
+   {
+    "op": "ToolRetreatBoth",
+    "delta": 1
+   }
+  ]
+ }
+}

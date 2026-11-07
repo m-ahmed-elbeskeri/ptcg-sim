@@ -1,0 +1,21 @@
+{
+"_doc": "Special Energy by card name. 'provides' = fixed types; 'provides_any' = units of any type; 'any_if_basic' = 1 unit of any type while on a Basic Pokémon.",
+
+"Telepathic Psychic Energy": {"provides": ["Psychic"], "on_attach": [{"op": "SkipUnless", "cond": {"c": "TargetIsType", "etype": "Psychic"}, "n": 1}, {"op": "Search", "n": 2, "dest": "Bench", "filter": {"stage": 0, "type": "Psychic"}}]},
+"Enriching Energy": {"provides": ["Colorless"], "on_attach": [{"op": "Draw", "n": 4}]},
+"Mist Energy": {"provides": ["Colorless"], "prevent_effects": true},
+"Growing Grass Energy": {"provides": ["Grass"], "hp_bonus": 20, "holder": {"type": "Grass"}},
+"Prism Energy": {"provides": ["Colorless"], "any_if_basic": true},
+"Boomerang Energy": {"provides": ["Colorless"], "boomerang": true},
+"Spiky Energy": {"provides": ["Colorless"], "on_damaged": [{"op": "DamageAttacker", "amount": 20}]},
+"Team Rocket's Energy": {"provides_flex": {"n": 2, "types": ["Psychic", "Darkness"]}, "attach_only": {"owner": "Team Rocket"}},
+"Ignition Energy": {"provides": ["Colorless"], "provides_if": {"holder": {"evolution": true}, "provides": ["Colorless", "Colorless", "Colorless"]}, "end_turn_discard": true},
+"Legacy Energy": {"provides_any": 1, "prize_reduce": {"n": 1, "once_per_game": true}},
+"Rocky Fighting Energy": {"provides": ["Fighting"], "prevent_effects": true, "holder": {"type": "Fighting"}},
+"Luminous Energy": {"provides_any": 1, "provides_if": {"other_special": true, "provides": ["Colorless"]}},
+"Neo Upper Energy": {"provides": ["Colorless"], "provides_if": {"holder": {"stage": 2}, "provides_any": 2}},
+"Jet Energy": {"provides": ["Colorless"], "on_attach": [{"op": "PromoteTarget"}]},
+"Bubbly Water Energy": {"provides": ["Water"], "status_immune": {"type": "Water"}},
+"Reversal Energy": {"provides": ["Colorless"], "provides_if": {"holder": {"evolution": true, "rule_box": false}, "cond": {"c": "MorePrizesThanOpp"}, "provides_any": 3}},
+"Double Turbo Energy": {"provides": ["Colorless", "Colorless"], "damage_minus": 20}
+}

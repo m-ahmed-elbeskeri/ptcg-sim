@@ -1,0 +1,1539 @@
+{
+ "me2pt5-117": {
+  "v": "unsure",
+  "why": "dual Fighting/Psychic type"
+ },
+ "me2pt5-120": {
+  "v": "keep",
+  "why": "Tar Cannon: 140 snipe for 1 Energy once 10 Basic Fighting in discard (Drilbur Dig Dig Dig combo)"
+ },
+ "sv5-95": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv8-112": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv8-113": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv10-111": {
+  "v": "keep",
+  "why": "Rock Kagura: deck Energy acceleration for 1 Colorless"
+ },
+ "sv7-87": {
+  "v": "keep",
+  "why": "only Crabrawler; needed pre-evolution for played Crabominable"
+ },
+ "me5-45": {
+  "v": "keep",
+  "why": "330 HP Stage 2 ex, 150 then 300 damage for 2 Energy; Energy-discard ability"
+ },
+ "me1-78": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv6pt5-23": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "me1-79": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv6pt5-24": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv9-76": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv7-72": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv7-73": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "zsv10pt5-45": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv8-108": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv8-109": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv5-86": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "zsv10pt5-46": {
+  "v": "unsure",
+  "why": "270 HP Stage 1 ex with spread; no clear role"
+ },
+ "zsv10pt5-51": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv7-88": {
+  "v": "keep",
+  "why": "Form Ranks benches 2 Basics, then 120 for 2"
+ },
+ "me2-49": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "me2-50": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv8-114": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv6-108": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv8-115": {
+  "v": "keep",
+  "why": "Corrosive Shards: blocks manual Energy attachment to opponent's Active + Poison for 1"
+ },
+ "sv6-109": {
+  "v": "unsure",
+  "why": "Venoshock 130 for 1 if Poisoned"
+ },
+ "sv5-87": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv5-88": {
+  "v": "unsure",
+  "why": "240 vs ex but 4 Energy"
+ },
+ "sv5-96": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "dlr-53": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "me55-82": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "me2pt5-108": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "zsv10pt5-49": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "me3-46": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv6-107": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "me3-39": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv10-105": {
+  "v": "keep",
+  "why": "Push Down switch attack for 1"
+ },
+ "sv8pt5-52": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "me3-40": {
+  "v": "keep",
+  "why": "Tarragon synergy: mill 3 per attack"
+ },
+ "sv10-106": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv8pt5-53": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "me2pt5-102": {
+  "v": "keep",
+  "why": "Spin and Draw: shuffle-draw 6 attack on a 100 HP Basic"
+ },
+ "sv9-87": {
+  "v": "keep",
+  "why": "Hop's group member (Hop's support/counting)"
+ },
+ "sv9-86": {
+  "v": "keep",
+  "why": "Hop's group; Turf Maker searches a Stadium"
+ },
+ "me4-48": {
+  "v": "keep",
+  "why": "200 for 1 Energy while undamaged, 350 HP; Kirlia line is played"
+ },
+ "sv9-90": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "me55-86": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "me5-47": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv7-90": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "dlr-54": {
+  "v": "keep",
+  "why": "Forces-of-nature synergy (Enamorus played), Stadium discard attack"
+ },
+ "me3-41": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "zsv10pt5-53": {
+  "v": "unsure",
+  "why": "self-acceleration from discard"
+ },
+ "sv8-110": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv8pt5-47": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv9-81": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "mep-4": {
+  "v": "keep",
+  "why": "reprint/identical text of a played card"
+ },
+ "mep-68": {
+  "v": "keep",
+  "why": "reprint/identical text of a played card"
+ },
+ "me5-42": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv10-90": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "me5-43": {
+  "v": "unsure",
+  "why": "pre-evo option for played Annihilape"
+ },
+ "sv10-91": {
+  "v": "keep",
+  "why": "Drag Off gust attack for 1; Primeape needed for played Annihilape"
+ },
+ "sv8-99": {
+  "v": "unsure",
+  "why": "pre-evo option for played Annihilape"
+ },
+ "me1-80": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "me2pt5-104": {
+  "v": "keep",
+  "why": "Seventh Kick: 150 for 1 Energy with exactly 7 cards (draw-to-7 combos)"
+ },
+ "sv10-100": {
+  "v": "unsure",
+  "why": "170 for 1 if Energy counts match"
+ },
+ "sv7-79": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv5-83": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv7-80": {
+  "v": "keep",
+  "why": "Chi-Atsu sets opponent's Active to 50 HP remaining; 190 ignoring W/R"
+ },
+ "me2pt5-103": {
+  "v": "keep",
+  "why": "best Meditite (Collect draw)"
+ },
+ "sv10-99": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv7-77": {
+  "v": "cut",
+  "why": "Beat 10 only; identical HP/retreat/type/weakness to other Meditites that have this exact attack plus more",
+  "better": "Meditite (me2pt5-103)"
+ },
+ "sv7-78": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv5-82": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "mep-71": {
+  "v": "unsure",
+  "why": "310 HP Basic Mega; 3-Prize risk"
+ },
+ "me3-47": {
+  "v": "unsure",
+  "why": "310 HP Basic Mega; 3-Prize risk"
+ },
+ "rsv10pt5-52": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv7-83": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "rsv10pt5-53": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv7-84": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv10-107": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv5-91": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv10-108": {
+  "v": "keep",
+  "why": "Mud Coat -30 damage on 150 HP Stage 1"
+ },
+ "sv5-92": {
+  "v": "keep",
+  "why": "Mud Stock: Fighting Energy from discard to EVERY Benched Pokemon"
+ },
+ "me1-82": {
+  "v": "keep",
+  "why": "needed Basic for Garganacl line"
+ },
+ "me1-83": {
+  "v": "keep",
+  "why": "needed pre-evolution for Garganacl"
+ },
+ "me1-84": {
+  "v": "keep",
+  "why": "Powerful a-Salt: +30 damage for all Fighting attackers"
+ },
+ "me3-37": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv10-97": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv6-101": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "me3-38": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv10-98": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv6-102": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "me2pt5-122": {
+  "v": "unsure",
+  "why": "Settle the Score comeback attacker"
+ },
+ "dlr-51": {
+  "v": "keep",
+  "why": "120 HP Onix with damage reduction; pre-evo for Steelix"
+ },
+ "dlr-52": {
+  "v": "keep",
+  "why": "190 HP, -60 damage at full HP; Onix line played"
+ },
+ "me2-48": {
+  "v": "unsure",
+  "why": "Tauros counting pattern"
+ },
+ "sv8-101": {
+  "v": "keep",
+  "why": "Blocking Stomp: Basic Defending Pokemon can't attack"
+ },
+ "me2pt5-115": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv9-83": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv7-85": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "me4-45": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv8-103": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "me4-44": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv8-102": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv10-92": {
+  "v": "keep",
+  "why": "Lose Cool: 280 for 2 when damaged"
+ },
+ "sv9-82": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "me2pt5-107": {
+  "v": "keep",
+  "why": "Regi Charge self-acceleration 2 from discard; 280 vs Stage 2"
+ },
+ "sv7-76": {
+  "v": "keep",
+  "why": "Wide Wall: blocks opponent's Supporter effects on your Pokemon (anti-Boss)"
+ },
+ "sv7-75": {
+  "v": "keep",
+  "why": "needed pre-evolution for Rhyperior"
+ },
+ "sv7-74": {
+  "v": "keep",
+  "why": "needed Basic for Rhyperior line"
+ },
+ "mep-95": {
+  "v": "keep",
+  "why": "reprint/identical text of a played card"
+ },
+ "sv8pt5-51": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv7-82": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "mep-12": {
+  "v": "keep",
+  "why": "reprint/identical text of a played card"
+ },
+ "mep-10": {
+  "v": "keep",
+  "why": "reprint/identical text of a played card"
+ },
+ "me55-85": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv9-85": {
+  "v": "keep",
+  "why": "Spike-Clad: Spiky Energy recursion on evolve"
+ },
+ "sv5-90": {
+  "v": "keep",
+  "why": "Turbo Edge: 2 Fighting Energy from discard to Bench for 1 Colorless"
+ },
+ "sv9-84": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv5-89": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "rsv10pt5-47": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "rsv10pt5-46": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "me2pt5-119": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv5-94": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "me2pt5-118": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv5-93": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "dlr-49": {
+  "v": "keep",
+  "why": "Ascension evolves itself from deck"
+ },
+ "me1-68": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv6-97": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "dlr-50": {
+  "v": "keep",
+  "why": "Counterattack Quills (3 counters on attacker) + mill"
+ },
+ "me1-69": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv6-98": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "rsv10pt5-49": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "me1-81": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "me4-43": {
+  "v": "keep",
+  "why": "searches 2 Transformation Tome (played card)"
+ },
+ "me2pt5-100": {
+  "v": "keep",
+  "why": "Team Rocket's group; flip-until-tails mill"
+ },
+ "me2pt5-101": {
+  "v": "keep",
+  "why": "Team Rocket's group; Holes: 2 counters when opponent's Active goes to Bench"
+ },
+ "sv10-94": {
+  "v": "keep",
+  "why": "Team Rocket's group; mill"
+ },
+ "sv10-95": {
+  "v": "keep",
+  "why": "Team Rocket's group; self-evolves into Tyranitar"
+ },
+ "sv10-96": {
+  "v": "keep",
+  "why": "Team Rocket's group; Sand Stream spread on opponent's Basics"
+ },
+ "zsv10pt5-50": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv9-89": {
+  "v": "keep",
+  "why": "Secret Forest Path: -2 Retreat for Active from Bench"
+ },
+ "me2-51": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv8-104": {
+  "v": "keep",
+  "why": "Call for Family Trapinch"
+ },
+ "me2-52": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv8-105": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "me1-71": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "mep-66": {
+  "v": "keep",
+  "why": "+150 HP with Special Energy, 160 for 2 plus mill"
+ },
+ "me3-45": {
+  "v": "keep",
+  "why": "+150 HP with Special Energy, 160 for 2 plus mill"
+ },
+ "mep-16": {
+  "v": "keep",
+  "why": "Sandy Flapping: mill 2 on evolve / on KO"
+ },
+ "me2-53": {
+  "v": "keep",
+  "why": "Sandy Flapping: mill 2 on evolve / on KO"
+ },
+ "sv8-106": {
+  "v": "keep",
+  "why": "Sonic Peridot: 100 to every opponent ex; 310 HP Tera"
+ },
+ "mep-74": {
+  "v": "keep",
+  "why": "Flaring Magic: draw to 7 ability"
+ },
+ "me4-13": {
+  "v": "keep",
+  "why": "Flaring Magic: draw to 7 ability"
+ },
+ "me5-8": {
+  "v": "keep",
+  "why": "Trick Portal: bench Pokemon from top 9; 200 + Burn/Confuse"
+ },
+ "sv8-37": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv8-20": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "svp-105": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "mep-14": {
+  "v": "keep",
+  "why": "reprint/identical text of a played card"
+ },
+ "sv8-36": {
+  "v": "keep",
+  "why": "reprint/identical text of a played card"
+ },
+ "mep-22": {
+  "v": "keep",
+  "why": "reprint/identical text of a played card"
+ },
+ "mep-38": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "me2pt5-20": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "mep-79": {
+  "v": "keep",
+  "why": "reprint/identical text of a played card"
+ },
+ "me2pt5-21": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "mep-23": {
+  "v": "keep",
+  "why": "reprint/identical text of a played card"
+ },
+ "mep-30": {
+  "v": "keep",
+  "why": "reprint/identical text of a played card"
+ },
+ "mep-41": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv6-31": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv6-32": {
+  "v": "keep",
+  "why": "needed pre-evolution for Infernape"
+ },
+ "mep-47": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "me2-16": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "zsv10pt5-14": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv6-35": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "me2-15": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "zsv10pt5-13": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv6-34": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "me2pt5-25": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "me4-12": {
+  "v": "keep",
+  "why": "needed pre-evolution for Delphox / Mega Delphox ex"
+ },
+ "mep-59": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "mep-80": {
+  "v": "keep",
+  "why": "Call for Family Fennekin"
+ },
+ "me4-11": {
+  "v": "keep",
+  "why": "Call for Family Fennekin"
+ },
+ "me3-14": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "me3-13": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv8-30": {
+  "v": "keep",
+  "why": "only Crocalor; needed for played Skeledirge"
+ },
+ "mep-62": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "me55-15": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "dlr-19": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv10-28": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "dlr-18": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv10-27": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv10-44": {
+  "v": "keep",
+  "why": "Fire Kagura: deck Energy acceleration"
+ },
+ "sv6-40": {
+  "v": "keep",
+  "why": "reprint/identical text of a played card"
+ },
+ "sv10-43": {
+  "v": "unsure",
+  "why": "Gadget Show counts Tools"
+ },
+ "dlr-23": {
+  "v": "unsure",
+  "why": "Fire discard recycling attacker"
+ },
+ "dlr-24": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "rsv10pt5-19": {
+  "v": "keep",
+  "why": "Licking Catch: search 3 Fire Pokemon/Energy"
+ },
+ "sv5-31": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "me5-7": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "me55-12": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "me4-10": {
+  "v": "keep",
+  "why": "Flames of Revival: 3 Basics from discard to Bench"
+ },
+ "sv6pt5-8": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv6pt5-7": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv6pt5-9": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "rsv10pt5-18": {
+  "v": "unsure",
+  "why": "discard-pile Fire count payoff"
+ },
+ "zsv10pt5-15": {
+  "v": "keep",
+  "why": "Peck Off Tool removal; Larvesta for Volcarona"
+ },
+ "sv9-28": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv8-24": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "zsv10pt5-16": {
+  "v": "keep",
+  "why": "Torrid Scales: Burn via ability"
+ },
+ "sv9-29": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv8-25": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "me4-14": {
+  "v": "unsure",
+  "why": "pre-evo for played Pyroar"
+ },
+ "me1-23": {
+  "v": "unsure",
+  "why": "pre-evo for played Pyroar"
+ },
+ "sv8pt5-15": {
+  "v": "unsure",
+  "why": "pre-evo for played Pyroar"
+ },
+ "me4-15": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "me1-24": {
+  "v": "keep",
+  "why": "Intimidating Fang: -30 damage; played Pyroar line"
+ },
+ "mep-44": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv5-33": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "rsv10pt5-17": {
+  "v": "unsure",
+  "why": "Chandelure line (played Chandelure name)"
+ },
+ "rsv10pt5-16": {
+  "v": "unsure",
+  "why": "Litwick line"
+ },
+ "dlr-20": {
+  "v": "keep",
+  "why": "Gather Strength; pre-evo for played Magmortar"
+ },
+ "sv9-20": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "dlr-21": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "mep-96": {
+  "v": "unsure",
+  "why": "bird-trio synergy ability"
+ },
+ "me55-11": {
+  "v": "unsure",
+  "why": "bird-trio synergy ability"
+ },
+ "sv6-33": {
+  "v": "keep",
+  "why": "Pyro Dance: Fire/Fighting acceleration from hand"
+ },
+ "me2pt5-28": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "me1-22": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "me2pt5-27": {
+  "v": "unsure",
+  "why": "Burn-on-damage Numel"
+ },
+ "me1-21": {
+  "v": "unsure",
+  "why": "Call for Family Numel"
+ },
+ "sv8-26": {
+  "v": "keep",
+  "why": "Energy Assist: 2 Basic Energy from discard to Bench"
+ },
+ "mep-24": {
+  "v": "keep",
+  "why": "reprint/identical text of a played card"
+ },
+ "rsv10pt5-14": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv8-22": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "rsv10pt5-15": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv8-23": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "rsv10pt5-13": {
+  "v": "keep",
+  "why": "Inferno Fandango: unlimited Fire attachment"
+ },
+ "mep-35": {
+  "v": "keep",
+  "why": "320 for 3 Energy, 380 HP"
+ },
+ "me2pt5-31": {
+  "v": "keep",
+  "why": "320 for 3 Energy, 380 HP"
+ },
+ "sv10-29": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv7-19": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv5-26": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv10-30": {
+  "v": "keep",
+  "why": "Hurried Gait: free draw ability"
+ },
+ "sv7-20": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv5-27": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "me2pt5-38": {
+  "v": "keep",
+  "why": "280 for 3 / 180 snipe, 320 HP, 0 retreat"
+ },
+ "sv7-28": {
+  "v": "keep",
+  "why": "280 for 3 / 180 snipe, 320 HP, 0 retreat"
+ },
+ "me2-17": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv7-22": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv9-30": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "me3-15": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "me2pt5-34": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "me2pt5-35": {
+  "v": "keep",
+  "why": "Sudden Scorching: up to 3 hand discards on evolve turn"
+ },
+ "me3-16": {
+  "v": "keep",
+  "why": "Nasty Plot: search 2 any cards; Burn+Poison and pivot"
+ },
+ "me2pt5-37": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "me1-27": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "mep-53": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "me2pt5-36": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "me1-26": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "me5-10": {
+  "v": "keep",
+  "why": "mill 2 for 1 Energy"
+ },
+ "me1-30": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv5-37": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "me5-9": {
+  "v": "keep",
+  "why": "Bug Out counting pattern + mill"
+ },
+ "me1-29": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv5-29": {
+  "v": "keep",
+  "why": "Lava Zone: Burn on opponent switching"
+ },
+ "sv6-29": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv6-28": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv5-28": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv10-31": {
+  "v": "keep",
+  "why": "Evil Incineration: discards opponent's Active entirely"
+ },
+ "me2pt5-30": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "rsv10pt5-12": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "mep-50": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "me2pt5-29": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "rsv10pt5-11": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "mep-56": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "dlr-22": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv9-25": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv6-30": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "me3-17": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv7-25": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv5-35": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "me55-13": {
+  "v": "keep",
+  "why": "Call for Family Victini"
+ },
+ "rsv10pt5-172": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv5-30": {
+  "v": "keep",
+  "why": "Flippity Flap shuffle-draw 6; Special Energy removal"
+ },
+ "me1-25": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "me55-10": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "me4-9": {
+  "v": "keep",
+  "why": "Nine-Tailed Transfer: move damage counters to opponent"
+ },
+ "me1-20": {
+  "v": "keep",
+  "why": "Supernatural Shapeshifter: copies Supporter effects"
+ },
+ "sv8-17": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv6-27": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "me55-9": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "me4-8": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "me1-19": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv8-16": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv6-26": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv7-5": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv10-17": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "mep-34": {
+  "v": "keep",
+  "why": "reprint/identical text of a played card"
+ },
+ "mep-1": {
+  "v": "keep",
+  "why": "reprint/identical text of a played card"
+ },
+ "sv5-21": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv5-20": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv8pt5-4": {
+  "v": "keep",
+  "why": "reprint/identical text of a played card"
+ },
+ "mep-37": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "dlr-4": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "dlr-5": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv8-12": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv5-22": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "me4-4": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv7-7": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "me2pt5-15": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv9-1": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv9-2": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv7-4": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "me55-7": {
+  "v": "keep",
+  "why": "Energy Gift: attach 2 Basic Energy from deck"
+ },
+ "me55-6": {
+  "v": "keep",
+  "why": "needed Basic for Cherrim"
+ },
+ "mep-58": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "me4-5": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "me4-6": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "mep-69": {
+  "v": "keep",
+  "why": "reprint/identical text of a played card"
+ },
+ "dlr-6": {
+  "v": "keep",
+  "why": "Bug Out counting pattern; Fade Out bounce"
+ },
+ "dlr-7": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "rsv10pt5-4": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv8pt5-7": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv8pt5-8": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv6pt5-5": {
+  "v": "keep",
+  "why": "draw-to-7 attack and 170 for 1"
+ },
+ "rsv10pt5-6": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv5-16": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "rsv10pt5-7": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv5-17": {
+  "v": "keep",
+  "why": "Changing Seasons: Stadium search ability"
+ },
+ "me1-18": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv8-10": {
+  "v": "keep",
+  "why": "Rescue Kedge: recover 2 Pokemon; Tool removal"
+ },
+ "sv9-14": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv8pt5-5": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "me2pt5-4": {
+  "v": "keep",
+  "why": "Erika's group"
+ },
+ "me2pt5-5": {
+  "v": "keep",
+  "why": "Erika's group"
+ },
+ "me2pt5-3": {
+  "v": "keep",
+  "why": "Erika's group; heal 30 all each turn, 310 HP"
+ },
+ "me2pt5-2": {
+  "v": "keep",
+  "why": "Erika's group"
+ },
+ "me2pt5-1": {
+  "v": "keep",
+  "why": "Erika's group"
+ },
+ "me2pt5-7": {
+  "v": "keep",
+  "why": "Erika's group searcher ability"
+ },
+ "me2pt5-6": {
+  "v": "keep",
+  "why": "Erika's group counter (Flower Garden Rondo)"
+ },
+ "mep-94": {
+  "v": "keep",
+  "why": "reprint/identical text of a played card"
+ },
+ "me1-4": {
+  "v": "keep",
+  "why": "Jam-Packed self-acceleration; Exeggcute line played"
+ },
+ "sv8pt5-1": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv8-2": {
+  "v": "unsure",
+  "why": "Exeggcute variant"
+ },
+ "me1-5": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv8pt5-2": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv8-3": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv9-18": {
+  "v": "keep",
+  "why": "Showtime: free switch from Bench; 180 vs ex for 2"
+ },
+ "me5-3": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv10-13": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv10-14": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "me5-4": {
+  "v": "keep",
+  "why": "Lively Cutter 260 for 1 after healing"
+ },
+ "sv9-11": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "zsv10pt5-10": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv9-10": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv7-11": {
+  "v": "keep",
+  "why": "Breezy Gift: search 3 any cards"
+ },
+ "sv7-10": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv5-12": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "me5-2": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "me2pt5-17": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv5-18": {
+  "v": "unsure",
+  "why": "Flock search"
+ },
+ "dlr-1": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv6-8": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "me55-4": {
+  "v": "keep",
+  "why": "Volbeat/Illumise x3 Weakness combo (played pair)"
+ },
+ "mep-13": {
+  "v": "keep",
+  "why": "reprint/identical text of a played card"
+ },
+ "sv6pt5-1": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "zsv10pt5-9": {
+  "v": "unsure",
+  "why": "fast evolution with Shelmet"
+ },
+ "sv9-9": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv7-3": {
+  "v": "keep",
+  "why": "gust on evolve; Swift ignores effects"
+ },
+ "sv7-2": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv7-6": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "me2-7": {
+  "v": "keep",
+  "why": "Excited Heal: 60 heal per turn with Grass Mega"
+ },
+ "me2-6": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "me2-5": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "zsv10pt5-8": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv9-3": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv8-8": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "sv8-9": {
+  "v": "keep",
+  "why": "Calming Light: Sleep via ability"
+ },
+ "sv10-9": {
+  "v": "unsure",
+  "why": "Gadget Show counts Tools; Stadium discard"
+ },
+ "sv7-8": {
+  "v": "keep",
+  "why": "Reaping Dash: removes Tools and Special Energy"
+ },
+ "me1-16": {
+  "v": "unsure",
+  "why": "not strictly dominated (stats/cost/type/attack differ); no clear competitive role"
+ },
+ "me1-17": {
+  "v": "keep",
+  "why": "Cast-Off Shell: fetches Shedinja; U-turn pivot"
+ }
+}

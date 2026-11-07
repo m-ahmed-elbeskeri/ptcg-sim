@@ -1,0 +1,4886 @@
+[
+ {
+  "id": "rsv10pt5-54",
+  "printings": [
+   "rsv10pt5-54",
+   "rsv10pt5-135"
+  ],
+  "name": "Terrakion",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 140,
+  "types": [
+   "Fighting"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Retaliate",
+    "cost": [
+     "Fighting",
+     "Colorless"
+    ],
+    "damage": "50+",
+    "text": "If any of your Pokémon were Knocked Out by damage from an attack during your opponent's last turn, this attack does 80 more damage."
+   },
+   {
+    "name": "Land Crush",
+    "cost": [
+     "Fighting",
+     "Fighting",
+     "Colorless"
+    ],
+    "damage": "100",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "zsv10pt5-48",
+  "printings": [
+   "zsv10pt5-48",
+   "zsv10pt5-126"
+  ],
+  "name": "Gurdurr",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 100,
+  "types": [
+   "Fighting"
+  ],
+  "evolvesFrom": "Timburr",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Low Kick",
+    "cost": [
+     "Fighting"
+    ],
+    "damage": "30",
+    "text": ""
+   },
+   {
+    "name": "Hammer Arm",
+    "cost": [
+     "Fighting",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "60",
+    "text": "Discard the top card of your opponent's deck."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv6-104",
+  "printings": [
+   "sv6-104"
+  ],
+  "name": "Gurdurr",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 100,
+  "types": [
+   "Fighting"
+  ],
+  "evolvesFrom": "Timburr",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Knuckle Punch",
+    "cost": [
+     "Fighting"
+    ],
+    "damage": "20",
+    "text": ""
+   },
+   {
+    "name": "Superpower",
+    "cost": [
+     "Fighting",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "50+",
+    "text": "You may do 30 more damage. If you do, this Pokémon also does 30 damage to itself."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv6-103",
+  "printings": [
+   "sv6-103",
+   "sv6-183"
+  ],
+  "name": "Timburr",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 80,
+  "types": [
+   "Fighting"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Best Punch",
+    "cost": [
+     "Fighting"
+    ],
+    "damage": "40",
+    "text": "Flip a coin. If tails, this attack does nothing."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv9-89",
+  "printings": [
+   "sv9-89"
+  ],
+  "name": "Toedscruel",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 130,
+  "types": [
+   "Fighting"
+  ],
+  "evolvesFrom": "Toedscool",
+  "abilities": [
+   {
+    "name": "Secret Forest Path",
+    "text": "As long as this Pokémon is on your Bench, your Active Pokémon's Retreat Cost is ColorlessColorless less."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Mud Shot",
+    "cost": [
+     "Fighting",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "80",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv8-104",
+  "printings": [
+   "sv8-104"
+  ],
+  "name": "Trapinch",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 60,
+  "types": [
+   "Fighting"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Call for Family",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Search your deck for up to 2 Basic Pokémon and put them onto your Bench. Then, shuffle your deck."
+   },
+   {
+    "name": "Bite",
+    "cost": [
+     "Fighting",
+     "Colorless"
+    ],
+    "damage": "20",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "mep-66",
+  "printings": [
+   "mep-66"
+  ],
+  "name": "Tyrantrum",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2"
+  ],
+  "hp": 180,
+  "types": [
+   "Fighting"
+  ],
+  "evolvesFrom": "Tyrunt",
+  "abilities": [
+   {
+    "name": "Tyrannically Gutsy",
+    "text": "If this Pokémon has any Special Energy attached, it gets +150 HP."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Wreak Havoc",
+    "cost": [
+     "Fighting",
+     "Colorless"
+    ],
+    "damage": "160",
+    "text": "Flip a coin until you get tails. For each heads, discard the top card of your opponent's deck."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me3-45",
+  "printings": [
+   "me3-45"
+  ],
+  "name": "Tyrantrum",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2"
+  ],
+  "hp": 180,
+  "types": [
+   "Fighting"
+  ],
+  "evolvesFrom": "Tyrunt",
+  "abilities": [
+   {
+    "name": "Tyrannically Gutsy",
+    "text": "If this Pokémon has any Special Energy attached, it gets +150 HP."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Wreak Havoc",
+    "cost": [
+     "Fighting",
+     "Colorless"
+    ],
+    "damage": "160",
+    "text": "Flip a coin until you get tails. For each heads, discard the top card of your opponent's deck."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "mep-16",
+  "printings": [
+   "mep-16"
+  ],
+  "name": "Flygon",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2"
+  ],
+  "hp": 150,
+  "types": [
+   "Fighting"
+  ],
+  "evolvesFrom": "Vibrava",
+  "abilities": [
+   {
+    "name": "Sandy Flapping",
+    "text": "Once during your turn, when you play this Pokémon from your hand to evolve 1 of your Pokémon, you may use this Ability. You may also use this Ability if this Pokémon is in the Active Spot and is Knocked Out by damage from an attack from your opponent's Pokémon. Discard the top 2 cards of your opponent's deck."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Cutting Wind",
+    "cost": [
+     "Fighting",
+     "Fighting"
+    ],
+    "damage": "130",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2-53",
+  "printings": [
+   "me2-53",
+   "me2-101"
+  ],
+  "name": "Flygon",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2"
+  ],
+  "hp": 150,
+  "types": [
+   "Fighting"
+  ],
+  "evolvesFrom": "Vibrava",
+  "abilities": [
+   {
+    "name": "Sandy Flapping",
+    "text": "Once during your turn, when you play this Pokémon from your hand to evolve 1 of your Pokémon, you may use this Ability. You may also use this Ability if this Pokémon is in the Active Spot and is Knocked Out by damage from an attack from your opponent's Pokémon. Discard the top 2 cards of your opponent's deck."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Cutting Wind",
+    "cost": [
+     "Fighting",
+     "Fighting"
+    ],
+    "damage": "130",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv8-106",
+  "printings": [
+   "sv8-106",
+   "sv8-222"
+  ],
+  "name": "Flygon ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2",
+   "Tera",
+   "ex"
+  ],
+  "hp": 310,
+  "types": [
+   "Fighting"
+  ],
+  "evolvesFrom": "Vibrava",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Reversing Storm",
+    "cost": [
+     "Fighting"
+    ],
+    "damage": "130",
+    "text": "You may switch this Pokémon with 1 of your Benched Pokémon."
+   },
+   {
+    "name": "Sonic Peridot",
+    "cost": [
+     "Water",
+     "Fighting",
+     "Metal"
+    ],
+    "damage": "",
+    "text": "This attack does 100 damage to each of your opponent's Pokémon ex and Pokémon V. This attack's damage isn't affected by Weakness or Resistance."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "mep-74",
+  "printings": [
+   "mep-74"
+  ],
+  "name": "Delphox",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2"
+  ],
+  "hp": 160,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": "Braixen",
+  "abilities": [
+   {
+    "name": "Flaring Magic",
+    "text": "Once during your turn, you may discard a Basic Fire Energy card from your hand in order to use this Ability. Draw cards until you have 7 cards in your hand."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Energized Storm",
+    "cost": [
+     "Fire",
+     "Fire"
+    ],
+    "damage": "30×",
+    "text": "This attack does 30 damage for each Energy attached to all Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me4-13",
+  "printings": [
+   "me4-13"
+  ],
+  "name": "Delphox",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2"
+  ],
+  "hp": 160,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": "Braixen",
+  "abilities": [
+   {
+    "name": "Flaring Magic",
+    "text": "Once during your turn, you may discard a Basic Fire Energy card from your hand in order to use this Ability. Draw cards until you have 7 cards in your hand."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Energized Storm",
+    "cost": [
+     "Fire",
+     "Fire"
+    ],
+    "damage": "30×",
+    "text": "This attack does 30 damage for each Energy attached to all Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me5-8",
+  "printings": [
+   "me5-8"
+  ],
+  "name": "Mega Delphox ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2",
+   "MEGA",
+   "ex"
+  ],
+  "hp": 350,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": "Braixen",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Trick Portal",
+    "cost": [
+     "Fire"
+    ],
+    "damage": "",
+    "text": "Look at the top 9 cards of your deck, and you may put any number of Pokémon you find there onto your Bench. Shuffle the other cards back into your deck."
+   },
+   {
+    "name": "Eerie Glow",
+    "cost": [
+     "Fire",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "200",
+    "text": "Your opponent's Active Pokémon is now Burned and Confused."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me5-12",
+  "printings": [
+   "me5-12",
+   "me5-86"
+  ],
+  "name": "Armarouge",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 140,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": "Charcadet",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Flame Legion",
+    "cost": [
+     "Fire"
+    ],
+    "damage": "40+",
+    "text": "This attack does 40 more damage for each of your Benched Pokémon that has any Fire Energy attached."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv8-34",
+  "printings": [
+   "sv8-34"
+  ],
+  "name": "Armarouge",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 140,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": "Charcadet",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Combustion",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "50",
+    "text": ""
+   },
+   {
+    "name": "Crimson Blaster",
+    "cost": [
+     "Fire",
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Discard all Fire Energy from this Pokémon, and this attack does 180 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "mep-14",
+  "printings": [
+   "mep-14"
+  ],
+  "name": "Ceruledge",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 140,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": "Charcadet",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Infernal Slash",
+    "cost": [
+     "Fire"
+    ],
+    "damage": "220",
+    "text": "Discard 4 Basic Fire Energy cards from your hand. If you can't discard 4 cards in this way, this attack does nothing."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2-20",
+  "printings": [
+   "me2-20"
+  ],
+  "name": "Ceruledge",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 140,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": "Charcadet",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Infernal Slash",
+    "cost": [
+     "Fire"
+    ],
+    "damage": "220",
+    "text": "Discard 4 Basic Fire Energy cards from your hand. If you can't discard 4 cards in this way, this attack does nothing."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv8-35",
+  "printings": [
+   "sv8-35",
+   "sv8-197"
+  ],
+  "name": "Ceruledge",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 140,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": "Charcadet",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Cursed Edge",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Discard all Special Energy from all of your opponent's Pokémon."
+   },
+   {
+    "name": "Black Blaze Slash",
+    "cost": [
+     "Fire",
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "160",
+    "text": "During your next turn, this Pokémon can't attack."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv8pt5-147",
+  "printings": [
+   "sv8pt5-147",
+   "sv8-36"
+  ],
+  "name": "Ceruledge ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1",
+   "Tera",
+   "ex"
+  ],
+  "hp": 270,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": "Charcadet",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Abyssal Flames",
+    "cost": [
+     "Fire"
+    ],
+    "damage": "30+",
+    "text": "This attack does 20 more damage for each Energy card in your discard pile."
+   },
+   {
+    "name": "Raging Amethyst",
+    "cost": [
+     "Fire",
+     "Psychic",
+     "Metal"
+    ],
+    "damage": "280",
+    "text": "Discard all Energy from this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "mep-22",
+  "printings": [
+   "mep-22"
+  ],
+  "name": "Charcadet",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Gather Strength",
+    "cost": [
+     "Fire"
+    ],
+    "damage": "",
+    "text": "Search your deck for up to 2 Basic Energy cards, reveal them, and put them into your hand. Then, shuffle your deck."
+   },
+   {
+    "name": "Chop",
+    "cost": [
+     "Fire"
+    ],
+    "damage": "10",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me5-11",
+  "printings": [
+   "me5-11"
+  ],
+  "name": "Charcadet",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 80,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Best Punch",
+    "cost": [
+     "Fire"
+    ],
+    "damage": "40",
+    "text": "Flip a coin. If tails, this attack does nothing."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2-19",
+  "printings": [
+   "me2-19"
+  ],
+  "name": "Charcadet",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Gather Strength",
+    "cost": [
+     "Fire"
+    ],
+    "damage": "",
+    "text": "Search your deck for up to 2 Basic Energy cards, reveal them, and put them into your hand. Then, shuffle your deck."
+   },
+   {
+    "name": "Chop",
+    "cost": [
+     "Fire"
+    ],
+    "damage": "10",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv8-33",
+  "printings": [
+   "sv8-33"
+  ],
+  "name": "Charcadet",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 80,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Light Punch",
+    "cost": [
+     "Fire"
+    ],
+    "damage": "10",
+    "text": ""
+   },
+   {
+    "name": "Flamethrower",
+    "cost": [
+     "Fire",
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "70",
+    "text": "Discard an Energy from this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2-11",
+  "printings": [
+   "me2-11"
+  ],
+  "name": "Charmander",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 80,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [
+   {
+    "name": "Agile",
+    "text": "If this Pokémon has no Energy attached, it has no Retreat Cost."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Live Coal",
+    "cost": [
+     "Fire"
+    ],
+    "damage": "20",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "mep-23",
+  "printings": [
+   "mep-23",
+   "mep-29"
+  ],
+  "name": "Mega Charizard X ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2",
+   "ex",
+   "MEGA"
+  ],
+  "hp": 360,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": "Charmeleon",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Inferno X",
+    "cost": [
+     "Fire",
+     "Fire"
+    ],
+    "damage": "90×",
+    "text": "Discard any amount of Fire Energy from among your Pokémon, and this attack does 90 damage for each card you discarded in this way."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2-13",
+  "printings": [
+   "me2-13",
+   "me2-109",
+   "me2-125",
+   "me2-130"
+  ],
+  "name": "Mega Charizard X ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2",
+   "MEGA",
+   "ex"
+  ],
+  "hp": 360,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": "Charmeleon",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Inferno X",
+    "cost": [
+     "Fire",
+     "Fire"
+    ],
+    "damage": "90×",
+    "text": "Discard any amount of Fire Energy from among your Pokémon, and this attack does 90 damage for each card you discarded in this way."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "mep-30",
+  "printings": [
+   "mep-30"
+  ],
+  "name": "Mega Charizard Y ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2",
+   "ex",
+   "MEGA"
+  ],
+  "hp": 360,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": "Charmeleon",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Explosion Y",
+    "cost": [
+     "Fire",
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Discard 3 Energy from this Pokémon, and this attack does 280 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2pt5-22",
+  "printings": [
+   "me2pt5-22",
+   "me2pt5-294"
+  ],
+  "name": "Mega Charizard Y ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2",
+   "MEGA",
+   "ex"
+  ],
+  "hp": 360,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": "Charmeleon",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Explosion Y",
+    "cost": [
+     "Fire",
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Discard 3 Energy from this Pokémon, and this attack does 280 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv6-32",
+  "printings": [
+   "sv6-32"
+  ],
+  "name": "Monferno",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 90,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": "Chimchar",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Chop",
+    "cost": [
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "40",
+    "text": ""
+   },
+   {
+    "name": "Heat Blow",
+    "cost": [
+     "Fire",
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "80",
+    "text": "Discard an Energy from this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv8-31",
+  "printings": [
+   "sv8-31"
+  ],
+  "name": "Skeledirge",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2"
+  ],
+  "hp": 180,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": "Crocalor",
+  "abilities": [
+   {
+    "name": "Unaware",
+    "text": "Prevent all effects of attacks used by your opponent's Pokémon done to this Pokémon. (Damage is not an effect.)"
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Torcherto",
+    "cost": [
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "60+",
+    "text": "This attack does 20 more damage for each Benched Pokémon (both yours and your opponent's)."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2pt5-26",
+  "printings": [
+   "me2pt5-26",
+   "sv10-39",
+   "sv10-209",
+   "sv10-230",
+   "sv10-239"
+  ],
+  "name": "Ethan's Ho-Oh ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic",
+   "ex"
+  ],
+  "hp": 230,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [
+   {
+    "name": "Golden Flame",
+    "text": "Once during your turn, you may attach up to 2 Basic Fire Energy cards from your hand to 1 of your Benched Ethan's Pokémon."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Shining Feathers",
+    "cost": [
+     "Fire",
+     "Fire",
+     "Fire",
+     "Fire"
+    ],
+    "damage": "160",
+    "text": "Heal 50 damage from each of your Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2pt5-24",
+  "printings": [
+   "me2pt5-24",
+   "me2pt5-222",
+   "sv10-36"
+  ],
+  "name": "Ethan's Magcargo",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 130,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": "Ethan's Slugma",
+  "abilities": [
+   {
+    "name": "Melt Away",
+    "text": "If this Pokémon has no Energy attached, it has no Retreat Cost."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Lava Burst",
+    "cost": [
+     "Fire",
+     "Fire",
+     "Fire"
+    ],
+    "damage": "70×",
+    "text": "Discard up to 5 Fire Energy from this Pokémon. This attack does 70 damage for each card you discarded in this way."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me4-12",
+  "printings": [
+   "me4-12"
+  ],
+  "name": "Braixen",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 100,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": "Fennekin",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Flamethrower",
+    "cost": [
+     "Fire",
+     "Fire"
+    ],
+    "damage": "80",
+    "text": "Discard an Energy from this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "mep-80",
+  "printings": [
+   "mep-80"
+  ],
+  "name": "Fennekin",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Call for Family",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Search your deck for up to 2 Basic Pokémon and put them onto your Bench. Then, shuffle your deck."
+   },
+   {
+    "name": "Steady Firebreathing",
+    "cost": [
+     "Fire"
+    ],
+    "damage": "10",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me4-11",
+  "printings": [
+   "me4-11"
+  ],
+  "name": "Fennekin",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Call for Family",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Search your deck for up to 2 Basic Pokémon and put them onto your Bench. Then, shuffle your deck."
+   },
+   {
+    "name": "Steady Firebreathing",
+    "cost": [
+     "Fire"
+    ],
+    "damage": "10",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv8-30",
+  "printings": [
+   "sv8-30"
+  ],
+  "name": "Crocalor",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 110,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": "Fuecoco",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Heat Breath",
+    "cost": [
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "30+",
+    "text": "Flip a coin. If heads, this attack does 50 more damage."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv8-29",
+  "printings": [
+   "sv8-29"
+  ],
+  "name": "Fuecoco",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 80,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Heat Burn",
+    "cost": [
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "20",
+    "text": "Your opponent's Active Pokémon is now Burned."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv8-38",
+  "printings": [
+   "sv8-38",
+   "svp-151"
+  ],
+  "name": "Gouging Fire",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic",
+   "Ancient"
+  ],
+  "hp": 130,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Lunge Out",
+    "cost": [
+     "Fire"
+    ],
+    "damage": "30",
+    "text": ""
+   },
+   {
+    "name": "Blazing Charge",
+    "cost": [
+     "Fire",
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "100+",
+    "text": "If your opponent has 4 or fewer Prize cards remaining, this attack does 70 more damage."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv5-38",
+  "printings": [
+   "sv5-38",
+   "sv5-188",
+   "sv5-204",
+   "sv5-214",
+   "svp-144"
+  ],
+  "name": "Gouging Fire ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic",
+   "ex",
+   "Ancient"
+  ],
+  "hp": 230,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Heat Blast",
+    "cost": [
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "60",
+    "text": ""
+   },
+   {
+    "name": "Blaze Blitz",
+    "cost": [
+     "Fire",
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "260",
+    "text": "This Pokémon can't use Blaze Blitz again until it leaves the Active Spot."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv10-44",
+  "printings": [
+   "sv10-44"
+  ],
+  "name": "Hearthflame Mask Ogerpon",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 110,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Fire Kagura",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Search your deck for a Basic Fire Energy card and attach it to 1 of your Pokémon. Then, shuffle your deck."
+   },
+   {
+    "name": "Searing Flame",
+    "cost": [
+     "Fire",
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "80",
+    "text": "Your opponent's Active Pokémon is now Burned."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv8pt5-17",
+  "printings": [
+   "sv8pt5-17",
+   "sv8pt5-148",
+   "sv6-40",
+   "sv6-192",
+   "sv6-212"
+  ],
+  "name": "Hearthflame Mask Ogerpon ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic",
+   "Tera",
+   "ex"
+  ],
+  "hp": 210,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Wrathful Hearth",
+    "cost": [
+     "Fire",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "20×",
+    "text": "This attack does 20 damage for each damage counter on this Pokémon."
+   },
+   {
+    "name": "Dynamic Blaze",
+    "cost": [
+     "Fire",
+     "Fire",
+     "Fire"
+    ],
+    "damage": "140+",
+    "text": "If your opponent's Active Pokémon is an Evolution Pokémon, this attack does 140 more damage, and discard all Energy from this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "rsv10pt5-19",
+  "printings": [
+   "rsv10pt5-19",
+   "rsv10pt5-104"
+  ],
+  "name": "Heatmor",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 120,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Licking Catch",
+    "cost": [
+     "Fire"
+    ],
+    "damage": "",
+    "text": "Search your deck for up to 3 in any combination of Fire Pokémon and Basic Fire Energy cards, reveal them, and put them into your hand. Then, shuffle your deck."
+   },
+   {
+    "name": "Fire Claws",
+    "cost": [
+     "Fire",
+     "Fire"
+    ],
+    "damage": "60",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me4-10",
+  "printings": [
+   "me4-10"
+  ],
+  "name": "Ho-Oh",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 130,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Flames of Revival",
+    "cost": [
+     "Fire"
+    ],
+    "damage": "",
+    "text": "Put up to 3 Basic Pokémon from your discard pile onto your Bench."
+   },
+   {
+    "name": "Bright Wing",
+    "cost": [
+     "Fire",
+     "Fire",
+     "Fire"
+    ],
+    "damage": "130",
+    "text": "Discard a Fire Energy from this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv8-19",
+  "printings": [
+   "sv8-19"
+  ],
+  "name": "Ho-Oh",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 130,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Flap",
+    "cost": [
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "50",
+    "text": ""
+   },
+   {
+    "name": "Shining Blaze",
+    "cost": [
+     "Fire",
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "100+",
+    "text": "If you have any Tera Pokémon on your Bench, this attack does 100 more damage."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv6-38",
+  "printings": [
+   "sv6-38"
+  ],
+  "name": "Chandelure",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2"
+  ],
+  "hp": 130,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": "Lampent",
+  "abilities": [
+   {
+    "name": "Alluring Light",
+    "text": "Once during your turn, you may have each player draw a card."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Mind Ruler",
+    "cost": [
+     "Fire"
+    ],
+    "damage": "30×",
+    "text": "This attack does 30 damage for each card in your opponent's hand."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "zsv10pt5-15",
+  "printings": [
+   "zsv10pt5-15",
+   "zsv10pt5-99"
+  ],
+  "name": "Larvesta",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 60,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Peck Off",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "10",
+    "text": "Before doing damage, discard all Pokémon Tools from your opponent's Active Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "zsv10pt5-16",
+  "printings": [
+   "zsv10pt5-16",
+   "zsv10pt5-100"
+  ],
+  "name": "Volcarona",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 120,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": "Larvesta",
+  "abilities": [
+   {
+    "name": "Torrid Scales",
+    "text": "You must discard a Basic Fire Energy card from your hand in order to use this Ability. Once during your turn, you may make your opponent's Active Pokémon Burned."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Fire Wing",
+    "cost": [
+     "Fire",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "70",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me1-24",
+  "printings": [
+   "me1-24"
+  ],
+  "name": "Pyroar",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 130,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": "Litleo",
+  "abilities": [
+   {
+    "name": "Intimidating Fang",
+    "text": "As long as this Pokémon is in the Active Spot, attacks used by your opponent's Active Pokémon do 30 less damage (before applying Weakness and Resistance)."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Searing Flame",
+    "cost": [
+     "Fire",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "70",
+    "text": "Your opponent's Active Pokémon is now Burned."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv8pt5-16",
+  "printings": [
+   "sv8pt5-16"
+  ],
+  "name": "Pyroar",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 120,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": "Litleo",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Fire Mane",
+    "cost": [
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "50",
+    "text": ""
+   },
+   {
+    "name": "Flame Tackle",
+    "cost": [
+     "Fire",
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "160",
+    "text": "During your next turn, this Pokémon can't attack."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv5-32",
+  "printings": [
+   "sv5-32",
+   "sv5-167"
+  ],
+  "name": "Litten",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Fake Out",
+    "cost": [
+     "Fire"
+    ],
+    "damage": "10",
+    "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv6-37",
+  "printings": [
+   "sv6-37"
+  ],
+  "name": "Lampent",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 80,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": "Litwick",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Live Coal",
+    "cost": [
+     "Fire"
+    ],
+    "damage": "20",
+    "text": ""
+   },
+   {
+    "name": "Burn It All Up",
+    "cost": [
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "60",
+    "text": "Discard all Energy from this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv6-36",
+  "printings": [
+   "sv6-36"
+  ],
+  "name": "Litwick",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 60,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Call for Family",
+    "cost": [
+     "Fire"
+    ],
+    "damage": "",
+    "text": "Search your deck for a Basic Pokémon and put it onto your Bench. Then, shuffle your deck."
+   },
+   {
+    "name": "Live Coal",
+    "cost": [
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "20",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-20",
+  "printings": [
+   "dlr-20"
+  ],
+  "name": "Magmar",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 90,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Gather Strength",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Search your deck for up to 2 Basic Energy cards, reveal them, and put them into your hand. Then, shuffle your deck."
+   },
+   {
+    "name": "Combustion",
+    "cost": [
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "30",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv9-21",
+  "printings": [
+   "sv9-21"
+  ],
+  "name": "Magmortar",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 130,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": "Magmar",
+  "abilities": [
+   {
+    "name": "Magma Surge",
+    "text": "During Pokémon Checkup, put 3 more damage counters on your opponent's Burned Pokémon."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Searing Flame",
+    "cost": [
+     "Fire",
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "90",
+    "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Burned."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv6-33",
+  "printings": [
+   "sv6-33",
+   "sv6-173",
+   "svp-116"
+  ],
+  "name": "Infernape",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2"
+  ],
+  "hp": 140,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": "Monferno",
+  "abilities": [
+   {
+    "name": "Pyro Dance",
+    "text": "Once during your turn, you may attach a Basic Fire Energy card, a Basic Fighting Energy card, or 1 of each from your hand to your Pokémon in any way you like."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Scorching Fire",
+    "cost": [
+     "Fire",
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "200",
+    "text": "Discard an Energy from this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv8-26",
+  "printings": [
+   "sv8-26"
+  ],
+  "name": "Oricorio",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 90,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Energy Assist",
+    "cost": [
+     "Fire"
+    ],
+    "damage": "",
+    "text": "Attach up to 2 Basic Energy cards from your discard pile to 1 of your Benched Pokémon."
+   },
+   {
+    "name": "Fireworks",
+    "cost": [
+     "Fire"
+    ],
+    "damage": "30",
+    "text": "Discard an Energy from this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "mep-24",
+  "printings": [
+   "mep-24"
+  ],
+  "name": "Oricorio ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic",
+   "ex"
+  ],
+  "hp": 190,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [
+   {
+    "name": "Excited Turbo",
+    "text": "As often as you like during your turn, if you have any Fire Mega Evolution Pokémon ex in play, you may use this Ability. Attach a Basic Fire Energy card from your hand to 1 of your Benched Fire Pokémon."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Fire Wing",
+    "cost": [
+     "Fire",
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "110",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2-18",
+  "printings": [
+   "me2-18",
+   "me2-110"
+  ],
+  "name": "Oricorio ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic",
+   "ex"
+  ],
+  "hp": 190,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [
+   {
+    "name": "Excited Turbo",
+    "text": "As often as you like during your turn, if you have any Fire Mega Evolution Pokémon ex in play, you may use this Ability. Attach a Basic Fire Energy card from your hand to 1 of your Benched Fire Pokémon."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Fire Wing",
+    "cost": [
+     "Fire",
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "110",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "rsv10pt5-13",
+  "printings": [
+   "rsv10pt5-13",
+   "rsv10pt5-98"
+  ],
+  "name": "Emboar",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2"
+  ],
+  "hp": 180,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": "Pignite",
+  "abilities": [
+   {
+    "name": "Inferno Fandango",
+    "text": "As often as you like during your turn, you may attach a Basic Fire Energy card from your hand to 1 of your Pokémon."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Heat Crash",
+    "cost": [
+     "Fire",
+     "Fire",
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "120",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "mep-35",
+  "printings": [
+   "mep-35"
+  ],
+  "name": "Mega Emboar ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2",
+   "ex",
+   "MEGA"
+  ],
+  "hp": 380,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": "Pignite",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Crimson Blast",
+    "cost": [
+     "Fire",
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "320",
+    "text": "This Pokémon also does 60 damage to itself."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2pt5-31",
+  "printings": [
+   "me2pt5-31",
+   "me2pt5-273"
+  ],
+  "name": "Mega Emboar ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2",
+   "MEGA",
+   "ex"
+  ],
+  "hp": 380,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": "Pignite",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Crimson Blast",
+    "cost": [
+     "Fire",
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "320",
+    "text": "This Pokémon also does 60 damage to itself."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv10-30",
+  "printings": [
+   "sv10-30",
+   "sv10-189"
+  ],
+  "name": "Rapidash",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 110,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": "Ponyta",
+  "abilities": [
+   {
+    "name": "Hurried Gait",
+    "text": "Once during your turn, you may draw a card."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Fire Mane",
+    "cost": [
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "60",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me1-28",
+  "printings": [
+   "me1-28"
+  ],
+  "name": "Cinderace",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2"
+  ],
+  "hp": 160,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": "Raboot",
+  "abilities": [
+   {
+    "name": "Explosiveness",
+    "text": "If this Pokémon is in your hand when you are setting up to play, you may put it face down in the Active Spot."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Turbo Flare",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "50",
+    "text": "Search your deck for up to 3 Basic Energy cards and attach them to your Benched Pokémon in any way you like. Then, shuffle your deck."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2pt5-38",
+  "printings": [
+   "me2pt5-38",
+   "sv7-28",
+   "sv7-157",
+   "svp-163"
+  ],
+  "name": "Cinderace ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2",
+   "Tera",
+   "ex"
+  ],
+  "hp": 320,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": "Raboot",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Flare Strike",
+    "cost": [
+     "Fire",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "280",
+    "text": "During your next turn, this Pokémon can't use Flare Strike."
+   },
+   {
+    "name": "Garnet Volley",
+    "cost": [
+     "Fire",
+     "Fighting",
+     "Darkness"
+    ],
+    "damage": "",
+    "text": "This attack does 180 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me55-14",
+  "printings": [
+   "me55-14"
+  ],
+  "name": "Reshiram",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 130,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Slash",
+    "cost": [
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "50",
+    "text": ""
+   },
+   {
+    "name": "Laser Flame",
+    "cost": [
+     "Fire",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "80+",
+    "text": "If this Pokémon has any Lightning Energy attached, this attack does 80 more damage."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "rsv10pt5-20",
+  "printings": [
+   "rsv10pt5-20",
+   "rsv10pt5-158",
+   "rsv10pt5-166",
+   "rsv10pt5-173"
+  ],
+  "name": "Reshiram ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic",
+   "ex"
+  ],
+  "hp": 230,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Slash",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "50",
+    "text": ""
+   },
+   {
+    "name": "Blazing Burst",
+    "cost": [
+     "Fire",
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "130+",
+    "text": "This attack does 50 more damage for each Prize card your opponent has taken. Discard an Energy from this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2pt5-35",
+  "printings": [
+   "me2pt5-35",
+   "me2pt5-224",
+   "sv7-24"
+  ],
+  "name": "Salazzle",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 120,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": "Salandit",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Sudden Scorching",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Your opponent discards a card from their hand. If this Pokémon evolved from Salandit during this turn, your opponent discards 2 more cards."
+   },
+   {
+    "name": "Flamethrower",
+    "cost": [
+     "Fire",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "130",
+    "text": "Discard an Energy from this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me3-16",
+  "printings": [
+   "me3-16",
+   "me3-101"
+  ],
+  "name": "Salazzle ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1",
+   "ex"
+  ],
+  "hp": 260,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": "Salandit",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Nasty Plot",
+    "cost": [
+     "Fire"
+    ],
+    "damage": "",
+    "text": "Search your deck for up to 2 cards and put them into your hand. Then, shuffle your deck."
+   },
+   {
+    "name": "Dire Nails",
+    "cost": [
+     "Fire",
+     "Fire"
+    ],
+    "damage": "100",
+    "text": "Your opponent's Active Pokémon is now Burned and Poisoned. Switch this Pokémon with 1 of your Benched Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me5-10",
+  "printings": [
+   "me5-10"
+  ],
+  "name": "Centiskorch",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 140,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": "Sizzlipede",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Controlled Burn",
+    "cost": [
+     "Fire"
+    ],
+    "damage": "",
+    "text": "Discard the top 2 cards of your opponent's deck."
+   },
+   {
+    "name": "Heat Tackle",
+    "cost": [
+     "Fire",
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "160",
+    "text": "This Pokémon also does 30 damage to itself."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv8-28",
+  "printings": [
+   "sv8-28"
+  ],
+  "name": "Centiskorch",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 130,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": "Sizzlipede",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Billowing Heat Wave",
+    "cost": [
+     "Fire"
+    ],
+    "damage": "130",
+    "text": "This attack also does 30 damage to each of your Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+   },
+   {
+    "name": "Heat Blast",
+    "cost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "80",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me5-9",
+  "printings": [
+   "me5-9"
+  ],
+  "name": "Sizzlipede",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 80,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Controlled Burn",
+    "cost": [
+     "Fire"
+    ],
+    "damage": "",
+    "text": "Discard the top card of your opponent's deck."
+   },
+   {
+    "name": "Bug Out",
+    "cost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "50×",
+    "text": "Reveal the bottom 7 cards of your deck, and this attack does 50 damage for each Pokémon you find there that has the Bug Out attack. Then, shuffle any revealed Pokémon back into your deck. Discard the other cards."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv5-36",
+  "printings": [
+   "sv5-36"
+  ],
+  "name": "Sizzlipede",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 80,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Heat Dive",
+    "cost": [
+     "Fire"
+    ],
+    "damage": "30",
+    "text": "This Pokémon also does 10 damage to itself."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv5-29",
+  "printings": [
+   "sv5-29"
+  ],
+  "name": "Magcargo",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 120,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": "Slugma",
+  "abilities": [
+   {
+    "name": "Lava Zone",
+    "text": "Whenever your opponent's Active Pokémon moves to the Bench during their turn, their new Active Pokémon is now Burned."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Heat Blast",
+    "cost": [
+     "Fire",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "100",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv10-38",
+  "printings": [
+   "sv10-38",
+   "sv10-191"
+  ],
+  "name": "Team Rocket's Houndoom",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 130,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": "Team Rocket's Houndour",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Cruel Coal",
+    "cost": [
+     "Fire"
+    ],
+    "damage": "",
+    "text": "Your opponent's Active Pokémon is now Burned and Confused."
+   },
+   {
+    "name": "Scorching Fire",
+    "cost": [
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "120",
+    "text": "Discard an Energy from this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv10-31",
+  "printings": [
+   "sv10-31",
+   "sv10-208",
+   "sv10-229"
+  ],
+  "name": "Team Rocket's Moltres ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic",
+   "ex"
+  ],
+  "hp": 220,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Flame Screen",
+    "cost": [
+     "Fire",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "110",
+    "text": "During your opponent's next turn, this Pokémon takes 50 less damage from attacks (after applying Weakness and Resistance)."
+   },
+   {
+    "name": "Evil Incineration",
+    "cost": [
+     "Fire",
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Discard a Team Rocket's Energy from this Pokémon. If you do, discard your opponent's Active Pokémon and all attached cards."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv5-34",
+  "printings": [
+   "sv5-34",
+   "sv5-187"
+  ],
+  "name": "Incineroar ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2",
+   "ex"
+  ],
+  "hp": 320,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": "Torracat",
+  "abilities": [
+   {
+    "name": "Hustle Play",
+    "text": "Attacks used by this Pokémon cost Colorless less for each of your opponent's Benched Pokémon."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Blaze Blast",
+    "cost": [
+     "Fire",
+     "Colorless",
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "240",
+    "text": "Your opponent's Active Pokémon is now Burned."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me55-13",
+  "printings": [
+   "me55-13"
+  ],
+  "name": "Victini",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 80,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Call for Family",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Search your deck for up to 2 Basic Pokémon and put them onto your Bench. Then, shuffle your deck."
+   },
+   {
+    "name": "V-Flame",
+    "cost": [
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "50",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv5-30",
+  "printings": [
+   "sv5-30"
+  ],
+  "name": "Victini",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 80,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Flippity Flap",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Shuffle your hand into your deck. Then, draw 6 cards."
+   },
+   {
+    "name": "Singe Off",
+    "cost": [
+     "Fire"
+    ],
+    "damage": "30",
+    "text": "Discard a Special Energy from your opponent's Active Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv9-31",
+  "printings": [
+   "sv9-31",
+   "sv9-171",
+   "sv9-182"
+  ],
+  "name": "Volcanion ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic",
+   "ex"
+  ],
+  "hp": 220,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [
+   {
+    "name": "Scalding Steam",
+    "text": "Once during your turn, if this Pokémon is in the Active Spot, you may make your opponent's Active Pokémon Burned."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Scorching Cyclone",
+    "cost": [
+     "Fire",
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "160",
+    "text": "Move an Energy from this Pokémon to 1 of your Benched Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me4-9",
+  "printings": [
+   "me4-9"
+  ],
+  "name": "Ninetales",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 120,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": "Vulpix",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Nine-Tailed Transfer",
+    "cost": [
+     "Fire"
+    ],
+    "damage": "",
+    "text": "Move all damage counters from 1 of your Benched Pokémon to your opponent's Active Pokémon."
+   },
+   {
+    "name": "Will-O-Wisp",
+    "cost": [
+     "Fire",
+     "Fire"
+    ],
+    "damage": "70",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me1-20",
+  "printings": [
+   "me1-20"
+  ],
+  "name": "Ninetales",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 120,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": "Vulpix",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Supernatural Shapeshifter",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Discard the top card of your deck, and if that card is a Supporter card, use the effect of that card as the effect of this attack."
+   },
+   {
+    "name": "Combustion",
+    "cost": [
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "60",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "mep-34",
+  "printings": [
+   "mep-34"
+  ],
+  "name": "Mega Meganium ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2",
+   "ex",
+   "MEGA"
+  ],
+  "hp": 360,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Bayleef",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Giant Bouquet",
+    "cost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "70+",
+    "text": "This attack does 50 more damage for each Grass Energy attached to this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "mep-1",
+  "printings": [
+   "mep-1"
+  ],
+  "name": "Meganium",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2"
+  ],
+  "hp": 160,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Bayleef",
+  "abilities": [
+   {
+    "name": "Wild Growth",
+    "text": "Each Basic Grass Energy attached to all of your Pokémon provides GrassGrass Energy. The effect of Wild Growth doesn't stack."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Solar Beam",
+    "cost": [
+     "Grass",
+     "Grass",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "140",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv8pt5-4",
+  "printings": [
+   "sv8pt5-4"
+  ],
+  "name": "Budew",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 30,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Itchy Pollen",
+    "cost": [
+     "Free"
+    ],
+    "damage": "10",
+    "text": "During your opponent's next turn, they can't play any Item cards from their hand."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me55-7",
+  "printings": [
+   "me55-7"
+  ],
+  "name": "Cherrim",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 80,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Cherubi",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Energy Gift",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Search your deck for up to 2 Basic Energy cards and attach them to your Pokémon in any way you like. Then, shuffle your deck."
+   },
+   {
+    "name": "Leafage",
+    "cost": [
+     "Grass",
+     "Colorless"
+    ],
+    "damage": "50",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me55-6",
+  "printings": [
+   "me55-6"
+  ],
+  "name": "Cherubi",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 40,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Hide",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Flip a coin. If heads, during your opponent's next turn, prevent all damage from and effects of attacks done to this Pokémon."
+   },
+   {
+    "name": "Flop",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "10",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-6",
+  "printings": [
+   "dlr-6"
+  ],
+  "name": "Combee",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 50,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Fade Out",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "10",
+    "text": "Put this Pokémon and all attached cards into your hand."
+   },
+   {
+    "name": "Bug Out",
+    "cost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "50×",
+    "text": "Reveal the bottom 7 cards of your deck, and this attack does 50 damage for each Pokémon you find there that has the Bug Out attack. Then, shuffle any revealed Pokémon back into your deck. Discard the other cards."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "rsv10pt5-5",
+  "printings": [
+   "rsv10pt5-5",
+   "rsv10pt5-157",
+   "rsv10pt5-165"
+  ],
+  "name": "Whimsicott ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1",
+   "ex"
+  ],
+  "hp": 230,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Cottonee",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Energy Gift",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "",
+    "text": "Search your deck for up to 3 Basic Energy cards and attach them to your Pokémon in any way you like. Then, shuffle your deck."
+   },
+   {
+    "name": "Wondrous Cotton",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "50×",
+    "text": "Your opponent reveals their hand. This attack does 50 damage for each Trainer card you find there."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv6pt5-5",
+  "printings": [
+   "sv6pt5-5"
+  ],
+  "name": "Decidueye",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2"
+  ],
+  "hp": 150,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Dartrix",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Stock Up on Feathers",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Draw cards until you have 7 cards in your hand."
+   },
+   {
+    "name": "Power Shot",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "170",
+    "text": "Discard a Basic Grass Energy card from your hand. If you can't, this attack does nothing."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me3-12",
+  "printings": [
+   "me3-12",
+   "me3-100"
+  ],
+  "name": "Decidueye ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2",
+   "ex"
+  ],
+  "hp": 320,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Dartrix",
+  "abilities": [
+   {
+    "name": "Sniper's Eye",
+    "text": "If your opponent has exactly 4 cards in their hand, ignore all Colorless Energy in the costs of attacks used by this Pokémon."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Crushing Arrow",
+    "cost": [
+     "Grass",
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "240",
+    "text": "Discard an Energy from your opponent's Active Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv5-17",
+  "printings": [
+   "sv5-17",
+   "sv5-166"
+  ],
+  "name": "Sawsbuck",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 130,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Deerling",
+  "abilities": [
+   {
+    "name": "Changing Seasons",
+    "text": "Once during your turn, you may search your deck for a Stadium card, reveal it, and put it into your hand. Then, shuffle your deck."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Superpowered Horns",
+    "cost": [
+     "Grass",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "110",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv8-10",
+  "printings": [
+   "sv8-10"
+  ],
+  "name": "Dhelmise",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 130,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Rescue Kedge",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Put up to 2 Pokémon from your discard pile into your hand."
+   },
+   {
+    "name": "Annihilating Anchor",
+    "cost": [
+     "Grass",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "80",
+    "text": "Before doing damage, discard all Pokémon Tools from your opponent's Active Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv5-19",
+  "printings": [
+   "sv5-19"
+  ],
+  "name": "Dhelmise",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 130,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Spinning Attack",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "30",
+    "text": ""
+   },
+   {
+    "name": "Steel Anchor",
+    "cost": [
+     "Grass",
+     "Grass",
+     "Colorless"
+    ],
+    "damage": "80+",
+    "text": "If you have any Metal Pokémon on your Bench, this attack does 80 more damage."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv10-18",
+  "printings": [
+   "sv10-18",
+   "sv10-188"
+  ],
+  "name": "Hydrapple",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2"
+  ],
+  "hp": 170,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Dipplin",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Hydra Breath",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "",
+    "text": "Discard 6 Basic Grass Energy cards from your hand, and Knock Out your opponent's Active Pokémon. If you can't discard 6 cards in this way, this attack does nothing."
+   },
+   {
+    "name": "Whip Smash",
+    "cost": [
+     "Grass",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "140",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv8-4",
+  "printings": [
+   "sv8-4",
+   "sv8-215",
+   "sv8-236"
+  ],
+  "name": "Durant ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic",
+   "ex"
+  ],
+  "hp": 190,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [
+   {
+    "name": "Sudden Shearing",
+    "text": "When you play this Pokémon from your hand onto your Bench during your turn, you may discard the top card of your opponent's deck."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Vengeful Crush",
+    "cost": [
+     "Grass",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "120+",
+    "text": "This attack does 30 more damage for each Prize card your opponent has taken."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2pt5-5",
+  "printings": [
+   "me2pt5-5"
+  ],
+  "name": "Erika's Weepinbell",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 90,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Erika's Bellsprout",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Melt",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "30",
+    "text": ""
+   },
+   {
+    "name": "Leafy Cyclone",
+    "cost": [
+     "Grass",
+     "Colorless"
+    ],
+    "damage": "70",
+    "text": "During your next turn, this Pokémon can't use attacks."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2pt5-3",
+  "printings": [
+   "me2pt5-3"
+  ],
+  "name": "Erika's Vileplume ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2",
+   "ex"
+  ],
+  "hp": 310,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Erika's Gloom",
+  "abilities": [
+   {
+    "name": "Lovely Fragrance",
+    "text": "Once during your turn, you may use this Ability. Heal 30 damage from each of your Pokémon."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Bloom Powder",
+    "cost": [
+     "Grass",
+     "Grass",
+     "Colorless"
+    ],
+    "damage": "160",
+    "text": "Your opponent's Active Pokémon is now Asleep and Poisoned."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2pt5-2",
+  "printings": [
+   "me2pt5-2"
+  ],
+  "name": "Erika's Gloom",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 90,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Erika's Oddish",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Poison Spray",
+    "cost": [
+     "Grass",
+     "Colorless"
+    ],
+    "damage": "50",
+    "text": "Your opponent's Active Pokémon is now Poisoned."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2pt5-1",
+  "printings": [
+   "me2pt5-1"
+  ],
+  "name": "Erika's Oddish",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 60,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Reckless Charge",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "30",
+    "text": "This Pokémon also does 10 damage to itself."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2pt5-7",
+  "printings": [
+   "me2pt5-7",
+   "me2pt5-218"
+  ],
+  "name": "Erika's Tangela",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 80,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [
+   {
+    "name": "Gathering of Blossoms",
+    "text": "Once during your turn, you may use this Ability. Search your deck for an Erika's Pokémon, reveal it, and put it into your hand. Then, shuffle your deck."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Bind",
+    "cost": [
+     "Grass",
+     "Colorless"
+    ],
+    "damage": "50",
+    "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2pt5-6",
+  "printings": [
+   "me2pt5-6"
+  ],
+  "name": "Erika's Victreebel",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2"
+  ],
+  "hp": 150,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Erika's Weepinbell",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Flower Garden Rondo",
+    "cost": [
+     "Grass",
+     "Colorless"
+    ],
+    "damage": "40×",
+    "text": "This attack does 40 damage for each of your Erika's Pokémon in play."
+   },
+   {
+    "name": "Solar Beam",
+    "cost": [
+     "Grass",
+     "Grass",
+     "Colorless"
+    ],
+    "damage": "130",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv10-1",
+  "printings": [
+   "sv10-1"
+  ],
+  "name": "Ethan's Pinsir",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 120,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Vise Grip",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "20",
+    "text": ""
+   },
+   {
+    "name": "Rallying Horn",
+    "cost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "70+",
+    "text": "If any of your Ethan's Pokémon were Knocked Out by damage from an attack during your opponent's last turn, this attack does 100 more damage."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "mep-94",
+  "printings": [
+   "mep-94"
+  ],
+  "name": "Alolan Exeggutor",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 150,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Exeggcute",
+  "abilities": [
+   {
+    "name": "Scale Up",
+    "text": "If this Pokémon has 6 or more Grass Energy attached, it gets +250 HP."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Mega Drain",
+    "cost": [
+     "Grass",
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "150",
+    "text": "Heal 50 damage from this Pokémon"
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me55-2",
+  "printings": [
+   "me55-2",
+   "me55-129"
+  ],
+  "name": "Alolan Exeggutor",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 150,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Exeggcute",
+  "abilities": [
+   {
+    "name": "Scale Up",
+    "text": "If this Pokémon has 6 or more Grass Energy attached, it gets +250 HP."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Mega Drain",
+    "cost": [
+     "Grass",
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "150",
+    "text": "Heal 50 damage from this Pokémon"
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me55-1",
+  "printings": [
+   "me55-1"
+  ],
+  "name": "Exeggcute",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 60,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Hypnosis",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Your opponent's Active Pokémon is now Asleep."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me1-4",
+  "printings": [
+   "me1-4"
+  ],
+  "name": "Exeggcute",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 60,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Jam-Packed",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Search your deck for a Basic Grass Energy card and attach it to this Pokémon. Then, shuffle your deck."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv8-1",
+  "printings": [
+   "sv8-1",
+   "sv8-192"
+  ],
+  "name": "Exeggcute",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 30,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Precocious Evolution",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "If you go first, you can use this attack during your first turn. Search your deck for a card that evolves from this Pokémon and put it onto this Pokémon to evolve it. Then, shuffle your deck."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv9-18",
+  "printings": [
+   "sv9-18"
+  ],
+  "name": "Meowscarada",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2"
+  ],
+  "hp": 160,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Floragato",
+  "abilities": [
+   {
+    "name": "Showtime",
+    "text": "Once during your turn, if this Pokémon is on your Bench, you may switch it with your Active Pokémon."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Rising Bloom",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "90+",
+    "text": "If your opponent's Active Pokémon is a Pokémon ex, this attack does 90 more damage."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me5-4",
+  "printings": [
+   "me5-4",
+   "me5-96"
+  ],
+  "name": "Lurantis ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1",
+   "ex"
+  ],
+  "hp": 260,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Fomantis",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Lively Cutter",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "60+",
+    "text": "If this Pokémon was healed during this turn, this attack does 200 more damage."
+   },
+   {
+    "name": "Leaf Guard",
+    "cost": [
+     "Grass",
+     "Colorless"
+    ],
+    "damage": "140",
+    "text": "During your opponent's next turn, this Pokémon takes 50 less damage from attacks (after applying Weakness and Resistance)."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "zsv10pt5-11",
+  "printings": [
+   "zsv10pt5-11",
+   "zsv10pt5-96"
+  ],
+  "name": "Amoonguss",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 120,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Foongus",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Dangerous Reaction",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "30+",
+    "text": "If your opponent's Active Pokémon is affected by a Special Condition, this attack does 120 more damage."
+   },
+   {
+    "name": "Seed Bomb",
+    "cost": [
+     "Grass",
+     "Colorless"
+    ],
+    "damage": "60",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv7-11",
+  "printings": [
+   "sv7-11"
+  ],
+  "name": "Eldegoss",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 90,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Gossifleur",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Breezy Gift",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Put this Pokémon and all attached cards into your deck. If you do, search your deck for up to 3 cards and put them into your hand. Then, shuffle your deck."
+   },
+   {
+    "name": "Leafage",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "50",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me55-4",
+  "printings": [
+   "me55-4"
+  ],
+  "name": "Illumise",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 80,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [
+   {
+    "name": "Supereffective Pheromones",
+    "text": "If you have Volbeat in play, apply Weakness for both Active Pokémon as x3"
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Ram",
+    "cost": [
+     "Grass",
+     "Colorless"
+    ],
+    "damage": "30",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv6-10",
+  "printings": [
+   "sv6-10"
+  ],
+  "name": "Illumise",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Slowing Perfume",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "You can use this attack only if you go second, and only during your first turn. Shuffle 1 of your opponent's Benched Pokémon and all attached cards into their deck."
+   },
+   {
+    "name": "Glide",
+    "cost": [
+     "Grass",
+     "Colorless"
+    ],
+    "damage": "30",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv6-19",
+  "printings": [
+   "sv6-19"
+  ],
+  "name": "Iron Leaves",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic",
+   "Future"
+  ],
+  "hp": 120,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Recovery Net",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "",
+    "text": "Put up to 2 Pokémon from your discard pile into your hand."
+   },
+   {
+    "name": "Avenging Edge",
+    "cost": [
+     "Grass",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "100+",
+    "text": "If any of your Pokémon were Knocked Out by damage from an attack during your opponent's last turn, this attack does 60 more damage."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "mep-13",
+  "printings": [
+   "mep-13"
+  ],
+  "name": "Mega Venusaur ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2",
+   "ex",
+   "MEGA"
+  ],
+  "hp": 380,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Ivysaur",
+  "abilities": [
+   {
+    "name": "Solar Transfer",
+    "text": "As often as you like during your turn, you may use this Ability. Move a Basic Grass Energy from 1 of your Pokémon to another of your Pokémon."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Jungle Dump",
+    "cost": [
+     "Grass",
+     "Grass",
+     "Grass",
+     "Grass"
+    ],
+    "damage": "240",
+    "text": "Heal 30 damage from this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me4-3",
+  "printings": [
+   "me4-3",
+   "me4-98"
+  ],
+  "name": "Beedrill ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2",
+   "ex"
+  ],
+  "hp": 310,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Kakuna",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Rumbling Bees",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "110×",
+    "text": "This attack does 110 damage for each of your Beedrill and Beedrill ex in play."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv7-3",
+  "printings": [
+   "sv7-3",
+   "sv7-144",
+   "svp-133"
+  ],
+  "name": "Ledian",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 90,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Ledyba",
+  "abilities": [
+   {
+    "name": "Glittering Star Pattern",
+    "text": "When you play this Pokémon from your hand to evolve 1 of your Pokémon during your turn, you may switch in 1 of your opponent's Benched Pokémon that has 90 HP or less remaining to the Active Spot."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Swift",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "70",
+    "text": "This attack's damage isn't affected by Weakness or Resistance, or by any effects on your opponent's Active Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2-7",
+  "printings": [
+   "me2-7",
+   "me2-95"
+  ],
+  "name": "Ludicolo",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2"
+  ],
+  "hp": 160,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Lombre",
+  "abilities": [
+   {
+    "name": "Excited Heal",
+    "text": "Once during your turn, if you have any Grass Mega Evolution Pokémon ex in play, you may use this Ability. Heal 60 damage from 1 of your Pokémon."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Lunge Out",
+    "cost": [
+     "Grass",
+     "Colorless"
+    ],
+    "damage": "120",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2-4",
+  "printings": [
+   "me2-4",
+   "me2-108"
+  ],
+  "name": "Mega Heracross ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic",
+   "MEGA",
+   "ex"
+  ],
+  "hp": 280,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Juggernaut Horn",
+    "cost": [
+     "Grass",
+     "Grass"
+    ],
+    "damage": "100+",
+    "text": "If this Pokémon was damaged by an attack during your opponent's last turn, this attack does that much more damage."
+   },
+   {
+    "name": "Mountain Ramming",
+    "cost": [
+     "Grass",
+     "Grass",
+     "Grass"
+    ],
+    "damage": "170",
+    "text": "Discard the top 2 cards of your opponent's deck."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv8-9",
+  "printings": [
+   "sv8-9",
+   "sv8-194"
+  ],
+  "name": "Shiinotic",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 110,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Morelull",
+  "abilities": [
+   {
+    "name": "Calming Light",
+    "text": "Once during your turn, if this Pokémon is in the Active Spot, you may make your opponent's Active Pokémon Asleep."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Spiral Rush",
+    "cost": [
+     "Grass",
+     "Colorless"
+    ],
+    "damage": "60+",
+    "text": "Flip a coin until you get tails. This attack does 30 more damage for each heads."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv7-8",
+  "printings": [
+   "sv7-8"
+  ],
+  "name": "Mow Rotom",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 90,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Reaping Dash",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "30",
+    "text": "Before doing damage, discard all Pokémon Tools and Special Energy from your opponent's Active Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me1-17",
+  "printings": [
+   "me1-17",
+   "me1-137"
+  ],
+  "name": "Ninjask",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 80,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Nincada",
+  "abilities": [
+   {
+    "name": "Cast-Off Shell",
+    "text": "Once during your turn, when you play this Pokémon from your hand to evolve 1 of your Pokémon, you may use this Ability. Search your deck for a Shedinja and put it onto your Bench. Then, shuffle your deck."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "U-turn",
+    "cost": [
+     "Grass",
+     "Colorless"
+    ],
+    "damage": "90",
+    "text": "Switch this Pokémon with 1 of your Benched Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv5-5",
+  "printings": [
+   "sv5-5",
+   "sv5-163"
+  ],
+  "name": "Shiftry",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2"
+  ],
+  "hp": 150,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Nuzleaf",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Expelling Tornado",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "",
+    "text": "Choose 3 of your opponent's Benched Pokémon. If you do, shuffle all of your opponent's Benched Pokémon that you didn't choose, and all cards attached to those Pokémon, into their deck."
+   },
+   {
+    "name": "Energy Loop",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "140",
+    "text": "Put an Energy attached to this Pokémon into your hand."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2-10",
+  "printings": [
+   "me2-10"
+  ],
+  "name": "Lokix",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 120,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Nymble",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Low Kick",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "30",
+    "text": ""
+   },
+   {
+    "name": "Jumping Shot",
+    "cost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "150",
+    "text": "Shuffle this Pokémon and all attached cards into your deck."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv6-3",
+  "printings": [
+   "sv6-3",
+   "sv6-168"
+  ],
+  "name": "Pinsir",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 110,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Slow Crunch",
+    "cost": [
+     "Grass",
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Discard all Energy from this Pokémon. At the end of your opponent's next turn, the Defending Pokémon will be Knocked Out."
+   },
+   {
+    "name": "Superpowered Horns",
+    "cost": [
+     "Grass",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "100",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv6-22",
+  "printings": [
+   "sv6-22"
+  ],
+  "name": "Sinistcha",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 70,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Poltchageist",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Cursed Drop",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "",
+    "text": "Put 4 damage counters on your opponent's Pokémon in any way you like."
+   },
+   {
+    "name": "Spill the Tea",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "70×",
+    "text": "Discard up to 3 Grass Energy cards from your Pokémon. This attack does 70 damage for each card you discarded in this way."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv6-23",
+  "printings": [
+   "sv6-23",
+   "sv6-189",
+   "sv6-210"
+  ],
+  "name": "Sinistcha ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1",
+   "ex"
+  ],
+  "hp": 240,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Poltchageist",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Re-Brew",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Put 2 damage counters on 1 of your opponent's Pokémon for each Basic Grass Energy card in your discard pile. Then, shuffle those Energy cards into your deck."
+   },
+   {
+    "name": "Matcha Splash",
+    "cost": [
+     "Grass",
+     "Colorless"
+    ],
+    "damage": "120",
+    "text": "Heal 30 damage from each of your Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me4-7",
+  "printings": [
+   "me4-7"
+  ],
+  "name": "Chesnaught",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2"
+  ],
+  "hp": 180,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Quilladin",
+  "abilities": [
+   {
+    "name": "Needly Armor",
+    "text": "If this Pokémon is in the Active Spot and is damaged by an attack from your opponent's Pokémon (even if this Pokémon is Knocked Out), place 3 damage counters on the Attacking Pokémon for each Grass Energy attached to this Pokémon."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Impound",
+    "cost": [
+     "Grass",
+     "Grass",
+     "Colorless"
+    ],
+    "damage": "160",
+    "text": "During your opponent's next turn, the Defending Pokémon can't retreat."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv10-25",
+  "printings": [
+   "sv10-25"
+  ],
+  "name": "Rabsca ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1",
+   "ex"
+  ],
+  "hp": 250,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Rellor",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Upside-Down Draw",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Draw 3 cards from the bottom of your deck."
+   },
+   {
+    "name": "Psychic",
+    "cost": [
+     "Grass",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "20+",
+    "text": "This attack does 90 more damage for each Energy attached to your opponent's Active Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv10-24",
+  "printings": [
+   "sv10-24",
+   "sv8-13"
+  ],
+  "name": "Rellor",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 40,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Collect",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Draw a card."
+   },
+   {
+    "name": "Rollout",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "10",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me3-11",
+  "printings": [
+   "me3-11"
+  ],
+  "name": "Dartrix",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 100,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Rowlet",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Leafage",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "20",
+    "text": ""
+   },
+   {
+    "name": "Feather Shot",
+    "cost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Discard all Energy from this Pokémon, and this attack does 90 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv6pt5-4",
+  "printings": [
+   "sv6pt5-4"
+  ],
+  "name": "Dartrix",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 90,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Rowlet",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "United Wings",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "20×",
+    "text": "This attack does 20 damage for each Pokémon in your discard pile that has the United Wings attack."
+   },
+   {
+    "name": "Cutting Wind",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "30",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me3-10",
+  "printings": [
+   "me3-10",
+   "me3-90"
+  ],
+  "name": "Rowlet",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 80,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Find a Friend",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "",
+    "text": "Search your deck for a Pokémon, reveal it, and put it into your hand. Then, shuffle your deck."
+   },
+   {
+    "name": "Tackle",
+    "cost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "30",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv6pt5-3",
+  "printings": [
+   "sv6pt5-3"
+  ],
+  "name": "Rowlet",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Add On",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Draw a card."
+   },
+   {
+    "name": "Leafage",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "10",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv8-5",
+  "printings": [
+   "sv8-5"
+  ],
+  "name": "Scatterbug",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 40,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Call for Family",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Search your deck for a Basic Pokémon and put it onto your Bench. Then, shuffle your deck."
+   }
+  ],
+  "rules": []
+ }
+]

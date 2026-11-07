@@ -1,0 +1,175 @@
+{
+ "placing": 26,
+ "archetype": "Hop's Zacian",
+ "list_id": "26123",
+ "cards": [
+  {
+   "count": 3,
+   "name": "Hop's Zacian ex",
+   "set": "JTG",
+   "number": "111",
+   "pool_index": 767
+  },
+  {
+   "count": 3,
+   "name": "Duraludon",
+   "set": "SCR",
+   "number": "106",
+   "pool_index": 445
+  },
+  {
+   "count": 3,
+   "name": "Archaludon ex",
+   "set": "SSP",
+   "number": "130",
+   "pool_index": 95
+  },
+  {
+   "count": 2,
+   "name": "Hop's Snorlax",
+   "set": "JTG",
+   "number": "117",
+   "pool_index": 764
+  },
+  {
+   "count": 1,
+   "name": "Hop's Cramorant",
+   "set": "JTG",
+   "number": "138",
+   "pool_index": 757
+  },
+  {
+   "count": 1,
+   "name": "Meowth ex",
+   "set": "POR",
+   "number": "62",
+   "pool_index": 1125
+  },
+  {
+   "count": 1,
+   "name": "Latias ex",
+   "set": "SSP",
+   "number": "76",
+   "pool_index": 912
+  },
+  {
+   "count": 1,
+   "name": "Fezandipiti ex",
+   "set": "ASC",
+   "number": "142",
+   "pool_index": 547
+  },
+  {
+   "count": 4,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 3,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 2,
+   "name": "Iris's Fighting Spirit",
+   "set": "JTG",
+   "number": "149",
+   "pool_index": 2129
+  },
+  {
+   "count": 2,
+   "name": "Judge",
+   "set": "POR",
+   "number": "76",
+   "pool_index": 2138
+  },
+  {
+   "count": 1,
+   "name": "Kieran",
+   "set": "TWM",
+   "number": "154",
+   "pool_index": 2141
+  },
+  {
+   "count": 4,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 3,
+   "name": "Poké Pad",
+   "set": "POR",
+   "number": "81",
+   "pool_index": 2190
+  },
+  {
+   "count": 3,
+   "name": "Hop's Bag",
+   "set": "JTG",
+   "number": "147",
+   "pool_index": 2126
+  },
+  {
+   "count": 3,
+   "name": "Pokégear 3.0",
+   "set": "SVI",
+   "number": "186",
+   "pool_index": 2192
+  },
+  {
+   "count": 2,
+   "name": "Energy Search",
+   "set": "POR",
+   "number": "72",
+   "pool_index": 2088
+  },
+  {
+   "count": 2,
+   "name": "Night Stretcher",
+   "set": "ASC",
+   "number": "196",
+   "pool_index": 2177
+  },
+  {
+   "count": 1,
+   "name": "Secret Box",
+   "set": "TWM",
+   "number": "163",
+   "pool_index": 2222
+  },
+  {
+   "count": 4,
+   "name": "Hop's Choice Band",
+   "set": "JTG",
+   "number": "148",
+   "pool_index": 2127
+  },
+  {
+   "count": 1,
+   "name": "Air Balloon",
+   "set": "ASC",
+   "number": "181",
+   "pool_index": 2014
+  },
+  {
+   "count": 3,
+   "name": "Postwick",
+   "set": "JTG",
+   "number": "154",
+   "pool_index": 2196
+  },
+  {
+   "count": 7,
+   "name": "Metal Energy",
+   "set": "MEE",
+   "number": "16",
+   "pool_index": 28
+  }
+ ]
+}

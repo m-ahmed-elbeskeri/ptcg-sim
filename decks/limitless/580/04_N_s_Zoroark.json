@@ -1,0 +1,182 @@
+{
+ "placing": 4,
+ "archetype": "N's Zoroark",
+ "list_id": "30007",
+ "cards": [
+  {
+   "count": 4,
+   "name": "N's Zorua",
+   "set": "JTG",
+   "number": "97",
+   "pool_index": 1219
+  },
+  {
+   "count": 4,
+   "name": "N's Zoroark ex",
+   "set": "JTG",
+   "number": "98",
+   "pool_index": 1218
+  },
+  {
+   "count": 2,
+   "name": "N's Zekrom",
+   "set": "ASC",
+   "number": "155",
+   "pool_index": 1217
+  },
+  {
+   "count": 2,
+   "name": "Munkidori",
+   "set": "TWM",
+   "number": "95",
+   "pool_index": 1198
+  },
+  {
+   "count": 1,
+   "name": "N's Reshiram",
+   "set": "JTG",
+   "number": "116",
+   "pool_index": 1211
+  },
+  {
+   "count": 1,
+   "name": "Meowth ex",
+   "set": "POR",
+   "number": "62",
+   "pool_index": 1125
+  },
+  {
+   "count": 1,
+   "name": "Pecharunt ex",
+   "set": "SFA",
+   "number": "39",
+   "pool_index": 1317
+  },
+  {
+   "count": 1,
+   "name": "Yveltal",
+   "set": "MEG",
+   "number": "88",
+   "pool_index": 1967
+  },
+  {
+   "count": 1,
+   "name": "Budew",
+   "set": "ASC",
+   "number": "16",
+   "pool_index": 197
+  },
+  {
+   "count": 4,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 4,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 2,
+   "name": "Black Belt's Training",
+   "set": "JTG",
+   "number": "143",
+   "pool_index": 2037
+  },
+  {
+   "count": 1,
+   "name": "Cyrano",
+   "set": "SSP",
+   "number": "170",
+   "pool_index": 2070
+  },
+  {
+   "count": 1,
+   "name": "Judge",
+   "set": "POR",
+   "number": "76",
+   "pool_index": 2138
+  },
+  {
+   "count": 4,
+   "name": "Buddy-Buddy Poffin",
+   "set": "TEF",
+   "number": "144",
+   "pool_index": 2046
+  },
+  {
+   "count": 4,
+   "name": "N's PP Up",
+   "set": "JTG",
+   "number": "153",
+   "pool_index": 2173
+  },
+  {
+   "count": 4,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 2,
+   "name": "Night Stretcher",
+   "set": "ASC",
+   "number": "196",
+   "pool_index": 2177
+  },
+  {
+   "count": 2,
+   "name": "Poké Pad",
+   "set": "POR",
+   "number": "81",
+   "pool_index": 2190
+  },
+  {
+   "count": 1,
+   "name": "Unfair Stamp",
+   "set": "TWM",
+   "number": "165",
+   "pool_index": 2259
+  },
+  {
+   "count": 1,
+   "name": "Special Red Card",
+   "set": "CRI",
+   "number": "82",
+   "pool_index": 2224
+  },
+  {
+   "count": 2,
+   "name": "Punk Helmet",
+   "set": "PFL",
+   "number": "92",
+   "pool_index": 2203
+  },
+  {
+   "count": 2,
+   "name": "N's Castle",
+   "set": "JTG",
+   "number": "152",
+   "pool_index": 2172
+  },
+  {
+   "count": 2,
+   "name": "Team Rocket's Watchtower",
+   "set": "DRI",
+   "number": "180",
+   "pool_index": 2248
+  },
+  {
+   "count": 7,
+   "name": "Darkness Energy",
+   "set": "MEE",
+   "number": "15",
+   "pool_index": 14
+  }
+ ]
+}

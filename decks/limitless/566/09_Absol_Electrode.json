@@ -1,0 +1,238 @@
+{
+ "placing": 9,
+ "archetype": "Absol Electrode",
+ "list_id": "26815",
+ "cards": [
+  {
+   "count": 4,
+   "name": "Unown",
+   "set": "AOR",
+   "number": "30",
+   "pool_index": 1870
+  },
+  {
+   "count": 1,
+   "name": "Voltorb",
+   "set": "ROS",
+   "number": "21",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "Electrode-GX",
+   "set": "CES",
+   "number": "48",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Toedscool",
+   "set": "PAR",
+   "number": "16",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "Toedscruel",
+   "set": "PAR",
+   "number": "17",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Mega Absol ex",
+   "set": "MEG",
+   "number": "86",
+   "pool_index": 1042
+  },
+  {
+   "count": 1,
+   "name": "Sableye V",
+   "set": "SSH",
+   "number": "120",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Gengar & Mimikyu-GX",
+   "set": "TEU",
+   "number": "53",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Dedenne-GX",
+   "set": "UNB",
+   "number": "57",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Squawkabilly ex",
+   "set": "PAL",
+   "number": "169",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "Iono",
+   "set": "PAL",
+   "number": "185",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "Guzma",
+   "set": "BUS",
+   "number": "115",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Plumeria",
+   "set": "BUS",
+   "number": "120",
+   "pool_index": null
+  },
+  {
+   "count": 4,
+   "name": "Battle VIP Pass",
+   "set": "FST",
+   "number": "225",
+   "pool_index": null
+  },
+  {
+   "count": 4,
+   "name": "Trainers' Mail",
+   "set": "ROS",
+   "number": "92",
+   "pool_index": null
+  },
+  {
+   "count": 4,
+   "name": "Rescue Carrier",
+   "set": "EVS",
+   "number": "154",
+   "pool_index": null
+  },
+  {
+   "count": 3,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 3,
+   "name": "Rescue Stretcher",
+   "set": "GRI",
+   "number": "130",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "Hisuian Heavy Ball",
+   "set": "ASR",
+   "number": "146",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "VS Seeker",
+   "set": "PHF",
+   "number": "109",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Battle Compressor",
+   "set": "PHF",
+   "number": "92",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Escape Rope",
+   "set": "BST",
+   "number": "125",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Canceling Cologne",
+   "set": "ASR",
+   "number": "136",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Secret Box",
+   "set": "TWM",
+   "number": "163",
+   "pool_index": 2222
+  },
+  {
+   "count": 1,
+   "name": "Float Stone",
+   "set": "BKT",
+   "number": "137",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Muscle Band",
+   "set": "XY",
+   "number": "121",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Forest Seal Stone",
+   "set": "SIT",
+   "number": "156",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "Silent Lab",
+   "set": "PRC",
+   "number": "140",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Path to the Peak",
+   "set": "CRE",
+   "number": "148",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "PokéStop",
+   "set": "PGO",
+   "number": "68",
+   "pool_index": null
+  },
+  {
+   "count": 4,
+   "name": "Prism Energy",
+   "set": "ASC",
+   "number": "216",
+   "pool_index": 33
+  },
+  {
+   "count": 2,
+   "name": "Darkness Energy",
+   "set": "MEE",
+   "number": "15",
+   "pool_index": 14
+  },
+  {
+   "count": 1,
+   "name": "Telepathic Psychic Energy",
+   "set": "POR",
+   "number": "88",
+   "pool_index": 39
+  }
+ ]
+}

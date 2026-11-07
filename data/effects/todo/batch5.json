@@ -1,0 +1,1274 @@
+[
+ {
+  "id": "me2pt5-159",
+  "name": "Drakloak",
+  "stage": 1,
+  "from": "Dreepy",
+  "hp": 90,
+  "type": "Dragon",
+  "tags": [],
+  "decks_playing": 352,
+  "ability": {
+   "name": "Recon Directive",
+   "text": "Once during your turn, you may look at the top 2 cards of your deck and put 1 of them into your hand. Put the other card on the bottom of your deck."
+  },
+  "attacks": [
+   {
+    "name": "Dragon Headbutt",
+    "cost": [
+     "Fire",
+     "Psychic"
+    ],
+    "imported_damage": 70,
+    "text": ""
+   }
+  ]
+ },
+ {
+  "id": "me1-104",
+  "name": "Mega Kangaskhan ex",
+  "stage": 0,
+  "from": null,
+  "hp": 300,
+  "type": "Colorless",
+  "tags": [
+   "ex",
+   "mega"
+  ],
+  "decks_playing": 167,
+  "ability": {
+   "name": "Run Errand",
+   "text": "Once during your turn, if this Pokémon is in the Active Spot, you may use this Ability. Draw 2 cards. You can't use more than 1 Run Errand Ability each turn."
+  },
+  "attacks": [
+   {
+    "name": "Rapid-Fire Combo",
+    "cost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "imported_damage": 200,
+    "text": "200+ Flip a coin until you get tails. This attack does 50 more damage for each heads."
+   }
+  ]
+ },
+ {
+  "id": "sv8pt5-37",
+  "name": "Dusknoir",
+  "stage": 2,
+  "from": "Dusclops",
+  "hp": 160,
+  "type": "Psychic",
+  "tags": [],
+  "decks_playing": 98,
+  "ability": {
+   "name": "Cursed Blast",
+   "text": "Once during your turn, you may put 13 damage counters on 1 of your opponent's Pokémon. If you use this Ability, this Pokémon is Knocked Out."
+  },
+  "attacks": [
+   {
+    "name": "Shadow Bind",
+    "cost": [
+     "Psychic",
+     "Psychic",
+     "Colorless"
+    ],
+    "imported_damage": 150,
+    "text": "150 During your opponent's next turn, the Defending Pokémon can't retreat."
+   }
+  ]
+ },
+ {
+  "id": "me1-88",
+  "name": "Yveltal",
+  "stage": 0,
+  "from": null,
+  "hp": 110,
+  "type": "Darkness",
+  "tags": [],
+  "decks_playing": 74,
+  "attacks": [
+   {
+    "name": "Clutch",
+    "cost": [
+     "Darkness"
+    ],
+    "imported_damage": 20,
+    "text": "20 During your opponent's next turn, the Defending Pokémon can't retreat."
+   },
+   {
+    "name": "Dark Feather",
+    "cost": [
+     "Darkness",
+     "Darkness",
+     "Colorless"
+    ],
+    "imported_damage": 110,
+    "text": ""
+   }
+  ]
+ },
+ {
+  "id": "sv8pt5-176",
+  "name": "Iron Leaves ex",
+  "stage": 0,
+  "from": null,
+  "hp": 220,
+  "type": "Grass",
+  "tags": [
+   "ex",
+   "future"
+  ],
+  "decks_playing": 65,
+  "ability": {
+   "name": "Rapid Vernier",
+   "text": "When you play this Pokémon from your hand onto your Bench during your turn, you may switch it with your Active Pokémon. If you do, you may move any amount of Energy from your other Pokémon to this Pokémon."
+  },
+  "attacks": [
+   {
+    "name": "Prism Edge",
+    "cost": [
+     "Grass",
+     "Grass",
+     "Colorless"
+    ],
+    "imported_damage": 180,
+    "text": "180 During your next turn, this Pokémon can't attack."
+   }
+  ]
+ },
+ {
+  "id": "me1-55",
+  "name": "Kadabra",
+  "stage": 1,
+  "from": "Abra",
+  "hp": 80,
+  "type": "Psychic",
+  "tags": [],
+  "decks_playing": 56,
+  "ability": {
+   "name": "Psychic Draw",
+   "text": "Once during your turn, when you play this Pokémon from your hand to evolve 1 of your Pokémon, you may use this Ability. Draw 2 cards."
+  },
+  "attacks": [
+   {
+    "name": "Super Psy Bolt",
+    "cost": [
+     "Psychic"
+    ],
+    "imported_damage": 30,
+    "text": ""
+   }
+  ]
+ },
+ {
+  "id": "sv9-24",
+  "name": "Blaziken ex",
+  "stage": 2,
+  "from": "Combusken",
+  "hp": 320,
+  "type": "Fire",
+  "tags": [
+   "ex"
+  ],
+  "decks_playing": 44,
+  "ability": {
+   "name": "Seething Spirit",
+   "text": "Once during your turn, you may attach a Basic Energy card from your discard pile to 1 of your Pokémon."
+  },
+  "attacks": [
+   {
+    "name": "Smolder-sault",
+    "cost": [
+     "Fire",
+     "Colorless"
+    ],
+    "imported_damage": 200,
+    "text": "200 During your next turn, this Pokémon can't attack."
+   }
+  ]
+ },
+ {
+  "id": "sv8-111",
+  "name": "Passimian",
+  "stage": 0,
+  "from": null,
+  "hp": 110,
+  "type": "Fighting",
+  "tags": [],
+  "decks_playing": 43,
+  "attacks": [
+   {
+    "name": "Coordinated Throwing",
+    "cost": [
+     "Fighting",
+     "Colorless"
+    ],
+    "imported_damage": 20,
+    "text": "20× This attack does 20 damage for each of your Basic Pokémon in play."
+   }
+  ]
+ },
+ {
+  "id": "sv5-24",
+  "name": "Rabsca",
+  "stage": 1,
+  "from": "Rellor",
+  "hp": 70,
+  "type": "Grass",
+  "tags": [],
+  "decks_playing": 33,
+  "ability": {
+   "name": "Spherical Shield",
+   "text": "Prevent all damage from and effects of attacks from your opponent's Pokémon done to your Benched Pokémon."
+  },
+  "attacks": [
+   {
+    "name": "Psychic",
+    "cost": [
+     "Grass"
+    ],
+    "imported_damage": 10,
+    "text": "10+ This attack does 30 more damage for each Energy attached to your opponent's Active Pokémon."
+   }
+  ]
+ },
+ {
+  "id": "me2pt5-154",
+  "name": "N's Reshiram",
+  "stage": 0,
+  "from": null,
+  "hp": 130,
+  "type": "Dragon",
+  "tags": [],
+  "decks_playing": 32,
+  "attacks": [
+   {
+    "name": "Powerful Rage",
+    "cost": [
+     "Fire",
+     "Lightning"
+    ],
+    "imported_damage": 20,
+    "text": "20× This attack does 20 damage for each damage counter on this Pokémon."
+   },
+   {
+    "name": "Virtuous Flame",
+    "cost": [
+     "Fire",
+     "Fire",
+     "Lightning",
+     "Colorless"
+    ],
+    "imported_damage": 170,
+    "text": ""
+   }
+  ]
+ },
+ {
+  "id": "me2pt5-8",
+  "name": "Chikorita",
+  "stage": 0,
+  "from": null,
+  "hp": 70,
+  "type": "Grass",
+  "tags": [],
+  "decks_playing": 28,
+  "attacks": [
+   {
+    "name": "Growl",
+    "cost": [
+     "Colorless"
+    ],
+    "imported_damage": 0,
+    "text": "During your opponent's next turn, attacks used by the Defending Pokémon do 20 less damage (before applying Weakness and Resistance)."
+   },
+   {
+    "name": "Seed Bomb",
+    "cost": [
+     "Grass",
+     "Grass"
+    ],
+    "imported_damage": 30,
+    "text": ""
+   }
+  ]
+ },
+ {
+  "id": "sv10-11",
+  "name": "Dwebble",
+  "stage": 0,
+  "from": null,
+  "hp": 70,
+  "type": "Grass",
+  "tags": [],
+  "decks_playing": 26,
+  "attacks": [
+   {
+    "name": "Ascension",
+    "cost": [
+     "Colorless"
+    ],
+    "imported_damage": 0,
+    "text": "Search your deck for a card that evolves from this Pokémon and put it onto this Pokémon to evolve it. Then, shuffle your deck."
+   }
+  ]
+ },
+ {
+  "id": "me2pt5-47",
+  "name": "Mega Froslass ex",
+  "stage": 1,
+  "from": "Snorunt",
+  "hp": 310,
+  "type": "Water",
+  "tags": [
+   "ex",
+   "mega"
+  ],
+  "decks_playing": 23,
+  "attacks": [
+   {
+    "name": "Resentful Refrain",
+    "cost": [
+     "Water"
+    ],
+    "imported_damage": 50,
+    "text": "50× This attack does 50 damage for each card in your opponent's hand."
+   },
+   {
+    "name": "Absolute Snow",
+    "cost": [
+     "Water",
+     "Colorless",
+     "Colorless"
+    ],
+    "imported_damage": 150,
+    "text": "150 Your opponent's Active Pokémon is now Asleep."
+   }
+  ]
+ },
+ {
+  "id": "me2-83",
+  "name": "Buneary",
+  "stage": 0,
+  "from": null,
+  "hp": 70,
+  "type": "Colorless",
+  "tags": [],
+  "decks_playing": 21,
+  "attacks": [
+   {
+    "name": "Run Around",
+    "cost": [
+     "Colorless"
+    ],
+    "imported_damage": 0,
+    "text": "Switch this Pokémon with 1 of your Benched Pokémon."
+   },
+   {
+    "name": "Kick",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "imported_damage": 20,
+    "text": ""
+   }
+  ]
+ },
+ {
+  "id": "sv8-87",
+  "name": "Dedenne",
+  "stage": 0,
+  "from": null,
+  "hp": 70,
+  "type": "Psychic",
+  "tags": [],
+  "decks_playing": 18,
+  "attacks": [
+   {
+    "name": "Electromagnetic Sonar",
+    "cost": [
+     "Colorless"
+    ],
+    "imported_damage": 0,
+    "text": "Put a Trainer card from your discard pile into your hand."
+   },
+   {
+    "name": "Gnaw",
+    "cost": [
+     "Psychic"
+    ],
+    "imported_damage": 30,
+    "text": ""
+   }
+  ]
+ },
+ {
+  "id": "sv8-100",
+  "name": "Annihilape",
+  "stage": 2,
+  "from": "Primeape",
+  "hp": 140,
+  "type": "Fighting",
+  "tags": [],
+  "decks_playing": 14,
+  "attacks": [
+   {
+    "name": "Tantrum",
+    "cost": [
+     "Fighting"
+    ],
+    "imported_damage": 130,
+    "text": "130 This Pokémon is now Confused."
+   },
+   {
+    "name": "Destined Fight",
+    "cost": [
+     "Fighting",
+     "Colorless"
+    ],
+    "imported_damage": 0,
+    "text": "Both Active Pokémon are Knocked Out."
+   }
+  ]
+ },
+ {
+  "id": "sv10-154",
+  "name": "Team Rocket's Porygon2",
+  "stage": 1,
+  "from": "Team Rocket's Porygon",
+  "hp": 90,
+  "type": "Colorless",
+  "tags": [],
+  "decks_playing": 13,
+  "attacks": [
+   {
+    "name": "R Command",
+    "cost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "imported_damage": 20,
+    "text": "20× This attack does 20 damage for each Supporter card that has \"Team Rocket\" in its name in your discard pile."
+   }
+  ]
+ },
+ {
+  "id": "sv8-18",
+  "name": "Paldean Tauros",
+  "stage": 0,
+  "from": null,
+  "hp": 130,
+  "type": "Fire",
+  "tags": [],
+  "decks_playing": 11,
+  "attacks": [
+   {
+    "name": "Rear Kick",
+    "cost": [
+     "Fire"
+    ],
+    "imported_damage": 30,
+    "text": ""
+   },
+   {
+    "name": "Spirited Tackle",
+    "cost": [
+     "Fire",
+     "Colorless",
+     "Colorless"
+    ],
+    "imported_damage": 90,
+    "text": "90+ If your opponent's Active Pokémon is a Stage 1 Pokémon, this attack does 90 more damage."
+   }
+  ]
+ },
+ {
+  "id": "me2pt5-88",
+  "name": "Kirlia",
+  "stage": 1,
+  "from": "Ralts",
+  "hp": 100,
+  "type": "Psychic",
+  "tags": [],
+  "decks_playing": 11,
+  "attacks": [
+   {
+    "name": "Call Sign",
+    "cost": [
+     "Psychic"
+    ],
+    "imported_damage": 0,
+    "text": "Search your deck for up to 3 Pokémon, reveal them, and put them into your hand. Then, shuffle your deck."
+   },
+   {
+    "name": "Psyshot",
+    "cost": [
+     "Psychic"
+    ],
+    "imported_damage": 30,
+    "text": ""
+   }
+  ]
+ },
+ {
+  "id": "me2pt5-79",
+  "name": "Team Rocket's Mewtwo ex",
+  "stage": 0,
+  "from": null,
+  "hp": 280,
+  "type": "Psychic",
+  "tags": [
+   "ex"
+  ],
+  "decks_playing": 10,
+  "ability": {
+   "name": "Power Saver",
+   "text": "This Pokémon can't attack unless you have 4 or more Team Rocket's Pokémon in play."
+  },
+  "attacks": [
+   {
+    "name": "Erasure Ball",
+    "cost": [
+     "Psychic",
+     "Psychic",
+     "Colorless"
+    ],
+    "imported_damage": 160,
+    "text": "160+ You may discard up to 2 Energy from your Benched Pokémon. This attack does 60 more damage for each card you discarded in this way."
+   }
+  ]
+ },
+ {
+  "id": "zsv10pt5-40",
+  "name": "Elgyem",
+  "stage": 0,
+  "from": null,
+  "hp": 60,
+  "type": "Psychic",
+  "tags": [],
+  "decks_playing": 9,
+  "attacks": [
+   {
+    "name": "Slight Shift",
+    "cost": [
+     "Psychic"
+    ],
+    "imported_damage": 0,
+    "text": "Move an Energy from 1 of your opponent's Pokémon to another of their Pokémon."
+   },
+   {
+    "name": "Beam",
+    "cost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "imported_damage": 40,
+    "text": ""
+   }
+  ]
+ },
+ {
+  "id": "sv8-97",
+  "name": "Gimmighoul",
+  "stage": 0,
+  "from": null,
+  "hp": 70,
+  "type": "Psychic",
+  "tags": [],
+  "decks_playing": 8,
+  "attacks": [
+   {
+    "name": "Minor Errand-Running",
+    "cost": [
+     "Colorless"
+    ],
+    "imported_damage": 0,
+    "text": "Search your deck for up to 2 Basic Energy cards, reveal them, and put them into your hand. Then, shuffle your deck."
+   },
+   {
+    "name": "Tackle",
+    "cost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "imported_damage": 50,
+    "text": ""
+   }
+  ]
+ },
+ {
+  "id": "sv10-23",
+  "name": "Arboliva ex",
+  "stage": 2,
+  "from": "Dolliv",
+  "hp": 310,
+  "type": "Grass",
+  "tags": [
+   "ex"
+  ],
+  "decks_playing": 8,
+  "attacks": [
+   {
+    "name": "Oil Salvo",
+    "cost": [
+     "Grass"
+    ],
+    "imported_damage": 0,
+    "text": "Choose 1 of your opponent's Pokémon 6 times. (You can choose the same Pokémon more than once.) For each time you chose a Pokémon, do 20 damage to it. This damage isn't affected by Weakness or Resistance."
+   },
+   {
+    "name": "Aroma Shot",
+    "cost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "imported_damage": 160,
+    "text": "160 This Pokémon recovers from all Special Conditions."
+   }
+  ]
+ },
+ {
+  "id": "me2pt5-111",
+  "name": "Cynthia's Garchomp ex",
+  "stage": 2,
+  "from": "Cynthia's Gabite",
+  "hp": 330,
+  "type": "Fighting",
+  "tags": [
+   "ex"
+  ],
+  "decks_playing": 7,
+  "attacks": [
+   {
+    "name": "Corkscrew Dive",
+    "cost": [
+     "Fighting"
+    ],
+    "imported_damage": 100,
+    "text": "100 You may draw cards until you have 6 cards in your hand."
+   },
+   {
+    "name": "Draconic Buster",
+    "cost": [
+     "Fighting",
+     "Fighting"
+    ],
+    "imported_damage": 260,
+    "text": "260 Discard all Energy from this Pokémon."
+   }
+  ]
+ },
+ {
+  "id": "zsv10pt5-67",
+  "name": "Genesect ex",
+  "stage": 0,
+  "from": null,
+  "hp": 220,
+  "type": "Metal",
+  "tags": [
+   "ex"
+  ],
+  "decks_playing": 6,
+  "ability": {
+   "name": "Metallic Signal",
+   "text": "Once during your turn, you may search your deck for up to 2 Evolution Metal Pokémon, reveal them, and put them into your hand. Then, shuffle your deck."
+  },
+  "attacks": [
+   {
+    "name": "Protect Charge",
+    "cost": [
+     "Metal",
+     "Metal",
+     "Colorless"
+    ],
+    "imported_damage": 150,
+    "text": "150 During your opponent's next turn, this Pokémon takes 30 less damage from attacks (after applying Weakness and Resistance)."
+   }
+  ]
+ },
+ {
+  "id": "sv6-110",
+  "name": "Ting-Lu",
+  "stage": 0,
+  "from": null,
+  "hp": 140,
+  "type": "Fighting",
+  "tags": [],
+  "decks_playing": 6,
+  "attacks": [
+   {
+    "name": "Ground Crasher",
+    "cost": [
+     "Fighting"
+    ],
+    "imported_damage": 30,
+    "text": "30 If a Stadium is in play, this attack also does 30 damage to each of your opponent's Benched Pokémon, and discard that Stadium. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+   },
+   {
+    "name": "Hammer In",
+    "cost": [
+     "Fighting",
+     "Fighting",
+     "Colorless"
+    ],
+    "imported_damage": 110,
+    "text": ""
+   }
+  ]
+ },
+ {
+  "id": "me5-35",
+  "name": "Spiritomb",
+  "stage": 0,
+  "from": null,
+  "hp": 60,
+  "type": "Psychic",
+  "tags": [],
+  "decks_playing": 5,
+  "attacks": [
+   {
+    "name": "Spiritual End",
+    "cost": [
+     "Psychic"
+    ],
+    "imported_damage": 0,
+    "text": "If you have 13 or more Pokémon that have the Hide 'n' Sneak Ability in your discard pile, choose 2 of your opponent's Pokémon and quadruple the number of damage counters on each of them."
+   }
+  ]
+ },
+ {
+  "id": "sv7-111",
+  "name": "Raging Bolt",
+  "stage": 0,
+  "from": null,
+  "hp": 130,
+  "type": "Dragon",
+  "tags": [
+   "ancient"
+  ],
+  "decks_playing": 4,
+  "attacks": [
+   {
+    "name": "Thunderburst Storm",
+    "cost": [
+     "Lightning",
+     "Fighting"
+    ],
+    "imported_damage": 0,
+    "text": "This attack does 30 damage to 1 of your opponent's Pokémon for each Energy attached to this Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+   },
+   {
+    "name": "Dragon Headbutt",
+    "cost": [
+     "Lightning",
+     "Fighting",
+     "Colorless"
+    ],
+    "imported_damage": 130,
+    "text": ""
+   }
+  ]
+ },
+ {
+  "id": "me1-107",
+  "name": "Buneary",
+  "stage": 0,
+  "from": null,
+  "hp": 70,
+  "type": "Colorless",
+  "tags": [],
+  "decks_playing": 4,
+  "attacks": [
+   {
+    "name": "Charm",
+    "cost": [
+     "Colorless"
+    ],
+    "imported_damage": 0,
+    "text": "During your opponent's next turn, attacks used by the Defending Pokémon do 20 less damage (before applying Weakness and Resistance)."
+   },
+   {
+    "name": "Skip",
+    "cost": [
+     "Colorless"
+    ],
+    "imported_damage": 10,
+    "text": ""
+   }
+  ]
+ },
+ {
+  "id": "sv10-42",
+  "name": "Blaziken",
+  "stage": 2,
+  "from": "Combusken",
+  "hp": 170,
+  "type": "Fire",
+  "tags": [],
+  "decks_playing": 3,
+  "attacks": [
+   {
+    "name": "Heat Blast",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "imported_damage": 70,
+    "text": ""
+   },
+   {
+    "name": "Inferno Kick Flurry",
+    "cost": [
+     "Fire",
+     "Fire",
+     "Colorless"
+    ],
+    "imported_damage": 120,
+    "text": "120 Discard 2 Energy from this Pokémon. This attack also does 120 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+   }
+  ]
+ },
+ {
+  "id": "me4-21",
+  "name": "Frogadier",
+  "stage": 1,
+  "from": "Froakie",
+  "hp": 100,
+  "type": "Water",
+  "tags": [],
+  "decks_playing": 3,
+  "attacks": [
+   {
+    "name": "Summoning Jutsu",
+    "cost": [
+     "Water"
+    ],
+    "imported_damage": 0,
+    "text": "Search your deck for up to 3 Pokémon, reveal them, and put them into your hand. Then, shuffle your deck."
+   },
+   {
+    "name": "Aqua Edge",
+    "cost": [
+     "Water",
+     "Water"
+    ],
+    "imported_damage": 50,
+    "text": ""
+   }
+  ]
+ },
+ {
+  "id": "me2-34",
+  "name": "Pawmot",
+  "stage": 2,
+  "from": "Pawmo",
+  "hp": 140,
+  "type": "Lightning",
+  "tags": [],
+  "decks_playing": 3,
+  "attacks": [
+   {
+    "name": "Voltaic Fist",
+    "cost": [
+     "Lightning",
+     "Lightning"
+    ],
+    "imported_damage": 130,
+    "text": "130 You may have this Pokémon also do 60 damage to itself and make your opponent's Active Pokémon Paralyzed."
+   }
+  ]
+ },
+ {
+  "id": "sv8pt5-77",
+  "name": "Hoothoot",
+  "stage": 0,
+  "from": null,
+  "hp": 80,
+  "type": "Colorless",
+  "tags": [],
+  "decks_playing": 2,
+  "ability": {
+   "name": "Insomnia",
+   "text": "This Pokémon can't be Asleep."
+  },
+  "attacks": [
+   {
+    "name": "Tackle",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "imported_damage": 20,
+    "text": ""
+   }
+  ]
+ },
+ {
+  "id": "sv8-86",
+  "name": "Sylveon ex",
+  "stage": 1,
+  "from": "Eevee",
+  "hp": 270,
+  "type": "Psychic",
+  "tags": [
+   "ex",
+   "tera"
+  ],
+  "decks_playing": 2,
+  "attacks": [
+   {
+    "name": "Magical Charm",
+    "cost": [
+     "Psychic",
+     "Colorless",
+     "Colorless"
+    ],
+    "imported_damage": 160,
+    "text": "160 During your opponent's next turn, attacks used by the Defending Pokémon do 100 less damage (before applying Weakness and Resistance)."
+   },
+   {
+    "name": "Angelite",
+    "cost": [
+     "Water",
+     "Lightning",
+     "Psychic"
+    ],
+    "imported_damage": 0,
+    "text": "Choose 2 of your opponent's Benched Pokémon. Shuffle those Pokémon and all attached cards into your opponent's deck. If 1 of your Pokémon used Angelite during your last turn, this attack can't be used."
+   }
+  ]
+ },
+ {
+  "id": "sv6-16",
+  "name": "Rillaboom",
+  "stage": 2,
+  "from": "Thwackey",
+  "hp": 180,
+  "type": "Grass",
+  "tags": [],
+  "decks_playing": 2,
+  "attacks": [
+   {
+    "name": "Drum Beating",
+    "cost": [
+     "Grass"
+    ],
+    "imported_damage": 60,
+    "text": "60 During your opponent's next turn, attacks used by the Defending Pokémon cost Colorless more, and its Retreat Cost is Colorless more."
+   },
+   {
+    "name": "Wood Hammer",
+    "cost": [
+     "Grass",
+     "Grass"
+    ],
+    "imported_damage": 180,
+    "text": "180 This Pokémon also does 50 damage to itself."
+   }
+  ]
+ },
+ {
+  "id": "sv10-16",
+  "name": "Applin",
+  "stage": 0,
+  "from": null,
+  "hp": 40,
+  "type": "Grass",
+  "tags": [],
+  "decks_playing": 2,
+  "attacks": [
+   {
+    "name": "Mini Drain",
+    "cost": [
+     "Grass"
+    ],
+    "imported_damage": 10,
+    "text": "10 Heal 10 damage from this Pokémon."
+   }
+  ]
+ },
+ {
+  "id": "me55-102",
+  "name": "Jirachi ex",
+  "stage": 0,
+  "from": null,
+  "hp": 160,
+  "type": "Metal",
+  "tags": [
+   "ex"
+  ],
+  "decks_playing": 2,
+  "attacks": [
+   {
+    "name": "Wish Granter",
+    "cost": [
+     "Colorless"
+    ],
+    "imported_damage": 0,
+    "text": "Draw cards until you have 7 cards in your hand."
+   },
+   {
+    "name": "Swift",
+    "cost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "imported_damage": 150,
+    "text": "150 This attack's damage isn't affected by Weakness or Resistance, or by any effects on your opponent's Active Pokémon."
+   }
+  ]
+ },
+ {
+  "id": "me2-8",
+  "name": "Genesect",
+  "stage": 0,
+  "from": null,
+  "hp": 120,
+  "type": "Grass",
+  "tags": [],
+  "decks_playing": 2,
+  "attacks": [
+   {
+    "name": "Bug's Cannon",
+    "cost": [
+     "Grass"
+    ],
+    "imported_damage": 0,
+    "text": "This attack does 20 damage to 1 of your opponent's Pokémon for each Grass Energy attached to this Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+   },
+   {
+    "name": "Speed Attack",
+    "cost": [
+     "Grass",
+     "Grass",
+     "Colorless"
+    ],
+    "imported_damage": 110,
+    "text": ""
+   }
+  ]
+ },
+ {
+  "id": "me2-27",
+  "name": "Piplup",
+  "stage": 0,
+  "from": null,
+  "hp": 70,
+  "type": "Water",
+  "tags": [],
+  "decks_playing": 2,
+  "attacks": [
+   {
+    "name": "Call for Support",
+    "cost": [
+     "Colorless"
+    ],
+    "imported_damage": 0,
+    "text": "Search your deck for a Supporter card, reveal it, and put it into your hand. Then, shuffle your deck."
+   },
+   {
+    "name": "Tackle",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "imported_damage": 20,
+    "text": ""
+   }
+  ]
+ },
+ {
+  "id": "sv9-111",
+  "name": "Hop's Zacian ex",
+  "stage": 0,
+  "from": null,
+  "hp": 230,
+  "type": "Metal",
+  "tags": [
+   "ex"
+  ],
+  "decks_playing": 1,
+  "attacks": [
+   {
+    "name": "Insta-Strike",
+    "cost": [
+     "Colorless"
+    ],
+    "imported_damage": 30,
+    "text": "30 This attack also does 30 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+   },
+   {
+    "name": "Brave Slash",
+    "cost": [
+     "Metal",
+     "Metal",
+     "Metal",
+     "Colorless"
+    ],
+    "imported_damage": 240,
+    "text": "240 During your next turn, this Pokémon can't use Brave Slash."
+   }
+  ]
+ },
+ {
+  "id": "sv8-42",
+  "name": "Milotic ex",
+  "stage": 1,
+  "from": "Feebas",
+  "hp": 270,
+  "type": "Water",
+  "tags": [
+   "ex"
+  ],
+  "decks_playing": 1,
+  "ability": {
+   "name": "Sparkling Scales",
+   "text": "Prevent all damage from and effects of attacks from your opponent's Tera Pokémon done to this Pokémon."
+  },
+  "attacks": [
+   {
+    "name": "Hypno Splash",
+    "cost": [
+     "Water",
+     "Colorless",
+     "Colorless"
+    ],
+    "imported_damage": 160,
+    "text": "160 Your opponent's Active Pokémon is now Asleep."
+   }
+  ]
+ },
+ {
+  "id": "sv7-51",
+  "name": "Galvantula ex",
+  "stage": 1,
+  "from": "Joltik",
+  "hp": 260,
+  "type": "Lightning",
+  "tags": [
+   "ex",
+   "tera"
+  ],
+  "decks_playing": 1,
+  "attacks": [
+   {
+    "name": "Charged Web",
+    "cost": [
+     "Lightning",
+     "Colorless"
+    ],
+    "imported_damage": 110,
+    "text": "110+ If your opponent's Active Pokémon is a Pokémon ex or Pokémon V, this attack does 110 more damage."
+   },
+   {
+    "name": "Fulgurite",
+    "cost": [
+     "Grass",
+     "Lightning",
+     "Fighting"
+    ],
+    "imported_damage": 180,
+    "text": "180 Discard all Energy from this Pokémon. During your opponent's next turn, they can't play any Item cards from their hand."
+   }
+  ]
+ },
+ {
+  "id": "sv6-123",
+  "name": "Heatran",
+  "stage": 0,
+  "from": null,
+  "hp": 140,
+  "type": "Metal",
+  "tags": [],
+  "decks_playing": 1,
+  "ability": {
+   "name": "Incandescent Body",
+   "text": "If this Pokémon is in the Active Spot and is damaged by an attack from your opponent's Pokémon (even if this Pokémon is Knocked Out), the Attacking Pokémon is now Burned."
+  },
+  "attacks": [
+   {
+    "name": "Steel Burst",
+    "cost": [
+     "Metal",
+     "Colorless",
+     "Colorless"
+    ],
+    "imported_damage": 50,
+    "text": "50× Discard all Metal Energy from this Pokémon. This attack does 50 damage for each card you discarded in this way."
+   }
+  ]
+ },
+ {
+  "id": "me5-31",
+  "name": "Mega Slowbro ex",
+  "stage": 1,
+  "from": "Slowpoke",
+  "hp": 330,
+  "type": "Psychic",
+  "tags": [
+   "ex",
+   "mega"
+  ],
+  "decks_playing": 1,
+  "attacks": [
+   {
+    "name": "Shellnado Spin",
+    "cost": [
+     "Psychic",
+     "Psychic",
+     "Psychic"
+    ],
+    "imported_damage": 180,
+    "text": "180 During your opponent's next turn, if this Pokémon is damaged by an attack (even if this Pokémon is Knocked Out), place 12 damage counters on the Attacking Pokémon."
+   }
+  ]
+ },
+ {
+  "id": "me2pt5-95",
+  "name": "Hop's Phantump",
+  "stage": 0,
+  "from": null,
+  "hp": 70,
+  "type": "Psychic",
+  "tags": [],
+  "decks_playing": 1,
+  "attacks": [
+   {
+    "name": "Splashing Dodge",
+    "cost": [
+     "Colorless"
+    ],
+    "imported_damage": 10,
+    "text": "10 Flip a coin. If heads, during your opponent's next turn, prevent all damage from and effects of attacks done to this Pokémon."
+   }
+  ]
+ },
+ {
+  "id": "me2-2",
+  "name": "Gloom",
+  "stage": 1,
+  "from": "Oddish",
+  "hp": 70,
+  "type": "Grass",
+  "tags": [],
+  "decks_playing": 1,
+  "attacks": [
+   {
+    "name": "Disperse Drool",
+    "cost": [
+     "Grass"
+    ],
+    "imported_damage": 20,
+    "text": "20 This attack also does 20 damage to each Benched Pokémon (both yours and your opponent's). (Don't apply Weakness and Resistance for Benched Pokémon.)"
+   }
+  ]
+ }
+]

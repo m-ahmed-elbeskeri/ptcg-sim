@@ -1,0 +1,203 @@
+{
+ "placing": 8,
+ "archetype": "Basic Box",
+ "list_id": "26826",
+ "cards": [
+  {
+   "count": 3,
+   "name": "Meowth ex",
+   "set": "POR",
+   "number": "62",
+   "pool_index": 1125
+  },
+  {
+   "count": 2,
+   "name": "Mega Kangaskhan ex",
+   "set": "MEG",
+   "number": "104",
+   "pool_index": 1083
+  },
+  {
+   "count": 2,
+   "name": "Teal Mask Ogerpon ex",
+   "set": "TWM",
+   "number": "25",
+   "pool_index": 1727
+  },
+  {
+   "count": 2,
+   "name": "Wellspring Mask Ogerpon ex",
+   "set": "TWM",
+   "number": "64",
+   "pool_index": 1936
+  },
+  {
+   "count": 2,
+   "name": "Lillie's Clefairy ex",
+   "set": "JTG",
+   "number": "56",
+   "pool_index": 927
+  },
+  {
+   "count": 2,
+   "name": "Latias ex",
+   "set": "SSP",
+   "number": "76",
+   "pool_index": 912
+  },
+  {
+   "count": 1,
+   "name": "Fezandipiti ex",
+   "set": "ASC",
+   "number": "142",
+   "pool_index": 547
+  },
+  {
+   "count": 1,
+   "name": "Iron Leaves ex",
+   "set": "TEF",
+   "number": "25",
+   "pool_index": 811
+  },
+  {
+   "count": 1,
+   "name": "Passimian",
+   "set": "SSP",
+   "number": "111",
+   "pool_index": 1302
+  },
+  {
+   "count": 1,
+   "name": "Moltres",
+   "set": "PFL",
+   "number": "14",
+   "pool_index": 1180
+  },
+  {
+   "count": 1,
+   "name": "Chien-Pao",
+   "set": "SSP",
+   "number": "56",
+   "pool_index": 268
+  },
+  {
+   "count": 4,
+   "name": "Crispin",
+   "set": "SCR",
+   "number": "133",
+   "pool_index": 2065
+  },
+  {
+   "count": 3,
+   "name": "Cyrano",
+   "set": "SSP",
+   "number": "170",
+   "pool_index": 2070
+  },
+  {
+   "count": 3,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 2,
+   "name": "Ciphermaniac's Codebreaking",
+   "set": "TEF",
+   "number": "145",
+   "pool_index": 2056
+  },
+  {
+   "count": 1,
+   "name": "Brock's Scouting",
+   "set": "JTG",
+   "number": "146",
+   "pool_index": 2045
+  },
+  {
+   "count": 4,
+   "name": "Energy Switch",
+   "set": "MEG",
+   "number": "115",
+   "pool_index": 2092
+  },
+  {
+   "count": 4,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 2,
+   "name": "Night Stretcher",
+   "set": "ASC",
+   "number": "196",
+   "pool_index": 2177
+  },
+  {
+   "count": 1,
+   "name": "Tool Scrapper",
+   "set": "ASC",
+   "number": "212",
+   "pool_index": 2253
+  },
+  {
+   "count": 1,
+   "name": "Unfair Stamp",
+   "set": "TWM",
+   "number": "165",
+   "pool_index": 2259
+  },
+  {
+   "count": 2,
+   "name": "Lillie's Pearl",
+   "set": "JTG",
+   "number": "151",
+   "pool_index": 2152
+  },
+  {
+   "count": 3,
+   "name": "Area Zero Underdepths",
+   "set": "SCR",
+   "number": "131",
+   "pool_index": 2028
+  },
+  {
+   "count": 5,
+   "name": "Grass Energy",
+   "set": "MEE",
+   "number": "9",
+   "pool_index": 19
+  },
+  {
+   "count": 3,
+   "name": "Prism Energy",
+   "set": "ASC",
+   "number": "216",
+   "pool_index": 33
+  },
+  {
+   "count": 2,
+   "name": "Psychic Energy",
+   "set": "MEE",
+   "number": "13",
+   "pool_index": 34
+  },
+  {
+   "count": 1,
+   "name": "Water Energy",
+   "set": "MEE",
+   "number": "11",
+   "pool_index": 41
+  },
+  {
+   "count": 1,
+   "name": "Fighting Energy",
+   "set": "MEE",
+   "number": "14",
+   "pool_index": 17
+  }
+ ]
+}

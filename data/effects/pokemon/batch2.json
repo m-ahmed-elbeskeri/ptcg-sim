@@ -1,0 +1,882 @@
+{
+ "_doc": "batch2",
+ "me3-62": {
+  "ability": {
+   "trigger": "OnBench",
+   "effects": [
+    {
+     "op": "Search",
+     "n": 1,
+     "filter": {
+      "kind": "Supporter"
+     }
+    }
+   ],
+   "limit_group": "Last-Ditch"
+  },
+  "attacks": {
+   "Tuck Tail": {
+    "effects": [
+     {
+      "op": "SelfToHand"
+     }
+    ]
+   }
+  }
+ },
+ "me2pt5-76": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "PassiveWeakness",
+     "filter": {
+      "type": "Dragon"
+     },
+     "etype": "Psychic"
+    }
+   ]
+  },
+  "attacks": {
+   "Full Moon Rondo": {
+    "effects": [
+     {
+      "op": "PerBenchBoth",
+      "per": 20
+     }
+    ]
+   }
+  }
+ },
+ "me2-14": {
+  "attacks": {
+   "Fighting Wings": {
+    "effects": [
+     {
+      "op": "BonusIfOppEx",
+      "amount": 90
+     }
+    ]
+   }
+  }
+ },
+ "sv8-56": {
+  "ability": {
+   "trigger": "OnBench",
+   "effects": [
+    {
+     "op": "DiscardStadium"
+    }
+   ]
+  },
+  "attacks": {
+   "Icicle Loop": {
+    "effects": [
+     {
+      "op": "SelfEnergyToHand",
+      "n": 1
+     }
+    ]
+   }
+  }
+ },
+ "sv9-121": {
+  "attacks": {
+   "Tenacious Tail": {
+    "damage": 0,
+    "effects": [
+     {
+      "op": "PerOppEx",
+      "per": 60
+     }
+    ]
+   },
+   "Destructive Drill": {
+    "effects": [
+     {
+      "op": "IgnoreEffects"
+     }
+    ]
+   }
+  }
+ },
+ "sv8pt5-10": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "Require",
+     "cond": {
+      "c": "StadiumIs",
+      "filter": {
+       "name": "Festival Grounds"
+      }
+     }
+    },
+    {
+     "op": "AttackTwice"
+    }
+   ]
+  },
+  "attacks": {
+   "Do the Wave": {
+    "damage": 0,
+    "effects": [
+     {
+      "op": "PerBench",
+      "per": 20
+     }
+    ]
+   }
+  }
+ },
+ "sv6pt5-40": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "Require",
+     "cond": {
+      "c": "SelfHasCard",
+      "filter": {
+       "kind": "Tool"
+      }
+     }
+    },
+    {
+     "op": "PassiveOppCantPlay",
+     "filter": {
+      "ace_spec": true
+     }
+    }
+   ]
+  }
+ },
+ "sv10-40": {
+  "attacks": {
+   "Collect": {
+    "effects": [
+     {
+      "op": "Draw",
+      "n": 1
+     }
+    ]
+   }
+  }
+ },
+ "sv6-17": {
+  "attacks": {
+   "Tumbling Attack": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 1,
+      "per": 20
+     }
+    ]
+   }
+  }
+ },
+ "me4-61": {
+  "attacks": {
+   "Bounce Back": {
+    "effects": [
+     {
+      "op": "OppSwitchOut"
+     }
+    ]
+   },
+   "Metallic Hammer": {
+    "damage": 150,
+    "effects": [
+     {
+      "op": "Optional",
+      "n": 2
+     },
+     {
+      "op": "DiscardEnergy",
+      "who": "Self",
+      "n": 3,
+      "filter": {
+       "type": "Metal"
+      }
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 150
+     }
+    ]
+   }
+  }
+ },
+ "sv7-58": {
+  "attacks": {
+   "Seek Inspiration": {
+    "effects": [],
+    "approx": "copying attacks not supported (discard top card and use its attack); attack does nothing"
+   }
+  }
+ },
+ "sv10-134": {
+  "attacks": {
+   "Filch": {
+    "effects": [
+     {
+      "op": "Draw",
+      "n": 1
+     }
+    ]
+   }
+  }
+ },
+ "sv6-131": {
+  "ability": {
+   "trigger": "Activated",
+   "effects": [
+    {
+     "op": "Require",
+     "cond": {
+      "c": "SelfActive"
+     }
+    },
+    {
+     "op": "Search",
+     "n": 1,
+     "filter": {
+      "kind": "Supporter"
+     },
+     "from": "Top",
+     "look": 6
+    }
+   ]
+  }
+ },
+ "me2pt5-33": {
+  "attacks": {
+   "Back Draft": {
+    "effects": [
+     {
+      "op": "PerOppDiscard",
+      "per": 30,
+      "filter": {
+       "kind": "BasicEnergy"
+      }
+     }
+    ],
+    "damage": 0
+   },
+   "Flamebody Cannon": {
+    "effects": [
+     {
+      "op": "DiscardSelfEnergy",
+      "n": 99
+     },
+     {
+      "op": "Snipe",
+      "amount": 90
+     }
+    ]
+   }
+  }
+ },
+ "me4-70": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "PassiveNoCounterMove"
+    }
+   ]
+  }
+ },
+ "sv8pt5-158": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "PassiveBoost",
+     "amount": 20,
+     "filter": {
+      "future": true,
+      "not_name": "Iron Crown ex"
+     }
+    }
+   ]
+  },
+  "attacks": {
+   "Twin Shotels": {
+    "effects": [
+     {
+      "op": "DamageMulti",
+      "targets": 2,
+      "amount": 50,
+      "distinct": true,
+      "ignore_wr": true,
+      "ignore_fx_all": true
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "me2pt5-106": {
+  "attacks": {
+   "Cosmic Beam": {
+    "effects": [
+     {
+      "op": "FailUnless",
+      "cond": {
+       "c": "BenchHas",
+       "n": 1,
+       "filter": {
+        "name": "Lunatone"
+       }
+      }
+     },
+     {
+      "op": "IgnoreWR"
+     }
+    ]
+   }
+  }
+ },
+ "me2pt5-127": {
+  "attacks": {
+   "Rocket Feathers": {
+    "damage": 0,
+    "effects": [
+     {
+      "op": "DiscardFromHand",
+      "n": 60,
+      "upto": true,
+      "filter": {
+       "kind": "Supporter",
+       "name_has": "Team Rocket"
+      }
+     },
+     {
+      "op": "PerX",
+      "per": 60
+     }
+    ]
+   }
+  }
+ },
+ "me5-39": {
+  "attacks": {
+   "Vengeful Anchor": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "DiscardHas",
+       "n": 4,
+       "filter": {
+        "ability": "Hide 'n' Sneak"
+       }
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 140
+     }
+    ]
+   }
+  }
+ },
+ "sv5-69": {
+  "attacks": {
+   "Evolution Jammer": {
+    "effects": [
+     {
+      "op": "OppEvolveLock"
+     }
+    ]
+   }
+  }
+ },
+ "me2pt5-18": {
+  "attacks": {
+   "Take Down": {
+    "effects": [
+     {
+      "op": "SelfDamage",
+      "amount": 10
+     }
+    ]
+   }
+  }
+ },
+ "me55-72": {
+  "attacks": {
+   "Mysterious Signal": {
+    "effects": [
+     {
+      "op": "ExtraPrizeIfKo",
+      "n": 1
+     }
+    ]
+   }
+  }
+ },
+ "sv6-93": {
+  "attacks": {
+   "Love Resonance": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "SharedTypeInPlay"
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 120
+     }
+    ]
+   }
+  }
+ },
+ "sv6pt5-2": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "PassiveBoost",
+     "amount": 50,
+     "self_only": true,
+     "vs": {
+      "has_ability": true
+     }
+    }
+   ]
+  },
+  "attacks": {
+   "Shocking Web": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "SelfHasEnergy",
+       "etype": "Lightning"
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 80
+     }
+    ]
+   }
+  }
+ },
+ "me2pt5-109": {
+  "attacks": {
+   "Rock Hurl": {
+    "effects": [
+     {
+      "op": "IgnoreResistance"
+     }
+    ]
+   }
+  }
+ },
+ "sv8pt5-57": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "Require",
+     "cond": {
+      "c": "SelfHasEnergy",
+      "etype": "Darkness"
+     }
+    },
+    {
+     "op": "PassiveBoost",
+     "amount": 100,
+     "self_only": true
+    },
+    {
+     "op": "PassiveHp",
+     "amount": 100
+    }
+   ]
+  },
+  "attacks": {
+   "Good Punch": {
+    "effects": []
+   }
+  }
+ },
+ "sv5-114": {
+  "ability": {
+   "trigger": "Activated",
+   "effects": [
+    {
+     "op": "AccelFromTop",
+     "etype": "Metal",
+     "look": 4
+    }
+   ]
+  }
+ },
+ "sv9-8": {
+  "ability": {
+   "trigger": "OnDamaged",
+   "effects": [
+    {
+     "op": "DamageAttacker",
+     "amount": 60
+    }
+   ],
+   "active_only": true,
+   "ko_only": true
+  },
+  "attacks": {
+   "Corner": {
+    "effects": [
+     {
+      "op": "OppNoRetreat"
+     }
+    ]
+   }
+  }
+ },
+ "sv6-106": {
+  "attacks": {
+   "Shinobi Blade": {
+    "effects": [
+     {
+      "op": "Search",
+      "n": 1,
+      "filter": {}
+     }
+    ]
+   },
+   "Mirage Barrage": {
+    "damage": 0,
+    "effects": [
+     {
+      "op": "DiscardEnergy",
+      "who": "Self",
+      "n": 2,
+      "min": 2
+     },
+     {
+      "op": "DamageMulti",
+      "targets": 2,
+      "amount": 120,
+      "distinct": true
+     }
+    ]
+   }
+  }
+ },
+ "sv8pt5-32": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "PassiveAbilityLock",
+     "side": "Both",
+     "where": "All",
+     "filter": {
+      "rule_box": true,
+      "future": false
+     },
+     "self_active": true
+    }
+   ]
+  },
+  "attacks": {
+   "Volt Cyclone": {
+    "effects": [
+     {
+      "op": "MoveEnergy",
+      "from": "Self",
+      "to": "OwnBench",
+      "n": 1
+     }
+    ]
+   }
+  }
+ },
+ "me5-68": {
+  "ability": {
+   "trigger": "Activated",
+   "effects": [
+    {
+     "op": "Draw",
+     "n": 1
+    }
+   ]
+  },
+  "attacks": {
+   "Feather Rondo": {
+    "effects": [
+     {
+      "op": "PerBenchBoth",
+      "per": 20
+     }
+    ]
+   }
+  }
+ },
+ "me3-52": {
+  "attacks": {
+   "Hazardous Tail": {
+    "effects": [
+     {
+      "op": "SelfDamage",
+      "amount": 70
+     },
+     {
+      "op": "Status",
+      "status": "Paralyzed"
+     },
+     {
+      "op": "Status",
+      "status": "Poisoned"
+     }
+    ]
+   }
+  }
+ },
+ "me1-1": {
+  "attacks": {
+   "Bind Down": {
+    "effects": [
+     {
+      "op": "OppNoRetreat"
+     }
+    ]
+   }
+  }
+ },
+ "sv8pt5-74": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [],
+   "approx": "evolving on the first turn / turn played not supported; ability does nothing"
+  },
+  "attacks": {
+   "Reckless Charge": {
+    "effects": [
+     {
+      "op": "SelfDamage",
+      "amount": 10
+     }
+    ]
+   }
+  }
+ },
+ "sv7-13": {
+  "attacks": {
+   "Coated Attack": {
+    "effects": [
+     {
+      "op": "Shield",
+      "damage": true,
+      "attacker": {
+       "stage": 0
+      }
+     }
+    ]
+   }
+  }
+ },
+ "sv10-34": {
+  "attacks": {
+   "Buddy Blast": {
+    "effects": [
+     {
+      "op": "PerDiscard",
+      "per": 60,
+      "filter": {
+       "kind": "Supporter",
+       "owner": "Ethan"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "rsv10pt5-55": {
+  "attacks": {
+   "Invite Evil": {
+    "effects": [
+     {
+      "op": "Search",
+      "n": 3,
+      "filter": {
+       "kind": "Pokemon",
+       "type": "Darkness"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "me3-51": {
+  "attacks": {
+   "Poison Jab": {
+    "effects": [
+     {
+      "op": "Status",
+      "status": "Poisoned"
+     }
+    ]
+   }
+  }
+ },
+ "me2-61": {
+  "attacks": {
+   "Greedy Fang": {
+    "effects": [
+     {
+      "op": "Draw",
+      "n": 2
+     }
+    ]
+   },
+   "Hungry Jaws": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "SelfDamaged"
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 150
+     }
+    ]
+   }
+  }
+ },
+ "zsv10pt5-6": {
+  "attacks": {
+   "Hide": {
+    "effects": [
+     {
+      "op": "CoinProtect"
+     }
+    ]
+   }
+  }
+ },
+ "sv8pt5-50": {
+  "attacks": {
+   "Quick Attack": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 1,
+      "per": 20
+     }
+    ]
+   }
+  }
+ },
+ "sv8-151": {
+  "attacks": {
+   "Ready to Ram": {
+    "effects": [
+     {
+      "op": "RetaliateNext",
+      "counters": 6
+     }
+    ]
+   },
+   "Smashing Headbutt": {
+    "effects": [
+     {
+      "op": "DiscardSelfEnergy",
+      "n": 2
+     }
+    ]
+   }
+  }
+ },
+ "sv6pt5-50": {
+  "attacks": {
+   "Colorful Catch": {
+    "effects": [
+     {
+      "op": "Search",
+      "n": 3,
+      "filter": {
+       "kind": "BasicEnergy"
+      },
+      "distinct_types": true
+     }
+    ]
+   }
+  }
+ },
+ "sv10-144": {
+  "attacks": {
+   "Metal Slash": {
+    "effects": [
+     {
+      "op": "CantAttackNext"
+     }
+    ]
+   }
+  }
+ },
+ "me4-32": {
+  "attacks": {
+   "Psyspear": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "SelfEnergyGe",
+       "n": 5
+      },
+      "n": 1
+     },
+     {
+      "op": "Snipe",
+      "amount": 120
+     }
+    ]
+   }
+  }
+ },
+ "me2pt5-172": {
+  "attacks": {
+   "Kaleidowaltz": {
+    "effects": [
+     {
+      "op": "CoinCount",
+      "flips": 3
+     },
+     {
+      "op": "Attach",
+      "from": "Deck",
+      "per_x": 2,
+      "filter": {
+       "kind": "BasicEnergy"
+      },
+      "to": {}
+     }
+    ]
+   },
+   "Ear Force": {
+    "effects": [
+     {
+      "op": "PerOppEnergy",
+      "per": 80
+     }
+    ]
+   }
+  }
+ }
+}

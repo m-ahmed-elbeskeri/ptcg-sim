@@ -1,0 +1,259 @@
+{
+ "placing": 22,
+ "archetype": "Absol Garbodor",
+ "list_id": "27421",
+ "cards": [
+  {
+   "count": 2,
+   "name": "Mega Absol ex",
+   "set": "MEG",
+   "number": "86",
+   "pool_index": 1042
+  },
+  {
+   "count": 2,
+   "name": "Vikavolt V",
+   "set": "DAA",
+   "number": "60",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Trubbish",
+   "set": "FST",
+   "number": "168",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Trubbish",
+   "set": "NVI",
+   "number": "48",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "Garbodor",
+   "set": "BKP",
+   "number": "57",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Crobat V",
+   "set": "DAA",
+   "number": "104",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Squawkabilly ex",
+   "set": "PAL",
+   "number": "169",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Tapu Lele-GX",
+   "set": "GRI",
+   "number": "60",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Dedenne-GX",
+   "set": "UNB",
+   "number": "57",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Tapu Koko",
+   "set": "TEU",
+   "number": "51",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Budew",
+   "set": "ASC",
+   "number": "16",
+   "pool_index": 197
+  },
+  {
+   "count": 2,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 1,
+   "name": "Marnie",
+   "set": "SSH",
+   "number": "169",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Iono",
+   "set": "PAL",
+   "number": "185",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Roxanne",
+   "set": "ASR",
+   "number": "150",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Guzma",
+   "set": "BUS",
+   "number": "115",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Wally",
+   "set": "ROS",
+   "number": "94",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Karen",
+   "set": "XYP",
+   "number": "177",
+   "pool_index": null
+  },
+  {
+   "count": 4,
+   "name": "Quick Ball",
+   "set": "FST",
+   "number": "237",
+   "pool_index": null
+  },
+  {
+   "count": 3,
+   "name": "VS Seeker",
+   "set": "PHF",
+   "number": "109",
+   "pool_index": null
+  },
+  {
+   "count": 3,
+   "name": "Dark Patch",
+   "set": "ASR",
+   "number": "139",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "Battle Compressor",
+   "set": "PHF",
+   "number": "92",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "Battle VIP Pass",
+   "set": "FST",
+   "number": "225",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "Night Stretcher",
+   "set": "ASC",
+   "number": "196",
+   "pool_index": 2177
+  },
+  {
+   "count": 1,
+   "name": "Secret Box",
+   "set": "TWM",
+   "number": "163",
+   "pool_index": 2222
+  },
+  {
+   "count": 1,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 1,
+   "name": "Pokémon Communication",
+   "set": "TEU",
+   "number": "152",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Enhanced Hammer",
+   "set": "TWM",
+   "number": "148",
+   "pool_index": 2093
+  },
+  {
+   "count": 1,
+   "name": "Field Blower",
+   "set": "GRI",
+   "number": "125",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Adventure Bag",
+   "set": "LOT",
+   "number": "167",
+   "pool_index": null
+  },
+  {
+   "count": 4,
+   "name": "Float Stone",
+   "set": "BKT",
+   "number": "137",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Forest Seal Stone",
+   "set": "SIT",
+   "number": "156",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Muscle Band",
+   "set": "XY",
+   "number": "121",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "Temple of Sinnoh",
+   "set": "ASR",
+   "number": "155",
+   "pool_index": null
+  },
+  {
+   "count": 5,
+   "name": "Darkness Energy",
+   "set": "MEE",
+   "number": "15",
+   "pool_index": 14
+  },
+  {
+   "count": 3,
+   "name": "Lightning Energy",
+   "set": "MEE",
+   "number": "12",
+   "pool_index": 25
+  }
+ ]
+}

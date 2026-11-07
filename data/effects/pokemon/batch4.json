@@ -1,0 +1,1014 @@
+{
+ "_doc": "batch4",
+ "me2pt5-16": {
+  "attacks": {
+   "Itchy Pollen": {
+    "effects": [
+     {
+      "op": "OppItemLock"
+     }
+    ]
+   }
+  }
+ },
+ "sv8-76": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "PassiveNoRetreatBasic"
+    }
+   ]
+  },
+  "attacks": {
+   "Eon Blade": {
+    "effects": [
+     {
+      "op": "CantAttackNext"
+     }
+    ]
+   }
+  }
+ },
+ "sv6-25": {
+  "ability": {
+   "trigger": "Activated",
+   "effects": [
+    {
+     "op": "Require",
+     "cond": {
+      "c": "HandHas",
+      "n": 1,
+      "filter": {
+       "kind": "BasicEnergy",
+       "type": "Grass"
+      }
+     }
+    },
+    {
+     "op": "AttachFromHand",
+     "etype": "Grass"
+    },
+    {
+     "op": "Draw",
+     "n": 1
+    }
+   ]
+  },
+  "attacks": {
+   "Myriad Leaf Shower": {
+    "effects": [
+     {
+      "op": "PerEnergyBoth",
+      "per": 30
+     }
+    ]
+   }
+  }
+ },
+ "sv6-64": {
+  "attacks": {
+   "Sob": {
+    "effects": [
+     {
+      "op": "OppNoRetreat"
+     }
+    ]
+   },
+   "Torrential Pump": {
+    "effects": [
+     {
+      "op": "Optional",
+      "n": 2
+     },
+     {
+      "op": "DiscardEnergy",
+      "who": "Self",
+      "n": 3,
+      "dest": "Deck"
+     },
+     {
+      "op": "Snipe",
+      "amount": 120
+     }
+    ]
+   }
+  }
+ },
+ "sv8pt5-79": {
+  "attacks": {
+   "Dig": {
+    "effects": [
+     {
+      "op": "Shield",
+      "damage": true,
+      "effects": true,
+      "coin": true
+     }
+    ]
+   }
+  }
+ },
+ "me1-56": {
+  "ability": {
+   "trigger": "OnEvolve",
+   "effects": [
+    {
+     "op": "Draw",
+     "n": 3
+    }
+   ]
+  },
+  "attacks": {
+   "Powerful Hand": {
+    "damage": 0,
+    "effects": [
+     {
+      "op": "CountersPerHand",
+      "per": 2
+     }
+    ]
+   }
+  }
+ },
+ "me2pt5-137": {
+  "ability": {
+   "trigger": "Activated",
+   "effects": [
+    {
+     "op": "Require",
+     "cond": {
+      "c": "HandHas",
+      "n": 1,
+      "filter": {}
+     }
+    },
+    {
+     "op": "DiscardFromHand",
+     "n": 1
+    },
+    {
+     "op": "Draw",
+     "n": 2
+    }
+   ]
+  },
+  "attacks": {
+   "Night Joker": {
+    "effects": [],
+    "approx": "copying a Benched N's Pokemon's attack not supported; does nothing"
+   }
+  }
+ },
+ "me1-10": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "PassiveEnergyBoost",
+     "filter": {
+      "kind": "BasicEnergy",
+      "type": "Grass"
+     },
+     "provides_each": 2
+    }
+   ]
+  }
+ },
+ "sv8pt5-11": {
+  "ability": {
+   "trigger": "Activated",
+   "effects": [
+    {
+     "op": "Require",
+     "cond": {
+      "c": "HandHas",
+      "n": 1,
+      "filter": {
+       "kind": "BasicEnergy",
+       "type": "Grass"
+      }
+     }
+    },
+    {
+     "op": "Attach",
+     "from": "Hand",
+     "n": 1,
+     "filter": {
+      "kind": "BasicEnergy",
+      "type": "Grass"
+     },
+     "to": {}
+    },
+    {
+     "op": "SkipUnless",
+     "cond": {
+      "c": "XGe",
+      "n": 1
+     },
+     "n": 1
+    },
+    {
+     "op": "Heal",
+     "amount": 30,
+     "target": "Sel"
+    }
+   ]
+  },
+  "attacks": {
+   "Syrup Storm": {
+    "effects": [
+     {
+      "op": "PerTypeEnergyAll",
+      "per": 30,
+      "etype": "Grass"
+     }
+    ]
+   }
+  }
+ },
+ "sv6-15": {
+  "ability": {
+   "trigger": "Activated",
+   "effects": [
+    {
+     "op": "Require",
+     "cond": {
+      "c": "ActiveMatch",
+      "filter": {
+       "ability": "Festival Lead"
+      }
+     }
+    },
+    {
+     "op": "Search",
+     "n": 1
+    }
+   ]
+  }
+ },
+ "sv6pt5-47": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "Require",
+     "cond": {
+      "c": "OppDiscardHas",
+      "n": 1,
+      "filter": {
+       "name_has": "Colress"
+      }
+     }
+    },
+    {
+     "op": "CostSet",
+     "attack": "Trifrost",
+     "cost": [
+      "Colorless"
+     ]
+    }
+   ]
+  },
+  "attacks": {
+   "Trifrost": {
+    "damage": 0,
+    "effects": [
+     {
+      "op": "DiscardEnergy",
+      "who": "Self",
+      "all": true
+     },
+     {
+      "op": "DamageMulti",
+      "targets": 3,
+      "amount": 110,
+      "distinct": true
+     }
+    ]
+   }
+  }
+ },
+ "sv10-12": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "PassiveImmune",
+     "filter": {
+      "ex": true
+     }
+    }
+   ]
+  },
+  "attacks": {
+   "Superb Scissors": {
+    "effects": [
+     {
+      "op": "IgnoreEffects"
+     }
+    ]
+   }
+  }
+ },
+ "me55-66": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [],
+   "approx": "using Benched Pokemon's attacks (copying) not supported"
+  },
+  "attacks": {
+   "Teleportation Burst": {
+    "effects": [
+     {
+      "op": "SwitchSelf"
+     }
+    ]
+   }
+  }
+ },
+ "me2-84": {
+  "attacks": {
+   "Gale Thrust": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "SelfMovedUp"
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 170
+     }
+    ]
+   },
+   "Spiky Hopper": {
+    "effects": [
+     {
+      "op": "IgnoreEffects"
+     }
+    ]
+   }
+  }
+ },
+ "sv6-39": {
+  "attacks": {
+   "Allure": {
+    "effects": [
+     {
+      "op": "Draw",
+      "n": 2
+     }
+    ]
+   },
+   "Ground Melter": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "StadiumInPlay"
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 60
+     },
+     {
+      "op": "DiscardStadium"
+     }
+    ]
+   }
+  }
+ },
+ "me2pt5-97": {
+  "attacks": {
+   "Gemstone Mimicry": {
+    "effects": [],
+    "approx": "copying the opponent's Active Tera Pokemon's attack not supported; does nothing"
+   }
+  }
+ },
+ "sv8pt5-43": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "PassiveAbilityLock",
+     "side": "Opp",
+     "where": "Active",
+     "filter": {
+      "not_ability": "Midnight Fluttering"
+     },
+     "self_active": true
+    }
+   ]
+  },
+  "attacks": {
+   "Hex Hurl": {
+    "effects": [
+     {
+      "op": "DistributeCounters",
+      "n": 2,
+      "where": "Bench"
+     }
+    ]
+   }
+  }
+ },
+ "me5-41": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "PassiveSurvive",
+     "coin": true
+    }
+   ]
+  },
+  "attacks": {
+   "Ghostly Blow": {
+    "effects": [
+     {
+      "op": "PlaceCounters",
+      "n": 5,
+      "where": "Bench"
+     }
+    ]
+   }
+  }
+ },
+ "me5-33": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "PassivePreventEffects",
+     "from": [
+      "Attacks",
+      "Abilities"
+     ]
+    }
+   ]
+  }
+ },
+ "me5-5": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "PassivePreventEffects",
+     "from": [
+      "Attacks",
+      "Abilities"
+     ]
+    }
+   ]
+  },
+  "attacks": {
+   "Furtive Drop": {
+    "effects": [
+     {
+      "op": "PlaceCounters",
+      "n": 1,
+      "where": "Active"
+     }
+    ]
+   }
+  }
+ },
+ "me1-77": {
+  "attacks": {
+   "Aura Jab": {
+    "effects": [
+     {
+      "op": "AccelFromDiscard",
+      "etype": "Fighting",
+      "n": 3,
+      "bench_only": true
+     }
+    ]
+   },
+   "Mega Brave": {
+    "effects": [
+     {
+      "op": "LockThisAttackNext"
+     }
+    ]
+   }
+  }
+ },
+ "me1-73": {
+  "ability": {
+   "trigger": "OnEvolve",
+   "effects": [
+    {
+     "op": "Gust"
+    }
+   ]
+  }
+ },
+ "sv10-93": {
+  "attacks": {
+   "Impound": {
+    "effects": [
+     {
+      "op": "OppNoRetreat"
+     }
+    ]
+   },
+   "Try to Imitate": {
+    "effects": [],
+    "approx": "copying the opponent's Active Pokemon's attack not supported; does nothing"
+   }
+  }
+ },
+ "rsv10pt5-44": {
+  "attacks": {
+   "Oceanic Gloom": {
+    "effects": [
+     {
+      "op": "OppItemLock"
+     }
+    ]
+   }
+  }
+ },
+ "me2-67": {
+  "attacks": {
+   "Call for Family": {
+    "effects": [
+     {
+      "op": "Search",
+      "n": 2,
+      "filter": {
+       "kind": "Pokemon",
+       "stage": 0
+      },
+      "from": "Deck",
+      "dest": "Bench"
+     }
+    ]
+   }
+  }
+ },
+ "sv6-82": {
+  "attacks": {
+   "Strange Hacking": {
+    "effects": [
+     {
+      "op": "Status",
+      "status": "Confused"
+     },
+     {
+      "op": "MoveCountersChoose",
+      "from": "OppAny",
+      "to": "OppOther",
+      "all": false
+     }
+    ]
+   },
+   "Psychic": {
+    "effects": [
+     {
+      "op": "PerOppEnergy",
+      "per": 50
+     }
+    ]
+   }
+  }
+ },
+ "me5-46": {
+  "attacks": {
+   "Call for Family": {
+    "effects": [
+     {
+      "op": "Search",
+      "n": 2,
+      "filter": {
+       "kind": "Pokemon",
+       "stage": 0
+      },
+      "from": "Deck",
+      "dest": "Bench"
+     }
+    ]
+   }
+  }
+ },
+ "sv8pt5-169": {
+  "attacks": {
+   "Unified Beatdown": {
+    "damage": 0,
+    "effects": [
+     {
+      "op": "RequireNot",
+      "cond": {
+       "c": "MyFirstTurn"
+      }
+     },
+     {
+      "op": "PerBench",
+      "per": 30
+     }
+    ]
+   },
+   "Crown Opal": {
+    "effects": [
+     {
+      "op": "Shield",
+      "damage": true,
+      "attacker": {
+       "stage": 0,
+       "not_type": "Colorless"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "me2pt5-162": {
+  "attacks": {
+   "Comet Punch": {
+    "damage": 0,
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 4,
+      "per": 30
+     }
+    ]
+   },
+   "Wicked Impact": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "PlayedSupporter",
+       "filter": {
+        "name_has": "Team Rocket"
+       }
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 100
+     }
+    ]
+   }
+  }
+ },
+ "sv10-82": {
+  "attacks": {
+   "Rocket Mirror": {
+    "effects": [
+     {
+      "op": "MoveCountersChoose",
+      "from": "OwnBench",
+      "to": "OppActive",
+      "all": true,
+      "from_filter": {
+       "owner": "Team Rocket"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "me5-66": {
+  "attacks": {
+   "Double Stab": {
+    "damage": 0,
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 2,
+      "per": 10
+     }
+    ]
+   }
+  }
+ },
+ "me3-42": {
+  "attacks": {
+   "Double Draw": {
+    "effects": [
+     {
+      "op": "Draw",
+      "n": 2
+     }
+    ]
+   }
+  }
+ },
+ "sv9-117": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "PassiveBoost",
+     "amount": 30,
+     "filter": {
+      "owner": "Hop"
+     }
+    }
+   ]
+  },
+  "attacks": {
+   "Dynamic Press": {
+    "effects": [
+     {
+      "op": "SelfDamage",
+      "amount": 80
+     }
+    ]
+   }
+  }
+ },
+ "sv8pt5-14": {
+  "attacks": {
+   "Burning Charge": {
+    "effects": [
+     {
+      "op": "Attach",
+      "from": "Deck",
+      "n": 2,
+      "filter": {
+       "kind": "BasicEnergy"
+      },
+      "to": {},
+      "one_target": true
+     }
+    ]
+   },
+   "Carnelian": {
+    "effects": [
+     {
+      "op": "CantAttackNext"
+     }
+    ]
+   }
+  }
+ },
+ "sv6-56": {
+  "attacks": {
+   "Flock": {
+    "effects": [
+     {
+      "op": "Search",
+      "n": 2,
+      "filter": {
+       "name": "Froakie"
+      },
+      "from": "Deck",
+      "dest": "Bench"
+     }
+    ]
+   }
+  }
+ },
+ "sv10-32": {
+  "attacks": {
+   "Ember": {
+    "effects": [
+     {
+      "op": "DiscardSelfEnergy",
+      "n": 1
+     }
+    ]
+   }
+  }
+ },
+ "rsv10pt5-40": {
+  "attacks": {
+   "Extended Damagriiigus": {
+    "effects": [
+     {
+      "op": "MoveCountersChoose",
+      "from": "OwnBench",
+      "to": "OppAny",
+      "all": true
+     }
+    ]
+   },
+   "Perplex": {
+    "effects": [
+     {
+      "op": "Status",
+      "status": "Confused"
+     }
+    ]
+   }
+  }
+ },
+ "me2pt5-177": {
+  "attacks": {
+   "Fickle Spitting": {
+    "damage": 0,
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "OppPrizesLe",
+       "n": 4
+      },
+      "n": 2
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "OppPrizesGe",
+       "n": 3
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 120
+     }
+    ]
+   }
+  }
+ },
+ "me2-3": {
+  "attacks": {
+   "Pollen Bomb": {
+    "effects": [
+     {
+      "op": "Status",
+      "status": "Asleep"
+     },
+     {
+      "op": "Status",
+      "status": "Poisoned"
+     }
+    ]
+   },
+   "Lively Flower": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "SelfHealed"
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 120
+     }
+    ]
+   }
+  }
+ },
+ "sv9-136": {
+  "ability": {
+   "trigger": "OnEvolve",
+   "effects": [
+    {
+     "op": "Gust"
+    }
+   ]
+  }
+ },
+ "sv8-83": {
+  "attacks": {
+   "Law of the Underworld": {
+    "effects": [
+     {
+      "op": "CountersEach",
+      "n": 6,
+      "both": true,
+      "filter": {
+       "has_ability": true
+      }
+     }
+    ]
+   }
+  }
+ },
+ "sv8-116": {
+  "attacks": {
+   "Unrelenting Onslaught": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "AllyAttackedLastTurn",
+       "filter": {
+        "ancient": true
+       }
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 150
+     }
+    ]
+   }
+  }
+ },
+ "sv6-52": {
+  "attacks": {
+   "Damage Beat": {
+    "damage": 0,
+    "effects": [
+     {
+      "op": "PerOppCounter",
+      "per": 20
+     }
+    ]
+   },
+   "Crazy Headbutt": {
+    "effects": [
+     {
+      "op": "DiscardSelfEnergy",
+      "n": 1
+     }
+    ]
+   }
+  }
+ },
+ "rsv10pt5-62": {
+  "attacks": {
+   "Mind Jack": {
+    "damage": 0,
+    "effects": [
+     {
+      "op": "PerOppBench",
+      "per": 30
+     }
+    ]
+   },
+   "Foul Play": {
+    "effects": [],
+    "approx": "copying the opponent's Active Pokemon's attack not supported; does nothing"
+   }
+  }
+ },
+ "me2pt5-96": {
+  "attacks": {
+   "Horrifying Revenge": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "KoLastTurnMatch",
+       "filter": {
+        "owner": "Hop"
+       },
+       "by_attack": true
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 100
+     }
+    ]
+   },
+   "Corner": {
+    "effects": [
+     {
+      "op": "OppNoRetreat"
+     }
+    ]
+   }
+  }
+ },
+ "me2-41": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "PassiveReduce",
+     "amount": 30
+    }
+   ]
+  },
+  "attacks": {
+   "Garland Ray": {
+    "damage": 0,
+    "effects": [
+     {
+      "op": "DiscardEnergy",
+      "who": "Self",
+      "n": 2,
+      "upto": true,
+      "filter": {
+       "kind": "Energy"
+      }
+     },
+     {
+      "op": "PerX",
+      "per": 120
+     }
+    ]
+   }
+  }
+ }
+}

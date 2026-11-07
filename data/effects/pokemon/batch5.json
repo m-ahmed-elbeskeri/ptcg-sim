@@ -1,0 +1,852 @@
+{
+ "_doc": "batch5",
+ "me2pt5-159": {
+  "ability": {
+   "trigger": "Activated",
+   "effects": [
+    {
+     "op": "Search",
+     "n": 1,
+     "min": 1,
+     "from": "Top",
+     "look": 2,
+     "rest": "Bottom"
+    }
+   ]
+  }
+ },
+ "me1-104": {
+  "ability": {
+   "trigger": "Activated",
+   "effects": [
+    {
+     "op": "Require",
+     "cond": {
+      "c": "SelfActive"
+     }
+    },
+    {
+     "op": "Draw",
+     "n": 2
+    }
+   ],
+   "limit": "name"
+  },
+  "attacks": {
+   "Rapid-Fire Combo": {
+    "effects": [
+     {
+      "op": "CoinUntilTails",
+      "per": 50
+     }
+    ]
+   }
+  }
+ },
+ "sv8pt5-37": {
+  "ability": {
+   "trigger": "Activated",
+   "effects": [
+    {
+     "op": "PlaceCounters",
+     "n": 13,
+     "where": "Any"
+    },
+    {
+     "op": "KnockOutSelf"
+    }
+   ]
+  },
+  "attacks": {
+   "Shadow Bind": {
+    "effects": [
+     {
+      "op": "OppNoRetreat"
+     }
+    ]
+   }
+  }
+ },
+ "me1-88": {
+  "attacks": {
+   "Clutch": {
+    "effects": [
+     {
+      "op": "OppNoRetreat"
+     }
+    ]
+   }
+  }
+ },
+ "sv8pt5-176": {
+  "ability": {
+   "trigger": "OnBench",
+   "effects": [
+    {
+     "op": "SwitchSelfIn"
+    },
+    {
+     "op": "MoveEnergy",
+     "from": "OwnOther",
+     "to": "Self",
+     "n": 60,
+     "upto": true
+    }
+   ]
+  },
+  "attacks": {
+   "Prism Edge": {
+    "effects": [
+     {
+      "op": "CantAttackNext"
+     }
+    ]
+   }
+  }
+ },
+ "me1-55": {
+  "ability": {
+   "trigger": "OnEvolve",
+   "effects": [
+    {
+     "op": "Draw",
+     "n": 2
+    }
+   ]
+  }
+ },
+ "sv9-24": {
+  "ability": {
+   "trigger": "Activated",
+   "effects": [
+    {
+     "op": "AccelFromDiscard",
+     "etype": "Colorless",
+     "n": 1
+    }
+   ]
+  },
+  "attacks": {
+   "Smolder-sault": {
+    "effects": [
+     {
+      "op": "CantAttackNext"
+     }
+    ]
+   }
+  }
+ },
+ "sv8-111": {
+  "attacks": {
+   "Coordinated Throwing": {
+    "damage": 0,
+    "effects": [
+     {
+      "op": "PerMyBasic",
+      "per": 20
+     }
+    ]
+   }
+  }
+ },
+ "sv5-24": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "PassiveBenchShield",
+     "damage": true,
+     "effects": true
+    }
+   ]
+  },
+  "attacks": {
+   "Psychic": {
+    "effects": [
+     {
+      "op": "PerOppEnergy",
+      "per": 30
+     }
+    ]
+   }
+  }
+ },
+ "me2pt5-154": {
+  "attacks": {
+   "Powerful Rage": {
+    "damage": 0,
+    "effects": [
+     {
+      "op": "PerSelfCounter",
+      "per": 20
+     }
+    ]
+   }
+  }
+ },
+ "me2pt5-8": {
+  "attacks": {
+   "Growl": {
+    "effects": [
+     {
+      "op": "WeakenDefender",
+      "amount": 20
+     }
+    ]
+   }
+  }
+ },
+ "sv10-11": {
+  "attacks": {
+   "Ascension": {
+    "effects": [],
+    "approx": "search-and-evolve from deck not supported in attacks; does nothing"
+   }
+  }
+ },
+ "me2pt5-47": {
+  "attacks": {
+   "Resentful Refrain": {
+    "damage": 0,
+    "effects": [
+     {
+      "op": "PerOppHand",
+      "per": 50
+     }
+    ]
+   },
+   "Absolute Snow": {
+    "effects": [
+     {
+      "op": "Status",
+      "status": "Asleep"
+     }
+    ]
+   }
+  }
+ },
+ "me2-83": {
+  "attacks": {
+   "Run Around": {
+    "effects": [
+     {
+      "op": "SwitchSelf"
+     }
+    ]
+   }
+  }
+ },
+ "sv8-87": {
+  "attacks": {
+   "Electromagnetic Sonar": {
+    "effects": [
+     {
+      "op": "Search",
+      "n": 1,
+      "filter": {
+       "kind": "Trainer"
+      },
+      "from": "Discard",
+      "dest": "Hand"
+     }
+    ]
+   }
+  }
+ },
+ "sv8-100": {
+  "attacks": {
+   "Tantrum": {
+    "effects": [
+     {
+      "op": "SelfStatus",
+      "status": "Confused"
+     }
+    ]
+   },
+   "Destined Fight": {
+    "effects": [
+     {
+      "op": "KnockOut",
+      "where": "BothActive"
+     }
+    ]
+   }
+  }
+ },
+ "sv10-154": {
+  "attacks": {
+   "R Command": {
+    "damage": 0,
+    "effects": [
+     {
+      "op": "PerDiscard",
+      "per": 20,
+      "filter": {
+       "kind": "Supporter",
+       "owner": "Team Rocket"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "sv8-18": {
+  "attacks": {
+   "Spirited Tackle": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "OppActiveStage",
+       "n": 1
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 90
+     }
+    ]
+   }
+  }
+ },
+ "me2pt5-88": {
+  "attacks": {
+   "Call Sign": {
+    "effects": [
+     {
+      "op": "Search",
+      "n": 3,
+      "filter": {
+       "kind": "Pokemon"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "me2pt5-79": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "CantAttackUnless",
+     "cond": {
+      "c": "InPlayHas",
+      "n": 4,
+      "filter": {
+       "kind": "Pokemon",
+       "owner": "Team Rocket"
+      }
+     }
+    }
+   ]
+  },
+  "attacks": {
+   "Erasure Ball": {
+    "effects": [
+     {
+      "op": "DiscardEnergy",
+      "who": "OwnBench",
+      "n": 2,
+      "upto": true
+     },
+     {
+      "op": "PerX",
+      "per": 60
+     }
+    ]
+   }
+  }
+ },
+ "zsv10pt5-40": {
+  "attacks": {
+   "Slight Shift": {
+    "effects": [
+     {
+      "op": "MoveEnergy",
+      "from": "OppAny",
+      "to": "OppOther",
+      "n": 1
+     }
+    ]
+   }
+  }
+ },
+ "sv8-97": {
+  "attacks": {
+   "Minor Errand-Running": {
+    "effects": [
+     {
+      "op": "Search",
+      "n": 2,
+      "filter": {
+       "kind": "BasicEnergy"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "sv10-23": {
+  "attacks": {
+   "Oil Salvo": {
+    "damage": 0,
+    "effects": [
+     {
+      "op": "DamageMulti",
+      "targets": 6,
+      "amount": 20,
+      "distinct": false,
+      "ignore_wr": true
+     }
+    ]
+   },
+   "Aroma Shot": {
+    "effects": [
+     {
+      "op": "SelfCure"
+     }
+    ]
+   }
+  }
+ },
+ "me2pt5-111": {
+  "attacks": {
+   "Corkscrew Dive": {
+    "effects": [
+     {
+      "op": "DrawUntil",
+      "n": 6
+     }
+    ]
+   },
+   "Draconic Buster": {
+    "effects": [
+     {
+      "op": "DiscardSelfEnergy",
+      "n": 255
+     }
+    ]
+   }
+  }
+ },
+ "zsv10pt5-67": {
+  "ability": {
+   "trigger": "Activated",
+   "effects": [
+    {
+     "op": "Search",
+     "n": 2,
+     "filter": {
+      "kind": "Pokemon",
+      "evolution": true,
+      "type": "Metal"
+     }
+    }
+   ]
+  },
+  "attacks": {
+   "Protect Charge": {
+    "effects": [
+     {
+      "op": "ReduceDamageNext",
+      "amount": 30
+     }
+    ]
+   }
+  }
+ },
+ "sv6-110": {
+  "attacks": {
+   "Ground Crasher": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "StadiumInPlay"
+      },
+      "n": 2
+     },
+     {
+      "op": "SpreadBench",
+      "amount": 30
+     },
+     {
+      "op": "DiscardStadium"
+     }
+    ]
+   }
+  }
+ },
+ "me5-35": {
+  "attacks": {
+   "Spiritual End": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "DiscardHas",
+       "n": 13,
+       "filter": {
+        "ability": "Hide 'n' Sneak"
+       }
+      },
+      "n": 1
+     },
+     {
+      "op": "MultiplyCounters",
+      "targets": 2,
+      "factor": 4
+     }
+    ]
+   }
+  }
+ },
+ "sv7-111": {
+  "attacks": {
+   "Thunderburst Storm": {
+    "damage": 0,
+    "effects": [
+     {
+      "op": "PerEnergy",
+      "per": 30
+     },
+     {
+      "op": "ToTarget"
+     }
+    ]
+   }
+  }
+ },
+ "me1-107": {
+  "attacks": {
+   "Charm": {
+    "effects": [
+     {
+      "op": "WeakenDefender",
+      "amount": 20
+     }
+    ]
+   }
+  }
+ },
+ "sv10-42": {
+  "attacks": {
+   "Inferno Kick Flurry": {
+    "effects": [
+     {
+      "op": "DiscardSelfEnergy",
+      "n": 2
+     },
+     {
+      "op": "Snipe",
+      "amount": 120
+     }
+    ]
+   }
+  }
+ },
+ "me4-21": {
+  "attacks": {
+   "Summoning Jutsu": {
+    "effects": [
+     {
+      "op": "Search",
+      "n": 3,
+      "filter": {
+       "kind": "Pokemon"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "me2-34": {
+  "attacks": {
+   "Voltaic Fist": {
+    "effects": [
+     {
+      "op": "SelfDamage",
+      "amount": 60
+     },
+     {
+      "op": "Status",
+      "status": "Paralyzed"
+     }
+    ]
+   }
+  }
+ },
+ "sv8pt5-77": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "PassiveStatusImmune",
+     "statuses": [
+      "Asleep"
+     ]
+    }
+   ]
+  }
+ },
+ "sv8-86": {
+  "attacks": {
+   "Magical Charm": {
+    "effects": [
+     {
+      "op": "WeakenDefender",
+      "amount": 100
+     }
+    ]
+   },
+   "Angelite": {
+    "effects": [
+     {
+      "op": "RequireNot",
+      "cond": {
+       "c": "AnyUsedAttackLastTurn",
+       "name": "Angelite"
+      }
+     },
+     {
+      "op": "ShuffleOppBench",
+      "targets": 2
+     }
+    ]
+   }
+  }
+ },
+ "sv6-16": {
+  "attacks": {
+   "Drum Beating": {
+    "effects": [
+     {
+      "op": "DefenderCostUp",
+      "attack": 1,
+      "retreat": 1
+     }
+    ]
+   },
+   "Wood Hammer": {
+    "effects": [
+     {
+      "op": "SelfDamage",
+      "amount": 50
+     }
+    ]
+   }
+  }
+ },
+ "sv10-16": {
+  "attacks": {
+   "Mini Drain": {
+    "effects": [
+     {
+      "op": "HealSelf",
+      "amount": 10
+     }
+    ]
+   }
+  }
+ },
+ "me55-102": {
+  "attacks": {
+   "Wish Granter": {
+    "effects": [
+     {
+      "op": "DrawUntil",
+      "n": 7
+     }
+    ]
+   },
+   "Swift": {
+    "effects": [
+     {
+      "op": "IgnoreWR"
+     },
+     {
+      "op": "IgnoreEffects"
+     }
+    ]
+   }
+  }
+ },
+ "me2-8": {
+  "attacks": {
+   "Bug's Cannon": {
+    "damage": 0,
+    "effects": [
+     {
+      "op": "PerEnergy",
+      "per": 20,
+      "etype": "Grass"
+     },
+     {
+      "op": "ToTarget"
+     }
+    ]
+   }
+  }
+ },
+ "me2-27": {
+  "attacks": {
+   "Call for Support": {
+    "effects": [
+     {
+      "op": "Search",
+      "n": 1,
+      "filter": {
+       "kind": "Supporter"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "sv9-111": {
+  "attacks": {
+   "Insta-Strike": {
+    "effects": [
+     {
+      "op": "Snipe",
+      "amount": 30
+     }
+    ]
+   },
+   "Brave Slash": {
+    "effects": [
+     {
+      "op": "LockThisAttackNext"
+     }
+    ]
+   }
+  }
+ },
+ "sv8-42": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "PassiveImmune",
+     "filter": {
+      "tera": true
+     }
+    },
+    {
+     "op": "PassivePreventEffects",
+     "from": [
+      "Attacks"
+     ],
+     "attacker": {
+      "tera": true
+     }
+    }
+   ]
+  },
+  "attacks": {
+   "Hypno Splash": {
+    "effects": [
+     {
+      "op": "Status",
+      "status": "Asleep"
+     }
+    ]
+   }
+  }
+ },
+ "sv7-51": {
+  "attacks": {
+   "Charged Web": {
+    "effects": [
+     {
+      "op": "BonusIfOppEx",
+      "amount": 110
+     }
+    ]
+   },
+   "Fulgurite": {
+    "effects": [
+     {
+      "op": "DiscardSelfEnergy",
+      "n": 255
+     },
+     {
+      "op": "OppItemLock"
+     }
+    ]
+   }
+  }
+ },
+ "sv6-123": {
+  "ability": {
+   "trigger": "OnDamaged",
+   "effects": [
+    {
+     "op": "StatusAttacker",
+     "status": "Burned"
+    }
+   ],
+   "active_only": true
+  },
+  "attacks": {
+   "Steel Burst": {
+    "damage": 0,
+    "effects": [
+     {
+      "op": "DiscardEnergy",
+      "who": "Self",
+      "all": true,
+      "filter": {
+       "type": "Metal"
+      }
+     },
+     {
+      "op": "PerX",
+      "per": 50
+     }
+    ]
+   }
+  }
+ },
+ "me5-31": {
+  "attacks": {
+   "Shellnado Spin": {
+    "effects": [
+     {
+      "op": "RetaliateNext",
+      "counters": 12
+     }
+    ]
+   }
+  }
+ },
+ "me2pt5-95": {
+  "attacks": {
+   "Splashing Dodge": {
+    "effects": [
+     {
+      "op": "Shield",
+      "damage": true,
+      "effects": true,
+      "coin": true
+     }
+    ]
+   }
+  }
+ },
+ "me2-2": {
+  "attacks": {
+   "Disperse Drool": {
+    "effects": [
+     {
+      "op": "SpreadBench",
+      "amount": 20,
+      "both": true
+     }
+    ]
+   }
+  }
+ }
+}

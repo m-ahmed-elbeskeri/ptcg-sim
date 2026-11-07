@@ -1,0 +1,8775 @@
+[
+{
+"id": "me1-15",
+"name": "Shiftry",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 2"
+],
+"hp": 160,
+"types": [
+"Grass"
+],
+"evolvesFrom": "Nuzleaf",
+"retreat": 2,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Grass | Reversing Gust : Flip a coin. If heads, choose 1 of your opponent's Pokémon. Shuffle that Pokémon and all attached cards into their deck.",
+"Grass Colorless | Perplex 100: Your opponent's Active Pokémon is now Confused."
+],
+"rules": []
+},
+{
+"id": "sv5-5",
+"name": "Shiftry",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 2"
+],
+"hp": 150,
+"types": [
+"Grass"
+],
+"evolvesFrom": "Nuzleaf",
+"retreat": 2,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Grass | Expelling Tornado : Choose 3 of your opponent's Benched Pokémon. If you do, shuffle all of your opponent's Benched Pokémon that you didn't choose, and all cards attached to those Pokémon, into their deck.",
+"Colorless Colorless | Energy Loop 140: Put an Energy attached to this Pokémon into your hand."
+],
+"rules": []
+},
+{
+"id": "me2-10",
+"name": "Lokix",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 120,
+"types": [
+"Grass"
+],
+"evolvesFrom": "Nymble",
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Grass | Low Kick 30: ",
+"Colorless Colorless Colorless | Jumping Shot 150: Shuffle this Pokémon and all attached cards into your deck."
+],
+"rules": []
+},
+{
+"id": "sv7-16",
+"name": "Lokix",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 110,
+"types": [
+"Grass"
+],
+"evolvesFrom": "Nymble",
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Spiral Kick 50: "
+],
+"rules": []
+},
+{
+"id": "me2-9",
+"name": "Nymble",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 50,
+"types": [
+"Grass"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Grass | Flail Around 10×: Flip 3 coins. This attack does 10 damage for each heads."
+],
+"rules": []
+},
+{
+"id": "sv9-19",
+"name": "Nymble",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 50,
+"types": [
+"Grass"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Rear Kick 20: "
+],
+"rules": []
+},
+{
+"id": "sv7-15",
+"name": "Nymble",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 50,
+"types": [
+"Grass"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Tackle 10: "
+],
+"rules": []
+},
+{
+"id": "zsv10pt5-4",
+"name": "Pansage",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 70,
+"types": [
+"Grass"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Collect : Draw a card.",
+"Colorless Colorless | Scratch 30: "
+],
+"rules": []
+},
+{
+"id": "zsv10pt5-5",
+"name": "Simisage",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 100,
+"types": [
+"Grass"
+],
+"evolvesFrom": "Pansage",
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Colorless Colorless | Gentle Slap 70: "
+],
+"rules": []
+},
+{
+"id": "sv9-4",
+"name": "Paras",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 70,
+"types": [
+"Grass"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Grass | Leech Life 10: Heal from this Pokémon the same amount of damage you did to your opponent's Active Pokémon."
+],
+"rules": []
+},
+{
+"id": "sv9-5",
+"name": "Parasect",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 120,
+"types": [
+"Grass"
+],
+"evolvesFrom": "Paras",
+"retreat": 2,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Spore : Your opponent's Active Pokémon is now Asleep.",
+"Grass Colorless | Scissor Swing 60+: Flip 2 coins. This attack does 30 more damage for each heads."
+],
+"rules": []
+},
+{
+"id": "zsv10pt5-7",
+"name": "Lilligant",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 100,
+"types": [
+"Grass"
+],
+"evolvesFrom": "Petilil",
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Grass | Bemusing Aroma 30: Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed and Poisoned. If tails, your opponent's Active Pokémon is now Confused.",
+"Grass Colorless Colorless | Cut 70: "
+],
+"rules": []
+},
+{
+"id": "sv6-12",
+"name": "Phantump",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 70,
+"types": [
+"Grass"
+],
+"evolvesFrom": null,
+"retreat": 2,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Grass Colorless | Leech Seed 20: Heal 20 damage from this Pokémon."
+],
+"rules": []
+},
+{
+"id": "sv6-13",
+"name": "Trevenant",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 120,
+"types": [
+"Grass"
+],
+"evolvesFrom": "Phantump",
+"retreat": 3,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Grass Colorless | Giga Drain 50: Heal from this Pokémon the same amount of damage you did to your opponent's Active Pokémon.",
+"Grass Grass Colorless | Forest Dump 130: "
+],
+"rules": []
+},
+{
+"id": "sv10-4",
+"name": "Pineco",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 70,
+"types": [
+"Grass"
+],
+"evolvesFrom": null,
+"retreat": 2,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Hang Down 10: "
+],
+"rules": []
+},
+{
+"id": "sv5-2",
+"name": "Pineco",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 70,
+"types": [
+"Grass"
+],
+"evolvesFrom": null,
+"retreat": 2,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Colorless Colorless Colorless | Ram 50: "
+],
+"rules": []
+},
+{
+"id": "sv8pt5-3",
+"name": "Pinsir",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 120,
+"types": [
+"Grass"
+],
+"evolvesFrom": null,
+"retreat": 2,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Grass Colorless | Slash 60: "
+],
+"rules": []
+},
+{
+"id": "sv6-3",
+"name": "Pinsir",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 110,
+"types": [
+"Grass"
+],
+"evolvesFrom": null,
+"retreat": 2,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Grass Colorless | Slow Crunch : Discard all Energy from this Pokémon. At the end of your opponent's next turn, the Defending Pokémon will be Knocked Out.",
+"Grass Colorless Colorless | Superpowered Horns 100: "
+],
+"rules": []
+},
+{
+"id": "sv6-20",
+"name": "Poltchageist",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 30,
+"types": [
+"Grass"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [
+"Storehouse Hideaway: As long as this Pokémon is on your Bench, prevent all damage from and effects of attacks from your opponent's Pokémon done to this Pokémon."
+],
+"attacks": [
+"Grass | Hook 10: "
+],
+"rules": []
+},
+{
+"id": "sv6-21",
+"name": "Poltchageist",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 40,
+"types": [
+"Grass"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Grass | Tea Server : Put a Basic Grass Energy card from your discard pile into your hand.",
+"Grass | Surprise Attack 30: Flip a coin. If tails, this attack does nothing."
+],
+"rules": []
+},
+{
+"id": "sv6-22",
+"name": "Sinistcha",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 70,
+"types": [
+"Grass"
+],
+"evolvesFrom": "Poltchageist",
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Grass | Cursed Drop : Put 4 damage counters on your opponent's Pokémon in any way you like.",
+"Grass | Spill the Tea 70×: Discard up to 3 Grass Energy cards from your Pokémon. This attack does 70 damage for each card you discarded in this way."
+],
+"rules": []
+},
+{
+"id": "sv6-23",
+"name": "Sinistcha ex",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1",
+"ex"
+],
+"hp": 240,
+"types": [
+"Grass"
+],
+"evolvesFrom": "Poltchageist",
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Re-Brew : Put 2 damage counters on 1 of your opponent's Pokémon for each Basic Grass Energy card in your discard pile. Then, shuffle those Energy cards into your deck.",
+"Grass Colorless | Matcha Splash 120: Heal 30 damage from each of your Pokémon."
+],
+"rules": []
+},
+{
+"id": "me4-7",
+"name": "Chesnaught",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 2"
+],
+"hp": 180,
+"types": [
+"Grass"
+],
+"evolvesFrom": "Quilladin",
+"retreat": 4,
+"weakness": [
+"Fire"
+],
+"abilities": [
+"Needly Armor: If this Pokémon is in the Active Spot and is damaged by an attack from your opponent's Pokémon (even if this Pokémon is Knocked Out), place 3 damage counters on the Attacking Pokémon for each Grass Energy attached to this Pokémon."
+],
+"attacks": [
+"Grass Grass Colorless | Impound 160: During your opponent's next turn, the Defending Pokémon can't retreat."
+],
+"rules": []
+},
+{
+"id": "sv8-14",
+"name": "Rabsca",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 70,
+"types": [
+"Grass"
+],
+"evolvesFrom": "Rellor",
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Triple Draw : Draw 3 cards.",
+"Grass | Counterturn 40+: If there are 3 or fewer cards in your deck, this attack does 200 more damage."
+],
+"rules": []
+},
+{
+"id": "sv10-25",
+"name": "Rabsca ex",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1",
+"ex"
+],
+"hp": 250,
+"types": [
+"Grass"
+],
+"evolvesFrom": "Rellor",
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Upside-Down Draw : Draw 3 cards from the bottom of your deck.",
+"Grass Colorless Colorless | Psychic 20+: This attack does 90 more damage for each Energy attached to your opponent's Active Pokémon."
+],
+"rules": []
+},
+{
+"id": "sv5-8",
+"name": "Roselia",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 60,
+"types": [
+"Grass"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [
+"Poison Point: If this Pokémon is in the Active Spot and is damaged by an attack from your opponent's Pokémon (even if this Pokémon is Knocked Out), the Attacking Pokémon is now Poisoned."
+],
+"attacks": [
+"Colorless | Leaf Step 10: "
+],
+"rules": []
+},
+{
+"id": "sv5-9",
+"name": "Roserade",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 130,
+"types": [
+"Grass"
+],
+"evolvesFrom": "Roselia",
+"retreat": 2,
+"weakness": [
+"Fire"
+],
+"abilities": [
+"Poison Point: If this Pokémon is in the Active Spot and is damaged by an attack from your opponent's Pokémon (even if this Pokémon is Knocked Out), the Attacking Pokémon is now Poisoned."
+],
+"attacks": [
+"Colorless Colorless | Bind Down 70: During your opponent's next turn, the Defending Pokémon can't retreat."
+],
+"rules": []
+},
+{
+"id": "mep-43",
+"name": "Rowlet",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 70,
+"types": [
+"Grass"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Colorless Colorless | Tackle 20: "
+],
+"rules": []
+},
+{
+"id": "sv8-5",
+"name": "Scatterbug",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 40,
+"types": [
+"Grass"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Call for Family : Search your deck for a Basic Pokémon and put it onto your Bench. Then, shuffle your deck."
+],
+"rules": []
+},
+{
+"id": "sv8-6",
+"name": "Spewpa",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 80,
+"types": [
+"Grass"
+],
+"evolvesFrom": "Scatterbug",
+"retreat": 3,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Wander About : Switch this Pokémon with 1 of your Benched Pokémon.",
+"Grass | Tackle 30: "
+],
+"rules": []
+},
+{
+"id": "me1-14",
+"name": "Nuzleaf",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 100,
+"types": [
+"Grass"
+],
+"evolvesFrom": "Seedot",
+"retreat": 2,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Grass | Pound 30: ",
+"Grass Colorless | Low Kick 50: "
+],
+"rules": []
+},
+{
+"id": "sv5-4",
+"name": "Nuzleaf",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 90,
+"types": [
+"Grass"
+],
+"evolvesFrom": "Seedot",
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Grass | Corkscrew Punch 20: ",
+"Colorless Colorless | Comet Slap 30×: Flip 3 coins. This attack does 30 damage for each heads."
+],
+"rules": []
+},
+{
+"id": "me1-13",
+"name": "Seedot",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 60,
+"types": [
+"Grass"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Nap : Heal 20 damage from this Pokémon.",
+"Grass Colorless | Seed Bomb 20: "
+],
+"rules": []
+},
+{
+"id": "sv5-3",
+"name": "Seedot",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 60,
+"types": [
+"Grass"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Grass | Rigidify : During your opponent's next turn, this Pokémon takes 30 less damage from attacks (after applying Weakness and Resistance).",
+"Colorless Colorless | Hang Down 20: "
+],
+"rules": []
+},
+{
+"id": "mep-64",
+"name": "Serperior",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 2"
+],
+"hp": 160,
+"types": [
+"Grass"
+],
+"evolvesFrom": "Servine",
+"retreat": 2,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Grass | Regal Command 20×: This attack does 20 damage for each of your Pokémon in play.",
+"Grass Grass Grass | Solar Coiling 100+: If Rosa's Encouragement is in your discard pile, this attack does 150 more damage."
+],
+"rules": []
+},
+{
+"id": "me3-6",
+"name": "Serperior",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 2"
+],
+"hp": 160,
+"types": [
+"Grass"
+],
+"evolvesFrom": "Servine",
+"retreat": 2,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Grass | Regal Command 20×: This attack does 20 damage for each of your Pokémon in play.",
+"Grass Grass Grass | Solar Coiling 100+: If Rosa's Encouragement is in your discard pile, this attack does 150 more damage."
+],
+"rules": []
+},
+{
+"id": "zsv10pt5-3",
+"name": "Serperior ex",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 2",
+"ex"
+],
+"hp": 320,
+"types": [
+"Grass"
+],
+"evolvesFrom": "Servine",
+"retreat": 2,
+"weakness": [
+"Fire"
+],
+"abilities": [
+"Regal Cheer: Attacks used by your Pokémon do 20 more damage to your opponent's Active Pokémon (before applying Weakness and Resistance)."
+],
+"attacks": [
+"Grass Colorless Colorless Colorless | Command the Grass 150: You may search your deck for up to 3 cards and put them into your hand. Then, shuffle your deck."
+],
+"rules": []
+},
+{
+"id": "rsv10pt5-1",
+"name": "Sewaddle",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 50,
+"types": [
+"Grass"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Grass | Bug Bite 20: "
+],
+"rules": []
+},
+{
+"id": "rsv10pt5-2",
+"name": "Swadloon",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 80,
+"types": [
+"Grass"
+],
+"evolvesFrom": "Sewaddle",
+"retreat": 2,
+"weakness": [
+"Fire"
+],
+"abilities": [
+"Healing Leaves: Once during your turn, you may heal 20 damage from your Active Pokémon."
+],
+"attacks": [
+"Grass Colorless | Bug Buzz 40: "
+],
+"rules": []
+},
+{
+"id": "dlr-8",
+"name": "Shaymin",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 80,
+"types": [
+"Grass"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Grass | Overrun 20: This attack also does 20 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+],
+"rules": []
+},
+{
+"id": "me3-3",
+"name": "Shaymin",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 70,
+"types": [
+"Grass"
+],
+"evolvesFrom": null,
+"retreat": 0,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Grass | Send Flowers : Search your deck for an Energy card and attach it to 1 of your Benched Grass Pokémon. Then, shuffle your deck.",
+"Grass | Leaf Step 30: "
+],
+"rules": []
+},
+{
+"id": "sv5-13",
+"name": "Shaymin",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 70,
+"types": [
+"Grass"
+],
+"evolvesFrom": null,
+"retreat": 0,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Grass | Pinpoint Dive : This attack does 60 damage to 1 of your opponent's Benched Pokémon ex or Benched Pokémon V. (Don't apply Weakness and Resistance for Benched Pokémon.)",
+"Colorless Colorless | Rear Kick 50: "
+],
+"rules": []
+},
+{
+"id": "rsv10pt5-9",
+"name": "Accelgor",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 100,
+"types": [
+"Grass"
+],
+"evolvesFrom": "Shelmet",
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Grass | Acid Spray 50: Flip a coin. If heads, discard an Energy from your opponent's Active Pokémon."
+],
+"rules": []
+},
+{
+"id": "sv9-13",
+"name": "Accelgor",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 100,
+"types": [
+"Grass"
+],
+"evolvesFrom": "Shelmet",
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Grass Colorless | Poisonous Ploy 70: Your opponent's Active Pokémon is now Confused and Poisoned. Switch this Pokémon with 1 of your Benched Pokémon."
+],
+"rules": []
+},
+{
+"id": "rsv10pt5-8",
+"name": "Shelmet",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 60,
+"types": [
+"Grass"
+],
+"evolvesFrom": null,
+"retreat": 3,
+"weakness": [
+"Fire"
+],
+"abilities": [
+"Stimulated Evolution: If you have Karrablast in play, this Pokémon can evolve during your first turn or the turn you play it."
+],
+"attacks": [
+"Colorless | Headbutt Bounce 10: "
+],
+"rules": []
+},
+{
+"id": "sv9-12",
+"name": "Shelmet",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 70,
+"types": [
+"Grass"
+],
+"evolvesFrom": null,
+"retreat": 3,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Grass Colorless | Shell Smack 20: Flip a coin. If heads, during your opponent's next turn, prevent all damage done to this Pokémon by attacks."
+],
+"rules": []
+},
+{
+"id": "sv10-6",
+"name": "Breloom",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 120,
+"types": [
+"Grass"
+],
+"evolvesFrom": "Shroomish",
+"retreat": 2,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Colorless Colorless | Damage Rush 30+: Flip a coin until you get tails. This attack does 50 more damage for each heads.",
+"Grass Colorless Colorless | Mega Drain 90: Heal 30 damage from this Pokémon."
+],
+"rules": []
+},
+{
+"id": "sv5-7",
+"name": "Breloom",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 120,
+"types": [
+"Grass"
+],
+"evolvesFrom": "Shroomish",
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Punch 30: ",
+"Grass Colorless | Knuckle Impact 120: During your next turn, this Pokémon can't attack."
+],
+"rules": []
+},
+{
+"id": "sv10-5",
+"name": "Shroomish",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 60,
+"types": [
+"Grass"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Colorless Colorless | Rolling Tackle 30: "
+],
+"rules": []
+},
+{
+"id": "sv5-6",
+"name": "Shroomish",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 60,
+"types": [
+"Grass"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Double Headbutt 10×: Flip 2 coins. This attack does 10 damage for each heads.",
+"Grass Colorless | Seed Bomb 20: "
+],
+"rules": []
+},
+{
+"id": "me2pt5-13",
+"name": "Beautifly",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 2"
+],
+"hp": 130,
+"types": [
+"Grass"
+],
+"evolvesFrom": "Silcoon",
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Grass | Stun Spore 40: Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed.",
+"Grass | Energy Straw 80×: Your opponent reveals their hand, and this attack does 80 damage for each Energy card you find there."
+],
+"rules": []
+},
+{
+"id": "dlr-17",
+"name": "Arboliva",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 2"
+],
+"hp": 150,
+"types": [
+"Grass"
+],
+"evolvesFrom": "Smoliv",
+"retreat": 2,
+"weakness": [
+"Fire"
+],
+"abilities": [
+"Slippery Oil: Once during your turn, you may use this Ability. Switch out your opponent's Active Pokémon to the Bench. (Your opponent chooses the new Active Pokémon.)"
+],
+"attacks": [
+"Grass Colorless | Mega Drain 100: Heal 30 damage from this Pokémon."
+],
+"rules": []
+},
+{
+"id": "dlr-16",
+"name": "Dolliv",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 90,
+"types": [
+"Grass"
+],
+"evolvesFrom": "Smoliv",
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Grass | Leaf Step 40: "
+],
+"rules": []
+},
+{
+"id": "dlr-15",
+"name": "Smoliv",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 60,
+"types": [
+"Grass"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Grass | Spray Fluid 20: "
+],
+"rules": []
+},
+{
+"id": "me3-5",
+"name": "Servine",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 100,
+"types": [
+"Grass"
+],
+"evolvesFrom": "Snivy",
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Grass | Solar Cutter 40: "
+],
+"rules": []
+},
+{
+"id": "zsv10pt5-2",
+"name": "Servine",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 100,
+"types": [
+"Grass"
+],
+"evolvesFrom": "Snivy",
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Grass | Wrap 20: Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed.",
+"Grass Colorless Colorless | Vine Whip 60: "
+],
+"rules": []
+},
+{
+"id": "mep-49",
+"name": "Snivy",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 60,
+"types": [
+"Grass"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Vine Whip 20: "
+],
+"rules": []
+},
+{
+"id": "me3-4",
+"name": "Snivy",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 70,
+"types": [
+"Grass"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Grass | Reckless Charge 30: This Pokémon also does 10 damage to itself."
+],
+"rules": []
+},
+{
+"id": "zsv10pt5-1",
+"name": "Snivy",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 70,
+"types": [
+"Grass"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Grass | Tackle 10: ",
+"Grass Grass | Vine Whip 30: "
+],
+"rules": []
+},
+{
+"id": "me55-8",
+"name": "Vivillon",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 2"
+],
+"hp": 120,
+"types": [
+"Grass"
+],
+"evolvesFrom": "Spewpa",
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [
+"Guiding Dance: Once during your turn, you may use this Ability. Flip a coin. If heads, search your deck for a Pokémon, reveal it, and put it into your hand. Then, shuffle your deck."
+],
+"attacks": [
+"Grass Colorless | Poison Powder 60: Your opponent's Active Pokémon is now Poisoned."
+],
+"rules": []
+},
+{
+"id": "sv8-7",
+"name": "Vivillon",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 2"
+],
+"hp": 120,
+"types": [
+"Grass"
+],
+"evolvesFrom": "Spewpa",
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Evo-Powder : For each of your Benched Pokémon, search your deck for a card that evolves from that Pokémon and put it onto that Pokémon to evolve it. Then, shuffle your deck.",
+"Grass | Cutting Wind 90: "
+],
+"rules": []
+},
+{
+"id": "me3-2",
+"name": "Ariados",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 110,
+"types": [
+"Grass"
+],
+"evolvesFrom": "Spinarak",
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Grass | Poison Ring 50: Your opponent's Active Pokémon is now Poisoned. During your opponent's next turn, that Pokémon can't retreat."
+],
+"rules": []
+},
+{
+"id": "sv6-5",
+"name": "Ariados",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 90,
+"types": [
+"Grass"
+],
+"evolvesFrom": "Spinarak",
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [
+"Big Net: Your opponent's Active Evolution Pokémon's Retreat Cost is Colorless more."
+],
+"attacks": [
+"Grass | String Bind 10+: This attack does 30 more damage for each Colorless in your opponent's Active Pokémon's Retreat Cost."
+],
+"rules": []
+},
+{
+"id": "me3-1",
+"name": "Spinarak",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 60,
+"types": [
+"Grass"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Grass | Gooey Thread 10: During your opponent's next turn, the Defending Pokémon can't retreat."
+],
+"rules": []
+},
+{
+"id": "sv6-4",
+"name": "Spinarak",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 60,
+"types": [
+"Grass"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Grass | Bug Bite 20: "
+],
+"rules": []
+},
+{
+"id": "dlr-13",
+"name": "Floragato",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 90,
+"types": [
+"Grass"
+],
+"evolvesFrom": "Sprigatito",
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Grass Grass | Slash 60: "
+],
+"rules": []
+},
+{
+"id": "sv9-17",
+"name": "Floragato",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 90,
+"types": [
+"Grass"
+],
+"evolvesFrom": "Sprigatito",
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Colorless Colorless | Magical Leaf 30+: Flip a coin. If heads, this attack does 30 more damage, and heal 30 damage from this Pokémon."
+],
+"rules": []
+},
+{
+"id": "dlr-14",
+"name": "Meowscarada ex",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 2",
+"ex"
+],
+"hp": 320,
+"types": [
+"Grass"
+],
+"evolvesFrom": "Sprigatito",
+"retreat": 2,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Grass Grass | Magical Bullet 120: This attack also does 120 damage to 1 of your opponent's Benched Pokémon that has any damage counters on it. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+],
+"rules": []
+},
+{
+"id": "dlr-12",
+"name": "Sprigatito",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 70,
+"types": [
+"Grass"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Grass | Play Rough 10+: Flip a coin. If heads, this attack does 20 more damage."
+],
+"rules": []
+},
+{
+"id": "mep-61",
+"name": "Sprigatito",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 70,
+"types": [
+"Grass"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Grass Colorless Colorless | Leafage 40: "
+],
+"rules": []
+},
+{
+"id": "sv9-16",
+"name": "Sprigatito",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 60,
+"types": [
+"Grass"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Tons of Treading 10×: Flip 3 coins. This attack does 10 damage for each heads."
+],
+"rules": []
+},
+{
+"id": "me2pt5-251",
+"name": "Sprigatito ex",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic",
+"ex"
+],
+"hp": 200,
+"types": [
+"Grass"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Scratch 20: ",
+"Grass Colorless Colorless | Magical Leaf 100: Heal 30 damage from this Pokémon."
+],
+"rules": []
+},
+{
+"id": "sv6-7",
+"name": "Sunflora",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 100,
+"types": [
+"Grass"
+],
+"evolvesFrom": "Sunkern",
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Grass | Redirected Sunlight 60×: This attack does 60 damage for each Fire Energy attached to all of your opponent's Pokémon.",
+"Grass Colorless | Mega Drain 50: Heal 30 damage from this Pokémon."
+],
+"rules": []
+},
+{
+"id": "sv6-6",
+"name": "Sunkern",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 40,
+"types": [
+"Grass"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Grass | Bullet Seed 10×: Flip 4 coins. This attack does 10 damage for each heads."
+],
+"rules": []
+},
+{
+"id": "dlr-3",
+"name": "Masquerain",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 110,
+"types": [
+"Grass"
+],
+"evolvesFrom": "Surskit",
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Frightening Pattern 30: During your opponent's next turn, the Defending Pokémon can't use attacks.",
+"Grass | Bug Out 50×: Reveal the bottom 7 cards of your deck, and this attack does 50 damage for each Pokémon you find there that has the Bug Out attack. Then, shuffle any revealed Pokémon back into your deck. Discard the other cards."
+],
+"rules": []
+},
+{
+"id": "dlr-2",
+"name": "Surskit",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 50,
+"types": [
+"Grass"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Multiply : Search your deck for up to 2 Surskit and put them onto your Bench. Then, shuffle your deck.",
+"Grass | Bug Bite 10: "
+],
+"rules": []
+},
+{
+"id": "rsv10pt5-3",
+"name": "Leavanny",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 2"
+],
+"hp": 130,
+"types": [
+"Grass"
+],
+"evolvesFrom": "Swadloon",
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Healing Wrapping : Heal 100 damage from each of your Basic Pokémon.",
+"Grass Colorless | X-Scissor 90+: Flip a coin. If heads, this attack does 40 more damage."
+],
+"rules": []
+},
+{
+"id": "me1-6",
+"name": "Tangela",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 80,
+"types": [
+"Grass"
+],
+"evolvesFrom": null,
+"retreat": 2,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Grass | Poison Powder : Your opponent's Active Pokémon is now Poisoned.",
+"Grass Colorless Colorless | Hook 30: "
+],
+"rules": []
+},
+{
+"id": "sv6-1",
+"name": "Tangela",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 80,
+"types": [
+"Grass"
+],
+"evolvesFrom": null,
+"retreat": 2,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Gentle Slap 10: ",
+"Grass Colorless | Vine Slap 30: "
+],
+"rules": []
+},
+{
+"id": "me1-7",
+"name": "Tangrowth",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 150,
+"types": [
+"Grass"
+],
+"evolvesFrom": "Tangela",
+"retreat": 4,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Grass Colorless | Absorb 30: Heal 30 damage from this Pokémon.",
+"Grass Grass Colorless Colorless | Pumped-Up Whip 120+: If this Pokémon has at least 2 extra Energy attached (in addition to this attack's cost), this attack does 140 more damage."
+],
+"rules": []
+},
+{
+"id": "sv6-2",
+"name": "Tangrowth",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 150,
+"types": [
+"Grass"
+],
+"evolvesFrom": "Tangela",
+"retreat": 4,
+"weakness": [
+"Fire"
+],
+"abilities": [
+"Thicket Body: This Pokémon takes 30 less damage from attacks (after applying Weakness and Resistance)."
+],
+"attacks": [
+"Grass Colorless Colorless | Loom Over 150-: This attack does 10 less damage for each damage counter on this Pokémon."
+],
+"rules": []
+},
+{
+"id": "sv10-26",
+"name": "Teal Mask Ogerpon",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 110,
+"types": [
+"Grass"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Grass Kagura : Search your deck for a Basic Grass Energy card and attach it to 1 of your Pokémon. Then, shuffle your deck.",
+"Grass Grass Colorless | Ogre's Hammer 120: During your next turn, this Pokémon can't use Ogre's Hammer."
+],
+"rules": []
+},
+{
+"id": "sv10-15",
+"name": "Team Rocket's Blipbug",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 60,
+"types": [
+"Grass"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Searching Eyes : Look at 1 of your opponent's face-down Prize cards."
+],
+"rules": []
+},
+{
+"id": "sv7-18",
+"name": "Toedscruel",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 140,
+"types": [
+"Grass"
+],
+"evolvesFrom": "Toedscool",
+"retreat": 3,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Grass Colorless | Mega Drain 30: Heal 30 damage from this Pokémon.",
+"Grass Colorless Colorless | Whip Smash 90: "
+],
+"rules": []
+},
+{
+"id": "mep-55",
+"name": "Treecko",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 70,
+"types": [
+"Grass"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Grass | Pound 20: "
+],
+"rules": []
+},
+{
+"id": "me55-5",
+"name": "Tropius",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 120,
+"types": [
+"Grass"
+],
+"evolvesFrom": null,
+"retreat": 2,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Grass Colorless | Rally Back 30+: If any of your Pokémon were Knocked Out by damage from an attack during your opponent's last turn, this attack does 90 more damage.",
+"Grass Colorless Colorless | Cutting Wind 90: "
+],
+"rules": []
+},
+{
+"id": "me5-1",
+"name": "Tropius",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 110,
+"types": [
+"Grass"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Fruity Aroma : Look at the top 6 cards of your deck, and you may reveal any number of Pokémon you find there and put them into your hand. Shuffle the other cards back into your deck.",
+"Grass Colorless | Solar Beam 60: "
+],
+"rules": []
+},
+{
+"id": "sv5-11",
+"name": "Grotle",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 120,
+"types": [
+"Grass"
+],
+"evolvesFrom": "Turtwig",
+"retreat": 4,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Grass | Cut 20: ",
+"Grass Colorless Colorless | Ramming Shell 50: During your opponent's next turn, this Pokémon takes 20 less damage from attacks (after applying Weakness and Resistance)."
+],
+"rules": []
+},
+{
+"id": "mep-40",
+"name": "Turtwig",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 90,
+"types": [
+"Grass"
+],
+"evolvesFrom": null,
+"retreat": 3,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Grass Grass Colorless | Razor Leaf 60: "
+],
+"rules": []
+},
+{
+"id": "sv5-10",
+"name": "Turtwig",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 80,
+"types": [
+"Grass"
+],
+"evolvesFrom": null,
+"retreat": 3,
+"weakness": [
+"Fire"
+],
+"abilities": [
+"Solid Shell: This Pokémon takes 20 less damage from attacks (after applying Weakness and Resistance)."
+],
+"attacks": [
+"Grass Colorless Colorless | Leafage 30: "
+],
+"rules": []
+},
+{
+"id": "dlr-9",
+"name": "Virizion",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 120,
+"types": [
+"Grass"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Double Draw : Draw 2 cards.",
+"Grass Grass Colorless | Solar Beam 110: "
+],
+"rules": []
+},
+{
+"id": "rsv10pt5-10",
+"name": "Virizion",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 120,
+"types": [
+"Grass"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Grass | Giga Drain 30: Heal from this Pokémon the same amount of damage you did to your opponent's Active Pokémon.",
+"Grass Grass Colorless | Emerald Blade 130: During your next turn, this Pokémon can't use attacks."
+],
+"rules": []
+},
+{
+"id": "sv9-15",
+"name": "Virizion",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 120,
+"types": [
+"Grass"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Grass Colorless | Leaf Drain 30: Heal 30 damage from this Pokémon.",
+"Grass Colorless Colorless | Slicing Blade 100: "
+],
+"rules": []
+},
+{
+"id": "me55-3",
+"name": "Volbeat",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 80,
+"types": [
+"Grass"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Grass | Luring Glow : Switch in 1 of your opponent's Benched Pokémon to the Active Spot.",
+"Colorless Colorless Colorless | Bug Buzz 90: "
+],
+"rules": []
+},
+{
+"id": "dlr-11",
+"name": "Mega Golisopod ex",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1",
+"ex",
+"MEGA"
+],
+"hp": 340,
+"types": [
+"Grass"
+],
+"evolvesFrom": "Wimpod",
+"retreat": 3,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Grass | Finishing Blow 60+: If your opponent's Active Pokémon already has any damage counters on it, this attack does 160 more damage.",
+"Colorless Colorless Colorless | Quadruple Hold 160: During your opponent's next turn, the Defending Pokémon can't retreat."
+],
+"rules": []
+},
+{
+"id": "dlr-10",
+"name": "Wimpod",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 70,
+"types": [
+"Grass"
+],
+"evolvesFrom": null,
+"retreat": 3,
+"weakness": [
+"Fire"
+],
+"abilities": [
+"Punk Out: If your opponent has any Pokémon ex in play, this Pokémon has no Retreat Cost."
+],
+"attacks": [
+"Grass | Ram 10: "
+],
+"rules": []
+},
+{
+"id": "sv8-15",
+"name": "Wo-Chien",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 130,
+"types": [
+"Grass"
+],
+"evolvesFrom": null,
+"retreat": 3,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Grass Colorless | Hazardous Greed 20: If there are 3 or fewer cards in your deck, this attack also does 120 damage to 2 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)",
+"Grass Grass Colorless | Entangling Whip 130: Discard the top 3 cards of your deck."
+],
+"rules": []
+},
+{
+"id": "me2pt5-14",
+"name": "Cascoon",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 90,
+"types": [
+"Grass"
+],
+"evolvesFrom": "Wurmple",
+"retreat": 3,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Grass | Trading Places : Switch this Pokémon with 1 of your Benched Pokémon."
+],
+"rules": []
+},
+{
+"id": "me2pt5-12",
+"name": "Silcoon",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 90,
+"types": [
+"Grass"
+],
+"evolvesFrom": "Wurmple",
+"retreat": 3,
+"weakness": [
+"Fire"
+],
+"abilities": [
+"Multiplying Cocoon: Once during your turn, when you play this Pokémon from your hand to evolve 1 of your Pokémon, you may use this Ability. Search your deck for a Silcoon or a Cascoon and put it onto your Bench. Then, shuffle your deck."
+],
+"attacks": [
+"Grass | Tackle 30: "
+],
+"rules": []
+},
+{
+"id": "me2pt5-11",
+"name": "Wurmple",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 60,
+"types": [
+"Grass"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Grass | Bug Bite 20: "
+],
+"rules": []
+},
+{
+"id": "sv9-44",
+"name": "Alolan Geodude",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 60,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 2,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Knuckle Punch 10: ",
+"Lightning Colorless | Tiny Charge 30: "
+],
+"rules": []
+},
+{
+"id": "sv9-45",
+"name": "Alolan Graveler",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 100,
+"types": [
+"Lightning"
+],
+"evolvesFrom": "Alolan Geodude",
+"retreat": 3,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Rolling Tackle 30: ",
+"Lightning Colorless | Electric Punch 50: "
+],
+"rules": []
+},
+{
+"id": "sv9-46",
+"name": "Alolan Golem",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 2"
+],
+"hp": 180,
+"types": [
+"Lightning"
+],
+"evolvesFrom": "Alolan Graveler",
+"retreat": 4,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning | Electromagnetic Catapult 70×: Flip a coin until you get tails. This attack does 70 damage for each heads.",
+"Lightning Colorless | Megaton Fall 160: This Pokémon also does 40 damage to itself."
+],
+"rules": []
+},
+{
+"id": "rsv10pt5-31",
+"name": "Blitzle",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 60,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Smash Kick 10: ",
+"Lightning Colorless | Zap Kick 30: "
+],
+"rules": []
+},
+{
+"id": "sv8-62",
+"name": "Blitzle",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 70,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Add On : Draw a card.",
+"Lightning Colorless | Static Shock 20: "
+],
+"rules": []
+},
+{
+"id": "rsv10pt5-32",
+"name": "Zebstrika",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 120,
+"types": [
+"Lightning"
+],
+"evolvesFrom": "Blitzle",
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Smash Kick 30: ",
+"Lightning Lightning Colorless | Electrobullet 100: This attack also does 30 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+],
+"rules": []
+},
+{
+"id": "sv8-63",
+"name": "Zebstrika",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 130,
+"types": [
+"Lightning"
+],
+"evolvesFrom": "Blitzle",
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning | Kick 30: ",
+"Lightning Lightning Colorless | Mach Bolt 120: "
+],
+"rules": []
+},
+{
+"id": "me5-26",
+"name": "Vikavolt",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 2"
+],
+"hp": 160,
+"types": [
+"Lightning"
+],
+"evolvesFrom": "Charjabug",
+"retreat": 2,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning | Quick Dive : This attack does 50 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)",
+"Lightning Lightning | Giga Railgun 260: If this Pokémon has no Voltaic Lightning Energy attached, this attack does nothing."
+],
+"rules": []
+},
+{
+"id": "me2pt5-66",
+"name": "Vikavolt",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 2"
+],
+"hp": 160,
+"types": [
+"Lightning"
+],
+"evolvesFrom": "Charjabug",
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning | Volt Switch 90: Switch this Pokémon with 1 of your Benched Lightning Pokémon.",
+"Lightning Lightning Colorless Colorless | Sparking Strike 240: "
+],
+"rules": []
+},
+{
+"id": "sv5-56",
+"name": "Vikavolt",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 2"
+],
+"hp": 160,
+"types": [
+"Lightning"
+],
+"evolvesFrom": "Charjabug",
+"retreat": 2,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning | Mach Bolt 50: ",
+"Lightning Lightning | Circuit Cannon 120+: This attack does 80 more damage for each of your Benched Charjabug."
+],
+"rules": []
+},
+{
+"id": "sv7-48",
+"name": "Chinchou",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 70,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 2,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Colorless Colorless | Double Voltage 20×: Flip 2 coins. This attack does 20 damage for each heads."
+],
+"rules": []
+},
+{
+"id": "sv7-49",
+"name": "Lanturn",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 120,
+"types": [
+"Lightning"
+],
+"evolvesFrom": "Chinchou",
+"retreat": 2,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Colorless Colorless | Disorienting Flash : Your opponent's Active Pokémon is now Confused. Put 8 damage counters instead of 3 on that Pokémon for this Special Condition.",
+"Lightning Colorless Colorless | Thunderous Bolt 140: During your next turn, this Pokémon can't attack."
+],
+"rules": []
+},
+{
+"id": "me3-29",
+"name": "Dedenne",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 70,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning | Tail Generator : Choose Basic Lightning Energy cards from your discard pile up to the amount of Energy attached to all of your opponent's Pokémon and attach them to your Lightning Pokémon in any way you like.",
+"Lightning Colorless | Thunder Shock 30: Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+],
+"rules": []
+},
+{
+"id": "zsv10pt5-32",
+"name": "Eelektross",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 2"
+],
+"hp": 160,
+"types": [
+"Lightning"
+],
+"evolvesFrom": "Eelektrik",
+"retreat": 3,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning | Thunder Fang 60: Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed.",
+"Lightning Lightning Lightning Colorless | Buzz Flip 100×: Flip 4 coins. This attack does 100 damage for each heads."
+],
+"rules": []
+},
+{
+"id": "dlr-32",
+"name": "Jolteon",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 110,
+"types": [
+"Lightning"
+],
+"evolvesFrom": "Eevee",
+"retreat": 0,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning | Tackle 30: ",
+"Lightning Lightning Lightning | Thunderbolt 220: Discard all Energy from this Pokémon."
+],
+"rules": []
+},
+{
+"id": "dlr-30",
+"name": "Electabuzz",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 90,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 2,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Call for Family : Search your deck for up to 2 Basic Pokémon and put them onto your Bench. Then, shuffle your deck.",
+"Lightning Lightning Colorless | Headbutt 60: "
+],
+"rules": []
+},
+{
+"id": "sv10-68",
+"name": "Electabuzz",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 90,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 2,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning Colorless | Electroslug 50: "
+],
+"rules": []
+},
+{
+"id": "sv7-46",
+"name": "Electabuzz",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 90,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 2,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning | Collect : Draw a card.",
+"Lightning Lightning | Magnum Punch 40: "
+],
+"rules": []
+},
+{
+"id": "sv5-53",
+"name": "Electabuzz",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 90,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 2,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning | Chop 20: ",
+"Lightning Colorless Colorless | Electric Punch 50: "
+],
+"rules": []
+},
+{
+"id": "dlr-31",
+"name": "Electivire",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 140,
+"types": [
+"Lightning"
+],
+"evolvesFrom": "Electabuzz",
+"retreat": 3,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Colorless Colorless | Body Slam 30: Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed.",
+"Lightning Lightning Colorless Colorless | Voltaic Hammer 60×: Discard any amount of Basic Energy from this Pokémon, and this attack does 60 damage for each card you discarded in this way."
+],
+"rules": []
+},
+{
+"id": "sv7-47",
+"name": "Electivire",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 150,
+"types": [
+"Lightning"
+],
+"evolvesFrom": "Electabuzz",
+"retreat": 3,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning | Electroslug 40: ",
+"Lightning Lightning | Unleash Lightning 220: During your next turn, your Pokémon can't attack. (This includes new Pokémon that come into play.)"
+],
+"rules": []
+},
+{
+"id": "sv5-54",
+"name": "Electivire",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 140,
+"types": [
+"Lightning"
+],
+"evolvesFrom": "Electabuzz",
+"retreat": 3,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Colorless Colorless | Short-Circuit Knuckle 40+: If your opponent has any Water Pokémon in play, this attack does 120 more damage.",
+"Lightning Lightning Colorless Colorless | Electroslug 140: "
+],
+"rules": []
+},
+{
+"id": "sv10-69",
+"name": "Electivire ex",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1",
+"ex"
+],
+"hp": 280,
+"types": [
+"Lightning"
+],
+"evolvesFrom": "Electabuzz",
+"retreat": 4,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning Colorless | Dual Bolt : This attack does 50 damage to 2 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)",
+"Lightning Lightning Colorless | High-Voltage Press 180+: If this Pokémon has at least 2 extra Energy attached (in addition to this attack's cost), this attack does 100 more damage."
+],
+"rules": []
+},
+{
+"id": "me5-23",
+"name": "Electrike",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 70,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning | Collect : Draw a card.",
+"Lightning Lightning | Tackle 30: "
+],
+"rules": []
+},
+{
+"id": "sv10-75",
+"name": "Electrike",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 60,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Rear Kick 10: ",
+"Lightning Colorless | Tiny Bolt 30: "
+],
+"rules": []
+},
+{
+"id": "sv10-76",
+"name": "Manectric",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 120,
+"types": [
+"Lightning"
+],
+"evolvesFrom": "Electrike",
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Zap Kick 30: ",
+"Lightning Colorless | Flash Impact 120: This attack also does 40 damage to 1 of your Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+],
+"rules": []
+},
+{
+"id": "me4-30",
+"name": "Emolga",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 70,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Minor Errand-Running : Search your deck for up to 2 Basic Energy cards, reveal them, and put them into your hand. Then, shuffle your deck.",
+"Lightning | Sky Return 30: Put this Pokémon and all attached cards into your hand."
+],
+"rules": []
+},
+{
+"id": "zsv10pt5-29",
+"name": "Emolga",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 70,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 0,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Call for Family : Search your deck for up to 2 Basic Pokémon and put them onto your Bench. Then, shuffle your deck.",
+"Lightning | Static Shock 20: "
+],
+"rules": []
+},
+{
+"id": "sv6-69",
+"name": "Emolga",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 60,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 0,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Sky Wave 10: This attack also does 10 damage to each Benched Pokémon (both yours and your opponent's). (Don't apply Weakness and Resistance for Benched Pokémon.)"
+],
+"rules": []
+},
+{
+"id": "mep-75",
+"name": "Ampharos",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 2"
+],
+"hp": 160,
+"types": [
+"Lightning"
+],
+"evolvesFrom": "Flaaffy",
+"retreat": 2,
+"weakness": [
+"Fighting"
+],
+"abilities": [
+"Synchro Pulse: If you have the same number of cards in your hand as your opponent, attacks used by this Pokémon do 80 more damage to your opponent's Active Pokémon (before applying Weakness and Resistance)."
+],
+"attacks": [
+"Lightning Colorless | Flashing Bolt 140: During your next turn, this Pokémon can't use Flashing Bolt."
+],
+"rules": []
+},
+{
+"id": "me4-29",
+"name": "Ampharos",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 2"
+],
+"hp": 160,
+"types": [
+"Lightning"
+],
+"evolvesFrom": "Flaaffy",
+"retreat": 2,
+"weakness": [
+"Fighting"
+],
+"abilities": [
+"Synchro Pulse: If you have the same number of cards in your hand as your opponent, attacks used by this Pokémon do 80 more damage to your opponent's Active Pokémon (before applying Weakness and Resistance)."
+],
+"attacks": [
+"Lightning Colorless | Flashing Bolt 140: During your next turn, this Pokémon can't use Flashing Bolt."
+],
+"rules": []
+},
+{
+"id": "svp-109",
+"name": "Ampharos",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 2"
+],
+"hp": 160,
+"types": [
+"Lightning"
+],
+"evolvesFrom": "Flaaffy",
+"retreat": 2,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning Colorless | Electric Ball 110: "
+],
+"rules": []
+},
+{
+"id": "me5-25",
+"name": "Charjabug",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 100,
+"types": [
+"Lightning"
+],
+"evolvesFrom": "Grubbin",
+"retreat": 2,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning | Vise Grip 30: ",
+"Lightning Lightning | Ram 50: "
+],
+"rules": []
+},
+{
+"id": "me2pt5-65",
+"name": "Charjabug",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 100,
+"types": [
+"Lightning"
+],
+"evolvesFrom": "Grubbin",
+"retreat": 2,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning Lightning | Static Shock 60: "
+],
+"rules": []
+},
+{
+"id": "sv7-52",
+"name": "Charjabug",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 80,
+"types": [
+"Lightning"
+],
+"evolvesFrom": "Grubbin",
+"retreat": 2,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning | Parallel Placement : Search your deck for up to 3 Charjabug and put them onto your Bench. Then, shuffle your deck."
+],
+"rules": []
+},
+{
+"id": "me2pt5-64",
+"name": "Heliolisk",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 120,
+"types": [
+"Lightning"
+],
+"evolvesFrom": "Helioptile",
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [
+"Frilled Generator: Once during your turn, if you played Canari from your hand this turn, you may use this Ability. Search your deck for up to 2 Basic Lightning Energy cards and attach them to this Pokémon. Then, shuffle your deck."
+],
+"attacks": [
+"Lightning Colorless Colorless | Powerful Bolt 70×: Flip a coin for each Energy attached to this Pokémon. This attack does 70 damage for each heads."
+],
+"rules": []
+},
+{
+"id": "me1-53",
+"name": "Heliolisk",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 120,
+"types": [
+"Lightning"
+],
+"evolvesFrom": "Helioptile",
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Dazzle Blast 20: Your opponent's Active Pokémon is now Confused.",
+"Lightning Colorless | Head Bolt 70: "
+],
+"rules": []
+},
+{
+"id": "sv6-71",
+"name": "Heliolisk",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 100,
+"types": [
+"Lightning"
+],
+"evolvesFrom": "Helioptile",
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning | Wild Charge 70: This Pokémon also does 20 damage to itself."
+],
+"rules": []
+},
+{
+"id": "me2pt5-63",
+"name": "Helioptile",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 70,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning Colorless | Zap Kick 30: "
+],
+"rules": []
+},
+{
+"id": "me1-52",
+"name": "Helioptile",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 70,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Double Scratch 10×: Flip 2 coins. This attack does 10 damage for each heads."
+],
+"rules": []
+},
+{
+"id": "sv6-70",
+"name": "Helioptile",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 60,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Collect : Draw a card.",
+"Lightning | Static Shock 10: "
+],
+"rules": []
+},
+{
+"id": "me2pt5-68",
+"name": "Hop's Pincurchin ex",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic",
+"ex"
+],
+"hp": 200,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 2,
+"weakness": [
+"Fighting"
+],
+"abilities": [
+"Counterattack Quills: If this Pokémon is in the Active Spot and is damaged by an attack from your opponent's Pokémon (even if this Pokémon is Knocked Out), place 3 damage counters on the Attacking Pokémon."
+],
+"attacks": [
+"Lightning Lightning Colorless | Spiky Thunder 120: Draw 2 cards."
+],
+"rules": []
+},
+{
+"id": "me2pt5-70",
+"name": "Iono's Bellibolt ex",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1",
+"ex"
+],
+"hp": 280,
+"types": [
+"Lightning"
+],
+"evolvesFrom": "Iono's Tadbulb",
+"retreat": 2,
+"weakness": [
+"Fighting"
+],
+"abilities": [
+"Electric Streamer: As often as you like during your turn, you may attach a Basic Lightning Energy card from your hand to 1 of your Iono's Pokémon."
+],
+"attacks": [
+"Lightning Lightning Lightning Colorless | Thunderous Bolt 230: During your next turn, this Pokémon can't attack."
+],
+"rules": []
+},
+{
+"id": "me2pt5-69",
+"name": "Iono's Tadbulb",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 60,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 2,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning Colorless | Tiny Charge 30: "
+],
+"rules": []
+},
+{
+"id": "sv9-48",
+"name": "Iono's Electrode",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 100,
+"types": [
+"Lightning"
+],
+"evolvesFrom": "Iono's Voltorb",
+"retreat": 0,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning Lightning | Thump-Thump Boom : This Pokémon does 100 damage to itself. Flip a coin. If heads, your opponent's Active Pokémon is Knocked Out.",
+"Lightning Lightning Colorless | Electric Ball 100: "
+],
+"rules": []
+},
+{
+"id": "sv9-47",
+"name": "Iono's Voltorb",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 70,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Colorless Colorless | Voltaic Chain 20+: This attack does 20 more damage for each Lightning Energy attached to all of your Iono's Pokémon."
+],
+"rules": []
+},
+{
+"id": "sv5-61",
+"name": "Iron Hands",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic",
+"Future"
+],
+"hp": 140,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 3,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning Colorless | Volt Wave 30: Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed.",
+"Lightning Lightning Colorless | Superalloy Hands 80+: If your opponent's Active Pokémon is a Pokémon ex or Pokémon V, this attack does 80 more damage."
+],
+"rules": []
+},
+{
+"id": "sv5-62",
+"name": "Iron Thorns",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic",
+"Future"
+],
+"hp": 140,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 3,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning Colorless | Destructo-Press 70×: Reveal the top 5 cards of your deck. This attack does 70 damage for each Future card you find there. Then, discard those Future cards and shuffle the other cards back into your deck.",
+"Lightning Lightning Lightning Colorless | Megaton Lariat 140: "
+],
+"rules": []
+},
+{
+"id": "rsv10pt5-34",
+"name": "Galvantula",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 90,
+"types": [
+"Lightning"
+],
+"evolvesFrom": "Joltik",
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning | Discharge 50×: Discard all Lightning Energy from this Pokémon. This attack does 50 damage for each card you discarded in this way."
+],
+"rules": []
+},
+{
+"id": "rsv10pt5-33",
+"name": "Joltik",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 40,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning | Surprise Attack 30: Flip a coin. If tails, this attack does nothing."
+],
+"rules": []
+},
+{
+"id": "me3-28",
+"name": "Luxray",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 2"
+],
+"hp": 150,
+"types": [
+"Lightning"
+],
+"evolvesFrom": "Luxio",
+"retreat": 0,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning Colorless | Incessant Onslaught 70×: This attack does 70 damage for each Prize card you have taken.",
+"Lightning Colorless Colorless | Strong Volt 200: Discard 2 Energy from this Pokémon."
+],
+"rules": []
+},
+{
+"id": "me1-46",
+"name": "Magneton",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 90,
+"types": [
+"Lightning"
+],
+"evolvesFrom": "Magnemite",
+"retreat": 2,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning | Thunder Shock 30: Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+],
+"rules": []
+},
+{
+"id": "me1-47",
+"name": "Magnezone",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 2"
+],
+"hp": 160,
+"types": [
+"Lightning"
+],
+"evolvesFrom": "Magneton",
+"retreat": 3,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning | Upper Spark 50+: If this Pokémon evolved from Magneton during this turn, this attack does 120 more damage.",
+"Lightning Lightning | Flashing Bolt 160: During your next turn, this Pokémon can't use Flashing Bolt."
+],
+"rules": []
+},
+{
+"id": "sv8-60",
+"name": "Magnezone",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 2"
+],
+"hp": 170,
+"types": [
+"Lightning"
+],
+"evolvesFrom": "Magneton",
+"retreat": 3,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning Colorless Colorless | Mighty Magnetism 80: Your opponent's Active Pokémon is now Confused. During your opponent's next turn, that Pokémon can't retreat.",
+"Lightning Colorless Colorless Colorless | Zap Cannon 180: During your next turn, this Pokémon can't use Zap Cannon."
+],
+"rules": []
+},
+{
+"id": "me4-28",
+"name": "Flaaffy",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 90,
+"types": [
+"Lightning"
+],
+"evolvesFrom": "Mareep",
+"retreat": 2,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning Colorless | Disconnect 40: During your opponent's next turn, they can't play any Item cards from their hand."
+],
+"rules": []
+},
+{
+"id": "svp-108",
+"name": "Flaaffy",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 90,
+"types": [
+"Lightning"
+],
+"evolvesFrom": "Mareep",
+"retreat": 2,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning | Headbutt 20: ",
+"Lightning Colorless | Electro Ball 50: "
+],
+"rules": []
+},
+{
+"id": "me4-27",
+"name": "Mareep",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 70,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 2,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning Colorless | Thunder Wave 20: Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+],
+"rules": []
+},
+{
+"id": "svp-107",
+"name": "Mareep",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 60,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning | Headbutt 10: ",
+"Lightning Colorless | Lightning Ball 20: "
+],
+"rules": []
+},
+{
+"id": "mep-89",
+"name": "Mega Zeraora ex",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic",
+"ex",
+"MEGA"
+],
+"hp": 270,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning | Thunderous Fist 60×: This attack does 60 damage for each Lightning Energy attached to this Pokémon.",
+"Lightning Lightning Lightning | Zepto Turn 150: Switch this Pokémon with 1 of your Benched Pokémon."
+],
+"rules": []
+},
+{
+"id": "me5-27",
+"name": "Mega Zeraora ex",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic",
+"MEGA",
+"ex"
+],
+"hp": 270,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning | Thunderous Fist 60×: This attack does 60 damage for each Lightning Energy attached to this Pokémon.",
+"Lightning Lightning Lightning | Zepto Turn 150: Switch this Pokémon with 1 of your Benched Pokémon."
+],
+"rules": []
+},
+{
+"id": "dlr-42",
+"name": "Miraidon",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 120,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning Colorless | Claw Slash 50: ",
+"Lightning Lightning Colorless | Flashing Bolt 120: During your next turn, this Pokémon can't use Flashing Bolt."
+],
+"rules": []
+},
+{
+"id": "mep-82",
+"name": "Miraidon",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 120,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [
+"Photon Cord: If this Pokémon is in the Active Spot and is Knocked Out by damage from an attack from your opponent's Pokémon, move up to 2 Basic Lightning Energy cards from this Pokémon to 1 of your Benched Pokémon."
+],
+"attacks": [
+"Lightning Lightning | Thunder 90: This Pokémon also does 30 damage to itself."
+],
+"rules": []
+},
+{
+"id": "me55-62",
+"name": "Miraidon",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 120,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning | Mach Bolt 20: ",
+"Lightning Lightning Colorless | Electro Drift 140: Discard 2 Lightning Energy from this Pokémon."
+],
+"rules": []
+},
+{
+"id": "me5-28",
+"name": "Miraidon",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 120,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [
+"Photon Cord: If this Pokémon is in the Active Spot and is Knocked Out by damage from an attack from your opponent's Pokémon, move up to 2 Basic Lightning Energy cards from this Pokémon to 1 of your Benched Pokémon."
+],
+"attacks": [
+"Lightning Lightning | Thunder 90: This Pokémon also does 30 damage to itself."
+],
+"rules": []
+},
+{
+"id": "sv8-69",
+"name": "Miraidon",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic",
+"Future"
+],
+"hp": 120,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning Colorless | C.O.D.E.: Protect 40: During your opponent's next turn, prevent all damage done to each of your Future Pokémon by attacks from Pokémon ex. If this Pokémon is no longer your Active Pokémon, this effect ends.",
+"Lightning Colorless Colorless | Thunder Claws 100: "
+],
+"rules": []
+},
+{
+"id": "svp-148",
+"name": "Miraidon",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 120,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning | Electric Claws 30: ",
+"Lightning Lightning | Mach Bolt 60: "
+],
+"rules": []
+},
+{
+"id": "me2pt5-73",
+"name": "Miraidon ex",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic",
+"Tera",
+"ex"
+],
+"hp": 220,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning | Slashing Claw 40: ",
+"Lightning Lightning Colorless | Hadron Spark 120+: If your opponent's Active Pokémon is a Pokémon ex, this attack does 120 more damage."
+],
+"rules": []
+},
+{
+"id": "me55-61",
+"name": "Morpeko",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 70,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Select a Snack : Discard the top 3 cards of your deck and put 1 of them into your hand.",
+"Lightning | Slap 30: "
+],
+"rules": []
+},
+{
+"id": "sv9-49",
+"name": "N's Joltik",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 40,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Colorless Colorless | Zapping Short 30: Before doing damage, discard all Pokémon Tools from your opponent's Active Pokémon. If you discarded a Pokémon Tool in this way, your opponent's Active Pokémon is now Paralyzed."
+],
+"rules": []
+},
+{
+"id": "me1-51",
+"name": "Pachirisu",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 70,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning | Electrified Incisors 10: During your opponent's next turn, whenever they attach an Energy card from their hand to the Defending Pokémon, place 8 damage counters on that Pokémon."
+],
+"rules": []
+},
+{
+"id": "svp-158",
+"name": "Pachirisu",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 70,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Crackling Charge : Flip 3 coins. Attach a number of Basic Lightning Energy cards up to the number of heads from your discard pile to your Benched Pokémon in any way you like.",
+"Lightning Colorless | Tiny Bolt 30: "
+],
+"rules": []
+},
+{
+"id": "dlr-37",
+"name": "Pawmi",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 60,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning | Quick Attack 10+: Flip a coin. If heads, this attack does 20 more damage."
+],
+"rules": []
+},
+{
+"id": "me2-32",
+"name": "Pawmi",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 60,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning | Growl : During your opponent's next turn, attacks used by the Defending Pokémon do 30 less damage (before applying Weakness and Resistance).",
+"Lightning | Tiny Charge 10: "
+],
+"rules": []
+},
+{
+"id": "sv7-56",
+"name": "Pawmi",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 40,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning | Targeted Spark : This attack does 20 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+],
+"rules": []
+},
+{
+"id": "dlr-38",
+"name": "Pawmo",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 90,
+"types": [
+"Lightning"
+],
+"evolvesFrom": "Pawmi",
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning | Electro Ball 40: "
+],
+"rules": []
+},
+{
+"id": "me2-33",
+"name": "Pawmo",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 90,
+"types": [
+"Lightning"
+],
+"evolvesFrom": "Pawmi",
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning Lightning | Electric Punch 60: "
+],
+"rules": []
+},
+{
+"id": "dlr-39",
+"name": "Pawmot",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 2"
+],
+"hp": 150,
+"types": [
+"Lightning"
+],
+"evolvesFrom": "Pawmi",
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [
+"Generator's Touch: Once during your turn, you may use this Ability. Attach a Basic Lightning Energy card from your discard pile to 1 of your Pokémon."
+],
+"attacks": [
+"Lightning Colorless | Electric Punch 100: "
+],
+"rules": []
+},
+{
+"id": "me55-23",
+"name": "Pikachu",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 70,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning Colorless | Thunder Shock 20: Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+],
+"rules": []
+},
+{
+"id": "me55-24",
+"name": "Pikachu",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 70,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning Colorless Colorless | Volt Tackle 80: This Pokémon also does 30 damage to itself."
+],
+"rules": []
+},
+{
+"id": "me55-25",
+"name": "Pikachu",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 70,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 2,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning Colorless | Spark 20: This attack also does 20 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+],
+"rules": []
+},
+{
+"id": "me55-26",
+"name": "Pikachu",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 70,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 2,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Peer At : Your opponent reveals their hand."
+],
+"rules": []
+},
+{
+"id": "me55-27",
+"name": "Pikachu",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 80,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 3,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Nap : Heal 30 damage from this Pokémon."
+],
+"rules": []
+},
+{
+"id": "me55-28",
+"name": "Pikachu",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 60,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [
+"Lonely Gaze: As long as this Pokémon is in the Active Spot, attacks used by your opponent's Active Pokémon do 20 less damage (before applying Weakness and Resistance)."
+],
+"attacks": [
+"Lightning Colorless | Pika Ball 20: "
+],
+"rules": []
+},
+{
+"id": "me55-29",
+"name": "Pikachu",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 60,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Find a Friend : Search your deck for a Pokémon, reveal it, and put it into your hand. Then, shuffle your deck."
+],
+"rules": []
+},
+{
+"id": "me55-30",
+"name": "Pikachu",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 60,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning | Mach Bolt 30: "
+],
+"rules": []
+},
+{
+"id": "me55-31",
+"name": "Pikachu",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 50,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 0,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Gnaw 10: "
+],
+"rules": []
+},
+{
+"id": "me55-32",
+"name": "Pikachu",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 50,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Scurry About : Switch this Pokémon with 1 of your Benched Pokémon."
+],
+"rules": []
+},
+{
+"id": "me55-33",
+"name": "Pikachu",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 60,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [
+"Keep Hidden: As long as this Pokémon is on your Bench, prevent all damage from and effects of attacks from your opponent's Pokémon done to this Pokémon."
+],
+"attacks": [
+"Lightning | Tiny Charge 10: "
+],
+"rules": []
+},
+{
+"id": "me55-34",
+"name": "Pikachu",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 70,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 2,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning Lightning Lightning | Pika Chain 40×: This attack does 40 damage for each of your Pikachu and Pikachu ex in play."
+],
+"rules": []
+},
+{
+"id": "me55-35",
+"name": "Pikachu",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 60,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Colorless Colorless | Rollout 30: "
+],
+"rules": []
+},
+{
+"id": "me55-36",
+"name": "Pikachu",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 70,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 2,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning Colorless | Slight Intrusion 40: This Pokémon also does 10 damage to itself."
+],
+"rules": []
+},
+{
+"id": "me55-37",
+"name": "Pikachu",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 70,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Energized Tail : Search your deck for an Energy card, reveal it, and put it into your hand. Then, shuffle your deck.",
+"Lightning Colorless | Pika Punch 30: "
+],
+"rules": []
+},
+{
+"id": "me55-38",
+"name": "Pikachu",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 60,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning | Targeted Spark : This attack does 20 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+],
+"rules": []
+},
+{
+"id": "me55-39",
+"name": "Pikachu",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 70,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Iron Tail 20×: Flip a coin until you get tails. This attack does 20 damage for each heads."
+],
+"rules": []
+},
+{
+"id": "me55-40",
+"name": "Pikachu",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 80,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 2,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning | Overwriting Bolt 10: The Defending Pokémon's Weakness is now Lightning until the end of your next turn. (Apply Weakness as x2.)"
+],
+"rules": []
+},
+{
+"id": "me55-41",
+"name": "Pikachu",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 60,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Hang Down 10: ",
+"Lightning Colorless Colorless | Zap Kick 40: "
+],
+"rules": []
+},
+{
+"id": "me55-42",
+"name": "Pikachu",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 60,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Charge-Up Dash : Flip a coin until you get tails. Search your deck for an amount of Basic Lightning Energy up to the number of heads and attach it to this Pokémon. Then, shuffle your deck.",
+"Lightning Lightning Colorless | Pika Bolt 50: "
+],
+"rules": []
+},
+{
+"id": "me55-43",
+"name": "Pikachu",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 70,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 2,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Colorless Colorless | Tropical Vibes : This Pokémon is now Asleep. Draw cards until you have 6 cards in your hand."
+],
+"rules": []
+},
+{
+"id": "me55-44",
+"name": "Pikachu",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 60,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Agility 10: Flip a coin. If heads, during your opponent's next turn, prevent all damage from and effects of attacks done to this Pokémon."
+],
+"rules": []
+},
+{
+"id": "me55-45",
+"name": "Pikachu",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 60,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Nightime Stroll : Draw a card.",
+"Lightning Colorless | Static Shock 20: "
+],
+"rules": []
+},
+{
+"id": "me55-46",
+"name": "Pikachu",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 60,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Get Some Air : This Pokémon recovers from all Special Conditions.",
+"Colorless Colorless | Smash Kick 20: "
+],
+"rules": []
+},
+{
+"id": "me55-47",
+"name": "Pikachu",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 70,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Play Rough 10+: Flip a coin. If heads, this attack does 20 more damage."
+],
+"rules": []
+},
+{
+"id": "me55-48",
+"name": "Pikachu",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 70,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Store Up : Put up to 2 Basic Energy cards from your discard pile into your hand."
+],
+"rules": []
+},
+{
+"id": "me55-49",
+"name": "Pikachu",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 80,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 3,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning Colorless Colorless | Fighting Lightning 20+: If your opponent's Active Pokémon is a Pokémon ex, this attack does 80 more damage."
+],
+"rules": []
+},
+{
+"id": "me55-50",
+"name": "Pikachu",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 80,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 3,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning Lightning Colorless Colorless | Satisfied Spark 100: "
+],
+"rules": []
+},
+{
+"id": "me55-51",
+"name": "Pikachu",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 70,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 2,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning Lightning Lightning | Lightning Crash : Discard all Lightning Energy from this Pokémon, and this attack does 90 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+],
+"rules": []
+},
+{
+"id": "me55-52",
+"name": "Pikachu",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 70,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning | Angry Bolt 10+: This attack does 10 more damage for each damage counter on this Pokémon."
+],
+"rules": []
+},
+{
+"id": "me2pt5-55",
+"name": "Pikachu",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 70,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning | Tail Smack 10: ",
+"Lightning Colorless | Tiny Bolt 30: "
+],
+"rules": []
+},
+{
+"id": "sv5-51",
+"name": "Pikachu",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 70,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning | Random Spark : This attack does 10 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+],
+"rules": []
+},
+{
+"id": "me2pt5-56",
+"name": "Raichu",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 130,
+"types": [
+"Lightning"
+],
+"evolvesFrom": "Pikachu",
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning | Quick Blow 20+: Flip a coin. If heads, this attack does 50 more damage.",
+"Lightning Lightning Colorless | Strong Volt 150: Discard a Lightning Energy from this Pokémon."
+],
+"rules": []
+},
+{
+"id": "sv5-52",
+"name": "Raichu",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 130,
+"types": [
+"Lightning"
+],
+"evolvesFrom": "Pikachu",
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning Colorless | Collateral Bolts : This attack does 50 damage to each Pokémon that has any damage counters on it (both yours and your opponent's), except for this Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)",
+"Lightning Colorless Colorless | Electric Ball 120: "
+],
+"rules": []
+},
+{
+"id": "me55-53",
+"name": "Pikachu ex",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic",
+"ex"
+],
+"hp": 190,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Pika-Pika Parade : Search your deck for any number of Basic Pokémon and put them onto your Bench. Then, shuffle your deck.",
+"Lightning Lightning Colorless | Thunderbolt 200: Discard all Energy from this Pokémon."
+],
+"rules": []
+},
+{
+"id": "me55-54",
+"name": "Pikachu ex",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic",
+"ex"
+],
+"hp": 190,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning | Zip-Zap Frenzy : You may attach any number of Basic Energy cards from your hand to your Pokémon in any way you like.",
+"Lightning Lightning Colorless | Thunder 200: This Pokémon also does 30 damage to itself."
+],
+"rules": []
+},
+{
+"id": "me2pt5-276",
+"name": "Pikachu ex",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic",
+"ex"
+],
+"hp": 200,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning Lightning Colorless | Thunderbolt 120: "
+],
+"rules": []
+},
+{
+"id": "sv8pt5-28",
+"name": "Pikachu ex",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic",
+"Tera",
+"ex"
+],
+"hp": 190,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Tail Whap 30: ",
+"Lightning Lightning Colorless | Thunder 220: This Pokémon also does 30 damage to itself."
+],
+"rules": []
+},
+{
+"id": "sv8pt5-179",
+"name": "Pikachu ex",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic",
+"Tera",
+"ex"
+],
+"hp": 200,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [
+"Resolute Heart: If this Pokémon has full HP and would be Knocked Out by damage from an attack, it is not Knocked Out, and its remaining HP becomes 10."
+],
+"attacks": [
+"Grass Lightning Metal | Topaz Bolt 300: Discard 3 Energy from this Pokémon."
+],
+"rules": []
+},
+{
+"id": "dlr-36",
+"name": "Pincurchin",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 80,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Colorless Colorless | Energy Crush 20×: This attack does 20 damage for each Energy attached to all of your opponent's Pokémon."
+],
+"rules": []
+},
+{
+"id": "me1-48",
+"name": "Raikou",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 120,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning Lightning | Electro Fall 30+: If you have at least 4 Lightning Energy in play, this attack does 90 more damage."
+],
+"rules": []
+},
+{
+"id": "dlr-33",
+"name": "Raikou ex",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic",
+"ex"
+],
+"hp": 200,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 0,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning | Thunder-Clad : If you go first, you can use this attack during your first turn. Search your deck for an Energy card and attach it to this Pokémon. Then, shuffle your deck.",
+"Lightning Lightning Colorless | Power Rush 200: Flip a coin. If tails, during your next turn, this Pokémon can't use attacks."
+],
+"rules": []
+},
+{
+"id": "dlr-34",
+"name": "Rotom",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 80,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning Colorless | Thunder Shock 50: Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+],
+"rules": []
+},
+{
+"id": "sv10-77",
+"name": "Rotom",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 60,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning | Astonish 20: Choose a random card from your opponent's hand. Your opponent reveals that card and shuffles it into their deck.",
+"Colorless Colorless | Gadget Show 30×: This attack does 30 damage for each Pokémon Tool attached to all of your Pokémon."
+],
+"rules": []
+},
+{
+"id": "me2-29",
+"name": "Rotom ex",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic",
+"ex"
+],
+"hp": 190,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [
+"Multi Adapter: Each of your Pokémon that has \"Rotom\" in its name may have up to 2 Pokémon Tool cards attached. If this Ability goes away, discard Pokémon Tools from those Pokémon until only 1 remains on each."
+],
+"attacks": [
+"Lightning Colorless | Thunderbolt 130: Discard all Energy from this Pokémon."
+],
+"rules": []
+},
+{
+"id": "me3-27",
+"name": "Luxio",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 90,
+"types": [
+"Lightning"
+],
+"evolvesFrom": "Shinx",
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [
+"Fighting Roar: If your opponent's Active Pokémon is a Pokémon ex, this Pokémon can evolve during your first turn or the turn you play it."
+],
+"attacks": [
+"Lightning Colorless | Static Shock 40: "
+],
+"rules": []
+},
+{
+"id": "sv6-67",
+"name": "Luxio",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 90,
+"types": [
+"Lightning"
+],
+"evolvesFrom": "Shinx",
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning Lightning | Big Bite 60: During your opponent's next turn, the Defending Pokémon can't retreat."
+],
+"rules": []
+},
+{
+"id": "me3-26",
+"name": "Shinx",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 70,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning | Double Scratch 10×: Flip 2 coins. This attack does 10 damage for each heads."
+],
+"rules": []
+},
+{
+"id": "sv6-66",
+"name": "Shinx",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 60,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Curiosity : Your opponent reveals their hand.",
+"Lightning Lightning | Static Shock 30: "
+],
+"rules": []
+},
+{
+"id": "rsv10pt5-35",
+"name": "Stunfisk",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 110,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 2,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Muddy Bolt 20+: If this Pokémon has any Fighting Energy attached, this attack does 20 more damage.",
+"Lightning Colorless | Flop 50: "
+],
+"rules": []
+},
+{
+"id": "sv8-64",
+"name": "Stunfisk",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 110,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 2,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning Colorless | Paralyzing Crackle 50: Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed, and discard an Energy from that Pokémon."
+],
+"rules": []
+},
+{
+"id": "sv6-74",
+"name": "Bellibolt",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 140,
+"types": [
+"Lightning"
+],
+"evolvesFrom": "Tadbulb",
+"retreat": 3,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning Colorless | Thunder Shock 50: Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed.",
+"Lightning Lightning Colorless | Electric Ball 130: "
+],
+"rules": []
+},
+{
+"id": "sv6-73",
+"name": "Tadbulb",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 50,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Tackle 10: ",
+"Lightning Colorless | Electro Ball 20: "
+],
+"rules": []
+},
+{
+"id": "me2pt5-67",
+"name": "Tapu Koko",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 120,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning | Fast Flight : If you go first, you can use this attack during your first turn. Discard your hand and draw 5 cards.",
+"Lightning Lightning Colorless | Thunder Blast 130: Discard 2 Energy from this Pokémon."
+],
+"rules": []
+},
+{
+"id": "sv8-65",
+"name": "Tapu Koko",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 120,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Summon Lightning : Search your deck for up to 2 Lightning Pokémon, reveal them, and put them into your hand. Then, shuffle your deck.",
+"Lightning Lightning Colorless | Prize Count 90+: If you have more Prize cards remaining than your opponent, this attack does 90 more damage."
+],
+"rules": []
+},
+{
+"id": "sv10-74",
+"name": "Team Rocket's Ampharos",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 2"
+],
+"hp": 140,
+"types": [
+"Lightning"
+],
+"evolvesFrom": "Team Rocket's Flaaffy",
+"retreat": 2,
+"weakness": [
+"Fighting"
+],
+"abilities": [
+"Darkest Impulse: Whenever your opponent plays a Pokémon from their hand to evolve 1 of their Pokémon, put 4 damage counters on that Pokémon. The effect of Darkest Impulse doesn't stack."
+],
+"attacks": [
+"Lightning Colorless Colorless | Head Bolt 140: "
+],
+"rules": []
+},
+{
+"id": "sv10-73",
+"name": "Team Rocket's Flaaffy",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 90,
+"types": [
+"Lightning"
+],
+"evolvesFrom": "Team Rocket's Mareep",
+"retreat": 2,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning Colorless | Thunder Shock 50: Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+],
+"rules": []
+},
+{
+"id": "sv10-72",
+"name": "Team Rocket's Mareep",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 60,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Procurement : Search your deck for an Item card, reveal it, and put it into your hand. Then, shuffle your deck.",
+"Lightning | Tiny Bolt 10: "
+],
+"rules": []
+},
+{
+"id": "dlr-35",
+"name": "Thundurus",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 120,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [
+"Incarnate Solidarity: If you have Tornadus, Thundurus, Landorus, and Enamorus in play, ignore all Colorless Energy in the costs of attacks used by this Pokémon."
+],
+"attacks": [
+"Lightning Colorless Colorless | Thunderous Edge 90: This attack's damage isn't affected by any effects on your opponent's Active Pokémon."
+],
+"rules": []
+},
+{
+"id": "zsv10pt5-33",
+"name": "Thundurus",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 120,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Charge : Search your deck for a Basic Lightning Energy card and attach it to this Pokémon. Then, shuffle your deck.",
+"Lightning Colorless Colorless | Disaster Volt 110: Discard an Energy from this Pokémon."
+],
+"rules": []
+},
+{
+"id": "sv9-50",
+"name": "Togedemaru",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 80,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning Colorless | Toge Spark 40: Flip a coin. If heads, during your opponent's next turn, prevent all damage from and effects of attacks done to this Pokémon."
+],
+"rules": []
+},
+{
+"id": "sv7-54",
+"name": "Togedemaru",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 80,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning | Electrifying Chance 30: If you have exactly 1 Prize card remaining, your opponent's Active Pokémon is now Paralyzed."
+],
+"rules": []
+},
+{
+"id": "me55-58",
+"name": "Toxel",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 70,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Ram 10: "
+],
+"rules": []
+},
+{
+"id": "me55-59",
+"name": "Toxtricity",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 130,
+"types": [
+"Lightning"
+],
+"evolvesFrom": "Toxel",
+"retreat": 2,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning Colorless | Mach Bolt 80: "
+],
+"rules": []
+},
+{
+"id": "me55-60",
+"name": "Toxtricity",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 140,
+"types": [
+"Lightning"
+],
+"evolvesFrom": "Toxel",
+"retreat": 2,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning | Light Punch 40: ",
+"Lightning Colorless Colorless | Thunderous Bolt 150: During your next turn, this Pokémon can't use attacks."
+],
+"rules": []
+},
+{
+"id": "sv6pt5-15",
+"name": "Revavroom ex",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1",
+"Tera",
+"ex"
+],
+"hp": 280,
+"types": [
+"Lightning"
+],
+"evolvesFrom": "Varoom",
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Metal | Accelerator Flash 20+: If this Pokémon moved from your Bench to the Active Spot this turn, this attack does 120 more damage.",
+"Metal Metal Metal | Shattering Speed 250: Discard this Pokémon and all attached cards."
+],
+"rules": []
+},
+{
+"id": "me2pt5-58",
+"name": "Voltorb ex",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic",
+"ex"
+],
+"hp": 170,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Colorless Colorless Colorless | Hundred-Hitting Ball 100+: Flip a coin until you get tails. This attack does 100 more damage for each heads."
+],
+"rules": []
+},
+{
+"id": "dlr-41",
+"name": "Kilowattrel",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 120,
+"types": [
+"Lightning"
+],
+"evolvesFrom": "Wattrel",
+"retreat": 1,
+"weakness": [
+"Lightning"
+],
+"abilities": [],
+"attacks": [
+"Lightning | Raid 30+: If this Pokémon evolved from Wattrel during this turn, this attack does 90 more damage.",
+"Lightning Colorless | Speed Dive 70: "
+],
+"rules": []
+},
+{
+"id": "sv8-67",
+"name": "Kilowattrel",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 120,
+"types": [
+"Lightning"
+],
+"evolvesFrom": "Wattrel",
+"retreat": 1,
+"weakness": [
+"Lightning"
+],
+"abilities": [],
+"attacks": [
+"Colorless Colorless | Glide 50: ",
+"Lightning Lightning Colorless | Storm Bolt 160: Move all Energy from this Pokémon to your Benched Pokémon in any way you like."
+],
+"rules": []
+},
+{
+"id": "sv6-76",
+"name": "Kilowattrel",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 120,
+"types": [
+"Lightning"
+],
+"evolvesFrom": "Wattrel",
+"retreat": 1,
+"weakness": [
+"Lightning"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Wind Power Charge 10: During your next turn, attacks used by this Pokémon do 120 more damage to your opponent's Active Pokémon (before applying Weakness and Resistance).",
+"Lightning Colorless | Strong Volt 100: Discard an Energy from this Pokémon."
+],
+"rules": []
+},
+{
+"id": "sv8-68",
+"name": "Kilowattrel ex",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1",
+"ex"
+],
+"hp": 260,
+"types": [
+"Lightning"
+],
+"evolvesFrom": "Wattrel",
+"retreat": 0,
+"weakness": [
+"Lightning"
+],
+"abilities": [],
+"attacks": [
+"Lightning | Return Charge : Switch this Pokémon with 1 of your Benched Pokémon. If you do, attach up to 2 Basic Lightning Energy cards from your hand to this Pokémon.",
+"Colorless Colorless | Thunder Lance 40+: This attack does 40 more damage for each Lightning Energy attached to this Pokémon."
+],
+"rules": []
+},
+{
+"id": "dlr-40",
+"name": "Wattrel",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 60,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Lightning"
+],
+"abilities": [],
+"attacks": [
+"Lightning | Agility 10: Flip a coin. If heads, during your opponent's next turn, prevent all damage from and effects of attacks done to this Pokémon."
+],
+"rules": []
+},
+{
+"id": "sv8-66",
+"name": "Wattrel",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 60,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Lightning"
+],
+"abilities": [],
+"attacks": [
+"Lightning | Aerial Ace 10+: Flip a coin. If heads, this attack does 20 more damage."
+],
+"rules": []
+},
+{
+"id": "sv6-75",
+"name": "Wattrel",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 60,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Lightning"
+],
+"abilities": [],
+"attacks": [
+"Lightning | Thunder Shock 10: Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+],
+"rules": []
+},
+{
+"id": "sv5-60",
+"name": "Wugtrio ex",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1",
+"Tera",
+"ex"
+],
+"hp": 250,
+"types": [
+"Lightning"
+],
+"evolvesFrom": "Wiglett",
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Water | Tricolor Pump : Discard up to 3 Energy cards from your hand. This attack does 60 damage to 1 of your opponent's Pokémon for each Energy card you discarded in this way. (Don't apply Weakness and Resistance for Benched Pokémon.)",
+"Water Water | Numbing Hold 120: During your opponent's next turn, the Defending Pokémon can't retreat."
+],
+"rules": []
+},
+{
+"id": "me2-31",
+"name": "Boltund",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 130,
+"types": [
+"Lightning"
+],
+"evolvesFrom": "Yamper",
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning Colorless | Electric Run 70+: Flip a coin. If heads, this attack does 70 more damage."
+],
+"rules": []
+},
+{
+"id": "sv5-59",
+"name": "Boltund",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 120,
+"types": [
+"Lightning"
+],
+"evolvesFrom": "Yamper",
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Electrifying Dash 50: Search your deck for up to 2 Basic Lightning Energy cards and attach them to your Benched Pokémon in any way you like. Then, shuffle your deck."
+],
+"rules": []
+},
+{
+"id": "me2-30",
+"name": "Yamper",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 70,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning Colorless | Play Rough 20+: Flip a coin. If heads, this attack does 20 more damage."
+],
+"rules": []
+},
+{
+"id": "sv5-58",
+"name": "Yamper",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 70,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Whimsy Tackle 20: Flip a coin. If tails, this attack does nothing."
+],
+"rules": []
+},
+{
+"id": "mep-98",
+"name": "Zapdos",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 120,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [
+"Flash-Pop Flapping: Once during your turn, if you have Moltres and Articuno in play, you may use this Ability. Attach a Basic Lightning Energy card from your hand to this Pokémon."
+],
+"attacks": [
+"Lightning Lightning Lightning Colorless | Thundering Lightning 210: This Pokémon also does 60 damage to itself."
+],
+"rules": []
+},
+{
+"id": "me55-55",
+"name": "Zapdos",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 120,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [
+"Flash-Pop Flapping: Once during your turn, if you have Moltres and Articuno in play, you may use this Ability. Attach a Basic Lightning Energy card from your hand to this Pokémon."
+],
+"attacks": [
+"Lightning Lightning Lightning Colorless | Thundering Lightning 210: This Pokémon also does 60 damage to itself."
+],
+"rules": []
+},
+{
+"id": "svp-157",
+"name": "Zapdos",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 110,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Lightning"
+],
+"abilities": [],
+"attacks": [
+"Lightning Colorless | Follow-Up Bolt 20+: This attack does 10 more damage for each damage counter on your opponent's Active Pokémon.",
+"Lightning Colorless Colorless | Drill Peck 80: "
+],
+"rules": []
+},
+{
+"id": "me55-56",
+"name": "Zekrom",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 130,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 2,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Lightning Colorless | Slash 50: ",
+"Lightning Colorless Colorless | Nitro Thunder 80+: If this Pokémon has any Fire Energy attaches, this attack does 80 more damage."
+],
+"rules": []
+},
+{
+"id": "me55-57",
+"name": "Zeraora",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 110,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Rapid Draw 20: Draw a card.",
+"Lightning Colorless | Electrobullet 50: This attack also does 20 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+],
+"rules": []
+},
+{
+"id": "sv5-57",
+"name": "Zeraora",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 120,
+"types": [
+"Lightning"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fighting"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Shocking Knuckle 20: Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed.",
+"Lightning Lightning Colorless | Strong Volt 120: Discard an Energy from this Pokémon."
+],
+"rules": []
+},
+{
+"id": "sv8-122",
+"name": "Alolan Diglett",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 50,
+"types": [
+"Metal"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+" | Surprise Attack 30: Flip a coin. If tails, this attack does nothing."
+],
+"rules": []
+},
+{
+"id": "sv8-123",
+"name": "Alolan Dugtrio",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 110,
+"types": [
+"Metal"
+],
+"evolvesFrom": "Alolan Diglett",
+"retreat": 2,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+" | Trio-Cheehoo 120: If you don't have exactly 3 cards in your hand, this attack does nothing."
+],
+"rules": []
+},
+{
+"id": "me5-61",
+"name": "Shieldon",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 100,
+"types": [
+"Metal"
+],
+"evolvesFrom": "Antique Armor Fossil",
+"retreat": 3,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Metal Colorless | Smithereen Smash 50: Discard an Energy from your opponent's Active Pokémon."
+],
+"rules": []
+},
+{
+"id": "sv6-120",
+"name": "Aron",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 70,
+"types": [
+"Metal"
+],
+"evolvesFrom": null,
+"retreat": 2,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Metal | Double-Edge 20: This Pokémon also does 10 damage to itself."
+],
+"rules": []
+},
+{
+"id": "sv6-121",
+"name": "Lairon",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 110,
+"types": [
+"Metal"
+],
+"evolvesFrom": "Aron",
+"retreat": 3,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Metal | Steel Tackle 40: This Pokémon also does 20 damage to itself.",
+"Metal Colorless Colorless | Metal Claw 60: "
+],
+"rules": []
+},
+{
+"id": "me4-60",
+"name": "Metang",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 100,
+"types": [
+"Metal"
+],
+"evolvesFrom": "Beldum",
+"retreat": 2,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Metal | Metal Claw 30: ",
+"Metal Metal Colorless | Guard Press 70: During your opponent's next turn, this Pokémon takes 30 less damage from attacks (after applying Weakness and Resistance)."
+],
+"rules": []
+},
+{
+"id": "me2pt5-148",
+"name": "Kingambit",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 2"
+],
+"hp": 170,
+"types": [
+"Metal"
+],
+"evolvesFrom": "Bisharp",
+"retreat": 3,
+"weakness": [
+"Fire"
+],
+"abilities": [
+"Supreme Overlord: Attacks used by this Pokémon do 30 more damage to your opponent's Active Pokémon for each Prize card your opponent has taken (before applying Weakness and Resistance)."
+],
+"attacks": [
+"Metal Metal | Double-Edged Slash 180: This Pokémon also does 50 damage to itself."
+],
+"rules": []
+},
+{
+"id": "me5-64",
+"name": "Bronzong",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 130,
+"types": [
+"Metal"
+],
+"evolvesFrom": "Bronzor",
+"retreat": 3,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Metal | Gentle Slap 40: ",
+"Metal Metal Colorless | Metal Block 120: During your opponent's next turn, this Pokémon takes 100 less damage from attacks from Evolution Pokémon (after applying Weakness and Resistance)."
+],
+"rules": []
+},
+{
+"id": "me2-72",
+"name": "Bronzong",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 140,
+"types": [
+"Metal"
+],
+"evolvesFrom": "Bronzor",
+"retreat": 3,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Triple Draw : Draw 3 cards.",
+"Colorless Colorless Colorless | Tool Drop 40×: This attack does 40 damage for each Pokémon Tool attached to all Pokémon."
+],
+"rules": []
+},
+{
+"id": "sv8pt5-67",
+"name": "Bronzong",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 130,
+"types": [
+"Metal"
+],
+"evolvesFrom": "Bronzor",
+"retreat": 3,
+"weakness": [
+"Fire"
+],
+"abilities": [
+"Protective Bell: All of your Pokémon take 10 less damage from attacks from your opponent's Pokémon (after applying Weakness and Resistance)."
+],
+"attacks": [
+"Metal Colorless | Heavy Impact 50: "
+],
+"rules": []
+},
+{
+"id": "sv8-127",
+"name": "Bronzong",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 130,
+"types": [
+"Metal"
+],
+"evolvesFrom": "Bronzor",
+"retreat": 3,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Metal Colorless | Spinning Attack 50: ",
+"Metal Colorless Colorless | Double Impact 100×: Flip 2 coins. This attack does 100 damage for each heads."
+],
+"rules": []
+},
+{
+"id": "me5-63",
+"name": "Bronzor",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 80,
+"types": [
+"Metal"
+],
+"evolvesFrom": null,
+"retreat": 3,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Metal | Mirror Attack 10+: If your opponent's Active Pokémon is a Metal Pokémon, this attack does 30 more damage."
+],
+"rules": []
+},
+{
+"id": "me2-71",
+"name": "Bronzor",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 80,
+"types": [
+"Metal"
+],
+"evolvesFrom": null,
+"retreat": 2,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Iron Defense : Flip a coin. If heads, during your opponent's next turn, prevent all damage done to this Pokémon by attacks.",
+"Colorless Colorless Colorless | Rollout 30: "
+],
+"rules": []
+},
+{
+"id": "zsv10pt5-66",
+"name": "Cobalion",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 120,
+"types": [
+"Metal"
+],
+"evolvesFrom": null,
+"retreat": 2,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Metal | Righteous Edge 20: Discard a Special Energy from your opponent's Active Pokémon.",
+"Metal Metal Colorless | Metal Arms 80+: If this Pokémon has a Pokémon Tool attached, this attack does 40 more damage."
+],
+"rules": []
+},
+{
+"id": "me4-64",
+"name": "Cobalion ex",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic",
+"ex"
+],
+"hp": 210,
+"types": [
+"Metal"
+],
+"evolvesFrom": null,
+"retreat": 2,
+"weakness": [
+"Fire"
+],
+"abilities": [
+"Metal Road: Once during your turn, when this Pokémon moves from your Bench to the Active Spot, you may use this Ability. Move any amount of Metal Energy from your other Pokémon to this Pokémon."
+],
+"attacks": [
+"Metal Metal Colorless | Power Tackle 200: During your next turn, this Pokémon can't use attacks."
+],
+"rules": []
+},
+{
+"id": "me55-105",
+"name": "Solgaleo",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 2"
+],
+"hp": 170,
+"types": [
+"Metal"
+],
+"evolvesFrom": "Cosmoem",
+"retreat": 2,
+"weakness": [
+"Fire"
+],
+"abilities": [
+"Sunrise: Once during your turn, if this Pokémon is on your Bench, you may use this Ability. Search your deck for up to 2 Basic Metal Energy cards and attach them to this Pokémon. Then, shuffle your deck."
+],
+"attacks": [
+"Metal Metal Colorless Colorless | Sunsteel Strike 220: Discard all Energy from this Pokémon."
+],
+"rules": []
+},
+{
+"id": "sv9-110",
+"name": "Copperajah",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 190,
+"types": [
+"Metal"
+],
+"evolvesFrom": "Cufant",
+"retreat": 4,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Metal Metal Colorless | Ram 100: ",
+"Metal Metal Colorless Colorless | Mega Impact 160: "
+],
+"rules": []
+},
+{
+"id": "sv6pt5-42",
+"name": "Copperajah",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 200,
+"types": [
+"Metal"
+],
+"evolvesFrom": "Cufant",
+"retreat": 4,
+"weakness": [
+"Fire"
+],
+"abilities": [
+"Massive Body: As long as this Pokémon is in the Active Spot, your opponent can't play any Stadium cards from their hand."
+],
+"attacks": [
+"Metal Metal Metal Colorless | Nasal Lariat 130+: You may do 100 more damage. If you do, during your next turn, this Pokémon can't attack."
+],
+"rules": []
+},
+{
+"id": "sv9-109",
+"name": "Cufant",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 100,
+"types": [
+"Metal"
+],
+"evolvesFrom": null,
+"retreat": 3,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Metal Metal Colorless | Rollout 80: "
+],
+"rules": []
+},
+{
+"id": "me55-103",
+"name": "Dialga",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 130,
+"types": [
+"Metal"
+],
+"evolvesFrom": null,
+"retreat": 2,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Reversed Clock : Shuffle up to 3 in any combination of Pokémon and Basic Energy cards from your discard pile into your deck.",
+"Metal Metal Colorless | Heavy Impact 110: "
+],
+"rules": []
+},
+{
+"id": "me3-58",
+"name": "Aegislash",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 2"
+],
+"hp": 150,
+"types": [
+"Metal"
+],
+"evolvesFrom": "Doublade",
+"retreat": 3,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Colorless Colorless Colorless | Slash 80: ",
+"Metal Colorless Colorless Colorless | Metal Slash 230: During your next turn, this Pokémon can't use attacks."
+],
+"rules": []
+},
+{
+"id": "rsv10pt5-70",
+"name": "Durant",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 110,
+"types": [
+"Metal"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Bite Together 20+: If Durant is on your Bench, this attack does 20 more damage.",
+"Metal Colorless | Vise Grip 50: "
+],
+"rules": []
+},
+{
+"id": "me4-62",
+"name": "Ferroseed",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 70,
+"types": [
+"Metal"
+],
+"evolvesFrom": null,
+"retreat": 2,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Metal Metal | Rolling Tackle 40: "
+],
+"rules": []
+},
+{
+"id": "rsv10pt5-68",
+"name": "Ferroseed",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 70,
+"types": [
+"Metal"
+],
+"evolvesFrom": null,
+"retreat": 2,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Metal | Zzzt 10: ",
+"Metal Colorless Colorless | Metal Claw 40: "
+],
+"rules": []
+},
+{
+"id": "me55-104",
+"name": "Ferrothorn",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 130,
+"types": [
+"Metal"
+],
+"evolvesFrom": "Ferroseed",
+"retreat": 3,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Colorless Colorless | Spike Sting 50: ",
+"Metal Metal | Kaboom Needles : This attack does 50 damage to each of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.) This Pokémon also does 130 damage to itself."
+],
+"rules": []
+},
+{
+"id": "me4-63",
+"name": "Ferrothorn",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 130,
+"types": [
+"Metal"
+],
+"evolvesFrom": "Ferroseed",
+"retreat": 3,
+"weakness": [
+"Fire"
+],
+"abilities": [
+"Startling Drop: During your opponent's turn, if this Pokémon is discarded from your deck by an effect of an attack or Ability from your opponent's Pokémon, or by an effect of your opponent's Item or Supporter cards, discard the top 8 cards of your opponent's deck."
+],
+"attacks": [
+"Metal Metal | Special Whip 70+: If this Pokémon has any Special Energy attached, this attack does 70 more damage."
+],
+"rules": []
+},
+{
+"id": "rsv10pt5-69",
+"name": "Ferrothorn",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 140,
+"types": [
+"Metal"
+],
+"evolvesFrom": "Ferroseed",
+"retreat": 3,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Metal | Power Whip : This attack does 20 damage to 1 of your opponent's Pokémon for each Energy attached to this Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)",
+"Metal Colorless Colorless Colorless | Metal Claw 130: "
+],
+"rules": []
+},
+{
+"id": "me55-101",
+"name": "Galarian Meowth",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 70,
+"types": [
+"Metal"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Pay Day 10: Draw a card.",
+"Metal | Treasure Rush 10×: This attack does 10 damage for each card in your hand."
+],
+"rules": []
+},
+{
+"id": "sv9-106",
+"name": "Galarian Stunfisk",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 100,
+"types": [
+"Metal"
+],
+"evolvesFrom": null,
+"retreat": 2,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Colorless Colorless | Mud-Slap 40: ",
+"Colorless Colorless Colorless | Bounding Bite 100: This Pokémon also does 30 damage to itself."
+],
+"rules": []
+},
+{
+"id": "me55-108",
+"name": "Gholdengo",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 130,
+"types": [
+"Metal"
+],
+"evolvesFrom": "Gimmighoul",
+"retreat": 2,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Metal | Celebration : if you have exactly 30 cards in your hand, take 2 Prize cards. If you do, shuffle your hand into your deck.",
+"Metal | Triple Smash 50×: Flip 3 coins. This attack does 50 damage for each heads."
+],
+"rules": []
+},
+{
+"id": "me1-99",
+"name": "Gholdengo",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 130,
+"types": [
+"Metal"
+],
+"evolvesFrom": "Gimmighoul",
+"retreat": 2,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Colorless | All-You-Can-Grab : Flip a coin until you get tails. Search your deck for a number of cards up to the number of heads and put them into your hand. Then, shuffle your deck.",
+"Metal Colorless Colorless | Speed Attack 100: "
+],
+"rules": []
+},
+{
+"id": "sv8pt5-68",
+"name": "Heatran",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 130,
+"types": [
+"Metal"
+],
+"evolvesFrom": null,
+"retreat": 3,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Metal Colorless | Wrack Down 40: ",
+"Metal Metal Colorless | Iron Buster 130: During your next turn, this Pokémon can't attack."
+],
+"rules": []
+},
+{
+"id": "mep-67",
+"name": "Doublade",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 100,
+"types": [
+"Metal"
+],
+"evolvesFrom": "Honedge",
+"retreat": 2,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Colorless Colorless | Weaponized Swords 60×: Reveal any number of Honedge, Doublade, and Aegislash from your hand, and this attack does 60 damage for each card you revealed in this way."
+],
+"rules": []
+},
+{
+"id": "me3-57",
+"name": "Doublade",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 100,
+"types": [
+"Metal"
+],
+"evolvesFrom": "Honedge",
+"retreat": 2,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Colorless Colorless | Weaponized Swords 60×: Reveal any number of Honedge, Doublade, and Aegislash from your hand, and this attack does 60 damage for each card you revealed in this way."
+],
+"rules": []
+},
+{
+"id": "me3-56",
+"name": "Honedge",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 70,
+"types": [
+"Metal"
+],
+"evolvesFrom": null,
+"retreat": 2,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Cut 10: "
+],
+"rules": []
+},
+{
+"id": "sv9-108",
+"name": "Hop's Corviknight",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 2"
+],
+"hp": 170,
+"types": [
+"Metal"
+],
+"evolvesFrom": "Hop's Corvisquire",
+"retreat": 2,
+"weakness": [
+"Lightning"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Shoot Through 50: This attack also does 50 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)",
+"Metal Metal Colorless | Steel Wing 150: During your opponent's next turn, this Pokémon takes 60 less damage from attacks (after applying Weakness and Resistance)."
+],
+"rules": []
+},
+{
+"id": "sv8-132",
+"name": "Iron Crown",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic",
+"Future"
+],
+"hp": 130,
+"types": [
+"Metal"
+],
+"evolvesFrom": null,
+"retreat": 2,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Metal Colorless | Deleting Slash 40+: If your opponent has 3 or more Benched Pokémon, this attack does 80 more damage.",
+"Metal Colorless Colorless | Slicing Blade 100: "
+],
+"rules": []
+},
+{
+"id": "sv7-98",
+"name": "Jirachi",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 80,
+"types": [
+"Metal"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Swelling Wish : Attach a Basic Energy card from your discard pile to 1 of your Benched Pokémon.",
+"Metal Colorless | Slap 30: "
+],
+"rules": []
+},
+{
+"id": "zsv10pt5-60",
+"name": "Escavalier",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 130,
+"types": [
+"Metal"
+],
+"evolvesFrom": "Karrablast",
+"retreat": 3,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Metal | Wild Lances 90: This Pokémon also does 30 damage to itself."
+],
+"rules": []
+},
+{
+"id": "sv9-102",
+"name": "Escavalier",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 120,
+"types": [
+"Metal"
+],
+"evolvesFrom": "Karrablast",
+"retreat": 2,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Pierce 20: ",
+"Metal Colorless | Iron Buster 120: During your next turn, this Pokémon can't attack."
+],
+"rules": []
+},
+{
+"id": "zsv10pt5-63",
+"name": "Klinklang",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 2"
+],
+"hp": 150,
+"types": [
+"Metal"
+],
+"evolvesFrom": "Klang",
+"retreat": 3,
+"weakness": [
+"Fire"
+],
+"abilities": [
+"Gear Coating: All of your Pokémon that have any Metal Energy attached take 20 less damage from attacks from your opponent's Pokémon (after applying Weakness and Resistance)."
+],
+"attacks": [
+"Metal Colorless Colorless | Hammer In 120: "
+],
+"rules": []
+},
+{
+"id": "sv7-101",
+"name": "Klinklang",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 2"
+],
+"hp": 140,
+"types": [
+"Metal"
+],
+"evolvesFrom": "Klang",
+"retreat": 3,
+"weakness": [
+"Fire"
+],
+"abilities": [
+"Emergency Rotation: Once during your turn, if this Pokémon is in your hand and your opponent has any Stage 2 Pokémon in play, you may put this Pokémon onto your Bench."
+],
+"attacks": [
+"Colorless Colorless | Hyper Ray 130: Discard all Energy from this Pokémon."
+],
+"rules": []
+},
+{
+"id": "me3-59",
+"name": "Klefki",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 70,
+"types": [
+"Metal"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Metal | Memory Lock 30: Choose 1 of your opponent's Active Pokémon's attacks. During your opponent's next turn, that Pokémon can't use that attack."
+],
+"rules": []
+},
+{
+"id": "sv8-128",
+"name": "Klefki",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 70,
+"types": [
+"Metal"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Stick 'n' Draw : Discard a card from your hand. If you do, draw 2 cards.",
+"Colorless | Hook 20: "
+],
+"rules": []
+},
+{
+"id": "zsv10pt5-62",
+"name": "Klang",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 90,
+"types": [
+"Metal"
+],
+"evolvesFrom": "Klink",
+"retreat": 2,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Metal Colorless | Hard Gears 50: During your opponent's next turn, this Pokémon takes 20 less damage from attacks (after applying Weakness and Resistance)."
+],
+"rules": []
+},
+{
+"id": "sv7-100",
+"name": "Klang",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 90,
+"types": [
+"Metal"
+],
+"evolvesFrom": "Klink",
+"retreat": 3,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Colorless Colorless | Iron Tackle 60: This Pokémon also does 20 damage to itself."
+],
+"rules": []
+},
+{
+"id": "zsv10pt5-61",
+"name": "Klink",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 60,
+"types": [
+"Metal"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Metal | Hard Gears 10: During your opponent's next turn, this Pokémon takes 10 less damage from attacks (after applying Weakness and Resistance)."
+],
+"rules": []
+},
+{
+"id": "sv7-99",
+"name": "Klink",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 60,
+"types": [
+"Metal"
+],
+"evolvesFrom": null,
+"retreat": 2,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Allure : Draw a card.",
+"Colorless Colorless | Beam 20: "
+],
+"rules": []
+},
+{
+"id": "sv6-122",
+"name": "Aggron",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 2"
+],
+"hp": 180,
+"types": [
+"Metal"
+],
+"evolvesFrom": "Lairon",
+"retreat": 3,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Metal | Angry Slam 50×: This attack does 50 damage for each of your Pokémon that has any damage counters on it.",
+"Metal Colorless Colorless | Guard Claw 120: During your opponent's next turn, this Pokémon takes 50 less damage from attacks (after applying Weakness and Resistance)."
+],
+"rules": []
+},
+{
+"id": "sv9-107",
+"name": "Magearna",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 90,
+"types": [
+"Metal"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [
+"Auto Heal: As long as this Pokémon is in the Active Spot, whenever you attach an Energy card from your hand to 1 of your Pokémon, heal 90 damage from that Pokémon."
+],
+"attacks": [
+"Colorless | Spike Draw 20: Draw 2 cards."
+],
+"rules": []
+},
+{
+"id": "me2pt5-144",
+"name": "Mawile",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 90,
+"types": [
+"Metal"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Call for Family : Search your deck for up to 2 Basic Pokémon and put them onto your Bench. Then, shuffle your deck.",
+"Metal Colorless Colorless | Bite 90: "
+],
+"rules": []
+},
+{
+"id": "sv5-112",
+"name": "Mawile",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 90,
+"types": [
+"Metal"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Colorless Colorless | Invite and Strike : Switch in 1 of your opponent's Benched Pokémon to the Active Spot. This attack does 30 damage to the new Active Pokémon.",
+"Metal Metal Colorless | Sharp Fang 100: "
+],
+"rules": []
+},
+{
+"id": "sv7-104",
+"name": "Melmetal",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 160,
+"types": [
+"Metal"
+],
+"evolvesFrom": "Meltan",
+"retreat": 3,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Colorless Colorless | Wrack Down 50: ",
+"Metal Colorless Colorless | Reforged Axe 250: Before doing damage, discard all Pokémon Tools from this Pokémon. If you can't discard any, this attack does nothing."
+],
+"rules": []
+},
+{
+"id": "sv5-117",
+"name": "Melmetal",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 160,
+"types": [
+"Metal"
+],
+"evolvesFrom": "Meltan",
+"retreat": 4,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Metal Metal Colorless | Hammer In 120: ",
+"Metal Metal Metal Metal Colorless | Iron Bash 230: "
+],
+"rules": []
+},
+{
+"id": "sv7-105",
+"name": "Melmetal ex",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1",
+"ex"
+],
+"hp": 280,
+"types": [
+"Metal"
+],
+"evolvesFrom": "Meltan",
+"retreat": 3,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Metal Metal Colorless Colorless | Iron Swing 100×: Flip 2 coins. This attack does 100 damage for each heads."
+],
+"rules": []
+},
+{
+"id": "sv7-102",
+"name": "Meltan",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 60,
+"types": [
+"Metal"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Metal | Stampede 10: ",
+"Metal Colorless Colorless | Beam 40: "
+],
+"rules": []
+},
+{
+"id": "sv7-103",
+"name": "Meltan",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 70,
+"types": [
+"Metal"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Metal | Knickknack Carrying : Search your deck for a Pokémon Tool card, reveal it, and put it into your hand. Then, shuffle your deck.",
+"Metal Colorless | Ram 30: "
+],
+"rules": []
+},
+{
+"id": "sv5-116",
+"name": "Meltan",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 80,
+"types": [
+"Metal"
+],
+"evolvesFrom": null,
+"retreat": 3,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Metal Metal | Headbutt 50: "
+],
+"rules": []
+},
+{
+"id": "sv9-105",
+"name": "N's Klinklang",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 2"
+],
+"hp": 160,
+"types": [
+"Metal"
+],
+"evolvesFrom": "N's Klang",
+"retreat": 3,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Magnetic Blast 50: ",
+"Metal Metal Colorless | Triple Smash 120×: Flip 3 coins. This attack does 120 damage for each heads."
+],
+"rules": []
+},
+{
+"id": "sv9-104",
+"name": "N's Klang",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 90,
+"types": [
+"Metal"
+],
+"evolvesFrom": "N's Klink",
+"retreat": 3,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Spinning Gears 20: Your opponent's Active Pokémon is now Confused.",
+"Metal Colorless | Confront 40: "
+],
+"rules": []
+},
+{
+"id": "sv9-103",
+"name": "N's Klink",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 60,
+"types": [
+"Metal"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Double Spin 10×: Flip 2 coins. This attack does 10 damage for each heads."
+],
+"rules": []
+},
+{
+"id": "sv7-110",
+"name": "Orthworm ex",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic",
+"ex"
+],
+"hp": 220,
+"types": [
+"Metal"
+],
+"evolvesFrom": null,
+"retreat": 4,
+"weakness": [
+"Fire"
+],
+"abilities": [
+"Pummeling Payback: If this Pokémon is damaged by an attack from your opponent's Pokémon (even if this Pokémon is Knocked Out), put 2 damage counters on the Attacking Pokémon for each Metal Energy attached to this Pokémon."
+],
+"attacks": [
+"Colorless Colorless Colorless Colorless | Rock Tomb 150: During your opponent's next turn, the Defending Pokémon can't retreat."
+],
+"rules": []
+},
+{
+"id": "me2pt5-147",
+"name": "Bisharp",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 120,
+"types": [
+"Metal"
+],
+"evolvesFrom": "Pawniard",
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Metal | Rapid Draw 50: Draw 2 cards."
+],
+"rules": []
+},
+{
+"id": "zsv10pt5-65",
+"name": "Bisharp",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 120,
+"types": [
+"Metal"
+],
+"evolvesFrom": "Pawniard",
+"retreat": 2,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Metal | Cut Up 40: ",
+"Metal Colorless | Finishing Blow 60+: If your opponent's Active Pokémon already has any damage counters on it, this attack does 60 more damage."
+],
+"rules": []
+},
+{
+"id": "me2pt5-146",
+"name": "Pawniard",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 70,
+"types": [
+"Metal"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Metal | Push Down 10: Switch out your opponent's Active Pokémon to the Bench. (Your opponent chooses the new Active Pokémon.)"
+],
+"rules": []
+},
+{
+"id": "zsv10pt5-64",
+"name": "Pawniard",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 60,
+"types": [
+"Metal"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Metal | Corner 10: During your opponent's next turn, the Defending Pokémon can't retreat."
+],
+"rules": []
+},
+{
+"id": "sv10-140",
+"name": "Forretress",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 130,
+"types": [
+"Metal"
+],
+"evolvesFrom": "Pineco",
+"retreat": 2,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Iron Shake-Up 20: You may move any amount of Metal Energy from your Pokémon to your other Pokémon in any way you like.",
+"Metal Colorless Colorless Colorless | Hurricane of Needles 80×: Flip 4 coins. This attack does 80 damage for each heads."
+],
+"rules": []
+},
+{
+"id": "sv5-110",
+"name": "Forretress",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 130,
+"types": [
+"Metal"
+],
+"evolvesFrom": "Pineco",
+"retreat": 3,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Metal | Spike Cannon 30×: Flip 3 coins. This attack does 30 damage for each heads.",
+"Colorless Colorless Colorless | Steel Tackle 130: This Pokémon also does 40 damage to itself."
+],
+"rules": []
+},
+{
+"id": "sv8-125",
+"name": "Registeel",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 130,
+"types": [
+"Metal"
+],
+"evolvesFrom": null,
+"retreat": 3,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Metal Colorless | Raging Hammer 60+: This attack does 10 more damage for each damage counter on this Pokémon."
+],
+"rules": []
+},
+{
+"id": "me2pt5-145",
+"name": "Registeel ex",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic",
+"ex"
+],
+"hp": 230,
+"types": [
+"Metal"
+],
+"evolvesFrom": null,
+"retreat": 3,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Regi Charge : Attach up to 2 Basic Metal Energy cards from your discard pile to this Pokémon.",
+"Metal Colorless Colorless Colorless | Protecting Steel 140: During your opponent's next turn, this Pokémon takes 50 less damage from attacks (after applying Weakness and Resistance)."
+],
+"rules": []
+},
+{
+"id": "mep-85",
+"name": "Bastiodon",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 2"
+],
+"hp": 160,
+"types": [
+"Metal"
+],
+"evolvesFrom": "Shieldon",
+"retreat": 4,
+"weakness": [
+"Fire"
+],
+"abilities": [
+"Ancient Bulwark: As long as this Pokémon is on your Bench, prevent all damage done to each of your Pokémon by attacks from your opponent's Pokémon that have 2 or less Energy attached."
+],
+"attacks": [
+"Metal Metal Colorless | Hammer In 160: "
+],
+"rules": []
+},
+{
+"id": "me5-60",
+"name": "Skarmory",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 120,
+"types": [
+"Metal"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Lightning"
+],
+"abilities": [],
+"attacks": [
+"Metal | Steel Cutter 40×: Discard up to 2 Basic Metal Energy cards from your hand, and this attack does 40 damage for each card you discarded in this way."
+],
+"rules": []
+},
+{
+"id": "sv10-141",
+"name": "Skarmory",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 110,
+"types": [
+"Metal"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Lightning"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Roost : Heal 50 damage from this Pokémon. During your next turn, this Pokémon can't retreat.",
+"Metal Colorless | Metal Claw 60: "
+],
+"rules": []
+},
+{
+"id": "sv8-124",
+"name": "Skarmory",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 110,
+"types": [
+"Metal"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Lightning"
+],
+"abilities": [],
+"attacks": [
+"Metal Colorless | Steel Wing 50: During your opponent's next turn, this Pokémon takes 30 less damage from attacks (after applying Weakness and Resistance)."
+],
+"rules": []
+},
+{
+"id": "sv6-119",
+"name": "Skarmory",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 120,
+"types": [
+"Metal"
+],
+"evolvesFrom": null,
+"retreat": 2,
+"weakness": [
+"Lightning"
+],
+"abilities": [],
+"attacks": [
+"Metal | Cutting Wind 30: ",
+"Colorless Colorless Colorless | Big Storm 90: Discard a Stadium in play."
+],
+"rules": []
+},
+{
+"id": "sv10-142",
+"name": "Steven's Skarmory",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 120,
+"types": [
+"Metal"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Lightning"
+],
+"abilities": [],
+"attacks": [
+"Colorless Colorless | Razor Wing 30: ",
+"Metal Metal Colorless | Sonic Double : This attack does 50 damage to 2 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+],
+"rules": []
+},
+{
+"id": "me1-97",
+"name": "Tinkatuff",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 90,
+"types": [
+"Metal"
+],
+"evolvesFrom": "Tinkatink",
+"retreat": 2,
+"weakness": [
+"Fire"
+],
+"abilities": [
+"Haphazard Hammer: Once during your turn, when you play this Pokémon from your hand to evolve 1 of your Pokémon, you may use this Ability. Flip a coin. If heads, discard an Energy from your opponent's Active Pokémon."
+],
+"attacks": [
+"Metal | Light Punch 30: "
+],
+"rules": []
+},
+{
+"id": "me1-98",
+"name": "Tinkaton",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 2"
+],
+"hp": 160,
+"types": [
+"Metal"
+],
+"evolvesFrom": "Tinkatuff",
+"retreat": 2,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Metal | Windup Swing 240-: This attack does 60 less damage for each Energy attached to your opponent's Active Pokémon."
+],
+"rules": []
+},
+{
+"id": "me2-73",
+"name": "Togedemaru",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 80,
+"types": [
+"Metal"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Find a Friend : Search your deck for a Pokémon, reveal it, and put it into your hand. Then, shuffle your deck.",
+"Metal | Gnaw 30: "
+],
+"rules": []
+},
+{
+"id": "me2pt5-149",
+"name": "Togedemaru ex",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic",
+"ex"
+],
+"hp": 190,
+"types": [
+"Metal"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Metal | Stun Needle 20: Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed.",
+"Metal Colorless | Spiky Rolling 80+: If this Pokémon used Spiky Rolling during your last turn, this attack does 80 more damage."
+],
+"rules": []
+},
+{
+"id": "sv7-109",
+"name": "Revavroom",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 150,
+"types": [
+"Metal"
+],
+"evolvesFrom": "Varoom",
+"retreat": 2,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Metal Colorless Colorless | Outta-Control Dash 100: "
+],
+"rules": []
+},
+{
+"id": "sv6-125",
+"name": "Revavroom",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 140,
+"types": [
+"Metal"
+],
+"evolvesFrom": "Varoom",
+"retreat": 2,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Rally Back 30+: If any of your Pokémon were Knocked Out by damage from an attack during your opponent's last turn, this attack does 90 more damage.",
+"Metal Colorless Colorless | Running Charge 100×: Flip a coin until you get tails. This attack does 100 damage for each heads."
+],
+"rules": []
+},
+{
+"id": "sv7-108",
+"name": "Varoom",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 80,
+"types": [
+"Metal"
+],
+"evolvesFrom": null,
+"retreat": 2,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Colorless Colorless | Ram 30: "
+],
+"rules": []
+},
+{
+"id": "sv6-124",
+"name": "Varoom",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 70,
+"types": [
+"Metal"
+],
+"evolvesFrom": null,
+"retreat": 2,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Metal Coating : Attach a Basic Metal Energy card from your discard pile to this Pokémon.",
+"Metal Colorless Colorless | Ram 50: "
+],
+"rules": []
+},
+{
+"id": "me55-106",
+"name": "Zacian",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 130,
+"types": [
+"Metal"
+],
+"evolvesFrom": null,
+"retreat": 2,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Metal | Hardened Blade 20+: If this Pokémon has a Pokémon Tool attached, this attack does 40 more damage.",
+"Metal Metal Colorless | Slashing Strike 120: During your next turn, this Pokémon can't use Slashing Strike"
+],
+"rules": []
+},
+{
+"id": "me55-107",
+"name": "Zamazenta",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 130,
+"types": [
+"Metal"
+],
+"evolvesFrom": null,
+"retreat": 2,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Metal | Fend Off 20: Before doing damage, discard all Pokémon Tools from your opponent's Active Pokémon.",
+"Metal Metal Colorless | Shield Press 100: During your opponent's next turn, this Pokémon takes 50 less damage from attacks (after applying Weakness and Resistance)."
+],
+"rules": []
+},
+{
+"id": "sv10-146",
+"name": "Zamazenta",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 130,
+"types": [
+"Metal"
+],
+"evolvesFrom": null,
+"retreat": 2,
+"weakness": [
+"Fire"
+],
+"abilities": [],
+"attacks": [
+"Metal Metal Colorless | Strong Bash 70: During your opponent's next turn, if this Pokémon is damaged by an attack (even if this Pokémon is Knocked Out), put damage counters on the Attacking Pokémon equal to the damage done to this Pokémon."
+],
+"rules": []
+},
+{
+"id": "sv6-81",
+"name": "Kadabra",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 80,
+"types": [
+"Psychic"
+],
+"evolvesFrom": "Abra",
+"retreat": 1,
+"weakness": [
+"Darkness"
+],
+"abilities": [],
+"attacks": [
+"Psychic | Psychic 10+: This attack does 30 more damage for each Energy attached to your opponent's Active Pokémon."
+],
+"rules": []
+},
+{
+"id": "sv8-80",
+"name": "Azelf",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 70,
+"types": [
+"Psychic"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Darkness"
+],
+"abilities": [],
+"attacks": [
+"Psychic Colorless | Neurokinesis 10+: This attack does 10 more damage for each damage counter on all of your opponent's Pokémon."
+],
+"rules": []
+},
+{
+"id": "sv9-61",
+"name": "Beldum",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 60,
+"types": [
+"Psychic"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Darkness"
+],
+"abilities": [],
+"attacks": [
+"Psychic | Spinning Attack 10: ",
+"Psychic Psychic | Beam 30: "
+],
+"rules": []
+},
+{
+"id": "sv9-62",
+"name": "Metang",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 100,
+"types": [
+"Psychic"
+],
+"evolvesFrom": "Beldum",
+"retreat": 2,
+"weakness": [
+"Darkness"
+],
+"abilities": [],
+"attacks": [
+"Psychic | Psypunch 30: ",
+"Psychic Psychic | Zen Headbutt 50: "
+],
+"rules": []
+},
+{
+"id": "me2-47",
+"name": "Brambleghast",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 100,
+"types": [
+"Psychic"
+],
+"evolvesFrom": "Bramblin",
+"retreat": 2,
+"weakness": [
+"Darkness"
+],
+"abilities": [
+"Prison Panic: Once during your turn, when you play this Pokémon from your hand to evolve 1 of your Pokémon, you may use this Ability. Make your opponent's Active Pokémon Confused."
+],
+"attacks": [
+"Psychic Colorless Colorless | Psychic Sphere 80: "
+],
+"rules": []
+},
+{
+"id": "me2-46",
+"name": "Bramblin",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 50,
+"types": [
+"Psychic"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Darkness"
+],
+"abilities": [],
+"attacks": [
+"Psychic | Sneaky Placement : Place 1 damage counter on 1 of your opponent's Pokémon."
+],
+"rules": []
+},
+{
+"id": "me2pt5-74",
+"name": "Clefairy",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 60,
+"types": [
+"Psychic"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Metal"
+],
+"abilities": [],
+"attacks": [
+"Colorless Colorless | Moon Kick 40: "
+],
+"rules": []
+},
+{
+"id": "mep-72",
+"name": "Mega Clefable ex",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1",
+"ex",
+"MEGA"
+],
+"hp": 320,
+"types": [
+"Psychic"
+],
+"evolvesFrom": "Clefairy",
+"retreat": 1,
+"weakness": [
+"Metal"
+],
+"abilities": [
+"Luminous Wing: Prevent all effects of your opponent's Pokémon's Abilities done to this Pokémon."
+],
+"attacks": [
+"Psychic Psychic | Shooting Moons 120+: You may discard up to 4 Energy cards from your hand, and this attack does 40 more damage for each card you discarded in this way."
+],
+"rules": []
+},
+{
+"id": "me3-31",
+"name": "Mega Clefable ex",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1",
+"MEGA",
+"ex"
+],
+"hp": 320,
+"types": [
+"Psychic"
+],
+"evolvesFrom": "Clefairy",
+"retreat": 1,
+"weakness": [
+"Metal"
+],
+"abilities": [
+"Luminous Wing: Prevent all effects of your opponent's Pokémon's Abilities done to this Pokémon."
+],
+"attacks": [
+"Psychic Psychic | Shooting Moons 120+: You may discard up to 4 Energy cards from your hand, and this attack does 40 more damage for each card you discarded in this way."
+],
+"rules": []
+},
+{
+"id": "me55-77",
+"name": "Comfey",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 70,
+"types": [
+"Psychic"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Metal"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Comforting Aroma : Heal 80 damage from 1 of your Benched Pokémon.",
+"Psychic | Magical Shot 30: "
+],
+"rules": []
+},
+{
+"id": "me55-80",
+"name": "Lunala",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 2"
+],
+"hp": 160,
+"types": [
+"Psychic"
+],
+"evolvesFrom": "Cosmoem",
+"retreat": 2,
+"weakness": [
+"Darkness"
+],
+"abilities": [],
+"attacks": [
+"Psychic | Midnight Ray 20+: This attack does 20 more damage for each Energy card in your discard pile.",
+"Psychic Colorless Colorless | Lunar Blast 120: "
+],
+"rules": []
+},
+{
+"id": "me55-79",
+"name": "Cosmoem",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 100,
+"types": [
+"Psychic"
+],
+"evolvesFrom": "Cosmog",
+"retreat": 3,
+"weakness": [
+"Darkness"
+],
+"abilities": [],
+"attacks": [
+"Colorless Colorless | Stiffen : During your opponent's next turn, this Pokémon takes 60 less damage from attacks (after applying Weakness and Resistance)."
+],
+"rules": []
+},
+{
+"id": "me55-78",
+"name": "Cosmog",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 60,
+"types": [
+"Psychic"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Darkness"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Splash 10: "
+],
+"rules": []
+},
+{
+"id": "mep-19",
+"name": "Whimsicott",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 90,
+"types": [
+"Psychic"
+],
+"evolvesFrom": "Cottonee",
+"retreat": 1,
+"weakness": [
+"Metal"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Healing Fluff : Heal all damage from 1 of your Benched Pokémon.",
+"Psychic | U-turn 50: Switch this Pokémon with 1 of your Benched Pokémon."
+],
+"rules": []
+},
+{
+"id": "me55-74",
+"name": "Cresselia",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 120,
+"types": [
+"Psychic"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Darkness"
+],
+"abilities": [],
+"attacks": [
+"Psychic Colorless | Aurora Gain 30: Heal 30 damage from this Pokémon.",
+"Psychic Colorless Colorless | Lunar Blast 100: "
+],
+"rules": []
+},
+{
+"id": "me2-39",
+"name": "Cresselia",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 120,
+"types": [
+"Psychic"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Darkness"
+],
+"abilities": [],
+"attacks": [
+"Psychic | Swelling Light : Search your deck for up to 2 Basic Psychic Energy cards and attach them to this Pokémon. Then, shuffle your deck.",
+"Psychic Psychic Colorless | Aurora Beam 90: "
+],
+"rules": []
+},
+{
+"id": "sv9-57",
+"name": "Alolan Marowak",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 120,
+"types": [
+"Psychic"
+],
+"evolvesFrom": "Cubone",
+"retreat": 2,
+"weakness": [
+"Darkness"
+],
+"abilities": [],
+"attacks": [
+"Psychic | Retaliate 30+: If any of your Pokémon were Knocked Out by damage from an attack during your opponent's last turn, this attack does 90 more damage.",
+"Psychic Colorless Colorless | Will-O-Wisp 90: "
+],
+"rules": []
+},
+{
+"id": "sv5-75",
+"name": "Cutiefly",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 30,
+"types": [
+"Psychic"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Metal"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Mini Drain 10: Heal 10 damage from this Pokémon."
+],
+"rules": []
+},
+{
+"id": "sv5-76",
+"name": "Ribombee",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 70,
+"types": [
+"Psychic"
+],
+"evolvesFrom": "Cutiefly",
+"retreat": 0,
+"weakness": [
+"Metal"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Plentiful Pollen 30: During your next turn, if the Defending Pokémon is Knocked Out, take 2 more Prize cards."
+],
+"rules": []
+},
+{
+"id": "me4-31",
+"name": "Deoxys",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 110,
+"types": [
+"Psychic"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Darkness"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Genome Charge : Search your deck for up to 2 Basic Psychic Energy cards and attach them to this Pokémon. Then, shuffle your deck.",
+"Psychic Psychic Colorless | Psychic 80+: This attack does 20 more damage for each Energy attached to your opponent's Active Pokémon."
+],
+"rules": []
+},
+{
+"id": "me4-34",
+"name": "Deoxys",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 100,
+"types": [
+"Psychic"
+],
+"evolvesFrom": null,
+"retreat": 0,
+"weakness": [
+"Darkness"
+],
+"abilities": [],
+"attacks": [
+"Psychic | Psyspeed 30: You may draw cards until you have 5 cards in your hand."
+],
+"rules": []
+},
+{
+"id": "mep-84",
+"name": "Dhelmise",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 140,
+"types": [
+"Psychic"
+],
+"evolvesFrom": null,
+"retreat": 3,
+"weakness": [
+"Darkness"
+],
+"abilities": [],
+"attacks": [
+"Psychic | Vengeful Anchor 30+: If you have 4 or more Pokémon that have the Hide 'n' Sneak Ability in your discard pile, this attack does 140 more damage."
+],
+"rules": []
+},
+{
+"id": "mep-6",
+"name": "Drifblim",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 110,
+"types": [
+"Psychic"
+],
+"evolvesFrom": "Drifloon",
+"retreat": 1,
+"weakness": [
+"Darkness"
+],
+"abilities": [],
+"attacks": [
+"Psychic | Creepy Wind : Your opponent's Active Pokémon is now Confused.",
+"Psychic Psychic | Balloon Return 110: Put this Pokémon and all attached cards into your hand."
+],
+"rules": []
+},
+{
+"id": "sv7-61",
+"name": "Drifblim",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 130,
+"types": [
+"Psychic"
+],
+"evolvesFrom": "Drifloon",
+"retreat": 2,
+"weakness": [
+"Darkness"
+],
+"abilities": [],
+"attacks": [
+"Psychic | Everyone Explode Now 50×: This attack does 50 damage for each of your Drifloon and Drifblim in play. This attack also does 30 damage to each of your Drifloon and Drifblim. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+],
+"rules": []
+},
+{
+"id": "mep-5",
+"name": "Drifloon",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 70,
+"types": [
+"Psychic"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Darkness"
+],
+"abilities": [],
+"attacks": [
+"Psychic | Pull : Flip a coin. If heads, switch in 1 of your opponent's Benched Pokémon to the Active Spot."
+],
+"rules": []
+},
+{
+"id": "me55-73",
+"name": "Drifloon",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 70,
+"types": [
+"Psychic"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Darkness"
+],
+"abilities": [],
+"attacks": [
+"Psychic | Float Up 20: You may shuffle this Pokémon and all attached cards into your deck."
+],
+"rules": []
+},
+{
+"id": "sv7-60",
+"name": "Drifloon",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 70,
+"types": [
+"Psychic"
+],
+"evolvesFrom": null,
+"retreat": 1,
+"weakness": [
+"Darkness"
+],
+"abilities": [],
+"attacks": [
+"Psychic | Expand 10: During your opponent's next turn, this Pokémon takes 10 less damage from attacks (after applying Weakness and Resistance)."
+],
+"rules": []
+},
+{
+"id": "dlr-43",
+"name": "Drowzee",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 80,
+"types": [
+"Psychic"
+],
+"evolvesFrom": null,
+"retreat": 2,
+"weakness": [
+"Darkness"
+],
+"abilities": [],
+"attacks": [
+"Psychic | Pound 20: "
+],
+"rules": []
+},
+{
+"id": "sv6pt5-16",
+"name": "Drowzee",
+"supertype": "Pokémon",
+"subtypes": [
+"Basic"
+],
+"hp": 70,
+"types": [
+"Psychic"
+],
+"evolvesFrom": null,
+"retreat": 2,
+"weakness": [
+"Darkness"
+],
+"abilities": [],
+"attacks": [
+"Psychic | Eerie Gaze 10: Your opponent reveals their hand."
+],
+"rules": []
+},
+{
+"id": "dlr-44",
+"name": "Hypno",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 120,
+"types": [
+"Psychic"
+],
+"evolvesFrom": "Drowzee",
+"retreat": 2,
+"weakness": [
+"Darkness"
+],
+"abilities": [],
+"attacks": [
+"Psychic | Mind Ruler 20×: This attack does 20 damage for each card in your opponent's hand.",
+"Psychic Colorless | Hypnoblast 50: Your opponent's Active Pokémon is now Asleep."
+],
+"rules": []
+},
+{
+"id": "sv6pt5-17",
+"name": "Hypno",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 110,
+"types": [
+"Psychic"
+],
+"evolvesFrom": "Drowzee",
+"retreat": 2,
+"weakness": [
+"Darkness"
+],
+"abilities": [],
+"attacks": [
+"Psychic Colorless | Daydream 80: During your opponent's next turn, if they attach an Energy card from their hand to the Defending Pokémon, their turn ends."
+],
+"rules": []
+},
+{
+"id": "zsv10pt5-39",
+"name": "Reuniclus",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 2"
+],
+"hp": 140,
+"types": [
+"Psychic"
+],
+"evolvesFrom": "Duosion",
+"retreat": 1,
+"weakness": [
+"Darkness"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Cellular Ascension : For each of your Benched Pokémon, search your deck for a card that evolves from that Pokémon and put it onto that Pokémon to evolve it. Then, shuffle your deck.",
+"Colorless | Evo-Lariat 40+: This attack does 40 more damage for each of your Evolution Pokémon in play."
+],
+"rules": []
+},
+{
+"id": "sv5-72",
+"name": "Reuniclus",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 2"
+],
+"hp": 120,
+"types": [
+"Psychic"
+],
+"evolvesFrom": "Duosion",
+"retreat": 2,
+"weakness": [
+"Darkness"
+],
+"abilities": [],
+"attacks": [
+"Colorless | Summoning Gate : Look at the top 8 cards of your deck. You may put any number of Pokémon you find there onto your Bench. Shuffle the other cards back into your deck.",
+"Psychic Colorless | Brain Shake 100: Your opponent's Active Pokémon is now Confused."
+],
+"rules": []
+},
+{
+"id": "sv6pt5-22",
+"name": "Sylveon",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1"
+],
+"hp": 120,
+"types": [
+"Psychic"
+],
+"evolvesFrom": "Eevee",
+"retreat": 1,
+"weakness": [
+"Metal"
+],
+"abilities": [],
+"attacks": [
+"Psychic | Mystical Return : Flip a coin. If heads, choose 1 of your opponent's Benched Pokémon. Shuffle that Pokémon and all attached cards into their deck.",
+"Psychic Colorless Colorless | Disarming Voice 90: Your opponent's Active Pokémon is now Confused."
+],
+"rules": []
+},
+{
+"id": "mep-100",
+"name": "Sylveon ex",
+"supertype": "Pokémon",
+"subtypes": [
+"Stage 1",
+"ex"
+],
+"hp": 270,
+"types": [
+"Psychic"
+],
+"evolvesFrom": "Eevee",
+"retreat": 2,
+"weakness": [
+"Metal"
+],
+"abilities": [],
+"attacks": [
+"Psychic Colorless Colorless | Colorful Harmony 50×: This attack does 50 damage for each type of Basic Energy attached to all of your Pokémon."
+],
+"rules": []
+}
+]

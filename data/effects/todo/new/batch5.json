@@ -1,0 +1,4802 @@
+[
+ {
+  "id": "sv7-103",
+  "printings": [
+   "sv7-103"
+  ],
+  "name": "Meltan",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Metal"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Knickknack Carrying",
+    "cost": [
+     "Metal"
+    ],
+    "damage": "",
+    "text": "Search your deck for a Pokémon Tool card, reveal it, and put it into your hand. Then, shuffle your deck."
+   },
+   {
+    "name": "Ram",
+    "cost": [
+     "Metal",
+     "Colorless"
+    ],
+    "damage": "30",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv5-115",
+  "printings": [
+   "sv5-115",
+   "sv5-178"
+  ],
+  "name": "Metagross",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2"
+  ],
+  "hp": 180,
+  "types": [
+   "Metal"
+  ],
+  "evolvesFrom": "Metang",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Meteor Mash",
+    "cost": [
+     "Metal"
+    ],
+    "damage": "60",
+    "text": "During your next turn, this Pokémon's Meteor Mash attack does 60 more damage (before applying Weakness and Resistance)."
+   },
+   {
+    "name": "Luster Blast",
+    "cost": [
+     "Metal",
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "200",
+    "text": "Discard 2 Energy from this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv9-105",
+  "printings": [
+   "sv9-105"
+  ],
+  "name": "N's Klinklang",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2"
+  ],
+  "hp": 160,
+  "types": [
+   "Metal"
+  ],
+  "evolvesFrom": "N's Klang",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Magnetic Blast",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "50",
+    "text": ""
+   },
+   {
+    "name": "Triple Smash",
+    "cost": [
+     "Metal",
+     "Metal",
+     "Colorless"
+    ],
+    "damage": "120×",
+    "text": "Flip 3 coins. This attack does 120 damage for each heads."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv9-104",
+  "printings": [
+   "sv9-104"
+  ],
+  "name": "N's Klang",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 90,
+  "types": [
+   "Metal"
+  ],
+  "evolvesFrom": "N's Klink",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Spinning Gears",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "20",
+    "text": "Your opponent's Active Pokémon is now Confused."
+   },
+   {
+    "name": "Confront",
+    "cost": [
+     "Metal",
+     "Colorless"
+    ],
+    "damage": "40",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv9-103",
+  "printings": [
+   "sv9-103"
+  ],
+  "name": "N's Klink",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 60,
+  "types": [
+   "Metal"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Double Spin",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "10×",
+    "text": "Flip 2 coins. This attack does 10 damage for each heads."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me1-93",
+  "printings": [
+   "me1-93",
+   "me1-150"
+  ],
+  "name": "Steelix",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 200,
+  "types": [
+   "Metal"
+  ],
+  "evolvesFrom": "Onix",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Welcoming Tail",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "40+",
+    "text": "If you have exactly 6 Prize cards remaining, this attack does 200 more damage."
+   },
+   {
+    "name": "Skull Bash",
+    "cost": [
+     "Metal",
+     "Metal",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "140",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv7-110",
+  "printings": [
+   "sv7-110",
+   "sv7-162"
+  ],
+  "name": "Orthworm ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic",
+   "ex"
+  ],
+  "hp": 220,
+  "types": [
+   "Metal"
+  ],
+  "evolvesFrom": null,
+  "abilities": [
+   {
+    "name": "Pummeling Payback",
+    "text": "If this Pokémon is damaged by an attack from your opponent's Pokémon (even if this Pokémon is Knocked Out), put 2 damage counters on the Attacking Pokémon for each Metal Energy attached to this Pokémon."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Rock Tomb",
+    "cost": [
+     "Colorless",
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "150",
+    "text": "During your opponent's next turn, the Defending Pokémon can't retreat."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2pt5-147",
+  "printings": [
+   "me2pt5-147"
+  ],
+  "name": "Bisharp",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 120,
+  "types": [
+   "Metal"
+  ],
+  "evolvesFrom": "Pawniard",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Rapid Draw",
+    "cost": [
+     "Metal"
+    ],
+    "damage": "50",
+    "text": "Draw 2 cards."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2pt5-146",
+  "printings": [
+   "me2pt5-146"
+  ],
+  "name": "Pawniard",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Metal"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Push Down",
+    "cost": [
+     "Metal"
+    ],
+    "damage": "10",
+    "text": "Switch out your opponent's Active Pokémon to the Bench. (Your opponent chooses the new Active Pokémon.)"
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv10-140",
+  "printings": [
+   "sv10-140"
+  ],
+  "name": "Forretress",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 130,
+  "types": [
+   "Metal"
+  ],
+  "evolvesFrom": "Pineco",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Iron Shake-Up",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "20",
+    "text": "You may move any amount of Metal Energy from your Pokémon to your other Pokémon in any way you like."
+   },
+   {
+    "name": "Hurricane of Needles",
+    "cost": [
+     "Metal",
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "80×",
+    "text": "Flip 4 coins. This attack does 80 damage for each heads."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2pt5-145",
+  "printings": [
+   "me2pt5-145"
+  ],
+  "name": "Registeel ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic",
+   "ex"
+  ],
+  "hp": 230,
+  "types": [
+   "Metal"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Regi Charge",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Attach up to 2 Basic Metal Energy cards from your discard pile to this Pokémon."
+   },
+   {
+    "name": "Protecting Steel",
+    "cost": [
+     "Metal",
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "140",
+    "text": "During your opponent's next turn, this Pokémon takes 50 less damage from attacks (after applying Weakness and Resistance)."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv5-111",
+  "printings": [
+   "sv5-111",
+   "sv5-195"
+  ],
+  "name": "Scizor ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1",
+   "ex"
+  ],
+  "hp": 270,
+  "types": [
+   "Metal"
+  ],
+  "evolvesFrom": "Scyther",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Steel Wing",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "70",
+    "text": "During your opponent's next turn, this Pokémon takes 50 less damage from attacks (after applying Weakness and Resistance)."
+   },
+   {
+    "name": "Cross Breaker",
+    "cost": [
+     "Metal",
+     "Metal"
+    ],
+    "damage": "120×",
+    "text": "Discard up to 2 Metal Energy from this Pokémon. This attack does 120 damage for each card you discarded in this way."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "mep-85",
+  "printings": [
+   "mep-85",
+   "me5-62",
+   "me5-93"
+  ],
+  "name": "Bastiodon",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2"
+  ],
+  "hp": 160,
+  "types": [
+   "Metal"
+  ],
+  "evolvesFrom": "Shieldon",
+  "abilities": [
+   {
+    "name": "Ancient Bulwark",
+    "text": "As long as this Pokémon is on your Bench, prevent all damage done to each of your Pokémon by attacks from your opponent's Pokémon that have 2 or less Energy attached."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Hammer In",
+    "cost": [
+     "Metal",
+     "Metal",
+     "Colorless"
+    ],
+    "damage": "160",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv6-119",
+  "printings": [
+   "sv6-119"
+  ],
+  "name": "Skarmory",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 120,
+  "types": [
+   "Metal"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Cutting Wind",
+    "cost": [
+     "Metal"
+    ],
+    "damage": "30",
+    "text": ""
+   },
+   {
+    "name": "Big Storm",
+    "cost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "90",
+    "text": "Discard a Stadium in play."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv10-142",
+  "printings": [
+   "sv10-142"
+  ],
+  "name": "Steven's Skarmory",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 120,
+  "types": [
+   "Metal"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Razor Wing",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "30",
+    "text": ""
+   },
+   {
+    "name": "Sonic Double",
+    "cost": [
+     "Metal",
+     "Metal",
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "This attack does 50 damage to 2 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me1-97",
+  "printings": [
+   "me1-97"
+  ],
+  "name": "Tinkatuff",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 90,
+  "types": [
+   "Metal"
+  ],
+  "evolvesFrom": "Tinkatink",
+  "abilities": [
+   {
+    "name": "Haphazard Hammer",
+    "text": "Once during your turn, when you play this Pokémon from your hand to evolve 1 of your Pokémon, you may use this Ability. Flip a coin. If heads, discard an Energy from your opponent's Active Pokémon."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Light Punch",
+    "cost": [
+     "Metal"
+    ],
+    "damage": "30",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me1-98",
+  "printings": [
+   "me1-98"
+  ],
+  "name": "Tinkaton",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2"
+  ],
+  "hp": 160,
+  "types": [
+   "Metal"
+  ],
+  "evolvesFrom": "Tinkatuff",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Windup Swing",
+    "cost": [
+     "Metal"
+    ],
+    "damage": "240-",
+    "text": "This attack does 60 less damage for each Energy attached to your opponent's Active Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2-73",
+  "printings": [
+   "me2-73",
+   "me2-104"
+  ],
+  "name": "Togedemaru",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 80,
+  "types": [
+   "Metal"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Find a Friend",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Search your deck for a Pokémon, reveal it, and put it into your hand. Then, shuffle your deck."
+   },
+   {
+    "name": "Gnaw",
+    "cost": [
+     "Metal"
+    ],
+    "damage": "30",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv6pt5-43",
+  "printings": [
+   "sv6pt5-43"
+  ],
+  "name": "Varoom",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Metal"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Rigidify",
+    "cost": [
+     "Metal"
+    ],
+    "damage": "",
+    "text": "During your opponent's next turn, this Pokémon takes 30 less damage from attacks (after applying Weakness and Resistance)."
+   },
+   {
+    "name": "Headbutt Bounce",
+    "cost": [
+     "Metal",
+     "Metal"
+    ],
+    "damage": "20",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv10-146",
+  "printings": [
+   "sv10-146",
+   "sv10-201"
+  ],
+  "name": "Zamazenta",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 130,
+  "types": [
+   "Metal"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Strong Bash",
+    "cost": [
+     "Metal",
+     "Metal",
+     "Colorless"
+    ],
+    "damage": "70",
+    "text": "During your opponent's next turn, if this Pokémon is damaged by an attack (even if this Pokémon is Knocked Out), put damage counters on the Attacking Pokémon equal to the damage done to this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2pt5-75",
+  "printings": [
+   "me2pt5-75",
+   "sv6-79"
+  ],
+  "name": "Clefable",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 120,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": "Clefairy",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Metronome",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Choose 1 of your opponent's Active Pokémon's attacks and use it as this attack."
+   },
+   {
+    "name": "Magical Shot",
+    "cost": [
+     "Psychic",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "100",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me3-30",
+  "printings": [
+   "me3-30",
+   "me3-94"
+  ],
+  "name": "Clefairy",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Follow Me",
+    "cost": [
+     "Psychic"
+    ],
+    "damage": "",
+    "text": "Switch in 1 of your opponent's Benched Pokémon to the Active Spot."
+   },
+   {
+    "name": "Flop",
+    "cost": [
+     "Psychic",
+     "Psychic"
+    ],
+    "damage": "30",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "mep-72",
+  "printings": [
+   "mep-72"
+  ],
+  "name": "Mega Clefable ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1",
+   "ex",
+   "MEGA"
+  ],
+  "hp": 320,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": "Clefairy",
+  "abilities": [
+   {
+    "name": "Luminous Wing",
+    "text": "Prevent all effects of your opponent's Pokémon's Abilities done to this Pokémon."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Shooting Moons",
+    "cost": [
+     "Psychic",
+     "Psychic"
+    ],
+    "damage": "120+",
+    "text": "You may discard up to 4 Energy cards from your hand, and this attack does 40 more damage for each card you discarded in this way."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me3-31",
+  "printings": [
+   "me3-31",
+   "me3-103",
+   "me3-119"
+  ],
+  "name": "Mega Clefable ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1",
+   "MEGA",
+   "ex"
+  ],
+  "hp": 320,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": "Clefairy",
+  "abilities": [
+   {
+    "name": "Luminous Wing",
+    "text": "Prevent all effects of your opponent's Pokémon's Abilities done to this Pokémon."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Shooting Moons",
+    "cost": [
+     "Psychic",
+     "Psychic"
+    ],
+    "damage": "120+",
+    "text": "You may discard up to 4 Energy cards from your hand, and this attack does 40 more damage for each card you discarded in this way."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv7-63",
+  "printings": [
+   "sv7-63"
+  ],
+  "name": "Comfey",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Flower Shower",
+    "cost": [
+     "Psychic"
+    ],
+    "damage": "",
+    "text": "Each player draws 3 cards."
+   },
+   {
+    "name": "Play Rough",
+    "cost": [
+     "Psychic"
+    ],
+    "damage": "20+",
+    "text": "Flip a coin. If heads, this attack does 20 more damage."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me55-79",
+  "printings": [
+   "me55-79"
+  ],
+  "name": "Cosmoem",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 100,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": "Cosmog",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Stiffen",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "During your opponent's next turn, this Pokémon takes 60 less damage from attacks (after applying Weakness and Resistance)."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "mep-18",
+  "printings": [
+   "mep-18"
+  ],
+  "name": "Cottonee",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 60,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Collect",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Draw a card."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "mep-19",
+  "printings": [
+   "mep-19"
+  ],
+  "name": "Whimsicott",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 90,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": "Cottonee",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Healing Fluff",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Heal all damage from 1 of your Benched Pokémon."
+   },
+   {
+    "name": "U-turn",
+    "cost": [
+     "Psychic"
+    ],
+    "damage": "50",
+    "text": "Switch this Pokémon with 1 of your Benched Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2-39",
+  "printings": [
+   "me2-39"
+  ],
+  "name": "Cresselia",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 120,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Swelling Light",
+    "cost": [
+     "Psychic"
+    ],
+    "damage": "",
+    "text": "Search your deck for up to 2 Basic Psychic Energy cards and attach them to this Pokémon. Then, shuffle your deck."
+   },
+   {
+    "name": "Aurora Beam",
+    "cost": [
+     "Psychic",
+     "Psychic",
+     "Colorless"
+    ],
+    "damage": "90",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv6pt5-21",
+  "printings": [
+   "sv6pt5-21",
+   "sv6pt5-71"
+  ],
+  "name": "Cresselia",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 120,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Healing Pirouette",
+    "cost": [
+     "Psychic"
+    ],
+    "damage": "",
+    "text": "Heal 20 damage from each of your Pokémon."
+   },
+   {
+    "name": "Crescent Purge",
+    "cost": [
+     "Psychic",
+     "Psychic",
+     "Psychic"
+    ],
+    "damage": "80+",
+    "text": "You may turn 1 of your face-down Prize cards face up. If you do, this attack does 80 more damage. (That Prize card remains face up for the rest of the game.)"
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv5-75",
+  "printings": [
+   "sv5-75",
+   "sv5-172"
+  ],
+  "name": "Cutiefly",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 30,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Mini Drain",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "10",
+    "text": "Heal 10 damage from this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv5-76",
+  "printings": [
+   "sv5-76"
+  ],
+  "name": "Ribombee",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 70,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": "Cutiefly",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Plentiful Pollen",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "30",
+    "text": "During your next turn, if the Defending Pokémon is Knocked Out, take 2 more Prize cards."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me4-31",
+  "printings": [
+   "me4-31"
+  ],
+  "name": "Deoxys",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 110,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Genome Charge",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Search your deck for up to 2 Basic Psychic Energy cards and attach them to this Pokémon. Then, shuffle your deck."
+   },
+   {
+    "name": "Psychic",
+    "cost": [
+     "Psychic",
+     "Psychic",
+     "Colorless"
+    ],
+    "damage": "80+",
+    "text": "This attack does 20 more damage for each Energy attached to your opponent's Active Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me4-33",
+  "printings": [
+   "me4-33"
+  ],
+  "name": "Deoxys",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 130,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Psy Protection",
+    "cost": [
+     "Psychic",
+     "Psychic",
+     "Colorless"
+    ],
+    "damage": "80",
+    "text": "During your opponent's next turn, prevent all damage done to this Pokémon by attacks from Pokémon that have an Ability."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me4-34",
+  "printings": [
+   "me4-34"
+  ],
+  "name": "Deoxys",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 100,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Psyspeed",
+    "cost": [
+     "Psychic"
+    ],
+    "damage": "30",
+    "text": "You may draw cards until you have 5 cards in your hand."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv9-70",
+  "printings": [
+   "sv9-70"
+  ],
+  "name": "Dhelmise",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 130,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Bind Down",
+    "cost": [
+     "Psychic",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "60",
+    "text": "During your opponent's next turn, the Defending Pokémon can't retreat."
+   },
+   {
+    "name": "Anchor Smash",
+    "cost": [
+     "Psychic",
+     "Psychic",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "130",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "zsv10pt5-39",
+  "printings": [
+   "zsv10pt5-39"
+  ],
+  "name": "Reuniclus",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2"
+  ],
+  "hp": 140,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": "Duosion",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Cellular Ascension",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "For each of your Benched Pokémon, search your deck for a card that evolves from that Pokémon and put it onto that Pokémon to evolve it. Then, shuffle your deck."
+   },
+   {
+    "name": "Evo-Lariat",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "40+",
+    "text": "This attack does 40 more damage for each of your Evolution Pokémon in play."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv5-72",
+  "printings": [
+   "sv5-72",
+   "sv5-171"
+  ],
+  "name": "Reuniclus",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2"
+  ],
+  "hp": 120,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": "Duosion",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Summoning Gate",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Look at the top 8 cards of your deck. You may put any number of Pokémon you find there onto your Bench. Shuffle the other cards back into your deck."
+   },
+   {
+    "name": "Brain Shake",
+    "cost": [
+     "Psychic",
+     "Colorless"
+    ],
+    "damage": "100",
+    "text": "Your opponent's Active Pokémon is now Confused."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me55-69",
+  "printings": [
+   "me55-69"
+  ],
+  "name": "Espeon",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 110,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": "Eevee",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Miraculous Shine",
+    "cost": [
+     "Psychic",
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Devolve each of your opponent's evolved Pokémon by putting the highest Stage Evolution card on it into your opponent's hand."
+   },
+   {
+    "name": "Super Psy Bolt",
+    "cost": [
+     "Psychic",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "90",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me55-70",
+  "printings": [
+   "me55-70"
+  ],
+  "name": "Espeon ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1",
+   "ex"
+  ],
+  "hp": 260,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": "Eevee",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Solar Beatdown",
+    "cost": [
+     "Psychic",
+     "Colorless"
+    ],
+    "damage": "30×",
+    "text": "This attack does 30 damage for each of your Pokémon in play."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv8pt5-34",
+  "printings": [
+   "sv8pt5-34",
+   "sv8pt5-155"
+  ],
+  "name": "Espeon ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1",
+   "Tera",
+   "ex"
+  ],
+  "hp": 270,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": "Eevee",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Psych Out",
+    "cost": [
+     "Psychic",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "160",
+    "text": "Discard a random card from your opponent's hand."
+   },
+   {
+    "name": "Amazez",
+    "cost": [
+     "Grass",
+     "Psychic",
+     "Darkness"
+    ],
+    "damage": "",
+    "text": "Devolve each of your opponent's evolved Pokémon by shuffling the highest Stage Evolution card on it into your opponent's deck."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv8pt5-40",
+  "printings": [
+   "sv8pt5-40"
+  ],
+  "name": "Sylveon",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 120,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": "Eevee",
+  "abilities": [
+   {
+    "name": "Safeguard",
+    "text": "Prevent all damage done to this Pokémon by attacks from your opponent's Pokémon ex."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Magical Shot",
+    "cost": [
+     "Psychic",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "100",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv6pt5-22",
+  "printings": [
+   "sv6pt5-22"
+  ],
+  "name": "Sylveon",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 120,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": "Eevee",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Mystical Return",
+    "cost": [
+     "Psychic"
+    ],
+    "damage": "",
+    "text": "Flip a coin. If heads, choose 1 of your opponent's Benched Pokémon. Shuffle that Pokémon and all attached cards into their deck."
+   },
+   {
+    "name": "Disarming Voice",
+    "cost": [
+     "Psychic",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "90",
+    "text": "Your opponent's Active Pokémon is now Confused."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "mep-100",
+  "printings": [
+   "mep-100"
+  ],
+  "name": "Sylveon ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1",
+   "ex"
+  ],
+  "hp": 270,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": "Eevee",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Colorful Harmony",
+    "cost": [
+     "Psychic",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "50×",
+    "text": "This attack does 50 damage for each type of Basic Energy attached to all of your Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me55-71",
+  "printings": [
+   "me55-71",
+   "me55-153"
+  ],
+  "name": "Sylveon ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1",
+   "ex"
+  ],
+  "hp": 270,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": "Eevee",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Colorful Harmony",
+    "cost": [
+     "Psychic",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "50×",
+    "text": "This attack does 50 damage for each type of Basic Energy attached to all of your Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-48",
+  "printings": [
+   "dlr-48",
+   "dlr-110"
+  ],
+  "name": "Enamorus",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 120,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": null,
+  "abilities": [
+   {
+    "name": "Incarnate Solidarity",
+    "text": "If you have Tornadus, Thundurus, Landorus, and Enamorus in play, ignore all Colorless Energy in the costs of attacks used by this Pokémon."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Rising Heart",
+    "cost": [
+     "Psychic",
+     "Psychic",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "100+",
+    "text": "If your opponent's Active Pokémon is a Pokémon ex, this attack does 100 more damage."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv8-84",
+  "printings": [
+   "sv8-84"
+  ],
+  "name": "Espurr",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 60,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "See Through",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Your opponent reveals their hand."
+   },
+   {
+    "name": "Psyshot",
+    "cost": [
+     "Psychic",
+     "Colorless"
+    ],
+    "damage": "20",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv8-85",
+  "printings": [
+   "sv8-85"
+  ],
+  "name": "Meowstic",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 90,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": "Espurr",
+  "abilities": [
+   {
+    "name": "Beckoning Tail",
+    "text": "You must discard a Chill Teaser Toy card from your hand in order to use this Ability. Once during your turn, you may switch in 1 of your opponent's Benched Pokémon to the Active Spot."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Psyshot",
+    "cost": [
+     "Psychic",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "80",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv7-67",
+  "printings": [
+   "sv7-67",
+   "sv7-160",
+   "sv7-169"
+  ],
+  "name": "Dachsbun ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1",
+   "ex"
+  ],
+  "hp": 250,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": "Fidough",
+  "abilities": [
+   {
+    "name": "Time to Chow Down",
+    "text": "When you play this Pokémon from your hand to evolve 1 of your Pokémon during your turn, you may heal all damage from each of your Evolution Pokémon. If you healed any damage in this way, discard all Energy from those Pokémon."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Wonder Shine",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "130",
+    "text": "Your opponent's Active Pokémon is now Confused."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv7-66",
+  "printings": [
+   "sv7-66"
+  ],
+  "name": "Fidough",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 60,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Pleasant Aroma",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Search your deck for a Basic Pokémon and put it onto your Bench. Then, shuffle your deck."
+   },
+   {
+    "name": "Stampede",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "10",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv6-86",
+  "printings": [
+   "sv6-86"
+  ],
+  "name": "Flabébé",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 40,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Bind Wound",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Heal 30 damage from 1 of your Pokémon."
+   },
+   {
+    "name": "Fairy Wind",
+    "cost": [
+     "Psychic"
+    ],
+    "damage": "10",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv6-87",
+  "printings": [
+   "sv6-87"
+  ],
+  "name": "Floette",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 70,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": "Flabébé",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Minor Errand-Running",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Search your deck for up to 3 Basic Energy cards, reveal them, and put them into your hand. Then, shuffle your deck."
+   },
+   {
+    "name": "Spinning Attack",
+    "cost": [
+     "Psychic",
+     "Colorless"
+    ],
+    "damage": "40",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv8-95",
+  "printings": [
+   "sv8-95"
+  ],
+  "name": "Espathra",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 120,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": "Flittle",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Mystical Eyes",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Devolve 1 of your opponent's evolved Pokémon by putting the highest Stage Evolution card on it into your opponent's hand."
+   },
+   {
+    "name": "Spiral Drain",
+    "cost": [
+     "Psychic",
+     "Colorless"
+    ],
+    "damage": "60",
+    "text": "Heal 30 damage from this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv8-94",
+  "printings": [
+   "sv8-94"
+  ],
+  "name": "Flittle",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 40,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Splashing Dodge",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "10",
+    "text": "Flip a coin. If heads, during your opponent's next turn, prevent all damage from and effects of attacks done to this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv6-88",
+  "printings": [
+   "sv6-88"
+  ],
+  "name": "Florges",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2"
+  ],
+  "hp": 140,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": "Floette",
+  "abilities": [
+   {
+    "name": "Captivating Invitation",
+    "text": "Once during your turn, you may flip a coin. If heads, switch in 1 of your opponent's Benched Pokémon to the Active Spot, and the new Active Pokémon is now Confused."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Magical Shot",
+    "cost": [
+     "Psychic",
+     "Colorless"
+    ],
+    "damage": "120",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv8-96",
+  "printings": [
+   "sv8-96"
+  ],
+  "name": "Flutter Mane",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic",
+   "Ancient"
+  ],
+  "hp": 90,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Perplexing Transfer",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Move all damage counters from 1 of your Benched Ancient Pokémon to your opponent's Active Pokémon."
+   },
+   {
+    "name": "Moonblast",
+    "cost": [
+     "Psychic",
+     "Psychic"
+    ],
+    "damage": "70",
+    "text": "During your opponent's next turn, attacks used by the Defending Pokémon do 30 less damage (before applying Weakness and Resistance)."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv6-83",
+  "printings": [
+   "sv6-83"
+  ],
+  "name": "Girafarig",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 100,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Dual Headbutt",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "30",
+    "text": "This attack also does 10 damage to 1 of your Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv5-66",
+  "printings": [
+   "sv5-66"
+  ],
+  "name": "Girafarig",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 90,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Psychic Assault",
+    "cost": [
+     "Psychic",
+     "Colorless"
+    ],
+    "damage": "20+",
+    "text": "This attack does 10 more damage for each damage counter on your opponent's Active Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-45",
+  "printings": [
+   "dlr-45"
+  ],
+  "name": "Giratina",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 130,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Chaos Crawler",
+    "cost": [
+     "Psychic",
+     "Psychic",
+     "Colorless"
+    ],
+    "damage": "120",
+    "text": "During your opponent's next turn, prevent all damage from attacks done to this Pokémon. If 1 of your Pokémon used Chaos Crawler during your last turn, this attack can't be used."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-47",
+  "printings": [
+   "dlr-47",
+   "dlr-122",
+   "dlr-137"
+  ],
+  "name": "Mega Golurk ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1",
+   "ex",
+   "MEGA"
+  ],
+  "hp": 350,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": "Golett",
+  "abilities": [
+   {
+    "name": "Restricted Activation",
+    "text": "This Pokémon can't use attacks unless you have 10 or more cards in your hand."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Goliath's Punch",
+    "cost": [
+     "Psychic",
+     "Psychic"
+    ],
+    "damage": "300",
+    "text": "This Pokémon also does 30 damage to itself."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "rsv10pt5-42",
+  "printings": [
+   "rsv10pt5-42",
+   "rsv10pt5-125"
+  ],
+  "name": "Gothorita",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 90,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": "Gothita",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Fortunate Eye",
+    "cost": [
+     "Psychic"
+    ],
+    "damage": "",
+    "text": "Look at the top 5 cards of your opponent's deck and put them back in any order."
+   },
+   {
+    "name": "Psyshot",
+    "cost": [
+     "Psychic",
+     "Colorless"
+    ],
+    "damage": "40",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "rsv10pt5-43",
+  "printings": [
+   "rsv10pt5-43"
+  ],
+  "name": "Gothitelle",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2"
+  ],
+  "hp": 150,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": "Gothorita",
+  "abilities": [
+   {
+    "name": "Distorted Future",
+    "text": "Once during your turn, if this Pokémon is in the Active Spot, you may have your opponent shuffle their hand into their deck and draw 3 cards."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Synchro Shot",
+    "cost": [
+     "Psychic",
+     "Colorless"
+    ],
+    "damage": "90+",
+    "text": "If you have the same number of cards in your hand as your opponent, this attack does 90 more damage."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv8pt5-46",
+  "printings": [
+   "sv8pt5-46",
+   "sv7-71"
+  ],
+  "name": "Iron Boulder",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic",
+   "Future"
+  ],
+  "hp": 140,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Adjusted Horn",
+    "cost": [
+     "Psychic",
+     "Colorless"
+    ],
+    "damage": "170",
+    "text": "If you don't have the same number of cards in your hand as your opponent, this attack does nothing."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me5-32",
+  "printings": [
+   "me5-32"
+  ],
+  "name": "Jynx",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 100,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Intense Kiss",
+    "cost": [
+     "Psychic"
+    ],
+    "damage": "",
+    "text": "At the end of your opponent's next turn, discard the Defending Pokémon and all attached cards."
+   },
+   {
+    "name": "Psy Bolt",
+    "cost": [
+     "Psychic",
+     "Colorless"
+    ],
+    "damage": "50",
+    "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "mep-32",
+  "printings": [
+   "mep-32"
+  ],
+  "name": "Mega Gardevoir ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2",
+   "ex",
+   "MEGA"
+  ],
+  "hp": 360,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": "Kirlia",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Overflowing Wishes",
+    "cost": [
+     "Psychic"
+    ],
+    "damage": "",
+    "text": "For each of your Benched Pokémon, search your deck for a Basic Psychic Energy card and attach it to that Pokémon. Then, shuffle your deck."
+   },
+   {
+    "name": "Mega Symphonia",
+    "cost": [
+     "Psychic"
+    ],
+    "damage": "50×",
+    "text": "This attack does 50 damage for each Psychic Energy attached to all of your Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2pt5-89",
+  "printings": [
+   "me2pt5-89"
+  ],
+  "name": "Mega Gardevoir ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2",
+   "MEGA",
+   "ex"
+  ],
+  "hp": 360,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": "Kirlia",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Overflowing Wishes",
+    "cost": [
+     "Psychic"
+    ],
+    "damage": "",
+    "text": "For each of your Benched Pokémon, search your deck for a Basic Psychic Energy card and attach it to that Pokémon. Then, shuffle your deck."
+   },
+   {
+    "name": "Mega Symphonia",
+    "cost": [
+     "Psychic"
+    ],
+    "damage": "50×",
+    "text": "This attack does 50 damage for each Psychic Energy attached to all of your Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me1-60",
+  "printings": [
+   "me1-60",
+   "me1-159",
+   "me1-178",
+   "me1-187"
+  ],
+  "name": "Mega Gardevoir ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2",
+   "MEGA",
+   "ex"
+  ],
+  "hp": 360,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": "Kirlia",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Overflowing Wishes",
+    "cost": [
+     "Psychic"
+    ],
+    "damage": "",
+    "text": "For each of your Benched Pokémon, search your deck for a Basic Psychic Energy card and attach it to that Pokémon. Then, shuffle your deck."
+   },
+   {
+    "name": "Mega Symphonia",
+    "cost": [
+     "Psychic"
+    ],
+    "damage": "50×",
+    "text": "This attack does 50 damage for each Psychic Energy attached to all of your Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me5-38",
+  "printings": [
+   "me5-38",
+   "me5-99"
+  ],
+  "name": "Mega Chandelure ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2",
+   "MEGA",
+   "ex"
+  ],
+  "hp": 350,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": "Lampent",
+  "abilities": [
+   {
+    "name": "Binding Flame",
+    "text": "Your opponent's Active Pokémon's Retreat Cost is Colorless more."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Phantom Maze",
+    "cost": [
+     "Psychic",
+     "Psychic"
+    ],
+    "damage": "130+",
+    "text": "This attack does 50 more damage for each Colorless in your opponent's Active Pokémon's Retreat Cost."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me5-115",
+  "printings": [
+   "me5-115"
+  ],
+  "name": "Mega Chandelure ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "MEGA",
+   "ex"
+  ],
+  "hp": 350,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": "Lampent",
+  "abilities": [
+   {
+    "name": "Binding Flame",
+    "text": "Your opponent's Active Pokémon's Retreat Cost is Colorless more."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Phantom Maze",
+    "cost": [
+     "Psychic",
+     "Psychic"
+    ],
+    "damage": "130+",
+    "text": "This attack does 50 more damage for each Colorless in your opponent's Active Pokémon's Retreat Cost."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv9-68",
+  "printings": [
+   "sv9-68"
+  ],
+  "name": "Lillie's Comfey",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Inviting Flowers",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "You may search your deck for any number of Basic Lillie's Pokémon and put them onto your Bench. Then, shuffle your deck."
+   },
+   {
+    "name": "Fade Out",
+    "cost": [
+     "Psychic"
+    ],
+    "damage": "30",
+    "text": "Put this Pokémon and all attached cards into your hand."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv9-66",
+  "printings": [
+   "sv9-66"
+  ],
+  "name": "Lillie's Cutiefly",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 30,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Hold Still",
+    "cost": [
+     "Psychic"
+    ],
+    "damage": "",
+    "text": "Heal 10 damage from this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv9-67",
+  "printings": [
+   "sv9-67",
+   "sv9-164"
+  ],
+  "name": "Lillie's Ribombee",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 70,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": "Lillie's Cutiefly",
+  "abilities": [
+   {
+    "name": "Inviting Wink",
+    "text": "When you play this Pokémon from your hand to evolve 1 of your Pokémon during your turn, you may have your opponent reveal their hand and you put any number of Basic Pokémon you find there onto their Bench."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Magical Shot",
+    "cost": [
+     "Psychic"
+    ],
+    "damage": "50",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me5-37",
+  "printings": [
+   "me5-37"
+  ],
+  "name": "Lampent",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 90,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": "Litwick",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Spreading Light",
+    "cost": [
+     "Psychic"
+    ],
+    "damage": "",
+    "text": "Search your deck for up to 3 Lampent and put them onto your Bench. Then, shuffle your deck."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv8-74",
+  "printings": [
+   "sv8-74"
+  ],
+  "name": "Azumarill",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 120,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": "Marill",
+  "abilities": [
+   {
+    "name": "Glistening Bubbles",
+    "text": "If you have any Tera Pokémon in play, this Pokémon can use the Double-Edge attack for Psychic."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Double-Edge",
+    "cost": [
+     "Psychic",
+     "Psychic",
+     "Psychic",
+     "Psychic"
+    ],
+    "damage": "230",
+    "text": "This Pokémon also does 50 damage to itself."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2pt5-84",
+  "printings": [
+   "me2pt5-84"
+  ],
+  "name": "Azumarill ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1",
+   "ex"
+  ],
+  "hp": 270,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": "Marill",
+  "abilities": [
+   {
+    "name": "Bubble Gathering",
+    "text": "As often as you like during your turn, you may use this Ability. Move an Energy from 1 of your other Pokémon to this Pokémon."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Energized Balloon",
+    "cost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "60+",
+    "text": "This attack does 40 more damage for each Psychic Energy attached to this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2pt5-83",
+  "printings": [
+   "me2pt5-83",
+   "me2pt5-232"
+  ],
+  "name": "Marill",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Hide",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Flip a coin. If heads, during your opponent's next turn, prevent all damage from and effects of attacks done to this Pokémon."
+   },
+   {
+    "name": "Flop",
+    "cost": [
+     "Psychic",
+     "Colorless"
+    ],
+    "damage": "20",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2pt5-267",
+  "printings": [
+   "me2pt5-267",
+   "me2pt5-282"
+  ],
+  "name": "Mega Diancie ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic",
+   "MEGA",
+   "ex"
+  ],
+  "hp": 270,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": null,
+  "abilities": [
+   {
+    "name": "Diamond Coat",
+    "text": "This Pokémon takes 30 less damage from attacks (after applying Weakness and Resistance)."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Garland Ray",
+    "cost": [
+     "Psychic",
+     "Psychic"
+    ],
+    "damage": "120×",
+    "text": "Discard up to 2 Energy cards from this Pokémon, and this attack does 120 damage for each card you discarded in this way."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me4-35",
+  "printings": [
+   "me4-35",
+   "me4-101",
+   "me4-117"
+  ],
+  "name": "Mega Floette ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic",
+   "MEGA",
+   "ex"
+  ],
+  "hp": 250,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Gentle Light",
+    "cost": [
+     "Psychic"
+    ],
+    "damage": "",
+    "text": "Heal 30 damage from each Pokémon (both yours and your opponent's)."
+   },
+   {
+    "name": "Eternity Bloom",
+    "cost": [
+     "Psychic",
+     "Psychic",
+     "Psychic"
+    ],
+    "damage": "200",
+    "text": "Search your deck for up to 4 Basic Psychic Energy cards and attach them to your Benched Pokémon in any way you like. Then, shuffle your deck."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "zsv10pt5-44",
+  "printings": [
+   "zsv10pt5-44",
+   "zsv10pt5-159",
+   "zsv10pt5-167"
+  ],
+  "name": "Meloetta ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic",
+   "ex"
+  ],
+  "hp": 200,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": null,
+  "abilities": [
+   {
+    "name": "Debut Performance",
+    "text": "If you go first, this Pokémon can use attacks during your first turn."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Echoed Voice",
+    "cost": [
+     "Psychic"
+    ],
+    "damage": "30",
+    "text": "During your next turn, this Pokémon's Echoed Voice attack does 80 more damage (before applying Weakness and Resistance)."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv8-79",
+  "printings": [
+   "sv8-79",
+   "sv8-204"
+  ],
+  "name": "Mesprit",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Full Heart",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Attach up to 2 Basic Psychic Energy cards from your hand to your Pokémon in any way you like."
+   },
+   {
+    "name": "Guardian Burst",
+    "cost": [
+     "Psychic",
+     "Psychic"
+    ],
+    "damage": "160",
+    "text": "If you don't have Uxie and Azelf on your Bench, this attack does nothing."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv9-63",
+  "printings": [
+   "sv9-63"
+  ],
+  "name": "Metagross",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2"
+  ],
+  "hp": 170,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": "Metang",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Wrack Down",
+    "cost": [
+     "Psychic"
+    ],
+    "damage": "60",
+    "text": ""
+   },
+   {
+    "name": "Conjoined Beams",
+    "cost": [
+     "Psychic",
+     "Psychic"
+    ],
+    "damage": "130+",
+    "text": "If Beldum and Metang are on your Bench, this attack does 150 more damage."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me55-63",
+  "printings": [
+   "me55-63"
+  ],
+  "name": "Mewtwo",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 130,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Empower",
+    "cost": [
+     "Psychic"
+    ],
+    "damage": "",
+    "text": "Attach up to 2 Basic Energy cards from your discard pile to 1 of your Pokémon."
+   },
+   {
+    "name": "Psydrive",
+    "cost": [
+     "Psychic",
+     "Psychic",
+     "Colorless"
+    ],
+    "damage": "120",
+    "text": "Discard an Energy from this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me55-64",
+  "printings": [
+   "me55-64",
+   "me55-151",
+   "me55-157"
+  ],
+  "name": "Mewtwo ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic",
+   "ex"
+  ],
+  "hp": 230,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Photon Bullets",
+    "cost": [
+     "Psychic",
+     "Psychic"
+    ],
+    "damage": "",
+    "text": "This attack does 50 damage to each of your opponent's Pokémon ex. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+   },
+   {
+    "name": "Psychic Powers",
+    "cost": [
+     "Psychic",
+     "Psychic",
+     "Psychic"
+    ],
+    "damage": "230",
+    "text": "During your next turn, this Pokémon can't use attacks."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv7-65",
+  "printings": [
+   "sv7-65"
+  ],
+  "name": "Alcremie",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 110,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": "Milcery",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Colorful Confection",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Search your deck for up to 5 Pokémon that are the same type as any Basic Energy attached to this Pokémon, reveal them, and put them into your hand. Then, shuffle your deck."
+   },
+   {
+    "name": "Magical Shot",
+    "cost": [
+     "Psychic",
+     "Colorless"
+    ],
+    "damage": "60",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv9-69",
+  "printings": [
+   "sv9-69"
+  ],
+  "name": "Mimikyu ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic",
+   "ex"
+  ],
+  "hp": 190,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Mischievous Hands",
+    "cost": [
+     "Psychic",
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Choose 2 of your opponent's Pokémon and put 3 damage counters on each of them."
+   },
+   {
+    "name": "Ghostly Trip",
+    "cost": [
+     "Psychic",
+     "Psychic",
+     "Colorless"
+    ],
+    "damage": "120",
+    "text": "Your opponent's Active Pokémon is now Confused."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2pt5-85",
+  "printings": [
+   "me2pt5-85",
+   "me2pt5-233"
+  ],
+  "name": "Misdreavus",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 60,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Ascension",
+    "cost": [
+     "Psychic"
+    ],
+    "damage": "",
+    "text": "Search your deck for a card that evolves from this Pokémon and put it onto this Pokémon to evolve it. Then, shuffle your deck."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2-36",
+  "printings": [
+   "me2-36",
+   "me2-112"
+  ],
+  "name": "Mismagius ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1",
+   "ex"
+  ],
+  "hp": 260,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": "Misdreavus",
+  "abilities": [
+   {
+    "name": "Swirling Prose",
+    "text": "As long as this Pokémon is in the Active Spot, whenever your opponent's Active Pokémon moves to the Bench during their turn, their new Active Pokémon is now Confused."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Hexa-Magic",
+    "cost": [
+     "Psychic",
+     "Psychic"
+    ],
+    "damage": "150",
+    "text": "You may draw cards until you have 6 cards in your hand."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv5-63",
+  "printings": [
+   "sv5-63"
+  ],
+  "name": "Mr. Mime",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 90,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Look-Alike Show",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Your opponent reveals their hand. You may use the effect of a Supporter card you find there as the effect of this attack."
+   },
+   {
+    "name": "Eerie Wave",
+    "cost": [
+     "Psychic"
+    ],
+    "damage": "20",
+    "text": "Your opponent's Active Pokémon is now Confused."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv9-64",
+  "printings": [
+   "sv9-64"
+  ],
+  "name": "N's Sigilyph",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 110,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Psychic Sphere",
+    "cost": [
+     "Psychic"
+    ],
+    "damage": "20",
+    "text": ""
+   },
+   {
+    "name": "Victory Symbol",
+    "cost": [
+     "Psychic",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "If you use this attack when you have exactly 1 Prize card remaining, you win this game."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me1-61",
+  "printings": [
+   "me1-61",
+   "me1-144"
+  ],
+  "name": "Shedinja",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 60,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": "Nincada",
+  "abilities": [
+   {
+    "name": "Fragile Husk",
+    "text": "If this Pokémon is Knocked Out by damage from an attack from your opponent's Pokémon ex, your opponent can't take any Prize cards for it."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Damage Beat",
+    "cost": [
+     "Psychic"
+    ],
+    "damage": "20×",
+    "text": "This attack does 20 damage for each damage counter on your opponent's Active Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv8-89",
+  "printings": [
+   "sv8-89"
+  ],
+  "name": "Oricorio",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 90,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Energy Assist",
+    "cost": [
+     "Psychic"
+    ],
+    "damage": "",
+    "text": "Attach up to 2 Basic Energy cards from your discard pile to 1 of your Benched Pokémon."
+   },
+   {
+    "name": "Dazzle Dance",
+    "cost": [
+     "Psychic",
+     "Colorless"
+    ],
+    "damage": "20",
+    "text": "Your opponent's Active Pokémon is now Confused."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me4-38",
+  "printings": [
+   "me4-38"
+  ],
+  "name": "Phantump",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": null,
+  "abilities": [
+   {
+    "name": "Spiteful Evolution",
+    "text": "Once during your turn, you may use this Ability. Choose a card in your hand that evolves from this Pokémon and put it onto this Pokémon to evolve it. If you do, place 2 damage counters on the Pokémon you evolved in this way. You can't use this Ability during your first turn."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Mumble",
+    "cost": [
+     "Psychic"
+    ],
+    "damage": "10",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2pt5-92",
+  "printings": [
+   "me2pt5-92"
+  ],
+  "name": "Rotom",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 60,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Roto Call",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "You may search your deck for any number of Pokémon that have \"Rotom\" in their name and put them onto your Bench. Then, shuffle your deck."
+   },
+   {
+    "name": "Gadget Show",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "30×",
+    "text": "This attack does 30 damage for each Pokémon Tool attached to all of your Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv8-91",
+  "printings": [
+   "sv8-91",
+   "sv8-221"
+  ],
+  "name": "Palossand ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1",
+   "Tera",
+   "ex"
+  ],
+  "hp": 280,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": "Sandygast",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Sand Tomb",
+    "cost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "160",
+    "text": "During your opponent's next turn, the Defending Pokémon can't retreat."
+   },
+   {
+    "name": "Barite Jail",
+    "cost": [
+     "Water",
+     "Psychic",
+     "Fighting"
+    ],
+    "damage": "",
+    "text": "Put damage counters on each of your opponent's Benched Pokémon until its remaining HP is 100."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv6-91",
+  "printings": [
+   "sv6-91"
+  ],
+  "name": "Sandygast",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 90,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Sand Attack",
+    "cost": [
+     "Psychic"
+    ],
+    "damage": "10",
+    "text": "During your opponent's next turn, if the Defending Pokémon tries to use an attack, your opponent flips a coin. If tails, that attack doesn't happen."
+   },
+   {
+    "name": "Spooky Shot",
+    "cost": [
+     "Psychic",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "30",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv5-77",
+  "printings": [
+   "sv5-77"
+  ],
+  "name": "Scream Tail",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic",
+   "Ancient"
+  ],
+  "hp": 90,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Supportive Singing",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Heal 100 damage from 1 of your Benched Ancient Pokémon."
+   },
+   {
+    "name": "Hyper Voice",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "40",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv6-94",
+  "printings": [
+   "sv6-94",
+   "sv6-197"
+  ],
+  "name": "Scream Tail ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic",
+   "ex",
+   "Ancient"
+  ],
+  "hp": 190,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Scream",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "You can use this attack only if you go second, and only during your first turn. Your opponent can't play any Supporter cards from their hand during their next turn."
+   },
+   {
+    "name": "Crunch",
+    "cost": [
+     "Psychic",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "120",
+    "text": "Discard an Energy from your opponent's Active Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "mep-83",
+  "printings": [
+   "mep-83",
+   "me5-30",
+   "me5-90"
+  ],
+  "name": "Slowbro",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 130,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": "Slowpoke",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "All Out",
+    "cost": [
+     "Psychic"
+    ],
+    "damage": "50+",
+    "text": "If you have no cards in your hand, this attack does 160 more damage."
+   },
+   {
+    "name": "Zen Headbutt",
+    "cost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "110",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "mep-86",
+  "printings": [
+   "mep-86"
+  ],
+  "name": "Slowpoke",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 80,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": null,
+  "abilities": [
+   {
+    "name": "Dopey Face",
+    "text": "This Pokémon can't be Confused."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Super Psy Bolt",
+    "cost": [
+     "Psychic",
+     "Psychic",
+     "Colorless"
+    ],
+    "damage": "50",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me5-29",
+  "printings": [
+   "me5-29"
+  ],
+  "name": "Slowpoke",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "All-You-Can-Yeet",
+    "cost": [
+     "Psychic"
+    ],
+    "damage": "",
+    "text": "You may discard any number of cards from your hand."
+   },
+   {
+    "name": "Headbutt",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "20",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "zsv10pt5-38",
+  "printings": [
+   "zsv10pt5-38",
+   "zsv10pt5-119"
+  ],
+  "name": "Duosion",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 70,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": "Solosis",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Cellular Evolution",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Search your deck for a card that evolves from 1 of your Pokémon and put it onto that Pokémon to evolve it. Then, shuffle your deck."
+   },
+   {
+    "name": "Spray Fluid",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "30",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me1-63",
+  "printings": [
+   "me1-63"
+  ],
+  "name": "Grumpig",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 120,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": "Spoink",
+  "abilities": [
+   {
+    "name": "Energized Steps",
+    "text": "Once during your turn, when you play this Pokémon from your hand to evolve 1 of your Pokémon, you may use this Ability. Look at the top 4 cards of your deck and attach any number of Basic Energy cards you find there to your Pokémon in any way you like. Shuffle the other cards back into your deck."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Psychic Sphere",
+    "cost": [
+     "Psychic",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "60",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me1-62",
+  "printings": [
+   "me1-62"
+  ],
+  "name": "Spoink",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Triple Spin",
+    "cost": [
+     "Psychic"
+    ],
+    "damage": "10×",
+    "text": "Flip 3 coins. This attack does 10 damage for each heads."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me3-36",
+  "printings": [
+   "me3-36"
+  ],
+  "name": "Aromatisse",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 120,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": "Spritzee",
+  "abilities": [
+   {
+    "name": "Scent Collection",
+    "text": "Once during your turn, you may use this Ability. Search your deck for up to 2 Basic Psychic Energy cards, reveal them, and put them into your hand. Then, shuffle your deck."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Draining Kiss",
+    "cost": [
+     "Psychic",
+     "Colorless"
+    ],
+    "damage": "50",
+    "text": "Heal 30 damage from this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me3-35",
+  "printings": [
+   "me3-35"
+  ],
+  "name": "Spritzee",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Sweet Scent",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Heal 30 damage from 1 of your Pokémon."
+   },
+   {
+    "name": "Ram",
+    "cost": [
+     "Psychic"
+    ],
+    "damage": "10",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv10-83",
+  "printings": [
+   "sv10-83"
+  ],
+  "name": "Steven's Baltoy",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 60,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Summoning Sign",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Search your deck for up to 2 Basic Steven's Pokémon and put them onto your Bench. Then, shuffle your deck."
+   },
+   {
+    "name": "Psychic Sphere",
+    "cost": [
+     "Psychic"
+    ],
+    "damage": "20",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv10-84",
+  "printings": [
+   "sv10-84"
+  ],
+  "name": "Steven's Claydol",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 120,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": "Steven's Baltoy",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Eerie Light",
+    "cost": [
+     "Psychic"
+    ],
+    "damage": "20",
+    "text": "Your opponent's Active Pokémon is now Confused."
+   },
+   {
+    "name": "Clay Blast",
+    "cost": [
+     "Psychic",
+     "Psychic",
+     "Colorless"
+    ],
+    "damage": "220",
+    "text": "Discard all Energy from this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv10-86",
+  "printings": [
+   "sv10-86"
+  ],
+  "name": "Steven's Carbink",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 80,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": null,
+  "abilities": [
+   {
+    "name": "Stone Palace",
+    "text": "As long as this Pokémon is on your Bench, all of your Steven's Pokémon take 30 less damage from attacks from your opponent's Pokémon (after applying Weakness and Resistance). The effect of Stone Palace doesn't stack."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Magical Shot",
+    "cost": [
+     "Psychic",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "80",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv6-89",
+  "printings": [
+   "sv6-89"
+  ],
+  "name": "Swirlix",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 50,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": null,
+  "abilities": [
+   {
+    "name": "Festival Lead",
+    "text": "If Festival Grounds is in play, this Pokémon may use an attack it has twice. If the first attack Knocks Out your opponent's Active Pokémon, you may attack again after your opponent chooses a new Active Pokémon."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Sneaky Placement",
+    "cost": [
+     "Psychic"
+    ],
+    "damage": "",
+    "text": "Put 2 damage counters on 1 of your opponent's Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv10-88",
+  "printings": [
+   "sv10-88"
+  ],
+  "name": "Team Rocket's Dottler",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 80,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": "Team Rocket's Blipbug",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Disruptive Radar",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Look at the top 5 cards of your opponent's deck and put them back in any order."
+   },
+   {
+    "name": "Super Psy Bolt",
+    "cost": [
+     "Psychic",
+     "Colorless"
+    ],
+    "damage": "30",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv10-85",
+  "printings": [
+   "sv10-85"
+  ],
+  "name": "Team Rocket's Chingling",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 30,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Chiming Commotion",
+    "cost": [],
+    "damage": "",
+    "text": "Discard a random card from your opponent's hand."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv10-89",
+  "printings": [
+   "sv10-89",
+   "sv10-198"
+  ],
+  "name": "Team Rocket's Orbeetle",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2"
+  ],
+  "hp": 130,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": "Team Rocket's Dottler",
+  "abilities": [
+   {
+    "name": "Rocket Brain",
+    "text": "As often as you like during your turn, you may move 1 damage counter from 1 of your Team Rocket's Pokémon to another of your Pokémon."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Psychic",
+    "cost": [
+     "Psychic",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "40+",
+    "text": "This attack does 40 more damage for each Energy attached to your opponent's Active Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2pt5-81",
+  "printings": [
+   "me2pt5-81",
+   "sv8-71"
+  ],
+  "name": "Togetic",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 90,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": "Togepi",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Draining Kiss",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "30",
+    "text": "Heal 30 damage from this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2pt5-82",
+  "printings": [
+   "me2pt5-82",
+   "me2pt5-235",
+   "sv8-72"
+  ],
+  "name": "Togekiss",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2"
+  ],
+  "hp": 140,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": "Togetic",
+  "abilities": [
+   {
+    "name": "Wonder Kiss",
+    "text": "When your opponent's Active Pokémon is Knocked Out, flip a coin. If heads, take 1 more Prize card. The effect of Wonder Kiss doesn't stack."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Speed Wing",
+    "cost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "140",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv8-78",
+  "printings": [
+   "sv8-78"
+  ],
+  "name": "Uxie",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Painful Memories",
+    "cost": [
+     "Psychic"
+    ],
+    "damage": "",
+    "text": "Put 2 damage counters on each of your opponent's Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me1-64",
+  "printings": [
+   "me1-64"
+  ],
+  "name": "Xerneas",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 120,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Geo Gate",
+    "cost": [
+     "Psychic"
+    ],
+    "damage": "",
+    "text": "Search your deck for up to 3 Basic Psychic Pokémon and put them onto your Bench. Then, shuffle your deck."
+   },
+   {
+    "name": "Bright Horns",
+    "cost": [
+     "Psychic",
+     "Psychic",
+     "Colorless"
+    ],
+    "damage": "120",
+    "text": "During your next turn, this Pokémon can't use Bright Horns."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "rsv10pt5-39",
+  "printings": [
+   "rsv10pt5-39",
+   "rsv10pt5-122"
+  ],
+  "name": "Yamask",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Focused Wish",
+    "cost": [
+     "Psychic",
+     "Colorless"
+    ],
+    "damage": "20+",
+    "text": "Flip a coin. If heads, this attack does 20 more damage."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "mep-15",
+  "printings": [
+   "mep-15"
+  ],
+  "name": "Zacian",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 130,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Limit Break",
+    "cost": [
+     "Psychic",
+     "Colorless"
+    ],
+    "damage": "50+",
+    "text": "If your opponent has 3 or fewer Prize cards remaining, this attack does 90 more damage."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2-45",
+  "printings": [
+   "me2-45",
+   "me2-100"
+  ],
+  "name": "Zacian",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 130,
+  "types": [
+   "Psychic"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Limit Break",
+    "cost": [
+     "Psychic",
+     "Colorless"
+    ],
+    "damage": "50+",
+    "text": "If your opponent has 3 or fewer Prize cards remaining, this attack does 90 more damage."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "zsv10pt5-24",
+  "printings": [
+   "zsv10pt5-24",
+   "zsv10pt5-108"
+  ],
+  "name": "Alomomola",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 110,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": null,
+  "abilities": [
+   {
+    "name": "Gentle Fin",
+    "text": "Once during your turn, if this Pokémon is in the Active Spot, you may put a Basic Pokémon with 70 HP or less from your discard pile onto your Bench."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Waterfall",
+    "cost": [
+     "Water",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "70",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me3-24",
+  "printings": [
+   "me3-24",
+   "me3-92"
+  ],
+  "name": "Aurorus",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2"
+  ],
+  "hp": 170,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": "Amaura",
+  "abilities": [
+   {
+    "name": "Tundra Wall",
+    "text": "All of your Pokémon that have any Water Energy attached take 50 less damage from attacks from your opponent's Pokémon (after applying Weakness and Resistance). The effect of Tundra Wall doesn't stack."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Freezing Chill",
+    "cost": [
+     "Water",
+     "Water",
+     "Colorless"
+    ],
+    "damage": "150",
+    "text": "During your opponent's next turn, the Defending Pokémon can't use attacks."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "zsv10pt5-22",
+  "printings": [
+   "zsv10pt5-22",
+   "zsv10pt5-106"
+  ],
+  "name": "Tirtouga",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 100,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": "Antique Cover Fossil",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Ancient Seaweed",
+    "cost": [
+     "Water"
+    ],
+    "damage": "30×",
+    "text": "This attack does 30 damage for each Item card in your opponent's discard pile."
+   },
+   {
+    "name": "Surf",
+    "cost": [
+     "Water",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "80",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv7-37",
+  "printings": [
+   "sv7-37"
+  ],
+  "name": "Tirtouga",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 100,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": "Antique Cover Fossil",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Splashing Turn",
+    "cost": [
+     "Water",
+     "Water"
+    ],
+    "damage": "70",
+    "text": "Switch this Pokémon with 1 of your Benched Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me3-23",
+  "printings": [
+   "me3-23"
+  ],
+  "name": "Amaura",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 100,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": "Antique Sail Fossil",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Icy Wind",
+    "cost": [
+     "Water",
+     "Colorless"
+    ],
+    "damage": "50",
+    "text": "Your opponent's Active Pokémon is now Asleep."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv9-32",
+  "printings": [
+   "sv9-32",
+   "sv9-161"
+  ],
+  "name": "Articuno",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 110,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Frigid Fluttering",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Search your deck for up to 2 Basic Water Energy cards and attach them to this Pokémon. Then, shuffle your deck."
+   },
+   {
+    "name": "Ice Blast",
+    "cost": [
+     "Water",
+     "Water",
+     "Colorless"
+    ],
+    "damage": "110",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv8-48",
+  "printings": [
+   "sv8-48",
+   "sv8-218"
+  ],
+  "name": "Black Kyurem ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic",
+   "ex"
+  ],
+  "hp": 230,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Ice Age",
+    "cost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "90",
+    "text": "If your opponent's Active Pokémon is a Dragon Pokémon, it is now Paralyzed."
+   },
+   {
+    "name": "Black Frost",
+    "cost": [
+     "Water",
+     "Water",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "250",
+    "text": "This Pokémon also does 30 damage to itself."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me5-20",
+  "printings": [
+   "me5-20",
+   "me5-88"
+  ],
+  "name": "Primarina",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2"
+  ],
+  "hp": 150,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": "Brionne",
+  "abilities": [
+   {
+    "name": "Enriching Melody",
+    "text": "Once during your turn, when you play this Pokémon from your hand to evolve 1 of your Pokémon, you may use this Ability. Heal all damage from 1 of your Pokémon."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Aqua Return",
+    "cost": [
+     "Water",
+     "Colorless"
+    ],
+    "damage": "120",
+    "text": "Shuffle this Pokémon and all attached cards into your deck."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv10-65",
+  "printings": [
+   "sv10-65",
+   "sv10-210"
+  ],
+  "name": "Cetitan ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1",
+   "ex"
+  ],
+  "hp": 300,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": "Cetoddle",
+  "abilities": [
+   {
+    "name": "Snow Camouflage",
+    "text": "Whenever your opponent plays an Item or Supporter card from their hand, prevent all effects of that card done to this Pokémon."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Crushing Press",
+    "cost": [
+     "Water",
+     "Water",
+     "Water",
+     "Colorless"
+    ],
+    "damage": "140+",
+    "text": "You may discard a Stadium in play. If you do, this attack does 140 more damage."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv7-44",
+  "printings": [
+   "sv7-44"
+  ],
+  "name": "Drednaw",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 140,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": "Chewtle",
+  "abilities": [
+   {
+    "name": "Impervious Shell",
+    "text": "Prevent all damage done to this Pokémon by attacks from your opponent's Pokémon if that damage is 200 or more."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Hard Crunch",
+    "cost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "80+",
+    "text": "If your opponent's Active Pokémon already has any damage counters on it, this attack does 80 more damage."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv10-54",
+  "printings": [
+   "sv10-54",
+   "sv10-195"
+  ],
+  "name": "Clamperl",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 60,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Shell Press",
+    "cost": [
+     "Water"
+    ],
+    "damage": "10",
+    "text": "During your opponent's next turn, this Pokémon takes 10 less damage from attacks (after applying Weakness and Resistance)."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv10-56",
+  "printings": [
+   "sv10-56"
+  ],
+  "name": "Gorebyss",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 90,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": "Clamperl",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Crescendo Wave",
+    "cost": [
+     "Water"
+    ],
+    "damage": "30×",
+    "text": "This attack does 30 damage for each Water Energy attached to this Pokémon. Before doing damage, you may attach any number of Basic Water Energy cards from your hand to this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me1-38",
+  "printings": [
+   "me1-38",
+   "me1-141"
+  ],
+  "name": "Clawitzer",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 130,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": "Clauncher",
+  "abilities": [
+   {
+    "name": "Fall Back to Reload",
+    "text": "Once during your turn, when this Pokémon moves from the Active Spot to your Bench, you may use this Ability. Attach up to 2 Basic Water Energy cards from your hand to this Pokémon."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Aqua Launcher",
+    "cost": [
+     "Water",
+     "Water",
+     "Water"
+    ],
+    "damage": "210",
+    "text": "Discard all Energy from this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv7-42",
+  "printings": [
+   "sv7-42",
+   "sv7-149",
+   "svp-134"
+  ],
+  "name": "Crabominable",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 160,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": "Crabrawler",
+  "abilities": [
+   {
+    "name": "Food Prep",
+    "text": "Attacks used by this Pokémon cost Colorless less for each Kofu card in your discard pile."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Haymaker",
+    "cost": [
+     "Water",
+     "Colorless",
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "250",
+    "text": "During your next turn, this Pokémon can't use Haymaker."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv6-58",
+  "printings": [
+   "sv6-58",
+   "sv6-176"
+  ],
+  "name": "Cramorant",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 110,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Water Gun",
+    "cost": [
+     "Water"
+    ],
+    "damage": "20",
+    "text": ""
+   },
+   {
+    "name": "Spit Shot",
+    "cost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Discard all Energy from this Pokémon. This attack does 120 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv5-41",
+  "printings": [
+   "sv5-41",
+   "svp-89"
+  ],
+  "name": "Feraligatr",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2"
+  ],
+  "hp": 180,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": "Croconaw",
+  "abilities": [
+   {
+    "name": "Torrential Heart",
+    "text": "Once during your turn, you may put 5 damage counters on this Pokémon. If you do, during this turn, attacks used by this Pokémon do 120 more damage to your opponent's Active Pokémon (before applying Weakness and Resistance)."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Giant Wave",
+    "cost": [
+     "Water",
+     "Water"
+    ],
+    "damage": "160",
+    "text": "During your next turn, this Pokémon can't use Giant Wave."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "mep-36",
+  "printings": [
+   "mep-36"
+  ],
+  "name": "Mega Feraligatr ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2",
+   "ex",
+   "MEGA"
+  ],
+  "hp": 370,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": "Croconaw",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Mortal Crunch",
+    "cost": [
+     "Water",
+     "Water",
+     "Colorless"
+    ],
+    "damage": "200+",
+    "text": "If your opponent's Active Pokémon already has any damage counters on it, this attack does 200 more damage."
+   }
+  ],
+  "rules": []
+ }
+]

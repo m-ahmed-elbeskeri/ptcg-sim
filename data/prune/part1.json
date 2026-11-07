@@ -1,0 +1,1538 @@
+{
+ "sve-7": {
+  "v": "keep",
+  "why": "Basic energy reprint"
+ },
+ "sv1-258": {
+  "v": "keep",
+  "why": "Basic energy reprint"
+ },
+ "sv3-230": {
+  "v": "keep",
+  "why": "Basic energy reprint"
+ },
+ "sv2-278": {
+  "v": "keep",
+  "why": "Basic energy reprint"
+ },
+ "sv1-257": {
+  "v": "keep",
+  "why": "Basic energy reprint"
+ },
+ "sve-8": {
+  "v": "keep",
+  "why": "Basic energy reprint"
+ },
+ "sve-5": {
+  "v": "keep",
+  "why": "Basic energy reprint"
+ },
+ "sv2-279": {
+  "v": "keep",
+  "why": "Basic energy reprint"
+ },
+ "sm3-169": {
+  "v": "unsure",
+  "why": "No Fairy Pokemon in Standard, but a distinct Basic Energy type counts for 'different types' effects (Prism Charge, Colorful Catch)"
+ },
+ "sv8-252": {
+  "v": "keep",
+  "why": "Attach-to-switch pivot energy, proven effect"
+ },
+ "sv6-226": {
+  "v": "keep",
+  "why": "Rainbow-style energy, enables multi-type costs"
+ },
+ "dlr-134": {
+  "v": "keep",
+  "why": "Recyclable Fire energy for discard-cost attackers"
+ },
+ "me4-86": {
+  "v": "keep",
+  "why": "Recyclable Fire energy for discard-cost attackers"
+ },
+ "sv6pt5-98": {
+  "v": "keep",
+  "why": "Basic energy reprint"
+ },
+ "sv6pt5-99": {
+  "v": "keep",
+  "why": "Basic energy reprint"
+ },
+ "sv3pt5-207": {
+  "v": "keep",
+  "why": "Basic energy reprint"
+ },
+ "me2-78": {
+  "v": "unsure",
+  "why": "70HP, random hand disruption for CC; Ambipom pre-evo"
+ },
+ "sv6-137": {
+  "v": "unsure",
+  "why": "Weak Aipom, but has a 1-energy attack the other lacks"
+ },
+ "me2-79": {
+  "v": "unsure",
+  "why": "Double 60 spread, costly energy discard"
+ },
+ "sv6-138": {
+  "v": "keep",
+  "why": "Wicked Tail on-evolve hand disruption, 100 for CCC"
+ },
+ "sv10-159": {
+  "v": "keep",
+  "why": "Recovers 2 Arven's Sandwich on evolve; owner-name synergy"
+ },
+ "sv10-158": {
+  "v": "keep",
+  "why": "Arven's pre-evo; tool removal attack"
+ },
+ "zsv10pt5-74": {
+  "v": "keep",
+  "why": "Draw-to-6 attack for C on 100HP basic"
+ },
+ "sv9-124": {
+  "v": "keep",
+  "why": "Supporter recovery attack for C"
+ },
+ "dlr-80": {
+  "v": "keep",
+  "why": "Free attack to search+attach Energy to bench; 30HP baby (Igglybuff count)"
+ },
+ "me5-71": {
+  "v": "unsure",
+  "why": "Coin-flip bench search, 100 for CCC"
+ },
+ "rsv10pt5-77": {
+  "v": "keep",
+  "why": "220HP, -30 damage, 200 vs ex for CCC"
+ },
+ "me1-108": {
+  "v": "unsure",
+  "why": "Snipe 50 for C; Buneary line"
+ },
+ "sv8pt5-84": {
+  "v": "unsure",
+  "why": "Lower HP but 90 for CC beats other Lopunny's 60"
+ },
+ "me3-64": {
+  "v": "unsure",
+  "why": "Needed pre-evo for Diggersby"
+ },
+ "me3-65": {
+  "v": "keep",
+  "why": "140 damage for a single Colorless energy"
+ },
+ "sv9-137": {
+  "v": "unsure",
+  "why": "Coin-flip damage"
+ },
+ "sv7-127": {
+  "v": "unsure",
+  "why": "Near-vanilla 110HP basic, 50 for CC"
+ },
+ "sv8-159": {
+  "v": "keep",
+  "why": "130+30 snipe for CCC, Tera ex with draw-5 alt attack"
+ },
+ "dlr-79": {
+  "v": "unsure",
+  "why": "Energy-fetch ability while Active"
+ },
+ "me2pt5-176": {
+  "v": "unsure",
+  "why": "120 for CCC every other turn on 130HP"
+ },
+ "sv9-130": {
+  "v": "unsure",
+  "why": "Weak Drampa but cheaper attacks (30 for C, 50 for CC) than sv5-138"
+ },
+ "sv5-138": {
+  "v": "keep",
+  "why": "220 damage for CCC with damaged bench"
+ },
+ "sv6-139": {
+  "v": "unsure",
+  "why": "Draw-2 attack; Swanna pre-evo"
+ },
+ "sv6-140": {
+  "v": "keep",
+  "why": "110 vs ex/V for a single C"
+ },
+ "dlr-78": {
+  "v": "unsure",
+  "why": "Self-heal and 1-energy attack; Eevee pre-evo for many lines"
+ },
+ "me55-116": {
+  "v": "unsure",
+  "why": "Item disruption attack on Eevee body"
+ },
+ "me55-117": {
+  "v": "unsure",
+  "why": "Plain Eevee, slightly higher damage than played versions"
+ },
+ "sv8-160": {
+  "v": "unsure",
+  "why": "130 for CC conditional, 200 for CCCC; 2-prize basic"
+ },
+ "sv7-123": {
+  "v": "keep",
+  "why": "220 for CC vs retreat>=2, free retreat Stage 2"
+ },
+ "dlr-87": {
+  "v": "unsure",
+  "why": "Fletchinder for Talonflame lines; R0, retreat lock"
+ },
+ "sv7-122": {
+  "v": "unsure",
+  "why": "Fletchinder for Talonflame lines"
+ },
+ "dlr-86": {
+  "v": "unsure",
+  "why": "Coin-flip 30 for C; Fletchling pre-evo"
+ },
+ "me3-66": {
+  "v": "keep",
+  "why": "Searches 2 Pokemon with Fighting Resistance (fliers) - unusual search"
+ },
+ "sv7-121": {
+  "v": "unsure",
+  "why": "Gust-out attack for C"
+ },
+ "sv8pt5-88": {
+  "v": "unsure",
+  "why": "Fur Coat -20, 80 for CCC"
+ },
+ "sv6pt5-51": {
+  "v": "unsure",
+  "why": "Energy recovery attack for C"
+ },
+ "sv7-116": {
+  "v": "unsure",
+  "why": "Purugly pre-evo"
+ },
+ "sv7-117": {
+  "v": "unsure",
+  "why": "80 for CC with coin protection"
+ },
+ "sv8pt5-89": {
+  "v": "unsure",
+  "why": "60 vs ex for C on 80HP"
+ },
+ "sv8-155": {
+  "v": "keep",
+  "why": "Search 4 Energy for C"
+ },
+ "sv8-154": {
+  "v": "unsure",
+  "why": "Heliolisk pre-evo"
+ },
+ "rsv10pt5-76": {
+  "v": "unsure",
+  "why": "Card recovery, 200 with Special Energy"
+ },
+ "me55-123": {
+  "v": "keep",
+  "why": "Reduce Active to 50HP - damage counter placement"
+ },
+ "me55-122": {
+  "v": "keep",
+  "why": "Hisuian Zoroark pre-evo"
+ },
+ "sv5-127": {
+  "v": "keep",
+  "why": "70 + tutor 2 cards for CC"
+ },
+ "sv9-134": {
+  "v": "keep",
+  "why": "Hop's line middle stage (owner synergy)"
+ },
+ "sv9-133": {
+  "v": "keep",
+  "why": "Hop's line basic, damage reduction"
+ },
+ "me55-120": {
+  "v": "unsure",
+  "why": "Baby-bench counting attacker"
+ },
+ "sv5-139": {
+  "v": "keep",
+  "why": "Future basic with 3-counter retaliation"
+ },
+ "me2-76": {
+  "v": "unsure",
+  "why": "Wigglytuff pre-evo"
+ },
+ "me2-77": {
+  "v": "unsure",
+  "why": "Round count attacker"
+ },
+ "me55-114": {
+  "v": "unsure",
+  "why": "130HP, 100 for CCC"
+ },
+ "sv10-151": {
+  "v": "unsure",
+  "why": "Coin-flip 180 max"
+ },
+ "dlr-83": {
+  "v": "unsure",
+  "why": "Type-diversity damage"
+ },
+ "sv9-122": {
+  "v": "unsure",
+  "why": "Weak 80 for CCC with coin protection"
+ },
+ "sv8-150": {
+  "v": "unsure",
+  "why": "Snipe 30 for CC, coin-flip damage prevention"
+ },
+ "sv9-129": {
+  "v": "unsure",
+  "why": "Sleep setup then 130"
+ },
+ "me2pt5-164": {
+  "v": "unsure",
+  "why": "Coin-flip Larry's ex"
+ },
+ "me2pt5-163": {
+  "v": "unsure",
+  "why": "Larry's Dudunsparce pre-evo, R0"
+ },
+ "me2pt5-175": {
+  "v": "keep",
+  "why": "Bench energy attachment to Active Larry's Pokemon"
+ },
+ "me2pt5-174": {
+  "v": "keep",
+  "why": "Larry's line, 120 for CCC + trap"
+ },
+ "me2pt5-173": {
+  "v": "keep",
+  "why": "100 for CC vs damaged, Larry's synergy"
+ },
+ "me2pt5-170": {
+  "v": "keep",
+  "why": "160 for C if poisoned/burned, Larry's snipe"
+ },
+ "me2pt5-169": {
+  "v": "unsure",
+  "why": "Larry's Staraptor middle stage"
+ },
+ "me2pt5-168": {
+  "v": "keep",
+  "why": "Search 2 Basic Energy; Larry's line"
+ },
+ "sv9-139": {
+  "v": "unsure",
+  "why": "Oinkologne pre-evo"
+ },
+ "sv7-126": {
+  "v": "unsure",
+  "why": "Oinkologne pre-evo"
+ },
+ "sv9-140": {
+  "v": "unsure",
+  "why": "120 for CCC, coin lock"
+ },
+ "sv5-125": {
+  "v": "unsure",
+  "why": "Coin-flip heavy attacker"
+ },
+ "sv5-124": {
+  "v": "keep",
+  "why": "Puts opponent's Basics onto their Bench (bench-count combos)"
+ },
+ "rsv10pt5-75": {
+  "v": "unsure",
+  "why": "Gust-out attack; Stoutland pre-evo"
+ },
+ "rsv10pt5-74": {
+  "v": "unsure",
+  "why": "Stoutland line basic"
+ },
+ "me55-121": {
+  "v": "unsure",
+  "why": "250 for RWL tri-type"
+ },
+ "sv8pt5-82": {
+  "v": "unsure",
+  "why": "140 + coin energy discard"
+ },
+ "mep-25": {
+  "v": "keep",
+  "why": "Reprint of played Mega Kangaskhan ex"
+ },
+ "me55-113": {
+  "v": "unsure",
+  "why": "Pay Day draw"
+ },
+ "me2-106": {
+  "v": "unsure",
+  "why": "Persian pre-evo"
+ },
+ "sv6pt5-49": {
+  "v": "unsure",
+  "why": "100 for CCC Stage 1"
+ },
+ "me1-106": {
+  "v": "unsure",
+  "why": "Coin-flip full heal"
+ },
+ "sv8pt5-81": {
+  "v": "unsure",
+  "why": "Rollout chain"
+ },
+ "zsv10pt5-76": {
+  "v": "keep",
+  "why": "Do the Wave 20+20/bench for a single C"
+ },
+ "sv9-126": {
+  "v": "unsure",
+  "why": "Flat 50 for C; better than other Cinccino on small bench"
+ },
+ "zsv10pt5-75": {
+  "v": "unsure",
+  "why": "Coin Minccino, higher ceiling than played versions"
+ },
+ "me55-124": {
+  "v": "unsure",
+  "why": "120 snipe for CCC"
+ },
+ "sv9-127": {
+  "v": "unsure",
+  "why": "Noibat with draw attack"
+ },
+ "sv9-128": {
+  "v": "keep",
+  "why": "Free 110 + confusion when hand sizes match"
+ },
+ "sv8pt5-91": {
+  "v": "keep",
+  "why": "270HP Stage 1 ex, 220 for CCC"
+ },
+ "sv8-156": {
+  "v": "keep",
+  "why": "Changes Defending weakness to Colorless - unique"
+ },
+ "rsv10pt5-72": {
+  "v": "keep",
+  "why": "Item search attack for C"
+ },
+ "me4-71": {
+  "v": "unsure",
+  "why": "Hand disruption attack"
+ },
+ "rsv10pt5-73": {
+  "v": "unsure",
+  "why": "Setup 240 attack"
+ },
+ "zsv10pt5-71": {
+  "v": "unsure",
+  "why": "Hand-reveal Pidove"
+ },
+ "sv5-133": {
+  "v": "keep",
+  "why": "Emergency Evolution self-evolve ability"
+ },
+ "zsv10pt5-72": {
+  "v": "unsure",
+  "why": "Unfezant middle stage"
+ },
+ "sv5-134": {
+  "v": "unsure",
+  "why": "Unfezant middle stage"
+ },
+ "me3-61": {
+  "v": "unsure",
+  "why": "Tool removal + Rattata-count combo"
+ },
+ "me3-60": {
+  "v": "unsure",
+  "why": "Raticate pre-evo"
+ },
+ "zsv10pt5-78": {
+  "v": "unsure",
+  "why": "140HP Stage 1, 130 for CCCC"
+ },
+ "sv8-153": {
+  "v": "unsure",
+  "why": "Gust attack 40 for CC"
+ },
+ "zsv10pt5-77": {
+  "v": "unsure",
+  "why": "Braviary pre-evo"
+ },
+ "sv8-152": {
+  "v": "unsure",
+  "why": "Braviary pre-evo"
+ },
+ "sv9-119": {
+  "v": "unsure",
+  "why": "Near-vanilla Stage 1, 70 for CC"
+ },
+ "sv9-118": {
+  "v": "unsure",
+  "why": "Furret pre-evo only"
+ },
+ "sv8pt5-87": {
+  "v": "unsure",
+  "why": "Energy move attack"
+ },
+ "me2pt5-166": {
+  "v": "unsure",
+  "why": "Energy-count damage"
+ },
+ "sv5-131": {
+  "v": "keep",
+  "why": "Free Energy redistribution attack"
+ },
+ "me2pt5-165": {
+  "v": "unsure",
+  "why": "Vanilla Skitty but 20 for C is cheaper than other Skitty's attack"
+ },
+ "sv5-130": {
+  "v": "keep",
+  "why": "Call for Family bench search"
+ },
+ "sv9-132": {
+  "v": "unsure",
+  "why": "Draw attack Stage 1"
+ },
+ "sv9-131": {
+  "v": "unsure",
+  "why": "Greedent pre-evo"
+ },
+ "sv8-146": {
+  "v": "keep",
+  "why": "Needed Vigoroth for played Slaking ex"
+ },
+ "me2-80": {
+  "v": "keep",
+  "why": "Energy acceleration from discard"
+ },
+ "me55-119": {
+  "v": "unsure",
+  "why": "Sleep heal-loop gimmick"
+ },
+ "me3-63": {
+  "v": "unsure",
+  "why": "Energy self-accel"
+ },
+ "sv8-144": {
+  "v": "unsure",
+  "why": "150HP, draw attack"
+ },
+ "sv6-136": {
+  "v": "unsure",
+  "why": "Attach+heal 60 for C"
+ },
+ "svp-122": {
+  "v": "unsure",
+  "why": "Plain Snorlax, 120 for CCCC; 160HP R3"
+ },
+ "sv8pt5-76": {
+  "v": "unsure",
+  "why": "Coin-flip ex"
+ },
+ "me1-103": {
+  "v": "unsure",
+  "why": "Coin-flip attack"
+ },
+ "me1-102": {
+  "v": "unsure",
+  "why": "Tool removal attack"
+ },
+ "sv10-160": {
+  "v": "unsure",
+  "why": "Gust-out attack for C"
+ },
+ "sv9-141": {
+  "v": "unsure",
+  "why": "Draw-2 attack for C"
+ },
+ "me1-112": {
+  "v": "unsure",
+  "why": "Coin-flip attacker"
+ },
+ "sv6pt5-53": {
+  "v": "unsure",
+  "why": "Self energy accel, 130 for CCC"
+ },
+ "me1-111": {
+  "v": "unsure",
+  "why": "Weak Stufful, but no self-damage unlike sv6pt5-52"
+ },
+ "sv6pt5-52": {
+  "v": "unsure",
+  "why": "Bewear pre-evo"
+ },
+ "dlr-82": {
+  "v": "keep",
+  "why": "Basic Pokemon have no retreat cost"
+ },
+ "dlr-81": {
+  "v": "keep",
+  "why": "Free self-switch; Altaria pre-evo"
+ },
+ "sv10-157": {
+  "v": "unsure",
+  "why": "Draw-3 attack for C"
+ },
+ "sv10-156": {
+  "v": "unsure",
+  "why": "Swellow pre-evo"
+ },
+ "me55-125": {
+  "v": "keep",
+  "why": "Mill attack scaling with Maushold count"
+ },
+ "sv8-158": {
+  "v": "unsure",
+  "why": "Bench-fill Maushold"
+ },
+ "sv8-157": {
+  "v": "unsure",
+  "why": "Maushold pre-evo"
+ },
+ "dlr-77": {
+  "v": "unsure",
+  "why": "130HP rage attacker; Tauros-name count"
+ },
+ "me4-69": {
+  "v": "keep",
+  "why": "Tauros-name synergy (Paldean Tauros) snipe"
+ },
+ "sv10-152": {
+  "v": "unsure",
+  "why": "100 vs evolved for CC; Tauros-name count"
+ },
+ "sv7-112": {
+  "v": "unsure",
+  "why": "Weak, but counts for Target Together and has energy discard"
+ },
+ "me2pt5-161": {
+  "v": "keep",
+  "why": "Team Rocket's line, hand disruption"
+ },
+ "sv10-150": {
+  "v": "keep",
+  "why": "Copy attacks from opponent's deck; TR synergy"
+ },
+ "sv10-148": {
+  "v": "keep",
+  "why": "90 for C; Team Rocket's synergy"
+ },
+ "sv10-147": {
+  "v": "keep",
+  "why": "Team Rocket's basic, poison for C"
+ },
+ "me2pt5-178": {
+  "v": "keep",
+  "why": "Search 3 Basic Energy and attach to Tera Pokemon"
+ },
+ "sv8pt5-92": {
+  "v": "keep",
+  "why": "Reprint of played Terapagos ex"
+ },
+ "dlr-85": {
+  "v": "keep",
+  "why": "Draw-to-6 attack; Forces of Nature synergy"
+ },
+ "rsv10pt5-78": {
+  "v": "keep",
+  "why": "Energy attach + move between Pokemon"
+ },
+ "sv7-120": {
+  "v": "unsure",
+  "why": "100 + damage reduction for CCC"
+ },
+ "zsv10pt5-73": {
+  "v": "keep",
+  "why": "Draw-4 attack for C"
+ },
+ "sv5-135": {
+  "v": "keep",
+  "why": "Return 2 opponent Energy to hand; 180 attack"
+ },
+ "sv9-123": {
+  "v": "unsure",
+  "why": "Discard-to-draw attack"
+ },
+ "me5-70": {
+  "v": "keep",
+  "why": "Supporter search ability on empty hand"
+ },
+ "me5-69": {
+  "v": "keep",
+  "why": "Silvally pre-evo"
+ },
+ "sv7-125": {
+  "v": "keep",
+  "why": "-30 damage, stadium removal"
+ },
+ "sv7-124": {
+  "v": "unsure",
+  "why": "Dubwool pre-evo"
+ },
+ "sv8-149": {
+  "v": "unsure",
+  "why": "Coin-flip attacker"
+ },
+ "me2pt5-167": {
+  "v": "keep",
+  "why": "200HP ex, draw attack, 180 for CCC"
+ },
+ "me2-82": {
+  "v": "keep",
+  "why": "Free pivot for Mega Evolution decks"
+ },
+ "me2-81": {
+  "v": "unsure",
+  "why": "Linoone pre-evo"
+ },
+ "me2-63": {
+  "v": "unsure",
+  "why": "Draw 2 attack"
+ },
+ "sv6pt5-30": {
+  "v": "unsure",
+  "why": "70 for D with 3 Darkness Energy"
+ },
+ "me55-89": {
+  "v": "unsure",
+  "why": "Free draw-1 attack"
+ },
+ "sv10-139": {
+  "v": "keep",
+  "why": "150 for C when undamaged, 270HP; Arven's synergy"
+ },
+ "sv10-138": {
+  "v": "keep",
+  "why": "Arven's Mabosstiff ex pre-evo"
+ },
+ "svp-113": {
+  "v": "unsure",
+  "why": "Near-vanilla Stage 2, 100 for DC"
+ },
+ "sv9-101": {
+  "v": "unsure",
+  "why": "120 snipe with energy discard"
+ },
+ "sv7-97": {
+  "v": "unsure",
+  "why": "70 for DC is cheaper than other Bombirdier's main hit"
+ },
+ "dlr-61": {
+  "v": "unsure",
+  "why": "Coin Carvanha, higher ceiling than played version"
+ },
+ "dlr-62": {
+  "v": "unsure",
+  "why": "Weak regular Sharpedo"
+ },
+ "me3-54": {
+  "v": "keep",
+  "why": "Strafe pivot + 160 vs ex"
+ },
+ "me1-85": {
+  "v": "unsure",
+  "why": "130 for D when damaged"
+ },
+ "dlr-63": {
+  "v": "keep",
+  "why": "Search+attach 2 Darkness energy"
+ },
+ "svp-110": {
+  "v": "unsure",
+  "why": "Vanilla 2-prize basic, 110 for DDC"
+ },
+ "me55-97": {
+  "v": "unsure",
+  "why": "Plain Deino; damage instead of mill"
+ },
+ "rsv10pt5-65": {
+  "v": "unsure",
+  "why": "Paralysis Deino"
+ },
+ "me55-98": {
+  "v": "unsure",
+  "why": "Plain Zweilous, cheaper 50 attack than played version"
+ },
+ "rsv10pt5-66": {
+  "v": "unsure",
+  "why": "Higher HP Zweilous"
+ },
+ "me55-91": {
+  "v": "unsure",
+  "why": "Retaliate 130 for D"
+ },
+ "me55-92": {
+  "v": "keep",
+  "why": "240 for DC vs damaged, 270HP"
+ },
+ "sv5-101": {
+  "v": "keep",
+  "why": "Triple special condition for D (Abyss Eye synergy)"
+ },
+ "sv5-100": {
+  "v": "unsure",
+  "why": "Arbok pre-evo"
+ },
+ "me2-69": {
+  "v": "unsure",
+  "why": "Stadium removal + 130"
+ },
+ "me2pt5-131": {
+  "v": "unsure",
+  "why": "Needed for Galarian Obstagoon"
+ },
+ "me2pt5-130": {
+  "v": "unsure",
+  "why": "Needed for Galarian Obstagoon"
+ },
+ "me3-48": {
+  "v": "unsure",
+  "why": "Gengar line basic"
+ },
+ "sv5-102": {
+  "v": "unsure",
+  "why": "Energy discard Gastly"
+ },
+ "mep-27": {
+  "v": "keep",
+  "why": "Reprint of played Haunter"
+ },
+ "me3-49": {
+  "v": "keep",
+  "why": "Place 3 damage counters for D"
+ },
+ "sv5-103": {
+  "v": "unsure",
+  "why": "Poison Haunter; worse HP but poison is situational upside"
+ },
+ "mep-76": {
+  "v": "keep",
+  "why": "Tutor any card to top each turn"
+ },
+ "me4-51": {
+  "v": "keep",
+  "why": "Tutor any card to top each turn"
+ },
+ "sv6pt5-29": {
+  "v": "keep",
+  "why": "Draw to 8 with Janine's Secret Art"
+ },
+ "sv7-91": {
+  "v": "unsure",
+  "why": "Swalot pre-evo"
+ },
+ "sv7-92": {
+  "v": "keep",
+  "why": "170 for D with energy advantage"
+ },
+ "me3-50": {
+  "v": "keep",
+  "why": "Returns to hand on KO; bench-count damage"
+ },
+ "me55-90": {
+  "v": "keep",
+  "why": "13 damage counters anywhere for DD"
+ },
+ "sv5-104": {
+  "v": "keep",
+  "why": "Gnawing Curse punishes attachments"
+ },
+ "mep-73": {
+  "v": "keep",
+  "why": "Reprint of played Mega Gengar ex"
+ },
+ "me2-56": {
+  "v": "keep",
+  "why": "Reprint of played Mega Gengar ex"
+ },
+ "me2pt5-141": {
+  "v": "unsure",
+  "why": "Draw 2 + 130"
+ },
+ "sv8pt5-63": {
+  "v": "keep",
+  "why": "Search+attach 2 Basic Energy"
+ },
+ "sv8pt5-62": {
+  "v": "unsure",
+  "why": "Houndoom pre-evo"
+ },
+ "sv7-94": {
+  "v": "unsure",
+  "why": "Grimmsnarl pre-evo"
+ },
+ "sv7-95": {
+  "v": "unsure",
+  "why": "Grimmsnarl middle stage"
+ },
+ "dlr-68": {
+  "v": "unsure",
+  "why": "Random hand discard"
+ },
+ "me5-51": {
+  "v": "keep",
+  "why": "Item search attack for D"
+ },
+ "sv6pt5-33": {
+  "v": "unsure",
+  "why": "Top-deck peek"
+ },
+ "me5-52": {
+  "v": "unsure",
+  "why": "Confuse combo"
+ },
+ "sv6pt5-34": {
+  "v": "keep",
+  "why": "Xerosic's Machinations gust+120 combo"
+ },
+ "dlr-69": {
+  "v": "keep",
+  "why": "Mega Malamar ex, bench-scaling damage"
+ },
+ "sv9-92": {
+  "v": "unsure",
+  "why": "170 combo over two turns"
+ },
+ "me2-66": {
+  "v": "keep",
+  "why": "220 for D after KO"
+ },
+ "zsv10pt5-59": {
+  "v": "keep",
+  "why": "Hand discard + 240 combo"
+ },
+ "me4-55": {
+  "v": "keep",
+  "why": "320HP, 280 with tool for DDC"
+ },
+ "sv10-131": {
+  "v": "keep",
+  "why": "Marnie's synergy, 140 vs ex for DD"
+ },
+ "sv10-130": {
+  "v": "keep",
+  "why": "Marnie's synergy, 60 vs ex for D"
+ },
+ "sv10-133": {
+  "v": "keep",
+  "why": "Marnie's synergy, 160 for DDC"
+ },
+ "sv10-132": {
+  "v": "keep",
+  "why": "Marnie's synergy, energy discard"
+ },
+ "me5-58": {
+  "v": "unsure",
+  "why": "210 attack with drawback"
+ },
+ "me5-57": {
+  "v": "unsure",
+  "why": "Mabosstiff pre-evo"
+ },
+ "mep-90": {
+  "v": "keep",
+  "why": "Reprint of played Mega Darkrai ex"
+ },
+ "sv7-96": {
+  "v": "keep",
+  "why": "Gust+160 for CC"
+ },
+ "dlr-70": {
+  "v": "keep",
+  "why": "Bench 2 Basics for C"
+ },
+ "me5-55": {
+  "v": "keep",
+  "why": "Hand-reset draw 6 for D"
+ },
+ "me2-58": {
+  "v": "keep",
+  "why": "120 snipe for DDC"
+ },
+ "me55-93": {
+  "v": "unsure",
+  "why": "Retreat lock Murkrow"
+ },
+ "me2-57": {
+  "v": "unsure",
+  "why": "Lower HP Murkrow with higher damage ceiling"
+ },
+ "me5-53": {
+  "v": "unsure",
+  "why": "Thievul pre-evo"
+ },
+ "me1-89": {
+  "v": "unsure",
+  "why": "Thievul pre-evo"
+ },
+ "me5-54": {
+  "v": "keep",
+  "why": "Copy opponent attack with empty hand"
+ },
+ "me1-90": {
+  "v": "keep",
+  "why": "Draw-to-6 attack"
+ },
+ "me55-87": {
+  "v": "unsure",
+  "why": "Nidoran with damage reduction"
+ },
+ "me55-88": {
+  "v": "keep",
+  "why": "Heal 30 ability every turn"
+ },
+ "dlr-57": {
+  "v": "keep",
+  "why": "Coin-flip gust ability each turn"
+ },
+ "dlr-55": {
+  "v": "keep",
+  "why": "Search any Pokemon for C"
+ },
+ "dlr-56": {
+  "v": "unsure",
+  "why": "Plain Nidorina but 60 for DC outdamages the ability version"
+ },
+ "mep-101": {
+  "v": "keep",
+  "why": "Heal 30 ability every turn"
+ },
+ "sv9-100": {
+  "v": "unsure",
+  "why": "Near-vanilla Stage 1, 60 for D"
+ },
+ "sv9-94": {
+  "v": "keep",
+  "why": "280HP, poison+trap, 220 hitter"
+ },
+ "me2-102": {
+  "v": "unsure",
+  "why": "Clodsire pre-evo"
+ },
+ "me2pt5-140": {
+  "v": "unsure",
+  "why": "Combo damage with damaged Pancham"
+ },
+ "sv9-99": {
+  "v": "unsure",
+  "why": "Attack lock + 160"
+ },
+ "sv7-93": {
+  "v": "keep",
+  "why": "Gust attack for D"
+ },
+ "svp-112": {
+  "v": "unsure",
+  "why": "Kingambit middle stage"
+ },
+ "svp-111": {
+  "v": "unsure",
+  "why": "Kingambit line basic"
+ },
+ "me2pt5-143": {
+  "v": "keep",
+  "why": "Tutor any card when KO'd"
+ },
+ "svp-129": {
+  "v": "keep",
+  "why": "Huge poison amplification"
+ },
+ "me2pt5-129": {
+  "v": "unsure",
+  "why": "Gust-out + 130"
+ },
+ "sv6-114": {
+  "v": "keep",
+  "why": "120 for D with another Mightyena (same-name count)"
+ },
+ "me2pt5-128": {
+  "v": "unsure",
+  "why": "Mightyena pre-evo"
+ },
+ "sv6-113": {
+  "v": "unsure",
+  "why": "Mightyena pre-evo"
+ },
+ "sv8pt5-64": {
+  "v": "keep",
+  "why": "340HP, energy-scaling attacker"
+ },
+ "dlr-65": {
+  "v": "unsure",
+  "why": "Counter-scaling damage"
+ },
+ "rsv10pt5-56": {
+  "v": "unsure",
+  "why": "Hand discard 50"
+ },
+ "dlr-64": {
+  "v": "unsure",
+  "why": "Plain Purrloin, deals damage unlike played search version"
+ },
+ "me4-52": {
+  "v": "unsure",
+  "why": "Poison Point"
+ },
+ "dlr-60": {
+  "v": "keep",
+  "why": "Place 5 counters anywhere; bench opponent Basics"
+ },
+ "me2-59": {
+  "v": "unsure",
+  "why": "90 for D with Stage 2 Darkness benched"
+ },
+ "sv5-107": {
+  "v": "keep",
+  "why": "Move damage counters to Active"
+ },
+ "me2-65": {
+  "v": "unsure",
+  "why": "Krookodile middle stage"
+ },
+ "zsv10pt5-58": {
+  "v": "keep",
+  "why": "Hand discard 2 attack"
+ },
+ "me2-64": {
+  "v": "unsure",
+  "why": "Plain Sandile, slightly more damage than disruptive version"
+ },
+ "zsv10pt5-57": {
+  "v": "keep",
+  "why": "Hand discard for D"
+ },
+ "me2pt5-135": {
+  "v": "keep",
+  "why": "330HP, 5-counter retaliation, disruption"
+ },
+ "rsv10pt5-58": {
+  "v": "unsure",
+  "why": "Darkness-count coin attacker"
+ },
+ "me55-94": {
+  "v": "keep",
+  "why": "Shuffle opponent hand to 4"
+ },
+ "me2pt5-134": {
+  "v": "unsure",
+  "why": "Random hand discard"
+ },
+ "rsv10pt5-57": {
+  "v": "unsure",
+  "why": "Weak Scraggy but lower retreat (1)"
+ },
+ "me1-92": {
+  "v": "unsure",
+  "why": "Coin-flip special condition"
+ },
+ "sv8-121": {
+  "v": "keep",
+  "why": "Energy attach to opponent + scaling damage combo"
+ },
+ "me4-58": {
+  "v": "keep",
+  "why": "Needed for Mega Dragalge ex"
+ },
+ "mep-20": {
+  "v": "unsure",
+  "why": "Weavile pre-evo"
+ },
+ "sv8pt5-61": {
+  "v": "unsure",
+  "why": "Free-retreat Sneasel"
+ },
+ "mep-21": {
+  "v": "keep",
+  "why": "190 for DD at low HP"
+ },
+ "dlr-59": {
+  "v": "keep",
+  "why": "4-counter poison; Basic-attack immunity"
+ },
+ "dlr-58": {
+  "v": "keep",
+  "why": "Unique Bug Out deck-reveal attack"
+ },
+ "me1-87": {
+  "v": "keep",
+  "why": "Damage counter retaliation + mill"
+ },
+ "me4-54": {
+  "v": "unsure",
+  "why": "Self-switch attack"
+ },
+ "me4-53": {
+  "v": "unsure",
+  "why": "Skuntank pre-evo"
+ },
+ "sv10-123": {
+  "v": "keep",
+  "why": "Delayed discard of Defending Pokemon; TR"
+ },
+ "sv10-124": {
+  "v": "keep",
+  "why": "TR, special-condition scaling damage"
+ },
+ "sv10-125": {
+  "v": "keep",
+  "why": "TR, benches Koffings when hit"
+ },
+ "sv10-126": {
+  "v": "keep",
+  "why": "TR, Koffing/Weezing count damage"
+ },
+ "sv10-114": {
+  "v": "keep",
+  "why": "TR Nidoran line"
+ },
+ "sv10-115": {
+  "v": "keep",
+  "why": "Evolve 2 Darkness Pokemon from deck"
+ },
+ "sv10-117": {
+  "v": "keep",
+  "why": "TR Nidoran line"
+ },
+ "sv10-118": {
+  "v": "keep",
+  "why": "TR Nidoking ex middle stage"
+ },
+ "sv10-116": {
+  "v": "keep",
+  "why": "180 with Nidoking benched; TR"
+ },
+ "sv10-119": {
+  "v": "keep",
+  "why": "8-counter poison, 240 hitter"
+ },
+ "mep-78": {
+  "v": "keep",
+  "why": "Reprint of played Toxel"
+ },
+ "mep-17": {
+  "v": "keep",
+  "why": "Reprint of played Toxtricity"
+ },
+ "me4-57": {
+  "v": "unsure",
+  "why": "Tool-holder damage reduction"
+ },
+ "rsv10pt5-60": {
+  "v": "unsure",
+  "why": "Poison attacker"
+ },
+ "rsv10pt5-59": {
+  "v": "unsure",
+  "why": "Plain Trubbish, 20 for DC vs played coin version"
+ },
+ "zsv10pt5-54": {
+  "v": "unsure",
+  "why": "Free poison"
+ },
+ "sv6-115": {
+  "v": "unsure",
+  "why": "Poison Venipede"
+ },
+ "zsv10pt5-55": {
+  "v": "unsure",
+  "why": "Scolipede middle stage"
+ },
+ "sv6-116": {
+  "v": "unsure",
+  "why": "Poison+trap"
+ },
+ "me5-50": {
+  "v": "unsure",
+  "why": "Snipe Special Energy holders"
+ },
+ "me2pt5-139": {
+  "v": "keep",
+  "why": "Snipe 50 for CC, 160 + discard"
+ },
+ "me5-49": {
+  "v": "unsure",
+  "why": "Mandibuzz pre-evo"
+ },
+ "me2pt5-138": {
+  "v": "unsure",
+  "why": "Mandibuzz pre-evo"
+ },
+ "zsv10pt5-56": {
+  "v": "keep",
+  "why": "Poison Point + 180 vs poisoned"
+ },
+ "sv6-117": {
+  "v": "keep",
+  "why": "Reduce Active to 10HP for DC"
+ },
+ "me3-53": {
+  "v": "keep",
+  "why": "KO all 50HP-or-less; 210 attack"
+ },
+ "dlr-71": {
+  "v": "unsure",
+  "why": "Coin-flip big hit"
+ },
+ "mep-88": {
+  "v": "keep",
+  "why": "Shadowy Darkness Energy synergy"
+ },
+ "me5-56": {
+  "v": "keep",
+  "why": "Shadowy Darkness Energy synergy"
+ },
+ "me55-96": {
+  "v": "keep",
+  "why": "Bench retreat reduction ability"
+ },
+ "sv6pt5-32": {
+  "v": "keep",
+  "why": "60 per opponent ex/V for CC"
+ },
+ "dlr-67": {
+  "v": "keep",
+  "why": "270HP, 210 for DCC"
+ },
+ "dlr-66": {
+  "v": "unsure",
+  "why": "Zoroark pre-evo"
+ },
+ "me55-95": {
+  "v": "unsure",
+  "why": "Zoroark pre-evo"
+ },
+ "me4-50": {
+  "v": "keep",
+  "why": "Crobat middle stage, Basic-damage immunity"
+ },
+ "sv6pt5-28": {
+  "v": "unsure",
+  "why": "Crobat middle stage"
+ },
+ "me4-49": {
+  "v": "unsure",
+  "why": "Free-retreat Zubat"
+ },
+ "sv6pt5-27": {
+  "v": "keep",
+  "why": "Supporter search attack"
+ },
+ "me55-99": {
+  "v": "unsure",
+  "why": "Energy discard + 140"
+ },
+ "rsv10pt5-67": {
+  "v": "keep",
+  "why": "Extra prize vs Basics, 200 hitter"
+ },
+ "sv8-140": {
+  "v": "unsure",
+  "why": "Attack lock"
+ },
+ "sv8-138": {
+  "v": "unsure",
+  "why": "Heal attack Applin"
+ },
+ "sv6-127": {
+  "v": "keep",
+  "why": "Gust+70 for GR"
+ },
+ "sv8-139": {
+  "v": "unsure",
+  "why": "Counter-scaling attack"
+ },
+ "zsv10pt5-68": {
+  "v": "keep",
+  "why": "Search 2 Basic Energy for C"
+ },
+ "sv6pt5-44": {
+  "v": "unsure",
+  "why": "Haxorus line basic"
+ },
+ "zsv10pt5-69": {
+  "v": "unsure",
+  "why": "Haxorus middle stage"
+ },
+ "sv6pt5-45": {
+  "v": "unsure",
+  "why": "Unnerve Fraxure"
+ },
+ "sv9-112": {
+  "v": "unsure",
+  "why": "Salamence ex pre-evo"
+ },
+ "sv9-113": {
+  "v": "unsure",
+  "why": "Salamence ex middle stage"
+ },
+ "dlr-76": {
+  "v": "unsure",
+  "why": "110 + 30 snipe"
+ },
+ "sv8-135": {
+  "v": "keep",
+  "why": "Stack top 2 cards of deck"
+ },
+ "mep-91": {
+  "v": "keep",
+  "why": "Reprint of played Mega Dragonite ex"
+ },
+ "sv8pt5-73": {
+  "v": "keep",
+  "why": "Reprint of played Dragapult ex"
+ },
+ "me2pt5-150": {
+  "v": "unsure",
+  "why": "Dragonite line basic"
+ },
+ "dlr-72": {
+  "v": "unsure",
+  "why": "Gust attack"
+ },
+ "rsv10pt5-71": {
+  "v": "unsure",
+  "why": "Shred 40 for C"
+ },
+ "sv9-115": {
+  "v": "unsure",
+  "why": "Fire energy recovery for Dragons"
+ },
+ "me4-66": {
+  "v": "unsure",
+  "why": "Goodra line basic"
+ },
+ "me4-67": {
+  "v": "unsure",
+  "why": "Goodra middle stage"
+ },
+ "me55-112": {
+  "v": "unsure",
+  "why": "250 for LFC"
+ },
+ "dlr-74": {
+  "v": "unsure",
+  "why": "Kommo-o middle stage"
+ },
+ "me55-111": {
+  "v": "unsure",
+  "why": "Kommo-o middle stage"
+ },
+ "dlr-73": {
+  "v": "unsure",
+  "why": "Kommo-o line basic"
+ },
+ "me55-110": {
+  "v": "unsure",
+  "why": "Kommo-o line basic"
+ },
+ "dlr-75": {
+  "v": "keep",
+  "why": "Energy acceleration ability for Dragons"
+ },
+ "me1-101": {
+  "v": "keep",
+  "why": "Energy movement ability with Mega Latias ex"
+ },
+ "mep-11": {
+  "v": "keep",
+  "why": "Reprint of played Mega Latias ex"
+ },
+ "mep-31": {
+  "v": "keep",
+  "why": "Reprint of played N's Zekrom"
+ },
+ "me2pt5-156": {
+  "v": "keep",
+  "why": "Tool search attack for C"
+ },
+ "me2pt5-157": {
+  "v": "unsure",
+  "why": "140 with tool"
+ },
+ "sv8-136": {
+  "v": "unsure",
+  "why": "Energy-scaling attacker"
+ },
+ "me2pt5-153": {
+  "v": "unsure",
+  "why": "110 when switched in"
+ },
+ "me55-109": {
+  "v": "keep",
+  "why": "Revive 3 Dragons to bench"
+ },
+ "me4-65": {
+  "v": "keep",
+  "why": "Tool/Special Energy wipe; 16-counter poison"
+ },
+ "mep-77": {
+  "v": "keep",
+  "why": "Retreat disruption ability"
+ },
+ "me4-68": {
+  "v": "keep",
+  "why": "Retreat disruption ability"
+ },
+ "sv8-134": {
+  "v": "keep",
+  "why": "Search+attach 2 Basic Energy"
+ },
+ "sv8-142": {
+  "v": "keep",
+  "why": "Bench Pokemon from top 10; Tera"
+ },
+ "mep-70": {
+  "v": "unsure",
+  "why": "Fossil line Stage 1"
+ },
+ "me3-44": {
+  "v": "unsure",
+  "why": "Fossil line Stage 1"
+ },
+ "me5-44": {
+  "v": "unsure",
+  "why": "Gust-out 70"
+ },
+ "rsv10pt5-50": {
+  "v": "unsure",
+  "why": "Archeops pre-evo"
+ },
+ "rsv10pt5-51": {
+  "v": "keep",
+  "why": "Devolve opponent's Pokemon ability"
+ },
+ "sv10-109": {
+  "v": "keep",
+  "why": "Arven's synergy basic"
+ },
+ "sv10-110": {
+  "v": "keep",
+  "why": "Gust attack for C, 140HP; Arven's"
+ },
+ "me4-46": {
+  "v": "unsure",
+  "why": "Claydol pre-evo"
+ },
+ "me4-47": {
+  "v": "keep",
+  "why": "Devolution attack"
+ },
+ "mep-65": {
+  "v": "keep",
+  "why": "Reprint of played Barbaracle"
+ },
+ "mep-87": {
+  "v": "keep",
+  "why": "Reprint of played Binacle"
+ },
+ "rsv10pt5-48": {
+  "v": "unsure",
+  "why": "Bench-damage scaling"
+ }
+}

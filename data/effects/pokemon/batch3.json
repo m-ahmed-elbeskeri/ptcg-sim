@@ -1,0 +1,1079 @@
+{
+ "_doc": "batch3",
+ "me2pt5-99": {
+  "ability": {
+   "trigger": "Activated",
+   "effects": [
+    {
+     "op": "Require",
+     "cond": {
+      "c": "SelfHasEnergy",
+      "etype": "Darkness"
+     }
+    },
+    {
+     "op": "MoveCounters",
+     "n": 3
+    }
+   ]
+  },
+  "attacks": {
+   "Mind Bend": {
+    "effects": [
+     {
+      "op": "Status",
+      "status": "Confused"
+     }
+    ]
+   }
+  }
+ },
+ "sv8pt5-80": {
+  "ability": {
+   "trigger": "Activated",
+   "effects": [
+    {
+     "op": "SkipUnless",
+     "cond": {
+      "c": "MyDeckGe",
+      "n": 1
+     },
+     "n": 2
+    },
+    {
+     "op": "Draw",
+     "n": 3
+    },
+    {
+     "op": "ShuffleSelfIntoDeck"
+    }
+   ]
+  }
+ },
+ "sv10-10": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "PassiveBenchShield",
+     "damage": true,
+     "filter": {
+      "rule_box": false
+     }
+    }
+   ]
+  }
+ },
+ "sv8pt5-36": {
+  "ability": {
+   "trigger": "Activated",
+   "effects": [
+    {
+     "op": "PlaceCounters",
+     "n": 5,
+     "where": "Any"
+    },
+    {
+     "op": "KnockOutSelf"
+    }
+   ]
+  }
+ },
+ "me2pt5-39": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "PassiveAbilityLock",
+     "side": "Both",
+     "where": "All",
+     "filter": {
+      "ability_kos_self": true
+     }
+    }
+   ]
+  }
+ },
+ "sv8pt5-163": {
+  "ability": {
+   "trigger": "Activated",
+   "effects": [
+    {
+     "op": "Require",
+     "cond": {
+      "c": "BenchHas",
+      "n": 1,
+      "filter": {
+       "type": "Darkness",
+       "not_name": "Pecharunt ex"
+      }
+     }
+    },
+    {
+     "op": "SwitchOwn",
+     "filter": {
+      "type": "Darkness",
+      "not_name": "Pecharunt ex"
+     }
+    },
+    {
+     "op": "OwnActiveStatus",
+     "status": "Poisoned"
+    }
+   ],
+   "limit": "name"
+  },
+  "attacks": {
+   "Irritated Outburst": {
+    "damage": 0,
+    "effects": [
+     {
+      "op": "PerOppPrizesTaken",
+      "per": 60
+     }
+    ]
+   }
+  }
+ },
+ "me2pt5-155": {
+  "attacks": {
+   "Shred": {
+    "effects": [
+     {
+      "op": "IgnoreEffects"
+     }
+    ]
+   },
+   "Rampaging Thunder": {
+    "effects": [
+     {
+      "op": "CantAttackNext"
+     }
+    ]
+   }
+  }
+ },
+ "me1-9": {
+  "attacks": {
+   "Push Down": {
+    "effects": [
+     {
+      "op": "OppSwitchOut"
+     }
+    ]
+   }
+  }
+ },
+ "me1-12": {
+  "attacks": {
+   "Traverse Time": {
+    "effects": [
+     {
+      "op": "Search",
+      "n": 3,
+      "filter": {
+       "kind": "Pokemon",
+       "type": "Grass"
+      },
+      "alt": {
+       "kind": "Stadium"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "sv8pt5-20": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "Require",
+     "cond": {
+      "c": "StadiumIs",
+      "filter": {
+       "name": "Festival Grounds"
+      }
+     }
+    },
+    {
+     "op": "AttackTwice"
+    }
+   ]
+  },
+  "attacks": {
+   "Whirlpool": {
+    "effects": [
+     {
+      "op": "OppEnergyDiscard",
+      "coin": true
+     }
+    ]
+   }
+  }
+ },
+ "sv7-57": {
+  "attacks": {
+   "Dangle Tail": {
+    "effects": [
+     {
+      "op": "RecoverPokemon",
+      "n": 1
+     }
+    ]
+   }
+  }
+ },
+ "me2pt5-287": {
+  "ability": {
+   "trigger": "OnEvolve",
+   "effects": [
+    {
+     "op": "Attach",
+     "from": "Deck",
+     "n": 5,
+     "filter": {
+      "kind": "BasicEnergy",
+      "type": "Darkness"
+     },
+     "to": {
+      "filter": {
+       "owner": "Marnie"
+      }
+     }
+    }
+   ]
+  },
+  "attacks": {
+   "Shadow Bullet": {
+    "effects": [
+     {
+      "op": "Snipe",
+      "amount": 30
+     }
+    ]
+   }
+  }
+ },
+ "sv10-51": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "PassivePreventEffectsAll",
+     "filter": {
+      "stage": 0,
+      "owner": "Team Rocket"
+     }
+    }
+   ]
+  },
+  "attacks": {
+   "Dark Frost": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "SelfHasCard",
+       "filter": {
+        "name": "Team Rocket's Energy"
+       }
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 60
+     }
+    ]
+   }
+  }
+ },
+ "me2pt5-171": {
+  "ability": {
+   "trigger": "Activated",
+   "effects": [
+    {
+     "op": "Require",
+     "cond": {
+      "c": "MyFirstTurn"
+     }
+    },
+    {
+     "op": "Search",
+     "n": 3,
+     "filter": {
+      "kind": "Pokemon",
+      "type": "Colorless",
+      "max_hp": 100
+     },
+     "from": "Deck",
+     "dest": "Hand"
+    }
+   ],
+   "limit": "name"
+  },
+  "attacks": {
+   "Assault Landing": {
+    "damage": 0,
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "StadiumInPlay"
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 70
+     }
+    ]
+   }
+  }
+ },
+ "me1-86": {
+  "attacks": {
+   "Terminal Period": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "OppActiveCountersEq",
+       "n": 6
+      },
+      "n": 1
+     },
+     {
+      "op": "KnockOut"
+     }
+    ]
+   },
+   "Claw of Darkness": {
+    "effects": [
+     {
+      "op": "Search",
+      "from": "OppHand",
+      "n": 1,
+      "min": 1,
+      "dest": "Discard"
+     }
+    ]
+   }
+  }
+ },
+ "sv6-126": {
+  "attacks": {
+   "Find a Friend": {
+    "effects": [
+     {
+      "op": "Search",
+      "n": 1,
+      "filter": {
+       "kind": "Pokemon"
+      },
+      "from": "Deck",
+      "dest": "Hand"
+     }
+    ]
+   }
+  }
+ },
+ "me2pt5-105": {
+  "ability": {
+   "trigger": "Activated",
+   "effects": [
+    {
+     "op": "Require",
+     "cond": {
+      "c": "InPlayHas",
+      "n": 1,
+      "filter": {
+       "name": "Solrock"
+      }
+     }
+    },
+    {
+     "op": "Require",
+     "cond": {
+      "c": "HandHas",
+      "n": 1,
+      "filter": {
+       "kind": "BasicEnergy",
+       "type": "Fighting"
+      }
+     }
+    },
+    {
+     "op": "DiscardFromHand",
+     "n": 1,
+     "filter": {
+      "kind": "BasicEnergy",
+      "type": "Fighting"
+     }
+    },
+    {
+     "op": "Draw",
+     "n": 3
+    }
+   ],
+   "limit": "name"
+  }
+ },
+ "me2pt5-126": {
+  "attacks": {
+   "Deceit": {
+    "effects": [
+     {
+      "op": "Search",
+      "n": 1,
+      "filter": {
+       "kind": "Supporter"
+      },
+      "from": "Deck",
+      "dest": "Hand"
+     }
+    ]
+   },
+   "Torment": {
+    "effects": [
+     {
+      "op": "LockDefenderAttack"
+     }
+    ]
+   }
+  }
+ },
+ "me5-34": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "PassivePreventEffects",
+     "from": [
+      "Attacks",
+      "Abilities"
+     ]
+    }
+   ]
+  },
+  "attacks": {
+   "Puppet Pull": {
+    "effects": [
+     {
+      "op": "Search",
+      "n": 1,
+      "from": "Deck",
+      "dest": "Hand"
+     }
+    ]
+   }
+  }
+ },
+ "me5-6": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "PassivePreventEffects",
+     "from": [
+      "Attacks",
+      "Abilities"
+     ]
+    }
+   ]
+  },
+  "attacks": {
+   "Matcha Spin": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "DiscardHas",
+       "n": 6,
+       "filter": {
+        "ability": "Hide 'n' Sneak"
+       }
+      },
+      "n": 1
+     },
+     {
+      "op": "CountersEach",
+      "n": 4
+     }
+    ]
+   }
+  }
+ },
+ "me2pt5-112": {
+  "attacks": {
+   "Accelerating Stab": {
+    "effects": [
+     {
+      "op": "CantAttackNext"
+     }
+    ]
+   }
+  }
+ },
+ "me3-21": {
+  "attacks": {
+   "Jetting Blow": {
+    "effects": [
+     {
+      "op": "Snipe",
+      "amount": 50
+     }
+    ]
+   },
+   "Nebula Beam": {
+    "effects": [
+     {
+      "op": "IgnoreWR"
+     },
+     {
+      "op": "IgnoreEffects"
+     }
+    ]
+   }
+  }
+ },
+ "sv5-68": {
+  "attacks": {
+   "Mirror Attack": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "OppActiveType",
+       "etype": "Psychic"
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 30
+     }
+    ]
+   }
+  }
+ },
+ "sv10-8": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "PassiveBoost",
+     "amount": 30,
+     "filter": {
+      "owner": "Cynthia"
+     }
+    }
+   ]
+  }
+ },
+ "me2-68": {
+  "ability": {
+   "trigger": "Activated",
+   "effects": [
+    {
+     "op": "Attach",
+     "from": "Deck",
+     "n": 1,
+     "filter": {
+      "kind": "BasicEnergy",
+      "type": "Darkness"
+     },
+     "to": {
+      "where": "Bench",
+      "filter": {
+       "type": "Darkness"
+      }
+     }
+    },
+    {
+     "op": "SkipUnless",
+     "cond": {
+      "c": "XGe",
+      "n": 1
+     },
+     "n": 1
+    },
+    {
+     "op": "PlaceOwnCounters",
+     "n": 2,
+     "target": "Sel"
+    }
+   ]
+  }
+ },
+ "sv8-57": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "PassiveSurvive",
+     "full_hp_only": true
+    }
+   ]
+  },
+  "attacks": {
+   "Topaz Bolt": {
+    "effects": [
+     {
+      "op": "DiscardSelfEnergy",
+      "n": 3
+     }
+    ]
+   }
+  }
+ },
+ "me5-65": {
+  "attacks": {
+   "Undermine": {
+    "effects": [
+     {
+      "op": "MillOpp",
+      "n": 2
+     }
+    ]
+   },
+   "Maximum Drilling": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "SelfEnergyGe",
+       "n": 5
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 130
+     }
+    ]
+   }
+  }
+ },
+ "sv8pt5-54": {
+  "ability": {
+   "trigger": "OnBench",
+   "effects": [
+    {
+     "op": "AttachFromHand",
+     "etype": "Fighting"
+    },
+    {
+     "op": "AttachFromHand",
+     "etype": "Fighting"
+    }
+   ]
+  },
+  "attacks": {
+   "Mad Bite": {
+    "effects": [
+     {
+      "op": "PerOppCounter",
+      "per": 30
+     }
+    ]
+   }
+  }
+ },
+ "me3-55": {
+  "attacks": {
+   "Sonic Ripper": {
+    "damage": 0,
+    "effects": [
+     {
+      "op": "DiscardEnergy",
+      "who": "Self",
+      "all": true,
+      "dest": "Deck"
+     },
+     {
+      "op": "DamageAny",
+      "amount": 220
+     }
+    ]
+   }
+  }
+ },
+ "sv5-113": {
+  "attacks": {
+   "Iron Tackle": {
+    "effects": [
+     {
+      "op": "SelfDamage",
+      "amount": 10
+     }
+    ]
+   }
+  }
+ },
+ "me5-67": {
+  "attacks": {
+   "Fly": {
+    "effects": [
+     {
+      "op": "CoinOrFail"
+     },
+     {
+      "op": "Protect"
+     }
+    ]
+   }
+  }
+ },
+ "me3-43": {
+  "ability": {
+   "trigger": "Activated",
+   "effects": [
+    {
+     "op": "Require",
+     "cond": {
+      "c": "HandHas",
+      "n": 1,
+      "filter": {
+       "kind": "BasicEnergy",
+       "type": "Fighting"
+      }
+     }
+    },
+    {
+     "op": "Attach",
+     "from": "Hand",
+     "n": 1,
+     "filter": {
+      "kind": "BasicEnergy",
+      "type": "Fighting"
+     },
+     "to": {
+      "filter": {
+       "type": "Fighting"
+      }
+     }
+    }
+   ]
+  }
+ },
+ "zsv10pt5-70": {
+  "attacks": {
+   "Cross-Cut": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "OppActiveEvolution"
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 80
+     }
+    ]
+   },
+   "Axe Blast": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "OppActiveStage",
+       "n": 0
+      },
+      "n": 1
+     },
+     {
+      "op": "KnockOut",
+      "where": "OppActive"
+     }
+    ]
+   }
+  }
+ },
+ "sv8pt5-6": {
+  "attacks": {
+   "Verdant Storm": {
+    "damage": 0,
+    "effects": [
+     {
+      "op": "PerOppEnergyAll",
+      "per": 60
+     }
+    ]
+   },
+   "Moss Agate": {
+    "effects": [
+     {
+      "op": "HealAll",
+      "amount": 100,
+      "where": "Bench"
+     }
+    ]
+   }
+  }
+ },
+ "sv6-57": {
+  "attacks": {
+   "Numbing Water": {
+    "effects": [
+     {
+      "op": "CoinStatus",
+      "status": "Paralyzed"
+     }
+    ]
+   }
+  }
+ },
+ "sv10-33": {
+  "ability": {
+   "trigger": "Activated",
+   "effects": [
+    {
+     "op": "Search",
+     "n": 1,
+     "filter": {
+      "kind": "Trainer",
+      "owner": "Ethan"
+     },
+     "from": "Deck",
+     "dest": "Hand"
+    }
+   ]
+  }
+ },
+ "rsv10pt5-45": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "PassiveOppCantPlay",
+     "filter": {
+      "kind": "ItemOrTool"
+     },
+     "active_only": true
+    }
+   ]
+  },
+  "attacks": {
+   "Power Press": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "SelfEnergyGe",
+       "n": 4
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 80
+     }
+    ]
+   }
+  }
+ },
+ "me2pt5-98": {
+  "attacks": {
+   "Phantasmal Barrage": {
+    "damage": 0,
+    "effects": [
+     {
+      "op": "DiscardSelfEnergy",
+      "n": 20
+     },
+     {
+      "op": "PlaceCounters",
+      "n": 12,
+      "where": "Any"
+     }
+    ]
+   }
+  }
+ },
+ "me2-60": {
+  "attacks": {
+   "Reckless Charge": {
+    "effects": [
+     {
+      "op": "SelfDamage",
+      "amount": 10
+     }
+    ]
+   }
+  }
+ },
+ "sv9-7": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "PassiveBoost",
+     "amount": 20,
+     "filter": {
+      "kind": "Pokemon",
+      "type": "Grass"
+     }
+    },
+    {
+     "op": "PassiveBoost",
+     "amount": 20,
+     "filter": {
+      "kind": "Pokemon",
+      "type": "Fire"
+     }
+    }
+   ]
+  }
+ },
+ "sv8pt5-45": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "Require",
+     "cond": {
+      "c": "SelfHasEnergy",
+      "etype": "Darkness"
+     }
+    },
+    {
+     "op": "PassiveCoinPrevent"
+    }
+   ]
+  },
+  "attacks": {
+   "Energy Feather": {
+    "damage": 0,
+    "effects": [
+     {
+      "op": "PerEnergy",
+      "per": 30
+     }
+    ]
+   }
+  }
+ },
+ "sv8-130": {
+  "ability": {
+   "trigger": "OnEvolve",
+   "effects": [
+    {
+     "op": "AccelFromDiscard",
+     "etype": "Metal",
+     "n": 2,
+     "recipient": "Metal"
+    }
+   ]
+  },
+  "attacks": {
+   "Metal Defender": {
+    "effects": [
+     {
+      "op": "NoWeaknessNext"
+     }
+    ]
+   }
+  }
+ },
+ "sv6-85": {
+  "attacks": {
+   "Homeward Chime": {
+    "effects": [
+     {
+      "op": "ShuffleOwnBench"
+     }
+    ]
+   }
+  }
+ },
+ "sv10-137": {
+  "attacks": {
+   "Spiky Wheel": {
+    "effects": [
+     {
+      "op": "PerEnergy",
+      "per": 40,
+      "etype": "Darkness"
+     }
+    ]
+   }
+  }
+ },
+ "me4-22": {
+  "ability": {
+   "trigger": "Activated",
+   "effects": [
+    {
+     "op": "Require",
+     "cond": {
+      "c": "SelfActive"
+     }
+    },
+    {
+     "op": "Require",
+     "cond": {
+      "c": "HandHas",
+      "n": 1,
+      "filter": {
+       "kind": "BasicEnergy",
+       "type": "Water"
+      }
+     }
+    },
+    {
+     "op": "DiscardFromHand",
+     "n": 1,
+     "filter": {
+      "kind": "BasicEnergy",
+      "type": "Water"
+     }
+    },
+    {
+     "op": "PlaceCounters",
+     "n": 6,
+     "where": "Any"
+    }
+   ]
+  },
+  "attacks": {
+   "Ninja Spinner": {
+    "effects": [
+     {
+      "op": "Optional",
+      "n": 2
+     },
+     {
+      "op": "DiscardEnergy",
+      "who": "Self",
+      "n": 1,
+      "filter": {
+       "type": "Water"
+      },
+      "dest": "Hand"
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 80
+     }
+    ]
+   }
+  }
+ },
+ "me2pt5-10": {
+  "attacks": {
+   "Giant Bouquet": {
+    "effects": [
+     {
+      "op": "PerEnergy",
+      "per": 50,
+      "etype": "Grass"
+     }
+    ]
+   }
+  }
+ }
+}

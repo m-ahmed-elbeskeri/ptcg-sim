@@ -1,0 +1,862 @@
+{
+ "_doc": "batch1",
+ "me2pt5-142": {
+  "ability": {
+   "trigger": "Activated",
+   "effects": [
+    {
+     "op": "Require",
+     "cond": {
+      "c": "KoLastTurn"
+     }
+    },
+    {
+     "op": "Draw",
+     "n": 3
+    }
+   ],
+   "limit": "name"
+  },
+  "attacks": {
+   "Cruel Arrow": {
+    "damage": 0,
+    "effects": [
+     {
+      "op": "DamageAny",
+      "amount": 100
+     }
+    ]
+   }
+  }
+ },
+ "sv6-130": {
+  "attacks": {
+   "Phantom Dive": {
+    "effects": [
+     {
+      "op": "DistributeCounters",
+      "n": 6,
+      "where": "Bench"
+     }
+    ]
+   }
+  }
+ },
+ "sv9-120": {
+  "attacks": {
+   "Trading Places": {
+    "damage": 0,
+    "effects": [
+     {
+      "op": "SwitchSelf"
+     }
+    ]
+   }
+  }
+ },
+ "sv8pt5-35": {
+  "attacks": {
+   "Come and Get You": {
+    "damage": 0,
+    "effects": [
+     {
+      "op": "BenchFromDiscard",
+      "n": 3,
+      "filter": {
+       "name": "Duskull"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "sv8pt5-168": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "CostLess",
+     "attack": "Blood Moon",
+     "per": "OppPrizesTaken"
+    }
+   ]
+  },
+  "attacks": {
+   "Blood Moon": {
+    "effects": [
+     {
+      "op": "CantAttackNext"
+     }
+    ]
+   }
+  }
+ },
+ "sv8pt5-166": {
+  "attacks": {
+   "Burst Roar": {
+    "damage": 0,
+    "effects": [
+     {
+      "op": "DiscardHandDraw",
+      "n": 6
+     }
+    ]
+   },
+   "Bellowing Thunder": {
+    "damage": 0,
+    "effects": [
+     {
+      "op": "DiscardEnergy",
+      "who": "OwnAny",
+      "n": 60,
+      "upto": true,
+      "filter": {
+       "kind": "BasicEnergy"
+      }
+     },
+     {
+      "op": "PerX",
+      "per": 70
+     }
+    ]
+   }
+  }
+ },
+ "me1-54": {
+  "attacks": {
+   "Teleportation Attack": {
+    "effects": [
+     {
+      "op": "SwitchSelf"
+     }
+    ]
+   }
+  }
+ },
+ "sv6-53": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "PassiveCheckupCounters",
+     "n": 1
+    }
+   ]
+  }
+ },
+ "sv10-41": {
+  "attacks": {
+   "Double Kick": {
+    "damage": 0,
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 2,
+      "per": 40
+     }
+    ]
+   }
+  }
+ },
+ "sv5-23": {
+  "attacks": {
+   "Slight Intrusion": {
+    "effects": [
+     {
+      "op": "SelfDamage",
+      "amount": 10
+     }
+    ]
+   }
+  }
+ },
+ "sv8pt5-21": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "Require",
+     "cond": {
+      "c": "StadiumIs",
+      "filter": {
+       "name": "Festival Grounds"
+      }
+     }
+    },
+    {
+     "op": "AttackTwice"
+    }
+   ]
+  },
+  "attacks": {
+   "Rapid Draw": {
+    "effects": [
+     {
+      "op": "Draw",
+      "n": 2
+     }
+    ]
+   }
+  }
+ },
+ "me2pt5-121": {
+  "attacks": {
+   "Orichalcum Fang": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "KoLastTurn",
+       "by_attack": true
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 120
+     }
+    ]
+   },
+   "Impact Blow": {
+    "effects": [
+     {
+      "op": "LockThisAttackNext"
+     }
+    ]
+   }
+  }
+ },
+ "sv6pt5-6": {
+  "attacks": {
+   "Wood Hammer": {
+    "effects": [
+     {
+      "op": "SelfDamage",
+      "amount": 30
+     }
+    ]
+   }
+  }
+ },
+ "sv8pt5-78": {
+  "ability": {
+   "trigger": "OnEvolve",
+   "effects": [
+    {
+     "op": "Require",
+     "cond": {
+      "c": "HaveTera"
+     }
+    },
+    {
+     "op": "Search",
+     "n": 2,
+     "filter": {
+      "kind": "Trainer"
+     }
+    }
+   ]
+  }
+ },
+ "sv7-114": {
+  "attacks": {
+   "Triple Stab": {
+    "damage": 0,
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 3,
+      "per": 10
+     }
+    ]
+   }
+  }
+ },
+ "sv6-80": {
+  "ability": {
+   "trigger": "Activated",
+   "effects": [
+    {
+     "op": "Require",
+     "cond": {
+      "c": "SelfActive"
+     }
+    },
+    {
+     "op": "ShuffleSelfIntoDeck"
+    }
+   ]
+  }
+ },
+ "sv6-112": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "PassiveImmune",
+     "filter": {
+      "has_ability": true
+     }
+    }
+   ]
+  },
+  "attacks": {
+   "Demolish": {
+    "effects": [
+     {
+      "op": "IgnoreWR"
+     },
+     {
+      "op": "IgnoreEffects"
+     }
+    ]
+   }
+  }
+ },
+ "sv10-153": {
+  "attacks": {
+   "Hacking": {
+    "damage": 0,
+    "effects": [
+     {
+      "op": "DiscardFromHand",
+      "n": 1
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "XGe",
+       "n": 1
+      },
+      "n": 1
+     },
+     {
+      "op": "OppDiscardFromHand",
+      "n": 1
+     }
+    ]
+   }
+  }
+ },
+ "sv10-78": {
+  "attacks": {
+   "Thunder Raid": {
+    "damage": 0,
+    "effects": [
+     {
+      "op": "DiscardEnergy",
+      "who": "Self",
+      "all": true
+     },
+     {
+      "op": "Snipe",
+      "amount": 210,
+      "filter": {
+       "ex": true
+      }
+     }
+    ]
+   }
+  }
+ },
+ "me2pt5-87": {
+  "attacks": {
+   "Collect": {
+    "damage": 0,
+    "effects": [
+     {
+      "op": "Draw",
+      "n": 1
+     }
+    ]
+   }
+  }
+ },
+ "me2pt5-19": {
+  "ability": {
+   "trigger": "Activated",
+   "effects": [
+    {
+     "op": "Attach",
+     "from": "Discard",
+     "n": 1,
+     "filter": {
+      "kind": "BasicEnergy"
+     },
+     "to": {
+      "where": "Self"
+     }
+    }
+   ]
+  },
+  "attacks": {
+   "Rocket Rush": {
+    "damage": 0,
+    "effects": [
+     {
+      "op": "PerInPlay",
+      "per": 30,
+      "filter": {
+       "owner": "Team Rocket"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "sv8-75": {
+  "attacks": {
+   "Delightful Kiss": {
+    "damage": 0,
+    "effects": [
+     {
+      "op": "Attach",
+      "from": "Deck",
+      "n": 2,
+      "filter": {
+       "kind": "BasicEnergy",
+       "type": "Psychic"
+      },
+      "to": {
+       "where": "Bench"
+      },
+      "one_target": true
+     }
+    ]
+   }
+  }
+ },
+ "sv7-50": {
+  "attacks": {
+   "Jolting Charge": {
+    "damage": 0,
+    "effects": [
+     {
+      "op": "AccelFromDeck",
+      "etype": "Grass",
+      "n": 2
+     },
+     {
+      "op": "AccelFromDeck",
+      "etype": "Lightning",
+      "n": 2
+     }
+    ]
+   }
+  }
+ },
+ "sv10-22": {
+  "attacks": {
+   "Nutrients": {
+    "damage": 0,
+    "effects": [
+     {
+      "op": "Heal",
+      "amount": 40,
+      "target": "Choose"
+     }
+    ]
+   }
+  }
+ },
+ "me2pt5-110": {
+  "ability": {
+   "trigger": "Activated",
+   "effects": [
+    {
+     "op": "Search",
+     "n": 1,
+     "filter": {
+      "kind": "Pokemon",
+      "owner": "Cynthia"
+     }
+    }
+   ]
+  }
+ },
+ "sv8pt5-86": {
+  "attacks": {
+   "Jewel Breaker": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "OppActiveTera"
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 230
+     }
+    ]
+   }
+  }
+ },
+ "me2pt5-133": {
+  "attacks": {
+   "Raging Curse": {
+    "damage": 0,
+    "effects": [
+     {
+      "op": "PerBenchCounters",
+      "per": 10,
+      "filter": {
+       "owner": "Cynthia"
+      }
+     },
+     {
+      "op": "NoWeakness"
+     }
+    ]
+   }
+  }
+ },
+ "sv9-96": {
+  "attacks": {
+   "Thieving Swipe": {
+    "effects": [
+     {
+      "op": "Search",
+      "from": "OppHand",
+      "n": 1,
+      "min": 1,
+      "dest": "Bottom"
+     }
+    ]
+   }
+  }
+ },
+ "sv6-118": {
+  "attacks": {
+   "Poison Spray": {
+    "damage": 0,
+    "effects": [
+     {
+      "op": "Status",
+      "status": "Poisoned"
+     }
+    ]
+   },
+   "Relentless Punches": {
+    "effects": [
+     {
+      "op": "PerOppCounter",
+      "per": 50
+     }
+    ]
+   }
+  }
+ },
+ "sv9-51": {
+  "attacks": {
+   "Linked Lightning": {
+    "effects": [
+     {
+      "op": "PerBench",
+      "per": 20
+     }
+    ]
+   }
+  }
+ },
+ "me55-115": {
+  "attacks": {
+   "Surprisingly Transform": {
+    "damage": 0,
+    "effects": [
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 1
+     },
+     {
+      "op": "SwapFromDeck",
+      "filter": {
+       "kind": "Pokemon"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "me4-20": {
+  "attacks": {
+   "Collect": {
+    "damage": 0,
+    "effects": [
+     {
+      "op": "Draw",
+      "n": 1
+     }
+    ]
+   }
+  }
+ },
+ "me1-3": {
+  "ability": {
+   "trigger": "Activated",
+   "limit": "unlimited",
+   "effects": [
+    {
+     "op": "MoveEnergy",
+     "from": "OwnAny",
+     "to": "OwnOther",
+     "n": 1,
+     "filter": {
+      "kind": "BasicEnergy",
+      "type": "Grass"
+     }
+    }
+   ]
+  },
+  "attacks": {
+   "Jungle Dump": {
+    "effects": [
+     {
+      "op": "HealSelf",
+      "amount": 30
+     }
+    ]
+   }
+  }
+ },
+ "sv8pt5-75": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [],
+   "approx": "evolving into any Eevee-line Pokémon ex not supported; ability does nothing"
+  }
+ },
+ "sv8-21": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "PassiveBoost",
+     "amount": 10,
+     "filter": {
+      "evolution": true,
+      "type": "Fire"
+     }
+    }
+   ]
+  }
+ },
+ "sv6-105": {
+  "attacks": {
+   "Tantrum": {
+    "effects": [
+     {
+      "op": "SelfStatus",
+      "status": "Confused"
+     }
+    ]
+   },
+   "Gutsy Swing": {
+    "effects": [],
+    "free_if": {
+     "c": "SelfHasStatus"
+    }
+   }
+  }
+ },
+ "sv10-128": {
+  "attacks": {
+   "Strike the Sleeper": {
+    "damage": 0,
+    "effects": [
+     {
+      "op": "ToTarget",
+      "where": "Bench",
+      "per_target_counter": 20
+     }
+    ]
+   }
+  }
+ },
+ "me5-59": {
+  "attacks": {
+   "Whirling Envy": {
+    "effects": [
+     {
+      "op": "NoWeakness"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "SelfCountersGe",
+       "n": 2
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 90
+     }
+    ]
+   }
+  }
+ },
+ "me2-70": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "PassivePreventEffects",
+     "from": [
+      "Attacks"
+     ]
+    }
+   ]
+  },
+  "attacks": {
+   "Iron Feathers": {
+    "effects": [
+     {
+      "op": "ReduceDamageNext",
+      "amount": 60
+     }
+    ]
+   }
+  }
+ },
+ "me1-31": {
+  "attacks": {
+   "Scorching Earth": {
+    "effects": [
+     {
+      "op": "DiscardStadium",
+      "opp_only": true
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "XGe",
+       "n": 1
+      },
+      "n": 1
+     },
+     {
+      "op": "OppStadiumLock"
+     }
+    ]
+   }
+  }
+ },
+ "sv8pt5-69": {
+  "attacks": {
+   "Raging Hammer": {
+    "effects": [
+     {
+      "op": "PerSelfCounter",
+      "per": 10
+     }
+    ]
+   }
+  }
+ },
+ "sv8-41": {
+  "attacks": {
+   "Leap Out": {
+    "damage": 0,
+    "effects": [
+     {
+      "op": "SwitchSelf"
+     }
+    ]
+   }
+  }
+ },
+ "sv7-119": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "Require",
+     "cond": {
+      "c": "InPlayHas",
+      "n": 2,
+      "filter": {
+       "name": "Bouffalant"
+      }
+     }
+    },
+    {
+     "op": "PassiveReduceAll",
+     "amount": 60,
+     "filter": {
+      "stage": 0,
+      "type": "Colorless"
+     }
+    }
+   ]
+  },
+  "attacks": {
+   "Boundless Power": {
+    "effects": [
+     {
+      "op": "CantAttackNext"
+     }
+    ]
+   }
+  }
+ },
+ "sv5-74": {
+  "attacks": {
+   "Cosmic Beatdown": {
+    "effects": [
+     {
+      "op": "PerBench",
+      "per": 20
+     }
+    ]
+   }
+  }
+ },
+ "me4-56": {
+  "attacks": {
+   "Acid Spray": {
+    "effects": [
+     {
+      "op": "OppEnergyDiscard",
+      "coin": true
+     }
+    ]
+   }
+  }
+ },
+ "me2pt5-289": {
+  "ability": {
+   "trigger": "Activated",
+   "effects": [
+    {
+     "op": "Search",
+     "n": 2,
+     "filter": {
+      "kind": "BasicEnergy",
+      "types": [
+       "Psychic",
+       "Metal"
+      ]
+     },
+     "distinct_types": true,
+     "dest": "Attach",
+     "to": {
+      "filter": {
+       "types": [
+        "Psychic",
+        "Metal"
+       ]
+      }
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,266 @@
+{
+ "placing": 27,
+ "archetype": "Regidrago",
+ "list_id": "27427",
+ "cards": [
+  {
+   "count": 4,
+   "name": "Regidrago V",
+   "set": "SIT",
+   "number": "135",
+   "pool_index": null
+  },
+  {
+   "count": 3,
+   "name": "Regidrago VSTAR",
+   "set": "SIT",
+   "number": "136",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "Dialga-GX",
+   "set": "UPR",
+   "number": "100",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Dragapult ex",
+   "set": "TWM",
+   "number": "130",
+   "pool_index": 410
+  },
+  {
+   "count": 1,
+   "name": "Koraidon ex",
+   "set": "TEF",
+   "number": "120",
+   "pool_index": 874
+  },
+  {
+   "count": 1,
+   "name": "Noivern ex",
+   "set": "PAL",
+   "number": "153",
+   "pool_index": 1244
+  },
+  {
+   "count": 1,
+   "name": "Kyurem",
+   "set": "SFA",
+   "number": "47",
+   "pool_index": 883
+  },
+  {
+   "count": 1,
+   "name": "Dedenne-GX",
+   "set": "UNB",
+   "number": "57",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Crobat V",
+   "set": "DAA",
+   "number": "104",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Tapu Lele-GX",
+   "set": "GRI",
+   "number": "60",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Eldegoss V",
+   "set": "RCL",
+   "number": "19",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Latias ex",
+   "set": "SSP",
+   "number": "76",
+   "pool_index": 912
+  },
+  {
+   "count": 1,
+   "name": "Budew",
+   "set": "ASC",
+   "number": "16",
+   "pool_index": 197
+  },
+  {
+   "count": 1,
+   "name": "Marshadow",
+   "set": "UNB",
+   "number": "81",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "Professor Sycamore",
+   "set": "BKP",
+   "number": "107",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "Guzma",
+   "set": "BUS",
+   "number": "115",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Carmine",
+   "set": "TWM",
+   "number": "145",
+   "pool_index": 2051
+  },
+  {
+   "count": 1,
+   "name": "Marnie",
+   "set": "SSH",
+   "number": "169",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "N",
+   "set": "FCO",
+   "number": "105",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Raihan",
+   "set": "EVS",
+   "number": "152",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Crispin",
+   "set": "SCR",
+   "number": "133",
+   "pool_index": 2065
+  },
+  {
+   "count": 4,
+   "name": "Mysterious Treasure",
+   "set": "FLI",
+   "number": "113",
+   "pool_index": null
+  },
+  {
+   "count": 4,
+   "name": "Quick Ball",
+   "set": "FST",
+   "number": "237",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "VS Seeker",
+   "set": "PHF",
+   "number": "109",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Hisuian Heavy Ball",
+   "set": "ASR",
+   "number": "146",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 1,
+   "name": "Net Ball",
+   "set": "LOT",
+   "number": "187",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Battle Compressor",
+   "set": "PHF",
+   "number": "92",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Super Rod",
+   "set": "PAL",
+   "number": "188",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Echoing Horn",
+   "set": "CRE",
+   "number": "136",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Prime Catcher",
+   "set": "TEF",
+   "number": "157",
+   "pool_index": 2201
+  },
+  {
+   "count": 2,
+   "name": "Muscle Band",
+   "set": "XY",
+   "number": "121",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Parallel City",
+   "set": "BKT",
+   "number": "145",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Path to the Peak",
+   "set": "CRE",
+   "number": "148",
+   "pool_index": null
+  },
+  {
+   "count": 4,
+   "name": "Double Dragon Energy",
+   "set": "ROS",
+   "number": "97",
+   "pool_index": null
+  },
+  {
+   "count": 4,
+   "name": "Grass Energy",
+   "set": "MEE",
+   "number": "9",
+   "pool_index": 19
+  },
+  {
+   "count": 2,
+   "name": "Fire Energy",
+   "set": "MEE",
+   "number": "10",
+   "pool_index": 18
+  }
+ ]
+}

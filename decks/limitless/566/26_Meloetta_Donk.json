@@ -1,0 +1,231 @@
+{
+ "placing": 26,
+ "archetype": "Meloetta Donk",
+ "list_id": "27416",
+ "cards": [
+  {
+   "count": 4,
+   "name": "Unown",
+   "set": "AOR",
+   "number": "30",
+   "pool_index": 1870
+  },
+  {
+   "count": 2,
+   "name": "Exeggcute",
+   "set": "PLF",
+   "number": "4",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Meloetta ex",
+   "set": "BLK",
+   "number": "44",
+   "pool_index": 1114
+  },
+  {
+   "count": 1,
+   "name": "Tapu Koko",
+   "set": "TEU",
+   "number": "51",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Bunnelby",
+   "set": "PRC",
+   "number": "121",
+   "pool_index": 205
+  },
+  {
+   "count": 1,
+   "name": "Squawkabilly ex",
+   "set": "PAL",
+   "number": "169",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Crobat V",
+   "set": "DAA",
+   "number": "104",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Dedenne-GX",
+   "set": "UNB",
+   "number": "57",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Carmine",
+   "set": "TWM",
+   "number": "145",
+   "pool_index": 2051
+  },
+  {
+   "count": 1,
+   "name": "Iono",
+   "set": "PAL",
+   "number": "185",
+   "pool_index": null
+  },
+  {
+   "count": 4,
+   "name": "Quick Ball",
+   "set": "FST",
+   "number": "237",
+   "pool_index": null
+  },
+  {
+   "count": 4,
+   "name": "Damage Pump",
+   "set": "LOR",
+   "number": "156",
+   "pool_index": null
+  },
+  {
+   "count": 4,
+   "name": "Trainers' Mail",
+   "set": "ROS",
+   "number": "92",
+   "pool_index": null
+  },
+  {
+   "count": 4,
+   "name": "Battle Compressor",
+   "set": "PHF",
+   "number": "92",
+   "pool_index": null
+  },
+  {
+   "count": 3,
+   "name": "Battle VIP Pass",
+   "set": "FST",
+   "number": "225",
+   "pool_index": null
+  },
+  {
+   "count": 3,
+   "name": "Order Pad",
+   "set": "UPR",
+   "number": "131",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "Hisuian Heavy Ball",
+   "set": "ASR",
+   "number": "146",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "Bicycle",
+   "set": "PLS",
+   "number": "117",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "Rescue Carrier",
+   "set": "EVS",
+   "number": "154",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Redeemable Ticket",
+   "set": "JTG",
+   "number": "156",
+   "pool_index": 2207
+  },
+  {
+   "count": 1,
+   "name": "Canceling Cologne",
+   "set": "ASR",
+   "number": "136",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Stadium Nav",
+   "set": "UNM",
+   "number": "208",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Escape Rope",
+   "set": "BST",
+   "number": "125",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Dowsing Machine",
+   "set": "PLS",
+   "number": "128",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Counter Catcher",
+   "set": "PAR",
+   "number": "160",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Special Red Card",
+   "set": "CRI",
+   "number": "82",
+   "pool_index": 2224
+  },
+  {
+   "count": 2,
+   "name": "Technical Machine: Crisis Punch",
+   "set": "PAF",
+   "number": "90",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Forest Seal Stone",
+   "set": "SIT",
+   "number": "156",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Float Stone",
+   "set": "BKT",
+   "number": "137",
+   "pool_index": null
+  },
+  {
+   "count": 4,
+   "name": "Risky Ruins",
+   "set": "MEG",
+   "number": "127",
+   "pool_index": 2211
+  },
+  {
+   "count": 2,
+   "name": "Lightning Energy",
+   "set": "MEE",
+   "number": "12",
+   "pool_index": 25
+  },
+  {
+   "count": 1,
+   "name": "Double Colorless Energy",
+   "set": "SUM",
+   "number": "136",
+   "pool_index": null
+  }
+ ]
+}

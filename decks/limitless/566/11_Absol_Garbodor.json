@@ -1,0 +1,189 @@
+{
+ "placing": 11,
+ "archetype": "Absol Garbodor",
+ "list_id": "26817",
+ "cards": [
+  {
+   "count": 3,
+   "name": "Mega Absol ex",
+   "set": "MEG",
+   "number": "86",
+   "pool_index": 1042
+  },
+  {
+   "count": 2,
+   "name": "Trubbish",
+   "set": "FST",
+   "number": "168",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "Garbodor",
+   "set": "BKP",
+   "number": "57",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "Oranguru V",
+   "set": "ASR",
+   "number": "133",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Latias ex",
+   "set": "SSP",
+   "number": "76",
+   "pool_index": 912
+  },
+  {
+   "count": 1,
+   "name": "Tapu Lele-GX",
+   "set": "GRI",
+   "number": "60",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Crobat V",
+   "set": "DAA",
+   "number": "104",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Squawkabilly ex",
+   "set": "PAL",
+   "number": "169",
+   "pool_index": null
+  },
+  {
+   "count": 3,
+   "name": "Carmine",
+   "set": "TWM",
+   "number": "145",
+   "pool_index": 2051
+  },
+  {
+   "count": 3,
+   "name": "Marnie",
+   "set": "SSH",
+   "number": "169",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "Guzma",
+   "set": "BUS",
+   "number": "115",
+   "pool_index": null
+  },
+  {
+   "count": 4,
+   "name": "Battle VIP Pass",
+   "set": "FST",
+   "number": "225",
+   "pool_index": null
+  },
+  {
+   "count": 4,
+   "name": "Quick Ball",
+   "set": "FST",
+   "number": "237",
+   "pool_index": null
+  },
+  {
+   "count": 4,
+   "name": "Professor's Letter",
+   "set": "BKT",
+   "number": "146",
+   "pool_index": null
+  },
+  {
+   "count": 3,
+   "name": "Dark Patch",
+   "set": "ASR",
+   "number": "139",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "Boost Shake",
+   "set": "EVS",
+   "number": "142",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Escape Rope",
+   "set": "BST",
+   "number": "125",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Super Rod",
+   "set": "PAL",
+   "number": "188",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "VS Seeker",
+   "set": "PHF",
+   "number": "109",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Secret Box",
+   "set": "TWM",
+   "number": "163",
+   "pool_index": 2222
+  },
+  {
+   "count": 3,
+   "name": "Float Stone",
+   "set": "BKT",
+   "number": "137",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "Forest Seal Stone",
+   "set": "SIT",
+   "number": "156",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Muscle Band",
+   "set": "XY",
+   "number": "121",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "Shopping Center",
+   "set": "EVS",
+   "number": "157",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "Temple of Sinnoh",
+   "set": "ASR",
+   "number": "155",
+   "pool_index": null
+  },
+  {
+   "count": 8,
+   "name": "Darkness Energy",
+   "set": "MEE",
+   "number": "15",
+   "pool_index": 14
+  }
+ ]
+}
