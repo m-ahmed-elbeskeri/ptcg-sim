@@ -421,6 +421,10 @@
    "Corkscrew Dive": {
     "effects": [
      {
+      "op": "Optional",
+      "n": 1
+     },
+     {
       "op": "DrawUntil",
       "n": 6
      }
@@ -571,6 +575,10 @@
   "attacks": {
    "Voltaic Fist": {
     "effects": [
+     {
+      "op": "Optional",
+      "n": 2
+     },
      {
       "op": "SelfDamage",
       "amount": 60

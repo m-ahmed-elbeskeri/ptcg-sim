@@ -7,8 +7,11 @@ into engine deck files.
 Inputs
   data/standard_cards.json         deduplicated Standard pool (tools/import_standard.py)
   data/effects/trainers.json       {"Card Name": {"effects": [...], "discard": 2, ...}}
+  data/effects/trainers/*.json     more trainer overrides (merged in natural name order: new2 < new10; later files win)
   data/effects/energy.json         {"Card Name": {"provides": [...], "on_attach": [...], ...}}
+  data/effects/energy_new*.json, data/effects/energy/*.json   more special-Energy overrides (same)
   data/effects/pokemon.json        {"key or name": {"attacks": {"Atk": {"effects": [...]}}, "ability": {...}}}
+  data/effects/pokemon/*.json      more Pokémon overrides (same)
   decks/limitless/*/*.json         tournament lists (tools/fetch_limitless.py)
 
 Every override may carry "approx": "why" — it is played as written but reported
@@ -43,22 +46,31 @@ def load(path, default):
     return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else default
 
 
+def merge(over, files):
+    """Merge each override file into `over` in order (later files win). With --only FILE, a group that contains
+    FILE merges just that file; the other groups merge in full."""
+    # natural order: new2 < new4 < new10 (a plain sort would put new10 before new4 and let new4 win)
+    files = sorted(files, key=lambda f: [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", os.path.basename(f))])
+    if ONLY and any(os.path.abspath(f) == os.path.abspath(ONLY) for f in files):
+        files = [f for f in files if os.path.abspath(f) == os.path.abspath(ONLY)]
+    for f in files:
+        part = json.load(open(f, encoding="utf-8"))
+        part.pop("_doc", None)
+        over.update(part)
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     std = load("data/standard_cards.json", [])
+    eff = os.path.join(ROOT, "data", "effects")
     tr_over = load("data/effects/trainers.json", {})
-    for f in sorted(glob.glob(os.path.join(ROOT, "data", "effects", "trainers", "*.json"))):
-        part = json.load(open(f, encoding="utf-8"))
-        part.pop("_doc", None)
-        tr_over.update(part)
+    merge(tr_over, glob.glob(os.path.join(eff, "trainers", "*.json")))
+    # special Energy: energy.json, then energy_new*.json, then energy/*.json (later files override earlier ones)
     en_over = load("data/effects/energy.json", {})
+    merge(en_over, glob.glob(os.path.join(eff, "energy_new*.json")))
+    merge(en_over, glob.glob(os.path.join(eff, "energy", "*.json")))
     pk_over = load("data/effects/pokemon.json", {})
-    for f in sorted(glob.glob(os.path.join(ROOT, "data", "effects", "pokemon", "*.json"))):
-        if ONLY and os.path.abspath(f) != os.path.abspath(ONLY):
-            continue
-        part = json.load(open(f, encoding="utf-8"))
-        part.pop("_doc", None)
-        pk_over.update(part)
+    merge(pk_over, glob.glob(os.path.join(eff, "pokemon", "*.json")))
     for d in (tr_over, en_over, pk_over):
         d.pop("_doc", None)
 
@@ -238,7 +250,10 @@ def main():
 
 ONLY = OUT = None
 if __name__ == "__main__":
-    # --only FILE: merge just this pokemon effects file; --out FILE: write the pool there
+    # --only FILE: of the override group FILE belongs to (pokemon/*.json, trainers/*.json, energy_new*.json,
+    # energy/*.json), merge just FILE; the other groups merge in full (trainers.json / energy.json / pokemon.json
+    # are always loaded);
+    # --out FILE: write the pool there
     # (agents use both to validate their batch without touching shared outputs)
     args = sys.argv[1:]
     if "--only" in args:

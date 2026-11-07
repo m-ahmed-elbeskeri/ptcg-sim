@@ -331,6 +331,10 @@
    "Teleportation Burst": {
     "effects": [
      {
+      "op": "Optional",
+      "n": 1
+     },
+     {
       "op": "SwitchSelf"
      }
     ]

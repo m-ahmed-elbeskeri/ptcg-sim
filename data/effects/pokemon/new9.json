@@ -2187,8 +2187,19 @@
  "me1-18": {
   "attacks": {
    "Earthen Power": {
-    "effects": [],
-    "approx": "needs-R5: no condition 'you have a Stadium in play' (StadiumInPlay also counts the opponent's Stadium); the +50 is left out (weaker)"
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "StadiumMine"
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 50
+     }
+    ]
    }
   }
  },

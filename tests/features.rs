@@ -3261,3 +3261,40 @@ fn r4_real_zoroark_and_area_zero() {
     put(&mut g, 0, tera);
     assert_eq!(g.bench_max(&pool, 0), 8);
 }
+
+/// StadiumMine: only true for the player who put the Stadium in play (Dhelmise Earthen Power); ToolInPlay.
+#[test]
+fn r4m_stadium_mine_and_tool_in_play() {
+    let pool = Pool::from_json(
+        r#"[
+ {"name":"Mon","kind":"Pokemon","hp":200,"type":"Colorless","attacks":[{"name":"Earthen Power","cost":[],"damage":20,
+   "effects":[{"op":"SkipUnless","cond":{"c":"StadiumMine"},"n":1},{"op":"BonusDamage","amount":50}]}]},
+ {"name":"Arena","kind":"Stadium","effects":[]},
+ {"name":"Belt","kind":"Tool","effects":[]}
+]"#,
+    )
+    .unwrap();
+    let (mon, arena) = (id(&pool, "Mon"), id(&pool, "Arena"));
+    let mut g = blank(&pool, mon);
+    put(&mut g, 0, mon);
+    put(&mut g, 1, mon);
+    stock(&mut g, mon, 5);
+    let c = |g: &Game, q: usize| g.cond(&pool, q, 0, &Cond::StadiumMine);
+    assert!(!c(&g, 0) && !c(&g, 1), "no Stadium in play");
+    g.stadium = arena;
+    g.stadium_owner = 1;
+    assert!(!c(&g, 0) && c(&g, 1), "the opponent's Stadium is not mine");
+    let mut g1 = g.clone();
+    g1.step(&pool, Action::Attack(0));
+    assert_eq!(g1.p[1].slots[0].damage, 20, "opponent's Stadium: no bonus");
+    g.stadium_owner = 0;
+    assert!(c(&g, 0) && !c(&g, 1));
+    let mut g2 = g.clone();
+    g.step(&pool, Action::Attack(0));
+    assert_eq!(g.p[1].slots[0].damage, 70, "my Stadium: +50");
+    // ToolInPlay: a Tool on either side's Pokémon (Tool Scrapper)
+    let t = |g: &Game, q: usize| g.cond(&pool, q, 0, &Cond::ToolInPlay);
+    assert!(!t(&g2, 0) && !t(&g2, 1));
+    g2.p[1].slots[0].tool = id(&pool, "Belt");
+    assert!(t(&g2, 0) && t(&g2, 1));
+}

@@ -2,12 +2,5 @@
  "_doc": "Encodings STRONGER than the printed card. The deck builder never adds these on its own. Keep this empty: fix the encoding instead (every entry that was here has been fixed).",
  "sv5-38": "Gouging Fire ex: Blaze Blitz is locked only next turn, printed: until it leaves the Active Spot (Round 5)",
  "sv8-28": "Centiskorch: Billowing Heat Wave misses its 30 to each of your own Benched Pokémon (Round 5)",
- "sv9-69": "Mimikyu ex: Mischievous Hands done as damage, not counters, so my damage boosts apply (Round 5)",
- "sv8pt5-151": "Palafin ex: Hero's Spirit 'only via Zero to Hero' restriction not enforced (Round 5)",
- "sv10-3": "Yanmega ex: Jet Cyclone's moved Energy may be split over several Benched Pokémon (printed: 1) (Round 5)",
- "mep-82": "Miraidon: Photon Cord Energy may go to several Benched Pokémon (printed: 1) (Round 5)",
- "me5-28": "Miraidon: Photon Cord Energy may go to several Benched Pokémon (printed: 1) (Round 5)",
- "Salvatore": "fetches any Evolution incl. Pokémon with Abilities (printed: no Abilities); fix in review/trainers_energy.md",
- "Glass Trumpet": "both Energy may go to the same Pokémon (printed: one each); fix in review/trainers_energy.md",
- "Iono": "encoded as a free hand-wipe; fix in review/trainers_energy.md"
+ "sv9-69": "Mimikyu ex: Mischievous Hands done as damage, not counters, so my damage boosts apply (Round 5)"
 }

@@ -537,6 +537,11 @@ pub enum Cond {
     // ---- round 4 ----
     /// the effect's own Pokémon has at most n HP left
     SelfHpLeftLe { n: u16 },
+    // ---- round 4 merge ----
+    /// a Stadium is in play and I played it ("if you have a Stadium in play")
+    StadiumMine,
+    /// a Pokémon Tool is attached to any Pokémon in play (either player's; Tool Scrapper)
+    ToolInPlay,
 }
 
 impl Cond {

@@ -689,20 +689,9 @@
  },
  "sv10-3": {
   "ability": {
-   "trigger": "Activated",
+   "trigger": "OnToActive",
+   "optional": true,
    "effects": [
-    {
-     "op": "Require",
-     "cond": {
-      "c": "SelfActive"
-     }
-    },
-    {
-     "op": "Require",
-     "cond": {
-      "c": "SelfMovedUp"
-     }
-    },
     {
      "op": "Search",
      "n": 3,
@@ -715,8 +704,7 @@
       "where": "Self"
      }
     }
-   ],
-   "approx": "usable any time during the turn it moved up (printed: when it moves to the Active Spot)"
+   ]
   },
   "attacks": {
    "Jet Cyclone": {
@@ -725,10 +713,10 @@
       "op": "MoveEnergy",
       "from": "Self",
       "to": "OwnBench",
-      "n": 3
+      "n": 3,
+      "one_target": true
      }
-    ],
-    "approx": "the 3 Energy may go to different Benched Pokémon (printed: 1 of your Benched Pokémon)"
+    ]
    }
   }
  },
@@ -1169,13 +1157,13 @@
      "to": "OwnBench",
      "n": 2,
      "upto": true,
+     "one_target": true,
      "filter": {
       "kind": "BasicEnergy",
       "type": "Lightning"
      }
     }
-   ],
-   "approx": "the 2 Energy may go to different Benched Pokémon (printed: 1 of your Benched Pokémon)"
+   ]
   },
   "attacks": {
    "Thunder": {
@@ -1217,13 +1205,13 @@
      "to": "OwnBench",
      "n": 2,
      "upto": true,
+     "one_target": true,
      "filter": {
       "kind": "BasicEnergy",
       "type": "Lightning"
      }
     }
-   ],
-   "approx": "the 2 Energy may go to different Benched Pokémon (printed: 1 of your Benched Pokémon)"
+   ]
   },
   "attacks": {
    "Thunder": {

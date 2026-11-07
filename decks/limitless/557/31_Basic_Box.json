@@ -1,0 +1,224 @@
+{
+ "placing": 31,
+ "archetype": "Basic Box",
+ "list_id": "21108",
+ "cards": [
+  {
+   "count": 3,
+   "name": "Teal Mask Ogerpon ex",
+   "set": "TWM",
+   "number": "25",
+   "pool_index": 1727
+  },
+  {
+   "count": 2,
+   "name": "Wellspring Mask Ogerpon ex",
+   "set": "TWM",
+   "number": "64",
+   "pool_index": 1936
+  },
+  {
+   "count": 1,
+   "name": "Pikachu ex",
+   "set": "SSP",
+   "number": "57",
+   "pool_index": 1365
+  },
+  {
+   "count": 1,
+   "name": "Iron Hands ex",
+   "set": "PAR",
+   "number": "70",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Lillie's Clefairy ex",
+   "set": "JTG",
+   "number": "56",
+   "pool_index": 927
+  },
+  {
+   "count": 1,
+   "name": "Mew ex",
+   "set": "MEW",
+   "number": "151",
+   "pool_index": 1135
+  },
+  {
+   "count": 1,
+   "name": "Fezandipiti ex",
+   "set": "SFA",
+   "number": "38",
+   "pool_index": 547
+  },
+  {
+   "count": 1,
+   "name": "Squawkabilly ex",
+   "set": "PAL",
+   "number": "169",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Latias ex",
+   "set": "SSP",
+   "number": "76",
+   "pool_index": 912
+  },
+  {
+   "count": 1,
+   "name": "Pecharunt ex",
+   "set": "SFA",
+   "number": "39",
+   "pool_index": 1317
+  },
+  {
+   "count": 1,
+   "name": "Budew",
+   "set": "PRE",
+   "number": "4",
+   "pool_index": 198
+  },
+  {
+   "count": 1,
+   "name": "Iron Bundle",
+   "set": "PAR",
+   "number": "56",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Passimian",
+   "set": "SSP",
+   "number": "111",
+   "pool_index": 1302
+  },
+  {
+   "count": 4,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 3,
+   "name": "Crispin",
+   "set": "SCR",
+   "number": "133",
+   "pool_index": 2065
+  },
+  {
+   "count": 3,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 1,
+   "name": "Judge",
+   "set": "DRI",
+   "number": "167",
+   "pool_index": 2138
+  },
+  {
+   "count": 4,
+   "name": "Nest Ball",
+   "set": "SVI",
+   "number": "181",
+   "pool_index": null
+  },
+  {
+   "count": 4,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 4,
+   "name": "Energy Switch",
+   "set": "MEG",
+   "number": "115",
+   "pool_index": 2092
+  },
+  {
+   "count": 3,
+   "name": "Earthen Vessel",
+   "set": "PAR",
+   "number": "163",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "Night Stretcher",
+   "set": "SFA",
+   "number": "61",
+   "pool_index": 2177
+  },
+  {
+   "count": 1,
+   "name": "Super Rod",
+   "set": "PAL",
+   "number": "188",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Sparkling Crystal",
+   "set": "SCR",
+   "number": "142",
+   "pool_index": 2223
+  },
+  {
+   "count": 3,
+   "name": "Area Zero Underdepths",
+   "set": "SCR",
+   "number": "131",
+   "pool_index": 2028
+  },
+  {
+   "count": 5,
+   "name": "Grass Energy",
+   "set": "MEE",
+   "number": "9",
+   "pool_index": 19
+  },
+  {
+   "count": 2,
+   "name": "Lightning Energy",
+   "set": "MEE",
+   "number": "12",
+   "pool_index": 25
+  },
+  {
+   "count": 1,
+   "name": "Fighting Energy",
+   "set": "MEE",
+   "number": "14",
+   "pool_index": 17
+  },
+  {
+   "count": 1,
+   "name": "Water Energy",
+   "set": "MEE",
+   "number": "11",
+   "pool_index": 41
+  },
+  {
+   "count": 1,
+   "name": "Psychic Energy",
+   "set": "MEE",
+   "number": "13",
+   "pool_index": 34
+  },
+  {
+   "count": 1,
+   "name": "Metal Energy",
+   "set": "MEE",
+   "number": "16",
+   "pool_index": 28
+  }
+ ]
+}

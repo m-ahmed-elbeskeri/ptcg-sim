@@ -8,6 +8,9 @@ engine (`src/engine.rs`). The types are defined in `src/cards.rs` (`Effect`, `Ca
    - `data/effects/trainers.json` (by card name);
    - `data/effects/energy.json` (by name);
    - `data/effects/pokemon.json` (by printing id or name: `{"attacks": {"Attack Name": {"effects": [...]}}, "ability": {"effects": [...]}}`).
+   - more override files are merged after these, in file-name order (later files win): `data/effects/trainers/*.json`,
+     `data/effects/energy_new*.json` then `data/effects/energy/*.json`, `data/effects/pokemon/*.json`.
+     `build_pool.py --only FILE` merges just FILE from the group it belongs to.
 2. Run:
 
    ```bash
@@ -72,6 +75,9 @@ All given fields must match:
 - `SelfHasCard{filter}`: an energy or tool attached to this Pokémon matches
 - `SelfHasStatus`: this Pokémon is Active and has a Special Condition
 - `StadiumIs{filter}`
+- `StadiumMine`: a Stadium is in play and I played it ("If you have a Stadium in play", Dhelmise Earthen Power).
+  `StadiumInPlay` (below) is "if a Stadium is in play" (either player's).
+- `ToolInPlay`: a Pokémon Tool is attached to a Pokémon in play (either player's; Tool Scrapper).
 - `XGe{n}`: the X register is at least n. X = the number of cards picked by the last card / energy
   decision of this card, ability or attack (e.g. how many were discarded or attached).
 - `SelHasActive`: the Sel register (the Pokémon picked so far by this card / ability / attack) contains my Active.

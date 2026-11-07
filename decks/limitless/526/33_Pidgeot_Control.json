@@ -1,0 +1,273 @@
+{
+ "placing": 33,
+ "archetype": "Pidgeot Control",
+ "list_id": "21354",
+ "cards": [
+  {
+   "count": 2,
+   "name": "Pidgey",
+   "set": "MEW",
+   "number": "16",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "Pidgeotto",
+   "set": "MEW",
+   "number": "17",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "Pidgeot ex",
+   "set": "OBF",
+   "number": "164",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "Elgyem",
+   "set": "BLK",
+   "number": "40",
+   "pool_index": 480
+  },
+  {
+   "count": 2,
+   "name": "Mega Kangaskhan ex",
+   "set": "MEG",
+   "number": "104",
+   "pool_index": 1083
+  },
+  {
+   "count": 1,
+   "name": "Feebas",
+   "set": "PAR",
+   "number": "35",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Milotic",
+   "set": "TWM",
+   "number": "50",
+   "pool_index": 1148
+  },
+  {
+   "count": 1,
+   "name": "Psyduck",
+   "set": "ASC",
+   "number": "39",
+   "pool_index": 1400
+  },
+  {
+   "count": 1,
+   "name": "Golduck",
+   "set": "ASC",
+   "number": "40",
+   "pool_index": 653
+  },
+  {
+   "count": 1,
+   "name": "Dedenne",
+   "set": "SSP",
+   "number": "87",
+   "pool_index": 369
+  },
+  {
+   "count": 1,
+   "name": "Frillish",
+   "set": "WHT",
+   "number": "44",
+   "pool_index": 586
+  },
+  {
+   "count": 1,
+   "name": "Ethan's Sudowoodo",
+   "set": "DRI",
+   "number": "93",
+   "pool_index": 516
+  },
+  {
+   "count": 1,
+   "name": "Munkidori",
+   "set": "TWM",
+   "number": "95",
+   "pool_index": 1198
+  },
+  {
+   "count": 1,
+   "name": "Fezandipiti ex",
+   "set": "SFA",
+   "number": "38",
+   "pool_index": 547
+  },
+  {
+   "count": 1,
+   "name": "Shaymin",
+   "set": "DRI",
+   "number": "10",
+   "pool_index": 1549
+  },
+  {
+   "count": 1,
+   "name": "Latias ex",
+   "set": "SSP",
+   "number": "76",
+   "pool_index": 912
+  },
+  {
+   "count": 4,
+   "name": "Arven",
+   "set": "OBF",
+   "number": "186",
+   "pool_index": null
+  },
+  {
+   "count": 3,
+   "name": "Brock's Scouting",
+   "set": "JTG",
+   "number": "146",
+   "pool_index": 2045
+  },
+  {
+   "count": 2,
+   "name": "Penny",
+   "set": "SVI",
+   "number": "183",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 1,
+   "name": "Ruffian",
+   "set": "JTG",
+   "number": "157",
+   "pool_index": 2215
+  },
+  {
+   "count": 1,
+   "name": "Iono",
+   "set": "PAL",
+   "number": "185",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Lana's Aid",
+   "set": "TWM",
+   "number": "155",
+   "pool_index": 2144
+  },
+  {
+   "count": 1,
+   "name": "Xerosic's Machinations",
+   "set": "SFA",
+   "number": "64",
+   "pool_index": 2264
+  },
+  {
+   "count": 1,
+   "name": "Erika's Invitation",
+   "set": "MEW",
+   "number": "160",
+   "pool_index": null
+  },
+  {
+   "count": 3,
+   "name": "Pal Pad",
+   "set": "SVI",
+   "number": "182",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "Counter Catcher",
+   "set": "PAR",
+   "number": "160",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "Redeemable Ticket",
+   "set": "JTG",
+   "number": "156",
+   "pool_index": 2207
+  },
+  {
+   "count": 2,
+   "name": "Rare Candy",
+   "set": "MEG",
+   "number": "125",
+   "pool_index": 2205
+  },
+  {
+   "count": 1,
+   "name": "Precious Trolley",
+   "set": "SSP",
+   "number": "185",
+   "pool_index": 2199
+  },
+  {
+   "count": 1,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 1,
+   "name": "Night Stretcher",
+   "set": "SFA",
+   "number": "61",
+   "pool_index": 2177
+  },
+  {
+   "count": 1,
+   "name": "Accompanying Flute",
+   "set": "TWM",
+   "number": "142",
+   "pool_index": 2010
+  },
+  {
+   "count": 3,
+   "name": "Handheld Fan",
+   "set": "TWM",
+   "number": "150",
+   "pool_index": 2119
+  },
+  {
+   "count": 1,
+   "name": "Luxurious Cape",
+   "set": "PAR",
+   "number": "166",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Bravery Charm",
+   "set": "PAL",
+   "number": "173",
+   "pool_index": null
+  },
+  {
+   "count": 4,
+   "name": "Prism Energy",
+   "set": "BLK",
+   "number": "86",
+   "pool_index": 33
+  },
+  {
+   "count": 1,
+   "name": "Psychic Energy",
+   "set": "MEE",
+   "number": "13",
+   "pool_index": 34
+  }
+ ]
+}

@@ -1429,6 +1429,8 @@ impl Game {
             Cond::XGe { n } => self.x >= n,
             Cond::SelHasActive => self.sel[..self.n_sel as usize].contains(&0),
             Cond::BenchSpace => self.bench_room(pool, p),
+            Cond::StadiumMine => self.stadium != NONE && self.stadium_owner as usize == p,
+            Cond::ToolInPlay => self.p.iter().any(|q| q.in_play().iter().any(|s| s.tool != NONE)),
             Cond::SelfHpLeftLe { n } => target < me.n as usize && self.hp(pool, p, target).saturating_sub(me.slots[target].damage) <= n,
         }
     }

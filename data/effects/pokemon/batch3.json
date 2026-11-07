@@ -661,12 +661,16 @@
    "trigger": "OnBench",
    "effects": [
     {
-     "op": "AttachFromHand",
-     "etype": "Fighting"
-    },
-    {
-     "op": "AttachFromHand",
-     "etype": "Fighting"
+     "op": "Attach",
+     "from": "Hand",
+     "n": 2,
+     "filter": {
+      "kind": "BasicEnergy",
+      "type": "Fighting"
+     },
+     "to": {
+      "where": "Self"
+     }
     }
    ]
   },
