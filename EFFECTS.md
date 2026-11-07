@@ -621,7 +621,7 @@ deck (Grimsley's Move). `rest: "Keep"` / `"Top"` are F49 (P4).
 ### P1: counts, conditions, filters
 
 Everything "declared" above is implemented except `Count` `DamageTakenLastTurn` (P2 damage memory) and the
-`PassiveHp.per` multiplier (P2 `hp()`): both are still load errors.
+`PassiveHp.per` multiplier (P2 `hp()`): both were load errors until the final pass (below), which enabled them.
 
 **Filter fields (F31)** go into any filter object next to the card fields. In-play fields need a Pokémon in play
 (matched against a card in a zone they fail): `damaged`, `counters` / `counters_ge`, `hp_left_le` / `hp_left_ge`
@@ -661,7 +661,7 @@ Write "Energy" as units and "Energy card(s)" as `EnergyCards`.
 - Passive `PassiveOppCost{delta, filter}`: attacks of the opponent's Pokémon matching `filter` cost `delta` Colorless
   more (each working copy adds; Antique Root Fossil with `Require SelfActive`).
 - Attack field `"cost_if": {"cond": Cond, "cost": ["Darkness"]}`: the cost while the condition holds (Crawdaunt).
-- Passive `PassiveHp{amount, per: Count}`: parsed; the multiplier lands with P2.
+- Passive `PassiveHp{amount, per: Count}`: amount × count (enabled in the final pass, below).
 
 **Bindings (F57a).** `ptcg::N_SLOTS`, `ptcg::BENCH_SIZE`, `Phase::index()`, `Action::parts()` /
 `Action::from_parts()` (verb ids `state::VERBS`), `Action::trainer_target()` / `Game::trainer_target(pool, a)`,
@@ -986,6 +986,16 @@ Reforged Axe `[BeforeDamage 1, DiscardTools{who: Self, all}, FailUnless XGe 1]`;
 - Energy `"boomerang": "Hand"`: discarded by an effect of its holder's attack while the holder matches `holder` -> into
   the hand (Nitro Fire Energy `holder {type: Fire}`).
 - Not done: Rotom ex Multi Adapter (2 Tools), Legendary Trench (`HealMult`: `heal()` has no `Pool` and P3 edits it).
+
+### Final pass (after P0–P5 merged; tests/r5_final.rs)
+
+- `Count DamageTakenLastTurn` loads (its P1 loader guard was left in): Mega Heracross ex / Lycanroc
+  `[{"op":"CountX","count":{"k":"DamageTakenLastTurn"}},{"op":"PerX","per":10}]`.
+- `PassiveHp{amount, per: Count}` is multiplied in `hp()` (self = the ability's Pokémon): Conkeldurr
+  `{"op":"PassiveHp","amount":40,"per":{"k":"EnergyUnits","where":"Self","etype":"Fighting"}}`, Brambleghast
+  `per: {"k":"PrizesTaken","side":"Opp"}`.
+- Event-trigger abilities (F43 `OppEvolveFromHand`, …) honour `no_stack`: one working copy per ability name triggers
+  (Team Rocket's Ampharos Darkest Impulse).
 
 ## Not yet in the language
 

@@ -272,13 +272,34 @@
  "sv6-5": {
   "ability": {
    "trigger": "Passive",
-   "effects": [],
-   "approx": "passive Retreat Cost increase for the opponent's Active Evolution Pokémon not in the language; left out"
+   "effects": [
+    {
+     "op": "PassiveRetreat",
+     "delta": 1,
+     "side": "Opp",
+     "where": "Active",
+     "filter": {
+      "evolution": true
+     }
+    }
+   ]
   },
   "attacks": {
    "String Bind": {
-    "effects": [],
-    "approx": "scaler 'per Colorless in the opponent's Active's Retreat Cost' not in the language; only the base 10 damage"
+    "effects": [
+     {
+      "op": "CountX",
+      "count": {
+       "k": "Retreat",
+       "side": "Opp",
+       "where": "Active"
+      }
+     },
+     {
+      "op": "PerX",
+      "per": 30
+     }
+    ]
    }
   }
  },
@@ -302,10 +323,10 @@
    "Frightening Pattern": {
     "effects": [
      {
-      "op": "LockDefenderAttack"
+      "op": "DefenderLock",
+      "attack": true
      }
-    ],
-    "approx": "'the Defending Pokémon can't use attacks' approximated by locking 1 of its attacks (attacker's pick)"
+    ]
    }
   }
  },
@@ -525,8 +546,28 @@
  "dlr-10": {
   "ability": {
    "trigger": "Passive",
-   "effects": [],
-   "approx": "conditional 'this Pokémon has no Retreat Cost' (opponent has a Pokémon ex in play) not in the language; left out"
+   "effects": [
+    {
+     "op": "Require",
+     "cond": {
+      "c": "Cmp",
+      "a": {
+       "k": "InPlay",
+       "side": "Opp",
+       "filter": {
+        "ex": true
+       }
+      },
+      "op": "Ge",
+      "b": 1
+     }
+    },
+    {
+     "op": "PassiveRetreat",
+     "set": 0,
+     "self_only": true
+    }
+   ]
   }
  },
  "sv10-2": {
@@ -1661,8 +1702,18 @@
  "sv5-52": {
   "attacks": {
    "Collateral Bolts": {
-    "effects": [],
-    "approx": "50 damage to each damaged Pokémon on both sides (except this one) not expressible; the attack does nothing"
+    "effects": [
+     {
+      "op": "DamageEach",
+      "amount": 50,
+      "side": "Both",
+      "where": "Any",
+      "filter": {
+       "damaged": true
+      },
+      "except_self": true
+     }
+    ]
    }
   }
  },
@@ -1759,13 +1810,30 @@
  "sv10-77": {
   "attacks": {
    "Astonish": {
-    "effects": [],
-    "approx": "random card from the opponent's hand shuffled into their deck not in the language; left out"
+    "effects": [
+     {
+      "op": "OppHandRandom",
+      "n": 1,
+      "dest": "Deck",
+      "reveal": true
+     }
+    ]
    },
    "Gadget Show": {
-    "effects": [],
     "damage": 0,
-    "approx": "scaler 'per Pokémon Tool attached to all your Pokémon' not in the language; does 0 damage"
+    "effects": [
+     {
+      "op": "CountX",
+      "count": {
+       "k": "Tools",
+       "where": "All"
+      }
+     },
+     {
+      "op": "PerX",
+      "per": 30
+     }
+    ]
    }
   }
  },
@@ -1900,9 +1968,14 @@
  },
  "sv10-74": {
   "ability": {
-   "trigger": "Passive",
-   "effects": [],
-   "approx": "trigger 'whenever the opponent evolves a Pokémon from hand, 4 counters on it' not in the language; left out"
+   "trigger": "OppEvolveFromHand",
+   "optional": false,
+   "effects": [
+    {
+     "op": "EventCounters",
+     "n": 4
+    }
+   ]
   }
  },
  "sv10-73": {
@@ -2091,7 +2164,7 @@
       "op": "SwitchSelf"
      }
     ],
-    "approx": "the Energy is attached just before the switch (same result)"
+    "approx": "the Energy is attached just before the switch: the same result, except that while the Defending-Pokémon lock 'no Energy from hand' (Cursed Roots) is on it, nothing can be attached (weaker)"
    },
    "Thunder Lance": {
     "effects": [
@@ -2344,8 +2417,17 @@
  "me2pt5-148": {
   "ability": {
    "trigger": "Passive",
-   "effects": [],
-   "approx": "+30 per Prize the opponent has taken (scaling passive boost) not in the language; left out"
+   "effects": [
+    {
+     "op": "PassiveBoost",
+     "amount": 30,
+     "self_only": true,
+     "per": {
+      "k": "PrizesTaken",
+      "side": "Opp"
+     }
+    }
+   ]
   },
   "attacks": {
    "Double-Edged Slash": {
@@ -2573,8 +2655,15 @@
  "sv8pt5-70": {
   "ability": {
    "trigger": "Passive",
-   "effects": [],
-   "approx": "'Pokémon with Metal Energy attached have no Retreat Cost' not in the language; left out"
+   "effects": [
+    {
+     "op": "PassiveRetreat",
+     "set": 0,
+     "filter": {
+      "has_energy": "Metal"
+     }
+    }
+   ]
   },
   "attacks": {
    "Iron Blaster": {
@@ -2654,8 +2743,28 @@
  "me55-108": {
   "attacks": {
    "Celebration": {
-    "effects": [],
-    "approx": "'take 2 Prize cards' (with exactly 30 cards in hand) not in the language; the attack does nothing"
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Cmp",
+       "a": {
+        "k": "Hand"
+       },
+       "op": "Eq",
+       "b": 30
+      },
+      "n": 2
+     },
+     {
+      "op": "TakePrizes",
+      "n": 2
+     },
+     {
+      "op": "ShuffleHandDraw",
+      "n": 0
+     }
+    ]
    },
    "Triple Smash": {
     "effects": [
@@ -2969,15 +3078,46 @@
  "zsv10pt5-63": {
   "ability": {
    "trigger": "Passive",
-   "effects": [],
-   "approx": "damage reduction for 'Pokémon with Metal Energy attached' not expressible (PassiveReduceAll filters the card only); left out"
+   "effects": [
+    {
+     "op": "PassiveReduceAll",
+     "amount": 20,
+     "filter": {
+      "has_energy": "Metal"
+     }
+    }
+   ]
   }
  },
  "sv7-101": {
   "ability": {
-   "trigger": "Passive",
-   "effects": [],
-   "approx": "abilities used from the hand (put onto the Bench) not in the language; left out"
+   "trigger": "InHand",
+   "effects": [
+    {
+     "op": "Require",
+     "cond": {
+      "c": "Cmp",
+      "a": {
+       "k": "InPlay",
+       "side": "Opp",
+       "filter": {
+        "stage": 2
+       }
+      },
+      "op": "Ge",
+      "b": 1
+     }
+    },
+    {
+     "op": "Require",
+     "cond": {
+      "c": "BenchSpace"
+     }
+    },
+    {
+     "op": "BenchSelfFromHand"
+    }
+   ]
   },
   "attacks": {
    "Hyper Ray": {

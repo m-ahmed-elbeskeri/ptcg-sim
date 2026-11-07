@@ -85,7 +85,7 @@
 "Harlequin": {"effects": [{"op": "Flip"}, {"op": "SkipUnless", "cond": {"c": "Heads"}, "n": 1}, {"op": "BothShuffleDraw", "me": 5, "opp": 3}, {"op": "SkipUnless", "cond": {"c": "Tails"}, "n": 1}, {"op": "BothShuffleDraw", "me": 3, "opp": 5}]},
 "Naveen": {"effects": [{"op": "Require", "cond": {"c": "MyDeckGe", "n": 1}}, {"op": "DiscardFromHand", "n": 60, "upto": true, "min_to_draw": 5}, {"op": "DrawUntil", "n": 5}]},
 "Rust Syndicate Grunt": {"effects": [{"op": "Require", "cond": {"c": "KoLastTurn"}}, {"op": "OppEnergyDiscard"}]},
-"Poké Vital A": {"effects": [{"op": "Heal", "amount": 150}], "approx": "'can't be put into your hand or deck from the discard pile' not enforced (e.g. Dedenne sv8-87 Electromagnetic Sonar can take it back from the discard pile)"},
+"Poké Vital A": {"effects": [{"op": "Heal", "amount": 150}], "no_recover": true},
 "Lacey": {"effects": [{"op": "ShuffleHandDraw", "n": 4}, {"op": "SkipUnless", "cond": {"c": "OppPrizesLe", "n": 3}, "n": 1}, {"op": "Draw", "n": 4}]},
 "Ethan's Adventure": {"effects": [{"op": "Search", "n": 3, "filter": {"kind": "Pokemon", "owner": "Ethan"}, "alt": {"kind": "BasicEnergy", "type": "Fire"}}]},
 "Drayton": {"effects": [{"op": "Search", "n": 2, "from": "Top", "look": 7, "filter": {"kind": "Pokemon"}, "n_main": 1, "alt": {"kind": "Trainer"}, "n_alt": 1}]},

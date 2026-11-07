@@ -1577,7 +1577,7 @@
    "Bug Out": {
     "effects": [],
     "damage": 0,
-    "approx": "Bug Out not encoded (needs: reveal the bottom 7 cards, count Pokemon with a named attack, shuffle those back, discard the rest); does nothing"
+    "approx": "not encoded: needs a count of only the Bug Out Pokémon among the bottom 7 while every revealed Pokémon is shuffled back (one Search can't count one set and return another; Search dest Bottom from Bottom re-offers the moved card); does nothing (weaker)"
    }
   }
  },
@@ -1780,15 +1780,14 @@
    "Supernatural Shapeshifter": {
     "effects": [
      {
-      "op": "Search",
-      "n": 1,
-      "look": 1,
-      "min": 1,
-      "from": "Top",
-      "dest": "Discard"
+      "op": "UseTrainer",
+      "from": "MillTop",
+      "filter": {
+       "kind": "Supporter"
+      }
      }
     ],
-    "approx": "weaker: only the top card is discarded; 'if it is a Supporter, use its effect as this attack's effect' is missing (needs: run a discarded card's effect)"
+    "approx": "UseTrainer can't run a Supporter with modes or a discard cost (Kieran, Canari, Iris's Fighting Spirit, Morty's Conviction): if one of those is discarded, nothing happens (weaker)"
    }
   }
  },
@@ -1873,7 +1872,7 @@
    "Bug Out": {
     "effects": [],
     "damage": 0,
-    "approx": "Bug Out not encoded (needs: reveal the bottom 7 cards, count Pokemon with a named attack, shuffle those back, discard the rest); does nothing"
+    "approx": "not encoded: needs a count of only the Bug Out Pokémon among the bottom 7 while every revealed Pokémon is shuffled back (one Search can't count one set and return another; Search dest Bottom from Bottom re-offers the moved card); does nothing (weaker)"
    }
   }
  },
@@ -2572,7 +2571,7 @@
   "ability": {
    "trigger": "Passive",
    "effects": [],
-   "approx": "'switch in 1 of the opponent's Benched Pokemon with 90 HP or less remaining' not encoded (no remaining-HP filter for gusts; an unrestricted gust would be stronger)"
+   "approx": "Gust has no target filter (90 HP or less remaining); an unrestricted gust would be stronger, so it is left out"
   },
   "attacks": {
    "Swift": {
@@ -2614,8 +2613,18 @@
  "me2-4": {
   "attacks": {
    "Juggernaut Horn": {
-    "effects": [],
-    "approx": "'+ the damage this Pokemon took from attacks during the opponent's last turn' not encoded (no damage-taken-last-turn scaler); only the base 100 is done"
+    "effects": [
+     {
+      "op": "CountX",
+      "count": {
+       "k": "DamageTakenLastTurn"
+      }
+     },
+     {
+      "op": "PerX",
+      "per": 10
+     }
+    ]
    },
    "Mountain Ramming": {
     "effects": [
@@ -2849,296 +2858,41 @@
    "Re-Brew": {
     "effects": [
      {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "DiscardHas",
-       "n": 1,
+      "op": "CountX",
+      "count": {
+       "k": "Discard",
        "filter": {
         "kind": "BasicEnergy",
         "type": "Grass"
        }
-      },
-      "n": 2
+      }
      },
      {
-      "op": "SkipIf",
+      "op": "SkipUnless",
       "cond": {
-       "c": "DiscardHas",
-       "n": 2,
-       "filter": {
-        "kind": "BasicEnergy",
-        "type": "Grass"
-       }
+       "c": "XGe",
+       "n": 1
       },
-      "n": 1
+      "n": 2
      },
      {
       "op": "PlaceCounters",
       "n": 2,
-      "where": "Any"
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "DiscardHas",
-       "n": 2,
-       "filter": {
-        "kind": "BasicEnergy",
-        "type": "Grass"
-       }
-      },
-      "n": 2
-     },
-     {
-      "op": "SkipIf",
-      "cond": {
-       "c": "DiscardHas",
-       "n": 3,
-       "filter": {
-        "kind": "BasicEnergy",
-        "type": "Grass"
-       }
-      },
-      "n": 1
-     },
-     {
-      "op": "PlaceCounters",
-      "n": 4,
-      "where": "Any"
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "DiscardHas",
-       "n": 3,
-       "filter": {
-        "kind": "BasicEnergy",
-        "type": "Grass"
-       }
-      },
-      "n": 2
-     },
-     {
-      "op": "SkipIf",
-      "cond": {
-       "c": "DiscardHas",
-       "n": 4,
-       "filter": {
-        "kind": "BasicEnergy",
-        "type": "Grass"
-       }
-      },
-      "n": 1
-     },
-     {
-      "op": "PlaceCounters",
-      "n": 6,
-      "where": "Any"
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "DiscardHas",
-       "n": 4,
-       "filter": {
-        "kind": "BasicEnergy",
-        "type": "Grass"
-       }
-      },
-      "n": 2
-     },
-     {
-      "op": "SkipIf",
-      "cond": {
-       "c": "DiscardHas",
-       "n": 5,
-       "filter": {
-        "kind": "BasicEnergy",
-        "type": "Grass"
-       }
-      },
-      "n": 1
-     },
-     {
-      "op": "PlaceCounters",
-      "n": 8,
-      "where": "Any"
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "DiscardHas",
-       "n": 5,
-       "filter": {
-        "kind": "BasicEnergy",
-        "type": "Grass"
-       }
-      },
-      "n": 2
-     },
-     {
-      "op": "SkipIf",
-      "cond": {
-       "c": "DiscardHas",
-       "n": 6,
-       "filter": {
-        "kind": "BasicEnergy",
-        "type": "Grass"
-       }
-      },
-      "n": 1
-     },
-     {
-      "op": "PlaceCounters",
-      "n": 10,
-      "where": "Any"
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "DiscardHas",
-       "n": 6,
-       "filter": {
-        "kind": "BasicEnergy",
-        "type": "Grass"
-       }
-      },
-      "n": 2
-     },
-     {
-      "op": "SkipIf",
-      "cond": {
-       "c": "DiscardHas",
-       "n": 7,
-       "filter": {
-        "kind": "BasicEnergy",
-        "type": "Grass"
-       }
-      },
-      "n": 1
-     },
-     {
-      "op": "PlaceCounters",
-      "n": 12,
-      "where": "Any"
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "DiscardHas",
-       "n": 7,
-       "filter": {
-        "kind": "BasicEnergy",
-        "type": "Grass"
-       }
-      },
-      "n": 2
-     },
-     {
-      "op": "SkipIf",
-      "cond": {
-       "c": "DiscardHas",
-       "n": 8,
-       "filter": {
-        "kind": "BasicEnergy",
-        "type": "Grass"
-       }
-      },
-      "n": 1
-     },
-     {
-      "op": "PlaceCounters",
-      "n": 14,
-      "where": "Any"
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "DiscardHas",
-       "n": 8,
-       "filter": {
-        "kind": "BasicEnergy",
-        "type": "Grass"
-       }
-      },
-      "n": 2
-     },
-     {
-      "op": "SkipIf",
-      "cond": {
-       "c": "DiscardHas",
-       "n": 9,
-       "filter": {
-        "kind": "BasicEnergy",
-        "type": "Grass"
-       }
-      },
-      "n": 1
-     },
-     {
-      "op": "PlaceCounters",
-      "n": 16,
-      "where": "Any"
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "DiscardHas",
-       "n": 9,
-       "filter": {
-        "kind": "BasicEnergy",
-        "type": "Grass"
-       }
-      },
-      "n": 2
-     },
-     {
-      "op": "SkipIf",
-      "cond": {
-       "c": "DiscardHas",
-       "n": 10,
-       "filter": {
-        "kind": "BasicEnergy",
-        "type": "Grass"
-       }
-      },
-      "n": 1
-     },
-     {
-      "op": "PlaceCounters",
-      "n": 18,
-      "where": "Any"
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "DiscardHas",
-       "n": 10,
-       "filter": {
-        "kind": "BasicEnergy",
-        "type": "Grass"
-       }
-      },
-      "n": 1
-     },
-     {
-      "op": "PlaceCounters",
-      "n": 20,
-      "where": "Any"
+      "where": "Any",
+      "per_x": true
      },
      {
       "op": "Search",
       "n": 60,
       "min": 60,
+      "from": "Discard",
       "filter": {
        "kind": "BasicEnergy",
        "type": "Grass"
       },
-      "from": "Discard",
       "dest": "Deck"
      }
-    ],
-    "approx": "exact up to 10 Basic Grass Energy in the discard pile; with more, still only 20 counters (attack skip conditions only reach the first 32 effects)"
+    ]
    },
    "Matcha Splash": {
     "effects": [
@@ -3152,9 +2906,23 @@
  },
  "me4-7": {
   "ability": {
-   "trigger": "Passive",
-   "effects": [],
-   "approx": "'3 counters on the Attacking Pokemon per Grass Energy attached' not encoded (no DamageAttacker scaled by attached energy of a type)"
+   "trigger": "OnDamaged",
+   "active_only": true,
+   "effects": [
+    {
+     "op": "CountX",
+     "count": {
+      "k": "EnergyUnits",
+      "where": "Self",
+      "etype": "Grass"
+     }
+    },
+    {
+     "op": "DamageAttacker",
+     "amount": 30,
+     "per_x": true
+    }
+   ]
   },
   "attacks": {
    "Impound": {

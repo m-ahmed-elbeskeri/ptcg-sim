@@ -159,18 +159,22 @@
    {
     "op": "SkipUnless",
     "cond": {
-     "c": "StadiumIs",
-     "filter": {
-      "name": "Community Center"
-     }
+     "c": "MyDeckGe",
+     "n": 1
     },
+    "n": 3
+   },
+   {
+    "op": "Draw",
     "n": 2
    },
    {
     "op": "SkipUnless",
     "cond": {
-     "c": "MyDeckGe",
-     "n": 1
+     "c": "StadiumIs",
+     "filter": {
+      "name": "Community Center"
+     }
     },
     "n": 1
    },
@@ -183,13 +187,8 @@
      "name": "Caretaker"
     },
     "dest": "Deck"
-   },
-   {
-    "op": "Draw",
-    "n": 2
    }
-  ],
-  "approx": "this Caretaker is shuffled from the discard pile into the deck before the draw (another discarded Caretaker may be the one taken; same result)"
+  ]
  },
  "Celebratory Fanfare": {
   "effects": [],
@@ -199,10 +198,17 @@
     "amount": 10
    },
    {
+    "op": "SkipUnless",
+    "cond": {
+     "c": "XGe",
+     "n": 1
+    },
+    "n": 1
+   },
+   {
     "op": "EndTurn"
    }
-  ],
-  "approx": "the turn ends even if no damage was healed (weaker, in a pointless case)"
+  ]
  },
  "Clemont's Quick Wit": {
   "effects": [
@@ -228,29 +234,27 @@
   ]
  },
  "Deduction Kit": {
-  "effects": [],
-  "modes": [
-   [
-    {
-     "op": "Search",
-     "n": 3,
-     "min": 3,
-     "from": "Top",
-     "look": 3,
-     "dest": "Top"
-    }
-   ],
-   [
-    {
-     "op": "Search",
-     "n": 0,
-     "from": "Top",
-     "look": 3,
-     "rest": "Bottom"
-    }
-   ]
-  ],
-  "approx": "the choice (reorder vs. shuffle onto the bottom) is made before looking at the 3 cards (weaker); in the bottom mode the 3 cards go to the bottom unshuffled (the snapshot engine lacks rest ShuffleBottom; the owner may know their order)"
+  "effects": [
+   {
+    "op": "Search",
+    "n": 3,
+    "min": 3,
+    "from": "Top",
+    "look": 3,
+    "dest": "Top"
+   },
+   {
+    "op": "Optional",
+    "n": 1
+   },
+   {
+    "op": "Search",
+    "n": 0,
+    "from": "Top",
+    "look": 3,
+    "rest": "ShuffleBottom"
+   }
+  ]
  },
  "Dizzying Valley": {
   "effects": [
@@ -453,8 +457,17 @@
   ]
  },
  "Roxie's Performance": {
-  "effects": [],
-  "approx": "needs-R5: the opponent's Poisoned Pokémon can't retreat during their next turn; does nothing"
+  "effects": [
+   {
+    "op": "RetreatLockNext",
+    "side": "Opp",
+    "filter": {
+     "status": [
+      "Poisoned"
+     ]
+    }
+   }
+  ]
  },
  "TM Machine": {
   "effects": [
@@ -530,18 +543,22 @@
    {
     "op": "SkipUnless",
     "cond": {
-     "c": "StadiumIs",
-     "filter": {
-      "name_has": "Legendary"
-     }
+     "c": "MyDeckGe",
+     "n": 1
     },
+    "n": 3
+   },
+   {
+    "op": "Draw",
     "n": 2
    },
    {
     "op": "SkipUnless",
     "cond": {
-     "c": "MyDeckGe",
-     "n": 1
+     "c": "StadiumIs",
+     "filter": {
+      "name_has": "Legendary"
+     }
     },
     "n": 1
    },
@@ -554,13 +571,8 @@
      "name": "Tate & Liza's Training"
     },
     "dest": "Hand"
-   },
-   {
-    "op": "Draw",
-    "n": 2
    }
-  ],
-  "approx": "this card is taken back from the discard pile before the draw (another discarded copy may be the one taken; same result)"
+  ]
  },
  "Team Rocket's Hypnotizer": {
   "effects": [],
@@ -576,7 +588,38 @@
  },
  "Technical Machine: Fluorite": {
   "effects": [],
-  "approx": "needs-R5: attacks granted by a Tool, and the end-of-turn self discard; does nothing"
+  "attacks": [
+   {
+    "name": "Fluorite",
+    "cost": [
+     "Grass",
+     "Water",
+     "Psychic"
+    ],
+    "damage": 0,
+    "effects": [
+     {
+      "op": "DiscardEnergy",
+      "who": "Self",
+      "all": true
+     },
+     {
+      "op": "HealAll",
+      "full": true,
+      "filter": {
+       "tera": true
+      }
+     }
+    ]
+   }
+  ],
+  "end_turn": [
+   {
+    "op": "DiscardTools",
+    "who": "Self",
+    "all": true
+   }
+  ]
  },
  "Treasure Tracker": {
   "effects": [

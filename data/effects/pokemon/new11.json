@@ -287,8 +287,17 @@
  "me1-99": {
   "attacks": {
    "All-You-Can-Grab": {
-    "effects": [],
-    "approx": "needs-R5: coin-until-tails count as the number of cards to search (Search has no per_x); does nothing (weaker)"
+    "effects": [
+     {
+      "op": "CoinCount",
+      "until_tails": true
+     },
+     {
+      "op": "Search",
+      "n": 0,
+      "per_x": true
+     }
+    ]
    }
   }
  },
@@ -1178,8 +1187,19 @@
  "me1-66": {
   "attacks": {
    "Horrifying Bite": {
-    "effects": [],
-    "approx": "needs-R5: coin-until-tails count of random cards from the opponent's hand shuffled into their deck; left out, only the 30 damage (weaker)"
+    "effects": [
+     {
+      "op": "CoinCount",
+      "until_tails": true
+     },
+     {
+      "op": "OppHandRandom",
+      "n": 1,
+      "per_x": true,
+      "dest": "Deck",
+      "reveal": true
+     }
+    ]
    }
   }
  },
@@ -1623,34 +1643,60 @@
  "me4-39": {
   "attacks": {
    "Cursed Roots": {
-    "effects": [],
-    "approx": "needs-R5: 'Energy can't be attached from the opponent's hand to the Defending Pokémon' next turn; left out, only the 30 damage (weaker)"
+    "effects": [
+     {
+      "op": "DefenderLock",
+      "attach_from_hand": true
+     }
+    ]
    },
    "Overwhelming Pain": {
     "effects": [
      {
-      "op": "PerOppCounter",
+      "op": "CountX",
+      "count": {
+       "k": "Counters",
+       "side": "Opp",
+       "where": "All"
+      }
+     },
+     {
+      "op": "PerX",
       "per": 10
      }
-    ],
-    "approx": "counts only the damage counters on the opponent's Active, not on all of their Pokémon (weaker)"
+    ]
    }
   }
  },
  "me4-41": {
   "attacks": {
    "Horrifying Rondo": {
-    "effects": [],
-    "approx": "needs-R5: scaler per own Benched Pokémon with damage counters; only the base 30 (weaker)"
+    "effects": [
+     {
+      "op": "CountX",
+      "count": {
+       "k": "InPlay",
+       "where": "Bench",
+       "filter": {
+        "damaged": true
+       }
+      }
+     },
+     {
+      "op": "PerX",
+      "per": 50
+     }
+    ]
    },
    "Ghostly Touch": {
     "effects": [
      {
-      "op": "OppDiscardFromHand",
-      "n": 1
+      "op": "OppHandRandom",
+      "n": 1,
+      "dest": "Discard",
+      "reveal": true
      }
-    ],
-    "approx": "needs-R5: random discard from the opponent's hand; the opponent chooses the card instead (weaker)"
+    ]
    }
   }
  },
@@ -1933,7 +1979,7 @@
   "attacks": {
    "Happy Return": {
     "effects": [],
-    "approx": "needs-R5: put 1 of my Benched Pokémon and all attached cards into my hand (attack form of ToHand); does nothing (weaker)"
+    "approx": "ToHand is a Trainer-target op; no attack op puts a chosen Benched Pokémon and its attached cards into the hand; does nothing (weaker)"
    }
   }
  },

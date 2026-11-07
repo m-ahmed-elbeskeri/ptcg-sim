@@ -3338,7 +3338,7 @@ fn r5p0_strict_loading_names_card_op_and_field() {
     let e = Pool::from_json(r#"[{"name":"Y","kind":"Pokemon","hp":60,"attacks":[{"name":"Bonk","effects":[{"op":"SkipUnless","n":1,"cond":{"c":"XGe","n":1,"zz":2}}]}]}]"#).err().unwrap();
     assert!(e.contains("attack \"Bonk\"") && e.contains("c XGe") && e.contains("`zz`"), "{e}");
     // declared-but-unimplemented parts (later packages) are load errors, not runtime panics
-    // (R5 P1 implemented F31 / Cmp / the Count kinds; P2's DamageTakenLastTurn is still pending)
+    // (R5 P1 implemented F31 / Cmp / the Count kinds; the final pass enabled DamageTakenLastTurn)
     for j in [
         r#"{"op":"SkipUnless","n":1,"cond":{"c":"ActiveMatch","filter":{"damaged":true}}}"#,
         r#"{"op":"SkipUnless","n":1,"cond":{"c":"Cmp","a":{"k":"X"},"op":"Ge","b":1}}"#,
@@ -3347,8 +3347,8 @@ fn r5p0_strict_loading_names_card_op_and_field() {
         let text = format!(r#"[{{"name":"Y","kind":"Pokemon","hp":60,"attacks":[{{"name":"Bonk","effects":[{j}]}}]}}]"#);
         assert!(Pool::from_json(&text).is_ok(), "{j}");
     }
-    let e = Pool::from_json(r#"[{"name":"Y","kind":"Pokemon","hp":60,"ability":{"name":"A","trigger":"Passive","effects":[{"op":"PassiveBoost","amount":10,"per":{"k":"DamageTakenLastTurn"}}]}}]"#).err().unwrap();
-    assert!(e.contains("DamageTakenLastTurn") && e.contains("not implemented"), "{e}");
+    // the R5 final pass removed the last pending guard (DamageTakenLastTurn): it loads now
+    assert!(Pool::from_json(r#"[{"name":"Y","kind":"Pokemon","hp":60,"ability":{"name":"A","trigger":"Passive","effects":[{"op":"PassiveBoost","amount":10,"per":{"k":"DamageTakenLastTurn"}}]}}]"#).is_ok());
     // Count Const / X and a bare number parse
     assert!(Pool::from_json(r#"[{"name":"Y","kind":"Pokemon","hp":60,"ability":{"name":"A","trigger":"Passive","effects":[{"op":"PassiveBoost","amount":10,"per":3}]}}]"#).is_ok());
     let e = Pool::from_json(r#"[{"name":"Y","kind":"Pokemon","hp":60,"ability":{"name":"A","trigger":"OnBench","triggers":["OnEvolve"],"effects":[]}}]"#).err().unwrap();

@@ -73,8 +73,34 @@
   ]
  },
  "Amarys": {
-  "effects": [],
-  "approx": "the end-of-turn drawback (discard your hand if you have 5+ cards) can't be expressed, so the Draw 4 is left out too; does nothing (weaker)"
+  "effects": [
+   {
+    "op": "Draw",
+    "n": 4
+   },
+   {
+    "op": "Delayed",
+    "when": "EndOfThisTurn",
+    "n": 2,
+    "on": "Player"
+   },
+   {
+    "op": "SkipUnless",
+    "cond": {
+     "c": "Cmp",
+     "a": {
+      "k": "Hand"
+     },
+     "op": "Ge",
+     "b": 5
+    },
+    "n": 1
+   },
+   {
+    "op": "DiscardTo",
+    "n": 0
+   }
+  ]
  },
  "Ancient Booster Energy Capsule": {
   "effects": [
@@ -154,8 +180,28 @@
   }
  },
  "Antique Jaw Fossil": {
-  "effects": [],
-  "approx": "playing an Item as a 60-HP Basic Colorless Pokémon not expressible; does nothing"
+  "play_as": {
+   "hp": 60,
+   "type": "Colorless",
+   "no_retreat": true,
+   "status_immune": true,
+   "ability": {
+    "name": "Intimidating Jaw",
+    "trigger": "Passive",
+    "effects": [
+     {
+      "op": "Require",
+      "cond": {
+       "c": "SelfActive"
+      }
+     },
+     {
+      "op": "PassiveWeakenOpp",
+      "amount": 30
+     }
+    ]
+   }
+  }
  },
  "Antique Plume Fossil": {
   "play_as": {
@@ -801,8 +847,31 @@
   ]
  },
  "Heavy Baton": {
+  "active_only": true,
+  "ko_only": true,
   "effects": [],
-  "approx": "no Tool trigger 'Knocked Out while Active with a Retreat Cost of exactly 4'; does nothing (weaker)"
+  "on_damaged": [
+   {
+    "op": "SkipUnless",
+    "cond": {
+     "c": "SelfMatch",
+     "filter": {
+      "retreat": 4
+     }
+    },
+    "n": 1
+   },
+   {
+    "op": "MoveEnergy",
+    "from": "Self",
+    "to": "OwnBench",
+    "n": 3,
+    "upto": true,
+    "filter": {
+     "kind": "BasicEnergy"
+    }
+   }
+  ]
  },
  "Hyper Aroma": {
   "effects": [
@@ -962,7 +1031,33 @@
  },
  "Mega Rayquaza Cap": {
   "effects": [],
-  "approx": "an attack granted by a Tool (Delta Gift) not expressible; does nothing"
+  "attacks": [
+   {
+    "name": "Delta Gift",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": 0,
+    "effects": [
+     {
+      "op": "Attach",
+      "from": "Deck",
+      "n": 6,
+      "filter": {
+       "kind": "BasicEnergy"
+      },
+      "to": {
+       "filter": {
+        "has_card": {
+         "name": "Mega Rayquaza Cap"
+        }
+       }
+      },
+      "each_target": true
+     }
+    ]
+   }
+  ]
  },
  "Megaton Blower": {
   "effects": [
@@ -1003,8 +1098,19 @@
   ]
  },
  "Neutralization Zone": {
-  "effects": [],
-  "approx": "Stadium damage prevention (Pokémon without a Rule Box vs. attacks from Pokémon ex) not expressible; does nothing"
+  "effects": [
+   {
+    "op": "StadiumReduce",
+    "prevent": true,
+    "filter": {
+     "rule_box": false
+    },
+    "attacker": {
+     "ex": true
+    }
+   }
+  ],
+  "no_recover": true
  },
  "Ogre's Mask": {
   "effects": [

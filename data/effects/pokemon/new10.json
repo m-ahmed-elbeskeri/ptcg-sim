@@ -485,15 +485,15 @@
    "Frightening Pattern": {
     "effects": [
      {
-      "op": "LockDefenderAttack"
+      "op": "DefenderLock",
+      "attack": true
      }
-    ],
-    "approx": "needs-R5: 'the Defending Pokémon can't use attacks' approximated by locking 1 of its attacks (attacker's pick); weaker"
+    ]
    },
    "Bug Out": {
     "effects": [],
     "damage": 0,
-    "approx": "needs-R5: reveal the bottom 7 cards, count Pokémon with the Bug Out attack, shuffle those back, discard the rest; does nothing"
+    "approx": "not encoded: needs a count of only the Bug Out Pokémon among the bottom 7 while every revealed Pokémon is shuffled back (one Search can't count one set and return another; Search dest Bottom from Bottom re-offers the moved card); does nothing (weaker)"
    }
   }
  },
@@ -830,7 +830,7 @@
       "status": "Confused"
      }
     ],
-    "approx": "needs-R5: Confusion with 8 damage counters instead of 3; normal Confusion (weaker)"
+    "approx": "the Confusion self-damage is a fixed 30 in do_attack (no per-Confusion counter amount); normal Confusion (weaker)"
    },
    "Thunderous Bolt": {
     "effects": [

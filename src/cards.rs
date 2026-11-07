@@ -1018,10 +1018,8 @@ fn count_from_value(v: serde_json::Value) -> Result<Count, String> {
         return i16::try_from(n).map(|n| Count::Const { n }).map_err(|_| format!("count {n} out of range"));
     }
     let c = Count::deserialize(v).map_err(|e| e.to_string())?;
-    // [R5 P1] `Game::count` evaluates every kind except P2's damage memory
-    if matches!(c, Count::DamageTakenLastTurn) {
-        PENDING.with(|t| t.borrow_mut().push("Count DamageTakenLastTurn (F37 damage memory, Round 5 P2)"));
-    }
+    // [R5 P1] `Game::count` evaluates every kind (P2 added the damage memory; the loader guard for
+    // `DamageTakenLastTurn` was removed in the R5 final pass: Mega Heracross ex Juggernaut Horn)
     Ok(c)
 }
 
@@ -1954,8 +1952,8 @@ pub enum Effect {
     },
     /// stadium: no damage counters are put on Benched Pokémon by effects of the opponent's attacks / abilities
     NoBenchCounters,
-    /// passive: this Pokémon gets +amount HP (`per`: amount × this count, F32 §10; parsed by P1, the
-    /// multiplier is applied in P2's `hp()` — a load error until then)
+    /// passive: this Pokémon gets +amount HP (`per`: amount × this count, F32 §10; self = this Pokémon;
+    /// multiplied in `hp()` since the R5 final pass)
     PassiveHp {
         amount: u16,
         #[serde(default, deserialize_with = "de_hp_per")]
@@ -2642,13 +2640,9 @@ pub enum CoinFace {
     Tails,
 }
 
-/// `PassiveHp.per` (R5 P1 parses it; P2 multiplies it in `hp()` and removes this guard)
+/// `PassiveHp.per` (R5 P1 parses it; the R5 final pass multiplies it in `hp()` and removed the guard)
 fn de_hp_per<'de, D: Deserializer<'de>>(d: D) -> Result<Option<Count>, D::Error> {
-    let c = de_count_opt(d)?;
-    if c.is_some() {
-        PENDING.with(|t| t.borrow_mut().push("PassiveHp.per (multiplied in hp(), Round 5 P2)"));
-    }
-    Ok(c)
+    de_count_opt(d)
 }
 
 impl Effect {

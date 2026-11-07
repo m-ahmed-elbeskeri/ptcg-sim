@@ -195,46 +195,40 @@
     {
      "op": "PlaceCounters",
      "n": 2,
-     "where": "Any"
+     "where": "Any",
+     "targets": 2
     }
-   ],
-   "approx": "only 1 of the opponent's Pokémon gets 2 counters (no op for 2 distinct counter targets; two PlaceCounters could stack on one)"
+   ]
   },
   "attacks": {
    "Assassin's Return": {
     "effects": [
      {
-      "op": "SkipIf",
-      "cond": {
-       "c": "SelfHasCard",
-       "filter": {
-        "kind": "Tool"
-       }
-      },
-      "n": 3
-     },
-     {
       "op": "Optional",
-      "n": 2
+      "n": 1
      },
      {
-      "op": "DiscardEnergy",
-      "who": "Self",
-      "all": true
-     },
-     {
-      "op": "SelfToHand"
+      "op": "SelfToHand",
+      "discard_attached": true
      }
-    ],
-    "approx": "can't return it while a Pokémon Tool is attached (SelfToHand would put the Tool into hand instead of discarding it)"
+    ]
    }
   }
  },
  "sv10-123": {
   "attacks": {
    "Corrosive Sludge": {
-    "effects": [],
-    "approx": "not encoded: delayed 'at the end of your opponent's next turn discard the Defending Pokémon' has no op; does nothing"
+    "effects": [
+     {
+      "op": "Delayed",
+      "when": "EndOfOppTurn",
+      "n": 1
+     },
+     {
+      "op": "DiscardFromPlay",
+      "who": "OppActive"
+     }
+    ]
    }
   }
  },
@@ -638,8 +632,15 @@
  "me3-53": {
   "attacks": {
    "Soul Destroyer": {
-    "effects": [],
-    "approx": "not encoded: KO each opponent's Pokémon with 50 HP or less remaining has no op; does nothing"
+    "effects": [
+     {
+      "op": "KnockOut",
+      "where": "Each",
+      "filter": {
+       "hp_left_le": 50
+      }
+     }
+    ]
    },
    "Dark Strike": {
     "effects": [
@@ -2281,8 +2282,7 @@
       "type": "Fighting"
      }
     }
-   ],
-   "approx": "2+ Garganacl don't stack (the engine counts each ability name once)"
+   ]
   }
  },
  "dlr-51": {

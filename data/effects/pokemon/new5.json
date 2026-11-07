@@ -110,19 +110,19 @@
    "active_only": false,
    "effects": [
     {
-     "op": "SkipUnless",
-     "cond": {
-      "c": "SelfHasEnergy",
+     "op": "CountX",
+     "count": {
+      "k": "EnergyUnits",
+      "where": "Self",
       "etype": "Metal"
-     },
-     "n": 1
+     }
     },
     {
      "op": "DamageAttacker",
-     "amount": 20
+     "amount": 20,
+     "per_x": true
     }
-   ],
-   "approx": "2 counters if any Metal Energy is attached; does not scale per Metal Energy (needs a per-energy trigger amount); weaker"
+   ]
   },
   "attacks": {
    "Rock Tomb": {
@@ -246,8 +246,16 @@
  "mep-85": {
   "ability": {
    "trigger": "Passive",
-   "effects": [],
-   "approx": "not encoded: needs a bench-conditional team damage shield against attackers with 2 or less Energy attached (attacker energy-count filter); weaker"
+   "effects": [
+    {
+     "op": "PassiveReduceAll",
+     "prevent": true,
+     "attacker": {
+      "energy_le": 2
+     },
+     "bench_only": true
+    }
+   ]
   }
  },
  "sv6-119": {
@@ -577,7 +585,7 @@
   "attacks": {
    "Plentiful Pollen": {
     "effects": [],
-    "approx": "delayed 'during your next turn, if the Defending Pokemon is Knocked Out, take 2 more Prizes' not expressible; left out (weaker)"
+    "approx": "'if the Defending Pokémon is Knocked Out during your next turn, take 2 more Prizes' has no op (TurnPrizeBonus would also reward KOs of other Pokémon: stronger); left out (weaker)"
    }
   }
  },
@@ -1186,8 +1194,27 @@
   },
   "attacks": {
    "Synchro Shot": {
-    "effects": [],
-    "approx": "needs an equal-hand-size condition; the +90 is left out (weaker)"
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Cmp",
+       "a": {
+        "k": "Hand"
+       },
+       "op": "Eq",
+       "b": {
+        "k": "Hand",
+        "side": "Opp"
+       }
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 90
+     }
+    ]
    }
   }
  },
@@ -1216,8 +1243,17 @@
  "me5-32": {
   "attacks": {
    "Intense Kiss": {
-    "effects": [],
-    "approx": "delayed 'discard the Defending Pokemon at the end of the opponent's next turn' not expressible; no effect (weaker)"
+    "effects": [
+     {
+      "op": "Delayed",
+      "when": "EndOfOppTurn",
+      "n": 1
+     },
+     {
+      "op": "DiscardFromPlay",
+      "who": "OppActive"
+     }
+    ]
    },
    "Psy Bolt": {
     "effects": [
@@ -1325,26 +1361,62 @@
  "me5-38": {
   "ability": {
    "trigger": "Passive",
-   "effects": [],
-   "approx": "not encoded: needs a passive +1 Colorless Retreat Cost on the opponent's Active; weaker"
+   "effects": [
+    {
+     "op": "PassiveRetreat",
+     "delta": 1,
+     "side": "Opp",
+     "where": "Active"
+    }
+   ]
   },
   "attacks": {
    "Phantom Maze": {
-    "effects": [],
-    "approx": "needs a per-Colorless-in-opponent's-Retreat-Cost scaler; the bonus is left out (weaker)"
+    "effects": [
+     {
+      "op": "CountX",
+      "count": {
+       "k": "Retreat",
+       "side": "Opp",
+       "where": "Active"
+      }
+     },
+     {
+      "op": "PerX",
+      "per": 50
+     }
+    ]
    }
   }
  },
  "me5-115": {
   "ability": {
    "trigger": "Passive",
-   "effects": [],
-   "approx": "not encoded: needs a passive +1 Colorless Retreat Cost on the opponent's Active; weaker"
+   "effects": [
+    {
+     "op": "PassiveRetreat",
+     "delta": 1,
+     "side": "Opp",
+     "where": "Active"
+    }
+   ]
   },
   "attacks": {
    "Phantom Maze": {
-    "effects": [],
-    "approx": "needs a per-Colorless-in-opponent's-Retreat-Cost scaler; the bonus is left out (weaker)"
+    "effects": [
+     {
+      "op": "CountX",
+      "count": {
+       "k": "Retreat",
+       "side": "Opp",
+       "where": "Active"
+      }
+     },
+     {
+      "op": "PerX",
+      "per": 50
+     }
+    ]
    }
   }
  },
@@ -2444,17 +2516,24 @@
  "me3-24": {
   "ability": {
    "trigger": "Passive",
-   "effects": [],
-   "approx": "not encoded: needs a damage-reduction filter 'Pokemon with Water Energy attached'; weaker"
+   "effects": [
+    {
+     "op": "PassiveReduceAll",
+     "amount": 50,
+     "filter": {
+      "has_energy": "Water"
+     }
+    }
+   ]
   },
   "attacks": {
    "Freezing Chill": {
     "effects": [
      {
-      "op": "LockDefenderAttack"
+      "op": "DefenderLock",
+      "attack": true
      }
-    ],
-    "approx": "locks only 1 attack picked by the attacker instead of all of the Defending Pokemon's attacks (weaker)"
+    ]
    }
   }
  },
