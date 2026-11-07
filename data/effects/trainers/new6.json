@@ -77,6 +77,7 @@
   "approx": "Special Condition recovery / immunity granted by a Tool not expressible; only the +60 HP (weaker)"
  },
  "Ange Floette": {
+  "stadium_after": "Prism Tower",
   "effects": [
    {
     "op": "Require",
@@ -94,8 +95,7 @@
      "name": "Mega Floette ex"
     }
    }
-  ],
-  "approx": "can't be played during the same turn as Prism Tower (only 1 Stadium per turn is enforced) (weaker)"
+  ]
  },
  "Antique Armor Fossil": {
   "effects": [],
@@ -431,8 +431,29 @@
   ]
  },
  "Core Memory": {
+  "user": {
+   "name": "Mega Zygarde ex"
+  },
   "effects": [],
-  "approx": "an attack granted by a Tool not expressible; does nothing"
+  "attacks": [
+   {
+    "name": "Geobuster",
+    "cost": [
+     "Fighting",
+     "Fighting",
+     "Fighting",
+     "Fighting"
+    ],
+    "damage": 350,
+    "effects": [
+     {
+      "op": "DiscardEnergy",
+      "who": "Self",
+      "all": true
+     }
+    ]
+   }
+  ]
  },
  "Custom Vest": {
   "effects": [
@@ -977,9 +998,16 @@
    {
     "op": "ToolRetreat",
     "n": 1
+   },
+   {
+    "op": "ToolRetreat",
+    "set": 0,
+    "cond": {
+     "c": "SelfHpLeftLe",
+     "n": 30
+    }
    }
-  ],
-  "approx": "'no Retreat Cost at 30 HP or less remaining' not expressible; only 1 Colorless less (weaker)"
+  ]
  },
  "Scramble Switch": {
   "effects": [

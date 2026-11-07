@@ -399,9 +399,88 @@ pub fn heuristic_score(pool: &Pool, g: &Game, a: Action) -> f32 {
     score_move(pool, g, a)
 }
 
+thread_local! {
+    /// [R5 P3] `score_move` is scoring the move without its trigger penalty
+    static P3_GUARD: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
+/// [R5 P3] What the opponent's event triggers (F43) cost the mover: damage counters that an Attach (Gnawing Curse,
+/// Electrified Incisors), an Evolve (Darkest Impulse, at most 1) or a Retreat (Holes) would put on the Pokémon,
+/// in score points (a KO costs 200); a Daydream lock that ends the turn costs 50.
+pub fn trigger_penalty(pool: &Pool, g: &Game, a: Action) -> f32 {
+    let p = g.actor();
+    let o = 1 - p;
+    let (t, s) = match a {
+        Action::Attach(_, s) => (Trigger::OppAttachFromHand, s as usize),
+        Action::Evolve(_, s) => (Trigger::OppEvolveFromHand, s as usize),
+        Action::Retreat(_) => (Trigger::OppActiveToBench, 0),
+        _ => return 0.0,
+    };
+    let pl = &g.p[p];
+    if s >= pl.n as usize {
+        return 0.0;
+    }
+    let sl = &pl.slots[s];
+    let mut counters = 0u16;
+    let mut pen = 0.0;
+    for h in 0..g.p[o].n as usize {
+        let Some(ab) = &pool.card(g.p[o].slots[h].top()).ability else { continue };
+        if !ab.has_trigger(t) || g.ability_off(pool, o, h) || (ab.ev_active_only && h != 0) {
+            continue;
+        }
+        let n: u16 = ab.effects.iter().map(|e| if let Effect::EventCounters { n } = *e { n as u16 } else { 0 }).sum();
+        counters = if t == Trigger::OppEvolveFromHand { counters.max(n) } else { counters + n };
+    }
+    if t == Trigger::OppAttachFromHand && sl.lk_turn == g.turn {
+        if sl.lk_bits & lk::TRAP != 0 {
+            counters += sl.trap_n as u16;
+        }
+        if sl.lk_bits & lk::END_ON_ATTACH != 0 {
+            pen += 50.0;
+        }
+    }
+    if counters > 0 {
+        let hp = max_hp(pool, sl);
+        pen += if sl.damage + counters * 10 >= hp { 200.0 } else { counters as f32 * 3.0 };
+    }
+    pen
+}
+
+/// [R5 P3] Scores that differ because of P3 features (trigger penalties, Tool attacks); None = the usual score.
+#[inline(never)]
+fn score_move_p3(pool: &Pool, g: &Game, a: Action) -> Option<f32> {
+    if pool.feat.triggers2 && matches!(a, Action::Attach(..) | Action::Evolve(..) | Action::Retreat(_)) && !P3_GUARD.with(|c| c.get()) {
+        let pen = trigger_penalty(pool, g, a);
+        if pen > 0.0 {
+            P3_GUARD.with(|c| c.set(true));
+            let v = score_move(pool, g, a);
+            P3_GUARD.with(|c| c.set(false));
+            return Some(v - pen);
+        }
+    }
+    if pool.feat.tool_attacks {
+        // a Tool whose attack the target can use (F47): like a strong Tool on the Active, else worthless
+        if let Action::Trainer(h, tm) = a {
+            let pl = &g.p[g.actor()];
+            let d = pool.card(pl.hand.c[h as usize]);
+            if d.kind == Kind::Tool && !d.attacks.is_empty() {
+                let t = (tm & 31) as usize;
+                let ok = t < pl.n as usize && d.tool_user.as_ref().map_or(true, |f| g.pmatch(pool, f, g.actor(), t));
+                return Some(if ok { 45.0 + if t == 0 { 5.0 } else { 0.0 } } else { -1.0 });
+            }
+        }
+    }
+    None
+}
+
 /// `heuristic_score` without the hint lookup.
 fn score_move(pool: &Pool, g: &Game, a: Action) -> f32 {
     // ---- R5 P3 ----
+    if pool.feat.triggers2 || pool.feat.tool_attacks {
+        if let Some(v) = score_move_p3(pool, g, a) {
+            return v;
+        }
+    }
     // ---- R5 P5 ----
     let p = g.actor();
     let pl = &g.p[p];

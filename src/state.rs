@@ -164,6 +164,15 @@ pub struct Slot {
     /// [P2, F36] `reduce_amt` applies only to attackers matching this filter (`FRef.0`; u16::MAX = all)
     pub dm_reduce_vs: u16,
     // ---- R5 P3 ----
+    /// during turn `lk_turn` the `lk::*` locks in `lk_bits` apply to this Pokémon (DefenderLock / DefenderTrap, F42 / F43)
+    pub lk_turn: u16,
+    pub lk_bits: u8,
+    /// DefenderTrap: counters per Energy attached from hand
+    pub trap_n: u8,
+    /// attacks (bit i = attack i) it can't use until it leaves the Active Spot (F42)
+    pub atk_lock_perm: u8,
+    /// turn a `Delayed{on: Defending}` effect was keyed to it (cleared when it moves to the Bench / evolves)
+    pub dly_turn: u16,
     // ---- R5 P4 ----
     // ---- R5 P5 ----
 }
@@ -232,6 +241,11 @@ impl Slot {
         dm_taken: 0,
         dm_reduce_vs: u16::MAX,
         // ---- R5 P3 ----
+        lk_turn: 0,
+        lk_bits: 0,
+        trap_n: 0,
+        atk_lock_perm: 0,
+        dly_turn: 0,
         // ---- R5 P4 ----
         // ---- R5 P5 ----
     };
@@ -277,6 +291,9 @@ impl Slot {
         }
         self.dm_weak_turn = 0;
         // ---- R5 P3 ----
+        self.lk_turn = 0;
+        self.atk_lock_perm = 0;
+        self.dly_turn = 0;
         // ---- R5 P4 ----
         // ---- R5 P5 ----
     }
@@ -387,6 +404,17 @@ pub struct Player {
     pub team_shield_ref: EffRef,
     pub team_shield_uid: u8,
     // ---- R5 P3 ----
+    /// during this turn number my Pokémon matching the AttackLockNext effect at `team_lock_ref` can't attack (F42)
+    pub team_lock_turn: u16,
+    pub team_lock_ref: EffRef,
+    /// during this turn number my Active matching the RetreatLockNext effect at `ret_lock_ref` can't retreat
+    pub ret_lock_turn: u16,
+    pub ret_lock_ref: EffRef,
+    /// can't play Supporter cards from hand during this turn number (OppSupporterLock, F42)
+    pub supporter_lock_turn: u16,
+    /// my pending delayed effects (F42)
+    pub delayed: [DelayRec; MAX_DELAYED],
+    pub n_delayed: u8,
     // ---- R5 P4 ----
     // ---- R5 P5 ----
 }
@@ -469,6 +497,13 @@ impl Player {
             team_shield_ref: EffRef::NONE,
             team_shield_uid: 0,
             // ---- R5 P3 ----
+            team_lock_turn: 0,
+            team_lock_ref: EffRef::NONE,
+            ret_lock_turn: 0,
+            ret_lock_ref: EffRef::NONE,
+            supporter_lock_turn: 0,
+            delayed: [DelayRec::NONE; MAX_DELAYED],
+            n_delayed: 0,
             // ---- R5 P4 ----
             // ---- R5 P5 ----
         }
@@ -800,6 +835,12 @@ pub struct Game {
     // ---- R5 P1 ----
     // ---- R5 P2 ----
     // ---- R5 P3 ----
+    /// event triggers waiting to resolve (F43), FIFO
+    pub trigq: [TrigRec; MAX_TRIG],
+    pub n_trig: u8,
+    /// the Pokémon of the event being resolved (F43 `Event*` ops): side (absolute player) and slot
+    pub ev_side: u8,
+    pub ev_slot: u8,
     // ---- R5 P4 ----
     // ---- R5 P5 ----
 }
@@ -810,6 +851,73 @@ pub const ATK_BENCH: u8 = 0x80;
 /// Action::Attack codes in ATK_PREV..ATK_BENCH: an attack of an Evolution card under the Active
 /// (Memory Dive): ATK_PREV | stack index << 3 | attack
 pub const ATK_PREV: u8 = 0x40;
+/// [R5 P3] Action::Attack codes ATK_TOOL | j: attack j of the Active's Pokémon Tool (F47; stack index 7 of the
+/// ATK_PREV range is never used, a stack has 3 cards)
+pub const ATK_TOOL: u8 = 0x78;
+
+/// [R5 P3] Slot.lk_bits (F42 / F43): locks on the Defending Pokémon during the opponent's next turn
+pub mod lk {
+    /// it can't attack
+    pub const ATTACK: u8 = 1;
+    /// its attacks need heads (`SMOKE2`: 2 heads), else they do nothing
+    pub const SMOKE: u8 = 2;
+    pub const SMOKE2: u8 = 4;
+    /// Energy can't be attached to it from hand
+    pub const NO_ATTACH: u8 = 8;
+    /// attaching Energy from hand to it ends its owner's turn
+    pub const END_ON_ATTACH: u8 = 16;
+    /// attaching Energy from hand to it puts `Slot.trap_n` damage counters on it
+    pub const TRAP: u8 = 32;
+}
+
+/// [R5 P3] event codes of the trigger queue (F43, `TrigRec.ev`)
+pub mod ev {
+    /// an Energy card attached from hand (Action::Attach)
+    pub const ATTACH: u8 = 1;
+    /// a Pokémon played from hand to evolve (Action::Evolve)
+    pub const EVOLVE: u8 = 2;
+    /// the turn player's Active moved to the Bench (event Pokémon = the one that moved)
+    pub const TO_BENCH: u8 = 3;
+    /// a Benched Pokémon of the turn player moved to the Active Spot (event Pokémon = the new Active)
+    pub const MOVED_UP: u8 = 4;
+}
+
+pub const MAX_DELAYED: usize = 3;
+/// [R5 P3] `Game.eot` while delayed effects (F42) are resolving at the end of the turn
+pub const EOT_DELAYED: u8 = 255;
+pub const MAX_TRIG: usize = 6;
+
+/// [R5 P3] A pending delayed effect (F42): the effects `card`/`list` from `idx` to the end of the list run
+/// for the owner at `when` (`cards::DelayWhen` as u8) after turn `turn`; `uid` = the Defending Pokémon
+/// (`def`) it is keyed to.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct DelayRec {
+    pub card: u16,
+    pub list: u8,
+    pub idx: u8,
+    pub turn: u16,
+    pub when: u8,
+    pub def: bool,
+    pub uid: u8,
+}
+impl DelayRec {
+    pub const NONE: DelayRec = DelayRec { card: NONE, list: 0, idx: 0, turn: 0, when: 0, def: false, uid: 0 };
+}
+
+/// [R5 P3] A queued event trigger (F43): the ability of `owner`'s Pokémon `uid` (card `card`) fires for the
+/// event `ev` (`ev::*`) on player `ev_side`'s Pokémon `ev_uid`.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct TrigRec {
+    pub card: u16,
+    pub owner: u8,
+    pub uid: u8,
+    pub ev: u8,
+    pub ev_side: u8,
+    pub ev_uid: u8,
+}
+impl TrigRec {
+    pub const NONE: TrigRec = TrigRec { card: NONE, owner: 0, uid: 0, ev: 0, ev_side: 0, ev_uid: 0 };
+}
 
 /// Every decision in the game is one of these. Hand indices refer to the
 /// hand at the time `legal()` was called.

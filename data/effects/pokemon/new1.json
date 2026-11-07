@@ -990,8 +990,15 @@
  "sv8-145": {
   "attacks": {
    "Take It Easy": {
-    "effects": [],
-    "approx": "the drawback 'during your next turn this Pokémon can't retreat' can't be expressed, so the heal is left out too (does nothing)"
+    "effects": [
+     {
+      "op": "HealSelf",
+      "amount": 60
+     },
+     {
+      "op": "SelfNoRetreatNext"
+     }
+    ]
    }
   }
  },
@@ -2202,9 +2209,13 @@
  },
  "sv5-104": {
   "ability": {
-   "trigger": "Passive",
-   "effects": [],
-   "approx": "no trigger for 'whenever your opponent attaches an Energy card from their hand'; does nothing"
+   "trigger": "OppAttachFromHand",
+   "effects": [
+    {
+     "op": "EventCounters",
+     "n": 2
+    }
+   ]
   },
   "attacks": {
    "Tricky Steps": {

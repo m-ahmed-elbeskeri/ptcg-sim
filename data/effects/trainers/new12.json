@@ -246,8 +246,11 @@
   "approx": "the choice (reorder vs. shuffle onto the bottom) is made before looking at the 3 cards (weaker); in the bottom mode the 3 cards go to the bottom unshuffled (the snapshot engine lacks rest ShuffleBottom; the owner may know their order)"
  },
  "Dizzying Valley": {
-  "effects": [],
-  "approx": "needs-R5: Confused Pokémon keep Confusion when they evolve / devolve; does nothing"
+  "effects": [
+   {
+    "op": "KeepConfusion"
+   }
+  ]
  },
  "Dragon Elixir": {
   "effects": [

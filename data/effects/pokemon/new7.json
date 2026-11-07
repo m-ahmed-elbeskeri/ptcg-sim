@@ -587,10 +587,10 @@
       "n": 1
      },
      {
-      "op": "LockDefenderAttack"
+      "op": "DefenderLock",
+      "attack": true
      }
-    ],
-    "approx": "'the Defending Pokémon can't attack' approximated by locking 1 of its attacks (attacker's pick) on heads (weaker)"
+    ]
    }
   }
  },

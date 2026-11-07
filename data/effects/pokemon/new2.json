@@ -593,8 +593,12 @@
  "me55-100": {
   "ability": {
    "trigger": "Passive",
-   "effects": [],
-   "approx": "not encoded: 'opponent's Active can't be healed' has no op"
+   "effects": [
+    {
+     "op": "PassiveNoHeal",
+     "where": "OppActive"
+    }
+   ]
   }
  },
  "sv6pt5-35": {
@@ -1087,17 +1091,20 @@
  },
  "me1-101": {
   "ability": {
-   "trigger": "Activated",
+   "trigger": "AllyMovedUp",
+   "optional": true,
    "effects": [
     {
-     "op": "Require",
-     "cond": {
-      "c": "MyDeckGe",
-      "n": 255
-     }
+     "op": "MoveEnergy",
+     "from": "OwnBench",
+     "to": "OwnActive",
+     "n": 99,
+     "upto": true
     }
    ],
-   "approx": "not encoded: needs a 'your Mega Latias ex moved up this turn' trigger (SelfMovedUp only reads this Pokémon); ability made unusable"
+   "watch_moved": {
+    "name": "Mega Latias ex"
+   }
   }
  },
  "mep-11": {
@@ -1315,8 +1322,11 @@
  "mep-77": {
   "ability": {
    "trigger": "Passive",
-   "effects": [],
-   "approx": "not encoded: retreat-blocking coin flip (Slimy Sliding) has no op"
+   "effects": [
+    {
+     "op": "PassiveRetreatCoin"
+    }
+   ]
   },
   "attacks": {
    "Dragon Pulse": {
@@ -1337,8 +1347,11 @@
  "me4-68": {
   "ability": {
    "trigger": "Passive",
-   "effects": [],
-   "approx": "not encoded: retreat-blocking coin flip (Slimy Sliding) has no op"
+   "effects": [
+    {
+     "op": "PassiveRetreatCoin"
+    }
+   ]
   },
   "attacks": {
    "Dragon Pulse": {
@@ -1718,9 +1731,12 @@
      {
       "op": "Status",
       "status": "Poisoned"
+     },
+     {
+      "op": "DefenderLock",
+      "attach_from_hand": true
      }
-    ],
-    "approx": "'Energy can't be attached from hand to that Pokémon next turn' has no op; only the Poison"
+    ]
    }
   }
  },
@@ -2298,8 +2314,20 @@
  "sv8-101": {
   "attacks": {
    "Blocking Stomp": {
-    "effects": [],
-    "approx": "not encoded: 'the Defending Basic Pokémon can't attack next turn' has no op"
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "OppActiveStage",
+       "n": 0
+      },
+      "n": 1
+     },
+     {
+      "op": "DefenderLock",
+      "attack": true
+     }
+    ]
    }
   }
  },
@@ -2787,9 +2815,13 @@
  },
  "me2pt5-101": {
   "ability": {
-   "trigger": "Passive",
-   "effects": [],
-   "approx": "not encoded: 'when the opponent's Active moves to the Bench' trigger has no op"
+   "trigger": "OppActiveToBench",
+   "effects": [
+    {
+     "op": "EventCounters",
+     "n": 2
+    }
+   ]
   }
  },
  "sv10-94": {

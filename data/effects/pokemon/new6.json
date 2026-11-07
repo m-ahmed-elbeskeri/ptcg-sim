@@ -139,8 +139,18 @@
  "sv8pt5-25": {
   "attacks": {
    "Permeating Chill": {
-    "effects": [],
-    "approx": "delayed 9 damage counters at the end of the opponent's next turn not expressible; only the 30 damage (weaker)"
+    "effects": [
+     {
+      "op": "Delayed",
+      "when": "EndOfOppTurn",
+      "n": 1
+     },
+     {
+      "op": "PlaceCounters",
+      "n": 9,
+      "where": "Active"
+     }
+    ]
    }
   }
  },
@@ -850,10 +860,10 @@
    "Sheer Cold": {
     "effects": [
      {
-      "op": "LockDefenderAttack"
+      "op": "DefenderLock",
+      "attack": true
      }
-    ],
-    "approx": "locks only 1 attack of the Defending Pokémon (attacker's pick) instead of all of its attacks (weaker if it has 2+ attacks)"
+    ]
    }
   }
  },

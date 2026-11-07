@@ -99,10 +99,10 @@
    "Sheer Cold": {
     "effects": [
      {
-      "op": "LockDefenderAttack"
+      "op": "DefenderLock",
+      "attack": true
      }
-    ],
-    "approx": "needs-R5: 'the Defending Pokémon can't use attacks' (all of them); locks only 1 of its attacks (attacker's pick) (weaker if it has 2+ attacks)"
+    ]
    }
   }
  },
@@ -111,10 +111,10 @@
    "Snotted Up": {
     "effects": [
      {
-      "op": "LockDefenderAttack"
+      "op": "DefenderLock",
+      "attack": true
      }
-    ],
-    "approx": "needs-R5: 'the Defending Pokémon can't use attacks' (all of them); locks only 1 of its attacks (attacker's pick) (weaker if it has 2+ attacks)"
+    ]
    }
   }
  },
@@ -877,8 +877,13 @@
  "me4-17": {
   "attacks": {
    "Jet of Ink": {
-    "effects": [],
-    "approx": "needs-R5: 'the Defending Pokémon's attack needs 2 heads during the opponent's next turn'; left out (weaker)"
+    "effects": [
+     {
+      "op": "DefenderLock",
+      "smokescreen": true,
+      "smokescreen_coins": 2
+     }
+    ]
    },
    "Tantrum": {
     "effects": [
@@ -1084,10 +1089,10 @@
    "Freezing Chill": {
     "effects": [
      {
-      "op": "LockDefenderAttack"
+      "op": "DefenderLock",
+      "attack": true
      }
-    ],
-    "approx": "needs-R5: 'the Defending Pokémon can't use attacks' (all of them); locks only 1 of its attacks (attacker's pick) (weaker if it has 2+ attacks)"
+    ]
    }
   }
  },

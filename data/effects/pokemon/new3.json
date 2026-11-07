@@ -65,8 +65,14 @@
  "sv9-89": {
   "ability": {
    "trigger": "Passive",
-   "effects": [],
-   "approx": "'while on the Bench, your Active Pokemon's Retreat Cost is 2 less' not encoded (no passive retreat-cost reduction for the Active)"
+   "effects": [
+    {
+     "op": "PassiveRetreat",
+     "delta": -2,
+     "where": "Active",
+     "bench_only": true
+    }
+   ]
   }
  },
  "sv8-104": {
@@ -534,8 +540,20 @@
  "me2-11": {
   "ability": {
    "trigger": "Passive",
-   "effects": [],
-   "approx": "'no Retreat Cost while it has no Energy attached' not encoded (no self-only no-retreat passive; PassiveNoRetreatBasic would affect every Basic)"
+   "effects": [
+    {
+     "op": "RequireNot",
+     "cond": {
+      "c": "SelfEnergyGe",
+      "n": 1
+     }
+    },
+    {
+     "op": "PassiveRetreat",
+     "set": 0,
+     "self_only": true
+    }
+   ]
   }
  },
  "mep-23": {
@@ -703,8 +721,20 @@
  "me2pt5-24": {
   "ability": {
    "trigger": "Passive",
-   "effects": [],
-   "approx": "'no Retreat Cost while it has no Energy attached' not encoded (no self-only no-retreat passive; PassiveNoRetreatBasic would affect every Basic)"
+   "effects": [
+    {
+     "op": "RequireNot",
+     "cond": {
+      "c": "SelfEnergyGe",
+      "n": 1
+     }
+    },
+    {
+     "op": "PassiveRetreat",
+     "set": 0,
+     "self_only": true
+    }
+   ]
   },
   "attacks": {
    "Lava Burst": {
@@ -827,10 +857,10 @@
    "Blaze Blitz": {
     "effects": [
      {
-      "op": "LockThisAttackNext"
+      "op": "LockThisAttackNext",
+      "until_leaves_active": true
      }
-    ],
-    "approx": "STRONGER: 'can't use Blaze Blitz again until it leaves the Active Spot' is encoded as 'during your next turn' only (no until-it-leaves-the-Active-Spot lock)"
+    ]
    }
   }
  },
@@ -1347,8 +1377,11 @@
  "me1-28": {
   "ability": {
    "trigger": "Passive",
-   "effects": [],
-   "approx": "'may be put face down in the Active Spot during setup' not encoded (no setup-rule hook)"
+   "effects": [
+    {
+     "op": "SetupActiveAnyStage"
+    }
+   ]
   },
   "attacks": {
    "Turbo Flare": {
@@ -1553,9 +1586,13 @@
  },
  "sv5-29": {
   "ability": {
-   "trigger": "Passive",
-   "effects": [],
-   "approx": "'when the opponent's Active moves to the Bench during their turn, their new Active is Burned' not encoded (no on-switch trigger)"
+   "trigger": "OppActiveToBench",
+   "effects": [
+    {
+     "op": "EventStatus",
+     "status": "Burned"
+    }
+   ]
   }
  },
  "sv10-38": {
@@ -2720,9 +2757,16 @@
       "op": "DiscardEnergy",
       "who": "Self",
       "all": true
+     },
+     {
+      "op": "Delayed",
+      "when": "EndOfOppTurn",
+      "n": 1
+     },
+     {
+      "op": "KnockOut"
      }
-    ],
-    "approx": "weaker: only the energy discard is encoded; 'at the end of the opponent's next turn the Defending Pokemon is Knocked Out' is missing (no delayed KO)"
+    ]
    }
   }
  },

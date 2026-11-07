@@ -1351,7 +1351,16 @@ pub enum Effect {
         #[serde(default)]
         if_poisoned: bool,
     },
-    ToolRetreat { n: u8 },
+    /// tool / energy (F41): the holder's Retreat Cost is `n` less; [R5 P3] `set`: it is `set` (applied last,
+    /// "has no Retreat Cost"); `cond`: only while it holds (self = the holder) (F44)
+    ToolRetreat {
+        #[serde(default)]
+        n: u8,
+        #[serde(default)]
+        set: Option<u8>,
+        #[serde(default)]
+        cond: Option<Cond>,
+    },
     // ---- stadium passives ----
     StadiumHp { amount: i16, filter: CardFilter },
     NoTools,
@@ -1712,8 +1721,12 @@ pub enum Effect {
     },
     /// ability: this Pokémon switches with my Active Pokémon
     SwitchSelfIn,
-    /// attack: during my next turn this Pokémon can't use this attack
-    LockThisAttackNext,
+    /// attack: during my next turn this Pokémon can't use this attack; [R5 P3] `until_leaves_active`: until it
+    /// leaves the Active Spot (F42, Blaze Blitz)
+    LockThisAttackNext {
+        #[serde(default)]
+        until_leaves_active: bool,
+    },
     /// attack: the attacker picks 1 of the Defending Pokémon's attacks; it can't be used next turn
     LockDefenderAttack,
     /// attack: during the opponent's next turn they can't play Pokémon from hand to evolve
@@ -2231,6 +2244,90 @@ pub enum Effect {
         options: u8,
     },
     // ---- R5 P3 ---- turn structure, triggers, locks (F42-F44, F47)
+    /// [P3] passive: Retreat Cost modifier (F44). Applies to the Pokémon of `side` (Me = the holder's owner)
+    /// matching `filter`, in `where` (Active / Bench / Any), only the holder itself if `self_only`, only while
+    /// the holder is on the Bench if `bench_only`. `delta` (+/-) or `set` (applied last).
+    PassiveRetreat {
+        #[serde(default)]
+        set: Option<u8>,
+        #[serde(default)]
+        delta: i8,
+        #[serde(default)]
+        side: Side,
+        #[serde(rename = "where", default)]
+        wh: Where,
+        #[serde(default)]
+        filter: FRef,
+        #[serde(default)]
+        self_only: bool,
+        #[serde(default)]
+        bench_only: bool,
+    },
+    /// [P3] passive: when the opponent's Active retreats they flip a coin; tails, no Energy is discarded and
+    /// no switch happens (the retreat for the turn is used). Doesn't stack (F44, Slimy Sliding)
+    PassiveRetreatCoin,
+    /// [P3] passive: the opponent's Active Pokémon can't be healed (F42, Life-Locked)
+    PassiveNoHeal {
+        #[serde(rename = "where", default)]
+        wh: NoHealWhere,
+    },
+    /// [P3] attack / Trainer: the opponent can't play Supporter cards from hand during their next turn (F42)
+    OppSupporterLock,
+    /// [P3] attack: during my next turn this Pokémon (the attacker) can't retreat (F42)
+    SelfNoRetreatNext,
+    /// [P3] attack: during the next turn of `side` (Me: my next turn; Opp: the opponent's next turn) that
+    /// player's Pokémon matching `filter` (read live) can't attack (F42)
+    AttackLockNext {
+        #[serde(default)]
+        side: Side,
+        #[serde(default)]
+        filter: FRef,
+    },
+    /// [P3] attack / Trainer: during the next turn of `side`, that player's Active Pokémon matching `filter`
+    /// (read live) can't retreat (F42, Roxie's Performance)
+    RetreatLockNext {
+        #[serde(default)]
+        side: Side,
+        #[serde(default)]
+        filter: FRef,
+    },
+    /// [P3] passive: if I go first, this Pokémon can attack during my first turn (F47)
+    PassiveFirstTurnAttack,
+    /// [P3] ability marker: during setup this card may be put face down in the Active Spot (any stage) (F47)
+    SetupActiveAnyStage,
+    /// [P3] attack: during the opponent's next turn the Defending Pokémon can't attack (`attack`), needs
+    /// `smokescreen_coins` heads to attack (`smokescreen`; tails: the attack does nothing), can't get Energy
+    /// attached from hand (`attach_from_hand`), or ends its owner's turn when they attach Energy from hand
+    /// to it (`end_turn_on_attach`) (F42)
+    DefenderLock {
+        #[serde(default)]
+        attack: bool,
+        #[serde(default)]
+        smokescreen: bool,
+        #[serde(default = "one_u8")]
+        smokescreen_coins: u8,
+        #[serde(default)]
+        attach_from_hand: bool,
+        #[serde(default)]
+        end_turn_on_attach: bool,
+    },
+    /// [P3] attack: during the opponent's next turn, whenever they attach an Energy card from hand to the
+    /// Defending Pokémon, put `counters` damage counters on it (F43, Electrified Incisors)
+    DefenderTrap { counters: u8 },
+    /// [P3] the next `n` effects (the rest of the list) run later, at `when` (F42). `on`: Defending (only if
+    /// the Defending Pokémon is still the opponent's Active and hasn't moved / evolved) or Player.
+    Delayed {
+        when: DelayWhen,
+        n: u8,
+        #[serde(default)]
+        on: DelayOn,
+    },
+    /// [P3] stadium: Confused Pokémon stay Confused when they evolve or devolve (Dizzying Valley)
+    KeepConfusion,
+    /// [P3] trigger effects (F43): on the Pokémon of the event (`Game.ev_side`, `ev_slot`)
+    EventCounters { n: u8 },
+    EventHeal { amount: u16 },
+    EventStatus { status: Status },
     // ---- R5 P4 ---- removal, Prizes, hands, zones, hidden info (F33, F39, F40, F46, F49)
     // ---- R5 P5 ---- attached cards, Trainers, fossils, small ops (F45, F48, F50-F52, F54)
 }
@@ -2485,6 +2582,17 @@ pub enum Trigger {
     /// [P2, F38] during Pokémon Checkup, after the Special Conditions (in play only)
     OnCheckup,
     // ---- R5 P3 ----
+    /// [P3] event triggers (F43), resolved through the trigger queue after the event's effect finishes:
+    /// the opponent attaches an Energy card from their hand to 1 of their Pokémon
+    OppAttachFromHand,
+    /// I attach an Energy card from my hand to 1 of my Pokémon
+    OwnAttachFromHand,
+    /// the opponent plays a Pokémon from their hand to evolve 1 of their Pokémon
+    OppEvolveFromHand,
+    /// during the opponent's turn their Active Pokémon moves to the Bench
+    OppActiveToBench,
+    /// during my turn a Pokémon of mine matching the ability's `watch` moves from the Bench to the Active Spot
+    AllyMovedUp,
     // ---- R5 P4 ----
     // ---- R5 P5 ----
 }
@@ -2630,6 +2738,10 @@ pub struct AbilityDef {
     /// `active_only`: that Pokémon was the Active), instead of only this Pokémon
     pub watch: Option<CardFilter>,
     // ---- R5 P3 ----
+    /// [P3] AllyMovedUp: the Pokémon whose move fires the trigger (F43); `FRef::NONE` = any (JSON `watch_moved`)
+    pub watch_moved: FRef,
+    /// [P3] event triggers (F43): only while this Pokémon is the Active (JSON `"active_only": true`)
+    pub ev_active_only: bool,
     // ---- R5 P4 ----
     // ---- R5 P5 ----
 }
@@ -2640,6 +2752,37 @@ impl AbilityDef {
     pub fn has_trigger(&self, t: Trigger) -> bool {
         self.trigger == t || self.trigger2 == Some(t)
     }
+}
+
+/// [R5 P3] `Delayed.when` (F42)
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Deserialize)]
+pub enum DelayWhen {
+    /// at the end of the opponent's next turn
+    EndOfOppTurn,
+    /// at the end of this turn
+    EndOfThisTurn,
+    /// at the start of my next turn
+    MyNextTurn,
+}
+
+/// [R5 P3] `Delayed.on` (F42)
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Default, Deserialize)]
+pub enum DelayOn {
+    /// keyed to the Defending Pokémon (dropped when it leaves the Active Spot or evolves)
+    #[default]
+    Defending,
+    Player,
+}
+
+/// [R5 P3] `PassiveNoHeal.where` (F42)
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Default, Deserialize)]
+pub enum NoHealWhere {
+    #[default]
+    OppActive,
+}
+
+fn one_u8() -> u8 {
+    1
 }
 
 /// Supporter on the first turn of the game.
@@ -2770,6 +2913,10 @@ pub struct CardDef {
     /// [P2, F37] tool / energy `on_damaged`: only for an Attacking Pokémon matching this
     pub on_damaged_attacker: Option<CardFilter>,
     // ---- R5 P3 ----
+    /// [P3] tool: the Pokémon that may use this Tool's `attacks` (JSON `user`; F47 Tool attacks)
+    pub tool_user: Option<CardFilter>,
+    /// [P3] stadium: may be played during the same turn as a Stadium with this name (Ange Floette, F47)
+    pub stadium_after: Option<u16>,
     // ---- R5 P4 ----
     // ---- R5 P5 ----
 }
@@ -2860,6 +3007,8 @@ struct RawAbility {
     #[serde(default)]
     watch: Option<CardFilter>,
     // ---- R5 P3 ----
+    #[serde(default)]
+    watch_moved: FRef,
     // ---- R5 P4 ----
     // ---- R5 P5 ----
 }
@@ -2976,6 +3125,10 @@ struct RawCard {
     #[serde(default)]
     attacker: Option<CardFilter>,
     // ---- R5 P3 ----
+    #[serde(default)]
+    user: Option<CardFilter>,
+    #[serde(default)]
+    stadium_after: Option<String>,
     // ---- R5 P4 ----
     // ---- R5 P5 ----
 }
@@ -3379,6 +3532,8 @@ impl Pool {
                         no_stack: a.no_stack,
                         watch: a.watch,
                         // ---- R5 P3 ----
+                        watch_moved: a.watch_moved,
+                        ev_active_only: a.active_only == Some(true),
                         // ---- R5 P4 ----
                         // ---- R5 P5 ----
                     })
@@ -3461,6 +3616,11 @@ impl Pool {
                 on_damaged_ko_only: r.ko_only,
                 on_damaged_attacker: r.attacker,
                 // ---- R5 P3 ----
+                tool_user: r.user,
+                stadium_after: match &r.stadium_after {
+                    Some(n) => Some(*names.get(n).ok_or_else(|| format!("stadium_after: unknown card {n}"))?),
+                    None => None,
+                },
                 // ---- R5 P4 ----
                 // ---- R5 P5 ----
             });
@@ -3603,6 +3763,46 @@ impl Pool {
             return Err(format!("card {}: `has_ability` is not allowed in an ability-lock filter", c.name));
         }
         // ---- R5 P3 ----
+        feat.retreat2 = any_eff(&|e| matches!(e, Effect::PassiveRetreat { .. } | Effect::PassiveRetreatCoin | Effect::RetreatLockNext { .. }));
+        feat.locks2 = any_eff(&|e| {
+            matches!(
+                e,
+                Effect::OppSupporterLock
+                    | Effect::AttackLockNext { .. }
+                    | Effect::DefenderLock { .. }
+                    | Effect::DefenderTrap { .. }
+                    | Effect::PassiveNoHeal { .. }
+                    | Effect::LockThisAttackNext { until_leaves_active: true }
+                    | Effect::PassiveFirstTurnAttack
+                    | Effect::SetupActiveAnyStage
+                    | Effect::KeepConfusion
+            )
+        }) || cards.iter().any(|c| c.stadium_after.is_some());
+        feat.delayed = any_eff(&|e| matches!(e, Effect::Delayed { .. }));
+        feat.triggers2 = any_eff(&|e| matches!(e, Effect::DefenderTrap { .. } | Effect::DefenderLock { end_turn_on_attach: true, .. }))
+            || cards.iter().any(|c| {
+                c.ability.as_ref().map_or(false, |a| {
+                    [Trigger::OppAttachFromHand, Trigger::OwnAttachFromHand, Trigger::OppEvolveFromHand, Trigger::OppActiveToBench, Trigger::AllyMovedUp].iter().any(|&t| a.has_trigger(t))
+                })
+            });
+        feat.tool_attacks = cards.iter().any(|c| c.kind == Kind::Tool && !c.attacks.is_empty());
+        // delayed effects are checked at the end of each turn (`end_of_turn`)
+        feat.end_turn |= feat.delayed || feat.triggers2;
+        // `Delayed{n}` covers the rest of its list (it runs from there to the end when it fires); only in
+        // attacks and Trainer / Stadium lists
+        for c in &cards {
+            let lists = c.attacks.iter().map(|a| (true, &a.effects[..])).chain([(true, &c.effects[..]), (false, &c.on_attach[..]), (false, &c.on_damaged[..]), (false, &c.end_turn[..]), (false, &c.action[..])]).chain(c.modes.iter().map(|m| (true, &m[..])));
+            let ab = c.ability.as_ref().map(|a| (false, &a.effects[..]));
+            for (ok, l) in lists.chain(ab) {
+                for (i, e) in l.iter().enumerate() {
+                    if let Effect::Delayed { n, .. } = *e {
+                        if !ok || i + 1 + n as usize != l.len() || n == 0 {
+                            return Err(format!("{}: Delayed must cover the rest of an attack / Trainer effect list (n = {} at effect {i} of {})", c.name, n, l.len()));
+                        }
+                    }
+                }
+            }
+        }
         // ---- R5 P4 ----
         // ---- R5 P5 ----
 

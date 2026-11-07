@@ -48,6 +48,10 @@ ATTACK_KEYS = ATTACK_KEYS + ("cost_if",)  # F32 §10: the cost while a condition
 ABILITY_KEYS = ABILITY_KEYS + ("no_stack", "watch")  # "doesn't stack" (set automatically from the text, P2-bugs 1); OnDamaged watch (F37)
 ENGINE_KEYS |= {"ko_only", "attacker"}  # tool / energy on_damaged: only on a Knock Out / only for these attackers (F37)
 # ---- R5 P3 ----
+# Tool attacks (F47: "attacks" with name / cost / damage / effects, "user" filter), Ange Floette's "stadium_after"
+ENGINE_KEYS |= {"attacks", "user", "stadium_after"}
+# event-trigger abilities (F43): the Pokémon whose move fires AllyMovedUp
+ABILITY_KEYS = ABILITY_KEYS + ("watch_moved",)
 # ---- R5 P4 ----
 # ---- R5 P5 ----
 # override keys that are notes for the build, not engine fields
