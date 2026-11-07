@@ -42,6 +42,10 @@ impl Seen {
         Seen { n: 0, a: [0; 64] }
     }
     #[inline]
+    fn has(&self, c: u16) -> bool {
+        self.a[..self.n].contains(&c)
+    }
+    #[inline]
     fn insert(&mut self, c: u16) -> bool {
         if self.a[..self.n].contains(&c) {
             return false;
@@ -274,6 +278,11 @@ impl<'a> Iterator for AttachedFx<'a> {
 trait Sink {
     fn put(&mut self, a: Action);
     fn count(&self) -> usize;
+    /// [perf] no further answer can change what the caller learns (a counter that already saw two)
+    #[inline]
+    fn enough(&self) -> bool {
+        false
+    }
 }
 impl Sink for ActList {
     #[inline]
@@ -298,6 +307,10 @@ impl Sink for CountSink {
     #[inline]
     fn count(&self) -> usize {
         self.0
+    }
+    #[inline]
+    fn enough(&self) -> bool {
+        self.0 >= 2
     }
 }
 
@@ -2284,10 +2297,21 @@ impl Game {
             ChoiceKind::PickCard => {
                 let rule = self.pick_rule(pool);
                 let mut seen = Seen::new();
+                // [perf] `card_ok` is pure: a card id already accepted (in `seen`) or rejected is not re-checked
+                let mut rejected = Seen::new();
                 let (zone, lo, hi) = self.choice_region();
                 for &c in &zone[lo..hi] {
-                    if self.card_ok(pool, &rule, c) && seen.insert(c) {
+                    if seen.has(c) || rejected.has(c) {
+                        continue;
+                    }
+                    if self.card_ok(pool, &rule, c) {
+                        seen.insert(c);
                         out.put(Action::Pick(c));
+                        if out.enough() {
+                            break;
+                        }
+                    } else {
+                        rejected.insert(c);
                     }
                 }
                 if ch.picked >= ch.min || out.count() == 0 {
@@ -8050,7 +8074,8 @@ impl Game {
             let mut seen = [u16::MAX; MAX_SLOTS];
             for t in 0..self.p[r].n as usize {
                 // cheap card check first: only Pokémon with a Checkup-counter passive
-                let has = pool.card(self.p[r].slots[t].top()).ability.as_ref().map_or(false, |a| a.effects.iter().any(|e| matches!(e, Effect::PassiveCheckupCounters { .. } | Effect::CheckupExtra { status: None, .. })));
+                // [perf] (cached: a Passive ability holding one; `passive_on` below needs the Passive trigger anyway)
+                let has = pool.pf(self.p[r].slots[t].top()) & pf::CHECKUP_CTR != 0;
                 if !has {
                     continue;
                 }
@@ -8127,6 +8152,9 @@ impl Game {
         for r in 0..2 {
             let mut seen = [u16::MAX; MAX_SLOTS];
             for t in 0..self.p[r].n as usize {
+                if pool.pf(self.p[r].slots[t].top()) & pf::CHECKUP_ST == 0 {
+                    continue;
+                }
                 let Some(ab) = self.passive_on(pool, r, t) else { continue };
                 if ab.no_stack {
                     let nid = pool.card(self.p[r].slots[t].top()).name_id;

@@ -3649,6 +3649,10 @@ pub mod pf {
     pub const NO_RETREAT_BASIC: u32 = 8192;
     /// PassiveEnergyBoost
     pub const ENERGY_BOOST: u32 = 16384;
+    /// PassiveCheckupCounters / CheckupExtra without a status
+    pub const CHECKUP_CTR: u32 = 1 << 15;
+    /// CheckupExtra with a status, or `no_stack` (the no-stack bookkeeping of `checkup_status_extra`)
+    pub const CHECKUP_ST: u32 = 1 << 16;
 
     pub fn of(d: &CardDef) -> u32 {
         let Some(ab) = &d.ability else { return 0 };
@@ -3657,7 +3661,7 @@ pub mod pf {
         }
         let mut f = PASSIVE;
         if ab.no_stack {
-            f |= HP_ALL;
+            f |= HP_ALL | CHECKUP_ST;
         }
         for e in &ab.effects {
             f |= match e {
@@ -3675,6 +3679,8 @@ pub mod pf {
                 Effect::PassiveOppCantPlay { .. } => OPP_CANT_PLAY,
                 Effect::PassiveNoRetreatBasic => NO_RETREAT_BASIC,
                 Effect::PassiveEnergyBoost { .. } => ENERGY_BOOST,
+                Effect::PassiveCheckupCounters { .. } | Effect::CheckupExtra { status: None, .. } => CHECKUP_CTR,
+                Effect::CheckupExtra { status: Some(_), .. } => CHECKUP_ST,
                 _ => 0,
             };
         }
