@@ -1,0 +1,231 @@
+{
+ "placing": 64,
+ "archetype": "N's Zoroark",
+ "list_id": "25093",
+ "cards": [
+  {
+   "count": 4,
+   "name": "N's Zorua",
+   "set": "JTG",
+   "number": "97",
+   "pool_index": 1219
+  },
+  {
+   "count": 4,
+   "name": "N's Zoroark ex",
+   "set": "JTG",
+   "number": "98",
+   "pool_index": 1218
+  },
+  {
+   "count": 2,
+   "name": "Munkidori",
+   "set": "TWM",
+   "number": "95",
+   "pool_index": 1198
+  },
+  {
+   "count": 2,
+   "name": "N's Zekrom",
+   "set": "ASC",
+   "number": "155",
+   "pool_index": 1217
+  },
+  {
+   "count": 1,
+   "name": "Toedscool",
+   "set": "JTG",
+   "number": "88",
+   "pool_index": 1801
+  },
+  {
+   "count": 1,
+   "name": "Toedscruel",
+   "set": "PAR",
+   "number": "17",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "N's Reshiram",
+   "set": "JTG",
+   "number": "116",
+   "pool_index": 1211
+  },
+  {
+   "count": 1,
+   "name": "Fezandipiti ex",
+   "set": "ASC",
+   "number": "142",
+   "pool_index": 547
+  },
+  {
+   "count": 1,
+   "name": "Psyduck",
+   "set": "ASC",
+   "number": "39",
+   "pool_index": 1400
+  },
+  {
+   "count": 4,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 3,
+   "name": "Iono",
+   "set": "PAL",
+   "number": "185",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 1,
+   "name": "Black Belt's Training",
+   "set": "JTG",
+   "number": "143",
+   "pool_index": 2037
+  },
+  {
+   "count": 1,
+   "name": "Arven",
+   "set": "OBF",
+   "number": "186",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Professor Turo's Scenario",
+   "set": "PAR",
+   "number": "171",
+   "pool_index": null
+  },
+  {
+   "count": 4,
+   "name": "Buddy-Buddy Poffin",
+   "set": "TEF",
+   "number": "144",
+   "pool_index": 2046
+  },
+  {
+   "count": 2,
+   "name": "Counter Catcher",
+   "set": "PAR",
+   "number": "160",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "N's PP Up",
+   "set": "JTG",
+   "number": "153",
+   "pool_index": 2173
+  },
+  {
+   "count": 1,
+   "name": "Secret Box",
+   "set": "TWM",
+   "number": "163",
+   "pool_index": 2222
+  },
+  {
+   "count": 1,
+   "name": "Pal Pad",
+   "set": "SVI",
+   "number": "182",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Nest Ball",
+   "set": "SVI",
+   "number": "181",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Night Stretcher",
+   "set": "ASC",
+   "number": "196",
+   "pool_index": 2177
+  },
+  {
+   "count": 1,
+   "name": "Super Rod",
+   "set": "PAL",
+   "number": "188",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Pokégear 3.0",
+   "set": "SVI",
+   "number": "186",
+   "pool_index": 2192
+  },
+  {
+   "count": 2,
+   "name": "Air Balloon",
+   "set": "ASC",
+   "number": "181",
+   "pool_index": 2014
+  },
+  {
+   "count": 2,
+   "name": "Technical Machine: Evolution",
+   "set": "PAR",
+   "number": "178",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Technical Machine: Turbo Energize",
+   "set": "PAR",
+   "number": "179",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Defiance Band",
+   "set": "SVI",
+   "number": "169",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Town Store",
+   "set": "OBF",
+   "number": "196",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Artazon",
+   "set": "PAL",
+   "number": "171",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Team Rocket's Watchtower",
+   "set": "DRI",
+   "number": "180",
+   "pool_index": 2248
+  },
+  {
+   "count": 8,
+   "name": "Darkness Energy",
+   "set": "MEE",
+   "number": "15",
+   "pool_index": 14
+  }
+ ]
+}

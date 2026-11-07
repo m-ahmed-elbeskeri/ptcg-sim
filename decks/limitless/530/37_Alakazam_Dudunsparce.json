@@ -1,0 +1,175 @@
+{
+ "placing": 37,
+ "archetype": "Alakazam Dudunsparce",
+ "list_id": "23405",
+ "cards": [
+  {
+   "count": 4,
+   "name": "Dunsparce",
+   "set": "TEF",
+   "number": "128",
+   "pool_index": 441
+  },
+  {
+   "count": 4,
+   "name": "Dudunsparce",
+   "set": "TEF",
+   "number": "129",
+   "pool_index": 438
+  },
+  {
+   "count": 3,
+   "name": "Abra",
+   "set": "TWM",
+   "number": "80",
+   "pool_index": 44
+  },
+  {
+   "count": 1,
+   "name": "Abra",
+   "set": "MEG",
+   "number": "54",
+   "pool_index": 43
+  },
+  {
+   "count": 3,
+   "name": "Kadabra",
+   "set": "MEG",
+   "number": "55",
+   "pool_index": 834
+  },
+  {
+   "count": 4,
+   "name": "Alakazam",
+   "set": "MEG",
+   "number": "56",
+   "pool_index": 53
+  },
+  {
+   "count": 2,
+   "name": "Fan Rotom",
+   "set": "SCR",
+   "number": "118",
+   "pool_index": 530
+  },
+  {
+   "count": 1,
+   "name": "Shaymin",
+   "set": "DRI",
+   "number": "10",
+   "pool_index": 1549
+  },
+  {
+   "count": 1,
+   "name": "Fezandipiti ex",
+   "set": "SFA",
+   "number": "38",
+   "pool_index": 547
+  },
+  {
+   "count": 4,
+   "name": "Hilda",
+   "set": "WHT",
+   "number": "84",
+   "pool_index": 2124
+  },
+  {
+   "count": 4,
+   "name": "Dawn",
+   "set": "PFL",
+   "number": "87",
+   "pool_index": 2073
+  },
+  {
+   "count": 3,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 2,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 1,
+   "name": "Tulip",
+   "set": "PAR",
+   "number": "181",
+   "pool_index": null
+  },
+  {
+   "count": 4,
+   "name": "Buddy-Buddy Poffin",
+   "set": "TEF",
+   "number": "144",
+   "pool_index": 2046
+  },
+  {
+   "count": 3,
+   "name": "Rare Candy",
+   "set": "MEG",
+   "number": "125",
+   "pool_index": 2205
+  },
+  {
+   "count": 2,
+   "name": "Nest Ball",
+   "set": "SVI",
+   "number": "181",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "Wondrous Patch",
+   "set": "PFL",
+   "number": "94",
+   "pool_index": 2263
+  },
+  {
+   "count": 2,
+   "name": "Enhanced Hammer",
+   "set": "TWM",
+   "number": "148",
+   "pool_index": 2093
+  },
+  {
+   "count": 2,
+   "name": "Night Stretcher",
+   "set": "SFA",
+   "number": "61",
+   "pool_index": 2177
+  },
+  {
+   "count": 3,
+   "name": "Battle Cage",
+   "set": "PFL",
+   "number": "85",
+   "pool_index": 2033
+  },
+  {
+   "count": 3,
+   "name": "Psychic Energy",
+   "set": "MEE",
+   "number": "13",
+   "pool_index": 34
+  },
+  {
+   "count": 1,
+   "name": "Enriching Energy",
+   "set": "SSP",
+   "number": "191",
+   "pool_index": 15
+  },
+  {
+   "count": 1,
+   "name": "Jet Energy",
+   "set": "PAL",
+   "number": "190",
+   "pool_index": 23
+  }
+ ]
+}

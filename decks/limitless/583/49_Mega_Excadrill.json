@@ -1,0 +1,189 @@
+{
+ "placing": 49,
+ "archetype": "Mega Excadrill",
+ "list_id": "30828",
+ "cards": [
+  {
+   "count": 4,
+   "name": "Beldum",
+   "set": "CRI",
+   "number": "59",
+   "pool_index": 146
+  },
+  {
+   "count": 4,
+   "name": "Metang",
+   "set": "TEF",
+   "number": "114",
+   "pool_index": 1132
+  },
+  {
+   "count": 1,
+   "name": "Metagross",
+   "set": "CRI",
+   "number": "61",
+   "pool_index": 1127
+  },
+  {
+   "count": 3,
+   "name": "Drilbur",
+   "set": "PBL",
+   "number": "46",
+   "pool_index": 425
+  },
+  {
+   "count": 2,
+   "name": "Mega Excadrill ex",
+   "set": "PBL",
+   "number": "65",
+   "pool_index": 1064
+  },
+  {
+   "count": 2,
+   "name": "Piplup",
+   "set": "PFL",
+   "number": "27",
+   "pool_index": 1377
+  },
+  {
+   "count": 1,
+   "name": "Empoleon ex",
+   "set": "PFL",
+   "number": "70",
+   "pool_index": 486
+  },
+  {
+   "count": 2,
+   "name": "Genesect ex",
+   "set": "BLK",
+   "number": "67",
+   "pool_index": 622
+  },
+  {
+   "count": 1,
+   "name": "Mew ex",
+   "set": "30C",
+   "number": "66",
+   "pool_index": 1135
+  },
+  {
+   "count": 1,
+   "name": "Shaymin",
+   "set": "DRI",
+   "number": "10",
+   "pool_index": 1549
+  },
+  {
+   "count": 4,
+   "name": "Team Rocket's Petrel",
+   "set": "DRI",
+   "number": "176",
+   "pool_index": 2244
+  },
+  {
+   "count": 3,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 1,
+   "name": "Kieran",
+   "set": "TWM",
+   "number": "154",
+   "pool_index": 2141
+  },
+  {
+   "count": 1,
+   "name": "Brock's Scouting",
+   "set": "JTG",
+   "number": "146",
+   "pool_index": 2045
+  },
+  {
+   "count": 3,
+   "name": "Team Rocket's Transceiver",
+   "set": "DRI",
+   "number": "178",
+   "pool_index": 2246
+  },
+  {
+   "count": 2,
+   "name": "Buddy-Buddy Poffin",
+   "set": "TEF",
+   "number": "144",
+   "pool_index": 2046
+  },
+  {
+   "count": 1,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 1,
+   "name": "Night Stretcher",
+   "set": "ASC",
+   "number": "196",
+   "pool_index": 2177
+  },
+  {
+   "count": 1,
+   "name": "Switch",
+   "set": "MEG",
+   "number": "130",
+   "pool_index": 2232
+  },
+  {
+   "count": 1,
+   "name": "Special Red Card",
+   "set": "CRI",
+   "number": "82",
+   "pool_index": 2224
+  },
+  {
+   "count": 1,
+   "name": "Energy Recycler",
+   "set": "DRI",
+   "number": "164",
+   "pool_index": 2085
+  },
+  {
+   "count": 1,
+   "name": "Precious Trolley",
+   "set": "SSP",
+   "number": "185",
+   "pool_index": 2199
+  },
+  {
+   "count": 1,
+   "name": "Jumbo Ice Cream",
+   "set": "PFL",
+   "number": "91",
+   "pool_index": 2140
+  },
+  {
+   "count": 1,
+   "name": "Rare Candy",
+   "set": "MEG",
+   "number": "125",
+   "pool_index": 2205
+  },
+  {
+   "count": 1,
+   "name": "Gravity Mountain",
+   "set": "SSP",
+   "number": "177",
+   "pool_index": 2112
+  },
+  {
+   "count": 16,
+   "name": "Metal Energy",
+   "set": "MEE",
+   "number": "16",
+   "pool_index": 28
+  }
+ ]
+}

@@ -1,0 +1,175 @@
+{
+ "placing": 29,
+ "archetype": "Grimmsnarl Froslass",
+ "list_id": "23962",
+ "cards": [
+  {
+   "count": 4,
+   "name": "Munkidori",
+   "set": "TWM",
+   "number": "95",
+   "pool_index": 1198
+  },
+  {
+   "count": 3,
+   "name": "Marnie's Impidimp",
+   "set": "DRI",
+   "number": "134",
+   "pool_index": 1014
+  },
+  {
+   "count": 2,
+   "name": "Marnie's Morgrem",
+   "set": "DRI",
+   "number": "135",
+   "pool_index": 1016
+  },
+  {
+   "count": 2,
+   "name": "Marnie's Grimmsnarl ex",
+   "set": "DRI",
+   "number": "136",
+   "pool_index": 1013
+  },
+  {
+   "count": 3,
+   "name": "Snorunt",
+   "set": "TWM",
+   "number": "51",
+   "pool_index": 1632
+  },
+  {
+   "count": 3,
+   "name": "Froslass",
+   "set": "TWM",
+   "number": "53",
+   "pool_index": 594
+  },
+  {
+   "count": 1,
+   "name": "Fezandipiti ex",
+   "set": "ASC",
+   "number": "142",
+   "pool_index": 547
+  },
+  {
+   "count": 1,
+   "name": "Bloodmoon Ursaluna ex",
+   "set": "TWM",
+   "number": "141",
+   "pool_index": 165
+  },
+  {
+   "count": 4,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 4,
+   "name": "Arven",
+   "set": "OBF",
+   "number": "186",
+   "pool_index": null
+  },
+  {
+   "count": 4,
+   "name": "Iono",
+   "set": "PAL",
+   "number": "185",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 3,
+   "name": "Night Stretcher",
+   "set": "ASC",
+   "number": "196",
+   "pool_index": 2177
+  },
+  {
+   "count": 2,
+   "name": "Buddy-Buddy Poffin",
+   "set": "TEF",
+   "number": "144",
+   "pool_index": 2046
+  },
+  {
+   "count": 2,
+   "name": "Rare Candy",
+   "set": "MEG",
+   "number": "125",
+   "pool_index": 2205
+  },
+  {
+   "count": 1,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 1,
+   "name": "Nest Ball",
+   "set": "SVI",
+   "number": "181",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Secret Box",
+   "set": "TWM",
+   "number": "163",
+   "pool_index": 2222
+  },
+  {
+   "count": 1,
+   "name": "Counter Catcher",
+   "set": "PAR",
+   "number": "160",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "Technical Machine: Evolution",
+   "set": "PAR",
+   "number": "178",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Technical Machine: Devolution",
+   "set": "PAR",
+   "number": "177",
+   "pool_index": null
+  },
+  {
+   "count": 3,
+   "name": "Spikemuth Gym",
+   "set": "DRI",
+   "number": "169",
+   "pool_index": 2225
+  },
+  {
+   "count": 1,
+   "name": "Artazon",
+   "set": "PAL",
+   "number": "171",
+   "pool_index": null
+  },
+  {
+   "count": 9,
+   "name": "Darkness Energy",
+   "set": "MEE",
+   "number": "15",
+   "pool_index": 14
+  }
+ ]
+}

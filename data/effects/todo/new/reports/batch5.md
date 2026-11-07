@@ -1,0 +1,26 @@
+# batch5 missing features (136 Pokémon: 86 exact, 42 approx, 8 needs-R4)
+- POSSIBLY STRONGER: Mimikyu ex Mischievous Hands is DamageMulti 30 (no W/R) instead of 3 counters each, so my +damage effects apply on the Active. Needs "counters on N distinct targets". Mark stronger until fixed.
+- Negative / non-standard scalers (4): Tinkaton (-60 per opponent Energy), Sylveon ex x2 (per Basic Energy type), Rotom (per Tool); Mega Chandelure ex x2 (per Colorless in the opponent's Retreat Cost)
+- Hand-size comparison condition (2): Gothitelle, Iron Boulder
+- Heal with a target filter or Bench-only choice (2): Whimsicott, Scream Tail
+- Random discard from the opponent's hand (2): Espeon ex Psych Out, TR Chingling
+- Delayed / next-turn effects (4): Ribombee (+2 Prizes next turn), Jynx Intense Kiss, Sandygast Sand Attack, Scream Tail ex (Supporter lock)
+- Full "Defending Pokémon can't attack" (1): Aurorus Freezing Chill
+- Scaling triggers / retaliation equal to damage taken (2): Orthworm ex, Zamazenta Strong Bash
+- Passive / trigger types (8):
+  - shield vs attackers with <=2 Energy (Bastiodon); Pokémon with Water Energy attached (Aurorus Tundra Wall)
+  - prevent damage of 200 or more (Drednaw); immune to the opponent's Items and Supporters (Cetitan ex)
+  - trigger when moving to the Bench (Clawitzer); trigger when the opponent's Active switches (Mismagius ex)
+  - no Prizes for a KO by a Pokémon ex (Shedinja); coin flip for an extra Prize (Togekiss)
+- Cost reduction per card in my discard (1): Crabominable per Kofu
+- This-turn bonus for this Pokémon only (1): Feraligatr Torrential Heart
+- Bench-only filter on "each Pokémon ex" (1): Mewtwo ex Photon Bullets
+- One each:
+  - heal both sides (Mega Floette); heal Evolution Pokémon only (Dachsbun ex)
+  - opponent's Retreat Cost +1 passive (Mega Chandelure ex); face-up Prizes (Cresselia)
+  - INSTANT WIN (N's Sigilyph Victory Symbol); use a Supporter from the opponent's hand (Mr. Mime)
+  - counters until 100 HP (Palossand ex); first-turn attack (Meloetta ex)
+  - search by attached Energy type (Alcremie)
+  - reveal the opponent's hand (Espurr); look at and reorder the opponent's top 5 (Gothorita, TR Dottler)
+  - damage to a chosen own Benched Pokémon (Girafarig)
+- needs-R4 (8): Clefable Metronome; devolve (Espeon x2, Espathra); evolve from deck (Reuniclus, Duosion, Misdreavus); Phantump (evolve from hand via ability)

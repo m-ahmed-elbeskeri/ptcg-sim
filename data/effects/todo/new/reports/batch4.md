@@ -1,0 +1,25 @@
+# batch4 missing features (136 Pokémon: 89 exact, 36 approx, 3 needs-R4, 8 fully or partly todo because an encoding would be stronger than printed)
+- BUG (engine): Gust inside an attack does nothing (the pass-1 fallthrough uses target 0). Older batches with gusts in attacks may be affected; audit them. GustChoose works.
+- BUG/quirk: Optional followed by SelfEnergyToHand n:99 is always auto-declined (needs energy >= n). Use DiscardEnergy all:true with a dest.
+- MoveEnergy to a single recipient, `one_target` (3): Yanmega ex Jet Cyclone, Miraidon Photon Cord x2
+- Search from Bottom ignores `rest` (1): Masquerain Bug Out
+- Team-wide "can't attack" lock (1): Electivire Unleash Lightning
+- Own-Bench damage, with a chosen target (1): Manectric Flash Impact
+- PerTypeEnergyAll with an owner filter (1): Iono's Voltorb Voltaic Chain
+- Discard this Pokémon's own Tool (1): Melmetal Reforged Axe
+- "Evolved during this turn" condition (3): Magnezone, Kilowattrel, Gholdengo Strike It Rich
+- First-turn attack when going first (3): Volbeat Quick Sign, Raikou ex, Tapu Koko
+- Passive retreat changes (3): Ariados Big Net, Wimpod Punk Out, Archaludon Metal Bridge
+- New triggers (4): opponent attaches Energy (Pachirisu me1-51); you attach Energy (Magearna); opponent evolves (TR Ampharos); milled by the opponent (Ferrothorn me4-63)
+- Conditional or scaling passive boosts (3): Ampharos x2 (equal hand sizes), Kingambit (per opponent Prize taken)
+- Filters: has X Energy attached / damaged (3): Klinklang, Meowscarada ex, Raichu
+- Scalers (4): per Retreat Cost (Ariados), per Tool in play (Rotom), per opponent Energy as an attach count (Dedenne), per type on a subset (Iono's Voltorb)
+- One each:
+  - "Defending Pokémon can't attack" (all of its attacks)
+  - vulnerability next turn (Stunfisk); Defending Weakness change
+  - random card from the opponent's hand to their deck
+  - HealAll with a filter (Leavanny); discard self without a KO (Revavroom)
+  - take Prizes (Gholdengo Celebration); 2 Tools per Pokémon (Rotom ex)
+  - type change (Iron Treads); abilities from hand (Klinklang sv7-101); team-wide shield (Miraidon C.O.D.E.)
+  - Tool discard before damage plus "if you did" (N's Joltik)
+- needs-R4 (3): Shelmet, Luxio (evolve early), Vivillon sv8-7 (evolve from deck)

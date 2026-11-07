@@ -1,0 +1,161 @@
+{
+ "placing": 38,
+ "archetype": "Crustle",
+ "list_id": "23651",
+ "cards": [
+  {
+   "count": 4,
+   "name": "Dwebble",
+   "set": "DRI",
+   "number": "11",
+   "pool_index": 455
+  },
+  {
+   "count": 4,
+   "name": "Crustle",
+   "set": "DRI",
+   "number": "12",
+   "pool_index": 334
+  },
+  {
+   "count": 2,
+   "name": "Pineco",
+   "set": "PAL",
+   "number": "4",
+   "pool_index": null
+  },
+  {
+   "count": 3,
+   "name": "Forretress ex",
+   "set": "PAL",
+   "number": "5",
+   "pool_index": null
+  },
+  {
+   "count": 4,
+   "name": "Iono",
+   "set": "PAL",
+   "number": "185",
+   "pool_index": null
+  },
+  {
+   "count": 3,
+   "name": "Professor's Research",
+   "set": "JTG",
+   "number": "155",
+   "pool_index": null
+  },
+  {
+   "count": 3,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 3,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 1,
+   "name": "Arven",
+   "set": "OBF",
+   "number": "186",
+   "pool_index": null
+  },
+  {
+   "count": 4,
+   "name": "Buddy-Buddy Poffin",
+   "set": "TEF",
+   "number": "144",
+   "pool_index": 2046
+  },
+  {
+   "count": 4,
+   "name": "Counter Catcher",
+   "set": "PAR",
+   "number": "160",
+   "pool_index": null
+  },
+  {
+   "count": 3,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 2,
+   "name": "Jumbo Ice Cream",
+   "set": "PFL",
+   "number": "91",
+   "pool_index": 2140
+  },
+  {
+   "count": 1,
+   "name": "Tool Scrapper",
+   "set": "ASC",
+   "number": "212",
+   "pool_index": 2253
+  },
+  {
+   "count": 1,
+   "name": "Luxurious Cape",
+   "set": "PAR",
+   "number": "166",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Technical Machine: Crisis Punch",
+   "set": "PAF",
+   "number": "90",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Hero's Cape",
+   "set": "TEF",
+   "number": "152",
+   "pool_index": 2123
+  },
+  {
+   "count": 2,
+   "name": "Battle Cage",
+   "set": "PFL",
+   "number": "85",
+   "pool_index": 2033
+  },
+  {
+   "count": 1,
+   "name": "Team Rocket's Watchtower",
+   "set": "DRI",
+   "number": "180",
+   "pool_index": 2248
+  },
+  {
+   "count": 7,
+   "name": "Grass Energy",
+   "set": "MEE",
+   "number": "9",
+   "pool_index": 19
+  },
+  {
+   "count": 3,
+   "name": "Mist Energy",
+   "set": "TEF",
+   "number": "161",
+   "pool_index": 29
+  },
+  {
+   "count": 3,
+   "name": "Reversal Energy",
+   "set": "PAL",
+   "number": "192",
+   "pool_index": null
+  }
+ ]
+}

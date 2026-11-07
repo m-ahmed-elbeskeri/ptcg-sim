@@ -155,8 +155,15 @@
   },
   "attacks": {
    "Night Joker": {
-    "effects": [],
-    "approx": "copying a Benched N's Pokemon's attack not supported; does nothing"
+    "effects": [
+     {
+      "op": "CopyAttack",
+      "from": "OwnBench",
+      "filter": {
+       "owner": "N"
+      }
+     }
+    ]
    }
   }
  },
@@ -314,8 +321,11 @@
  "me55-66": {
   "ability": {
    "trigger": "Passive",
-   "effects": [],
-   "approx": "using Benched Pokemon's attacks (copying) not supported"
+   "effects": [
+    {
+     "op": "PassiveUseBenchAttacks"
+    }
+   ]
   },
   "attacks": {
    "Teleportation Burst": {
@@ -386,8 +396,15 @@
  "me2pt5-97": {
   "attacks": {
    "Gemstone Mimicry": {
-    "effects": [],
-    "approx": "copying the opponent's Active Tera Pokemon's attack not supported; does nothing"
+    "effects": [
+     {
+      "op": "CopyAttack",
+      "from": "OppActive",
+      "filter": {
+       "tera": true
+      }
+     }
+    ]
    }
   }
  },
@@ -520,8 +537,22 @@
     ]
    },
    "Try to Imitate": {
-    "effects": [],
-    "approx": "copying the opponent's Active Pokemon's attack not supported; does nothing"
+    "effects": [
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 1
+     },
+     {
+      "op": "CopyAttack",
+      "from": "OppActive"
+     }
+    ]
    }
   }
  },
@@ -945,8 +976,12 @@
     ]
    },
    "Foul Play": {
-    "effects": [],
-    "approx": "copying the opponent's Active Pokemon's attack not supported; does nothing"
+    "effects": [
+     {
+      "op": "CopyAttack",
+      "from": "OppActive"
+     }
+    ]
    }
   }
  },

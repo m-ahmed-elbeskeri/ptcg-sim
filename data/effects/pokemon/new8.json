@@ -1,0 +1,1897 @@
+{
+ "_doc": "new8",
+ "me2pt5-134": {
+  "attacks": {
+   "Knock Off": {
+    "effects": [
+     {
+      "op": "OppDiscardFromHand",
+      "n": 1
+     }
+    ],
+    "approx": "needs-R5: random discard from the opponent's hand; the opponent chooses the discarded card instead (weaker)"
+   }
+  }
+ },
+ "me1-92": {
+  "attacks": {
+   "Miraculous Paint": {
+    "effects": [],
+    "approx": "needs-R5: choosing a Special Condition (player's pick of status) not in the language; the heads effect is left out (weaker)"
+   }
+  }
+ },
+ "dlr-58": {
+  "attacks": {
+   "Poison Sting": {
+    "effects": [
+     {
+      "op": "Status",
+      "status": "Poisoned"
+     }
+    ]
+   },
+   "Bug Out": {
+    "effects": [],
+    "damage": 0,
+    "approx": "needs-R5: reveal the bottom 7 cards, count Pokémon with the Bug Out attack, shuffle those back and discard the rest; does nothing (weaker)"
+   }
+  }
+ },
+ "me4-54": {
+  "attacks": {
+   "Smash Turn": {
+    "effects": [
+     {
+      "op": "SwitchSelf"
+     }
+    ]
+   }
+  }
+ },
+ "me4-57": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [],
+   "approx": "needs-R5: 'attacks of the opponent's Active with a Pokémon Tool attached do 20 less' (passive weakening of opposing attackers by attachment) not in the language; ability does nothing (weaker)"
+  }
+ },
+ "rsv10pt5-60": {
+  "attacks": {
+   "Gunk Shot": {
+    "effects": [
+     {
+      "op": "Status",
+      "status": "Poisoned"
+     }
+    ]
+   }
+  }
+ },
+ "zsv10pt5-54": {
+  "attacks": {
+   "Poison Spray": {
+    "effects": [
+     {
+      "op": "Status",
+      "status": "Poisoned"
+     }
+    ]
+   }
+  }
+ },
+ "sv6-115": {
+  "attacks": {
+   "Spit Poison": {
+    "effects": [
+     {
+      "op": "Status",
+      "status": "Poisoned"
+     }
+    ]
+   }
+  }
+ },
+ "zsv10pt5-55": {
+  "attacks": {
+   "Venoshock": {
+    "effects": [],
+    "approx": "needs-R5: no condition 'the opponent's Active is Poisoned'; the bonus is left out (weaker)"
+   }
+  }
+ },
+ "sv6-116": {
+  "attacks": {
+   "Poison Ring": {
+    "effects": [
+     {
+      "op": "Status",
+      "status": "Poisoned"
+     },
+     {
+      "op": "OppNoRetreat"
+     }
+    ]
+   }
+  }
+ },
+ "me5-50": {
+  "attacks": {
+   "Bone Sniper": {
+    "effects": [],
+    "damage": 0,
+    "approx": "needs-R5: target filter 'opponent's Pokémon with any Special Energy attached' not in the language (DamageAny filter reads the card, not attachments); does nothing (weaker)"
+   }
+  }
+ },
+ "dlr-71": {
+  "attacks": {
+   "Deadly Whip": {
+    "effects": [
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 3
+     },
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 150
+     }
+    ]
+   }
+  }
+ },
+ "mep-88": {
+  "attacks": {
+   "Overhead Throw": {
+    "effects": [],
+    "damage": 0,
+    "approx": "needs-R5: 30 damage to 1 of my own Benched Pokémon (drawback) can't be expressed; the attack does nothing so it is never stronger than printed"
+   },
+   "Shadowy Whip": {
+    "effects": [],
+    "approx": "needs-R5: no condition 'my Benched Pokémon have Shadowy Darkness Energy attached'; the +70 is left out (weaker)"
+   }
+  }
+ },
+ "me5-56": {
+  "attacks": {
+   "Overhead Throw": {
+    "effects": [],
+    "damage": 0,
+    "approx": "needs-R5: 30 damage to 1 of my own Benched Pokémon (drawback) can't be expressed; the attack does nothing so it is never stronger than printed"
+   },
+   "Shadowy Whip": {
+    "effects": [],
+    "approx": "needs-R5: no condition 'my Benched Pokémon have Shadowy Darkness Energy attached'; the +70 is left out (weaker)"
+   }
+  }
+ },
+ "sv6pt5-28": {
+  "attacks": {
+   "Pitch-Black Blade": {
+    "effects": [
+     {
+      "op": "CantAttackNext"
+     }
+    ]
+   }
+  }
+ },
+ "me4-49": {
+  "attacks": {
+   "Supersonic": {
+    "effects": [
+     {
+      "op": "Status",
+      "status": "Confused"
+     }
+    ]
+   }
+  }
+ },
+ "me55-99": {
+  "attacks": {
+   "Three-Headed Bite": {
+    "effects": [
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 1
+     },
+     {
+      "op": "DiscardEnergy",
+      "who": "OppActive",
+      "n": 1
+     },
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 1
+     },
+     {
+      "op": "DiscardEnergy",
+      "who": "OppActive",
+      "n": 1
+     },
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 1
+     },
+     {
+      "op": "DiscardEnergy",
+      "who": "OppActive",
+      "n": 1
+     }
+    ]
+   }
+  }
+ },
+ "sv8-140": {
+  "attacks": {
+   "Melting Sweetness": {
+    "effects": [
+     {
+      "op": "LockDefenderAttack"
+     }
+    ],
+    "approx": "needs-R5: 'the Defending Pokémon can't attack' approximated by locking 1 of its attacks (attacker's pick); weaker if it has 2+ attacks"
+   },
+   "Wild Tackle": {
+    "effects": [
+     {
+      "op": "SelfDamage",
+      "amount": 20
+     }
+    ]
+   }
+  }
+ },
+ "sv8-138": {
+  "attacks": {
+   "Nutrients": {
+    "effects": [
+     {
+      "op": "Heal",
+      "amount": 30,
+      "target": "Choose"
+     }
+    ]
+   },
+   "Trip Over": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 1,
+      "per": 30
+     }
+    ]
+   }
+  }
+ },
+ "sv8-139": {
+  "attacks": {
+   "Acidic Spit": {
+    "effects": [
+     {
+      "op": "PerOppCounter",
+      "per": 20
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "zsv10pt5-69": {
+  "attacks": {
+   "Boundless Power": {
+    "effects": [
+     {
+      "op": "CantAttackNext"
+     }
+    ]
+   }
+  }
+ },
+ "sv6pt5-45": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [],
+   "approx": "needs-R5: preventing effects of the opponent's Item / Supporter cards on this Pokémon (PassivePreventEffects covers only attacks / abilities); ability does nothing (weaker)"
+  },
+  "attacks": {
+   "Dragon Pulse": {
+    "effects": [
+     {
+      "op": "Search",
+      "n": 1,
+      "min": 1,
+      "from": "Top",
+      "look": 1,
+      "dest": "Discard",
+      "reveal": false
+     }
+    ]
+   }
+  }
+ },
+ "sv9-112": {
+  "attacks": {
+   "Reckless Charge": {
+    "effects": [
+     {
+      "op": "SelfDamage",
+      "amount": 10
+     }
+    ]
+   }
+  }
+ },
+ "sv9-113": {
+  "attacks": {
+   "Guard Press": {
+    "effects": [
+     {
+      "op": "ReduceDamageNext",
+      "amount": 30
+     }
+    ]
+   }
+  }
+ },
+ "dlr-76": {
+  "attacks": {
+   "Break Through": {
+    "effects": [
+     {
+      "op": "Snipe",
+      "amount": 30
+     }
+    ]
+   }
+  }
+ },
+ "dlr-72": {
+  "attacks": {
+   "Drag Off": {
+    "effects": [
+     {
+      "op": "Gust"
+     },
+     {
+      "op": "DamageAny",
+      "amount": 40,
+      "where": "Active"
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "rsv10pt5-71": {
+  "attacks": {
+   "Shred": {
+    "effects": [
+     {
+      "op": "IgnoreEffects"
+     }
+    ]
+   },
+   "Ambush": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 1,
+      "per": 60
+     }
+    ]
+   }
+  }
+ },
+ "sv9-115": {
+  "attacks": {
+   "Dragon's Fury": {
+    "effects": [
+     {
+      "op": "Attach",
+      "from": "Discard",
+      "n": 1,
+      "filter": {
+       "kind": "BasicEnergy",
+       "type": "Fire"
+      },
+      "to": {
+       "filter": {
+        "type": "Dragon"
+       },
+       "where": "Any"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "me4-66": {
+  "attacks": {
+   "Absorb": {
+    "effects": [
+     {
+      "op": "HealSelf",
+      "amount": 30
+     }
+    ]
+   }
+  }
+ },
+ "dlr-74": {
+  "attacks": {
+   "Double Smash": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 2,
+      "per": 70
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "dlr-73": {
+  "attacks": {
+   "Hard Head": {
+    "effects": [
+     {
+      "op": "ReduceDamageNext",
+      "amount": 30
+     }
+    ]
+   }
+  }
+ },
+ "me55-110": {
+  "attacks": {
+   "Screech": {
+    "effects": [],
+    "approx": "needs-R5: 'the Defending Pokémon takes N more damage during your next turn' not in the language; left out (weaker)"
+   }
+  }
+ },
+ "me2pt5-157": {
+  "attacks": {
+   "Agility": {
+    "effects": [
+     {
+      "op": "CoinProtect"
+     }
+    ]
+   },
+   "Enhanced Blade": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "SelfHasCard",
+       "filter": {
+        "kind": "Tool"
+       }
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 70
+     }
+    ]
+   }
+  }
+ },
+ "sv8-136": {
+  "attacks": {
+   "Space Crash": {
+    "effects": [],
+    "damage": 0,
+    "approx": "needs-R5: no scaler counting only Basic Energy cards on this Pokémon (PerEnergy counts all units incl. Special Energy, which would be stronger); does nothing (weaker)"
+   }
+  }
+ },
+ "me2pt5-153": {
+  "attacks": {
+   "Breakthrough Assault": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "SelfMovedUp"
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 90
+     }
+    ]
+   }
+  }
+ },
+ "mep-70": {
+  "attacks": {
+   "Get Angry": {
+    "effects": [
+     {
+      "op": "PerSelfCounter",
+      "per": 20
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "me3-44": {
+  "attacks": {
+   "Get Angry": {
+    "effects": [
+     {
+      "op": "PerSelfCounter",
+      "per": 20
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "me5-44": {
+  "attacks": {
+   "Push Down": {
+    "effects": [
+     {
+      "op": "OppSwitchOut"
+     }
+    ]
+   }
+  }
+ },
+ "me4-46": {
+  "attacks": {
+   "Continuous Spin": {
+    "effects": [
+     {
+      "op": "CoinUntilTails",
+      "per": 30
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "rsv10pt5-48": {
+  "attacks": {
+   "Vengeful Cannon": {
+    "effects": [
+     {
+      "op": "PerBenchCounters",
+      "per": 20,
+      "filter": {
+       "type": "Fighting"
+      }
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "me2pt5-117": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [],
+   "approx": "needs-R5: dual typing (this Pokémon is two types while in play) not in the language; ability does nothing (weaker)"
+  },
+  "attacks": {
+   "Counter Jewel": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "OppPrizesLe",
+       "n": 2
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 100
+     }
+    ]
+   }
+  }
+ },
+ "sv5-95": {
+  "attacks": {
+   "Gatling Tar": {
+    "effects": [
+     {
+      "op": "PerEnergy",
+      "per": 80,
+      "etype": "Fire"
+     }
+    ]
+   },
+   "Cragalanche": {
+    "effects": [
+     {
+      "op": "MillOpp",
+      "n": 2
+     }
+    ]
+   }
+  }
+ },
+ "sv8-112": {
+  "attacks": {
+   "Slight Intrusion": {
+    "effects": [
+     {
+      "op": "SelfDamage",
+      "amount": 10
+     }
+    ]
+   }
+  }
+ },
+ "sv8-113": {
+  "attacks": {
+   "Raging Tentacles": {
+    "effects": [],
+    "approx": "needs-R5: conditional cost change ('can be used for [F]' while damaged) on an attack of a Pokémon without an Ability; left out (weaker)"
+   }
+  }
+ },
+ "sv6pt5-23": {
+  "attacks": {
+   "Frog Hop": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 1,
+      "per": 20
+     }
+    ]
+   }
+  }
+ },
+ "me1-79": {
+  "attacks": {
+   "Reckless Charge": {
+    "effects": [
+     {
+      "op": "SelfDamage",
+      "amount": 20
+     }
+    ]
+   }
+  }
+ },
+ "sv6pt5-24": {
+  "attacks": {
+   "Clean Hit": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "OppActiveEvolution"
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 90
+     }
+    ]
+   }
+  }
+ },
+ "sv7-72": {
+  "attacks": {
+   "Reckless Charge": {
+    "effects": [
+     {
+      "op": "SelfDamage",
+      "amount": 10
+     }
+    ]
+   }
+  }
+ },
+ "sv7-73": {
+  "attacks": {
+   "Growl": {
+    "effects": [
+     {
+      "op": "WeakenDefender",
+      "amount": 40
+     }
+    ]
+   },
+   "Bone Vengeance": {
+    "effects": [],
+    "approx": "needs-R5: no condition 'a Benched Cubone has damage counters'; the +120 is left out (weaker)"
+   }
+  }
+ },
+ "sv8-108": {
+  "attacks": {
+   "Burrow": {
+    "effects": [
+     {
+      "op": "MillOpp",
+      "n": 1
+     }
+    ]
+   }
+  }
+ },
+ "sv8-109": {
+  "attacks": {
+   "Digging Claw": {
+    "effects": [
+     {
+      "op": "MillOpp",
+      "n": 1
+     }
+    ]
+   },
+   "Drill Smash": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "BenchHas",
+       "n": 1,
+       "filter": {
+        "type": "Metal"
+       }
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 80
+     }
+    ]
+   }
+  }
+ },
+ "sv5-86": {
+  "attacks": {
+   "Wild Tackle": {
+    "effects": [
+     {
+      "op": "SelfDamage",
+      "amount": 50
+     }
+    ]
+   }
+  }
+ },
+ "zsv10pt5-46": {
+  "attacks": {
+   "Piercing Drill": {
+    "effects": [],
+    "approx": "needs-R5: snipe filter 'Benched Pokémon with damage counters' not in the language (an unrestricted Snipe would be stronger); the 60 bench damage is left out (weaker)"
+   },
+   "Rock Tumble": {
+    "effects": [
+     {
+      "op": "IgnoreResistance"
+     }
+    ]
+   }
+  }
+ },
+ "zsv10pt5-51": {
+  "attacks": {
+   "Flail": {
+    "effects": [
+     {
+      "op": "PerSelfCounter",
+      "per": 10
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "me2-49": {
+  "attacks": {
+   "Poison Jab": {
+    "effects": [
+     {
+      "op": "Status",
+      "status": "Poisoned"
+     }
+    ]
+   }
+  }
+ },
+ "me2-50": {
+  "attacks": {
+   "Poison Ring": {
+    "effects": [
+     {
+      "op": "Status",
+      "status": "Poisoned"
+     },
+     {
+      "op": "OppNoRetreat"
+     }
+    ]
+   }
+  }
+ },
+ "sv8-114": {
+  "attacks": {
+   "Rock Hurl": {
+    "effects": [
+     {
+      "op": "IgnoreResistance"
+     }
+    ]
+   }
+  }
+ },
+ "sv6-108": {
+  "attacks": {
+   "Rock Shot": {
+    "effects": [
+     {
+      "op": "DiscardEnergy",
+      "who": "Self",
+      "n": 1
+     }
+    ]
+   }
+  }
+ },
+ "sv6-109": {
+  "attacks": {
+   "Stun Poison": {
+    "effects": [
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 2
+     },
+     {
+      "op": "Status",
+      "status": "Paralyzed"
+     },
+     {
+      "op": "Status",
+      "status": "Poisoned"
+     }
+    ]
+   },
+   "Venoshock": {
+    "effects": [],
+    "approx": "needs-R5: no condition 'the opponent's Active is Poisoned'; the bonus is left out (weaker)"
+   }
+  }
+ },
+ "sv5-87": {
+  "attacks": {
+   "Iron Defense": {
+    "effects": [
+     {
+      "op": "Shield",
+      "damage": true,
+      "coin": true
+     }
+    ]
+   }
+  }
+ },
+ "sv5-88": {
+  "attacks": {
+   "Iron Defense": {
+    "effects": [
+     {
+      "op": "Shield",
+      "damage": true,
+      "coin": true
+     }
+    ]
+   },
+   "Fighting Fist": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "OppActiveEx"
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 120
+     }
+    ]
+   }
+  }
+ },
+ "sv5-96": {
+  "attacks": {
+   "Wrathful Charge": {
+    "effects": [],
+    "approx": "needs-R5: no condition 'my Benched Pokémon have damage counters'; the bonus is left out (weaker)"
+   }
+  }
+ },
+ "dlr-53": {
+  "attacks": {
+   "Brutal Lands": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "StadiumIs",
+       "filter": {
+        "kind": "Stadium",
+        "name_has": "Legendary"
+       }
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 170
+     }
+    ]
+   }
+  }
+ },
+ "me55-82": {
+  "attacks": {
+   "Break Ground": {
+    "effects": [],
+    "damage": 0,
+    "approx": "needs-R5: damage to only my own Benched Pokémon (no op damages just my Bench; SpreadBench both would also hit the opponent's); the attack does nothing so it is never stronger than printed"
+   }
+  }
+ },
+ "me2pt5-108": {
+  "attacks": {
+   "Megaton Fall": {
+    "effects": [
+     {
+      "op": "SelfDamage",
+      "amount": 30
+     }
+    ]
+   }
+  }
+ },
+ "zsv10pt5-49": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [],
+   "approx": "needs-R5: +40 HP per Fighting Energy attached (PassiveHp is a flat amount); ability does nothing (weaker)"
+  },
+  "attacks": {
+   "Swing Around": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 2,
+      "per": 50
+     }
+    ]
+   }
+  }
+ },
+ "me3-46": {
+  "attacks": {
+   "Vengeful Kick": {
+    "effects": [],
+    "approx": "needs-R5: no condition 'my Benched Pokémon have damage counters'; the bonus is left out (weaker)"
+   }
+  }
+ },
+ "sv6-107": {
+  "attacks": {
+   "Prize Count": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "MorePrizesThanOpp"
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 90
+     }
+    ]
+   }
+  }
+ },
+ "me3-39": {
+  "attacks": {
+   "Sand Attack": {
+    "effects": [],
+    "approx": "needs-R5: 'if the Defending Pokémon tries to attack next turn, the opponent flips; tails, the attack doesn't happen' not in the language; left out (weaker)"
+   }
+  }
+ },
+ "sv10-106": {
+  "attacks": {
+   "Super Sandstorm": {
+    "effects": [],
+    "damage": 0,
+    "approx": "needs-R5: 40 damage to each Benched Pokémon (both sides) with damage counters can't be expressed (no filtered / own-Bench spread); the attack does nothing so it is never stronger than printed"
+   }
+  }
+ },
+ "sv9-87": {
+  "attacks": {
+   "Rumble": {
+    "effects": [
+     {
+      "op": "OppNoRetreat"
+     }
+    ]
+   },
+   "Break Ground": {
+    "effects": [],
+    "damage": 0,
+    "approx": "needs-R5: damage to only my own Benched Pokémon (no op damages just my Bench; SpreadBench both would also hit the opponent's); the attack does nothing so it is never stronger than printed"
+   }
+  }
+ },
+ "sv9-90": {
+  "attacks": {
+   "Snipping Pincers": {
+    "effects": [
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 1
+     },
+     {
+      "op": "DiscardEnergy",
+      "who": "OppActive",
+      "n": 1
+     },
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 1
+     },
+     {
+      "op": "DiscardEnergy",
+      "who": "OppActive",
+      "n": 1
+     }
+    ]
+   }
+  }
+ },
+ "me55-86": {
+  "attacks": {
+   "Collision Course": {
+    "effects": [
+     {
+      "op": "DiscardEnergy",
+      "who": "Self",
+      "n": 2,
+      "filter": {
+       "type": "Fighting"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "me5-47": {
+  "attacks": {
+   "Battle Claw": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "OppActiveEvolution"
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 30
+     }
+    ]
+   },
+   "Gaia Impact": {
+    "effects": [
+     {
+      "op": "DiscardEnergy",
+      "who": "Self",
+      "all": true
+     }
+    ]
+   }
+  }
+ },
+ "sv7-90": {
+  "attacks": {
+   "Resolute Fang": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "OppActiveEx"
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 70
+     }
+    ]
+   }
+  }
+ },
+ "me3-41": {
+  "attacks": {
+   "Rock Tumble": {
+    "effects": [
+     {
+      "op": "IgnoreResistance"
+     }
+    ]
+   },
+   "Screw Knuckle": {
+    "effects": [
+     {
+      "op": "SelfEnergyToHand",
+      "n": 1
+     }
+    ]
+   }
+  }
+ },
+ "zsv10pt5-53": {
+  "attacks": {
+   "Abundant Harvest": {
+    "effects": [
+     {
+      "op": "Attach",
+      "from": "Discard",
+      "n": 1,
+      "filter": {
+       "kind": "BasicEnergy",
+       "type": "Fighting"
+      },
+      "to": {
+       "where": "Self"
+      }
+     }
+    ]
+   },
+   "Earthquake": {
+    "effects": [],
+    "damage": 0,
+    "approx": "needs-R5: damage to only my own Benched Pokémon (no op damages just my Bench; SpreadBench both would also hit the opponent's); the attack does nothing so it is never stronger than printed"
+   }
+  }
+ },
+ "sv8-110": {
+  "attacks": {
+   "Fist of Focus": {
+    "effects": [
+     {
+      "op": "Attach",
+      "from": "Discard",
+      "n": 1,
+      "filter": {
+       "kind": "Energy"
+      },
+      "to": {
+       "where": "Self"
+      }
+     }
+    ]
+   },
+   "Buster Swing": {
+    "effects": [
+     {
+      "op": "IgnoreResistance"
+     }
+    ]
+   }
+  }
+ },
+ "sv9-81": {
+  "attacks": {
+   "Take Down": {
+    "effects": [
+     {
+      "op": "SelfDamage",
+      "amount": 20
+     }
+    ]
+   }
+  }
+ },
+ "sv10-90": {
+  "attacks": {
+   "Wild Kick": {
+    "effects": [
+     {
+      "op": "CoinOrFail"
+     }
+    ]
+   }
+  }
+ },
+ "sv8-99": {
+  "attacks": {
+   "Sweep the Leg": {
+    "effects": [
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 1
+     },
+     {
+      "op": "DiscardEnergy",
+      "who": "OppActive",
+      "n": 1
+     }
+    ]
+   }
+  }
+ },
+ "me1-80": {
+  "attacks": {
+   "Shadowy Side Kick": {
+    "effects": [],
+    "approx": "needs-R5: 'if the opponent's Pokémon is Knocked Out by damage from this attack, Protect next turn' (KO-by-this-attack condition) not in the language; left out (weaker)"
+   }
+  }
+ },
+ "sv10-100": {
+  "attacks": {
+   "Harmonious Spirit Palm": {
+    "effects": [],
+    "approx": "needs-R5: no condition 'this Pokémon and the opponent's Active have the same amount of Energy'; the +120 is left out (weaker)"
+   }
+  }
+ },
+ "sv7-79": {
+  "attacks": {
+   "Double Smash": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 2,
+      "per": 40
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "sv10-99": {
+  "attacks": {
+   "Steady Punch": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 1,
+      "per": 20
+     }
+    ]
+   }
+  }
+ },
+ "sv7-78": {
+  "attacks": {
+   "Calm Mind": {
+    "effects": [
+     {
+      "op": "HealSelf",
+      "amount": 20
+     }
+    ]
+   }
+  }
+ },
+ "mep-71": {
+  "attacks": {
+   "Gaia Wave": {
+    "effects": [
+     {
+      "op": "ReduceDamageNext",
+      "amount": 30
+     }
+    ]
+   },
+   "Nullifying Zero": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 1,
+      "per": 150
+     }
+    ],
+    "damage": 0,
+    "approx": "needs-R5: a coin flip per opponent's Pokémon with 150 damage to each heads; only the Active's flip is encoded, the Benched Pokémon's are left out (weaker)"
+   }
+  }
+ },
+ "me3-47": {
+  "attacks": {
+   "Gaia Wave": {
+    "effects": [
+     {
+      "op": "ReduceDamageNext",
+      "amount": 30
+     }
+    ]
+   },
+   "Nullifying Zero": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 1,
+      "per": 150
+     }
+    ],
+    "damage": 0,
+    "approx": "needs-R5: a coin flip per opponent's Pokémon with 150 damage to each heads; only the Active's flip is encoded, the Benched Pokémon's are left out (weaker)"
+   }
+  }
+ },
+ "sv7-83": {
+  "attacks": {
+   "Knock Off": {
+    "effects": [
+     {
+      "op": "OppDiscardFromHand",
+      "n": 1
+     }
+    ],
+    "approx": "needs-R5: random discard from the opponent's hand; the opponent chooses the discarded card instead (weaker)"
+   }
+  }
+ },
+ "rsv10pt5-53": {
+  "attacks": {
+   "Smash Uppercut": {
+    "effects": [
+     {
+      "op": "IgnoreResistance"
+     }
+    ]
+   }
+  }
+ },
+ "sv7-84": {
+  "attacks": {
+   "Gale Roundhouse": {
+    "effects": [],
+    "approx": "needs-R5: no condition 'the opponent has 5 or fewer cards in hand'; the +60 is left out (weaker)"
+   }
+  }
+ },
+ "sv10-107": {
+  "attacks": {
+   "Running Charge": {
+    "effects": [
+     {
+      "op": "CoinUntilTails",
+      "per": 40
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "sv6-101": {
+  "attacks": {
+   "Power Rush": {
+    "effects": [
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Tails"
+      },
+      "n": 1
+     },
+     {
+      "op": "CantAttackNext"
+     }
+    ]
+   }
+  }
+ },
+ "me3-38": {
+  "attacks": {
+   "Obliterating Nose": {
+    "effects": [
+     {
+      "op": "DiscardEnergy",
+      "who": "Self",
+      "n": 3
+     }
+    ]
+   }
+  }
+ },
+ "sv10-98": {
+  "attacks": {
+   "Mountain Drop": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "StadiumInPlay"
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 70
+     }
+    ]
+   }
+  }
+ },
+ "sv6-102": {
+  "attacks": {
+   "Assault Laser": {
+    "effects": [],
+    "approx": "needs-R5: no condition 'the opponent's Active has a Pokémon Tool attached'; the +80 is left out (weaker)"
+   }
+  }
+ },
+ "me2pt5-122": {
+  "attacks": {
+   "Settle the Score": {
+    "effects": [],
+    "approx": "needs-R5: no scaler 'per Prize card the opponent took during their last turn'; the +60 each is left out (weaker)"
+   }
+  }
+ },
+ "me2-48": {
+  "attacks": {
+   "Raging Charge": {
+    "effects": [],
+    "damage": 0,
+    "approx": "needs-R5: no scaler 'per Pokémon of mine with Tauros in its name that has damage counters'; does nothing (weaker)"
+   },
+   "Double-Edge": {
+    "effects": [
+     {
+      "op": "SelfDamage",
+      "amount": 20
+     }
+    ]
+   }
+  }
+ },
+ "me2pt5-115": {
+  "attacks": {
+   "Reckless Charge": {
+    "effects": [
+     {
+      "op": "SelfDamage",
+      "amount": 10
+     }
+    ]
+   }
+  }
+ },
+ "sv9-83": {
+  "attacks": {
+   "Focus Fist": {
+    "effects": [
+     {
+      "op": "CoinOrFail"
+     }
+    ]
+   }
+  }
+ },
+ "sv7-85": {
+  "attacks": {
+   "Leer": {
+    "effects": [
+     {
+      "op": "CoinStatus",
+      "status": "Paralyzed"
+     }
+    ]
+   }
+  }
+ },
+ "me4-45": {
+  "attacks": {
+   "No Reprieve": {
+    "effects": [],
+    "approx": "needs-R5: 'during your next turn this Pokémon's attacks do 120 more' (delayed self boost for all its attacks) not in the language; left out (weaker)"
+   },
+   "Smashing Headbutt": {
+    "effects": [
+     {
+      "op": "DiscardEnergy",
+      "who": "Self",
+      "n": 2
+     }
+    ]
+   }
+  }
+ },
+ "sv8-103": {
+  "attacks": {
+   "Knock Flat": {
+    "effects": [
+     {
+      "op": "IgnoreEffects"
+     }
+    ]
+   },
+   "Guarded Rolling": {
+    "effects": [
+     {
+      "op": "DiscardEnergy",
+      "who": "Self",
+      "n": 2
+     },
+     {
+      "op": "ReduceDamageNext",
+      "amount": 100
+     }
+    ]
+   }
+  }
+ },
+ "sv9-82": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "Require",
+     "cond": {
+      "c": "SelfEnergyGe",
+      "n": 1
+     }
+    },
+    {
+     "op": "PassiveReduce",
+     "amount": 30
+    }
+   ]
+  },
+  "attacks": {
+   "Breaching Lariat": {
+    "effects": [
+     {
+      "op": "IgnoreResistance"
+     }
+    ]
+   }
+  }
+ },
+ "sv8pt5-51": {
+  "attacks": {
+   "Tornado Rush": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "UsedAttackLastTurn",
+       "name": "Tornado Rush"
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 100
+     }
+    ]
+   }
+  }
+ },
+ "me55-85": {
+  "attacks": {
+   "Counter": {
+    "effects": [],
+    "approx": "needs-R5: no scaler 'damage this Pokémon took from attacks during the opponent's last turn'; only the base 10 (weaker)"
+   }
+  }
+ },
+ "sv9-84": {
+  "attacks": {
+   "Dig It Up": {
+    "effects": [
+     {
+      "op": "Search",
+      "n": 1,
+      "from": "Top",
+      "look": 1,
+      "dest": "Discard",
+      "reveal": false
+     }
+    ],
+    "approx": "needs-R5: a 'rest: Top' option; if the looked-at card is kept it is shuffled back into the deck instead of staying on top (weaker)"
+   }
+  }
+ },
+ "rsv10pt5-47": {
+  "attacks": {
+   "Smack Down": {
+    "effects": [],
+    "approx": "needs-R5: no condition 'the opponent's Active has Fighting Resistance'; the +50 is left out (weaker)"
+   }
+  }
+ },
+ "rsv10pt5-46": {
+  "attacks": {
+   "Harden": {
+    "effects": [],
+    "approx": "needs-R5: 'prevent attack damage of 40 or less next turn' (threshold prevention) not in the language; left out (weaker)"
+   }
+  }
+ },
+ "me2pt5-119": {
+  "attacks": {
+   "Guard Press": {
+    "effects": [
+     {
+      "op": "ReduceDamageNext",
+      "amount": 20
+     }
+    ]
+   }
+  }
+ },
+ "sv5-94": {
+  "attacks": {
+   "Knock Away": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 1,
+      "per": 40
+     }
+    ]
+   }
+  }
+ },
+ "sv6-97": {
+  "attacks": {
+   "Double Scratch": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 2,
+      "per": 20
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "me1-69": {
+  "attacks": {
+   "Sand Attack": {
+    "effects": [],
+    "approx": "needs-R5: 'if the Defending Pokémon tries to attack next turn, the opponent flips; tails, the attack doesn't happen' not in the language; left out (weaker)"
+   }
+  }
+ },
+ "sv6-98": {
+  "attacks": {
+   "Earthquake": {
+    "effects": [],
+    "damage": 0,
+    "approx": "needs-R5: damage to only my own Benched Pokémon (no op damages just my Bench; SpreadBench both would also hit the opponent's); the attack does nothing so it is never stronger than printed"
+   }
+  }
+ },
+ "rsv10pt5-49": {
+  "attacks": {
+   "Rising Chop": {
+    "effects": [
+     {
+      "op": "FailUnless",
+      "cond": {
+       "c": "OppActiveEx"
+      }
+     },
+     {
+      "op": "IgnoreWR"
+     }
+    ]
+   }
+  }
+ },
+ "me1-81": {
+  "attacks": {
+   "Stony Kick": {
+    "effects": [
+     {
+      "op": "Snipe",
+      "amount": 20
+     }
+    ]
+   },
+   "Boundless Power": {
+    "effects": [
+     {
+      "op": "CantAttackNext"
+     }
+    ]
+   }
+  }
+ },
+ "zsv10pt5-50": {
+  "attacks": {
+   "Shoulder Throw": {
+    "effects": [],
+    "damage": 0,
+    "approx": "needs-R5: no negative scaler '30 less per Colorless in the opponent's Active's Retreat Cost'; the attack does nothing so it is never stronger than printed"
+   }
+  }
+ },
+ "me2-51": {
+  "attacks": {
+   "Double Headbutt": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 2,
+      "per": 10
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "sv8-105": {
+  "attacks": {
+   "Screech": {
+    "effects": [],
+    "approx": "needs-R5: 'the Defending Pokémon takes N more damage during your next turn' not in the language; left out (weaker)"
+   }
+  }
+ },
+ "me1-71": {
+  "attacks": {
+   "Pow-Pow Punching": {
+    "effects": [
+     {
+      "op": "CoinUntilTails",
+      "per": 30
+     }
+    ]
+   }
+  }
+ },
+ "sv8-37": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [],
+   "approx": "needs-R5: dual typing (this Pokémon is two types while in play) not in the language; ability does nothing (weaker)"
+  },
+  "attacks": {
+   "Spicy Rage": {
+    "effects": [
+     {
+      "op": "PerSelfCounter",
+      "per": 70
+     }
+    ]
+   }
+  }
+ },
+ "sv8-20": {
+  "attacks": {
+   "Singe": {
+    "effects": [
+     {
+      "op": "Status",
+      "status": "Burned"
+     }
+    ]
+   },
+   "Sunny Assist": {
+    "effects": [],
+    "approx": "needs-R5: 'move all Energy from this Pokémon to 1 of your Benched Pokémon' (all cards, one recipient) not expressible (MoveEnergy lets each unit go to a different Pokémon: stronger); left out (weaker)"
+   }
+  }
+ },
+ "svp-105": {
+  "attacks": {
+   "Armor Cannon": {
+    "effects": [
+     {
+      "op": "DiscardEnergy",
+      "who": "Self",
+      "n": 1,
+      "filter": {
+       "type": "Fire"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "mep-38": {
+  "attacks": {
+   "Ember": {
+    "effects": [
+     {
+      "op": "DiscardEnergy",
+      "who": "Self",
+      "n": 1
+     }
+    ]
+   }
+  }
+ }
+}

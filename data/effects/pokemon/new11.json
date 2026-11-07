@@ -1,0 +1,2031 @@
+{
+ "_doc": "new11",
+ "me55-56": {
+  "attacks": {
+   "Nitro Thunder": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "SelfHasEnergy",
+       "etype": "Fire"
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 80
+     }
+    ]
+   }
+  }
+ },
+ "me55-57": {
+  "attacks": {
+   "Rapid Draw": {
+    "effects": [
+     {
+      "op": "Draw",
+      "n": 1
+     }
+    ]
+   },
+   "Electrobullet": {
+    "effects": [
+     {
+      "op": "Snipe",
+      "amount": 20
+     }
+    ]
+   }
+  }
+ },
+ "sv5-57": {
+  "attacks": {
+   "Shocking Knuckle": {
+    "effects": [
+     {
+      "op": "CoinStatus",
+      "status": "Paralyzed"
+     }
+    ]
+   },
+   "Strong Volt": {
+    "effects": [
+     {
+      "op": "DiscardEnergy",
+      "who": "Self",
+      "n": 1
+     }
+    ]
+   }
+  }
+ },
+ "sv6-120": {
+  "attacks": {
+   "Double-Edge": {
+    "effects": [
+     {
+      "op": "SelfDamage",
+      "amount": 10
+     }
+    ]
+   }
+  }
+ },
+ "sv6-121": {
+  "attacks": {
+   "Steel Tackle": {
+    "effects": [
+     {
+      "op": "SelfDamage",
+      "amount": 20
+     }
+    ]
+   }
+  }
+ },
+ "me4-60": {
+  "attacks": {
+   "Guard Press": {
+    "effects": [
+     {
+      "op": "ReduceDamageNext",
+      "amount": 30
+     }
+    ]
+   }
+  }
+ },
+ "me5-64": {
+  "attacks": {
+   "Metal Block": {
+    "effects": [],
+    "approx": "needs-R5: ReduceDamageNext limited to attacks from Evolution Pokémon; the 100 reduction is left out (weaker)"
+   }
+  }
+ },
+ "me2-72": {
+  "attacks": {
+   "Triple Draw": {
+    "effects": [
+     {
+      "op": "Draw",
+      "n": 3
+     }
+    ]
+   },
+   "Tool Drop": {
+    "effects": [],
+    "damage": 0,
+    "approx": "needs-R5: scaler per Pokémon Tool attached to all Pokémon (both sides); does no damage (weaker)"
+   }
+  }
+ },
+ "sv8-127": {
+  "attacks": {
+   "Double Impact": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 2,
+      "per": 100
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "me5-63": {
+  "attacks": {
+   "Mirror Attack": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "OppActiveType",
+       "etype": "Metal"
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 30
+     }
+    ]
+   }
+  }
+ },
+ "me2-71": {
+  "attacks": {
+   "Iron Defense": {
+    "effects": [
+     {
+      "op": "Shield",
+      "damage": true,
+      "coin": true
+     }
+    ]
+   }
+  }
+ },
+ "me55-103": {
+  "attacks": {
+   "Reversed Clock": {
+    "effects": [
+     {
+      "op": "Search",
+      "n": 3,
+      "from": "Discard",
+      "filter": {
+       "kind": "PokemonOrBasicEnergy"
+      },
+      "dest": "Deck"
+     }
+    ]
+   }
+  }
+ },
+ "rsv10pt5-70": {
+  "attacks": {
+   "Bite Together": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "BenchHas",
+       "n": 1,
+       "filter": {
+        "name": "Durant"
+       }
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 20
+     }
+    ]
+   }
+  }
+ },
+ "rsv10pt5-69": {
+  "attacks": {
+   "Power Whip": {
+    "effects": [
+     {
+      "op": "PerEnergy",
+      "per": 20
+     },
+     {
+      "op": "ToTarget",
+      "where": "Any"
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "me55-101": {
+  "attacks": {
+   "Pay Day": {
+    "effects": [
+     {
+      "op": "Draw",
+      "n": 1
+     }
+    ]
+   },
+   "Treasure Rush": {
+    "effects": [],
+    "damage": 0,
+    "approx": "needs-R5: damage scaler per card in my own hand (CountersPerHand places counters, not damage); does no damage (weaker)"
+   }
+  }
+ },
+ "sv9-106": {
+  "attacks": {
+   "Bounding Bite": {
+    "effects": [
+     {
+      "op": "SelfDamage",
+      "amount": 30
+     }
+    ]
+   }
+  }
+ },
+ "me1-99": {
+  "attacks": {
+   "All-You-Can-Grab": {
+    "effects": [],
+    "approx": "needs-R5: coin-until-tails count as the number of cards to search (Search has no per_x); does nothing (weaker)"
+   }
+  }
+ },
+ "sv8pt5-68": {
+  "attacks": {
+   "Iron Buster": {
+    "effects": [
+     {
+      "op": "CantAttackNext"
+     }
+    ]
+   }
+  }
+ },
+ "sv8-132": {
+  "attacks": {
+   "Deleting Slash": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "OppBenchGe",
+       "n": 3
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 80
+     }
+    ]
+   }
+  }
+ },
+ "zsv10pt5-60": {
+  "attacks": {
+   "Wild Lances": {
+    "effects": [
+     {
+      "op": "SelfDamage",
+      "amount": 30
+     }
+    ]
+   }
+  }
+ },
+ "sv9-102": {
+  "attacks": {
+   "Iron Buster": {
+    "effects": [
+     {
+      "op": "CantAttackNext"
+     }
+    ]
+   }
+  }
+ },
+ "me3-59": {
+  "attacks": {
+   "Memory Lock": {
+    "effects": [
+     {
+      "op": "LockDefenderAttack"
+     }
+    ]
+   }
+  }
+ },
+ "sv8-128": {
+  "attacks": {
+   "Stick 'n' Draw": {
+    "effects": [
+     {
+      "op": "DiscardFromHand",
+      "n": 1
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "XGe",
+       "n": 1
+      },
+      "n": 1
+     },
+     {
+      "op": "Draw",
+      "n": 2
+     }
+    ]
+   }
+  }
+ },
+ "zsv10pt5-62": {
+  "attacks": {
+   "Hard Gears": {
+    "effects": [
+     {
+      "op": "ReduceDamageNext",
+      "amount": 20
+     }
+    ]
+   }
+  }
+ },
+ "sv7-100": {
+  "attacks": {
+   "Iron Tackle": {
+    "effects": [
+     {
+      "op": "SelfDamage",
+      "amount": 20
+     }
+    ]
+   }
+  }
+ },
+ "zsv10pt5-61": {
+  "attacks": {
+   "Hard Gears": {
+    "effects": [
+     {
+      "op": "ReduceDamageNext",
+      "amount": 10
+     }
+    ]
+   }
+  }
+ },
+ "sv7-99": {
+  "attacks": {
+   "Allure": {
+    "effects": [
+     {
+      "op": "Draw",
+      "n": 1
+     }
+    ]
+   }
+  }
+ },
+ "sv6-122": {
+  "attacks": {
+   "Angry Slam": {
+    "effects": [],
+    "damage": 0,
+    "approx": "needs-R5: scaler per own Pokémon with damage counters (PerInPlay has no 'damaged' filter); does no damage (weaker)"
+   },
+   "Guard Claw": {
+    "effects": [
+     {
+      "op": "ReduceDamageNext",
+      "amount": 50
+     }
+    ]
+   }
+  }
+ },
+ "sv7-104": {
+  "attacks": {
+   "Reforged Axe": {
+    "effects": [],
+    "damage": 0,
+    "approx": "needs-R5: discard all Pokémon Tools from this Pokémon (DiscardTools lets any own Pokémon's Tool be picked); the attack does nothing (weaker)"
+   }
+  }
+ },
+ "sv7-105": {
+  "attacks": {
+   "Iron Swing": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 2,
+      "per": 100
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "zsv10pt5-65": {
+  "attacks": {
+   "Finishing Blow": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "OppActiveDamaged"
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 60
+     }
+    ]
+   }
+  }
+ },
+ "zsv10pt5-64": {
+  "attacks": {
+   "Corner": {
+    "effects": [
+     {
+      "op": "OppNoRetreat"
+     }
+    ]
+   }
+  }
+ },
+ "sv5-110": {
+  "attacks": {
+   "Spike Cannon": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 3,
+      "per": 30
+     }
+    ],
+    "damage": 0
+   },
+   "Steel Tackle": {
+    "effects": [
+     {
+      "op": "SelfDamage",
+      "amount": 40
+     }
+    ]
+   }
+  }
+ },
+ "sv8-125": {
+  "attacks": {
+   "Raging Hammer": {
+    "effects": [
+     {
+      "op": "PerSelfCounter",
+      "per": 10
+     }
+    ]
+   }
+  }
+ },
+ "me5-60": {
+  "attacks": {
+   "Steel Cutter": {
+    "effects": [
+     {
+      "op": "DiscardFromHand",
+      "n": 2,
+      "upto": true,
+      "filter": {
+       "kind": "BasicEnergy",
+       "type": "Metal"
+      }
+     },
+     {
+      "op": "PerX",
+      "per": 40
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "sv10-141": {
+  "attacks": {
+   "Roost": {
+    "effects": [],
+    "approx": "needs-R5: drawback 'during your next turn this Pokémon can't retreat' not expressible, so the heal is left out too (does nothing)"
+   }
+  }
+ },
+ "sv8-124": {
+  "attacks": {
+   "Steel Wing": {
+    "effects": [
+     {
+      "op": "ReduceDamageNext",
+      "amount": 30
+     }
+    ]
+   }
+  }
+ },
+ "me2pt5-149": {
+  "attacks": {
+   "Stun Needle": {
+    "effects": [
+     {
+      "op": "CoinStatus",
+      "status": "Paralyzed"
+     }
+    ]
+   },
+   "Spiky Rolling": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "UsedAttackLastTurn",
+       "name": "Spiky Rolling"
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 80
+     }
+    ]
+   }
+  }
+ },
+ "sv6-125": {
+  "attacks": {
+   "Rally Back": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "KoLastTurn",
+       "by_attack": true
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 90
+     }
+    ]
+   },
+   "Running Charge": {
+    "effects": [
+     {
+      "op": "CoinUntilTails",
+      "per": 100
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "sv6-124": {
+  "attacks": {
+   "Metal Coating": {
+    "effects": [
+     {
+      "op": "Attach",
+      "from": "Discard",
+      "n": 1,
+      "filter": {
+       "kind": "BasicEnergy",
+       "type": "Metal"
+      },
+      "to": {
+       "where": "Self"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "me55-106": {
+  "attacks": {
+   "Hardened Blade": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "SelfHasCard",
+       "filter": {
+        "kind": "Tool"
+       }
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 40
+     }
+    ]
+   },
+   "Slashing Strike": {
+    "effects": [
+     {
+      "op": "LockThisAttackNext"
+     }
+    ]
+   }
+  }
+ },
+ "me55-107": {
+  "attacks": {
+   "Fend Off": {
+    "effects": [],
+    "approx": "needs-R5: discard all Tools from the opponent's Active before damage (DiscardTools lets any opponent's Pokémon be picked, after damage); left out, only the 20 damage (weaker)"
+   },
+   "Shield Press": {
+    "effects": [
+     {
+      "op": "ReduceDamageNext",
+      "amount": 50
+     }
+    ]
+   }
+  }
+ },
+ "sv6-81": {
+  "attacks": {
+   "Psychic": {
+    "effects": [
+     {
+      "op": "PerOppEnergy",
+      "per": 30
+     }
+    ]
+   }
+  }
+ },
+ "sv8-80": {
+  "attacks": {
+   "Neurokinesis": {
+    "effects": [
+     {
+      "op": "PerOppCounter",
+      "per": 10
+     }
+    ],
+    "approx": "counts only the damage counters on the opponent's Active, not on all of their Pokémon (weaker)"
+   }
+  }
+ },
+ "me2-47": {
+  "ability": {
+   "trigger": "OnEvolve",
+   "effects": [
+    {
+     "op": "OppStatus",
+     "status": "Confused"
+    }
+   ]
+  }
+ },
+ "me2-46": {
+  "attacks": {
+   "Sneaky Placement": {
+    "effects": [
+     {
+      "op": "PlaceCounters",
+      "n": 1,
+      "where": "Any"
+     }
+    ]
+   }
+  }
+ },
+ "me55-77": {
+  "attacks": {
+   "Comforting Aroma": {
+    "effects": [],
+    "approx": "needs-R5: heal 1 chosen Benched Pokémon (Heal target Choose includes the Active); left out (weaker)"
+   }
+  }
+ },
+ "me55-80": {
+  "attacks": {
+   "Midnight Ray": {
+    "effects": [
+     {
+      "op": "PerDiscard",
+      "per": 20,
+      "filter": {
+       "kind": "Energy"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "me55-74": {
+  "attacks": {
+   "Aurora Gain": {
+    "effects": [
+     {
+      "op": "HealSelf",
+      "amount": 30
+     }
+    ]
+   }
+  }
+ },
+ "sv9-57": {
+  "attacks": {
+   "Retaliate": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "KoLastTurn",
+       "by_attack": true
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 90
+     }
+    ]
+   }
+  }
+ },
+ "mep-6": {
+  "attacks": {
+   "Creepy Wind": {
+    "effects": [
+     {
+      "op": "Status",
+      "status": "Confused"
+     }
+    ]
+   },
+   "Balloon Return": {
+    "effects": [
+     {
+      "op": "SelfToHand"
+     }
+    ]
+   }
+  }
+ },
+ "sv7-61": {
+  "attacks": {
+   "Everyone Explode Now": {
+    "effects": [],
+    "damage": 0,
+    "approx": "needs-R5: 30 damage to each of my own Drifloon and Drifblim (incl. Benched) can't be expressed, so the 50× damage is left out too (does nothing)"
+   }
+  }
+ },
+ "mep-5": {
+  "attacks": {
+   "Pull": {
+    "effects": [
+     {
+      "op": "CoinGust"
+     }
+    ]
+   }
+  }
+ },
+ "me55-73": {
+  "attacks": {
+   "Float Up": {
+    "effects": [
+     {
+      "op": "Optional",
+      "n": 1
+     },
+     {
+      "op": "ShuffleSelfIntoDeck"
+     }
+    ]
+   }
+  }
+ },
+ "sv7-60": {
+  "attacks": {
+   "Expand": {
+    "effects": [
+     {
+      "op": "ReduceDamageNext",
+      "amount": 10
+     }
+    ]
+   }
+  }
+ },
+ "sv6pt5-16": {
+  "attacks": {
+   "Eerie Gaze": {
+    "effects": [],
+    "approx": "the opponent revealing their hand (information only) is not modeled"
+   }
+  }
+ },
+ "dlr-44": {
+  "attacks": {
+   "Mind Ruler": {
+    "effects": [
+     {
+      "op": "PerOppHand",
+      "per": 20
+     }
+    ],
+    "damage": 0
+   },
+   "Hypnoblast": {
+    "effects": [
+     {
+      "op": "Status",
+      "status": "Asleep"
+     }
+    ]
+   }
+  }
+ },
+ "sv6pt5-17": {
+  "attacks": {
+   "Daydream": {
+    "effects": [],
+    "approx": "needs-R5: 'if the opponent attaches an Energy from hand to the Defending Pokémon, their turn ends' not expressible; left out (weaker)"
+   }
+  }
+ },
+ "zsv10pt5-41": {
+  "attacks": {
+   "Calm Mind": {
+    "effects": [
+     {
+      "op": "HealSelf",
+      "amount": 40
+     }
+    ]
+   },
+   "Psychic": {
+    "effects": [
+     {
+      "op": "PerOppEnergy",
+      "per": 30
+     }
+    ]
+   }
+  }
+ },
+ "sv5-73": {
+  "attacks": {
+   "Hide": {
+    "effects": [
+     {
+      "op": "Shield",
+      "damage": true,
+      "effects": true,
+      "coin": true
+     }
+    ]
+   }
+  }
+ },
+ "me4-36": {
+  "attacks": {
+   "Buddy Attack": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "PlayedSupporter",
+       "filter": {
+        "name": "Emma"
+       }
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 60
+     }
+    ]
+   }
+  }
+ },
+ "me3-33": {
+  "attacks": {
+   "Nap": {
+    "effects": [
+     {
+      "op": "HealSelf",
+      "amount": 20
+     }
+    ]
+   }
+  }
+ },
+ "me4-37": {
+  "attacks": {
+   "Tricky Steps": {
+    "effects": [
+     {
+      "op": "Optional",
+      "n": 1
+     },
+     {
+      "op": "MoveEnergy",
+      "from": "OppActive",
+      "to": "OppBench",
+      "n": 1
+     }
+    ]
+   }
+  }
+ },
+ "me3-34": {
+  "attacks": {
+   "Perplex": {
+    "effects": [
+     {
+      "op": "Status",
+      "status": "Confused"
+     }
+    ]
+   },
+   "Psychic": {
+    "effects": [
+     {
+      "op": "PerOppEnergy",
+      "per": 30
+     }
+    ]
+   }
+  }
+ },
+ "me55-81": {
+  "attacks": {
+   "Strolls So Much": {
+    "effects": [
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 1
+     },
+     {
+      "op": "Search",
+      "n": 1,
+      "filter": {}
+     }
+    ]
+   }
+  }
+ },
+ "sv6-84": {
+  "attacks": {
+   "One-derful Rumble": {
+    "effects": [
+     {
+      "op": "PerInPlay",
+      "per": 40,
+      "filter": {
+       "stage": 1
+      }
+     }
+    ],
+    "damage": 0
+   },
+   "Eerie Wave": {
+    "effects": [
+     {
+      "op": "Status",
+      "status": "Confused"
+     }
+    ]
+   }
+  }
+ },
+ "zsv10pt5-42": {
+  "attacks": {
+   "Best Punch": {
+    "effects": [
+     {
+      "op": "CoinOrFail"
+     }
+    ]
+   }
+  }
+ },
+ "zsv10pt5-43": {
+  "attacks": {
+   "Double Smash": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 2,
+      "per": 80
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "me1-65": {
+  "attacks": {
+   "Take Down": {
+    "effects": [
+     {
+      "op": "SelfDamage",
+      "amount": 10
+     }
+    ]
+   }
+  }
+ },
+ "me1-66": {
+  "attacks": {
+   "Horrifying Bite": {
+    "effects": [],
+    "approx": "needs-R5: coin-until-tails count of random cards from the opponent's hand shuffled into their deck; left out, only the 30 damage (weaker)"
+   }
+  }
+ },
+ "svp-162": {
+  "attacks": {
+   "Horrifying Fang": {
+    "effects": [
+     {
+      "op": "CoinUntilTails",
+      "per": 20
+     }
+    ]
+   }
+  }
+ },
+ "sv8-93": {
+  "ability": {
+   "trigger": "OnBench",
+   "effects": [
+    {
+     "op": "HealAll",
+     "amount": 30,
+     "where": "Active"
+    },
+    {
+     "op": "CureOne"
+    }
+   ]
+  }
+ },
+ "sv5-79": {
+  "attacks": {
+   "Gemini Laser": {
+    "effects": [
+     {
+      "op": "Snipe",
+      "amount": 20
+     }
+    ]
+   },
+   "Zen Blade": {
+    "effects": [
+     {
+      "op": "LockThisAttackNext"
+     }
+    ]
+   }
+  }
+ },
+ "sv5-80": {
+  "attacks": {
+   "Calculation": {
+    "effects": [
+     {
+      "op": "Search",
+      "n": 4,
+      "min": 4,
+      "from": "Top",
+      "look": 4,
+      "dest": "Top"
+     }
+    ]
+   },
+   "Majestic Sword": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "PlayedSupporter",
+       "filter": {
+        "kind": "Supporter",
+        "future": true
+       }
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 100
+     }
+    ]
+   }
+  }
+ },
+ "me1-57": {
+  "attacks": {
+   "Psychic": {
+    "effects": [
+     {
+      "op": "PerOppEnergy",
+      "per": 30
+     }
+    ]
+   }
+  }
+ },
+ "me55-75": {
+  "attacks": {
+   "Eerie Glow": {
+    "effects": [
+     {
+      "op": "Status",
+      "status": "Burned"
+     },
+     {
+      "op": "Status",
+      "status": "Confused"
+     }
+    ]
+   }
+  }
+ },
+ "sv5-67": {
+  "attacks": {
+   "Allure": {
+    "effects": [
+     {
+      "op": "Draw",
+      "n": 2
+     }
+    ]
+   }
+  }
+ },
+ "sv8-77": {
+  "attacks": {
+   "Skill Dive": {
+    "effects": [
+     {
+      "op": "DamageAny",
+      "amount": 50
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "me55-68": {
+  "attacks": {
+   "Body Slam": {
+    "effects": [
+     {
+      "op": "CoinStatus",
+      "status": "Paralyzed"
+     }
+    ]
+   }
+  }
+ },
+ "sv5-65": {
+  "attacks": {
+   "Play Rough": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 1,
+      "per": 30
+     }
+    ]
+   },
+   "Power Tackle": {
+    "effects": [
+     {
+      "op": "CantAttackNext"
+     }
+    ]
+   }
+  }
+ },
+ "sv5-64": {
+  "attacks": {
+   "Ball Roll": {
+    "effects": [
+     {
+      "op": "CoinUntilTails",
+      "per": 10
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "me5-40": {
+  "attacks": {
+   "Shadowy Knot": {
+    "effects": [],
+    "damage": 0,
+    "approx": "needs-R5: scaler per Colorless in the opponent's Active's Retreat Cost; does no damage (weaker)"
+   }
+  }
+ },
+ "me3-32": {
+  "attacks": {
+   "Double Eater": {
+    "effects": [
+     {
+      "op": "DiscardFromHand",
+      "n": 2,
+      "upto": true,
+      "filter": {
+       "kind": "Energy"
+      }
+     },
+     {
+      "op": "PerX",
+      "per": 60
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "mep-26": {
+  "attacks": {
+   "Soothing Melody": {
+    "effects": [],
+    "approx": "needs-R5: heal 1 chosen Benched Psychic Pokémon (Heal Choose has no filter / includes the Active); left out (weaker)"
+   }
+  }
+ },
+ "me55-65": {
+  "attacks": {
+   "Psychic": {
+    "effects": [
+     {
+      "op": "PerOppEnergy",
+      "per": 40
+     }
+    ]
+   }
+  }
+ },
+ "me2-44": {
+  "attacks": {
+   "Sweet Circle": {
+    "effects": [
+     {
+      "op": "PerInPlay",
+      "per": 20,
+      "filter": {}
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "sv9-75": {
+  "ability": {
+   "trigger": "Activated",
+   "effects": [
+    {
+     "op": "Heal",
+     "amount": 30,
+     "target": "Choose"
+    }
+   ]
+  }
+ },
+ "me2-43": {
+  "attacks": {
+   "Draining Kiss": {
+    "effects": [
+     {
+      "op": "HealSelf",
+      "amount": 10
+     }
+    ]
+   }
+  }
+ },
+ "me2-42": {
+  "attacks": {
+   "Call for Family": {
+    "effects": [
+     {
+      "op": "Search",
+      "n": 1,
+      "filter": {
+       "kind": "Pokemon",
+       "stage": 0
+      },
+      "dest": "Bench"
+     }
+    ]
+   }
+  }
+ },
+ "me2pt5-86": {
+  "attacks": {
+   "Assassin's Magic": {
+    "effects": [],
+    "approx": "needs-R5: condition 'the opponent's Active is affected by a Special Condition'; the 6 counters are left out, only the 60 damage (weaker)"
+   }
+  }
+ },
+ "sv9-73": {
+  "attacks": {
+   "Shadowy Knot": {
+    "effects": [],
+    "damage": 0,
+    "approx": "needs-R5: scaler per Colorless in the opponent's Active's Retreat Cost; does no damage (weaker)"
+   }
+  }
+ },
+ "sv9-58": {
+  "attacks": {
+   "Mimic": {
+    "effects": [],
+    "approx": "needs-R5: shuffle hand into deck, then draw per card in the opponent's hand; left out (weaker)"
+   },
+   "Psy Bolt": {
+    "effects": [
+     {
+      "op": "CoinStatus",
+      "status": "Paralyzed"
+     }
+    ]
+   }
+  }
+ },
+ "zsv10pt5-35": {
+  "attacks": {
+   "Rest": {
+    "effects": [
+     {
+      "op": "SelfStatus",
+      "status": "Asleep"
+     },
+     {
+      "op": "HealSelf",
+      "amount": 30
+     }
+    ]
+   }
+  }
+ },
+ "zsv10pt5-36": {
+  "attacks": {
+   "Dream Calling": {
+    "effects": [
+     {
+      "op": "Search",
+      "n": 60,
+      "filter": {
+       "name": "Fennel"
+      },
+      "reveal": true
+     }
+    ]
+   },
+   "Sleep Pulse": {
+    "effects": [
+     {
+      "op": "Status",
+      "status": "Asleep"
+     }
+    ]
+   }
+  }
+ },
+ "sv9-65": {
+  "attacks": {
+   "Call for Family": {
+    "effects": [
+     {
+      "op": "Search",
+      "n": 2,
+      "filter": {
+       "kind": "Pokemon",
+       "stage": 0
+      },
+      "dest": "Bench"
+     }
+    ]
+   }
+  }
+ },
+ "me4-39": {
+  "attacks": {
+   "Cursed Roots": {
+    "effects": [],
+    "approx": "needs-R5: 'Energy can't be attached from the opponent's hand to the Defending Pokémon' next turn; left out, only the 30 damage (weaker)"
+   },
+   "Overwhelming Pain": {
+    "effects": [
+     {
+      "op": "PerOppCounter",
+      "per": 10
+     }
+    ],
+    "approx": "counts only the damage counters on the opponent's Active, not on all of their Pokémon (weaker)"
+   }
+  }
+ },
+ "me4-41": {
+  "attacks": {
+   "Horrifying Rondo": {
+    "effects": [],
+    "approx": "needs-R5: scaler per own Benched Pokémon with damage counters; only the base 30 (weaker)"
+   },
+   "Ghostly Touch": {
+    "effects": [
+     {
+      "op": "OppDiscardFromHand",
+      "n": 1
+     }
+    ],
+    "approx": "needs-R5: random discard from the opponent's hand; the opponent chooses the card instead (weaker)"
+   }
+  }
+ },
+ "sv6-92": {
+  "attacks": {
+   "Sand Attack": {
+    "effects": [],
+    "approx": "needs-R5: 'Defending Pokémon must flip to attack, tails the attack doesn't happen' next turn; left out, only the 60 damage (weaker)"
+   }
+  }
+ },
+ "me2pt5-91": {
+  "attacks": {
+   "Cursed Words": {
+    "effects": [],
+    "approx": "needs-R5: the opponent chooses 3 cards from their hand and shuffles them into their deck; left out (weaker)"
+   }
+  }
+ },
+ "rsv10pt5-38": {
+  "attacks": {
+   "Reflect": {
+    "effects": [
+     {
+      "op": "ReduceDamageNext",
+      "amount": 40
+     }
+    ]
+   },
+   "Telekinesis": {
+    "effects": [
+     {
+      "op": "DamageMulti",
+      "targets": 1,
+      "amount": 70,
+      "ignore_wr": true
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "sv8-81": {
+  "attacks": {
+   "Double Draw": {
+    "effects": [
+     {
+      "op": "Draw",
+      "n": 2
+     }
+    ]
+   },
+   "Psy Bolt": {
+    "effects": [
+     {
+      "op": "CoinStatus",
+      "status": "Paralyzed"
+     }
+    ]
+   }
+  }
+ },
+ "me2-38": {
+  "attacks": {
+   "Finishing Blow": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "OppActiveDamaged"
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 90
+     }
+    ]
+   }
+  }
+ },
+ "sv5-71": {
+  "attacks": {
+   "Double Trick": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 2,
+      "per": 30
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "sv5-70": {
+  "attacks": {
+   "Surprise Attack": {
+    "effects": [
+     {
+      "op": "CoinOrFail"
+     }
+    ]
+   }
+  }
+ },
+ "sv8pt5-39": {
+  "attacks": {
+   "Perfume Press": {
+    "effects": [
+     {
+      "op": "Status",
+      "status": "Confused"
+     }
+    ]
+   }
+  }
+ },
+ "sv6-90": {
+  "attacks": {
+   "Slurp Slurp": {
+    "effects": [
+     {
+      "op": "CoinCount",
+      "flips": 2
+     },
+     {
+      "op": "PerX",
+      "per": 90
+     },
+     {
+      "op": "SkipIf",
+      "cond": {
+       "c": "XGe",
+       "n": 1
+      },
+      "n": 1
+     },
+     {
+      "op": "Status",
+      "status": "Confused"
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "sv8-92": {
+  "attacks": {
+   "Perplex": {
+    "effects": [
+     {
+      "op": "Status",
+      "status": "Confused"
+     }
+    ]
+   },
+   "Mental Crush": {
+    "effects": [],
+    "approx": "needs-R5: condition 'the opponent's Active is Confused'; the +90 is left out (weaker)"
+   }
+  }
+ },
+ "sv10-79": {
+  "attacks": {
+   "Hypnotic Ray": {
+    "effects": [
+     {
+      "op": "Status",
+      "status": "Asleep"
+     }
+    ]
+   }
+  }
+ },
+ "sv10-80": {
+  "attacks": {
+   "Bench Manipulation": {
+    "effects": [],
+    "damage": 0,
+    "approx": "needs-R5: the opponent flips a coin per Benched Pokémon, damage per tails; does no damage (weaker)"
+   }
+  }
+ },
+ "me2pt5-77": {
+  "attacks": {
+   "Focused Wish": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 1,
+      "per": 20
+     }
+    ]
+   }
+  }
+ },
+ "me2pt5-78": {
+  "attacks": {
+   "Tri Kinesis": {
+    "effects": [
+     {
+      "op": "CoinCount",
+      "flips": 3
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "XGe",
+       "n": 3
+      },
+      "n": 1
+     },
+     {
+      "op": "KnockOut",
+      "where": "OppActive"
+     }
+    ],
+    "damage": 0,
+    "approx": "only the opponent's Active can be Knocked Out (a Benched Pokémon can't be chosen) (weaker)"
+   },
+   "Double-Edge": {
+    "effects": [
+     {
+      "op": "SelfDamage",
+      "amount": 30
+     }
+    ]
+   }
+  }
+ },
+ "rsv10pt5-37": {
+  "attacks": {
+   "Happy Return": {
+    "effects": [],
+    "approx": "needs-R5: put 1 of my Benched Pokémon and all attached cards into my hand (attack form of ToHand); does nothing (weaker)"
+   }
+  }
+ },
+ "me55-76": {
+  "attacks": {
+   "Geonavigation": {
+    "effects": [
+     {
+      "op": "Search",
+      "n": 2,
+      "filter": {
+       "kind": "Stadium"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "me4-42": {
+  "attacks": {
+   "Geo Storm": {
+    "effects": [
+     {
+      "op": "PerTypeEnergyAll",
+      "per": 30,
+      "etype": "Psychic"
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "sv8-88": {
+  "attacks": {
+   "Aurora Gain": {
+    "effects": [
+     {
+      "op": "HealSelf",
+      "amount": 30
+     }
+    ]
+   },
+   "Giga Impact": {
+    "effects": [
+     {
+      "op": "CantAttackNext"
+     }
+    ]
+   }
+  }
+ },
+ "sv10-62": {
+  "attacks": {
+   "Reckless Charge": {
+    "effects": [
+     {
+      "op": "SelfDamage",
+      "amount": 10
+     }
+    ]
+   }
+  }
+ },
+ "sv10-63": {
+  "attacks": {
+   "Dive": {
+    "effects": [
+     {
+      "op": "Shield",
+      "damage": true,
+      "effects": true,
+      "coin": true
+     }
+    ]
+   }
+  }
+ },
+ "mep-97": {
+  "ability": {
+   "trigger": "Activated",
+   "effects": [
+    {
+     "op": "Require",
+     "cond": {
+      "c": "InPlayHas",
+      "n": 1,
+      "filter": {
+       "name": "Moltres"
+      }
+     }
+    },
+    {
+     "op": "Require",
+     "cond": {
+      "c": "InPlayHas",
+      "n": 1,
+      "filter": {
+       "name": "Zapdos"
+      }
+     }
+    },
+    {
+     "op": "Require",
+     "cond": {
+      "c": "HandHas",
+      "n": 1,
+      "filter": {
+       "kind": "BasicEnergy",
+       "type": "Water"
+      }
+     }
+    },
+    {
+     "op": "AttachFromHand",
+     "etype": "Water"
+    }
+   ]
+  },
+  "attacks": {
+   "Hail": {
+    "effects": [
+     {
+      "op": "SpreadBench",
+      "amount": 30
+     }
+    ],
+    "damage": 30
+   }
+  }
+ },
+ "me55-18": {
+  "ability": {
+   "trigger": "Activated",
+   "effects": [
+    {
+     "op": "Require",
+     "cond": {
+      "c": "InPlayHas",
+      "n": 1,
+      "filter": {
+       "name": "Moltres"
+      }
+     }
+    },
+    {
+     "op": "Require",
+     "cond": {
+      "c": "InPlayHas",
+      "n": 1,
+      "filter": {
+       "name": "Zapdos"
+      }
+     }
+    },
+    {
+     "op": "Require",
+     "cond": {
+      "c": "HandHas",
+      "n": 1,
+      "filter": {
+       "kind": "BasicEnergy",
+       "type": "Water"
+      }
+     }
+    },
+    {
+     "op": "AttachFromHand",
+     "etype": "Water"
+    }
+   ]
+  },
+  "attacks": {
+   "Hail": {
+    "effects": [
+     {
+      "op": "SpreadBench",
+      "amount": 30
+     }
+    ],
+    "damage": 30
+   }
+  }
+ },
+ "rsv10pt5-24": {
+  "attacks": {
+   "Bared Fangs": {
+    "effects": [
+     {
+      "op": "FailUnless",
+      "cond": {
+       "c": "OppActiveDamaged"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "me4-24": {
+  "attacks": {
+   "Iceberg Breaker": {
+    "effects": [
+     {
+      "op": "Search",
+      "n": 6,
+      "min": 6,
+      "from": "Top",
+      "look": 6,
+      "filter": {
+       "kind": "BasicEnergy",
+       "type": "Water"
+      },
+      "dest": "Discard",
+      "rest": "Discard",
+      "reveal": true
+     },
+     {
+      "op": "PerX",
+      "per": 60
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "sv8-49": {
+  "ability": {
+   "trigger": "OnDamaged",
+   "effects": [
+    {
+     "op": "DamageAttacker",
+     "amount": 30
+    }
+   ],
+   "active_only": true
+  },
+  "attacks": {
+   "Big Bite": {
+    "effects": [
+     {
+      "op": "OppNoRetreat"
+     }
+    ]
+   }
+  }
+ },
+ "sv10-58": {
+  "attacks": {
+   "Whirlpool": {
+    "effects": [
+     {
+      "op": "DiscardEnergy",
+      "who": "OppActive",
+      "n": 1
+     }
+    ]
+   },
+   "Aqua Slash": {
+    "effects": [
+     {
+      "op": "CantAttackNext"
+     }
+    ]
+   }
+  }
+ },
+ "sv5-43": {
+  "attacks": {
+   "Chew Off": {
+    "effects": [
+     {
+      "op": "CoinCount",
+      "flips": 3
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "XGe",
+       "n": 1
+      },
+      "n": 1
+     },
+     {
+      "op": "OppDiscardFromHand",
+      "n": 1
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "XGe",
+       "n": 2
+      },
+      "n": 1
+     },
+     {
+      "op": "OppDiscardFromHand",
+      "n": 1
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "XGe",
+       "n": 3
+      },
+      "n": 1
+     },
+     {
+      "op": "OppDiscardFromHand",
+      "n": 1
+     }
+    ],
+    "approx": "needs-R5: random discard from the opponent's hand; the opponent chooses each card instead (weaker)"
+   }
+  }
+ }
+}

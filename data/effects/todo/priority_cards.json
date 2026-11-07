@@ -1,0 +1,808 @@
+[
+ {
+  "id": "sv6-51",
+  "name": "Snorunt",
+  "status": "approx",
+  "decks_playing": 8,
+  "tournament": true,
+  "notes": [
+   "Astonish: shuffling a random card from the opponent's hand into their deck not expressible; only the 20 damage (weaker)"
+  ]
+ },
+ {
+  "id": "sv5-126",
+  "name": "Hoothoot",
+  "status": "approx",
+  "decks_playing": 4,
+  "tournament": true,
+  "notes": [
+   "Silent Wing: the opponent revealing their hand (information only) is not modeled"
+  ]
+ },
+ {
+  "id": "sv6pt5-26",
+  "name": "Slither Wing",
+  "status": "approx",
+  "decks_playing": 4,
+  "tournament": true,
+  "notes": [
+   "Iron Smasher: not encoded: +120 if the opponent has a Future Pokémon in play: no opponent-in-play condition; base 20 only"
+  ]
+ },
+ {
+  "id": "sv6pt5-36",
+  "name": "Okidogi ex",
+  "status": "approx",
+  "decks_playing": 1,
+  "tournament": true,
+  "notes": [
+   "Chain-Crazed: no condition for 'this Pokémon is Poisoned' (SelfHasStatus is any condition: stronger); the +130 is left out (weaker)"
+  ]
+ },
+ {
+  "id": "sv10-3",
+  "name": "Yanmega ex",
+  "status": "todo",
+  "decks_playing": 1,
+  "tournament": true,
+  "notes": []
+ },
+ {
+  "id": "me1-105",
+  "name": "Delibird",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "Quick Gift: 'if you go first, you can use this attack during your first turn' is not in the language (left out: weaker)"
+  ]
+ },
+ {
+  "id": "me55-2",
+  "name": "Alolan Exeggutor",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "Scale Up: +250 HP with 6 or more Grass Energy not encoded (no condition counting attached energy of one type; SelfEnergyGe counts every type, which would be stronger)"
+  ]
+ },
+ {
+  "id": "sv8pt5-46",
+  "name": "Iron Boulder",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "Adjusted Horn: needs an equal-hand-size condition (FailUnless); encoded as doing nothing (weaker)"
+  ]
+ },
+ {
+  "id": "sv6pt5-37",
+  "name": "Munkidori ex",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "Oh No You Don't: Ability-based Prize reduction (with Pecharunt ex in play) is not in the language; does nothing"
+  ]
+ },
+ {
+  "id": "sv7-42",
+  "name": "Crabominable",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "Food Prep: not encoded: needs CostLess per Kofu card in my discard pile; weaker"
+  ]
+ },
+ {
+  "id": "sv6-94",
+  "name": "Scream Tail ex",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "Scream: the opponent's Supporter lock for their next turn is not expressible (only OppItemLock exists); left out (weaker)"
+  ]
+ },
+ {
+  "id": "sv8-107",
+  "name": "Gastrodon",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "Sticky Bind: not encoded: ability lock on Benched Stage 2 only (both sides) needs a Bench scope for PassiveAbilityLock"
+  ]
+ },
+ {
+  "id": "mep-85",
+  "name": "Bastiodon",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "Ancient Bulwark: not encoded: needs a bench-conditional team damage shield against attackers with 2 or less Energy attached (attacker energy-count filter); weaker"
+  ]
+ },
+ {
+  "id": "me1-120",
+  "name": "Lt. Surge's Bargain",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "the opponent's yes/no decision (each player takes a Prize vs. you draw 4) not expressible; does nothing"
+  ]
+ },
+ {
+  "id": "sv6pt5-21",
+  "name": "Cresselia",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "Crescent Purge: face-up Prize cards not modeled; the optional +80 is left out (weaker)"
+  ]
+ },
+ {
+  "id": "sv5-98",
+  "name": "Sandy Shocks",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "Magnetic Burst: +70 if you have 3 or more Energy in play: no 'energy in play' condition; only 'not affected by Weakness' encoded"
+  ]
+ },
+ {
+  "id": "sv9-64",
+  "name": "N's Sigilyph",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "Victory Symbol: 'you win this game' not expressible; no effect (weaker)"
+  ]
+ },
+ {
+  "id": "sv6pt5-60",
+  "name": "Neutralization Zone",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "Stadium damage prevention (Pokémon without a Rule Box vs. attacks from Pokémon ex) not expressible; does nothing"
+  ]
+ },
+ {
+  "id": "me5-38",
+  "name": "Mega Chandelure ex",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "Phantom Maze: needs a per-Colorless-in-opponent's-Retreat-Cost scaler; the bonus is left out (weaker)",
+   "Binding Flame: not encoded: needs a passive +1 Colorless Retreat Cost on the opponent's Active; weaker"
+  ]
+ },
+ {
+  "id": "zsv10pt5-44",
+  "name": "Meloetta ex",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "Debut Performance: not encoded: attacking during the first turn when going first is an engine rule change; weaker"
+  ]
+ },
+ {
+  "id": "sv6-72",
+  "name": "Morpeko",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "Snack Seek: if the top card is not discarded the deck is shuffled (printed: it stays on top)"
+  ]
+ },
+ {
+  "id": "me5-74",
+  "name": "Backtrack Badge",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "re-flipping an attack's coins not expressible; does nothing"
+  ]
+ },
+ {
+  "id": "me2pt5-24",
+  "name": "Ethan's Magcargo",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "Melt Away: 'no Retreat Cost while it has no Energy attached' not encoded (no self-only no-retreat passive; PassiveNoRetreatBasic would affect every Basic)"
+  ]
+ },
+ {
+  "id": "sv8-147",
+  "name": "Slaking ex",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "Born to Slack: checks only the opponent's Active (no condition for 'any Pokémon ex in play'): can attack less often than printed (weaker)"
+  ]
+ },
+ {
+  "id": "sv5-156",
+  "name": "Perilous Jungle",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "extra Pokémon Checkup counters on Poisoned non-Darkness Pokémon not expressible; does nothing"
+  ]
+ },
+ {
+  "id": "me2-11",
+  "name": "Charmander",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "Agile: 'no Retreat Cost while it has no Energy attached' not encoded (no self-only no-retreat passive; PassiveNoRetreatBasic would affect every Basic)"
+  ]
+ },
+ {
+  "id": "me55-71",
+  "name": "Sylveon ex",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "Colorful Harmony: needs a per-distinct-Basic-Energy-type scaler over all my Pokemon; encoded as 0 damage (weaker)"
+  ]
+ },
+ {
+  "id": "sv7-130",
+  "name": "Antique Root Fossil",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "playing an Item as a 60-HP Basic Colorless Pokémon not expressible; does nothing"
+  ]
+ },
+ {
+  "id": "sv8-145",
+  "name": "Slakoth",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "Take It Easy: the drawback 'during your next turn this Pokémon can't retreat' can't be expressed, so the heal is left out too (does nothing)"
+  ]
+ },
+ {
+  "id": "me3-67",
+  "name": "Furfrou",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "Hand Trim: the opponent chooses the discardsed cards instead of a random one (weaker)"
+  ]
+ },
+ {
+  "id": "me4-85",
+  "name": "Magnetic Metal Energy",
+  "status": "todo",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": []
+ },
+ {
+  "id": "sv6-9",
+  "name": "Volbeat",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "Quick Sign: 'can use this attack during your first turn if you go first' not supported (attacks are never allowed on the first turn); the rest is exact"
+  ]
+ },
+ {
+  "id": "sv8-131",
+  "name": "Gholdengo",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "Strike It Rich: 'evolved during this turn' condition not in the language; the bonus is left out"
+  ]
+ },
+ {
+  "id": "sv7-86",
+  "name": "Diancie",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "Diffuse Reflection: not encoded: no per-Special-Energy-on-the-opponent's-Pokémon scaler; does 0 damage"
+  ]
+ },
+ {
+  "id": "sv5-148",
+  "name": "Full Metal Lab",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "Stadium damage reduction for Pokémon matching a filter (Metal) not expressible; does nothing"
+  ]
+ },
+ {
+  "id": "me3-12",
+  "name": "Decidueye ex",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "Sniper's Eye: 'ignore all Colorless in attack costs if the opponent has exactly 4 cards in hand' not encoded (no opponent-hand-size condition)"
+  ]
+ },
+ {
+  "id": "sv8-181",
+  "name": "Meddling Memo",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "'opponent puts their hand on the bottom of their deck and draws that many' not expressible (OppHandBottomDraw draws a fixed n); does nothing"
+  ]
+ },
+ {
+  "id": "sv10-122",
+  "name": "Team Rocket's Crobat ex",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "Assassin's Return: can't return it while a Pokémon Tool is attached (SelfToHand would put the Tool into hand instead of discarding it)",
+   "Biting Spree: only 1 of the opponent's Pokémon gets 2 counters (no op for 2 distinct counter targets; two PlaceCounters could stack on one)"
+  ]
+ },
+ {
+  "id": "sv8-28",
+  "name": "Centiskorch",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "Billowing Heat Wave: STRONGER: the drawback '30 damage to each of your own Benched Pokemon' is missing (no op damages only my own Bench)"
+  ]
+ },
+ {
+  "id": "sv8-45",
+  "name": "Walrein",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "Frigid Fangs: 'Pokémon with 2 or less Energy attached can't attack' during the opponent's next turn not expressible; only the 60 damage (weaker)"
+  ]
+ },
+ {
+  "id": "me5-76",
+  "name": "Fossil Quarry",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "putting 'Antique' Item cards onto the Bench (fossils as Pokémon) not expressible; does nothing"
+  ]
+ },
+ {
+  "id": "sv5-151",
+  "name": "Heavy Baton",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "no Tool trigger 'Knocked Out while Active with a Retreat Cost of exactly 4'; does nothing (weaker)"
+  ]
+ },
+ {
+  "id": "me2-90",
+  "name": "Grimsley's Move",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "the other looked-at cards go to the bottom in their current order instead of shuffled (information only)"
+  ]
+ },
+ {
+  "id": "sv6-142",
+  "name": "Accompanying Flute",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "putting Basic Pokémon from the top 5 cards of the opponent's deck onto their Bench not expressible; does nothing"
+  ]
+ },
+ {
+  "id": "sv8pt5-60",
+  "name": "Umbreon ex",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "Onyx: 'take a Prize card' is not in the language; only the energy discard is encoded (weaker)"
+  ]
+ },
+ {
+  "id": "sv6pt5-46",
+  "name": "Haxorus",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "Bring Down the Axe: not encoded: 'if the opponent's Active has Special Energy attached' has no condition; does nothing"
+  ]
+ },
+ {
+  "id": "rsv10pt5-5",
+  "name": "Whimsicott ex",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "Wondrous Cotton: not encoded (needs: count cards of a kind in the opponent's revealed hand); does nothing"
+  ]
+ },
+ {
+  "id": "sv8pt5-70",
+  "name": "Archaludon",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "Metal Bridge: 'Pokémon with Metal Energy attached have no Retreat Cost' not in the language; left out"
+  ]
+ },
+ {
+  "id": "me5-84",
+  "name": "Voltaic Lightning Energy",
+  "status": "todo",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": []
+ },
+ {
+  "id": "sv10-172",
+  "name": "Team Rocket's Bother-Bot",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "face-up Prize / hand card exchange not expressible; does nothing"
+  ]
+ },
+ {
+  "id": "sv5-158",
+  "name": "Reboot Pod",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "the player may stop before attaching to every Future Pokémon"
+  ]
+ },
+ {
+  "id": "sv5-137",
+  "name": "Cinccino",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "Special Roll: no per-Special-Energy-card scaler: does 70 if at least 1 Special Energy is attached (weaker with 2+)"
+  ]
+ },
+ {
+  "id": "sv9-21",
+  "name": "Magmortar",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "Magma Surge: '3 more damage counters on the opponent's Burned Pokemon during Pokemon Checkup' not encoded (no Checkup burn modifier)"
+  ]
+ },
+ {
+  "id": "sv10-113",
+  "name": "Team Rocket's Arbok",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "Potent Glare: not encoded: the lock's exception 'except for Team Rocket's Pokémon' needs a not-owner filter; ability left out (weaker)"
+  ]
+ },
+ {
+  "id": "me5-72",
+  "name": "Antique Armor Fossil",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "playing an Item as a 60-HP Basic Colorless Pokémon not expressible; does nothing"
+  ]
+ },
+ {
+  "id": "sv8-133",
+  "name": "Alolan Exeggutor ex",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "Swinging Sphene: tails part (Knock Out 1 of the opponent's Benched Basic Pokémon) has no op; only heads is encoded"
+  ]
+ },
+ {
+  "id": "me1-28",
+  "name": "Cinderace",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "Explosiveness: 'may be put face down in the Active Spot during setup' not encoded (no setup-rule hook)"
+  ]
+ },
+ {
+  "id": "sv5-38",
+  "name": "Gouging Fire ex",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "Blaze Blitz: STRONGER: 'can't use Blaze Blitz again until it leaves the Active Spot' is encoded as 'during your next turn' only (no until-it-leaves-the-Active-Spot lock)"
+  ]
+ },
+ {
+  "id": "sv6-83",
+  "name": "Girafarig",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "Dual Headbutt: the 10 damage goes to this Pokemon as 1 counter instead of to a chosen Benched Pokemon (also when the Bench is empty)"
+  ]
+ },
+ {
+  "id": "sv8pt5-34",
+  "name": "Espeon ex",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "Psych Out: the opponent chooses the discarded card instead of a random one (weaker)"
+  ]
+ },
+ {
+  "id": "me55-100",
+  "name": "Yveltal",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "Life-Locked: not encoded: 'opponent's Active can't be healed' has no op"
+  ]
+ },
+ {
+  "id": "sv6-156",
+  "name": "Love Ball",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "no filter for 'same name as 1 of the opponent's Pokémon in play'; does nothing (weaker)"
+  ]
+ },
+ {
+  "id": "me2-4",
+  "name": "Mega Heracross ex",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "Juggernaut Horn: '+ the damage this Pokemon took from attacks during the opponent's last turn' not encoded (no damage-taken-last-turn scaler); only the base 100 is done"
+  ]
+ },
+ {
+  "id": "me2pt5-125",
+  "name": "Mega Gengar ex",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "Shadowy Concealment: Ability-based Prize reduction for your Darkness Pokémon KO'd by a Pokémon ex is not in the language (prize_reduce exists only on Tools / Energy); does nothing"
+  ]
+ },
+ {
+  "id": "sv10-85",
+  "name": "Team Rocket's Chingling",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "Chiming Commotion: the opponent chooses the discarded card instead of a random one (weaker)"
+  ]
+ },
+ {
+  "id": "sv5-34",
+  "name": "Incineroar ex",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "Hustle Play: 'attacks cost 1 Colorless less per opponent's Benched Pokemon' not encoded (CostLess.per only supports OppPrizesTaken)"
+  ]
+ },
+ {
+  "id": "me1-110",
+  "name": "Gumshoos",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "Evidence Gathering: swapping a hand card with the top card of the deck can't be expressed without seeing the top card first (stronger); left out"
+  ]
+ },
+ {
+  "id": "me5-83",
+  "name": "Shadowy Darkness Energy",
+  "status": "todo",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": []
+ },
+ {
+  "id": "sv6-100",
+  "name": "Hisuian Arcanine",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "Proud Fangs: not encoded: +90 if your Benched Pokémon have damage counters: no 'damaged Benched Pokémon' condition; base 30 only"
+  ]
+ },
+ {
+  "id": "sv5-77",
+  "name": "Scream Tail",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "Supportive Singing: heal on 1 chosen Benched Ancient Pokemon not expressible (Heal Choose has no filter); left out (weaker)"
+  ]
+ },
+ {
+  "id": "sv5-63",
+  "name": "Mr. Mime",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "Look-Alike Show: using the effect of a Supporter in the opponent's hand not expressible; no effect"
+  ]
+ },
+ {
+  "id": "sv8pt5-178",
+  "name": "Walking Wake ex",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "Catharsis Roar: no condition 'the opponent's Active is affected by a Special Condition'; the +120 is left out (weaker)",
+   "Azure Seas: a lockable passive 'this Pokémon's attack damage isn't affected by effects on the opponent's Active' not expressible; ability does nothing (weaker)"
+  ]
+ },
+ {
+  "id": "sv5-41",
+  "name": "Feraligatr",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "Torrential Heart: not encoded: needs a this-turn damage bonus for this Pokemon only (TurnBonus applies to every attacker of mine, which would be stronger); weaker"
+  ]
+ },
+ {
+  "id": "me2pt5-82",
+  "name": "Togekiss",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "Wonder Kiss: not encoded: needs a coin-flip extra Prize when the opponent's Active is Knocked Out; weaker"
+  ]
+ },
+ {
+  "id": "sv6-50",
+  "name": "Milotic",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "Mentally Calm: 'your opponent's Pokémon and attached cards can't be put into their hand' not expressible; ability does nothing (weaker)"
+  ]
+ },
+ {
+  "id": "sv5-118",
+  "name": "Iron Treads",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "Dual Core: type change (Fighting and Metal with Future Booster Energy Capsule) not in the language; left out"
+  ]
+ },
+ {
+  "id": "sv6pt5-35",
+  "name": "Yveltal",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "Corrosive Winds: not encoded: counters only on damaged Pokémon needs a 'damaged' filter for CountersEach; does nothing"
+  ]
+ },
+ {
+  "id": "zsv10pt5-11",
+  "name": "Amoonguss",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "Dangerous Reaction: +120 if the opponent's Active is affected by a Special Condition not encoded (no opponent-status condition); only the base 30 is done"
+  ]
+ },
+ {
+  "id": "me5-48",
+  "name": "Mega Darkrai ex",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "Dusk Raid: no condition for 'your Benched Pokémon have any damage counters'; the +110 is left out (weaker)",
+   "Abyss Eye: no condition for 'the opponent's Active is affected by a Special Condition'; the Knock Out is left out (does nothing)"
+  ]
+ },
+ {
+  "id": "sv6-132",
+  "name": "Farfetch'd",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "Impromptu Carrier: searching a Pokémon Tool and attaching it to this Pokémon is not in the language (Search/Attach only attach Energy); does nothing"
+  ]
+ },
+ {
+  "id": "sv8pt5-126",
+  "name": "Rescue Board",
+  "status": "approx",
+  "decks_playing": 0,
+  "tournament": false,
+  "notes": [
+   "'no Retreat Cost at 30 HP or less remaining' not expressible; only 1 Colorless less (weaker)"
+  ]
+ }
+]

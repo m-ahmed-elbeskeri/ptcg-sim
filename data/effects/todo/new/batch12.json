@@ -1,0 +1,3714 @@
+[
+ {
+  "id": "sv8-54",
+  "printings": [
+   "sv8-54",
+   "sv8-201"
+  ],
+  "name": "Cetitan",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 180,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": "Cetoddle",
+  "abilities": [
+   {
+    "name": "Solid Body",
+    "text": "This Pokémon takes 30 less damage from attacks (after applying Weakness and Resistance)."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Dangerous Mouth",
+    "cost": [
+     "Water",
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "150",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv8-53",
+  "printings": [
+   "sv8-53"
+  ],
+  "name": "Cetoddle",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 100,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Draining Fin",
+    "cost": [
+     "Water",
+     "Colorless"
+    ],
+    "damage": "20",
+    "text": "Heal 20 damage from this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv10-55",
+  "printings": [
+   "sv10-55"
+  ],
+  "name": "Huntail",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 110,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": "Clamperl",
+  "abilities": [
+   {
+    "name": "Diver's Catch",
+    "text": "When 1 of your Water Pokémon is Knocked Out by damage from an attack from your opponent's Pokémon, you may put all Basic Water Energy attached to that Pokémon into your hand instead of the discard pile."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Wave Splash",
+    "cost": [
+     "Water",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "80",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me1-33",
+  "printings": [
+   "me1-33"
+  ],
+  "name": "Corphish",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 80,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Vise Grip",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "10",
+    "text": ""
+   },
+   {
+    "name": "Take Down",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "30",
+    "text": "This Pokémon also does 10 damage to itself."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv6-48",
+  "printings": [
+   "sv6-48"
+  ],
+  "name": "Crawdaunt",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 130,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": "Corphish",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Snip Snip",
+    "cost": [
+     "Water",
+     "Colorless"
+    ],
+    "damage": "40",
+    "text": "Flip 2 coins. For each heads, discard the top card of your opponent's deck."
+   },
+   {
+    "name": "Rampaging Hammer",
+    "cost": [
+     "Water",
+     "Water",
+     "Colorless"
+    ],
+    "damage": "180",
+    "text": "During your next turn, this Pokémon can't attack."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "zsv10pt5-26",
+  "printings": [
+   "zsv10pt5-26",
+   "zsv10pt5-110"
+  ],
+  "name": "Beartic",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 150,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": "Cubchoo",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Continuous Headbutt",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "50×",
+    "text": "Flip a coin until you get tails. This attack does 50 damage for each heads."
+   },
+   {
+    "name": "Sheer Cold",
+    "cost": [
+     "Water",
+     "Water",
+     "Water",
+     "Colorless"
+    ],
+    "damage": "150",
+    "text": "During your opponent's next turn, the Defending Pokémon can't use attacks."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "zsv10pt5-25",
+  "printings": [
+   "zsv10pt5-25",
+   "zsv10pt5-109"
+  ],
+  "name": "Cubchoo",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Snotted Up",
+    "cost": [
+     "Water"
+    ],
+    "damage": "10",
+    "text": "During your opponent's next turn, the Defending Pokémon can't use attacks."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv10-52",
+  "printings": [
+   "sv10-52"
+  ],
+  "name": "Cynthia's Feebas",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 30,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Undulate",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "10",
+    "text": "Flip a coin. If heads, during your opponent's next turn, prevent all damage from and effects of attacks done to this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv10-53",
+  "printings": [
+   "sv10-53"
+  ],
+  "name": "Cynthia's Milotic",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 130,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": "Cynthia's Feebas",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Aqua Split",
+    "cost": [
+     "Water",
+     "Colorless"
+    ],
+    "damage": "60",
+    "text": "This attack also does 30 damage to 2 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv10-66",
+  "printings": [
+   "sv10-66",
+   "sv10-211"
+  ],
+  "name": "Dondozo ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic",
+   "ex"
+  ],
+  "hp": 260,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Avenging Billow",
+    "cost": [
+     "Water",
+     "Colorless"
+    ],
+    "damage": "30+",
+    "text": "This attack does 10 more damage for each damage counter on this Pokémon."
+   },
+   {
+    "name": "Dynamic Dive",
+    "cost": [
+     "Water",
+     "Water",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "120+",
+    "text": "You may do 120 more damage. If you do, this Pokémon also does 50 damage to itself."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "rsv10pt5-25",
+  "printings": [
+   "rsv10pt5-25",
+   "rsv10pt5-109"
+  ],
+  "name": "Ducklett",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Firefighting",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Discard a Fire Energy from your opponent's Active Pokémon."
+   },
+   {
+    "name": "Wing Attack",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "20",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "rsv10pt5-26",
+  "printings": [
+   "rsv10pt5-26",
+   "rsv10pt5-110"
+  ],
+  "name": "Swanna",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 120,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": "Ducklett",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Flap",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "30",
+    "text": ""
+   },
+   {
+    "name": "Air Slash",
+    "cost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "120",
+    "text": "Discard an Energy from this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me1-44",
+  "printings": [
+   "me1-44"
+  ],
+  "name": "Eiscue",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 110,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Freezing Headbutt",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "20",
+    "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+   },
+   {
+    "name": "Tackle",
+    "cost": [
+     "Water",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "90",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me5-21",
+  "printings": [
+   "me5-21"
+  ],
+  "name": "Finizen",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 80,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Draining Fin",
+    "cost": [
+     "Water",
+     "Water"
+    ],
+    "damage": "20",
+    "text": "Heal 20 damage from this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me5-22",
+  "printings": [
+   "me5-22"
+  ],
+  "name": "Palafin",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 150,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": "Finizen",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Knuckle Justice",
+    "cost": [
+     "Water",
+     "Water"
+    ],
+    "damage": "80+",
+    "text": "If your opponent has exactly 1 Prize card remaining, this attack does 200 more damage."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv7-36",
+  "printings": [
+   "sv7-36"
+  ],
+  "name": "Lumineon",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 110,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": "Finneon",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Return",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "20",
+    "text": "You may draw cards until you have 6 cards in your hand."
+   },
+   {
+    "name": "Razor Fin",
+    "cost": [
+     "Water",
+     "Colorless"
+    ],
+    "damage": "70",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv7-41",
+  "printings": [
+   "sv7-41"
+  ],
+  "name": "Greninja ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2",
+   "ex"
+  ],
+  "hp": 300,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": "Frogadier",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Shifting Shuriken",
+    "cost": [
+     "Water",
+     "Colorless"
+    ],
+    "damage": "100+",
+    "text": "Flip a coin. If heads, this attack does 100 more damage."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2pt5-54",
+  "printings": [
+   "me2pt5-54"
+  ],
+  "name": "Glastrier",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 130,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Ice Shot",
+    "cost": [
+     "Water"
+    ],
+    "damage": "20",
+    "text": "This attack also does 20 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+   },
+   {
+    "name": "Frosty Typhoon",
+    "cost": [
+     "Water",
+     "Water",
+     "Water"
+    ],
+    "damage": "130",
+    "text": "During your next turn, this Pokémon can't use Frosty Typhoon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me5-14",
+  "printings": [
+   "me5-14"
+  ],
+  "name": "Seaking",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 110,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": "Goldeen",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Hydro Jet",
+    "cost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "This attack does 30 damage to 1 of your opponent's Pokémon for each Water Energy attached to this Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv6-45",
+  "printings": [
+   "sv6-45"
+  ],
+  "name": "Seaking",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 90,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": "Goldeen",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Peck Off",
+    "cost": [
+     "Water"
+    ],
+    "damage": "50",
+    "text": "Before doing damage, discard all Pokémon Tools from your opponent's Active Pokémon."
+   },
+   {
+    "name": "Horn Drill",
+    "cost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "90",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv8-55",
+  "printings": [
+   "sv8-55"
+  ],
+  "name": "Iron Bundle",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic",
+   "Future"
+  ],
+  "hp": 100,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Gusting Collision",
+    "cost": [
+     "Water",
+     "Water",
+     "Colorless"
+    ],
+    "damage": "200-",
+    "text": "This attack does 50 less damage for each Colorless in your opponent's Active Pokémon's Retreat Cost."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv6-62",
+  "printings": [
+   "sv6-62"
+  ],
+  "name": "Iron Bundle",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic",
+   "Future"
+  ],
+  "hp": 90,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Interjet",
+    "cost": [
+     "Water",
+     "Colorless"
+    ],
+    "damage": "60",
+    "text": "Switch this Pokémon with 1 of your Benched Pokémon. If you do, switch out your opponent's Active Pokémon to the Bench. (Your opponent chooses the new Active Pokémon.)"
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv6-46",
+  "printings": [
+   "sv6-46"
+  ],
+  "name": "Jynx",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 90,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Inviting Kiss",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Search your deck for a Basic Pokémon and put it onto your Bench. Then, shuffle your deck. If you put any Pokémon onto your Bench in this way, move an Energy from this Pokémon to the new Benched Pokémon."
+   },
+   {
+    "name": "Icy Snow",
+    "cost": [
+     "Water"
+    ],
+    "damage": "30",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me4-19",
+  "printings": [
+   "me4-19"
+  ],
+  "name": "Keldeo",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 110,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Shoot Through",
+    "cost": [
+     "Water"
+    ],
+    "damage": "20",
+    "text": "This attack also does 20 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+   },
+   {
+    "name": "Reflect Energy",
+    "cost": [
+     "Water",
+     "Water"
+    ],
+    "damage": "70",
+    "text": "Move an Energy from this Pokémon to 1 of your Benched Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv5-44",
+  "printings": [
+   "sv5-44"
+  ],
+  "name": "Keldeo",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 110,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Rapid Draw",
+    "cost": [
+     "Water"
+    ],
+    "damage": "20",
+    "text": "Draw 2 cards."
+   },
+   {
+    "name": "Aqua Blade",
+    "cost": [
+     "Water",
+     "Water",
+     "Colorless"
+    ],
+    "damage": "110",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-26",
+  "printings": [
+   "dlr-26"
+  ],
+  "name": "Kyogre",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 150,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Waterfall",
+    "cost": [
+     "Water",
+     "Colorless"
+    ],
+    "damage": "40",
+    "text": ""
+   },
+   {
+    "name": "Brutal Whirlpool",
+    "cost": [
+     "Water",
+     "Water",
+     "Colorless"
+    ],
+    "damage": "100",
+    "text": "If a Stadium that has \"Legendary\" in its name is in play, this attack also does 50 damage to each of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me55-19",
+  "printings": [
+   "me55-19"
+  ],
+  "name": "Kyogre",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 140,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Hydro Pump",
+    "cost": [
+     "Colorless",
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "60+",
+    "text": "This attack does 30 more damage for each Water Energy attached to this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me1-34",
+  "printings": [
+   "me1-34"
+  ],
+  "name": "Kyogre",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 150,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Riptide",
+    "cost": [
+     "Water"
+    ],
+    "damage": "20×",
+    "text": "This attack does 20 damage for each Basic Water Energy card in your discard pile. Then, shuffle those cards into your deck."
+   },
+   {
+    "name": "Swirling Waves",
+    "cost": [
+     "Water",
+     "Water",
+     "Colorless"
+    ],
+    "damage": "130",
+    "text": "Discard 2 Energy from this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "zsv10pt5-28",
+  "printings": [
+   "zsv10pt5-28",
+   "zsv10pt5-157",
+   "zsv10pt5-165"
+  ],
+  "name": "Kyurem ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic",
+   "ex"
+  ],
+  "hp": 230,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Slash",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "50",
+    "text": ""
+   },
+   {
+    "name": "Blizzard Burst",
+    "cost": [
+     "Water",
+     "Water",
+     "Colorless"
+    ],
+    "damage": "130",
+    "text": "This attack also does 10 damage to each of your opponent's Benched Pokémon for each Prize card your opponent has taken. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me3-22",
+  "printings": [
+   "me3-22"
+  ],
+  "name": "Lapras ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic",
+   "ex"
+  ],
+  "hp": 210,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Hydro Turn",
+    "cost": [
+     "Water"
+    ],
+    "damage": "30×",
+    "text": "This attack does 30 damage for each Water Energy attached to this Pokémon. Switch this Pokémon with 1 of your Benched Pokémon."
+   },
+   {
+    "name": "Surf",
+    "cost": [
+     "Water",
+     "Water",
+     "Water"
+    ],
+    "damage": "140",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me1-32",
+  "printings": [
+   "me1-32"
+  ],
+  "name": "Mantine",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 110,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Call for Family",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Search your deck for up to 2 Basic Pokémon and put them onto your Bench. Then, shuffle your deck."
+   },
+   {
+    "name": "Waterfall",
+    "cost": [
+     "Water",
+     "Colorless"
+    ],
+    "damage": "50",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv8-40",
+  "printings": [
+   "sv8-40"
+  ],
+  "name": "Mantine",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 110,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Wave Splash",
+    "cost": [
+     "Water"
+    ],
+    "damage": "30",
+    "text": ""
+   },
+   {
+    "name": "Aqua Dive",
+    "cost": [
+     "Water",
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "This attack does 50 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv7-34",
+  "printings": [
+   "sv7-34"
+  ],
+  "name": "Azumarill",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 120,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": "Marill",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Bubble Beam",
+    "cost": [
+     "Water",
+     "Colorless"
+    ],
+    "damage": "60",
+    "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "mep-51",
+  "printings": [
+   "mep-51"
+  ],
+  "name": "Oshawott",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Razor Shell",
+    "cost": [
+     "Water",
+     "Colorless"
+    ],
+    "damage": "10+",
+    "text": "Flip a coin. If heads, this attack does 30 more damage."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me55-20",
+  "printings": [
+   "me55-20"
+  ],
+  "name": "Palkia",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 130,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Wormhole",
+    "cost": [
+     "Water",
+     "Water",
+     "Colorless"
+    ],
+    "damage": "100",
+    "text": "Switch this Pokémon with 1 of your Benched Pokémon. If you do, switch out your oppoennt's Active Pokémon to the Bench. (Your opponent chooses the new Active Pokémon.)"
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "zsv10pt5-21",
+  "printings": [
+   "zsv10pt5-21",
+   "zsv10pt5-105"
+  ],
+  "name": "Seismitoad",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2"
+  ],
+  "hp": 170,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": "Palpitoad",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Round",
+    "cost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "70×",
+    "text": "This attack does 70 damage for each of your Pokémon in play that has the Round attack."
+   },
+   {
+    "name": "Hyper Voice",
+    "cost": [
+     "Water",
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "160",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "zsv10pt5-17",
+  "printings": [
+   "zsv10pt5-17",
+   "zsv10pt5-101"
+  ],
+  "name": "Panpour",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Collect",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Draw a card."
+   },
+   {
+    "name": "Scratch",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "30",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2-25",
+  "printings": [
+   "me2-25"
+  ],
+  "name": "Mamoswine",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2"
+  ],
+  "hp": 180,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": "Piloswine",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Wreck",
+    "cost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "120+",
+    "text": "If a Stadium is in play, this attack does 120 more damage. Then, discard that Stadium."
+   },
+   {
+    "name": "Blizzard Edge",
+    "cost": [
+     "Water",
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "200",
+    "text": "Discard 2 Energy from this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2-28",
+  "printings": [
+   "me2-28"
+  ],
+  "name": "Prinplup",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 100,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": "Piplup",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Peck",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "20",
+    "text": ""
+   },
+   {
+    "name": "Targeted Dive",
+    "cost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "This attack does 70 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv6-41",
+  "printings": [
+   "sv6-41"
+  ],
+  "name": "Poliwag",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 60,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Stampede",
+    "cost": [
+     "Water"
+    ],
+    "damage": "10",
+    "text": ""
+   },
+   {
+    "name": "Tail Rap",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "20×",
+    "text": "Flip 2 coins. This attack does 20 damage for each heads."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv6-42",
+  "printings": [
+   "sv6-42"
+  ],
+  "name": "Poliwhirl",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 100,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": "Poliwag",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Hypnosis",
+    "cost": [
+     "Water"
+    ],
+    "damage": "",
+    "text": "Your opponent's Active Pokémon is now Asleep."
+   },
+   {
+    "name": "Double Slap",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "30×",
+    "text": "Flip 2 coins. This attack does 30 damage for each heads."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv6-43",
+  "printings": [
+   "sv6-43"
+  ],
+  "name": "Poliwrath",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2"
+  ],
+  "hp": 170,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": "Poliwhirl",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Hypnosis",
+    "cost": [
+     "Water"
+    ],
+    "damage": "",
+    "text": "Your opponent's Active Pokémon is now Asleep."
+   },
+   {
+    "name": "Jumping Uppercut",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "120+",
+    "text": "You may do 120 more damage. If you do, shuffle this Pokémon and all attached cards into your deck."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "mep-45",
+  "printings": [
+   "mep-45"
+  ],
+  "name": "Popplio",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Disarming Voice",
+    "cost": [
+     "Water",
+     "Water"
+    ],
+    "damage": "20",
+    "text": "Your opponent's Active Pokémon is now Confused."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv8-50",
+  "printings": [
+   "sv8-50"
+  ],
+  "name": "Quaxly",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 60,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Aerial Ace",
+    "cost": [
+     "Water"
+    ],
+    "damage": "10+",
+    "text": "Flip a coin. If heads, this attack does 20 more damage."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv9-42",
+  "printings": [
+   "sv9-42"
+  ],
+  "name": "Regice",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 120,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Icicle",
+    "cost": [
+     "Water",
+     "Colorless"
+    ],
+    "damage": "30",
+    "text": ""
+   },
+   {
+    "name": "Blizzard",
+    "cost": [
+     "Water",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "90",
+    "text": "This attack also does 10 damage to each of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2pt5-48",
+  "printings": [
+   "me2pt5-48"
+  ],
+  "name": "Regice ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic",
+   "ex"
+  ],
+  "hp": 230,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Regi Charge",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Attach up to 2 Basic Water Energy cards from your discard pile to this Pokémon."
+   },
+   {
+    "name": "Ice Prison",
+    "cost": [
+     "Water",
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "140",
+    "text": "Discard 2 Energy from this Pokémon, and your opponent's Active Pokémon is now Paralyzed."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me5-17",
+  "printings": [
+   "me5-17"
+  ],
+  "name": "Relicanth",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 100,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Fossil Beatdown",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "10+",
+    "text": "This attack does 30 more damage for each of your Benched Pokémon that has \"Antique\" in its name."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me4-17",
+  "printings": [
+   "me4-17"
+  ],
+  "name": "Octillery",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 110,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": "Remoraid",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Jet of Ink",
+    "cost": [
+     "Water"
+    ],
+    "damage": "30",
+    "text": "During your opponent's next turn, if the Defending Pokémon tries to use an attack, your opponent flips 2 coins. If either of them is tails, that attack doesn't happen."
+   },
+   {
+    "name": "Tantrum",
+    "cost": [
+     "Water",
+     "Colorless"
+    ],
+    "damage": "120",
+    "text": "This Pokémon is now Confused."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv9-34",
+  "printings": [
+   "sv9-34"
+  ],
+  "name": "Octillery",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 110,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": "Remoraid",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Aqua Wash",
+    "cost": [
+     "Water"
+    ],
+    "damage": "20",
+    "text": "You may put an Energy attached to your opponent's Active Pokémon into their hand."
+   },
+   {
+    "name": "Octo Beatdown",
+    "cost": [
+     "Water",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "90×",
+    "text": "Flip a coin until you get tails. This attack does 90 damage for each heads."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv9-33",
+  "printings": [
+   "sv9-33"
+  ],
+  "name": "Remoraid",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 60,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Flail",
+    "cost": [
+     "Water"
+    ],
+    "damage": "10×",
+    "text": "This attack does 10 damage for each damage counter on this Pokémon."
+   },
+   {
+    "name": "Rain Splash",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "20",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2-22",
+  "printings": [
+   "me2-22",
+   "me2-97"
+  ],
+  "name": "Dewgong",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 130,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": "Seel",
+  "abilities": [
+   {
+    "name": "Thick Fat",
+    "text": "This Pokémon takes 30 less damage from attacks from your opponent's Fire or Water Pokémon (after applying Weakness and Resistance)."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Slam",
+    "cost": [
+     "Water",
+     "Colorless"
+    ],
+    "damage": "70×",
+    "text": "Flip 2 coins. This attack does 70 damage for each heads."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2-21",
+  "printings": [
+   "me2-21"
+  ],
+  "name": "Seel",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 80,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Bubble Drain",
+    "cost": [
+     "Water",
+     "Colorless"
+    ],
+    "damage": "20",
+    "text": "Heal 20 damage from this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv8pt5-19",
+  "printings": [
+   "sv8pt5-19"
+  ],
+  "name": "Slowking",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 130,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": "Slowpoke",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Wash the Slate Clean",
+    "cost": [
+     "Water",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "70",
+    "text": "You may put 2 Energy attached to your opponent's Active Pokémon into their hand."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me55-16",
+  "printings": [
+   "me55-16"
+  ],
+  "name": "Slowpoke",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 80,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Well-Hidden",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Flip a coin. If heads, during your opponent's next turn, prevent all damage from and effects of attacks done to this Pokémon."
+   },
+   {
+    "name": "Water Gun",
+    "cost": [
+     "Water",
+     "Colorless"
+    ],
+    "damage": "20",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2pt5-44",
+  "printings": [
+   "me2pt5-44",
+   "sv6pt5-13"
+  ],
+  "name": "Sneasel",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Cut",
+    "cost": [
+     "Water"
+    ],
+    "damage": "10",
+    "text": ""
+   },
+   {
+    "name": "Beset",
+    "cost": [
+     "Water",
+     "Water"
+    ],
+    "damage": "30",
+    "text": "During your opponent's next turn, the Defending Pokémon can't retreat."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2pt5-45",
+  "printings": [
+   "me2pt5-45",
+   "me2pt5-228",
+   "sv6pt5-14"
+  ],
+  "name": "Weavile",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 100,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": "Sneasel",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Slash",
+    "cost": [
+     "Water"
+    ],
+    "damage": "40",
+    "text": ""
+   },
+   {
+    "name": "Hail Claw",
+    "cost": [
+     "Water",
+     "Water"
+    ],
+    "damage": "70",
+    "text": "Discard all Energy from this Pokémon. Your opponent's Active Pokémon is now Paralyzed."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2pt5-53",
+  "printings": [
+   "me2pt5-53"
+  ],
+  "name": "Frosmoth",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 110,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": "Snom",
+  "abilities": [
+   {
+    "name": "Alluring Wings",
+    "text": "Once during your turn, if this Pokémon is in the Active Spot, you may use this Ability. Each player draws a card."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Cold Cyclone",
+    "cost": [
+     "Water",
+     "Water"
+    ],
+    "damage": "90",
+    "text": "Move a Water Energy from this Pokémon to 1 of your Benched Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me1-43",
+  "printings": [
+   "me1-43"
+  ],
+  "name": "Frosmoth",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 110,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": "Snom",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Chilling Wings",
+    "cost": [
+     "Water"
+    ],
+    "damage": "",
+    "text": "This attack does 20 damage to each of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.) Your opponent's Active Pokémon is now Asleep."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv5-46",
+  "printings": [
+   "sv5-46"
+  ],
+  "name": "Frosmoth",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 110,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": "Snom",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Freezing Chill",
+    "cost": [
+     "Water",
+     "Water"
+    ],
+    "damage": "100",
+    "text": "During your opponent's next turn, the Defending Pokémon can't attack."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me1-42",
+  "printings": [
+   "me1-42"
+  ],
+  "name": "Snom",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 50,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Hide",
+    "cost": [
+     "Water"
+    ],
+    "damage": "",
+    "text": "Flip a coin. If heads, during your opponent's next turn, prevent all damage from and effects of attacks done to this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv5-45",
+  "printings": [
+   "sv5-45",
+   "sv5-168"
+  ],
+  "name": "Snom",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 50,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Powder Snow",
+    "cost": [
+     "Water"
+    ],
+    "damage": "10",
+    "text": "Your opponent's Active Pokémon is now Asleep."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv10-60",
+  "printings": [
+   "sv10-60"
+  ],
+  "name": "Abomasnow",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 150,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": "Snover",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Lunge Out",
+    "cost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "90",
+    "text": ""
+   },
+   {
+    "name": "Frozen Wood",
+    "cost": [
+     "Water",
+     "Water",
+     "Water",
+     "Colorless"
+    ],
+    "damage": "120+",
+    "text": "If this Pokémon has 2 or more Grass Energy attached, this attack does 120 more damage."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "mep-39",
+  "printings": [
+   "mep-39"
+  ],
+  "name": "Squirtle",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 80,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Bubble",
+    "cost": [
+     "Water"
+    ],
+    "damage": "10",
+    "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2-26",
+  "printings": [
+   "me2-26"
+  ],
+  "name": "Suicune",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 130,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Crystal Fall",
+    "cost": [
+     "Water",
+     "Water"
+    ],
+    "damage": "30+",
+    "text": "If you have at least 4 Water Energy in play, this attack does 90 more damage."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv8pt5-24",
+  "printings": [
+   "sv8pt5-24"
+  ],
+  "name": "Suicune",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 120,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Overrun",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "30",
+    "text": "This attack also does 30 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+   },
+   {
+    "name": "Aurora Beam",
+    "cost": [
+     "Water",
+     "Water",
+     "Colorless"
+    ],
+    "damage": "100",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2-24",
+  "printings": [
+   "me2-24"
+  ],
+  "name": "Piloswine",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 100,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": "Swinub",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Rising Lunge",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "30+",
+    "text": "Flip a coin. If heads, this attack does 30 more damage."
+   },
+   {
+    "name": "Frost Smash",
+    "cost": [
+     "Water",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "70",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "zsv10pt5-23",
+  "printings": [
+   "zsv10pt5-23",
+   "zsv10pt5-107"
+  ],
+  "name": "Carracosta",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2"
+  ],
+  "hp": 180,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": "Tirtouga",
+  "abilities": [
+   {
+    "name": "Mighty Shell",
+    "text": "Prevent all damage from and effects of attacks done to this Pokémon by your opponent's Pokémon that have any Special Energy attached."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Big Bite",
+    "cost": [
+     "Water",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "150",
+    "text": "During your opponent's next turn, the Defending Pokémon can't retreat."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2pt5-42",
+  "printings": [
+   "me2pt5-42"
+  ],
+  "name": "Croconaw",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 100,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": "Totodile",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Crunch",
+    "cost": [
+     "Water",
+     "Water"
+    ],
+    "damage": "50",
+    "text": "Flip a coin. If heads, discard an Energy from your opponent's Active Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2pt5-41",
+  "printings": [
+   "me2pt5-41"
+  ],
+  "name": "Totodile",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 80,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Slight Intrusion",
+    "cost": [
+     "Water",
+     "Water"
+    ],
+    "damage": "40",
+    "text": "This Pokémon also does 10 damage to itself."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "zsv10pt5-20",
+  "printings": [
+   "zsv10pt5-20",
+   "zsv10pt5-104"
+  ],
+  "name": "Palpitoad",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 90,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": "Tympole",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Round",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "40×",
+    "text": "This attack does 40 damage for each of your Pokémon in play that has the Round attack."
+   },
+   {
+    "name": "Wave Splash",
+    "cost": [
+     "Water",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "60",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "zsv10pt5-19",
+  "printings": [
+   "zsv10pt5-19",
+   "zsv10pt5-103"
+  ],
+  "name": "Tympole",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 60,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Round",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "20×",
+    "text": "This attack does 20 damage for each of your Pokémon in play that has the Round attack."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "rsv10pt5-29",
+  "printings": [
+   "rsv10pt5-29",
+   "rsv10pt5-113"
+  ],
+  "name": "Vanilluxe",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2"
+  ],
+  "hp": 150,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": "Vanillish",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Ram",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "60",
+    "text": ""
+   },
+   {
+    "name": "Double Freeze",
+    "cost": [
+     "Water",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "90×",
+    "text": "Flip 2 coins. This attack does 90 damage for each heads. If either of them is heads, your opponent's Active Pokémon is now Paralyzed."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "rsv10pt5-28",
+  "printings": [
+   "rsv10pt5-28",
+   "rsv10pt5-112"
+  ],
+  "name": "Vanillish",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 90,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": "Vanillite",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Ram",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "30",
+    "text": ""
+   },
+   {
+    "name": "Ice Beam",
+    "cost": [
+     "Water",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "50",
+    "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "rsv10pt5-27",
+  "printings": [
+   "rsv10pt5-27",
+   "rsv10pt5-111"
+  ],
+  "name": "Vanillite",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 60,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Beat",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "10",
+    "text": ""
+   },
+   {
+    "name": "Ice Edge",
+    "cost": [
+     "Water",
+     "Colorless"
+    ],
+    "damage": "20+",
+    "text": "Flip a coin. If heads, this attack does 20 more damage."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv7-45",
+  "printings": [
+   "sv7-45"
+  ],
+  "name": "Veluza",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 130,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": null,
+  "abilities": [
+   {
+    "name": "Food Prep",
+    "text": "Attacks used by this Pokémon cost Colorless less for each Kofu card in your discard pile."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Sonic Edge",
+    "cost": [
+     "Colorless",
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "110",
+    "text": "This attack's damage isn't affected by any effects on your opponent's Active Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv9-43",
+  "printings": [
+   "sv9-43"
+  ],
+  "name": "Veluza ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic",
+   "ex"
+  ],
+  "hp": 210,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Razor Fin",
+    "cost": [
+     "Water"
+    ],
+    "damage": "30",
+    "text": ""
+   },
+   {
+    "name": "Purging Strike",
+    "cost": [
+     "Water",
+     "Water",
+     "Colorless"
+    ],
+    "damage": "120+",
+    "text": "You may discard your hand. If you discarded any cards in this way, this attack does 120 more damage."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me3-25",
+  "printings": [
+   "me3-25"
+  ],
+  "name": "Volcanion",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 130,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Strength",
+    "cost": [
+     "Water",
+     "Colorless"
+    ],
+    "damage": "50",
+    "text": ""
+   },
+   {
+    "name": "Powerful Steam",
+    "cost": [
+     "Water",
+     "Water",
+     "Colorless"
+    ],
+    "damage": "90×",
+    "text": "Flip a coin for each Water Energy attached to this Pokémon. This attack does 90 damage for each heads."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv9-41",
+  "printings": [
+   "sv9-41",
+   "sv9-162"
+  ],
+  "name": "Wailord",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 240,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": "Wailmer",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Hydro Pump",
+    "cost": [
+     "Colorless",
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "10+",
+    "text": "This attack does 50 more damage for each Water Energy attached to this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me5-16",
+  "printings": [
+   "me5-16",
+   "me5-97"
+  ],
+  "name": "Wailord ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1",
+   "ex"
+  ],
+  "hp": 380,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": "Wailmer",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Surf",
+    "cost": [
+     "Water",
+     "Water",
+     "Water"
+    ],
+    "damage": "120",
+    "text": ""
+   },
+   {
+    "name": "Falling Down",
+    "cost": [
+     "Water",
+     "Water",
+     "Water",
+     "Water",
+     "Water"
+    ],
+    "damage": "270",
+    "text": "This Pokémon is now Asleep."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv10-61",
+  "printings": [
+   "sv10-61"
+  ],
+  "name": "Wash Rotom",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 80,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Manual Wash",
+    "cost": [
+     "Water"
+    ],
+    "damage": "20",
+    "text": "Heal 10 damage from each of your Pokémon."
+   },
+   {
+    "name": "Gadget Show",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "30×",
+    "text": "This attack does 30 damage for each Pokémon Tool attached to all of your Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me4-26",
+  "printings": [
+   "me4-26"
+  ],
+  "name": "Golisopod",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 140,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": "Wimpod",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Critical Slash",
+    "cost": [
+     "Water"
+    ],
+    "damage": "30",
+    "text": "If your opponent's Pokémon is Knocked Out by damage from this attack, during your opponent's next turn, prevent all damage from and effects of attacks done to this Pokémon."
+   },
+   {
+    "name": "Boundless Power",
+    "cost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "150",
+    "text": "During your next turn, this Pokémon can't use attacks."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me55-22",
+  "printings": [
+   "me55-22"
+  ],
+  "name": "Wishiwashi",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 30,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": null,
+  "abilities": [
+   {
+    "name": "Counterattack Grouping",
+    "text": "If your Wishiwashi or Wishiwashi ex is in the Active Spot and is damaged by an attack from your opponent's Pokémon (even if your Pokémon is Knocked Out), place 3 damage counters on the Attacking Pokémon."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Surprise Attack",
+    "cost": [
+     "Water"
+    ],
+    "damage": "30",
+    "text": "Flip a coin. If tails, this attack does nothing."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "svp-156",
+  "printings": [
+   "svp-156"
+  ],
+  "name": "Quagsire",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 120,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": "Wooper",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Rollout",
+    "cost": [
+     "Water"
+    ],
+    "damage": "30",
+    "text": ""
+   },
+   {
+    "name": "Drenched Headbutt",
+    "cost": [
+     "Water",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "80×",
+    "text": "Discard the top 3 cards of your deck. This attack does 80 damage for each Energy card you discarded in this way."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "svp-155",
+  "printings": [
+   "svp-155"
+  ],
+  "name": "Wooper",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 60,
+  "types": [
+   "Water"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Scoop Water",
+    "cost": [
+     "Water"
+    ],
+    "damage": "",
+    "text": "Shuffle up to 3 Basic Water Energy cards from your discard pile into your deck."
+   },
+   {
+    "name": "Headbutt",
+    "cost": [
+     "Water"
+    ],
+    "damage": "10",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me4-74",
+  "printings": [
+   "me4-74"
+  ],
+  "name": "Adversity Policy",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Pokémon Tool"
+  ],
+  "hp": null,
+  "types": [],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [],
+  "rules": [
+   "If the Pokémon this card is attached to has Weakness to your opponent's Active Pokémon's type, is in the Active Spot, and is damaged by an attack from your opponent's Pokémon (even if this Pokémon is Knocked Out), draw 3 cards."
+  ]
+ },
+ {
+  "id": "sv8-162",
+  "printings": [
+   "sv8-162"
+  ],
+  "name": "Amulet of Hope",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Pokémon Tool",
+   "ACE SPEC"
+  ],
+  "hp": null,
+  "types": [],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [],
+  "rules": [
+   "If the Pokémon this card is attached to is Knocked Out by damage from an attack from your opponent's Pokémon, search your deck for up to 3 cards and put them into your hand. Then, shuffle your deck.",
+   "You may attach any number of Pokémon Tools to your Pokémon during your turn. You may attach only 1 Pokémon Tool to each Pokémon, and it stays attached.",
+   "Attach a Pokémon Tool to 1 of your Pokémon that doesn't already have a Pokémon Tool attached.",
+   "ACE SPEC: You can't have more than 1 ACE SPEC card in your deck."
+  ]
+ },
+ {
+  "id": "me2pt5-182",
+  "printings": [
+   "me2pt5-182",
+   "me2pt5-254"
+  ],
+  "name": "Anthea & Concordia",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Supporter"
+  ],
+  "hp": null,
+  "types": [],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [],
+  "rules": [
+   "You can use this card only if you have N's Darmanitan, N's Zoroark ex, N's Vanilluxe, N's Klinklang, N's Reshiram, and N's Zekrom in play.  During this turn, if your opponent's Active Pokémon is Knocked Out by damage from an attack used by your N's Pokémon, take 3 more Prize cards.",
+   "You may play only 1 Supporter card during your turn."
+  ]
+ },
+ {
+  "id": "sv10-161",
+  "printings": [
+   "sv10-161"
+  ],
+  "name": "Arven's Sandwich",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Item"
+  ],
+  "hp": null,
+  "types": [],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [],
+  "rules": [
+   "Heal 30 damage from your Active Pokémon. If that Pokémon is an Arven's Pokémon, heal 100 damage from it instead.",
+   "You may play any number of Item cards during your turn."
+  ]
+ },
+ {
+  "id": "sv9-142",
+  "printings": [
+   "sv9-142"
+  ],
+  "name": "Billy & O'Nare",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Supporter"
+  ],
+  "hp": null,
+  "types": [],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [],
+  "rules": [
+   "Draw 2 cards. Then, if you have 10 or more cards in your hand, draw 2 more cards.",
+   "You may play only 1 Supporter card during your turn."
+  ]
+ },
+ {
+  "id": "sv6-144",
+  "printings": [
+   "sv6-144",
+   "sv6-203"
+  ],
+  "name": "Caretaker",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Supporter"
+  ],
+  "hp": null,
+  "types": [],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [],
+  "rules": [
+   "Draw 2 cards. If you drew any cards in this way and if Community Center is in play, shuffle this Caretaker into your deck instead of discarding it.",
+   "You may play only 1 Supporter card during your turn."
+  ]
+ },
+ {
+  "id": "mep-28",
+  "printings": [
+   "mep-28"
+  ],
+  "name": "Celebratory Fanfare",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Stadium"
+  ],
+  "hp": null,
+  "types": [],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [],
+  "rules": [
+   "Once during each player's turn, that player may heal 10 damage from each of their Pokémon. If a player healed any damage in this way, their turn ends."
+  ]
+ },
+ {
+  "id": "sv8-167",
+  "printings": [
+   "sv8-167",
+   "sv8-229",
+   "sv8-243"
+  ],
+  "name": "Clemont's Quick Wit",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Supporter"
+  ],
+  "hp": null,
+  "types": [],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [],
+  "rules": [
+   "Heal 60 damage from each of your Lightning Pokémon.",
+   "You may play only 1 Supporter card during your turn."
+  ]
+ },
+ {
+  "id": "sv8-168",
+  "printings": [
+   "sv8-168"
+  ],
+  "name": "Colbur Berry",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Pokémon Tool"
+  ],
+  "hp": null,
+  "types": [],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [],
+  "rules": [
+   "If the Pokémon this card is attached to is damaged by an attack from your opponent's Darkness Pokémon, it takes 60 less damage (after applying Weakness and Resistance), and discard this card.",
+   "You may attach any number of Pokémon Tools to your Pokémon during your turn. You may attach only 1 Pokémon Tool to each Pokémon, and it stays attached.",
+   "Attach a Pokémon Tool to 1 of your Pokémon that doesn't already have a Pokémon Tool attached."
+  ]
+ },
+ {
+  "id": "sv8-171",
+  "printings": [
+   "sv8-171"
+  ],
+  "name": "Deduction Kit",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Item"
+  ],
+  "hp": null,
+  "types": [],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [],
+  "rules": [
+   "Look at the top 3 cards of your deck and put them back in any order, or shuffle them and put them on the bottom of your deck.",
+   "You may play any number of Item cards during your turn."
+  ]
+ },
+ {
+  "id": "me2-88",
+  "printings": [
+   "me2-88"
+  ],
+  "name": "Dizzying Valley",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Stadium"
+  ],
+  "hp": null,
+  "types": [],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [],
+  "rules": [
+   "Confused Pokémon (both yours and your opponent's) don't recover from that Special Condition when they evolve or devolve.",
+   "You may play only 1 Stadium card during your turn. Put it next to the Active Spot, and discard it if another Stadium comes into play. A Stadium with the same name can't be played."
+  ]
+ },
+ {
+  "id": "sv8-172",
+  "printings": [
+   "sv8-172"
+  ],
+  "name": "Dragon Elixir",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Item"
+  ],
+  "hp": null,
+  "types": [],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [],
+  "rules": [
+   "Heal 60 damage from your Active Dragon Pokémon.",
+   "You may play any number of Item cards during your turn."
+  ]
+ },
+ {
+  "id": "sv8-173",
+  "printings": [
+   "sv8-173",
+   "sv8-231"
+  ],
+  "name": "Drasna",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Supporter"
+  ],
+  "hp": null,
+  "types": [],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [],
+  "rules": [
+   "Shuffle your hand into your deck. Then, flip a coin. If heads, draw 8 cards. If tails, draw 3 cards.",
+   "You may play only 1 Supporter card during your turn."
+  ]
+ },
+ {
+  "id": "dlr-92",
+  "printings": [
+   "dlr-92",
+   "dlr-128"
+  ],
+  "name": "Emcee's Hype",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Supporter"
+  ],
+  "hp": null,
+  "types": [],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [],
+  "rules": [
+   "Draw 2 cards. If your opponent has 3 or fewer Prize cards remaining, draw 2 more cards."
+  ]
+ },
+ {
+  "id": "sv10-163",
+  "printings": [
+   "sv10-163",
+   "sv10-220"
+  ],
+  "name": "Emcee's Hype",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Supporter"
+  ],
+  "hp": null,
+  "types": [],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [],
+  "rules": [
+   "Draw 2 cards. If your opponent has 3 or fewer Prize cards remaining, draw 2 more cards.",
+   "You may play only 1 Supporter card during your turn."
+  ]
+ },
+ {
+  "id": "me4-77",
+  "printings": [
+   "me4-77",
+   "me4-107"
+  ],
+  "name": "Emma",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Supporter"
+  ],
+  "hp": null,
+  "types": [],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [],
+  "rules": [
+   "Your opponent reveals their hand, and you draw a card for each Pokémon you find there."
+  ]
+ },
+ {
+  "id": "zsv10pt5-81",
+  "printings": [
+   "zsv10pt5-81"
+  ],
+  "name": "Energy Coin",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Item"
+  ],
+  "hp": null,
+  "types": [],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [],
+  "rules": [
+   "Flip 2 coins. If both of them are heads, search your deck for a Basic Energy card and attach it to 1 of your Pokémon. Then, shuffle your deck.",
+   "You may play any number of Item cards during your turn."
+  ]
+ },
+ {
+  "id": "sv8pt5-109",
+  "printings": [
+   "sv8pt5-109",
+   "sv8pt5-137"
+  ],
+  "name": "Friends in Paldea",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Supporter"
+  ],
+  "hp": null,
+  "types": [],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [],
+  "rules": [
+   "Draw 3 cards.",
+   "You may play only 1 Supporter card during your turn."
+  ]
+ },
+ {
+  "id": "dlr-93",
+  "printings": [
+   "dlr-93"
+  ],
+  "name": "Grisham",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Supporter"
+  ],
+  "hp": null,
+  "types": [],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [],
+  "rules": [
+   "Heal 50 damage from each Pokémon (both yours and your opponent's)."
+  ]
+ },
+ {
+  "id": "me3-74",
+  "printings": [
+   "me3-74"
+  ],
+  "name": "Hole-Digging Shovel",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Item"
+  ],
+  "hp": null,
+  "types": [],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [],
+  "rules": [
+   "Discard the top 2 cards of your deck.",
+   "You may play any number of Item cards during your turn."
+  ]
+ },
+ {
+  "id": "sv8-178",
+  "printings": [
+   "sv8-178",
+   "sv8-233",
+   "sv8-245"
+  ],
+  "name": "Jasmine's Gaze",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Supporter"
+  ],
+  "hp": null,
+  "types": [],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [],
+  "rules": [
+   "During your opponent's next turn, all of your Pokémon take 30 less damage from attacks from your opponent's Pokémon (after applying Weakness and Resistance). (This includes new Pokémon that come into play.)",
+   "You may play only 1 Supporter card during your turn."
+  ]
+ },
+ {
+  "id": "dlr-96",
+  "printings": [
+   "dlr-96",
+   "dlr-97"
+  ],
+  "name": "Legendary Summit",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Stadium"
+  ],
+  "hp": null,
+  "types": [],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [],
+  "rules": [
+   "Whenever a Colorless Pokémon (yours or your opponent's) is Knocked Out by damage from an attack from the opponent's Pokémon, that player takes 1 fewer Prize card."
+  ]
+ },
+ {
+  "id": "dlr-98",
+  "printings": [
+   "dlr-98",
+   "dlr-99"
+  ],
+  "name": "Legendary Trench",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Stadium"
+  ],
+  "hp": null,
+  "types": [],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [],
+  "rules": [
+   "Whenever a Pokémon (yours or your opponent's) is healed, double the amount of damage healed."
+  ]
+ },
+ {
+  "id": "sv7-140",
+  "printings": [
+   "sv7-140"
+  ],
+  "name": "Occa Berry",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Pokémon Tool"
+  ],
+  "hp": null,
+  "types": [],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [],
+  "rules": [
+   "If the Pokémon this card is attached to is damaged by an attack from your opponent's Fire Pokémon, it takes 60 less damage (after applying Weakness and Resistance), and discard this card.",
+   "You may attach any number of Pokémon Tools to your Pokémon during your turn. You may attach only 1 Pokémon Tool to each Pokémon, and it stays attached."
+  ]
+ },
+ {
+  "id": "mep-92",
+  "printings": [
+   "mep-92"
+  ],
+  "name": "Paradise Resort",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Stadium"
+  ],
+  "hp": null,
+  "types": [],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [],
+  "rules": [
+   "The Retreat Cost of each Psyduck in play (both yours and your opponent's) is Colorless less."
+  ]
+ },
+ {
+  "id": "svp-150",
+  "printings": [
+   "svp-150"
+  ],
+  "name": "Paradise Resort",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Stadium"
+  ],
+  "hp": null,
+  "types": [],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [],
+  "rules": [
+   "The Retreat Cost of each Psyduck in play (both yours and your opponent's) is Colorless less.",
+   "You may play only 1 Stadium card during your turn. Put it next to the Active Spot, and discard it if another Stadium comes into play. A Stadium with the same name can't be played."
+  ]
+ },
+ {
+  "id": "sv8-184",
+  "printings": [
+   "sv8-184"
+  ],
+  "name": "Passho Berry",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Pokémon Tool"
+  ],
+  "hp": null,
+  "types": [],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [],
+  "rules": [
+   "If the Pokémon this card is attached to is damaged by an attack from your opponent's Water Pokémon, it takes 60 less damage (after applying Weakness and Resistance), and discard this card.",
+   "You may attach any number of Pokémon Tools to your Pokémon during your turn. You may attach only 1 Pokémon Tool to each Pokémon, and it stays attached.",
+   "Attach a Pokémon Tool to 1 of your Pokémon that doesn't already have a Pokémon Tool attached."
+  ]
+ },
+ {
+  "id": "svp-114",
+  "printings": [
+   "svp-114"
+  ],
+  "name": "Picnicker",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Supporter"
+  ],
+  "hp": null,
+  "types": [],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [],
+  "rules": [
+   "Flip a coin. If heads, draw 4 cards. If tails, draw 2 cards.",
+   "You may play only 1 Supporter card during your turn."
+  ]
+ },
+ {
+  "id": "me4-81",
+  "printings": [
+   "me4-81",
+   "me4-112",
+   "me4-121"
+  ],
+  "name": "Roxie's Performance",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Supporter"
+  ],
+  "hp": null,
+  "types": [],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [],
+  "rules": [
+   "During your opponent's next turn, their Poisoned Pokémon can't retreat. (This includes newly Poisoned Pokémon.)"
+  ]
+ },
+ {
+  "id": "sv10-181",
+  "printings": [
+   "sv10-181"
+  ],
+  "name": "TM Machine",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Item",
+   "MEGA"
+  ],
+  "hp": null,
+  "types": [],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [],
+  "rules": [
+   "Search your deck for up to 3 Pokémon Tool cards that have \"Technical Machine\" in their name, reveal them, and put them into your hand. Then, shuffle your deck.",
+   "You may play any number of Item cards during your turn."
+  ]
+ },
+ {
+  "id": "dlr-101",
+  "printings": [
+   "dlr-101"
+  ],
+  "name": "Tasty Rice Ball",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Item"
+  ],
+  "hp": null,
+  "types": [],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [],
+  "rules": [
+   "Heal 30 damage from your Active Pokémon. For each Tasty Rice Ball card (not including this card) in your discard pile, heal 30 more damage."
+  ]
+ },
+ {
+  "id": "dlr-102",
+  "printings": [
+   "dlr-102",
+   "dlr-130"
+  ],
+  "name": "Tate & Liza's Training",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Supporter"
+  ],
+  "hp": null,
+  "types": [],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [],
+  "rules": [
+   "Draw 2 cards. If you drew any cards in this way, and if a Stadium that has \"Legendary\" in its name is in play, put this Tate & Liza's Training into your hand instead of the discard pile."
+  ]
+ },
+ {
+  "id": "me2pt5-206",
+  "printings": [
+   "me2pt5-206"
+  ],
+  "name": "Team Rocket's Hypnotizer",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Pokémon Tool"
+  ],
+  "hp": null,
+  "types": [],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [],
+  "rules": [
+   "If the Team Rocket's Pokémon this card is attached to is in the Active Spot and is damaged by an attack from your opponent's Pokémon (even if this Team Rocket's Pokémon is Knocked Out), the Attacking Pokémon is now Asleep.",
+   "You may attach any number of Pokémon Tools to your Pokémon during your turn. You may attach only 1 Pokémon Tool to each Pokémon, and it stays attached."
+  ]
+ },
+ {
+  "id": "sv8-188",
+  "printings": [
+   "sv8-188"
+  ],
+  "name": "Technical Machine: Fluorite",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Pokémon Tool"
+  ],
+  "hp": null,
+  "types": [],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Fluorite",
+    "cost": [
+     "Grass",
+     "Water",
+     "Psychic"
+    ],
+    "damage": "",
+    "text": "Discard all Energy from this Pokémon, and heal all damage from each of your Tera Pokémon."
+   }
+  ],
+  "rules": [
+   "The Pokémon this card is attached to can use the attack on this card. (You still need the necessary Energy to use this attack.) If this card is attached to 1 of your Pokémon, discard it at the end of your turn.",
+   "You may attach any number of Pokémon Tools to your Pokémon during your turn. You may attach only 1 Pokémon Tool to each Pokémon, and it stays attached.",
+   "Attach a Pokémon Tool to 1 of your Pokémon that doesn't already have a Pokémon Tool attached."
+  ]
+ },
+ {
+  "id": "sv8pt5-131",
+  "printings": [
+   "sv8pt5-131"
+  ],
+  "name": "Treasure Tracker",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Item",
+   "ACE SPEC"
+  ],
+  "hp": null,
+  "types": [],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [],
+  "rules": [
+   "You can't have more than 1 ACE SPEC card in your deck.",
+   "Search your deck for up to 5 Pokémon Tool cards, reveal them, and put them into your hand. Then, shuffle your deck.",
+   "You may play any number of Item cards during your turn."
+  ]
+ },
+ {
+  "id": "sv8pt5-143",
+  "printings": [
+   "sv8pt5-143",
+   "sv8-190"
+  ],
+  "name": "Tyme",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Supporter"
+  ],
+  "hp": null,
+  "types": [],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [],
+  "rules": [
+   "Tell your opponent the name of a Pokémon in your hand and put that Pokémon face down in front of you. Your opponent guesses that Pokémon's HP, and then you reveal it. If your opponent guessed right, they draw 4 cards. If they guessed wrong, you draw 4 cards. Then, return the Pokémon to your hand.",
+   "You may play only 1 Supporter card during your turn."
+  ]
+ },
+ {
+  "id": "me2pt5-214",
+  "printings": [
+   "me2pt5-214"
+  ],
+  "name": "Urbain",
+  "supertype": "Trainer",
+  "subtypes": [
+   "Supporter"
+  ],
+  "hp": null,
+  "types": [],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [],
+  "rules": [
+   "Draw 3 cards.",
+   "You may play only 1 Supporter card during your turn."
+  ]
+ }
+]

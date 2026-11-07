@@ -629,8 +629,15 @@
  "sv8pt5-75": {
   "ability": {
    "trigger": "Passive",
-   "effects": [],
-   "approx": "evolving into any Eevee-line Pokémon ex not supported; ability does nothing"
+   "effects": [
+    {
+     "op": "PassiveEvolvesInto",
+     "filter": {
+      "ex": true,
+      "evolves_from": "Eevee"
+     }
+    }
+   ]
   }
  },
  "sv8-21": {

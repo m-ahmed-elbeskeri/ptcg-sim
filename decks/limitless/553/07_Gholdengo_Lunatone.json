@@ -1,0 +1,196 @@
+{
+ "placing": 7,
+ "archetype": "Gholdengo Lunatone",
+ "list_id": "23626",
+ "cards": [
+  {
+   "count": 4,
+   "name": "Gimmighoul",
+   "set": "SSP",
+   "number": "97",
+   "pool_index": 632
+  },
+  {
+   "count": 3,
+   "name": "Gholdengo ex",
+   "set": "PAR",
+   "number": "139",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "Solrock",
+   "set": "MEG",
+   "number": "75",
+   "pool_index": 1641
+  },
+  {
+   "count": 2,
+   "name": "Lunatone",
+   "set": "MEG",
+   "number": "74",
+   "pool_index": 963
+  },
+  {
+   "count": 1,
+   "name": "Buneary",
+   "set": "PFL",
+   "number": "83",
+   "pool_index": 202
+  },
+  {
+   "count": 1,
+   "name": "Mega Lopunny ex",
+   "set": "PFL",
+   "number": "84",
+   "pool_index": 1086
+  },
+  {
+   "count": 1,
+   "name": "Genesect ex",
+   "set": "BLK",
+   "number": "67",
+   "pool_index": 622
+  },
+  {
+   "count": 1,
+   "name": "Fezandipiti ex",
+   "set": "ASC",
+   "number": "142",
+   "pool_index": 547
+  },
+  {
+   "count": 1,
+   "name": "Hop's Cramorant",
+   "set": "JTG",
+   "number": "138",
+   "pool_index": 757
+  },
+  {
+   "count": 4,
+   "name": "Arven",
+   "set": "OBF",
+   "number": "186",
+   "pool_index": null
+  },
+  {
+   "count": 3,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 2,
+   "name": "Professor Turo's Scenario",
+   "set": "PAR",
+   "number": "171",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Lana's Aid",
+   "set": "TWM",
+   "number": "155",
+   "pool_index": 2144
+  },
+  {
+   "count": 4,
+   "name": "Superior Energy Retrieval",
+   "set": "PAL",
+   "number": "189",
+   "pool_index": null
+  },
+  {
+   "count": 3,
+   "name": "Fighting Gong",
+   "set": "MEG",
+   "number": "116",
+   "pool_index": 2100
+  },
+  {
+   "count": 3,
+   "name": "Earthen Vessel",
+   "set": "PAR",
+   "number": "163",
+   "pool_index": null
+  },
+  {
+   "count": 3,
+   "name": "Nest Ball",
+   "set": "SVI",
+   "number": "181",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Buddy-Buddy Poffin",
+   "set": "TEF",
+   "number": "144",
+   "pool_index": 2046
+  },
+  {
+   "count": 1,
+   "name": "Premium Power Pro",
+   "set": "MEG",
+   "number": "124",
+   "pool_index": 2200
+  },
+  {
+   "count": 1,
+   "name": "Picnic Basket",
+   "set": "SVI",
+   "number": "184",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Prime Catcher",
+   "set": "TEF",
+   "number": "157",
+   "pool_index": 2201
+  },
+  {
+   "count": 2,
+   "name": "Air Balloon",
+   "set": "ASC",
+   "number": "181",
+   "pool_index": 2014
+  },
+  {
+   "count": 1,
+   "name": "Vitality Band",
+   "set": "SVI",
+   "number": "197",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Technical Machine: Evolution",
+   "set": "PAR",
+   "number": "178",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "Artazon",
+   "set": "PAL",
+   "number": "171",
+   "pool_index": null
+  },
+  {
+   "count": 8,
+   "name": "Fighting Energy",
+   "set": "MEE",
+   "number": "14",
+   "pool_index": 17
+  },
+  {
+   "count": 3,
+   "name": "Metal Energy",
+   "set": "MEE",
+   "number": "16",
+   "pool_index": 28
+  }
+ ]
+}

@@ -1,0 +1,224 @@
+{
+ "placing": 17,
+ "archetype": "Raging Bolt Ogerpon",
+ "list_id": "22755",
+ "cards": [
+  {
+   "count": 3,
+   "name": "Hoothoot",
+   "set": "SCR",
+   "number": "114",
+   "pool_index": 753
+  },
+  {
+   "count": 3,
+   "name": "Noctowl",
+   "set": "SCR",
+   "number": "115",
+   "pool_index": 1237
+  },
+  {
+   "count": 2,
+   "name": "Fan Rotom",
+   "set": "SCR",
+   "number": "118",
+   "pool_index": 530
+  },
+  {
+   "count": 2,
+   "name": "Teal Mask Ogerpon ex",
+   "set": "TWM",
+   "number": "25",
+   "pool_index": 1727
+  },
+  {
+   "count": 2,
+   "name": "Raging Bolt ex",
+   "set": "TEF",
+   "number": "123",
+   "pool_index": 1422
+  },
+  {
+   "count": 1,
+   "name": "Ditto",
+   "set": "MEW",
+   "number": "132",
+   "pool_index": 403
+  },
+  {
+   "count": 1,
+   "name": "Wellspring Mask Ogerpon ex",
+   "set": "TWM",
+   "number": "64",
+   "pool_index": 1936
+  },
+  {
+   "count": 1,
+   "name": "Raging Bolt",
+   "set": "SCR",
+   "number": "111",
+   "pool_index": 1421
+  },
+  {
+   "count": 1,
+   "name": "Fezandipiti ex",
+   "set": "SFA",
+   "number": "38",
+   "pool_index": 547
+  },
+  {
+   "count": 1,
+   "name": "Latias ex",
+   "set": "SSP",
+   "number": "76",
+   "pool_index": 912
+  },
+  {
+   "count": 1,
+   "name": "Mew ex",
+   "set": "MEW",
+   "number": "151",
+   "pool_index": 1135
+  },
+  {
+   "count": 1,
+   "name": "Sandy Shocks ex",
+   "set": "PAR",
+   "number": "108",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Mega Kangaskhan ex",
+   "set": "MEG",
+   "number": "104",
+   "pool_index": 1083
+  },
+  {
+   "count": 4,
+   "name": "Crispin",
+   "set": "SCR",
+   "number": "133",
+   "pool_index": 2065
+  },
+  {
+   "count": 3,
+   "name": "Professor Sada's Vitality",
+   "set": "PAR",
+   "number": "170",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 1,
+   "name": "Professor Turo's Scenario",
+   "set": "PAR",
+   "number": "171",
+   "pool_index": null
+  },
+  {
+   "count": 4,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 4,
+   "name": "Nest Ball",
+   "set": "SVI",
+   "number": "181",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "Night Stretcher",
+   "set": "SFA",
+   "number": "61",
+   "pool_index": 2177
+  },
+  {
+   "count": 2,
+   "name": "Earthen Vessel",
+   "set": "PAR",
+   "number": "163",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Prime Catcher",
+   "set": "TEF",
+   "number": "157",
+   "pool_index": 2201
+  },
+  {
+   "count": 1,
+   "name": "Energy Switch",
+   "set": "MEG",
+   "number": "115",
+   "pool_index": 2092
+  },
+  {
+   "count": 1,
+   "name": "Glass Trumpet",
+   "set": "SCR",
+   "number": "135",
+   "pool_index": 2108
+  },
+  {
+   "count": 1,
+   "name": "Vitality Band",
+   "set": "SVI",
+   "number": "197",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "Area Zero Underdepths",
+   "set": "SCR",
+   "number": "131",
+   "pool_index": 2028
+  },
+  {
+   "count": 1,
+   "name": "Artazon",
+   "set": "PAL",
+   "number": "171",
+   "pool_index": null
+  },
+  {
+   "count": 5,
+   "name": "Grass Energy",
+   "set": "MEE",
+   "number": "9",
+   "pool_index": 19
+  },
+  {
+   "count": 3,
+   "name": "Fighting Energy",
+   "set": "MEE",
+   "number": "14",
+   "pool_index": 17
+  },
+  {
+   "count": 3,
+   "name": "Lightning Energy",
+   "set": "MEE",
+   "number": "12",
+   "pool_index": 25
+  },
+  {
+   "count": 1,
+   "name": "Water Energy",
+   "set": "MEE",
+   "number": "11",
+   "pool_index": 41
+  }
+ ]
+}

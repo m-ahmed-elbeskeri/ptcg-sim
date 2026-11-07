@@ -1,0 +1,182 @@
+{
+ "placing": 58,
+ "archetype": "Festival Lead",
+ "list_id": "26262",
+ "cards": [
+  {
+   "count": 4,
+   "name": "Grookey",
+   "set": "TWM",
+   "number": "14",
+   "pool_index": 687
+  },
+  {
+   "count": 4,
+   "name": "Thwackey",
+   "set": "TWM",
+   "number": "15",
+   "pool_index": 1792
+  },
+  {
+   "count": 3,
+   "name": "Applin",
+   "set": "TWM",
+   "number": "17",
+   "pool_index": 86
+  },
+  {
+   "count": 1,
+   "name": "Applin",
+   "set": "SCR",
+   "number": "12",
+   "pool_index": 84
+  },
+  {
+   "count": 3,
+   "name": "Dipplin",
+   "set": "TWM",
+   "number": "18",
+   "pool_index": 400
+  },
+  {
+   "count": 2,
+   "name": "Goldeen",
+   "set": "TWM",
+   "number": "44",
+   "pool_index": 651
+  },
+  {
+   "count": 1,
+   "name": "Seaking",
+   "set": "PRE",
+   "number": "21",
+   "pool_index": 1528
+  },
+  {
+   "count": 1,
+   "name": "Rellor",
+   "set": "TEF",
+   "number": "23",
+   "pool_index": 1445
+  },
+  {
+   "count": 1,
+   "name": "Rabsca",
+   "set": "TEF",
+   "number": "24",
+   "pool_index": 1419
+  },
+  {
+   "count": 1,
+   "name": "Shaymin",
+   "set": "DRI",
+   "number": "10",
+   "pool_index": 1549
+  },
+  {
+   "count": 4,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 2,
+   "name": "Dawn",
+   "set": "PFL",
+   "number": "87",
+   "pool_index": 2073
+  },
+  {
+   "count": 2,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 1,
+   "name": "Black Belt's Training",
+   "set": "JTG",
+   "number": "143",
+   "pool_index": 2037
+  },
+  {
+   "count": 1,
+   "name": "Kieran",
+   "set": "TWM",
+   "number": "154",
+   "pool_index": 2141
+  },
+  {
+   "count": 1,
+   "name": "Lana's Aid",
+   "set": "TWM",
+   "number": "155",
+   "pool_index": 2144
+  },
+  {
+   "count": 4,
+   "name": "Poké Pad",
+   "set": "POR",
+   "number": "81",
+   "pool_index": 2190
+  },
+  {
+   "count": 4,
+   "name": "Bug Catching Set",
+   "set": "TWM",
+   "number": "143",
+   "pool_index": 2047
+  },
+  {
+   "count": 4,
+   "name": "Buddy-Buddy Poffin",
+   "set": "TEF",
+   "number": "144",
+   "pool_index": 2046
+  },
+  {
+   "count": 2,
+   "name": "Night Stretcher",
+   "set": "ASC",
+   "number": "196",
+   "pool_index": 2177
+  },
+  {
+   "count": 1,
+   "name": "Secret Box",
+   "set": "TWM",
+   "number": "163",
+   "pool_index": 2222
+  },
+  {
+   "count": 2,
+   "name": "Brave Bangle",
+   "set": "WHT",
+   "number": "80",
+   "pool_index": 2042
+  },
+  {
+   "count": 2,
+   "name": "Air Balloon",
+   "set": "ASC",
+   "number": "181",
+   "pool_index": 2014
+  },
+  {
+   "count": 4,
+   "name": "Festival Grounds",
+   "set": "TWM",
+   "number": "149",
+   "pool_index": 2099
+  },
+  {
+   "count": 5,
+   "name": "Grass Energy",
+   "set": "MEE",
+   "number": "9",
+   "pool_index": 19
+  }
+ ]
+}

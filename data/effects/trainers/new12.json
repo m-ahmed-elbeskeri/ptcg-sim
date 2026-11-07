@@ -1,0 +1,546 @@
+{
+ "_doc": "new12",
+ "Adversity Policy": {
+  "effects": [],
+  "approx": "needs-R5: on_damaged condition 'the holder has Weakness to the opponent's Active's type'; the Draw 3 is left out (it would be stronger without the condition); does nothing"
+ },
+ "Amulet of Hope": {
+  "effects": [],
+  "approx": "needs-R5: Tool trigger when the holder is Knocked Out by attack damage (on_damaged has no ko_only); the search for 3 cards is left out; does nothing"
+ },
+ "Anthea & Concordia": {
+  "effects": [
+   {
+    "op": "Require",
+    "cond": {
+     "c": "InPlayHas",
+     "n": 1,
+     "filter": {
+      "name": "N's Darmanitan"
+     }
+    }
+   },
+   {
+    "op": "Require",
+    "cond": {
+     "c": "InPlayHas",
+     "n": 1,
+     "filter": {
+      "name": "N's Zoroark ex"
+     }
+    }
+   },
+   {
+    "op": "Require",
+    "cond": {
+     "c": "InPlayHas",
+     "n": 1,
+     "filter": {
+      "name": "N's Vanilluxe"
+     }
+    }
+   },
+   {
+    "op": "Require",
+    "cond": {
+     "c": "InPlayHas",
+     "n": 1,
+     "filter": {
+      "name": "N's Klinklang"
+     }
+    }
+   },
+   {
+    "op": "Require",
+    "cond": {
+     "c": "InPlayHas",
+     "n": 1,
+     "filter": {
+      "name": "N's Reshiram"
+     }
+    }
+   },
+   {
+    "op": "Require",
+    "cond": {
+     "c": "InPlayHas",
+     "n": 1,
+     "filter": {
+      "name": "N's Zekrom"
+     }
+    }
+   },
+   {
+    "op": "TurnPrizeBonus",
+    "n": 3,
+    "attacker": {
+     "owner": "N"
+    }
+   }
+  ]
+ },
+ "Arven's Sandwich": {
+  "effects": [
+   {
+    "op": "SkipIf",
+    "cond": {
+     "c": "ActiveMatch",
+     "filter": {
+      "owner": "Arven"
+     }
+    },
+    "n": 1
+   },
+   {
+    "op": "HealAll",
+    "amount": 30,
+    "where": "Active"
+   },
+   {
+    "op": "SkipUnless",
+    "cond": {
+     "c": "ActiveMatch",
+     "filter": {
+      "owner": "Arven"
+     }
+    },
+    "n": 1
+   },
+   {
+    "op": "HealAll",
+    "amount": 100,
+    "where": "Active"
+   }
+  ]
+ },
+ "Billy & O'Nare": {
+  "effects": [
+   {
+    "op": "Draw",
+    "n": 2
+   },
+   {
+    "op": "SkipUnless",
+    "cond": {
+     "c": "HandHas",
+     "n": 10,
+     "filter": {}
+    },
+    "n": 1
+   },
+   {
+    "op": "Draw",
+    "n": 2
+   }
+  ]
+ },
+ "Caretaker": {
+  "effects": [
+   {
+    "op": "SkipUnless",
+    "cond": {
+     "c": "StadiumIs",
+     "filter": {
+      "name": "Community Center"
+     }
+    },
+    "n": 2
+   },
+   {
+    "op": "SkipUnless",
+    "cond": {
+     "c": "MyDeckGe",
+     "n": 1
+    },
+    "n": 1
+   },
+   {
+    "op": "Search",
+    "n": 1,
+    "min": 1,
+    "from": "Discard",
+    "filter": {
+     "name": "Caretaker"
+    },
+    "dest": "Deck"
+   },
+   {
+    "op": "Draw",
+    "n": 2
+   }
+  ],
+  "approx": "this Caretaker is shuffled from the discard pile into the deck before the draw (another discarded Caretaker may be the one taken; same result)"
+ },
+ "Celebratory Fanfare": {
+  "effects": [],
+  "action": [
+   {
+    "op": "HealAll",
+    "amount": 10
+   },
+   {
+    "op": "EndTurn"
+   }
+  ],
+  "approx": "the turn ends even if no damage was healed (weaker, in a pointless case)"
+ },
+ "Clemont's Quick Wit": {
+  "effects": [],
+  "approx": "needs-R5: heal each of my Pokémon matching a filter (Lightning) (HealAll has no filter); does nothing"
+ },
+ "Colbur Berry": {
+  "effects": [
+   {
+    "op": "ToolReduce",
+    "amount": 60,
+    "vs": {
+     "type": "Darkness"
+    },
+    "discard_after": true
+   }
+  ]
+ },
+ "Deduction Kit": {
+  "effects": [],
+  "modes": [
+   [
+    {
+     "op": "Search",
+     "n": 3,
+     "min": 3,
+     "from": "Top",
+     "look": 3,
+     "dest": "Top"
+    }
+   ],
+   [
+    {
+     "op": "Search",
+     "n": 0,
+     "from": "Top",
+     "look": 3,
+     "rest": "Bottom"
+    }
+   ]
+  ],
+  "approx": "the choice (reorder vs. shuffle onto the bottom) is made before looking at the 3 cards (weaker); in the bottom mode the 3 cards go to the bottom unshuffled (the snapshot engine lacks rest ShuffleBottom; the owner may know their order)"
+ },
+ "Dizzying Valley": {
+  "effects": [],
+  "approx": "needs-R5: Confused Pokémon keep Confusion when they evolve / devolve; does nothing"
+ },
+ "Dragon Elixir": {
+  "effects": [
+   {
+    "op": "Require",
+    "cond": {
+     "c": "ActiveMatch",
+     "filter": {
+      "type": "Dragon"
+     }
+    }
+   },
+   {
+    "op": "HealAll",
+    "amount": 60,
+    "where": "Active"
+   }
+  ]
+ },
+ "Drasna": {
+  "effects": [
+   {
+    "op": "ShuffleHandDraw",
+    "n": 0
+   },
+   {
+    "op": "CoinDraw",
+    "heads": 8,
+    "tails": 3
+   }
+  ]
+ },
+ "Emcee's Hype": {
+  "effects": [
+   {
+    "op": "Draw",
+    "n": 2
+   },
+   {
+    "op": "SkipUnless",
+    "cond": {
+     "c": "OppPrizesLe",
+     "n": 3
+    },
+    "n": 1
+   },
+   {
+    "op": "Draw",
+    "n": 2
+   }
+  ]
+ },
+ "Emma": {
+  "effects": [],
+  "approx": "needs-R5: draw 1 card per Pokémon in the opponent's revealed hand (no count of the opponent's hand by filter); does nothing"
+ },
+ "Energy Coin": {
+  "effects": [
+   {
+    "op": "CoinCount",
+    "flips": 2
+   },
+   {
+    "op": "SkipUnless",
+    "cond": {
+     "c": "XGe",
+     "n": 2
+    },
+    "n": 1
+   },
+   {
+    "op": "Search",
+    "n": 1,
+    "filter": {
+     "kind": "BasicEnergy"
+    },
+    "dest": "Attach",
+    "to": {}
+   }
+  ]
+ },
+ "Friends in Paldea": {
+  "effects": [
+   {
+    "op": "Draw",
+    "n": 3
+   }
+  ]
+ },
+ "Grisham": {
+  "effects": [],
+  "approx": "needs-R5: heal the opponent's Pokémon too (HealAll heals only mine; healing only mine would be stronger); does nothing"
+ },
+ "Hole-Digging Shovel": {
+  "effects": [
+   {
+    "op": "Search",
+    "n": 2,
+    "min": 2,
+    "from": "Top",
+    "look": 2,
+    "dest": "Discard"
+   }
+  ]
+ },
+ "Jasmine's Gaze": {
+  "effects": [
+   {
+    "op": "TeamReduceNext",
+    "amount": 30
+   }
+  ]
+ },
+ "Legendary Summit": {
+  "effects": [],
+  "approx": "needs-R5: Stadium Prize reduction when a Colorless Pokémon is Knocked Out by attack damage; does nothing"
+ },
+ "Legendary Trench": {
+  "effects": [],
+  "approx": "needs-R5: Stadium doubling all healing; does nothing"
+ },
+ "Occa Berry": {
+  "effects": [
+   {
+    "op": "ToolReduce",
+    "amount": 60,
+    "vs": {
+     "type": "Fire"
+    },
+    "discard_after": true
+   }
+  ]
+ },
+ "Paradise Resort": {
+  "effects": [
+   {
+    "op": "StadiumRetreat",
+    "set": 0,
+    "filter": {
+     "name": "Psyduck"
+    }
+   }
+  ],
+  "approx": "Retreat Cost set to 0 (every Psyduck in the pool has Retreat 1); a Retreat increase from another effect is not kept"
+ },
+ "Passho Berry": {
+  "effects": [
+   {
+    "op": "ToolReduce",
+    "amount": 60,
+    "vs": {
+     "type": "Water"
+    },
+    "discard_after": true
+   }
+  ]
+ },
+ "Picnicker": {
+  "effects": [
+   {
+    "op": "CoinDraw",
+    "heads": 4,
+    "tails": 2
+   }
+  ]
+ },
+ "Roxie's Performance": {
+  "effects": [],
+  "approx": "needs-R5: the opponent's Poisoned Pokémon can't retreat during their next turn; does nothing"
+ },
+ "TM Machine": {
+  "effects": [
+   {
+    "op": "Search",
+    "n": 3,
+    "filter": {
+     "kind": "Tool",
+     "name_has": "Technical Machine"
+    }
+   }
+  ]
+ },
+ "Tasty Rice Ball": {
+  "effects": [
+   {
+    "op": "HealAll",
+    "amount": 30,
+    "where": "Active"
+   },
+   {
+    "op": "SkipUnless",
+    "cond": {
+     "c": "DiscardHas",
+     "n": 2,
+     "filter": {
+      "name": "Tasty Rice Ball"
+     }
+    },
+    "n": 1
+   },
+   {
+    "op": "HealAll",
+    "amount": 30,
+    "where": "Active"
+   },
+   {
+    "op": "SkipUnless",
+    "cond": {
+     "c": "DiscardHas",
+     "n": 3,
+     "filter": {
+      "name": "Tasty Rice Ball"
+     }
+    },
+    "n": 1
+   },
+   {
+    "op": "HealAll",
+    "amount": 30,
+    "where": "Active"
+   },
+   {
+    "op": "SkipUnless",
+    "cond": {
+     "c": "DiscardHas",
+     "n": 4,
+     "filter": {
+      "name": "Tasty Rice Ball"
+     }
+    },
+    "n": 1
+   },
+   {
+    "op": "HealAll",
+    "amount": 30,
+    "where": "Active"
+   }
+  ]
+ },
+ "Tate & Liza's Training": {
+  "effects": [
+   {
+    "op": "SkipUnless",
+    "cond": {
+     "c": "StadiumIs",
+     "filter": {
+      "name_has": "Legendary"
+     }
+    },
+    "n": 2
+   },
+   {
+    "op": "SkipUnless",
+    "cond": {
+     "c": "MyDeckGe",
+     "n": 1
+    },
+    "n": 1
+   },
+   {
+    "op": "Search",
+    "n": 1,
+    "min": 1,
+    "from": "Discard",
+    "filter": {
+     "name": "Tate & Liza's Training"
+    },
+    "dest": "Hand"
+   },
+   {
+    "op": "Draw",
+    "n": 2
+   }
+  ],
+  "approx": "this card is taken back from the discard pile before the draw (another discarded copy may be the one taken; same result)"
+ },
+ "Team Rocket's Hypnotizer": {
+  "effects": [],
+  "holder": {
+   "owner": "Team Rocket"
+  },
+  "on_damaged": [
+   {
+    "op": "StatusAttacker",
+    "status": "Asleep"
+   }
+  ]
+ },
+ "Technical Machine: Fluorite": {
+  "effects": [],
+  "approx": "needs-R5: attacks granted by a Tool, and the end-of-turn self discard; does nothing"
+ },
+ "Treasure Tracker": {
+  "effects": [
+   {
+    "op": "Search",
+    "n": 5,
+    "filter": {
+     "kind": "Tool"
+    }
+   }
+  ]
+ },
+ "Tyme": {
+  "effects": [],
+  "approx": "needs-R5: hidden-information guessing game (the opponent guesses a Pokémon's HP); does nothing"
+ },
+ "Urbain": {
+  "effects": [
+   {
+    "op": "Draw",
+    "n": 3
+   }
+  ]
+ }
+}

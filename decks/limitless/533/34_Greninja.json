@@ -1,0 +1,224 @@
+{
+ "placing": 34,
+ "archetype": "Greninja",
+ "list_id": "25419",
+ "cards": [
+  {
+   "count": 3,
+   "name": "Froakie",
+   "set": "OBF",
+   "number": "56",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "Frogadier",
+   "set": "TWM",
+   "number": "57",
+   "pool_index": 593
+  },
+  {
+   "count": 2,
+   "name": "Greninja ex",
+   "set": "TWM",
+   "number": "106",
+   "pool_index": 683
+  },
+  {
+   "count": 2,
+   "name": "Duskull",
+   "set": "PRE",
+   "number": "35",
+   "pool_index": 452
+  },
+  {
+   "count": 1,
+   "name": "Dusclops",
+   "set": "PRE",
+   "number": "36",
+   "pool_index": 450
+  },
+  {
+   "count": 1,
+   "name": "Dusknoir",
+   "set": "PRE",
+   "number": "37",
+   "pool_index": 451
+  },
+  {
+   "count": 1,
+   "name": "Pidgey",
+   "set": "OBF",
+   "number": "162",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Pidgey",
+   "set": "MEW",
+   "number": "16",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Pidgeotto",
+   "set": "MEW",
+   "number": "17",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "Pidgeot ex",
+   "set": "OBF",
+   "number": "164",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "Budew",
+   "set": "ASC",
+   "number": "16",
+   "pool_index": 197
+  },
+  {
+   "count": 1,
+   "name": "Latias ex",
+   "set": "SSP",
+   "number": "76",
+   "pool_index": 912
+  },
+  {
+   "count": 1,
+   "name": "Fezandipiti ex",
+   "set": "ASC",
+   "number": "142",
+   "pool_index": 547
+  },
+  {
+   "count": 4,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 3,
+   "name": "Iono",
+   "set": "PAL",
+   "number": "185",
+   "pool_index": null
+  },
+  {
+   "count": 3,
+   "name": "Colress's Tenacity",
+   "set": "SFA",
+   "number": "57",
+   "pool_index": 2059
+  },
+  {
+   "count": 2,
+   "name": "Hilda",
+   "set": "WHT",
+   "number": "84",
+   "pool_index": 2124
+  },
+  {
+   "count": 1,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 4,
+   "name": "Buddy-Buddy Poffin",
+   "set": "TEF",
+   "number": "144",
+   "pool_index": 2046
+  },
+  {
+   "count": 3,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 3,
+   "name": "Rare Candy",
+   "set": "MEG",
+   "number": "125",
+   "pool_index": 2205
+  },
+  {
+   "count": 2,
+   "name": "Night Stretcher",
+   "set": "ASC",
+   "number": "196",
+   "pool_index": 2177
+  },
+  {
+   "count": 1,
+   "name": "Super Rod",
+   "set": "PAL",
+   "number": "188",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Nest Ball",
+   "set": "SVI",
+   "number": "181",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Switch",
+   "set": "MEG",
+   "number": "130",
+   "pool_index": 2232
+  },
+  {
+   "count": 1,
+   "name": "Technical Machine: Crisis Punch",
+   "set": "PAF",
+   "number": "90",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Jamming Tower",
+   "set": "TWM",
+   "number": "153",
+   "pool_index": 2134
+  },
+  {
+   "count": 1,
+   "name": "Artazon",
+   "set": "PAL",
+   "number": "171",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Grand Tree",
+   "set": "SCR",
+   "number": "136",
+   "pool_index": 2109
+  },
+  {
+   "count": 5,
+   "name": "Water Energy",
+   "set": "MEE",
+   "number": "11",
+   "pool_index": 41
+  },
+  {
+   "count": 3,
+   "name": "Ignition Energy",
+   "set": "WHT",
+   "number": "86",
+   "pool_index": 22
+  }
+ ]
+}

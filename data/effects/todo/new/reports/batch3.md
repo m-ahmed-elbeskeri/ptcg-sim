@@ -1,0 +1,20 @@
+# batch3 missing features (136 Pokémon: 100 fully exact; items 153 exact / 35 approx / 1 needs-R4)
+- STRONGER, on the exclusion list: Gouging Fire ex sv5-38 (attack lock until it leaves the Active Spot); Centiskorch sv8-28 (damage to own Bench only)
+- ENGINE LIMIT: atk_off covers only the first 32 effects of an attack (Sinistcha ex Re-Brew capped at 20 counters)
+- Discard the opponent's Active Tools only, before damage (3): Larvesta, Dhelmise, Mow Rotom
+- Count attached Energy of one type (2): Alolan Exeggutor +250 HP, Chesnaught
+- No Retreat Cost for this Pokémon only (2): Charmander, Ethan's Magcargo
+- Reveal the bottom of the deck and count by attack name (Bug Out) (2): Sizzlipede, Combee
+- Coin-until-tails count feeding a mill (2): Tyrantrum
+- Ability with two triggers (on-evolve + on-KO) (2): Flygon
+- One each:
+  - filtered spread damage (Flygon ex); count Benched Pokémon by attached Energy type (Armarouge)
+  - passive Retreat reduction for the Active (Toedscruel)
+  - opponent's Active has a Special Condition (Amoonguss); opponent's hand size (Decidueye ex)
+  - count card kinds in the opponent's revealed hand (Whimsicott ex); damage taken last turn (Mega Heracross ex)
+  - delayed KO (Pinsir); discard the opponent's Active without a KO (TR Moltres ex)
+  - cost per opponent Benched Pokémon (Incineroar ex); extra Checkup counters on Burned (Magmortar)
+  - trigger on the opponent switching (Magcargo); setup rule: start face down (Cinderace)
+  - Weakness x3 (Illumise); gust filtered by remaining HP (Ledian); evolved this turn (Salazzle)
+  - use a discarded Supporter's effect (Ninetales me1-20); weaken the opponent's Active's attacks (Pyroar)
+- needs-R4 (1): Exeggcute Precocious Evolution

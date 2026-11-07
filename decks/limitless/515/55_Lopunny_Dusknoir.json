@@ -1,0 +1,182 @@
+{
+ "placing": 55,
+ "archetype": "Lopunny Dusknoir",
+ "list_id": "28885",
+ "cards": [
+  {
+   "count": 4,
+   "name": "Duskull",
+   "set": "PRE",
+   "number": "35",
+   "pool_index": 452
+  },
+  {
+   "count": 2,
+   "name": "Dusclops",
+   "set": "PRE",
+   "number": "36",
+   "pool_index": 450
+  },
+  {
+   "count": 4,
+   "name": "Dusknoir",
+   "set": "PRE",
+   "number": "37",
+   "pool_index": 451
+  },
+  {
+   "count": 2,
+   "name": "Bronzor",
+   "set": "TEF",
+   "number": "68",
+   "pool_index": 194
+  },
+  {
+   "count": 2,
+   "name": "Bronzong",
+   "set": "TEF",
+   "number": "69",
+   "pool_index": 189
+  },
+  {
+   "count": 2,
+   "name": "Buneary",
+   "set": "PFL",
+   "number": "83",
+   "pool_index": 202
+  },
+  {
+   "count": 1,
+   "name": "Mega Lopunny ex",
+   "set": "PFL",
+   "number": "84",
+   "pool_index": 1086
+  },
+  {
+   "count": 2,
+   "name": "Mega Kangaskhan ex",
+   "set": "MEG",
+   "number": "104",
+   "pool_index": 1083
+  },
+  {
+   "count": 2,
+   "name": "Latias ex",
+   "set": "SSP",
+   "number": "76",
+   "pool_index": 912
+  },
+  {
+   "count": 1,
+   "name": "Bloodmoon Ursaluna ex",
+   "set": "TWM",
+   "number": "141",
+   "pool_index": 165
+  },
+  {
+   "count": 1,
+   "name": "Meowth ex",
+   "set": "POR",
+   "number": "62",
+   "pool_index": 1125
+  },
+  {
+   "count": 1,
+   "name": "Budew",
+   "set": "ASC",
+   "number": "16",
+   "pool_index": 197
+  },
+  {
+   "count": 1,
+   "name": "Flutter Mane",
+   "set": "TEF",
+   "number": "78",
+   "pool_index": 572
+  },
+  {
+   "count": 4,
+   "name": "Hilda",
+   "set": "WHT",
+   "number": "84",
+   "pool_index": 2124
+  },
+  {
+   "count": 4,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 2,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 4,
+   "name": "Poké Pad",
+   "set": "POR",
+   "number": "81",
+   "pool_index": 2190
+  },
+  {
+   "count": 4,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 4,
+   "name": "Rare Candy",
+   "set": "MEG",
+   "number": "125",
+   "pool_index": 2205
+  },
+  {
+   "count": 4,
+   "name": "Switch",
+   "set": "MEG",
+   "number": "130",
+   "pool_index": 2232
+  },
+  {
+   "count": 1,
+   "name": "Special Red Card",
+   "set": "CRI",
+   "number": "82",
+   "pool_index": 2224
+  },
+  {
+   "count": 2,
+   "name": "Jamming Tower",
+   "set": "TWM",
+   "number": "153",
+   "pool_index": 2134
+  },
+  {
+   "count": 4,
+   "name": "Telepathic Psychic Energy",
+   "set": "POR",
+   "number": "88",
+   "pool_index": 39
+  },
+  {
+   "count": 1,
+   "name": "Psychic Energy",
+   "set": "MEE",
+   "number": "13",
+   "pool_index": 34
+  },
+  {
+   "count": 1,
+   "name": "Enriching Energy",
+   "set": "SSP",
+   "number": "191",
+   "pool_index": 15
+  }
+ ]
+}

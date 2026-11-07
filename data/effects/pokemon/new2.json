@@ -1,0 +1,2827 @@
+{
+ "_doc": "new batch 2 (Darkness / Dragon / Fighting)",
+ "me55-94": {
+  "attacks": {
+   "Nitpick": {
+    "effects": [
+     {
+      "op": "OppShuffleHandDraw",
+      "n": 4
+     }
+    ]
+   }
+  }
+ },
+ "me2-62": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "Require",
+     "cond": {
+      "c": "InPlayHas",
+      "n": 1,
+      "filter": {
+       "kind": "Pokemon",
+       "type": "Darkness",
+       "mega": true,
+       "ex": true
+      }
+     }
+    },
+    {
+     "op": "PassiveBoost",
+     "amount": 120,
+     "self_only": true
+    }
+   ]
+  }
+ },
+ "sv8-121": {
+  "attacks": {
+   "Mischievous Painting": {
+    "effects": [],
+    "approx": "not encoded: attaching Energy from the opponent's discard pile to the opponent's Pokémon has no op; does nothing"
+   },
+   "Energized Graffiti": {
+    "effects": [
+     {
+      "op": "PerOppEnergyAll",
+      "per": 40
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "me1-91": {
+  "attacks": {
+   "Poison Jab": {
+    "effects": [
+     {
+      "op": "Status",
+      "status": "Poisoned"
+     }
+    ]
+   }
+  }
+ },
+ "mep-21": {
+  "attacks": {
+   "Retaliatory Claw": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "SelfCountersGe",
+       "n": 4
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 170
+     }
+    ],
+    "approx": "'remaining HP 50 or less' read as 4+ damage counters (printed 90 HP); wrong if its HP is modified"
+   }
+  }
+ },
+ "dlr-59": {
+  "attacks": {
+   "Tormenting Poison": {
+    "effects": [
+     {
+      "op": "Status",
+      "status": "Poisoned"
+     }
+    ],
+    "approx": "Poison places 1 damage counter during Pokémon Checkup instead of 4: no per-Poison counter amount in the language"
+   },
+   "Stealthy Sting": {
+    "effects": [
+     {
+      "op": "Shield",
+      "damage": true,
+      "attacker": {
+       "stage": 0
+      }
+     }
+    ]
+   }
+  }
+ },
+ "dlr-58": {
+  "attacks": {
+   "Poison Sting": {
+    "effects": [
+     {
+      "op": "Status",
+      "status": "Poisoned"
+     }
+    ]
+   }
+  }
+ },
+ "me1-87": {
+  "ability": {
+   "trigger": "OnDamaged",
+   "effects": [
+    {
+     "op": "DamageAttacker",
+     "amount": 10
+    }
+   ],
+   "approx": "only when Spiritomb itself is the damaged Active Darkness Pokémon; other Active Darkness Pokémon don't trigger it (OnDamaged watches only its own Pokémon)",
+   "active_only": true
+  },
+  "attacks": {
+   "Mountain Breaker": {
+    "effects": [
+     {
+      "op": "MillOpp",
+      "n": 1
+     }
+    ]
+   }
+  }
+ },
+ "sv10-113": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [],
+   "approx": "not encoded: the lock's exception 'except for Team Rocket's Pokémon' needs a not-owner filter; ability left out (weaker)"
+  },
+  "attacks": {
+   "Spinning Tail": {
+    "effects": [
+     {
+      "op": "SpreadBench",
+      "amount": 30
+     }
+    ],
+    "damage": 30
+   }
+  }
+ },
+ "sv10-112": {
+  "attacks": {
+   "Drag Down": {
+    "effects": [
+     {
+      "op": "CoinStatus",
+      "status": "Paralyzed"
+     }
+    ]
+   }
+  }
+ },
+ "sv10-122": {
+  "ability": {
+   "trigger": "OnEvolve",
+   "effects": [
+    {
+     "op": "PlaceCounters",
+     "n": 2,
+     "where": "Any"
+    }
+   ],
+   "approx": "only 1 of the opponent's Pokémon gets 2 counters (no op for 2 distinct counter targets; two PlaceCounters could stack on one)"
+  },
+  "attacks": {
+   "Assassin's Return": {
+    "effects": [
+     {
+      "op": "SkipIf",
+      "cond": {
+       "c": "SelfHasCard",
+       "filter": {
+        "kind": "Tool"
+       }
+      },
+      "n": 3
+     },
+     {
+      "op": "Optional",
+      "n": 2
+     },
+     {
+      "op": "DiscardEnergy",
+      "who": "Self",
+      "all": true
+     },
+     {
+      "op": "SelfToHand"
+     }
+    ],
+    "approx": "can't return it while a Pokémon Tool is attached (SelfToHand would put the Tool into hand instead of discarding it)"
+   }
+  }
+ },
+ "sv10-123": {
+  "attacks": {
+   "Corrosive Sludge": {
+    "effects": [],
+    "approx": "not encoded: delayed 'at the end of your opponent's next turn discard the Defending Pokémon' has no op; does nothing"
+   }
+  }
+ },
+ "sv10-124": {
+  "attacks": {
+   "Gooped Up": {
+    "effects": [
+     {
+      "op": "Status",
+      "status": "Confused"
+     },
+     {
+      "op": "OppNoRetreat"
+     }
+    ]
+   },
+   "Hazardous Venom": {
+    "effects": [],
+    "damage": 0,
+    "approx": "not encoded: no per-Special-Condition-on-the-opponent's-Active scaler; does 0 damage"
+   }
+  }
+ },
+ "sv10-125": {
+  "ability": {
+   "trigger": "OnDamaged",
+   "effects": [
+    {
+     "op": "Search",
+     "n": 2,
+     "filter": {
+      "kind": "Pokemon",
+      "name_has": "Koffing"
+     },
+     "dest": "Bench"
+    }
+   ],
+   "active_only": true
+  }
+ },
+ "sv10-126": {
+  "attacks": {
+   "Explode Together Now": {
+    "effects": [
+     {
+      "op": "PerInPlay",
+      "per": 40,
+      "filter": {
+       "kind": "Pokemon",
+       "name_has": "Koffing"
+      },
+      "side": "Me"
+     },
+     {
+      "op": "PerInPlay",
+      "per": 40,
+      "filter": {
+       "kind": "Pokemon",
+       "name_has": "Koffing"
+      },
+      "side": "Opp"
+     },
+     {
+      "op": "PerInPlay",
+      "per": 40,
+      "filter": {
+       "kind": "Pokemon",
+       "name_has": "Weezing"
+      },
+      "side": "Me"
+     },
+     {
+      "op": "PerInPlay",
+      "per": 40,
+      "filter": {
+       "kind": "Pokemon",
+       "name_has": "Weezing"
+      },
+      "side": "Opp"
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "sv10-114": {
+  "attacks": {
+   "Surprise Attack": {
+    "effects": [
+     {
+      "op": "CoinOrFail"
+     }
+    ]
+   }
+  }
+ },
+ "sv10-115": {
+  "attacks": {
+   "Dark Awakening": {
+    "effects": [
+     {
+      "op": "EvolveFromDeck",
+      "target": "Choose",
+      "n": 2,
+      "pokemon": {
+       "type": "Darkness"
+      },
+      "ignore_turn": true
+     }
+    ]
+   }
+  }
+ },
+ "sv10-118": {
+  "attacks": {
+   "Horn Rend": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "OppActiveDamaged"
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 60
+     }
+    ]
+   }
+  }
+ },
+ "sv10-116": {
+  "attacks": {
+   "Love Impact": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "BenchHas",
+       "n": 1,
+       "filter": {
+        "kind": "Pokemon",
+        "name_has": "Nidoking"
+       }
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 120
+     }
+    ]
+   }
+  }
+ },
+ "sv10-119": {
+  "attacks": {
+   "Tainted Horn": {
+    "effects": [
+     {
+      "op": "Status",
+      "status": "Poisoned"
+     }
+    ],
+    "approx": "Poison places 1 damage counter during Pokémon Checkup instead of 8: no per-Poison counter amount in the language"
+   }
+  }
+ },
+ "sv10-121": {
+  "ability": {
+   "trigger": "OnEvolve",
+   "effects": [
+    {
+     "op": "PlaceCounters",
+     "n": 2,
+     "where": "Any"
+    }
+   ]
+  },
+  "attacks": {
+   "Confuse Ray": {
+    "effects": [
+     {
+      "op": "Status",
+      "status": "Confused"
+     }
+    ]
+   }
+  }
+ },
+ "sv10-120": {
+  "attacks": {
+   "Poison Spray": {
+    "effects": [
+     {
+      "op": "Status",
+      "status": "Poisoned"
+     }
+    ]
+   }
+  }
+ },
+ "mep-78": {
+  "attacks": {
+   "Call for Family": {
+    "effects": [
+     {
+      "op": "Search",
+      "n": 2,
+      "filter": {
+       "kind": "Pokemon",
+       "stage": 0
+      },
+      "dest": "Bench"
+     }
+    ]
+   }
+  }
+ },
+ "mep-17": {
+  "ability": {
+   "trigger": "Activated",
+   "effects": [
+    {
+     "op": "Attach",
+     "from": "Deck",
+     "n": 1,
+     "filter": {
+      "kind": "BasicEnergy",
+      "type": "Darkness"
+     },
+     "to": {
+      "filter": {
+       "type": "Darkness"
+      },
+      "where": "Bench"
+     }
+    },
+    {
+     "op": "SkipUnless",
+     "cond": {
+      "c": "XGe",
+      "n": 1
+     },
+     "n": 1
+    },
+    {
+     "op": "PlaceOwnCounters",
+     "n": 2,
+     "target": "Sel"
+    }
+   ]
+  }
+ },
+ "rsv10pt5-64": {
+  "ability": {
+   "trigger": "Activated",
+   "effects": [
+    {
+     "op": "Search",
+     "n": 1,
+     "min": 1,
+     "filter": {
+      "kind": "Pokemon",
+      "stage": 0,
+      "max_hp": 70
+     },
+     "from": "OppHand",
+     "dest": "Bench"
+    }
+   ]
+  }
+ },
+ "me2pt5-139": {
+  "attacks": {
+   "Bone Shot": {
+    "effects": [
+     {
+      "op": "DamageAny",
+      "amount": 50
+     }
+    ],
+    "damage": 0
+   },
+   "Vulture Claw": {
+    "effects": [
+     {
+      "op": "OppDiscardFromHand",
+      "n": 1
+     }
+    ],
+    "approx": "the opponent picks the discarded card instead of a random one"
+   }
+  }
+ },
+ "zsv10pt5-56": {
+  "ability": {
+   "trigger": "OnDamaged",
+   "effects": [
+    {
+     "op": "StatusAttacker",
+     "status": "Poisoned"
+    }
+   ],
+   "active_only": true
+  },
+  "attacks": {
+   "Venoshock": {
+    "effects": [],
+    "approx": "not encoded: +90 if the opponent's Active is Poisoned: no opponent-Special-Condition condition; base 90 only"
+   }
+  }
+ },
+ "sv6-117": {
+  "attacks": {
+   "Dastardly Jab": {
+    "effects": [],
+    "approx": "not encoded: 'put counters until its remaining HP is 10' has no op; does nothing"
+   }
+  }
+ },
+ "me55-100": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [],
+   "approx": "not encoded: 'opponent's Active can't be healed' has no op"
+  }
+ },
+ "sv6pt5-35": {
+  "attacks": {
+   "Corrosive Winds": {
+    "effects": [],
+    "approx": "not encoded: counters only on damaged Pokémon needs a 'damaged' filter for CountersEach; does nothing"
+   },
+   "Destructive Beam": {
+    "effects": [
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 1
+     },
+     {
+      "op": "DiscardEnergy",
+      "who": "OppActive",
+      "n": 1
+     }
+    ]
+   }
+  }
+ },
+ "me3-53": {
+  "attacks": {
+   "Soul Destroyer": {
+    "effects": [],
+    "approx": "not encoded: KO each opponent's Pokémon with 50 HP or less remaining has no op; does nothing"
+   },
+   "Dark Strike": {
+    "effects": [
+     {
+      "op": "LockThisAttackNext"
+     }
+    ]
+   }
+  }
+ },
+ "mep-88": {
+  "attacks": {
+   "Shadowy Whip": {
+    "effects": [],
+    "approx": "not encoded: +70 if a Benched Pokémon has Shadowy Darkness Energy attached: no condition on cards attached to Benched Pokémon; base 100 only"
+   }
+  }
+ },
+ "me5-56": {
+  "attacks": {
+   "Shadowy Whip": {
+    "effects": [],
+    "approx": "not encoded: +70 if a Benched Pokémon has Shadowy Darkness Energy attached: no condition on cards attached to Benched Pokémon; base 100 only"
+   }
+  }
+ },
+ "sv6pt5-32": {
+  "attacks": {
+   "Illusory Hijacking": {
+    "effects": [
+     {
+      "op": "PerOppEx",
+      "per": 60
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "dlr-67": {
+  "attacks": {
+   "Riotous Beating": {
+    "effects": [
+     {
+      "op": "PerInPlay",
+      "per": 20,
+      "filter": {},
+      "side": "Me"
+     }
+    ],
+    "damage": 0
+   },
+   "Slashing Strike": {
+    "effects": [
+     {
+      "op": "LockThisAttackNext"
+     }
+    ]
+   }
+  }
+ },
+ "rsv10pt5-61": {
+  "attacks": {
+   "Take Down": {
+    "effects": [
+     {
+      "op": "SelfDamage",
+      "amount": 10
+     }
+    ]
+   }
+  }
+ },
+ "sv6pt5-31": {
+  "attacks": {
+   "Double Scratch": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 2,
+      "per": 20
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "me4-50": {
+  "attacks": {
+   "Covert Flight": {
+    "effects": [
+     {
+      "op": "Shield",
+      "damage": true,
+      "attacker": {
+       "stage": 0
+      }
+     }
+    ]
+   }
+  }
+ },
+ "sv6pt5-27": {
+  "attacks": {
+   "Lead": {
+    "effects": [
+     {
+      "op": "Search",
+      "n": 1,
+      "filter": {
+       "kind": "Supporter"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "rsv10pt5-67": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [],
+   "approx": "not encoded: +1 Prize only for the opponent's Basic Pokémon KO'd by this Pokémon: no passive prize bonus with a defender filter"
+  },
+  "attacks": {
+   "Dark Bite": {
+    "effects": [
+     {
+      "op": "OppNoRetreat"
+     }
+    ]
+   }
+  }
+ },
+ "sv8-119": {
+  "attacks": {
+   "Crashing Headbutt": {
+    "effects": [
+     {
+      "op": "MillOpp",
+      "n": 3
+     }
+    ]
+   },
+   "Obsidian": {
+    "effects": [
+     {
+      "op": "DamageMulti",
+      "targets": 2,
+      "amount": 130,
+      "where": "Bench"
+     }
+    ]
+   }
+  }
+ },
+ "sv6-127": {
+  "attacks": {
+   "Syrup Catcher": {
+    "effects": [
+     {
+      "op": "Gust"
+     },
+     {
+      "op": "DamageAny",
+      "amount": 70,
+      "where": "Active"
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "zsv10pt5-68": {
+  "attacks": {
+   "Gather Strength": {
+    "effects": [
+     {
+      "op": "Search",
+      "n": 2,
+      "filter": {
+       "kind": "BasicEnergy"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "sv8-135": {
+  "attacks": {
+   "Time Manipulation": {
+    "effects": [
+     {
+      "op": "Search",
+      "n": 2,
+      "min": 2,
+      "dest": "Top"
+     }
+    ]
+   }
+  }
+ },
+ "mep-91": {
+  "ability": {
+   "trigger": "Activated",
+   "effects": [
+    {
+     "op": "SwitchOwn",
+     "filter": {}
+    }
+   ]
+  },
+  "attacks": {
+   "Ryuno Glide": {
+    "effects": [
+     {
+      "op": "DiscardEnergy",
+      "who": "Self",
+      "n": 2
+     }
+    ]
+   }
+  }
+ },
+ "me2pt5-152": {
+  "ability": {
+   "trigger": "Activated",
+   "effects": [
+    {
+     "op": "SwitchOwn",
+     "filter": {}
+    }
+   ]
+  },
+  "attacks": {
+   "Ryuno Glide": {
+    "effects": [
+     {
+      "op": "DiscardEnergy",
+      "who": "Self",
+      "n": 2
+     }
+    ]
+   }
+  }
+ },
+ "me2pt5-151": {
+  "ability": {
+   "trigger": "Activated",
+   "effects": [
+    {
+     "op": "Require",
+     "cond": {
+      "c": "SelfEnergyGe",
+      "n": 1
+     }
+    },
+    {
+     "op": "Search",
+     "n": 1,
+     "filter": {
+      "kind": "Pokemon",
+      "evolution": true
+     }
+    }
+   ]
+  }
+ },
+ "sv8-141": {
+  "attacks": {
+   "Dyna-Blast": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "OppActiveEx"
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 80
+     }
+    ]
+   },
+   "World Ender": {
+    "effects": [
+     {
+      "op": "FailUnless",
+      "cond": {
+       "c": "StadiumInPlay"
+      }
+     },
+     {
+      "op": "DiscardStadium"
+     }
+    ]
+   }
+  }
+ },
+ "sv8-133": {
+  "attacks": {
+   "Tropical Frenzy": {
+    "effects": [
+     {
+      "op": "Attach",
+      "from": "Hand",
+      "n": 60,
+      "filter": {
+       "kind": "BasicEnergy"
+      },
+      "to": {
+       "where": "Any"
+      }
+     }
+    ]
+   },
+   "Swinging Sphene": {
+    "effects": [
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 2
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "OppActiveStage",
+       "n": 0
+      },
+      "n": 1
+     },
+     {
+      "op": "KnockOut",
+      "where": "OppActive"
+     }
+    ],
+    "approx": "tails part (Knock Out 1 of the opponent's Benched Basic Pokémon) has no op; only heads is encoded"
+   }
+  }
+ },
+ "sv6pt5-46": {
+  "attacks": {
+   "Bring Down the Axe": {
+    "effects": [],
+    "approx": "not encoded: 'if the opponent's Active has Special Energy attached' has no condition; does nothing"
+   },
+   "Dragon Pulse": {
+    "effects": [
+     {
+      "op": "Search",
+      "n": 3,
+      "min": 3,
+      "from": "Top",
+      "look": 3,
+      "dest": "Discard",
+      "reveal": false
+     }
+    ]
+   }
+  }
+ },
+ "dlr-75": {
+  "ability": {
+   "trigger": "Activated",
+   "effects": [
+    {
+     "op": "Search",
+     "n": 6,
+     "from": "Top",
+     "look": 6,
+     "filter": {
+      "kind": "BasicEnergy"
+     },
+     "dest": "Attach",
+     "to": {
+      "filter": {
+       "type": "Dragon"
+      },
+      "where": "Any"
+     }
+    }
+   ]
+  }
+ },
+ "sv5-119": {
+  "attacks": {
+   "Primordial Beatdown": {
+    "effects": [
+     {
+      "op": "PerInPlay",
+      "per": 30,
+      "filter": {
+       "ancient": true
+      },
+      "side": "Me"
+     }
+    ],
+    "damage": 0
+   },
+   "Shred": {
+    "effects": [
+     {
+      "op": "IgnoreEffects"
+     }
+    ]
+   }
+  }
+ },
+ "sv5-120": {
+  "attacks": {
+   "Retribution Strike": {
+    "effects": [
+     {
+      "op": "PerSelfCounter",
+      "per": 10
+     }
+    ]
+   },
+   "Kaiser Tackle": {
+    "effects": [
+     {
+      "op": "SelfDamage",
+      "amount": 60
+     }
+    ]
+   }
+  }
+ },
+ "me1-101": {
+  "ability": {
+   "trigger": "Activated",
+   "effects": [
+    {
+     "op": "Require",
+     "cond": {
+      "c": "MyDeckGe",
+      "n": 255
+     }
+    }
+   ],
+   "approx": "not encoded: needs a 'your Mega Latias ex moved up this turn' trigger (SelfMovedUp only reads this Pokémon); ability made unusable"
+  }
+ },
+ "mep-11": {
+  "attacks": {
+   "Strafe": {
+    "effects": [
+     {
+      "op": "Optional",
+      "n": 1
+     },
+     {
+      "op": "SwitchSelf"
+     }
+    ]
+   },
+   "Illusory Impulse": {
+    "effects": [
+     {
+      "op": "DiscardEnergy",
+      "who": "Self",
+      "all": true
+     }
+    ]
+   }
+  }
+ },
+ "me1-100": {
+  "attacks": {
+   "Strafe": {
+    "effects": [
+     {
+      "op": "Optional",
+      "n": 1
+     },
+     {
+      "op": "SwitchSelf"
+     }
+    ]
+   },
+   "Illusory Impulse": {
+    "effects": [
+     {
+      "op": "DiscardEnergy",
+      "who": "Self",
+      "all": true
+     }
+    ]
+   }
+  }
+ },
+ "sv5-121": {
+  "attacks": {
+   "Peak Acceleration": {
+    "effects": [
+     {
+      "op": "Attach",
+      "from": "Deck",
+      "n": 2,
+      "filter": {
+       "kind": "BasicEnergy"
+      },
+      "to": {
+       "filter": {
+        "future": true
+       },
+       "where": "Any"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "sv5-122": {
+  "attacks": {
+   "Repulsion Bolt": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "OppActiveDamaged"
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 100
+     }
+    ]
+   },
+   "Cyber Drive": {
+    "effects": [
+     {
+      "op": "LockThisAttackNext"
+     }
+    ]
+   }
+  }
+ },
+ "mep-31": {
+  "attacks": {
+   "Shred": {
+    "effects": [
+     {
+      "op": "IgnoreEffects"
+     }
+    ]
+   },
+   "Rampaging Thunder": {
+    "effects": [
+     {
+      "op": "CantAttackNext"
+     }
+    ]
+   }
+  }
+ },
+ "me2pt5-156": {
+  "attacks": {
+   "Knickknack Carrying": {
+    "effects": [
+     {
+      "op": "Search",
+      "n": 1,
+      "filter": {
+       "kind": "Tool"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "me55-109": {
+  "attacks": {
+   "Booming Call": {
+    "effects": [
+     {
+      "op": "Search",
+      "n": 3,
+      "filter": {
+       "kind": "Pokemon",
+       "type": "Dragon",
+       "stage": 0
+      },
+      "from": "Discard",
+      "dest": "Bench"
+     }
+    ]
+   },
+   "Dragon Pulse": {
+    "effects": [
+     {
+      "op": "Search",
+      "n": 2,
+      "min": 2,
+      "from": "Top",
+      "look": 2,
+      "dest": "Discard",
+      "reveal": false
+     }
+    ]
+   }
+  }
+ },
+ "sv9-114": {
+  "attacks": {
+   "Wide Blast": {
+    "effects": [
+     {
+      "op": "SpreadBench",
+      "amount": 50
+     }
+    ]
+   },
+   "Dragon Impact": {
+    "effects": [
+     {
+      "op": "DiscardEnergy",
+      "who": "Self",
+      "n": 2
+     }
+    ]
+   }
+  }
+ },
+ "me4-65": {
+  "attacks": {
+   "Corrosive Liquid": {
+    "effects": [
+     {
+      "op": "DiscardTools",
+      "n": 6,
+      "sides": "Opp"
+     },
+     {
+      "op": "DiscardEnergy",
+      "who": "OppAny",
+      "filter": {
+       "kind": "SpecialEnergy"
+      },
+      "all": true
+     }
+    ]
+   },
+   "Pernicious Poison": {
+    "effects": [
+     {
+      "op": "Status",
+      "status": "Poisoned"
+     }
+    ],
+    "approx": "Poison places 1 damage counter during Pokémon Checkup instead of 16: no per-Poison counter amount in the language"
+   }
+  }
+ },
+ "mep-77": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [],
+   "approx": "not encoded: retreat-blocking coin flip (Slimy Sliding) has no op"
+  },
+  "attacks": {
+   "Dragon Pulse": {
+    "effects": [
+     {
+      "op": "Search",
+      "n": 1,
+      "min": 1,
+      "from": "Top",
+      "look": 1,
+      "dest": "Discard",
+      "reveal": false
+     }
+    ]
+   }
+  }
+ },
+ "me4-68": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [],
+   "approx": "not encoded: retreat-blocking coin flip (Slimy Sliding) has no op"
+  },
+  "attacks": {
+   "Dragon Pulse": {
+    "effects": [
+     {
+      "op": "Search",
+      "n": 1,
+      "min": 1,
+      "from": "Top",
+      "look": 1,
+      "dest": "Discard",
+      "reveal": false
+     }
+    ]
+   }
+  }
+ },
+ "sv8-134": {
+  "attacks": {
+   "Humming Charge": {
+    "effects": [
+     {
+      "op": "Attach",
+      "from": "Deck",
+      "n": 2,
+      "filter": {
+       "kind": "BasicEnergy"
+      },
+      "to": {
+       "where": "Any"
+      }
+     }
+    ]
+   },
+   "Cotton Wings": {
+    "effects": [
+     {
+      "op": "Shield",
+      "damage": true,
+      "coin": true
+     }
+    ]
+   }
+  }
+ },
+ "sv8-142": {
+  "attacks": {
+   "Surprise Pump": {
+    "effects": [
+     {
+      "op": "IgnoreEffects"
+     }
+    ]
+   },
+   "Cinnabar Lure": {
+    "effects": [
+     {
+      "op": "Search",
+      "n": 10,
+      "from": "Top",
+      "look": 10,
+      "filter": {
+       "kind": "Pokemon",
+       "stage": 0
+      },
+      "dest": "Bench"
+     }
+    ]
+   }
+  }
+ },
+ "sv8-137": {
+  "attacks": {
+   "Fully Singe": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "OppActiveEx"
+      },
+      "n": 1
+     },
+     {
+      "op": "DiscardEnergy",
+      "who": "OppActive",
+      "n": 1
+     }
+    ]
+   }
+  }
+ },
+ "sv10-109": {
+  "attacks": {
+   "Slight Intrusion": {
+    "effects": [
+     {
+      "op": "SelfDamage",
+      "amount": 10
+     }
+    ]
+   }
+  }
+ },
+ "sv10-110": {
+  "attacks": {
+   "Pull": {
+    "effects": [
+     {
+      "op": "Gust"
+     }
+    ]
+   },
+   "Reckless Charge": {
+    "effects": [
+     {
+      "op": "SelfDamage",
+      "amount": 30
+     }
+    ]
+   }
+  }
+ },
+ "me4-47": {
+  "attacks": {
+   "Devolution Ray": {
+    "effects": [
+     {
+      "op": "Devolve",
+      "side": "Opp",
+      "target": "Active"
+     }
+    ]
+   }
+  }
+ },
+ "mep-65": {
+  "ability": {
+   "trigger": "Activated",
+   "effects": [
+    {
+     "op": "Attach",
+     "from": "Hand",
+     "n": 1,
+     "filter": {
+      "kind": "BasicEnergy",
+      "type": "Fighting"
+     },
+     "to": {
+      "filter": {
+       "type": "Fighting"
+      },
+      "where": "Any"
+     }
+    }
+   ]
+  }
+ },
+ "mep-87": {
+  "attacks": {
+   "Double Draw": {
+    "effects": [
+     {
+      "op": "Draw",
+      "n": 2
+     }
+    ]
+   }
+  }
+ },
+ "me2pt5-120": {
+  "attacks": {
+   "Tar Cannon": {
+    "effects": [
+     {
+      "op": "FailUnless",
+      "cond": {
+       "c": "DiscardHas",
+       "n": 10,
+       "filter": {
+        "kind": "BasicEnergy",
+        "type": "Fighting"
+       }
+      }
+     },
+     {
+      "op": "DamageAny",
+      "amount": 140
+     }
+    ],
+    "damage": 0
+   },
+   "Bulky Bump": {
+    "effects": [
+     {
+      "op": "DiscardEnergy",
+      "who": "Self",
+      "n": 3
+     }
+    ]
+   }
+  }
+ },
+ "sv10-111": {
+  "attacks": {
+   "Rock Kagura": {
+    "effects": [
+     {
+      "op": "Attach",
+      "from": "Deck",
+      "n": 1,
+      "filter": {
+       "kind": "BasicEnergy",
+       "type": "Fighting"
+      },
+      "to": {
+       "where": "Any"
+      }
+     }
+    ]
+   },
+   "Mountain Ramming": {
+    "effects": [
+     {
+      "op": "MillOpp",
+      "n": 1
+     }
+    ]
+   }
+  }
+ },
+ "me5-45": {
+  "ability": {
+   "trigger": "Activated",
+   "effects": [
+    {
+     "op": "Require",
+     "cond": {
+      "c": "SelfActive"
+     }
+    },
+    {
+     "op": "Flip"
+    },
+    {
+     "op": "SkipUnless",
+     "cond": {
+      "c": "Heads"
+     },
+     "n": 1
+    },
+    {
+     "op": "DiscardEnergy",
+     "who": "OppActive",
+     "n": 1
+    }
+   ]
+  },
+  "attacks": {
+   "Rowdy Hammer": {
+    "effects": [],
+    "approx": "not encoded: 'during your next turn this Pokémon's attacks do 150 more' has no op"
+   }
+  }
+ },
+ "sv7-86": {
+  "attacks": {
+   "Diffuse Reflection": {
+    "effects": [],
+    "damage": 0,
+    "approx": "not encoded: no per-Special-Energy-on-the-opponent's-Pokémon scaler; does 0 damage"
+   }
+  }
+ },
+ "sv5-85": {
+  "ability": {
+   "trigger": "OnBench",
+   "effects": [
+    {
+     "op": "Search",
+     "n": 3,
+     "filter": {
+      "kind": "BasicEnergy",
+      "type": "Fighting"
+     },
+     "dest": "Discard"
+    }
+   ]
+  }
+ },
+ "zsv10pt5-52": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "PassiveSurvive",
+     "full_hp_only": true
+    }
+   ]
+  },
+  "attacks": {
+   "Stone Edge": {
+    "effects": [
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 60
+     }
+    ]
+   }
+  }
+ },
+ "sv7-88": {
+  "attacks": {
+   "Form Ranks": {
+    "effects": [
+     {
+      "op": "Search",
+      "n": 2,
+      "filter": {
+       "kind": "Pokemon",
+       "stage": 0
+      },
+      "dest": "Bench"
+     }
+    ]
+   },
+   "All-Out Attack": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "UsedAttackLastTurn",
+       "name": "Form Ranks"
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 90
+     }
+    ]
+   }
+  }
+ },
+ "sv8-115": {
+  "attacks": {
+   "Corrosive Shards": {
+    "effects": [
+     {
+      "op": "Status",
+      "status": "Poisoned"
+     }
+    ],
+    "approx": "'Energy can't be attached from hand to that Pokémon next turn' has no op; only the Poison"
+   }
+  }
+ },
+ "sv8pt5-55": {
+  "attacks": {
+   "Land Collapse": {
+    "effects": [
+     {
+      "op": "MillOpp",
+      "n": 1
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "PlayedSupporter",
+       "filter": {
+        "kind": "Supporter",
+        "ancient": true
+       }
+      },
+      "n": 1
+     },
+     {
+      "op": "MillOpp",
+      "n": 3
+     }
+    ]
+   }
+  }
+ },
+ "sv10-105": {
+  "attacks": {
+   "Push Down": {
+    "effects": [
+     {
+      "op": "OppSwitchOut"
+     }
+    ]
+   }
+  }
+ },
+ "me3-40": {
+  "attacks": {
+   "Twister Spewing": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "PlayedSupporter",
+       "filter": {
+        "name": "Tarragon"
+       }
+      },
+      "n": 1
+     },
+     {
+      "op": "MillOpp",
+      "n": 3
+     }
+    ]
+   }
+  }
+ },
+ "sv6-100": {
+  "attacks": {
+   "Proud Fangs": {
+    "effects": [],
+    "approx": "not encoded: +90 if your Benched Pokémon have damage counters: no 'damaged Benched Pokémon' condition; base 30 only"
+   },
+   "Searing Flame": {
+    "effects": [
+     {
+      "op": "Status",
+      "status": "Burned"
+     }
+    ]
+   }
+  }
+ },
+ "sv6-99": {
+  "attacks": {
+   "Blazing Destruction": {
+    "effects": [
+     {
+      "op": "DiscardStadium"
+     }
+    ]
+   },
+   "Take Down": {
+    "effects": [
+     {
+      "op": "SelfDamage",
+      "amount": 10
+     }
+    ]
+   }
+  }
+ },
+ "me2pt5-102": {
+  "attacks": {
+   "Spin and Draw": {
+    "effects": [
+     {
+      "op": "ShuffleHandDraw",
+      "n": 6
+     }
+    ]
+   }
+  }
+ },
+ "sv9-87": {
+  "attacks": {
+   "Rumble": {
+    "effects": [
+     {
+      "op": "OppNoRetreat"
+     }
+    ]
+   }
+  }
+ },
+ "sv9-86": {
+  "attacks": {
+   "Turf Maker": {
+    "effects": [
+     {
+      "op": "Search",
+      "n": 1,
+      "filter": {
+       "kind": "Stadium"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "sv5-99": {
+  "attacks": {
+   "Repulsor Axe": {
+    "effects": [
+     {
+      "op": "RetaliateNext",
+      "counters": 8
+     }
+    ]
+   },
+   "Power Stomp": {
+    "effects": [
+     {
+      "op": "DiscardEnergy",
+      "who": "Self",
+      "n": 2
+     }
+    ]
+   }
+  }
+ },
+ "me4-48": {
+  "attacks": {
+   "Gale Slash": {
+    "effects": [
+     {
+      "op": "SkipIf",
+      "cond": {
+       "c": "SelfDamaged"
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 150
+     }
+    ]
+   }
+  }
+ },
+ "dlr-54": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "Require",
+     "cond": {
+      "c": "InPlayHas",
+      "n": 1,
+      "filter": {
+       "kind": "Pokemon",
+       "name": "Tornadus"
+      }
+     }
+    },
+    {
+     "op": "Require",
+     "cond": {
+      "c": "InPlayHas",
+      "n": 1,
+      "filter": {
+       "kind": "Pokemon",
+       "name": "Thundurus"
+      }
+     }
+    },
+    {
+     "op": "Require",
+     "cond": {
+      "c": "InPlayHas",
+      "n": 1,
+      "filter": {
+       "kind": "Pokemon",
+       "name": "Enamorus"
+      }
+     }
+    },
+    {
+     "op": "CostLess",
+     "attack": "Gaia Crush",
+     "n": 2
+    }
+   ]
+  },
+  "attacks": {
+   "Gaia Crush": {
+    "effects": [
+     {
+      "op": "DiscardStadium"
+     }
+    ]
+   }
+  }
+ },
+ "sv9-80": {
+  "attacks": {
+   "Crunch": {
+    "effects": [
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 1
+     },
+     {
+      "op": "DiscardEnergy",
+      "who": "OppActive",
+      "n": 1
+     }
+    ]
+   }
+  }
+ },
+ "mep-4": {
+  "ability": {
+   "trigger": "Activated",
+   "effects": [
+    {
+     "op": "Require",
+     "cond": {
+      "c": "InPlayHas",
+      "n": 1,
+      "filter": {
+       "kind": "Pokemon",
+       "name": "Solrock"
+      }
+     }
+    },
+    {
+     "op": "Require",
+     "cond": {
+      "c": "HandHas",
+      "n": 1,
+      "filter": {
+       "kind": "BasicEnergy",
+       "type": "Fighting"
+      }
+     }
+    },
+    {
+     "op": "DiscardFromHand",
+     "n": 1,
+     "filter": {
+      "kind": "BasicEnergy",
+      "type": "Fighting"
+     }
+    },
+    {
+     "op": "Draw",
+     "n": 3
+    }
+   ],
+   "limit": "name"
+  }
+ },
+ "me1-73": {
+  "ability": {
+   "trigger": "OnEvolve",
+   "effects": [
+    {
+     "op": "Gust"
+    }
+   ]
+  },
+  "attacks": {
+   "Wild Press": {
+    "effects": [
+     {
+      "op": "SelfDamage",
+      "amount": 70
+     }
+    ]
+   }
+  }
+ },
+ "sv8-98": {
+  "attacks": {
+   "Dual Chop": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 2,
+      "per": 10
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "sv10-91": {
+  "attacks": {
+   "Drag Off": {
+    "effects": [
+     {
+      "op": "Gust"
+     },
+     {
+      "op": "DamageAny",
+      "amount": 30,
+      "where": "Active"
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "me2pt5-104": {
+  "attacks": {
+   "Seventh Kick": {
+    "effects": [
+     {
+      "op": "FailUnless",
+      "cond": {
+       "c": "HandHas",
+       "n": 7,
+       "filter": {}
+      }
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "HandHas",
+       "n": 8,
+       "filter": {}
+      },
+      "n": 1
+     },
+     {
+      "op": "FailUnless",
+      "cond": {
+       "c": "HandHas",
+       "n": 255,
+       "filter": {}
+      }
+     }
+    ]
+   }
+  }
+ },
+ "sv7-80": {
+  "attacks": {
+   "Chi-Atsu": {
+    "effects": [],
+    "approx": "not encoded: 'put counters until its remaining HP is 50' has no op; does nothing"
+   },
+   "Yoga Kick": {
+    "effects": [
+     {
+      "op": "IgnoreWR"
+     }
+    ]
+   }
+  }
+ },
+ "me2pt5-103": {
+  "attacks": {
+   "Collect": {
+    "effects": [
+     {
+      "op": "Draw",
+      "n": 1
+     }
+    ]
+   }
+  }
+ },
+ "me2pt5-116": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "PassiveSurvive",
+     "coin": true
+    }
+   ]
+  },
+  "attacks": {
+   "Somersault Dive": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "StadiumInPlay"
+      },
+      "n": 2
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 140
+     },
+     {
+      "op": "DiscardStadium"
+     }
+    ]
+   }
+  }
+ },
+ "sv10-108": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "PassiveReduce",
+     "amount": 30
+    }
+   ]
+  }
+ },
+ "sv5-92": {
+  "attacks": {
+   "Mud Stock": {
+    "effects": [
+     {
+      "op": "Attach",
+      "from": "Discard",
+      "n": 5,
+      "filter": {
+       "kind": "BasicEnergy",
+       "type": "Fighting"
+      },
+      "to": {
+       "where": "Bench"
+      },
+      "distinct_targets": true
+     }
+    ],
+    "approx": "'to each of your Benched Pokémon' is mandatory; here the player may stop early (at most 1 per Benched Pokémon)"
+   },
+   "High Horsepower": {
+    "effects": [
+     {
+      "op": "SelfDamage",
+      "amount": 40
+     }
+    ]
+   }
+  }
+ },
+ "me1-83": {
+  "attacks": {
+   "Rock Hurl": {
+    "effects": [
+     {
+      "op": "IgnoreResistance"
+     }
+    ]
+   }
+  }
+ },
+ "me1-84": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "PassiveBoost",
+     "amount": 30,
+     "filter": {
+      "type": "Fighting"
+     }
+    }
+   ],
+   "approx": "2+ Garganacl don't stack (the engine counts each ability name once)"
+  }
+ },
+ "dlr-51": {
+  "attacks": {
+   "Guard Press": {
+    "effects": [
+     {
+      "op": "ReduceDamageNext",
+      "amount": 30
+     }
+    ]
+   }
+  }
+ },
+ "me1-70": {
+  "attacks": {
+   "Bind": {
+    "effects": [
+     {
+      "op": "CoinStatus",
+      "status": "Paralyzed"
+     }
+    ]
+   }
+  }
+ },
+ "dlr-52": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "RequireNot",
+     "cond": {
+      "c": "SelfDamaged"
+     }
+    },
+    {
+     "op": "PassiveReduce",
+     "amount": 60
+    }
+   ]
+  },
+  "attacks": {
+   "Tough Swing": {
+    "effects": [
+     {
+      "op": "IgnoreResistance"
+     }
+    ]
+   }
+  }
+ },
+ "sv8-101": {
+  "attacks": {
+   "Blocking Stomp": {
+    "effects": [],
+    "approx": "not encoded: 'the Defending Basic Pokémon can't attack next turn' has no op"
+   }
+  }
+ },
+ "me55-84": {
+  "attacks": {
+   "Quaking Fist": {
+    "effects": [
+     {
+      "op": "OppTrainerCoinNext"
+     }
+    ]
+   }
+  }
+ },
+ "sv9-79": {
+  "ability": {
+   "trigger": "Activated",
+   "effects": [
+    {
+     "op": "Search",
+     "n": 1,
+     "filter": {
+      "kind": "Pokemon"
+     }
+    }
+   ]
+  },
+  "attacks": {
+   "Rumbling March": {
+    "effects": [
+     {
+      "op": "PerInPlay",
+      "per": 40,
+      "filter": {
+       "stage": 2
+      },
+      "side": "Me"
+     }
+    ],
+    "damage": 140
+   }
+  }
+ },
+ "sv10-92": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "Require",
+     "cond": {
+      "c": "SelfCountersGe",
+      "n": 2
+     }
+    },
+    {
+     "op": "PassiveBoost",
+     "amount": 120,
+     "self_only": true
+    }
+   ]
+  },
+  "attacks": {
+   "Impact Blow": {
+    "effects": [
+     {
+      "op": "LockThisAttackNext"
+     }
+    ]
+   }
+  }
+ },
+ "me2pt5-107": {
+  "attacks": {
+   "Regi Charge": {
+    "effects": [
+     {
+      "op": "Attach",
+      "from": "Discard",
+      "n": 2,
+      "filter": {
+       "kind": "BasicEnergy",
+       "type": "Fighting"
+      },
+      "to": {
+       "where": "Self"
+      }
+     }
+    ]
+   },
+   "Giant Rock": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "OppActiveStage",
+       "n": 2
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 140
+     }
+    ]
+   }
+  }
+ },
+ "sv5-84": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "PassiveUsePrevEvoAttacks"
+    }
+   ]
+  }
+ },
+ "sv7-76": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [],
+   "approx": "not encoded: 'prevent all effects of the opponent's Supporters on your Pokémon' has no op"
+  },
+  "attacks": {
+   "Drill Run": {
+    "effects": [
+     {
+      "op": "DiscardEnergy",
+      "who": "OppActive",
+      "n": 1
+     }
+    ]
+   }
+  }
+ },
+ "sv7-75": {
+  "attacks": {
+   "Destructive Horn": {
+    "effects": [
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 1
+     },
+     {
+      "op": "DiscardEnergy",
+      "who": "OppActive",
+      "n": 1
+     }
+    ]
+   }
+  }
+ },
+ "mep-95": {
+  "attacks": {
+   "Aura Sphere": {
+    "effects": [
+     {
+      "op": "Snipe",
+      "amount": 60
+     }
+    ]
+   }
+  }
+ },
+ "me55-83": {
+  "attacks": {
+   "Aura Sphere": {
+    "effects": [
+     {
+      "op": "Snipe",
+      "amount": 60
+     }
+    ]
+   }
+  }
+ },
+ "mep-12": {
+  "attacks": {
+   "Aura Jab": {
+    "effects": [
+     {
+      "op": "Attach",
+      "from": "Discard",
+      "n": 3,
+      "filter": {
+       "kind": "BasicEnergy",
+       "type": "Fighting"
+      },
+      "to": {
+       "where": "Bench"
+      }
+     }
+    ]
+   },
+   "Mega Brave": {
+    "effects": [
+     {
+      "op": "LockThisAttackNext"
+     }
+    ]
+   }
+  }
+ },
+ "me2pt5-113": {
+  "attacks": {
+   "Aura Jab": {
+    "effects": [
+     {
+      "op": "Attach",
+      "from": "Discard",
+      "n": 3,
+      "filter": {
+       "kind": "BasicEnergy",
+       "type": "Fighting"
+      },
+      "to": {
+       "where": "Bench"
+      }
+     }
+    ]
+   },
+   "Mega Brave": {
+    "effects": [
+     {
+      "op": "LockThisAttackNext"
+     }
+    ]
+   }
+  }
+ },
+ "mep-10": {
+  "attacks": {
+   "Accelerating Stab": {
+    "effects": [
+     {
+      "op": "LockThisAttackNext"
+     }
+    ]
+   }
+  }
+ },
+ "sv9-85": {
+  "ability": {
+   "trigger": "OnEvolve",
+   "effects": [
+    {
+     "op": "Attach",
+     "from": "Discard",
+     "n": 2,
+     "filter": {
+      "kind": "Energy",
+      "name": "Spiky Energy"
+     },
+     "to": {
+      "where": "Self"
+     }
+    }
+   ]
+  },
+  "attacks": {
+   "Clamping Fangs": {
+    "effects": [
+     {
+      "op": "PerOppCounter",
+      "per": 40
+     }
+    ]
+   }
+  }
+ },
+ "sv5-90": {
+  "attacks": {
+   "Turbo Edge": {
+    "effects": [
+     {
+      "op": "Attach",
+      "from": "Discard",
+      "n": 2,
+      "filter": {
+       "kind": "BasicEnergy",
+       "type": "Fighting"
+      },
+      "to": {
+       "where": "Bench"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "dlr-49": {
+  "attacks": {
+   "Ascension": {
+    "effects": [
+     {
+      "op": "EvolveFromDeck",
+      "target": "Self",
+      "ignore_turn": true
+     }
+    ]
+   }
+  }
+ },
+ "dlr-50": {
+  "ability": {
+   "trigger": "OnDamaged",
+   "effects": [
+    {
+     "op": "DamageAttacker",
+     "amount": 30
+    }
+   ],
+   "active_only": true
+  },
+  "attacks": {
+   "Digging Claw": {
+    "effects": [
+     {
+      "op": "MillOpp",
+      "n": 1
+     }
+    ]
+   }
+  }
+ },
+ "sv5-98": {
+  "attacks": {
+   "Magnetic Burst": {
+    "effects": [
+     {
+      "op": "NoWeakness"
+     }
+    ],
+    "approx": "+70 if you have 3 or more Energy in play: no 'energy in play' condition; only 'not affected by Weakness' encoded"
+   }
+  }
+ },
+ "sv8-107": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [],
+   "approx": "not encoded: ability lock on Benched Stage 2 only (both sides) needs a Bench scope for PassiveAbilityLock"
+  }
+ },
+ "sv6pt5-26": {
+  "attacks": {
+   "Iron Smasher": {
+    "effects": [],
+    "approx": "not encoded: +120 if the opponent has a Future Pokémon in play: no opponent-in-play condition; base 20 only"
+   },
+   "Smashing Wing": {
+    "effects": [
+     {
+      "op": "DiscardEnergy",
+      "who": "Self",
+      "n": 2
+     }
+    ]
+   }
+  }
+ },
+ "me2pt5-114": {
+  "attacks": {
+   "Big Bite": {
+    "effects": [
+     {
+      "op": "OppNoRetreat"
+     }
+    ]
+   },
+   "Flopping Trap": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "SelfDamaged"
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 100
+     }
+    ]
+   }
+  }
+ },
+ "me4-43": {
+  "attacks": {
+   "Trials and Trip-ulations": {
+    "effects": [
+     {
+      "op": "Search",
+      "n": 2,
+      "filter": {
+       "name": "Transformation Tome"
+      }
+     }
+    ]
+   },
+   "Rock Hurl": {
+    "effects": [
+     {
+      "op": "IgnoreResistance"
+     }
+    ]
+   }
+  }
+ },
+ "sv9-77": {
+  "attacks": {
+   "Call for Family": {
+    "effects": [
+     {
+      "op": "Search",
+      "n": 2,
+      "filter": {
+       "kind": "Pokemon",
+       "stage": 0
+      },
+      "dest": "Bench"
+     }
+    ]
+   }
+  }
+ },
+ "me2pt5-100": {
+  "attacks": {
+   "Relentless Burrowing": {
+    "effects": [
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 28
+     },
+     {
+      "op": "MillOpp",
+      "n": 1
+     },
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 25
+     },
+     {
+      "op": "MillOpp",
+      "n": 1
+     },
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 22
+     },
+     {
+      "op": "MillOpp",
+      "n": 1
+     },
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 19
+     },
+     {
+      "op": "MillOpp",
+      "n": 1
+     },
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 16
+     },
+     {
+      "op": "MillOpp",
+      "n": 1
+     },
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 13
+     },
+     {
+      "op": "MillOpp",
+      "n": 1
+     },
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 10
+     },
+     {
+      "op": "MillOpp",
+      "n": 1
+     },
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 7
+     },
+     {
+      "op": "MillOpp",
+      "n": 1
+     },
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 4
+     },
+     {
+      "op": "MillOpp",
+      "n": 1
+     },
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 1
+     },
+     {
+      "op": "MillOpp",
+      "n": 1
+     }
+    ],
+    "approx": "flips stop after 10 heads (unrolled coin loop)"
+   }
+  }
+ },
+ "me2pt5-101": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [],
+   "approx": "not encoded: 'when the opponent's Active moves to the Bench' trigger has no op"
+  }
+ },
+ "sv10-94": {
+  "attacks": {
+   "Mountain Munch": {
+    "effects": [
+     {
+      "op": "MillOpp",
+      "n": 1
+     }
+    ]
+   }
+  }
+ },
+ "sv10-95": {
+  "attacks": {
+   "Explosive Ascension": {
+    "effects": [
+     {
+      "op": "EvolveFromDeck",
+      "target": "Self",
+      "ignore_turn": true
+     }
+    ]
+   }
+  }
+ },
+ "sv10-96": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [],
+   "approx": "not encoded: Checkup counters on each of the opponent's Basic Pokémon while Active have no op"
+  },
+  "attacks": {
+   "Demolition Tackle": {
+    "effects": [
+     {
+      "op": "DiscardEnergy",
+      "who": "OppActive",
+      "n": 1
+     }
+    ]
+   }
+  }
+ }
+}

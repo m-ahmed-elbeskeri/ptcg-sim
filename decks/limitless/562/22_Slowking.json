@@ -1,0 +1,189 @@
+{
+ "placing": 22,
+ "archetype": "Slowking",
+ "list_id": "24750",
+ "cards": [
+  {
+   "count": 3,
+   "name": "Slowpoke",
+   "set": "SVI",
+   "number": "42",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Slowpoke",
+   "set": "SCR",
+   "number": "57",
+   "pool_index": 1607
+  },
+  {
+   "count": 3,
+   "name": "Slowking",
+   "set": "SCR",
+   "number": "58",
+   "pool_index": 1602
+  },
+  {
+   "count": 2,
+   "name": "Natu",
+   "set": "PAR",
+   "number": "71",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "Xatu",
+   "set": "PAR",
+   "number": "72",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "Budew",
+   "set": "ASC",
+   "number": "16",
+   "pool_index": 197
+  },
+  {
+   "count": 2,
+   "name": "Kyurem",
+   "set": "SFA",
+   "number": "47",
+   "pool_index": 883
+  },
+  {
+   "count": 1,
+   "name": "Conkeldurr",
+   "set": "TWM",
+   "number": "105",
+   "pool_index": 303
+  },
+  {
+   "count": 1,
+   "name": "Annihilape",
+   "set": "SSP",
+   "number": "100",
+   "pool_index": 81
+  },
+  {
+   "count": 1,
+   "name": "Altaria",
+   "set": "OBF",
+   "number": "160",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Tatsugiri",
+   "set": "TWM",
+   "number": "131",
+   "pool_index": 1719
+  },
+  {
+   "count": 1,
+   "name": "Fezandipiti ex",
+   "set": "ASC",
+   "number": "142",
+   "pool_index": 547
+  },
+  {
+   "count": 4,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 3,
+   "name": "Professor's Research",
+   "set": "JTG",
+   "number": "155",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Hilda",
+   "set": "WHT",
+   "number": "84",
+   "pool_index": 2124
+  },
+  {
+   "count": 1,
+   "name": "Lana's Aid",
+   "set": "TWM",
+   "number": "155",
+   "pool_index": 2144
+  },
+  {
+   "count": 4,
+   "name": "Poké Pad",
+   "set": "ASC",
+   "number": "198",
+   "pool_index": 2190
+  },
+  {
+   "count": 4,
+   "name": "Night Stretcher",
+   "set": "ASC",
+   "number": "196",
+   "pool_index": 2177
+  },
+  {
+   "count": 3,
+   "name": "Buddy-Buddy Poffin",
+   "set": "TEF",
+   "number": "144",
+   "pool_index": 2046
+  },
+  {
+   "count": 2,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 1,
+   "name": "Secret Box",
+   "set": "TWM",
+   "number": "163",
+   "pool_index": 2222
+  },
+  {
+   "count": 2,
+   "name": "Air Balloon",
+   "set": "ASC",
+   "number": "181",
+   "pool_index": 2014
+  },
+  {
+   "count": 4,
+   "name": "Academy at Night",
+   "set": "SFA",
+   "number": "54",
+   "pool_index": 2009
+  },
+  {
+   "count": 7,
+   "name": "Psychic Energy",
+   "set": "MEE",
+   "number": "13",
+   "pool_index": 34
+  },
+  {
+   "count": 3,
+   "name": "Jet Energy",
+   "set": "PAL",
+   "number": "190",
+   "pool_index": 23
+  },
+  {
+   "count": 1,
+   "name": "Reversal Energy",
+   "set": "PAL",
+   "number": "192",
+   "pool_index": null
+  }
+ ]
+}

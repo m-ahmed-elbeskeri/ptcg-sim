@@ -1,0 +1,252 @@
+{
+ "placing": 38,
+ "archetype": "Tera Box",
+ "list_id": "26482",
+ "cards": [
+  {
+   "count": 4,
+   "name": "Hoothoot",
+   "set": "SCR",
+   "number": "114",
+   "pool_index": 753
+  },
+  {
+   "count": 4,
+   "name": "Noctowl",
+   "set": "SCR",
+   "number": "115",
+   "pool_index": 1237
+  },
+  {
+   "count": 2,
+   "name": "Fan Rotom",
+   "set": "SCR",
+   "number": "118",
+   "pool_index": 530
+  },
+  {
+   "count": 2,
+   "name": "Wellspring Mask Ogerpon ex",
+   "set": "TWM",
+   "number": "64",
+   "pool_index": 1936
+  },
+  {
+   "count": 2,
+   "name": "Lillie's Clefairy ex",
+   "set": "JTG",
+   "number": "56",
+   "pool_index": 927
+  },
+  {
+   "count": 1,
+   "name": "Chien-Pao",
+   "set": "SSP",
+   "number": "56",
+   "pool_index": 268
+  },
+  {
+   "count": 1,
+   "name": "Teal Mask Ogerpon ex",
+   "set": "TWM",
+   "number": "25",
+   "pool_index": 1727
+  },
+  {
+   "count": 1,
+   "name": "Iron Leaves ex",
+   "set": "TEF",
+   "number": "25",
+   "pool_index": 811
+  },
+  {
+   "count": 1,
+   "name": "Meowth ex",
+   "set": "POR",
+   "number": "62",
+   "pool_index": 1125
+  },
+  {
+   "count": 1,
+   "name": "Pikachu ex",
+   "set": "SSP",
+   "number": "57",
+   "pool_index": 1365
+  },
+  {
+   "count": 1,
+   "name": "Mega Kangaskhan ex",
+   "set": "MEG",
+   "number": "104",
+   "pool_index": 1083
+  },
+  {
+   "count": 1,
+   "name": "Fezandipiti ex",
+   "set": "ASC",
+   "number": "142",
+   "pool_index": 547
+  },
+  {
+   "count": 1,
+   "name": "Terapagos ex",
+   "set": "SCR",
+   "number": "128",
+   "pool_index": 1784
+  },
+  {
+   "count": 1,
+   "name": "Latias ex",
+   "set": "SSP",
+   "number": "76",
+   "pool_index": 912
+  },
+  {
+   "count": 3,
+   "name": "Crispin",
+   "set": "SCR",
+   "number": "133",
+   "pool_index": 2065
+  },
+  {
+   "count": 2,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 1,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 1,
+   "name": "Cyrano",
+   "set": "SSP",
+   "number": "170",
+   "pool_index": 2070
+  },
+  {
+   "count": 1,
+   "name": "Briar",
+   "set": "SCR",
+   "number": "132",
+   "pool_index": 2043
+  },
+  {
+   "count": 4,
+   "name": "Poké Pad",
+   "set": "POR",
+   "number": "81",
+   "pool_index": 2190
+  },
+  {
+   "count": 3,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 2,
+   "name": "Tera Orb",
+   "set": "SSP",
+   "number": "189",
+   "pool_index": 2250
+  },
+  {
+   "count": 2,
+   "name": "Energy Switch",
+   "set": "MEG",
+   "number": "115",
+   "pool_index": 2092
+  },
+  {
+   "count": 1,
+   "name": "Buddy-Buddy Poffin",
+   "set": "TEF",
+   "number": "144",
+   "pool_index": 2046
+  },
+  {
+   "count": 1,
+   "name": "Switch",
+   "set": "MEG",
+   "number": "130",
+   "pool_index": 2232
+  },
+  {
+   "count": 1,
+   "name": "Energy Search",
+   "set": "POR",
+   "number": "72",
+   "pool_index": 2088
+  },
+  {
+   "count": 1,
+   "name": "Night Stretcher",
+   "set": "ASC",
+   "number": "196",
+   "pool_index": 2177
+  },
+  {
+   "count": 1,
+   "name": "Glass Trumpet",
+   "set": "SCR",
+   "number": "135",
+   "pool_index": 2108
+  },
+  {
+   "count": 1,
+   "name": "Sparkling Crystal",
+   "set": "SCR",
+   "number": "142",
+   "pool_index": 2223
+  },
+  {
+   "count": 3,
+   "name": "Area Zero Underdepths",
+   "set": "SCR",
+   "number": "131",
+   "pool_index": 2028
+  },
+  {
+   "count": 3,
+   "name": "Grass Energy",
+   "set": "MEE",
+   "number": "9",
+   "pool_index": 19
+  },
+  {
+   "count": 3,
+   "name": "Psychic Energy",
+   "set": "MEE",
+   "number": "13",
+   "pool_index": 34
+  },
+  {
+   "count": 1,
+   "name": "Water Energy",
+   "set": "MEE",
+   "number": "11",
+   "pool_index": 41
+  },
+  {
+   "count": 1,
+   "name": "Lightning Energy",
+   "set": "MEE",
+   "number": "12",
+   "pool_index": 25
+  },
+  {
+   "count": 1,
+   "name": "Metal Energy",
+   "set": "MEE",
+   "number": "16",
+   "pool_index": 28
+  }
+ ]
+}

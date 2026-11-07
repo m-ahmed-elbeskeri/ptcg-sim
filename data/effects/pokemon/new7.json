@@ -1,0 +1,2716 @@
+{
+ "_doc": "new7",
+ "me2-78": {
+  "attacks": {
+   "Astonish": {
+    "effects": [],
+    "approx": "needs-R5: shuffling a random card of the opponent's hand into their deck is not in the language; left out (only the 20 damage)"
+   }
+  }
+ },
+ "me2-79": {
+  "attacks": {
+   "Dual Tail": {
+    "effects": [
+     {
+      "op": "DiscardEnergy",
+      "who": "Self",
+      "n": 2,
+      "min": 2
+     },
+     {
+      "op": "DamageMulti",
+      "targets": 2,
+      "amount": 60,
+      "distinct": true
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "me5-71": {
+  "attacks": {
+   "Challenging Delivery": {
+    "effects": [
+     {
+      "op": "CoinCount",
+      "flips": 2
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "XGe",
+       "n": 2
+      },
+      "n": 1
+     },
+     {
+      "op": "Search",
+      "n": 1,
+      "filter": {
+       "kind": "Pokemon",
+       "stage": 0
+      },
+      "dest": "Bench"
+     }
+    ]
+   }
+  }
+ },
+ "me1-108": {
+  "attacks": {
+   "Dashing Kick": {
+    "effects": [
+     {
+      "op": "DamageAny",
+      "amount": 50,
+      "where": "Bench"
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "sv9-137": {
+  "attacks": {
+   "Ceaseless Spitting": {
+    "effects": [
+     {
+      "op": "CoinUntilTails",
+      "per": 50
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "dlr-79": {
+  "ability": {
+   "trigger": "Activated",
+   "effects": [
+    {
+     "op": "Require",
+     "cond": {
+      "c": "SelfActive"
+     }
+    },
+    {
+     "op": "Search",
+     "n": 1,
+     "min": 1,
+     "look": 6,
+     "filter": {
+      "kind": "Energy"
+     },
+     "dest": "Hand",
+     "rest": "Bottom",
+     "reveal": true,
+     "from": "Top"
+    }
+   ],
+   "approx": "the other cards go to the bottom without being shuffled (rest ShuffleBottom is rejected by the snapshot binary); only the order knowledge differs"
+  }
+ },
+ "me2pt5-176": {
+  "attacks": {
+   "Dragon Strike": {
+    "effects": [
+     {
+      "op": "LockThisAttackNext"
+     }
+    ]
+   }
+  }
+ },
+ "sv6-139": {
+  "attacks": {
+   "Double Draw": {
+    "effects": [
+     {
+      "op": "Draw",
+      "n": 2
+     }
+    ]
+   }
+  }
+ },
+ "dlr-78": {
+  "attacks": {
+   "Nap": {
+    "effects": [
+     {
+      "op": "HealSelf",
+      "amount": 20
+     }
+    ]
+   }
+  }
+ },
+ "me55-116": {
+  "attacks": {
+   "Fetch and Hide": {
+    "effects": [
+     {
+      "op": "Search",
+      "n": 1,
+      "min": 1,
+      "filter": {
+       "kind": "Item"
+      },
+      "dest": "Bottom",
+      "from": "OppHand"
+     }
+    ]
+   }
+  }
+ },
+ "me55-117": {
+  "attacks": {
+   "Quick Attack": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 1,
+      "per": 20
+     }
+    ]
+   }
+  }
+ },
+ "sv8-160": {
+  "attacks": {
+   "Precise Beak": {
+    "effects": [],
+    "approx": "needs-R5: condition 'this Pokémon and the opponent's Active have the same amount of Energy' is not in the language; the +100 is left out (weaker)"
+   },
+   "Brave Bird": {
+    "effects": [
+     {
+      "op": "SelfDamage",
+      "amount": 30
+     }
+    ]
+   }
+  }
+ },
+ "dlr-87": {
+  "attacks": {
+   "Clutch": {
+    "effects": [
+     {
+      "op": "OppNoRetreat"
+     }
+    ]
+   }
+  }
+ },
+ "dlr-86": {
+  "attacks": {
+   "Surprise Attack": {
+    "effects": [
+     {
+      "op": "CoinOrFail"
+     }
+    ]
+   }
+  }
+ },
+ "sv7-121": {
+  "attacks": {
+   "Send Back": {
+    "effects": [
+     {
+      "op": "OppSwitchOut"
+     }
+    ]
+   }
+  }
+ },
+ "sv8pt5-88": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "PassiveReduce",
+     "amount": 20
+    }
+   ]
+  }
+ },
+ "sv6pt5-51": {
+  "attacks": {
+   "Energy Assist": {
+    "effects": [
+     {
+      "op": "Attach",
+      "n": 1,
+      "filter": {
+       "kind": "BasicEnergy"
+      },
+      "to": {
+       "where": "Bench"
+      },
+      "from": "Discard"
+     }
+    ]
+   }
+  }
+ },
+ "sv7-117": {
+  "attacks": {
+   "Nyan Roll": {
+    "effects": [
+     {
+      "op": "Shield",
+      "damage": true,
+      "effects": true,
+      "coin": true
+     }
+    ]
+   }
+  }
+ },
+ "sv8pt5-89": {
+  "attacks": {
+   "Rising Tackle": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "OppActiveEx"
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 50
+     }
+    ]
+   }
+  }
+ },
+ "sv8-154": {
+  "attacks": {
+   "Reckless Charge": {
+    "effects": [
+     {
+      "op": "SelfDamage",
+      "amount": 10
+     }
+    ]
+   }
+  }
+ },
+ "rsv10pt5-76": {
+  "attacks": {
+   "Odor Sleuth": {
+    "effects": [
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 1
+     },
+     {
+      "op": "Search",
+      "n": 1,
+      "from": "Discard"
+     },
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 1
+     },
+     {
+      "op": "Search",
+      "n": 1,
+      "from": "Discard"
+     },
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 1
+     },
+     {
+      "op": "Search",
+      "n": 1,
+      "from": "Discard"
+     }
+    ]
+   },
+   "Special Fang": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "SelfHasSpecialEnergy"
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 100
+     }
+    ]
+   }
+  }
+ },
+ "me55-120": {
+  "attacks": {
+   "Bouncy Circle": {
+    "effects": [],
+    "damage": 0,
+    "approx": "needs-R5: counting only Benched Pokémon with max HP 30 is not in the language (PerInPlay would also count this Igglybuff: stronger); left out, does nothing (weaker)"
+   }
+  }
+ },
+ "me2-76": {
+  "attacks": {
+   "Ball Roll": {
+    "effects": [
+     {
+      "op": "CoinUntilTails",
+      "per": 20
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "me2-77": {
+  "attacks": {
+   "Round": {
+    "effects": [
+     {
+      "op": "PerInPlay",
+      "per": 40,
+      "filter": {
+       "name": "Wigglytuff"
+      }
+     },
+     {
+      "op": "PerInPlay",
+      "per": 40,
+      "filter": {
+       "name": "Tympole"
+      }
+     },
+     {
+      "op": "PerInPlay",
+      "per": 40,
+      "filter": {
+       "name": "Palpitoad"
+      }
+     },
+     {
+      "op": "PerInPlay",
+      "per": 40,
+      "filter": {
+       "name": "Seismitoad",
+       "type": "Water"
+      }
+     }
+    ],
+    "damage": 0,
+    "approx": "'has the Round attack' is done by name: Wigglytuff, Tympole, Palpitoad, Water Seismitoad (every Standard card with Round); exact for the current pool, there is no attack-name filter"
+   }
+  }
+ },
+ "me55-114": {
+  "attacks": {
+   "Rage": {
+    "effects": [
+     {
+      "op": "PerSelfCounter",
+      "per": 10
+     }
+    ]
+   }
+  }
+ },
+ "sv10-151": {
+  "attacks": {
+   "Dizzy Punch": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 2,
+      "per": 90
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "dlr-83": {
+  "attacks": {
+   "Colorful Whip": {
+    "effects": [],
+    "damage": 0,
+    "approx": "needs-R5: revealing Pokémon from hand and scaling per distinct type is not in the language; does nothing (weaker)"
+   }
+  }
+ },
+ "sv9-122": {
+  "attacks": {
+   "Stealth Attack": {
+    "effects": [
+     {
+      "op": "Shield",
+      "damage": true,
+      "effects": true,
+      "coin": true
+     }
+    ]
+   }
+  }
+ },
+ "sv8-150": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "PassiveCoinPrevent"
+    }
+   ]
+  },
+  "attacks": {
+   "Lick Whip": {
+    "effects": [
+     {
+      "op": "DamageAny",
+      "amount": 30
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "sv9-129": {
+  "attacks": {
+   "Slumbering Smack": {
+    "effects": [
+     {
+      "op": "Status",
+      "status": "Asleep"
+     },
+     {
+      "op": "SelfStatus",
+      "status": "Asleep"
+     }
+    ],
+    "approx": "needs-R5: 'during your next turn this Pokémon's attacks do 100 more damage' is not in the language; left out (weaker)"
+   }
+  }
+ },
+ "me2pt5-164": {
+  "attacks": {
+   "Work Rush": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "SelfEnergyGe",
+       "n": 1
+      },
+      "n": 3
+     },
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 80
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "SelfEnergyGe",
+       "n": 2
+      },
+      "n": 3
+     },
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 80
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "SelfEnergyGe",
+       "n": 3
+      },
+      "n": 3
+     },
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 80
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "SelfEnergyGe",
+       "n": 4
+      },
+      "n": 3
+     },
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 80
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "SelfEnergyGe",
+       "n": 5
+      },
+      "n": 3
+     },
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 80
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "SelfEnergyGe",
+       "n": 6
+      },
+      "n": 3
+     },
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 80
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "SelfEnergyGe",
+       "n": 7
+      },
+      "n": 3
+     },
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 80
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "SelfEnergyGe",
+       "n": 8
+      },
+      "n": 3
+     },
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 80
+     }
+    ],
+    "damage": 0,
+    "approx": "one coin per Energy unit, at most 8 coins (weaker with 9+ Energy)"
+   }
+  }
+ },
+ "me2pt5-163": {
+  "attacks": {
+   "Rising Lunge": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 1,
+      "per": 20
+     }
+    ]
+   }
+  }
+ },
+ "sv9-140": {
+  "attacks": {
+   "Aromatic Stomps": {
+    "effects": [
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 1
+     },
+     {
+      "op": "LockDefenderAttack"
+     }
+    ],
+    "approx": "'the Defending Pokémon can't attack' approximated by locking 1 of its attacks (attacker's pick) on heads (weaker)"
+   }
+  }
+ },
+ "sv5-125": {
+  "attacks": {
+   "Body Slam": {
+    "effects": [
+     {
+      "op": "CoinStatus",
+      "status": "Paralyzed"
+     }
+    ]
+   },
+   "Tonguenado": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 4,
+      "per": 70
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "rsv10pt5-75": {
+  "attacks": {
+   "Roar": {
+    "effects": [
+     {
+      "op": "OppSwitchOut"
+     }
+    ]
+   }
+  }
+ },
+ "rsv10pt5-74": {
+  "attacks": {
+   "Play Rough": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 1,
+      "per": 20
+     }
+    ]
+   }
+  }
+ },
+ "me55-121": {
+  "attacks": {
+   "Elemental Blast": {
+    "effects": [
+     {
+      "op": "DiscardEnergy",
+      "who": "Self",
+      "n": 1,
+      "min": 1,
+      "filter": {
+       "type": "Fire"
+      }
+     },
+     {
+      "op": "DiscardEnergy",
+      "who": "Self",
+      "n": 1,
+      "min": 1,
+      "filter": {
+       "type": "Water"
+      }
+     },
+     {
+      "op": "DiscardEnergy",
+      "who": "Self",
+      "n": 1,
+      "min": 1,
+      "filter": {
+       "type": "Lightning"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "sv8pt5-82": {
+  "attacks": {
+   "Hyper Whirlpool": {
+    "effects": [
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 28
+     },
+     {
+      "op": "DiscardEnergy",
+      "who": "OppActive",
+      "n": 1
+     },
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 25
+     },
+     {
+      "op": "DiscardEnergy",
+      "who": "OppActive",
+      "n": 1
+     },
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 22
+     },
+     {
+      "op": "DiscardEnergy",
+      "who": "OppActive",
+      "n": 1
+     },
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 19
+     },
+     {
+      "op": "DiscardEnergy",
+      "who": "OppActive",
+      "n": 1
+     },
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 16
+     },
+     {
+      "op": "DiscardEnergy",
+      "who": "OppActive",
+      "n": 1
+     },
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 13
+     },
+     {
+      "op": "DiscardEnergy",
+      "who": "OppActive",
+      "n": 1
+     },
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 10
+     },
+     {
+      "op": "DiscardEnergy",
+      "who": "OppActive",
+      "n": 1
+     },
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 7
+     },
+     {
+      "op": "DiscardEnergy",
+      "who": "OppActive",
+      "n": 1
+     },
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 4
+     },
+     {
+      "op": "DiscardEnergy",
+      "who": "OppActive",
+      "n": 1
+     },
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 1
+     },
+     {
+      "op": "DiscardEnergy",
+      "who": "OppActive",
+      "n": 1
+     }
+    ],
+    "approx": "at most 10 heads (flip-until-tails capped; weaker only after 10 heads in a row)"
+   }
+  }
+ },
+ "me55-113": {
+  "attacks": {
+   "Pay Day": {
+    "effects": [
+     {
+      "op": "Draw",
+      "n": 1
+     }
+    ]
+   }
+  }
+ },
+ "me2-106": {
+  "attacks": {
+   "Fury Swipes": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 3,
+      "per": 20
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "sv6pt5-49": {
+  "attacks": {
+   "Fury Swipes": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 3,
+      "per": 50
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "me1-106": {
+  "attacks": {
+   "Bellyful of Milk": {
+    "effects": [
+     {
+      "op": "CoinCount",
+      "flips": 2
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "XGe",
+       "n": 2
+      },
+      "n": 1
+     },
+     {
+      "op": "Heal",
+      "amount": 999,
+      "target": "Choose"
+     }
+    ]
+   }
+  }
+ },
+ "sv8pt5-81": {
+  "attacks": {
+   "Moomoo Rolling": {
+    "effects": [
+     {
+      "op": "Require",
+      "cond": {
+       "c": "UsedAttackLastTurn",
+       "name": "Rollout"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "zsv10pt5-75": {
+  "attacks": {
+   "Tail Slap": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 2,
+      "per": 20
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "me55-124": {
+  "attacks": {
+   "Shoot Meteors": {
+    "effects": [
+     {
+      "op": "DiscardEnergy",
+      "who": "Self",
+      "all": true
+     },
+     {
+      "op": "DamageAny",
+      "amount": 120
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "sv9-127": {
+  "attacks": {
+   "Rapid Draw": {
+    "effects": [
+     {
+      "op": "Draw",
+      "n": 1
+     }
+    ]
+   }
+  }
+ },
+ "me4-71": {
+  "attacks": {
+   "Snap Inspection": {
+    "effects": [
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 1
+     },
+     {
+      "op": "Search",
+      "n": 1,
+      "min": 1,
+      "dest": "Deck",
+      "from": "OppHand"
+     },
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 1
+     },
+     {
+      "op": "Search",
+      "n": 1,
+      "min": 1,
+      "dest": "Deck",
+      "from": "OppHand"
+     },
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 1
+     },
+     {
+      "op": "Search",
+      "n": 1,
+      "min": 1,
+      "dest": "Deck",
+      "from": "OppHand"
+     }
+    ]
+   }
+  }
+ },
+ "rsv10pt5-73": {
+  "attacks": {
+   "Focus Energy": {
+    "effects": [],
+    "approx": "needs-R5: 'during your next turn Hyper Fang's base damage is 240' is not in the language; does nothing (weaker)"
+   },
+   "Hyper Fang": {
+    "effects": [
+     {
+      "op": "CoinOrFail"
+     }
+    ]
+   }
+  }
+ },
+ "zsv10pt5-71": {
+  "attacks": {
+   "Scout": {
+    "effects": [],
+    "approx": "needs-R5: revealing the opponent's hand (information only) is not in the language; does nothing"
+   }
+  }
+ },
+ "zsv10pt5-72": {
+  "attacks": {
+   "Fly": {
+    "effects": [
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "FailUnless",
+      "cond": {
+       "c": "Heads"
+      }
+     },
+     {
+      "op": "Shield",
+      "damage": true,
+      "effects": true
+     }
+    ]
+   }
+  }
+ },
+ "sv5-134": {
+  "attacks": {
+   "Jet Wing": {
+    "effects": [
+     {
+      "op": "CantAttackNext"
+     }
+    ]
+   }
+  }
+ },
+ "me3-61": {
+  "attacks": {
+   "Scrape Off": {
+    "effects": [],
+    "approx": "needs-R5: discarding all Tools from the opponent's Active before damage is not in the language (DiscardTools picks any of their Pokémon, after damage); left out (weaker)"
+   },
+   "Retaliatory Incisors": {
+    "effects": [
+     {
+      "op": "PerBenchCounters",
+      "per": 40,
+      "filter": {
+       "name": "Rattata"
+      }
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "me3-60": {
+  "attacks": {
+   "Take Down": {
+    "effects": [
+     {
+      "op": "SelfDamage",
+      "amount": 10
+     }
+    ]
+   }
+  }
+ },
+ "zsv10pt5-78": {
+  "attacks": {
+   "Aerial Ace": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 1,
+      "per": 40
+     }
+    ]
+   }
+  }
+ },
+ "sv8-153": {
+  "attacks": {
+   "Drag Off": {
+    "effects": [
+     {
+      "op": "Gust"
+     },
+     {
+      "op": "DamageAny",
+      "amount": 40,
+      "where": "Active"
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "sv8pt5-87": {
+  "attacks": {
+   "Reflect Energy": {
+    "effects": [
+     {
+      "op": "MoveEnergy",
+      "from": "Self",
+      "to": "OwnBench",
+      "n": 1
+     }
+    ]
+   }
+  }
+ },
+ "me2pt5-166": {
+  "attacks": {
+   "Energy Crush": {
+    "effects": [
+     {
+      "op": "PerOppEnergyAll",
+      "per": 40
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "sv9-132": {
+  "attacks": {
+   "Gluttonous Tail": {
+    "effects": [
+     {
+      "op": "Draw",
+      "n": 2
+     }
+    ]
+   }
+  }
+ },
+ "sv9-131": {
+  "attacks": {
+   "Collect": {
+    "effects": [
+     {
+      "op": "Draw",
+      "n": 1
+     }
+    ]
+   }
+  }
+ },
+ "me55-119": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [],
+   "approx": "needs-R5: a Pokémon Checkup trigger ('if this Pokémon remains Asleep, heal all its damage') is not in the language; does nothing (weaker)"
+  },
+  "attacks": {
+   "Collapse": {
+    "effects": [
+     {
+      "op": "SelfStatus",
+      "status": "Asleep"
+     }
+    ]
+   }
+  }
+ },
+ "me3-63": {
+  "attacks": {
+   "Gormandizer": {
+    "effects": [
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 28
+     },
+     {
+      "op": "Attach",
+      "n": 1,
+      "filter": {
+       "kind": "BasicEnergy"
+      },
+      "to": {
+       "where": "Self"
+      },
+      "from": "Deck"
+     },
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 25
+     },
+     {
+      "op": "Attach",
+      "n": 1,
+      "filter": {
+       "kind": "BasicEnergy"
+      },
+      "to": {
+       "where": "Self"
+      },
+      "from": "Deck"
+     },
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 22
+     },
+     {
+      "op": "Attach",
+      "n": 1,
+      "filter": {
+       "kind": "BasicEnergy"
+      },
+      "to": {
+       "where": "Self"
+      },
+      "from": "Deck"
+     },
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 19
+     },
+     {
+      "op": "Attach",
+      "n": 1,
+      "filter": {
+       "kind": "BasicEnergy"
+      },
+      "to": {
+       "where": "Self"
+      },
+      "from": "Deck"
+     },
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 16
+     },
+     {
+      "op": "Attach",
+      "n": 1,
+      "filter": {
+       "kind": "BasicEnergy"
+      },
+      "to": {
+       "where": "Self"
+      },
+      "from": "Deck"
+     },
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 13
+     },
+     {
+      "op": "Attach",
+      "n": 1,
+      "filter": {
+       "kind": "BasicEnergy"
+      },
+      "to": {
+       "where": "Self"
+      },
+      "from": "Deck"
+     },
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 10
+     },
+     {
+      "op": "Attach",
+      "n": 1,
+      "filter": {
+       "kind": "BasicEnergy"
+      },
+      "to": {
+       "where": "Self"
+      },
+      "from": "Deck"
+     },
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 7
+     },
+     {
+      "op": "Attach",
+      "n": 1,
+      "filter": {
+       "kind": "BasicEnergy"
+      },
+      "to": {
+       "where": "Self"
+      },
+      "from": "Deck"
+     },
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 4
+     },
+     {
+      "op": "Attach",
+      "n": 1,
+      "filter": {
+       "kind": "BasicEnergy"
+      },
+      "to": {
+       "where": "Self"
+      },
+      "from": "Deck"
+     },
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 1
+     },
+     {
+      "op": "Attach",
+      "n": 1,
+      "filter": {
+       "kind": "BasicEnergy"
+      },
+      "to": {
+       "where": "Self"
+      },
+      "from": "Deck"
+     }
+    ],
+    "approx": "at most 10 heads (flip-until-tails capped; weaker only after 10 heads in a row); one deck search per heads instead of one search"
+   },
+   "Collapse": {
+    "effects": [
+     {
+      "op": "SelfStatus",
+      "status": "Asleep"
+     }
+    ]
+   }
+  }
+ },
+ "sv8-144": {
+  "attacks": {
+   "Spike Draw": {
+    "effects": [
+     {
+      "op": "Draw",
+      "n": 1
+     }
+    ]
+   }
+  }
+ },
+ "sv6-136": {
+  "attacks": {
+   "But First, Food": {
+    "effects": [
+     {
+      "op": "Attach",
+      "n": 1,
+      "filter": {
+       "kind": "Energy"
+      },
+      "to": {
+       "where": "Self"
+      },
+      "from": "Hand"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "XGe",
+       "n": 1
+      },
+      "n": 1
+     },
+     {
+      "op": "HealSelf",
+      "amount": 60
+     }
+    ]
+   }
+  }
+ },
+ "sv8pt5-76": {
+  "attacks": {
+   "Toss-and-Turn Press": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 3,
+      "per": 120
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "me1-103": {
+  "attacks": {
+   "Repeating Drill": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 5,
+      "per": 30
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "me1-102": {
+  "attacks": {
+   "Pluck": {
+    "effects": [],
+    "approx": "needs-R5: discarding all Tools from the opponent's Active before damage is not in the language (DiscardTools picks any of their Pokémon, after damage); left out (weaker)"
+   }
+  }
+ },
+ "sv10-160": {
+  "attacks": {
+   "Push Down": {
+    "effects": [
+     {
+      "op": "Optional",
+      "n": 1
+     },
+     {
+      "op": "OppSwitchOut"
+     }
+    ]
+   }
+  }
+ },
+ "sv9-141": {
+  "attacks": {
+   "Add On": {
+    "effects": [
+     {
+      "op": "Draw",
+      "n": 2
+     }
+    ]
+   }
+  }
+ },
+ "me1-112": {
+  "attacks": {
+   "Hyper Lariat": {
+    "effects": [
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 3
+     },
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 100
+     }
+    ]
+   }
+  }
+ },
+ "sv6pt5-53": {
+  "attacks": {
+   "Power Charger": {
+    "effects": [
+     {
+      "op": "Attach",
+      "n": 1,
+      "filter": {
+       "kind": "BasicEnergy"
+      },
+      "to": {
+       "where": "Self"
+      },
+      "from": "Deck"
+     }
+    ]
+   }
+  }
+ },
+ "sv6pt5-52": {
+  "attacks": {
+   "Take Down": {
+    "effects": [
+     {
+      "op": "SelfDamage",
+      "amount": 10
+     }
+    ]
+   }
+  }
+ },
+ "sv10-157": {
+  "attacks": {
+   "Add On": {
+    "effects": [
+     {
+      "op": "Draw",
+      "n": 3
+     }
+    ]
+   }
+  }
+ },
+ "sv8-158": {
+  "attacks": {
+   "Familial March": {
+    "effects": [],
+    "approx": "needs-R5: putting Evolution Pokémon (Maushold / Maushold ex) from the deck onto the Bench is not in the language (Search to Bench takes Basics only); does nothing (weaker)"
+   },
+   "Incessant Incisors": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 4,
+      "per": 30
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "sv8-157": {
+  "attacks": {
+   "Play Rough": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 1,
+      "per": 10
+     }
+    ]
+   }
+  }
+ },
+ "dlr-77": {
+  "attacks": {
+   "Raging Horns": {
+    "effects": [
+     {
+      "op": "PerSelfCounter",
+      "per": 10
+     }
+    ]
+   }
+  }
+ },
+ "sv10-152": {
+  "attacks": {
+   "Clean Hit": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "OppActiveEvolution"
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 50
+     }
+    ]
+   }
+  }
+ },
+ "sv7-112": {
+  "attacks": {
+   "Destructive Horn": {
+    "effects": [
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 1
+     },
+     {
+      "op": "DiscardEnergy",
+      "who": "OppActive",
+      "n": 1
+     }
+    ]
+   }
+  }
+ },
+ "sv7-120": {
+  "attacks": {
+   "Storm Barrier": {
+    "effects": [
+     {
+      "op": "ReduceDamageNext",
+      "amount": 50
+     }
+    ]
+   }
+  }
+ },
+ "sv9-123": {
+  "attacks": {
+   "Fruit Bearing": {
+    "effects": [
+     {
+      "op": "DiscardFromHand",
+      "n": 1
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "XGe",
+       "n": 1
+      },
+      "n": 1
+     },
+     {
+      "op": "Draw",
+      "n": 3
+     }
+    ]
+   }
+  }
+ },
+ "sv7-124": {
+  "attacks": {
+   "Knock Over": {
+    "effects": [
+     {
+      "op": "Optional",
+      "n": 1
+     },
+     {
+      "op": "DiscardStadium"
+     }
+    ]
+   }
+  }
+ },
+ "sv8-149": {
+  "attacks": {
+   "Fury Cutter": {
+    "effects": [
+     {
+      "op": "CoinCount",
+      "flips": 3
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "XGe",
+       "n": 1
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 20
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "XGe",
+       "n": 2
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 30
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "XGe",
+       "n": 3
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 30
+     },
+     {
+      "op": "PerX",
+      "per": 0
+     }
+    ]
+   }
+  }
+ },
+ "me2-81": {
+  "attacks": {
+   "Surprise Attack": {
+    "effects": [
+     {
+      "op": "CoinOrFail"
+     }
+    ]
+   }
+  }
+ },
+ "me2-63": {
+  "attacks": {
+   "Allure": {
+    "effects": [
+     {
+      "op": "Draw",
+      "n": 2
+     }
+    ]
+   }
+  }
+ },
+ "sv6pt5-30": {
+  "attacks": {
+   "Darkfall": {
+    "effects": [],
+    "approx": "needs-R5: condition 'at least 3 Darkness Energy in play' is not in the language; the +50 is left out (weaker)"
+   }
+  }
+ },
+ "me55-89": {
+  "attacks": {
+   "Pay Day": {
+    "effects": [
+     {
+      "op": "Draw",
+      "n": 1
+     }
+    ]
+   }
+  }
+ },
+ "sv9-101": {
+  "attacks": {
+   "Drop Shot": {
+    "effects": [
+     {
+      "op": "DiscardEnergy",
+      "who": "Self",
+      "all": true
+     },
+     {
+      "op": "DamageAny",
+      "amount": 120
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "sv7-97": {
+  "attacks": {
+   "Reckless Charge": {
+    "effects": [
+     {
+      "op": "SelfDamage",
+      "amount": 20
+     }
+    ]
+   }
+  }
+ },
+ "dlr-61": {
+  "attacks": {
+   "Ambush": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 1,
+      "per": 20
+     }
+    ]
+   }
+  }
+ },
+ "dlr-62": {
+  "attacks": {
+   "Crunch": {
+    "effects": [
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 1
+     },
+     {
+      "op": "DiscardEnergy",
+      "who": "OppActive",
+      "n": 1
+     }
+    ]
+   }
+  }
+ },
+ "me1-85": {
+  "attacks": {
+   "Cutting Riposte": {
+    "effects": [],
+    "approx": "needs-R5: a conditional attack cost ('can be used for [D] if this Pokémon has damage counters') is not in the language; the full printed cost is always paid (weaker)"
+   }
+  }
+ },
+ "rsv10pt5-65": {
+  "attacks": {
+   "Body Slam": {
+    "effects": [
+     {
+      "op": "CoinStatus",
+      "status": "Paralyzed"
+     }
+    ]
+   }
+  }
+ },
+ "rsv10pt5-66": {
+  "attacks": {
+   "Double Hit": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 2,
+      "per": 40
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "me55-91": {
+  "attacks": {
+   "Retaliate": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "KoLastTurn",
+       "by_attack": true
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 100
+     }
+    ]
+   }
+  }
+ },
+ "sv5-100": {
+  "attacks": {
+   "Poison Blend": {
+    "effects": [
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 2
+     },
+     {
+      "op": "Status",
+      "status": "Confused"
+     },
+     {
+      "op": "Status",
+      "status": "Poisoned"
+     }
+    ]
+   }
+  }
+ },
+ "me2-69": {
+  "attacks": {
+   "Shatter": {
+    "effects": [
+     {
+      "op": "DiscardStadium"
+     }
+    ]
+   },
+   "Power Rush": {
+    "effects": [
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Tails"
+      },
+      "n": 1
+     },
+     {
+      "op": "CantAttackNext"
+     }
+    ]
+   }
+  }
+ },
+ "me3-48": {
+  "attacks": {
+   "Surprise Attack": {
+    "effects": [
+     {
+      "op": "CoinOrFail"
+     }
+    ]
+   }
+  }
+ },
+ "sv5-102": {
+  "attacks": {
+   "Mysterious Beam": {
+    "effects": [
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 1
+     },
+     {
+      "op": "DiscardEnergy",
+      "who": "OppActive",
+      "n": 1
+     }
+    ]
+   }
+  }
+ },
+ "sv5-103": {
+  "attacks": {
+   "Super Poison Breath": {
+    "effects": [
+     {
+      "op": "Status",
+      "status": "Poisoned"
+     }
+    ]
+   }
+  }
+ },
+ "sv7-91": {
+  "attacks": {
+   "Super Poison Breath": {
+    "effects": [
+     {
+      "op": "Status",
+      "status": "Poisoned"
+     }
+    ]
+   }
+  }
+ },
+ "me2pt5-141": {
+  "attacks": {
+   "Filch": {
+    "effects": [
+     {
+      "op": "Draw",
+      "n": 2
+     }
+    ]
+   },
+   "Knuckle Impact": {
+    "effects": [
+     {
+      "op": "CantAttackNext"
+     }
+    ]
+   }
+  }
+ },
+ "dlr-68": {
+  "attacks": {
+   "Knock Off": {
+    "effects": [
+     {
+      "op": "OppDiscardFromHand",
+      "n": 1
+     }
+    ],
+    "approx": "the opponent picks the discarded card instead of a random one (weaker)"
+   }
+  }
+ },
+ "sv6pt5-33": {
+  "attacks": {
+   "Mischievous Tentacles": {
+    "effects": [],
+    "approx": "needs-R5: looking at the top card of the opponent's deck and optionally having them shuffle is not in the language; does nothing"
+   }
+  }
+ },
+ "me5-52": {
+  "attacks": {
+   "Perplex": {
+    "effects": [
+     {
+      "op": "Status",
+      "status": "Confused"
+     }
+    ]
+   },
+   "Brain Crush": {
+    "effects": [],
+    "damage": 0,
+    "approx": "needs-R5: condition 'the opponent's Active is Confused' is not in the language; the attack does nothing (weaker; an unconditional 130 would be stronger)"
+   }
+  }
+ },
+ "sv9-92": {
+  "attacks": {
+   "Pervasive Gas": {
+    "effects": [
+     {
+      "op": "Status",
+      "status": "Confused"
+     }
+    ]
+   },
+   "Crazy Blast": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "UsedAttackLastTurn",
+       "name": "Pervasive Gas"
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 120
+     }
+    ]
+   }
+  }
+ },
+ "me5-58": {
+  "attacks": {
+   "Plunging Headbutt": {
+    "effects": [],
+    "damage": 0,
+    "approx": "needs-R5: the drawback 'during the opponent's next turn this Pokémon takes 100 more damage' is not in the language; the attack does nothing (weaker; 210 without the drawback would be stronger)"
+   }
+  }
+ },
+ "me55-93": {
+  "attacks": {
+   "Clumsily Clutch": {
+    "effects": [
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 1
+     },
+     {
+      "op": "OppNoRetreat"
+     }
+    ]
+   }
+  }
+ },
+ "me2-57": {
+  "attacks": {
+   "Ambush": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 1,
+      "per": 20
+     }
+    ]
+   }
+  }
+ },
+ "me55-87": {
+  "attacks": {
+   "Growl": {
+    "effects": [
+     {
+      "op": "WeakenDefender",
+      "amount": 30
+     }
+    ]
+   }
+  }
+ },
+ "me2-102": {
+  "attacks": {
+   "Trip Over": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 1,
+      "per": 20
+     }
+    ]
+   }
+  }
+ },
+ "me2pt5-140": {
+  "attacks": {
+   "Master's Punch": {
+    "effects": [],
+    "approx": "needs-R5: condition 'a Benched Pancham has damage counters' is not in the language; the +120 is left out (weaker)"
+   }
+  }
+ },
+ "sv9-99": {
+  "attacks": {
+   "Torment": {
+    "effects": [
+     {
+      "op": "LockDefenderAttack"
+     }
+    ]
+   },
+   "Power Tackle": {
+    "effects": [
+     {
+      "op": "CantAttackNext"
+     }
+    ]
+   }
+  }
+ },
+ "me2pt5-129": {
+  "attacks": {
+   "Kick Away": {
+    "effects": [
+     {
+      "op": "OppSwitchOut"
+     }
+    ]
+   }
+  }
+ },
+ "me2pt5-128": {
+  "attacks": {
+   "Gnaw Off": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 1,
+      "per": 20
+     }
+    ]
+   }
+  }
+ },
+ "sv6-113": {
+  "attacks": {
+   "Continuous Steps": {
+    "effects": [
+     {
+      "op": "CoinUntilTails",
+      "per": 10
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "dlr-65": {
+  "attacks": {
+   "Follow-Up Claw": {
+    "effects": [
+     {
+      "op": "PerOppCounter",
+      "per": 20
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "rsv10pt5-56": {
+  "attacks": {
+   "Knock Off": {
+    "effects": [
+     {
+      "op": "OppDiscardFromHand",
+      "n": 1
+     }
+    ],
+    "approx": "the opponent picks the discarded card instead of a random one (weaker)"
+   }
+  }
+ },
+ "me4-52": {
+  "ability": {
+   "trigger": "OnDamaged",
+   "active_only": true,
+   "effects": [
+    {
+     "op": "StatusAttacker",
+     "status": "Poisoned"
+    }
+   ]
+  },
+  "attacks": {
+   "Venoshock": {
+    "effects": [],
+    "approx": "needs-R5: condition 'the opponent's Active is Poisoned' is not in the language; the +50 is left out (weaker)"
+   }
+  }
+ },
+ "me2-59": {
+  "attacks": {
+   "Cocky Claw": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "BenchHas",
+       "n": 1,
+       "filter": {
+        "stage": 2,
+        "type": "Darkness"
+       }
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 70
+     }
+    ]
+   }
+  }
+ },
+ "rsv10pt5-58": {
+  "attacks": {
+   "Ruffians Attack": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "InPlayHas",
+       "n": 1,
+       "filter": {
+        "type": "Darkness"
+       }
+      },
+      "n": 3
+     },
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 60
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "InPlayHas",
+       "n": 2,
+       "filter": {
+        "type": "Darkness"
+       }
+      },
+      "n": 3
+     },
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 60
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "InPlayHas",
+       "n": 3,
+       "filter": {
+        "type": "Darkness"
+       }
+      },
+      "n": 3
+     },
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 60
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "InPlayHas",
+       "n": 4,
+       "filter": {
+        "type": "Darkness"
+       }
+      },
+      "n": 3
+     },
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 60
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "InPlayHas",
+       "n": 5,
+       "filter": {
+        "type": "Darkness"
+       }
+      },
+      "n": 3
+     },
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 60
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "InPlayHas",
+       "n": 6,
+       "filter": {
+        "type": "Darkness"
+       }
+      },
+      "n": 3
+     },
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 60
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "InPlayHas",
+       "n": 7,
+       "filter": {
+        "type": "Darkness"
+       }
+      },
+      "n": 3
+     },
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 60
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "InPlayHas",
+       "n": 8,
+       "filter": {
+        "type": "Darkness"
+       }
+      },
+      "n": 3
+     },
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 60
+     }
+    ],
+    "damage": 0,
+    "approx": "one coin per Darkness Pokémon in play, at most 8 coins (only matters with a 9th one)"
+   }
+  }
+ }
+}

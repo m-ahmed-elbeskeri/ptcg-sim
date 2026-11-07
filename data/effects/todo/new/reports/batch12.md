@@ -1,0 +1,18 @@
+# batch12 missing features (84 Pokémon: 63 exact, 21 approx, 19 needs-R5; 35 Trainer keys: 19 exact, 16 approx, 11 do nothing)
+- Defending can't use attacks, all of them (3): Cubchoo, Beartic, Frosmoth
+- Typed Energy count as a condition or coin count (3): Abomasnow, Suicune, Volcanion
+- "Has an attack named Round" filter (3): Tympole, Palpitoad, Seismitoad
+- Passive protection filtered by attacker (2): Dewgong (Fire/Water attackers), Carracosta (attackers with Special Energy)
+- KO triggers (2): Huntail, Amulet of Hope (Tool KO trigger)
+- Scalers (2): per Colorless in the opponent's Retreat Cost (Iron Bundle), per Tool on my Pokémon (Wash Rotom)
+- Heal filters (2): Lightning-only heal (Clemont's Quick Wit); heal both sides (Grisham)
+- One each:
+  - cost less per Kofu in discard (Veluza); Sel not set by a Search to Bench (Jynx)
+  - Tool discard from the opponent's Active before damage (Seaking)
+  - "opponent's Pokémon was KO'd by this attack" (Golisopod)
+  - Defending attack needs 2 heads (Octillery); count the opponent's hand by filter (Emma)
+  - on-damaged condition on Weakness (Adversity Policy); Tool-granted attacks (TM Fluorite)
+  - Stadium Prize reduction (Legendary Summit); double all healing (Legendary Trench)
+  - Confusion survives evolving (Dizzying Valley); Poisoned Pokémon can't retreat (Roxie's Performance)
+  - hidden-information guess (Tyme)
+- TOOLING: build_pool --only doesn't limit Trainer files, so validating with the old snapshot fails on Round 4 ops; `ShuffleBottom` is undocumented in EFFECTS.md

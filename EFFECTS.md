@@ -514,10 +514,57 @@ Weight `{"owner":"Cynthia"}`, Punk Helmet `{"type":"Darkness"}`, Hop's Choice Ba
 - passive `AttackTwice` (Festival Lead, with `Require StadiumIs`): after the first attack (and promotions) the same
   Pokémon may attack again (`Attack` and `EndTurn` are the only actions)
 
+## FEATURES.md Round 4 additions (F25–F27)
+
+**Attack copying (F25)**
+- attack `CopyAttack{from, filter?, look?, optional?}`: the attacker picks 1 attack of a card from `from` and uses it
+  as this attack. `from`: `OwnBench` (Night Joker `{"owner":"N"}`), `OppActive` (Foul Play, Metronome; Gemstone
+  Mimicry `{"tera":true}`), `OppInPlay` (Skill Thief), `MillTop` (Seek Inspiration: discard my top card; copy only if it
+  matches `{"kind":"Pokemon","rule_box":false}`), `OppTop` (Haughty Order: the top `look` cards of the opponent's deck,
+  shuffled back; `optional`: "you may"). The copied attack's cost is not paid; damage and Weakness/Resistance use the
+  attacker; its own effects (choices included) run normally; attacks that copy are not offered (depth 1); an attack
+  whose `Require`s fail or that is locked by name is not offered. Nothing to copy: the attack does nothing.
+  Put it last, after any `Flip` / `SkipUnless` (Try to Imitate: `[Flip, SkipUnless Heads n:1, CopyAttack]`).
+- passive `PassiveUseBenchAttacks{filter?}` (Mew ex Memory Helix): the Active may use my Benched Pokémon's attacks,
+  paying their cost (with cost modifiers) itself.
+- passive `PassiveUsePrevEvoAttacks` (Relicanth Memory Dive): my evolved Active may use the attacks of the Evolution
+  cards under it.
+- "this Pokémon can't use <attack>" (`LockThisAttackNext`) after a copied attack locks the attack by name.
+
+**Evolution (F26)**
+- Stadium `EvolveAnytime{filter, into}` (Forest of Vitality: Grass into Grass the turn it was played, not on the
+  player's first turn); passive `PassiveEvolveEarly` with `Require`s (Eevee `SelfActive`, Karrablast, Luxio);
+  passive `PassiveEvolvesInto{filter}` (Eevee ex Rainbow DNA: `{"ex":true,"evolves_from":"Eevee"}`, from hand).
+- `EvolveFromDeck{target: Self|Sel|Choose, from?: Deck|Hand, filter?, n?: 1, where?, pokemon?, ignore_turn?}`: put a
+  card matching `filter` that evolves from the target onto it (no OnEvolve trigger). `Choose`: up to `n` different
+  Pokémon of mine matching `pokemon` (in `where`), each picked then searched for; X = Pokémon evolved, Sel = them.
+  Unless `ignore_turn`, the target can't have been put into play / evolved this turn, and not on my first turn
+  (Grand Tree); attacks and abilities that evolve use `ignore_turn: true` (Ascension, Salvatore).
+  Grand Tree: `action: [EvolveFromDeck{Choose, filter {stage:1}, pokemon {stage:0}}, SkipUnless XGe 1, EvolveFromDeck{Sel,
+  filter {stage:2}, ignore_turn}]`.
+- `Devolve{side?: Me|Opp, target?: Target|Choose|Active|All, filter?, any_number?, dest?: Hand|Deck|Discard}`: the highest
+  Stage card (`any_number`: the player picks how many Evolution cards) goes to its owner's hand / deck; the Pokémon
+  can't evolve again this turn, loses Special Conditions and effects of attacks. Trainer target `OwnEvolved` is inferred
+  (Strange Timepiece, with `target_filter`).
+- ability marker `PlayOnlyBySwap` (Palafin ex): can't be played from hand to evolve or evolved into from the deck;
+  trigger `"OnToBench"` (Palafin Zero to Hero, with `SwapFromDeck`) / `"OnToActive"` (Buzzing Boost): when the Pokémon
+  moves Active → Bench / Bench → Active during my turn (once per turn), after the effect that moved it.
+- attack marker `FirstTurnAttack` (Precocious Evolution: usable on the first player's first turn).
+
+**Bench size (F27)**
+- Stadium `BenchSize{n, cond?}` (Area Zero Underdepths: `n: 8, cond: HaveTera`). A player with more Benched
+  Pokémon than allowed discards one at a time (their choice, `Purpose::BenchDiscard`) until it fits; when the
+  Stadium leaves play, the player who played it discards first. Checked at the end of each action in the main phase.
+
+**Other**
+- ability trigger `"InHand"` + `BenchSelfFromHand` (Talonflame ex Excited Dive: `Action::HandAbility(h)`).
+- `MoveEnergy{…, one_target: true}`: every unit goes to the same recipient ("to 1 of your Benched Pokémon").
+- `PerTypeEnergyAll{…, also: type}` ("each Fire Energy and each Lightning Energy"); Search `rest: "ShuffleBottom"`.
+- cond `SelfHpLeftLe{n}` (Pidove: remaining HP ≤ n).
+
 ## Not yet in the language
 
 If a card needs one of these, encode what you can, add an `approx` note, and list the missing op in your report:
-- copying attacks;
-- 8-slot Bench;
-- devolving, same-turn evolution, evolving from the deck (FEATURES.md Round 4);
-- energy-type changes.
+- energy-type changes;
+- per-Pokémon damage scalers by attached energy type (Armarouge Flame Legion), Trainer coin-flip locks (Quaking
+  Fist), "takes N more damage during your next turn" (Pouncing Trap).

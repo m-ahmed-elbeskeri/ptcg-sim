@@ -1,0 +1,22 @@
+# batch11 missing features (124 Pokémon: 96 exact, 28 approx, 25 of them needs-R5; nothing stronger than printed)
+- Scalers (7):
+  - per Tool attached to all Pokémon (Bronzong); per card in my hand (Galarian Meowth)
+  - per own Pokémon with damage counters (Aggron, Gourgeist ex)
+  - per Colorless in the opponent's Active's Retreat Cost (Marshadow, Grimmsnarl)
+  - the opponent flips per Benched Pokémon, damage per tails (TR Hypno)
+- PerOppCounter over ALL the opponent's Pokémon (2): Azelf, Trevenant
+- Conditions (2): opponent's Active has a Special Condition (Mismagius); opponent's Active is Confused (Tapu Lele)
+- Heal 1 chosen Benched Pokémon; Heal Choose needs a filter (2): Comfey, Meloetta
+- Self "can't retreat next turn" (1): Skarmory Roost
+- Damage reduction only vs Evolution attackers (1): Bronzong Metal Block
+- Discard Tools from a specific Pokémon (2): Melmetal Reforged Axe, Zamazenta Fend Off
+- Damage to each of my own Pokémon matching a filter (1): Drifblim
+- Random discard from the opponent's hand (2): Gourgeist ex, Sharpedo
+- Random cards from hand into the deck, coin until tails (1): Houndstone
+- Opponent chooses cards to shuffle into their deck (1): Banette Cursed Words
+- Next-turn locks on the Defending Pokémon (3): turn ends if they attach Energy (Hypno); can't attach Energy (Trevenant); must flip to attack (Palossand)
+- Search count from a coin-until-tails count (1): Gholdengo All-You-Can-Grab
+- Draw equal to the opponent's hand size after shuffling my hand in (1): Mr. Mime Mimic
+- Benched Pokémon to hand from an attack (1): Swoobat
+- KO a chosen Benched Pokémon (1): TR Exeggutor Tri Kinesis
+- Hand reveal, information only (1): Drowzee

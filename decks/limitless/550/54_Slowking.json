@@ -1,0 +1,224 @@
+{
+ "placing": 54,
+ "archetype": "Slowking",
+ "list_id": "27475",
+ "cards": [
+  {
+   "count": 3,
+   "name": "Slowpoke",
+   "set": "SCR",
+   "number": "57",
+   "pool_index": 1607
+  },
+  {
+   "count": 3,
+   "name": "Slowking",
+   "set": "SCR",
+   "number": "58",
+   "pool_index": 1602
+  },
+  {
+   "count": 1,
+   "name": "Dunsparce",
+   "set": "JTG",
+   "number": "120",
+   "pool_index": 440
+  },
+  {
+   "count": 1,
+   "name": "Dunsparce",
+   "set": "TEF",
+   "number": "128",
+   "pool_index": 441
+  },
+  {
+   "count": 2,
+   "name": "Dudunsparce",
+   "set": "TEF",
+   "number": "129",
+   "pool_index": 438
+  },
+  {
+   "count": 2,
+   "name": "Kyurem",
+   "set": "SFA",
+   "number": "47",
+   "pool_index": 883
+  },
+  {
+   "count": 1,
+   "name": "Latias ex",
+   "set": "SSP",
+   "number": "76",
+   "pool_index": 912
+  },
+  {
+   "count": 1,
+   "name": "Fezandipiti ex",
+   "set": "ASC",
+   "number": "142",
+   "pool_index": 547
+  },
+  {
+   "count": 1,
+   "name": "Shaymin",
+   "set": "DRI",
+   "number": "10",
+   "pool_index": 1549
+  },
+  {
+   "count": 1,
+   "name": "Tatsugiri",
+   "set": "TWM",
+   "number": "131",
+   "pool_index": 1719
+  },
+  {
+   "count": 1,
+   "name": "Conkeldurr",
+   "set": "TWM",
+   "number": "105",
+   "pool_index": 303
+  },
+  {
+   "count": 1,
+   "name": "Regigigas",
+   "set": "PRE",
+   "number": "86",
+   "pool_index": 1437
+  },
+  {
+   "count": 1,
+   "name": "Smoochum",
+   "set": "SSP",
+   "number": "75",
+   "pool_index": 1615
+  },
+  {
+   "count": 1,
+   "name": "Lillie's Clefairy ex",
+   "set": "JTG",
+   "number": "56",
+   "pool_index": 927
+  },
+  {
+   "count": 1,
+   "name": "Zoroark",
+   "set": "WHT",
+   "number": "62",
+   "pool_index": 1995
+  },
+  {
+   "count": 1,
+   "name": "Munkidori",
+   "set": "TWM",
+   "number": "95",
+   "pool_index": 1198
+  },
+  {
+   "count": 1,
+   "name": "Annihilape",
+   "set": "SSP",
+   "number": "100",
+   "pool_index": 81
+  },
+  {
+   "count": 4,
+   "name": "Team Rocket's Petrel",
+   "set": "DRI",
+   "number": "176",
+   "pool_index": 2244
+  },
+  {
+   "count": 4,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 1,
+   "name": "Lana's Aid",
+   "set": "TWM",
+   "number": "155",
+   "pool_index": 2144
+  },
+  {
+   "count": 4,
+   "name": "Poké Pad",
+   "set": "POR",
+   "number": "81",
+   "pool_index": 2190
+  },
+  {
+   "count": 4,
+   "name": "Night Stretcher",
+   "set": "ASC",
+   "number": "196",
+   "pool_index": 2177
+  },
+  {
+   "count": 3,
+   "name": "Wondrous Patch",
+   "set": "PFL",
+   "number": "94",
+   "pool_index": 2263
+  },
+  {
+   "count": 2,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 1,
+   "name": "Precious Trolley",
+   "set": "SSP",
+   "number": "185",
+   "pool_index": 2199
+  },
+  {
+   "count": 1,
+   "name": "Energy Search",
+   "set": "POR",
+   "number": "72",
+   "pool_index": 2088
+  },
+  {
+   "count": 1,
+   "name": "Switch",
+   "set": "MEG",
+   "number": "130",
+   "pool_index": 2232
+  },
+  {
+   "count": 4,
+   "name": "Academy at Night",
+   "set": "SFA",
+   "number": "54",
+   "pool_index": 2009
+  },
+  {
+   "count": 4,
+   "name": "Telepathic Psychic Energy",
+   "set": "POR",
+   "number": "88",
+   "pool_index": 39
+  },
+  {
+   "count": 3,
+   "name": "Psychic Energy",
+   "set": "MEE",
+   "number": "13",
+   "pool_index": 34
+  },
+  {
+   "count": 1,
+   "name": "Darkness Energy",
+   "set": "MEE",
+   "number": "15",
+   "pool_index": 14
+  }
+ ]
+}

@@ -1970,3 +1970,65 @@ after 17.7k / 17.2k / 18.6k (median 17.7k); the synthetic bench pool sets none o
 
 **Left for Round 4**: F25 (attack copying: N's Zoroark ex, Slowking, Mew ex, TR Mimikyu, Ethan's Sudowoodo, Zoroark),
 F26 (Forest of Vitality, Dwebble, Eevee, Eevee ex, Salvatore, Grand Tree, Strange Timepiece), F27 (Area Zero Underdepths).
+
+---------------------------------------------------------------------------------------------------
+
+## Implementation notes (Round 4)
+
+Implemented: F25, F26, F27, plus the Round-4 needs of the encoding agents' cards (`needs-R4`). Tests:
+`tests/features.rs` (end of the file, synthetic pool `SYN4`, a Round-4 fuzz, a heuristic/greedy smoke test, real-card
+tests). Language: `EFFECTS.md` ("FEATURES.md Round 4 additions"). A temporary 6,000-game random fuzz over every real deck
+with debug assertions (determinize every 3rd decision, card conservation, no single-option decision) passed
+(295k decisions, 142 copy choices, 93k steps with a Bench above 5) and was removed again.
+
+**F25 (attack copying) as built.** `CopyAttack{from: OwnBench|OppActive|OppInPlay|MillTop|OppTop, filter, look,
+optional}` is pass 0 (bit in `AttackDef.pass0`). It fills `Game.copy_src` (≤ 10 cards, deduplicated) and opens a
+`PickOpt` over their attacks (`Game::copy_option(k)` enumerates them deterministically: no option payload array is
+stored, the cards are). Not offered: attacks that copy (depth 1), attacks whose `Require`s fail for the attacker,
+attacks locked by name. `start_copy` re-targets `AttackCtx.card/atk` and restarts the interpreter at pass 0 / idx 0
+with the copied base damage; the attacker (`AttackCtx.attacker`, used for W/R, shields, `TurnPrizeBonus` —
+**fixed**: it read `atk.card`) is unchanged, the cost is never paid. Nothing to copy / declined → `af::FAIL`.
+OppTop (Persian ex) shuffles the revealed cards back at once (the options are the stored cards, so determinize can't
+change them). Memory Helix: `Action::Attack(ATK_BENCH | b << 3 | j)` (codes ≥ 0x80) for each distinct Benched card,
+paid by the Active through `attack_missing_of / attack_cost_of(card)` (F20 modifiers of the payer apply);
+`Game::attack_of(code)` decodes. Memory Dive (Relicanth): `ATK_PREV | k << 3 | j` (0x40..0x7f) for the cards under the
+Active. **Design change:** instead of hashing names into `atk_lock`, a lock from a copied attack is one per-player
+record (`Player.clock_uid/card/idx/turn`), and `copy_locked` compares names against it and against the printed
+attacks locked in `atk_lock`. `Player.last_atk_def` (the card whose attack was used) feeds `UsedAttackLastTurn`.
+Bots: `attack_estimate(card, j, depth)` (a copying attack = its best option; milled / revealed: flat 40), hint = the
+best-estimated option.
+
+**F26 (evolution rules).** `Game::can_evolve(q, s, card)` replaces the inline check: `evolve_lock_turn`,
+`Slot.no_evolve_turn` (new: set by devolving), name relation or `PassiveEvolvesInto`, then the normal timing or
+`PassiveEvolveEarly` or a Stadium `EvolveAnytime` (not on the player's first turn; chaining Basic → Stage 1 → Stage 2
+the same turn is allowed, as with Forest of Giant Plants). `EvolveFromDeck{target: Self|Sel|Choose, from: Deck|Hand,
+filter, n, where, pokemon, ignore_turn}`: Choose = PickSlot (min 0) then the card pick (`Dst::Evolve`, the existing
+Rare Candy destination; PickRule `evolve_onto`), repeated up to n different Pokémon (marks in `mhits`); X = evolved,
+Sel = them. **Deviation (`chain`):** Grand Tree is three composable effects (`Choose` Stage 1, `SkipUnless XGe 1`,
+`Sel` Stage 2 with `ignore_turn`). **Rules reading:** effects that evolve (attacks such as Ascension, Salvatore, Pidove,
+Phantump) are not bound by "can't evolve the turn it was played / on your first turn" (those restrict playing an
+Evolution card from hand); Salvatore's text exempts set-up / this-turn Pokémon explicitly, so it ignores the
+first-turn rule too (§F26 had kept it). `Devolve{side, target: Target|Choose|Active|All, filter, any_number, dest}`:
+`PickAmount` for "any number" (Strange Timepiece, Trainer target `OwnEvolved`), clears Special Conditions and
+attack effects, sets `no_evolve_turn`; a KO from the lower HP is the normal mid-turn / after-attack KO check.
+Palafin: trigger `OnToBench` / `OnToActive` (Yanmega) recorded by `swap_active` / promotion as `Game.down_uid/up_uid`
+and resolved at the end of the action (once per turn per Pokémon); Palafin ex `PlayOnlyBySwap` blocks hand and deck
+evolution. Exeggcute: attack marker `FirstTurnAttack`.
+
+**F27 (8-slot Bench).** `MAX_SLOTS = 9`, `BENCH = 5`; `Game::bench_max(q)` / `bench_room(q)` replace every hard-coded 6
+(setup, PlayBasic, Search to Bench, `BenchSpace`, `put_in_play` capacity); `mhits`, `ko_cards` (and `ko_by_atk: u16`)
+sized to 9; the per-ability "seen" arrays in `attack_damage` were indexed by slot (would have overflowed). Shrink rule:
+`check_bench` at the end of every action while the phase is Main (after KOs / promotions, so a player who lost its last
+Tera discards right after the KO is resolved, at the latest at the start of the next turn): `PickSlot` with
+`Purpose::BenchDiscard` over the own Bench, one Pokémon (and its cards) per decision until it fits;
+`Game.bench_first` = the owner of the Stadium that last left play goes first. PickSlot codes (side << 4 | slot) fit.
+
+**Also added** (cards that needed them): `Action::HandAbility(h)` + trigger `InHand` + `BenchSelfFromHand`
+(Talonflame ex), `MoveEnergy.one_target`, `PerTypeEnergyAll.also`, Search `rest: ShuffleBottom`, cond `SelfHpLeftLe`,
+`PerBenchWithEnergy` (Armarouge), `DefenderVulnerableNext` (Stunfisk; `Slot.vuln_turn/amt`), `OppTrainerCoinNext`
+(Seismitoad Quaking Fist: a tails Trainer is discarded but counts as played). Feature flags `Pool.feat.bench_size,
+evolve_mod, bench_attacks, hand_ability, to_bench`.
+
+**State:** Slot 104 → 110 B, Player 1.68 KB, Game 2.7 → 3.5 KB. **Performance** (`ptcg bench --games 40000`, random,
+1 core, interleaved with the pre-Round-4 binary, 9 runs each): base median 14.8k games/s, after 14.7k (the machine is
+noisy: 13–16k); identical decisions/game (trajectories unchanged for pools without the new cards).

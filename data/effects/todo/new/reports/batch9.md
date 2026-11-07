@@ -1,0 +1,18 @@
+# batch9 missing features (124 Pokémon; items 129 exact, 28 approx, 25 needs-R5; 1 needs-R4: Karrablast)
+- Heal by the damage done (4): Iron Moth, Volcarona, Paras, Trevenant Giga Drain
+- Opponent's Active is Burned (4): Camerupt, Centiskorch, Mega Camerupt ex, Slugma; status attacker filter (Heatran Lava Wall)
+- Per Tool attached to all my Pokémon (2): Heat Rotom, Mow Rotom
+- Random discard from the opponent's hand (2): Talonflame, Scovillain ex
+- Negative per-counter scaler (1): Mega Pyroar ex
+- Coins per Energy on both Actives (1): Exeggutor
+- Per Special Condition on the opponent's Active (1): Cradily
+- Look at the top card, keep or discard (1): Litwick
+- Mill both decks and count Energy (1): Magcargo ex
+- Count of Fire Energy in play (1): Entei
+- Active has no Retreat Cost (1): Carnivine
+- Prevent damage <=N (1): Metapod Harden
+- "You have a Stadium in play" (stadium owner) (1): Dhelmise me1-18 -- TOURNAMENT CARD (decks 583/33, 583/40)
+- Scaling PassiveHp (1): Brambleghast
+- Heal a chosen Benched Pokémon only (1): Ho-Oh
+- Shuffle any opponent Pokémon, including the Active, into the deck (1): Shiftry Reversing Gust
+- "If you healed any damage" condition (1): Whimsicott Wafting Heal

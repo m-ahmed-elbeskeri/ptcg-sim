@@ -1,0 +1,2007 @@
+{
+ "_doc": "new10 (data/effects/todo/new/batch10.json)",
+ "sv6-20": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "PassiveBenchShield",
+     "damage": true,
+     "effects": true,
+     "filter": {
+      "ability": "Storehouse Hideaway"
+     }
+    }
+   ]
+  }
+ },
+ "sv6-21": {
+  "attacks": {
+   "Tea Server": {
+    "effects": [
+     {
+      "op": "Search",
+      "n": 1,
+      "min": 1,
+      "from": "Discard",
+      "filter": {
+       "kind": "BasicEnergy",
+       "type": "Grass"
+      }
+     }
+    ]
+   },
+   "Surprise Attack": {
+    "effects": [
+     {
+      "op": "CoinOrFail"
+     }
+    ]
+   }
+  }
+ },
+ "sv8-14": {
+  "attacks": {
+   "Triple Draw": {
+    "effects": [
+     {
+      "op": "Draw",
+      "n": 3
+     }
+    ]
+   },
+   "Counterturn": {
+    "effects": [
+     {
+      "op": "SkipIf",
+      "cond": {
+       "c": "MyDeckGe",
+       "n": 4
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 200
+     }
+    ]
+   }
+  }
+ },
+ "sv5-8": {
+  "ability": {
+   "trigger": "OnDamaged",
+   "active_only": true,
+   "effects": [
+    {
+     "op": "StatusAttacker",
+     "status": "Poisoned"
+    }
+   ]
+  }
+ },
+ "sv5-9": {
+  "ability": {
+   "trigger": "OnDamaged",
+   "active_only": true,
+   "effects": [
+    {
+     "op": "StatusAttacker",
+     "status": "Poisoned"
+    }
+   ]
+  },
+  "attacks": {
+   "Bind Down": {
+    "effects": [
+     {
+      "op": "OppNoRetreat"
+     }
+    ]
+   }
+  }
+ },
+ "sv8-6": {
+  "attacks": {
+   "Wander About": {
+    "effects": [
+     {
+      "op": "SwitchSelf"
+     }
+    ]
+   }
+  }
+ },
+ "sv5-4": {
+  "attacks": {
+   "Comet Slap": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 3,
+      "per": 30
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "me1-13": {
+  "attacks": {
+   "Nap": {
+    "effects": [
+     {
+      "op": "HealSelf",
+      "amount": 20
+     }
+    ]
+   }
+  }
+ },
+ "sv5-3": {
+  "attacks": {
+   "Rigidify": {
+    "effects": [
+     {
+      "op": "ReduceDamageNext",
+      "amount": 30
+     }
+    ]
+   }
+  }
+ },
+ "rsv10pt5-2": {
+  "ability": {
+   "trigger": "Activated",
+   "effects": [
+    {
+     "op": "HealAll",
+     "amount": 20,
+     "where": "Active"
+    }
+   ]
+  }
+ },
+ "dlr-8": {
+  "attacks": {
+   "Overrun": {
+    "effects": [
+     {
+      "op": "Snipe",
+      "amount": 20
+     }
+    ]
+   }
+  }
+ },
+ "rsv10pt5-9": {
+  "attacks": {
+   "Acid Spray": {
+    "effects": [
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 1
+     },
+     {
+      "op": "DiscardEnergy",
+      "who": "OppActive",
+      "n": 1
+     }
+    ]
+   }
+  }
+ },
+ "sv9-12": {
+  "attacks": {
+   "Shell Smack": {
+    "effects": [
+     {
+      "op": "Shield",
+      "damage": true,
+      "coin": true
+     }
+    ]
+   }
+  }
+ },
+ "sv10-6": {
+  "attacks": {
+   "Damage Rush": {
+    "effects": [
+     {
+      "op": "CoinUntilTails",
+      "per": 50
+     }
+    ]
+   },
+   "Mega Drain": {
+    "effects": [
+     {
+      "op": "HealSelf",
+      "amount": 30
+     }
+    ]
+   }
+  }
+ },
+ "sv5-7": {
+  "attacks": {
+   "Knuckle Impact": {
+    "effects": [
+     {
+      "op": "CantAttackNext"
+     }
+    ]
+   }
+  }
+ },
+ "sv5-6": {
+  "attacks": {
+   "Double Headbutt": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 2,
+      "per": 10
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "me2pt5-13": {
+  "attacks": {
+   "Stun Spore": {
+    "effects": [
+     {
+      "op": "CoinStatus",
+      "status": "Paralyzed"
+     }
+    ]
+   },
+   "Energy Straw": {
+    "effects": [],
+    "damage": 0,
+    "approx": "needs-R5: damage per Energy card in the opponent's (revealed) hand; does nothing"
+   }
+  }
+ },
+ "zsv10pt5-2": {
+  "attacks": {
+   "Wrap": {
+    "effects": [
+     {
+      "op": "CoinStatus",
+      "status": "Paralyzed"
+     }
+    ]
+   }
+  }
+ },
+ "me3-4": {
+  "attacks": {
+   "Reckless Charge": {
+    "effects": [
+     {
+      "op": "SelfDamage",
+      "amount": 10
+     }
+    ]
+   }
+  }
+ },
+ "me55-8": {
+  "ability": {
+   "trigger": "Activated",
+   "effects": [
+    {
+     "op": "Flip"
+    },
+    {
+     "op": "SkipUnless",
+     "cond": {
+      "c": "Heads"
+     },
+     "n": 1
+    },
+    {
+     "op": "Search",
+     "n": 1,
+     "filter": {
+      "kind": "Pokemon"
+     }
+    }
+   ]
+  },
+  "attacks": {
+   "Poison Powder": {
+    "effects": [
+     {
+      "op": "Status",
+      "status": "Poisoned"
+     }
+    ]
+   }
+  }
+ },
+ "me3-2": {
+  "attacks": {
+   "Poison Ring": {
+    "effects": [
+     {
+      "op": "Status",
+      "status": "Poisoned"
+     },
+     {
+      "op": "OppNoRetreat"
+     }
+    ]
+   }
+  }
+ },
+ "me3-1": {
+  "attacks": {
+   "Gooey Thread": {
+    "effects": [
+     {
+      "op": "OppNoRetreat"
+     }
+    ]
+   }
+  }
+ },
+ "sv9-17": {
+  "attacks": {
+   "Magical Leaf": {
+    "effects": [
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 2
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 30
+     },
+     {
+      "op": "HealSelf",
+      "amount": 30
+     }
+    ]
+   }
+  }
+ },
+ "dlr-12": {
+  "attacks": {
+   "Play Rough": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 1,
+      "per": 20
+     }
+    ]
+   }
+  }
+ },
+ "sv9-16": {
+  "attacks": {
+   "Tons of Treading": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 3,
+      "per": 10
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "me2pt5-251": {
+  "attacks": {
+   "Magical Leaf": {
+    "effects": [
+     {
+      "op": "HealSelf",
+      "amount": 30
+     }
+    ]
+   }
+  }
+ },
+ "sv6-7": {
+  "attacks": {
+   "Redirected Sunlight": {
+    "effects": [],
+    "damage": 0,
+    "approx": "needs-R5: damage per Fire Energy attached to all of the opponent's Pokémon (PerOppEnergyAll counts every type); does nothing"
+   },
+   "Mega Drain": {
+    "effects": [
+     {
+      "op": "HealSelf",
+      "amount": 30
+     }
+    ]
+   }
+  }
+ },
+ "sv6-6": {
+  "attacks": {
+   "Bullet Seed": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 4,
+      "per": 10
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "dlr-3": {
+  "attacks": {
+   "Frightening Pattern": {
+    "effects": [
+     {
+      "op": "LockDefenderAttack"
+     }
+    ],
+    "approx": "needs-R5: 'the Defending Pokémon can't use attacks' approximated by locking 1 of its attacks (attacker's pick); weaker"
+   },
+   "Bug Out": {
+    "effects": [],
+    "damage": 0,
+    "approx": "needs-R5: reveal the bottom 7 cards, count Pokémon with the Bug Out attack, shuffle those back, discard the rest; does nothing"
+   }
+  }
+ },
+ "me1-6": {
+  "attacks": {
+   "Poison Powder": {
+    "effects": [
+     {
+      "op": "Status",
+      "status": "Poisoned"
+     }
+    ]
+   }
+  }
+ },
+ "me1-7": {
+  "attacks": {
+   "Absorb": {
+    "effects": [
+     {
+      "op": "HealSelf",
+      "amount": 30
+     }
+    ]
+   },
+   "Pumped-Up Whip": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "SelfEnergyGe",
+       "n": 6
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 140
+     }
+    ]
+   }
+  }
+ },
+ "sv6-2": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "PassiveReduce",
+     "amount": 30
+    }
+   ]
+  },
+  "attacks": {
+   "Loom Over": {
+    "effects": [],
+    "damage": 0,
+    "approx": "needs-R5: '150 minus 10 per damage counter on this Pokémon' (no negative scaler); does nothing so it is never stronger than printed"
+   }
+  }
+ },
+ "sv7-18": {
+  "attacks": {
+   "Mega Drain": {
+    "effects": [
+     {
+      "op": "HealSelf",
+      "amount": 30
+     }
+    ]
+   }
+  }
+ },
+ "me55-5": {
+  "attacks": {
+   "Rally Back": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "KoLastTurn",
+       "by_attack": true
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 90
+     }
+    ]
+   }
+  }
+ },
+ "sv5-11": {
+  "attacks": {
+   "Ramming Shell": {
+    "effects": [
+     {
+      "op": "ReduceDamageNext",
+      "amount": 20
+     }
+    ]
+   }
+  }
+ },
+ "sv5-10": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "PassiveReduce",
+     "amount": 20
+    }
+   ]
+  }
+ },
+ "dlr-9": {
+  "attacks": {
+   "Double Draw": {
+    "effects": [
+     {
+      "op": "Draw",
+      "n": 2
+     }
+    ]
+   }
+  }
+ },
+ "rsv10pt5-10": {
+  "attacks": {
+   "Giga Drain": {
+    "effects": [],
+    "approx": "needs-R5: heal equal to the damage done to the opponent's Active; heal left out (weaker)"
+   },
+   "Emerald Blade": {
+    "effects": [
+     {
+      "op": "CantAttackNext"
+     }
+    ]
+   }
+  }
+ },
+ "sv9-15": {
+  "attacks": {
+   "Leaf Drain": {
+    "effects": [
+     {
+      "op": "HealSelf",
+      "amount": 30
+     }
+    ]
+   }
+  }
+ },
+ "sv8-15": {
+  "attacks": {
+   "Hazardous Greed": {
+    "effects": [
+     {
+      "op": "SkipIf",
+      "cond": {
+       "c": "MyDeckGe",
+       "n": 4
+      },
+      "n": 1
+     },
+     {
+      "op": "DamageMulti",
+      "targets": 2,
+      "amount": 120,
+      "where": "Bench"
+     }
+    ]
+   },
+   "Entangling Whip": {
+    "effects": [
+     {
+      "op": "Search",
+      "n": 3,
+      "min": 3,
+      "from": "Top",
+      "look": 3,
+      "dest": "Discard",
+      "reveal": false
+     }
+    ]
+   }
+  }
+ },
+ "me2pt5-14": {
+  "attacks": {
+   "Trading Places": {
+    "effects": [
+     {
+      "op": "SwitchSelf"
+     }
+    ]
+   }
+  }
+ },
+ "me2pt5-12": {
+  "ability": {
+   "trigger": "OnEvolve",
+   "effects": [
+    {
+     "op": "Search",
+     "n": 1,
+     "filter": {
+      "kind": "Pokemon",
+      "name": "Silcoon"
+     },
+     "alt": {
+      "kind": "Pokemon",
+      "name": "Cascoon"
+     },
+     "dest": "Bench"
+    }
+   ]
+  }
+ },
+ "sv10-3": {
+  "ability": {
+   "trigger": "Activated",
+   "effects": [
+    {
+     "op": "Require",
+     "cond": {
+      "c": "SelfActive"
+     }
+    },
+    {
+     "op": "Require",
+     "cond": {
+      "c": "SelfMovedUp"
+     }
+    },
+    {
+     "op": "Search",
+     "n": 3,
+     "filter": {
+      "kind": "BasicEnergy",
+      "type": "Grass"
+     },
+     "dest": "Attach",
+     "to": {
+      "where": "Self"
+     }
+    }
+   ],
+   "approx": "usable any time during the turn it moved up (printed: when it moves to the Active Spot)"
+  },
+  "attacks": {
+   "Jet Cyclone": {
+    "effects": [
+     {
+      "op": "MoveEnergy",
+      "from": "Self",
+      "to": "OwnBench",
+      "n": 3
+     }
+    ],
+    "approx": "the 3 Energy may go to different Benched Pokémon (printed: 1 of your Benched Pokémon)"
+   }
+  }
+ },
+ "sv9-46": {
+  "attacks": {
+   "Electromagnetic Catapult": {
+    "effects": [
+     {
+      "op": "CoinUntilTails",
+      "per": 70
+     }
+    ],
+    "damage": 0
+   },
+   "Megaton Fall": {
+    "effects": [
+     {
+      "op": "SelfDamage",
+      "amount": 40
+     }
+    ]
+   }
+  }
+ },
+ "sv8-62": {
+  "attacks": {
+   "Add On": {
+    "effects": [
+     {
+      "op": "Draw",
+      "n": 1
+     }
+    ]
+   }
+  }
+ },
+ "rsv10pt5-32": {
+  "attacks": {
+   "Electrobullet": {
+    "effects": [
+     {
+      "op": "Snipe",
+      "amount": 30
+     }
+    ]
+   }
+  }
+ },
+ "sv7-48": {
+  "attacks": {
+   "Double Voltage": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 2,
+      "per": 20
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "sv7-49": {
+  "attacks": {
+   "Disorienting Flash": {
+    "effects": [
+     {
+      "op": "Status",
+      "status": "Confused"
+     }
+    ],
+    "approx": "needs-R5: Confusion with 8 damage counters instead of 3; normal Confusion (weaker)"
+   },
+   "Thunderous Bolt": {
+    "effects": [
+     {
+      "op": "CantAttackNext"
+     }
+    ]
+   }
+  }
+ },
+ "zsv10pt5-32": {
+  "attacks": {
+   "Thunder Fang": {
+    "effects": [
+     {
+      "op": "CoinStatus",
+      "status": "Paralyzed"
+     }
+    ]
+   },
+   "Buzz Flip": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 4,
+      "per": 100
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "dlr-32": {
+  "attacks": {
+   "Thunderbolt": {
+    "effects": [
+     {
+      "op": "DiscardEnergy",
+      "who": "Self",
+      "all": true
+     }
+    ]
+   }
+  }
+ },
+ "sv7-46": {
+  "attacks": {
+   "Collect": {
+    "effects": [
+     {
+      "op": "Draw",
+      "n": 1
+     }
+    ]
+   }
+  }
+ },
+ "dlr-31": {
+  "attacks": {
+   "Body Slam": {
+    "effects": [
+     {
+      "op": "CoinStatus",
+      "status": "Paralyzed"
+     }
+    ]
+   },
+   "Voltaic Hammer": {
+    "effects": [
+     {
+      "op": "DiscardEnergy",
+      "who": "Self",
+      "n": 20,
+      "upto": true,
+      "filter": {
+       "kind": "BasicEnergy"
+      }
+     },
+     {
+      "op": "PerX",
+      "per": 60
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "sv7-47": {
+  "attacks": {
+   "Unleash Lightning": {
+    "effects": [],
+    "damage": 0,
+    "approx": "needs-R5: 'during your next turn, your Pokémon can't attack' (team-wide lock); CantAttackNext alone would be stronger than printed, so the attack does nothing"
+   }
+  }
+ },
+ "sv5-54": {
+  "attacks": {
+   "Short-Circuit Knuckle": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "OppActiveType",
+       "etype": "Water"
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 120
+     }
+    ],
+    "approx": "needs-R5: condition 'opponent has any Water Pokémon in play'; only checks their Active (weaker)"
+   }
+  }
+ },
+ "me5-23": {
+  "attacks": {
+   "Collect": {
+    "effects": [
+     {
+      "op": "Draw",
+      "n": 1
+     }
+    ]
+   }
+  }
+ },
+ "sv10-76": {
+  "attacks": {
+   "Flash Impact": {
+    "effects": [
+     {
+      "op": "PlaceOwnCounters",
+      "n": 4
+     }
+    ],
+    "approx": "needs-R5: 40 damage to 1 of your own Benched Pokémon; done as 4 damage counters on this Pokémon (also when the Bench is empty)"
+   }
+  }
+ },
+ "me4-30": {
+  "attacks": {
+   "Minor Errand-Running": {
+    "effects": [
+     {
+      "op": "Search",
+      "n": 2,
+      "filter": {
+       "kind": "BasicEnergy"
+      }
+     }
+    ]
+   },
+   "Sky Return": {
+    "effects": [
+     {
+      "op": "SelfToHand"
+     }
+    ]
+   }
+  }
+ },
+ "sv6-69": {
+  "attacks": {
+   "Sky Wave": {
+    "effects": [
+     {
+      "op": "SpreadBench",
+      "amount": 10,
+      "both": true
+     }
+    ]
+   }
+  }
+ },
+ "me1-53": {
+  "attacks": {
+   "Dazzle Blast": {
+    "effects": [
+     {
+      "op": "Status",
+      "status": "Confused"
+     }
+    ]
+   }
+  }
+ },
+ "sv6-71": {
+  "attacks": {
+   "Wild Charge": {
+    "effects": [
+     {
+      "op": "SelfDamage",
+      "amount": 20
+     }
+    ]
+   }
+  }
+ },
+ "me1-52": {
+  "attacks": {
+   "Double Scratch": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 2,
+      "per": 10
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "sv6-70": {
+  "attacks": {
+   "Collect": {
+    "effects": [
+     {
+      "op": "Draw",
+      "n": 1
+     }
+    ]
+   }
+  }
+ },
+ "sv9-47": {
+  "attacks": {
+   "Voltaic Chain": {
+    "effects": [
+     {
+      "op": "PerEnergy",
+      "per": 20,
+      "etype": "Lightning"
+     }
+    ],
+    "approx": "needs-R5: count Lightning Energy on all of your Iono's Pokémon (no owner filter on energy counts); counts only this Pokémon's (weaker)"
+   }
+  }
+ },
+ "sv5-62": {
+  "attacks": {
+   "Destructo-Press": {
+    "effects": [
+     {
+      "op": "Search",
+      "n": 5,
+      "min": 5,
+      "from": "Top",
+      "look": 5,
+      "filter": {
+       "future": true
+      },
+      "dest": "Discard",
+      "rest": "Shuffle"
+     },
+     {
+      "op": "PerX",
+      "per": 70
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "rsv10pt5-34": {
+  "attacks": {
+   "Discharge": {
+    "effects": [
+     {
+      "op": "DiscardEnergy",
+      "who": "Self",
+      "all": true,
+      "filter": {
+       "kind": "Energy",
+       "type": "Lightning"
+      }
+     },
+     {
+      "op": "PerX",
+      "per": 50
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "rsv10pt5-33": {
+  "attacks": {
+   "Surprise Attack": {
+    "effects": [
+     {
+      "op": "CoinOrFail"
+     }
+    ]
+   }
+  }
+ },
+ "me1-46": {
+  "attacks": {
+   "Thunder Shock": {
+    "effects": [
+     {
+      "op": "CoinStatus",
+      "status": "Paralyzed"
+     }
+    ]
+   }
+  }
+ },
+ "sv8-60": {
+  "attacks": {
+   "Mighty Magnetism": {
+    "effects": [
+     {
+      "op": "Status",
+      "status": "Confused"
+     },
+     {
+      "op": "OppNoRetreat"
+     }
+    ]
+   },
+   "Zap Cannon": {
+    "effects": [
+     {
+      "op": "LockThisAttackNext"
+     }
+    ]
+   }
+  }
+ },
+ "me4-27": {
+  "attacks": {
+   "Thunder Wave": {
+    "effects": [
+     {
+      "op": "CoinStatus",
+      "status": "Paralyzed"
+     }
+    ]
+   }
+  }
+ },
+ "dlr-42": {
+  "attacks": {
+   "Flashing Bolt": {
+    "effects": [
+     {
+      "op": "LockThisAttackNext"
+     }
+    ]
+   }
+  }
+ },
+ "mep-82": {
+  "ability": {
+   "trigger": "OnDamaged",
+   "active_only": true,
+   "ko_only": true,
+   "effects": [
+    {
+     "op": "MoveEnergy",
+     "from": "Self",
+     "to": "OwnBench",
+     "n": 2,
+     "upto": true,
+     "filter": {
+      "kind": "BasicEnergy",
+      "type": "Lightning"
+     }
+    }
+   ],
+   "approx": "the 2 Energy may go to different Benched Pokémon (printed: 1 of your Benched Pokémon)"
+  },
+  "attacks": {
+   "Thunder": {
+    "effects": [
+     {
+      "op": "SelfDamage",
+      "amount": 30
+     }
+    ]
+   }
+  }
+ },
+ "me55-62": {
+  "attacks": {
+   "Electro Drift": {
+    "effects": [
+     {
+      "op": "DiscardEnergy",
+      "who": "Self",
+      "n": 2,
+      "filter": {
+       "kind": "Energy",
+       "type": "Lightning"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "me5-28": {
+  "ability": {
+   "trigger": "OnDamaged",
+   "active_only": true,
+   "ko_only": true,
+   "effects": [
+    {
+     "op": "MoveEnergy",
+     "from": "Self",
+     "to": "OwnBench",
+     "n": 2,
+     "upto": true,
+     "filter": {
+      "kind": "BasicEnergy",
+      "type": "Lightning"
+     }
+    }
+   ],
+   "approx": "the 2 Energy may go to different Benched Pokémon (printed: 1 of your Benched Pokémon)"
+  },
+  "attacks": {
+   "Thunder": {
+    "effects": [
+     {
+      "op": "SelfDamage",
+      "amount": 30
+     }
+    ]
+   }
+  }
+ },
+ "me55-61": {
+  "attacks": {
+   "Select a Snack": {
+    "effects": [
+     {
+      "op": "Search",
+      "n": 1,
+      "min": 1,
+      "from": "Top",
+      "look": 3,
+      "dest": "Hand",
+      "rest": "Discard"
+     }
+    ]
+   }
+  }
+ },
+ "dlr-37": {
+  "attacks": {
+   "Quick Attack": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 1,
+      "per": 20
+     }
+    ]
+   }
+  }
+ },
+ "me2-32": {
+  "attacks": {
+   "Growl": {
+    "effects": [
+     {
+      "op": "WeakenDefender",
+      "amount": 30
+     }
+    ]
+   }
+  }
+ },
+ "sv7-56": {
+  "attacks": {
+   "Targeted Spark": {
+    "effects": [
+     {
+      "op": "DamageAny",
+      "amount": 20
+     }
+    ]
+   }
+  }
+ },
+ "me55-23": {
+  "attacks": {
+   "Thunder Shock": {
+    "effects": [
+     {
+      "op": "CoinStatus",
+      "status": "Paralyzed"
+     }
+    ]
+   }
+  }
+ },
+ "me55-24": {
+  "attacks": {
+   "Volt Tackle": {
+    "effects": [
+     {
+      "op": "SelfDamage",
+      "amount": 30
+     }
+    ]
+   }
+  }
+ },
+ "me55-25": {
+  "attacks": {
+   "Spark": {
+    "effects": [
+     {
+      "op": "Snipe",
+      "amount": 20
+     }
+    ]
+   }
+  }
+ },
+ "me55-26": {
+  "attacks": {
+   "Peer At": {
+    "effects": [],
+    "approx": "needs-R5: revealing the opponent's hand (information only); does nothing"
+   }
+  }
+ },
+ "me55-27": {
+  "attacks": {
+   "Nap": {
+    "effects": [
+     {
+      "op": "HealSelf",
+      "amount": 30
+     }
+    ]
+   }
+  }
+ },
+ "me55-28": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "Require",
+     "cond": {
+      "c": "SelfActive"
+     }
+    },
+    {
+     "op": "PassiveReduce",
+     "amount": 20
+    }
+   ],
+   "approx": "needs-R5: 'attacks of the opponent's Active do 20 less (before W/R)' to all your Pokémon; only this Pokémon takes 20 less, after W/R (weaker)"
+  }
+ },
+ "me55-32": {
+  "attacks": {
+   "Scurry About": {
+    "effects": [
+     {
+      "op": "SwitchSelf"
+     }
+    ]
+   }
+  }
+ },
+ "me55-33": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "PassiveBenchShield",
+     "damage": true,
+     "effects": true,
+     "filter": {
+      "ability": "Keep Hidden"
+     }
+    }
+   ]
+  }
+ },
+ "me55-36": {
+  "attacks": {
+   "Slight Intrusion": {
+    "effects": [
+     {
+      "op": "SelfDamage",
+      "amount": 10
+     }
+    ]
+   }
+  }
+ },
+ "me55-37": {
+  "attacks": {
+   "Energized Tail": {
+    "effects": [
+     {
+      "op": "Search",
+      "n": 1,
+      "filter": {
+       "kind": "Energy"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "me55-38": {
+  "attacks": {
+   "Targeted Spark": {
+    "effects": [
+     {
+      "op": "DamageAny",
+      "amount": 20
+     }
+    ]
+   }
+  }
+ },
+ "me55-39": {
+  "attacks": {
+   "Iron Tail": {
+    "effects": [
+     {
+      "op": "CoinUntilTails",
+      "per": 20
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "me55-42": {
+  "attacks": {
+   "Charge-Up Dash": {
+    "effects": [
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 1
+     },
+     {
+      "op": "Search",
+      "n": 1,
+      "filter": {
+       "kind": "BasicEnergy",
+       "type": "Lightning"
+      },
+      "dest": "Attach",
+      "to": {
+       "where": "Self"
+      }
+     }
+    ],
+    "approx": "needs-R5: 'up to the number of heads' from flipping until tails (CoinUntilTails sets no X); attaches at most 1 on a first heads (weaker)"
+   }
+  }
+ },
+ "me55-44": {
+  "attacks": {
+   "Agility": {
+    "effects": [
+     {
+      "op": "CoinProtect"
+     }
+    ]
+   }
+  }
+ },
+ "me55-45": {
+  "attacks": {
+   "Nightime Stroll": {
+    "effects": [
+     {
+      "op": "Draw",
+      "n": 1
+     }
+    ]
+   }
+  }
+ },
+ "me55-46": {
+  "attacks": {
+   "Get Some Air": {
+    "effects": [
+     {
+      "op": "SelfCure"
+     }
+    ]
+   }
+  }
+ },
+ "me55-47": {
+  "attacks": {
+   "Play Rough": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 1,
+      "per": 20
+     }
+    ]
+   }
+  }
+ },
+ "me55-48": {
+  "attacks": {
+   "Store Up": {
+    "effects": [
+     {
+      "op": "Search",
+      "n": 2,
+      "from": "Discard",
+      "filter": {
+       "kind": "BasicEnergy"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "me55-49": {
+  "attacks": {
+   "Fighting Lightning": {
+    "effects": [
+     {
+      "op": "BonusIfOppEx",
+      "amount": 80
+     }
+    ]
+   }
+  }
+ },
+ "me55-51": {
+  "attacks": {
+   "Lightning Crash": {
+    "effects": [
+     {
+      "op": "DiscardEnergy",
+      "who": "Self",
+      "all": true,
+      "filter": {
+       "kind": "Energy",
+       "type": "Lightning"
+      }
+     },
+     {
+      "op": "DamageAny",
+      "amount": 90
+     }
+    ]
+   }
+  }
+ },
+ "me55-52": {
+  "attacks": {
+   "Angry Bolt": {
+    "effects": [
+     {
+      "op": "PerSelfCounter",
+      "per": 10
+     }
+    ]
+   }
+  }
+ },
+ "sv5-51": {
+  "attacks": {
+   "Random Spark": {
+    "effects": [
+     {
+      "op": "DamageAny",
+      "amount": 10
+     }
+    ]
+   }
+  }
+ },
+ "me2pt5-56": {
+  "attacks": {
+   "Quick Blow": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 1,
+      "per": 50
+     }
+    ]
+   },
+   "Strong Volt": {
+    "effects": [
+     {
+      "op": "DiscardEnergy",
+      "who": "Self",
+      "n": 1,
+      "filter": {
+       "kind": "Energy",
+       "type": "Lightning"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "sv8pt5-28": {
+  "attacks": {
+   "Thunder": {
+    "effects": [
+     {
+      "op": "SelfDamage",
+      "amount": 30
+     }
+    ]
+   }
+  }
+ },
+ "dlr-36": {
+  "attacks": {
+   "Energy Crush": {
+    "effects": [
+     {
+      "op": "PerOppEnergyAll",
+      "per": 20
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "me1-48": {
+  "attacks": {
+   "Electro Fall": {
+    "effects": [],
+    "approx": "needs-R5: condition 'at least 4 Lightning Energy in play'; the +90 is left out (weaker)"
+   }
+  }
+ },
+ "dlr-34": {
+  "attacks": {
+   "Thunder Shock": {
+    "effects": [
+     {
+      "op": "CoinStatus",
+      "status": "Paralyzed"
+     }
+    ]
+   }
+  }
+ },
+ "sv6-67": {
+  "attacks": {
+   "Big Bite": {
+    "effects": [
+     {
+      "op": "OppNoRetreat"
+     }
+    ]
+   }
+  }
+ },
+ "me3-26": {
+  "attacks": {
+   "Double Scratch": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 2,
+      "per": 10
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "sv6-66": {
+  "attacks": {
+   "Curiosity": {
+    "effects": [],
+    "approx": "needs-R5: revealing the opponent's hand (information only); does nothing"
+   }
+  }
+ },
+ "rsv10pt5-35": {
+  "attacks": {
+   "Muddy Bolt": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "SelfHasEnergy",
+       "etype": "Fighting"
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 20
+     }
+    ]
+   }
+  }
+ },
+ "sv8-64": {
+  "attacks": {
+   "Paralyzing Crackle": {
+    "effects": [
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 2
+     },
+     {
+      "op": "Status",
+      "status": "Paralyzed"
+     },
+     {
+      "op": "DiscardEnergy",
+      "who": "OppActive",
+      "n": 1
+     }
+    ]
+   }
+  }
+ },
+ "sv6-74": {
+  "attacks": {
+   "Thunder Shock": {
+    "effects": [
+     {
+      "op": "CoinStatus",
+      "status": "Paralyzed"
+     }
+    ]
+   }
+  }
+ },
+ "dlr-35": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "Require",
+     "cond": {
+      "c": "InPlayHas",
+      "n": 1,
+      "filter": {
+       "name": "Tornadus"
+      }
+     }
+    },
+    {
+     "op": "Require",
+     "cond": {
+      "c": "InPlayHas",
+      "n": 1,
+      "filter": {
+       "name": "Thundurus"
+      }
+     }
+    },
+    {
+     "op": "Require",
+     "cond": {
+      "c": "InPlayHas",
+      "n": 1,
+      "filter": {
+       "name": "Landorus"
+      }
+     }
+    },
+    {
+     "op": "Require",
+     "cond": {
+      "c": "InPlayHas",
+      "n": 1,
+      "filter": {
+       "name": "Enamorus"
+      }
+     }
+    },
+    {
+     "op": "CostSet",
+     "attack": "Thunderous Edge",
+     "cost": [
+      "Lightning"
+     ]
+    }
+   ]
+  },
+  "attacks": {
+   "Thunderous Edge": {
+    "effects": [
+     {
+      "op": "IgnoreEffects"
+     }
+    ]
+   }
+  }
+ },
+ "zsv10pt5-33": {
+  "attacks": {
+   "Charge": {
+    "effects": [
+     {
+      "op": "Search",
+      "n": 1,
+      "filter": {
+       "kind": "BasicEnergy",
+       "type": "Lightning"
+      },
+      "dest": "Attach",
+      "to": {
+       "where": "Self"
+      }
+     }
+    ]
+   },
+   "Disaster Volt": {
+    "effects": [
+     {
+      "op": "DiscardEnergy",
+      "who": "Self",
+      "n": 1
+     }
+    ]
+   }
+  }
+ },
+ "sv9-50": {
+  "attacks": {
+   "Toge Spark": {
+    "effects": [
+     {
+      "op": "CoinProtect"
+     }
+    ]
+   }
+  }
+ },
+ "sv7-54": {
+  "attacks": {
+   "Electrifying Chance": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "MyPrizesEq",
+       "n": 1
+      },
+      "n": 1
+     },
+     {
+      "op": "Status",
+      "status": "Paralyzed"
+     }
+    ]
+   }
+  }
+ },
+ "me55-60": {
+  "attacks": {
+   "Thunderous Bolt": {
+    "effects": [
+     {
+      "op": "CantAttackNext"
+     }
+    ]
+   }
+  }
+ },
+ "me2pt5-58": {
+  "attacks": {
+   "Hundred-Hitting Ball": {
+    "effects": [
+     {
+      "op": "CoinUntilTails",
+      "per": 100
+     }
+    ]
+   }
+  }
+ },
+ "sv6-76": {
+  "attacks": {
+   "Wind Power Charge": {
+    "effects": [],
+    "approx": "needs-R5: '+120 damage during your next turn' for this Pokémon's attacks; left out (weaker)"
+   },
+   "Strong Volt": {
+    "effects": [
+     {
+      "op": "DiscardEnergy",
+      "who": "Self",
+      "n": 1
+     }
+    ]
+   }
+  }
+ },
+ "dlr-40": {
+  "attacks": {
+   "Agility": {
+    "effects": [
+     {
+      "op": "CoinProtect"
+     }
+    ]
+   }
+  }
+ },
+ "sv8-66": {
+  "attacks": {
+   "Aerial Ace": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 1,
+      "per": 20
+     }
+    ]
+   }
+  }
+ },
+ "sv6-75": {
+  "attacks": {
+   "Thunder Shock": {
+    "effects": [
+     {
+      "op": "CoinStatus",
+      "status": "Paralyzed"
+     }
+    ]
+   }
+  }
+ },
+ "me2-31": {
+  "attacks": {
+   "Electric Run": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 1,
+      "per": 70
+     }
+    ]
+   }
+  }
+ },
+ "me2-30": {
+  "attacks": {
+   "Play Rough": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 1,
+      "per": 20
+     }
+    ]
+   }
+  }
+ },
+ "sv5-58": {
+  "attacks": {
+   "Whimsy Tackle": {
+    "effects": [
+     {
+      "op": "CoinOrFail"
+     }
+    ]
+   }
+  }
+ },
+ "svp-157": {
+  "attacks": {
+   "Follow-Up Bolt": {
+    "effects": [
+     {
+      "op": "PerOppCounter",
+      "per": 10
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,1030 @@
+{
+ "_doc": "new6",
+ "AZ's Tranquility": {
+  "effects": [
+   {
+    "op": "SkipUnless",
+    "cond": {
+     "c": "ActiveMatch",
+     "filter": {
+      "ex": true
+     }
+    },
+    "n": 1
+   },
+   {
+    "op": "HealAll",
+    "amount": 80,
+    "where": "Active"
+   },
+   {
+    "op": "Switch"
+   }
+  ]
+ },
+ "Aarune": {
+  "effects": [
+   {
+    "op": "Search",
+    "n": 3,
+    "filter": {
+     "kind": "Supporter"
+    },
+    "alt": {
+     "kind": "Stadium"
+    }
+   }
+  ]
+ },
+ "Accompanying Flute": {
+  "effects": [],
+  "approx": "putting Basic Pokémon from the top 5 cards of the opponent's deck onto their Bench not expressible; does nothing"
+ },
+ "Adventure Lantern": {
+  "effects": [
+   {
+    "op": "Search",
+    "n": 1,
+    "filter": {
+     "kind": "BasicEnergy",
+     "type": "Fire"
+    }
+   },
+   {
+    "op": "Search",
+    "n": 1,
+    "filter": {
+     "kind": "BasicEnergy",
+     "type": "Lightning"
+    }
+   }
+  ]
+ },
+ "Amarys": {
+  "effects": [],
+  "approx": "the end-of-turn drawback (discard your hand if you have 5+ cards) can't be expressed, so the Draw 4 is left out too; does nothing (weaker)"
+ },
+ "Ancient Booster Energy Capsule": {
+  "effects": [
+   {
+    "op": "ToolHp",
+    "amount": 60
+   }
+  ],
+  "holder": {
+   "ancient": true
+  },
+  "approx": "Special Condition recovery / immunity granted by a Tool not expressible; only the +60 HP (weaker)"
+ },
+ "Ange Floette": {
+  "effects": [
+   {
+    "op": "Require",
+    "cond": {
+     "c": "StadiumIs",
+     "filter": {
+      "name": "Prism Tower"
+     }
+    }
+   },
+   {
+    "op": "StadiumHp",
+    "amount": 150,
+    "filter": {
+     "name": "Mega Floette ex"
+    }
+   }
+  ],
+  "approx": "can't be played during the same turn as Prism Tower (only 1 Stadium per turn is enforced) (weaker)"
+ },
+ "Antique Armor Fossil": {
+  "effects": [],
+  "approx": "playing an Item as a 60-HP Basic Colorless Pokémon not expressible; does nothing"
+ },
+ "Antique Cover Fossil": {
+  "effects": [],
+  "approx": "playing an Item as a 60-HP Basic Colorless Pokémon not expressible; does nothing"
+ },
+ "Antique Jaw Fossil": {
+  "effects": [],
+  "approx": "playing an Item as a 60-HP Basic Colorless Pokémon not expressible; does nothing"
+ },
+ "Antique Plume Fossil": {
+  "effects": [],
+  "approx": "playing an Item as a 60-HP Basic Colorless Pokémon not expressible; does nothing"
+ },
+ "Antique Root Fossil": {
+  "effects": [],
+  "approx": "playing an Item as a 60-HP Basic Colorless Pokémon not expressible; does nothing"
+ },
+ "Antique Sail Fossil": {
+  "effects": [],
+  "approx": "playing an Item as a 60-HP Basic Colorless Pokémon not expressible; does nothing"
+ },
+ "Antique Skull Fossil": {
+  "effects": [],
+  "approx": "playing an Item as a 60-HP Basic Colorless Pokémon not expressible; does nothing"
+ },
+ "Awakening Drum": {
+  "effects": [
+   {
+    "op": "SkipUnless",
+    "cond": {
+     "c": "InPlayHas",
+     "n": 1,
+     "filter": {
+      "ancient": true
+     }
+    },
+    "n": 1
+   },
+   {
+    "op": "Draw",
+    "n": 1
+   },
+   {
+    "op": "SkipUnless",
+    "cond": {
+     "c": "InPlayHas",
+     "n": 2,
+     "filter": {
+      "ancient": true
+     }
+    },
+    "n": 1
+   },
+   {
+    "op": "Draw",
+    "n": 1
+   },
+   {
+    "op": "SkipUnless",
+    "cond": {
+     "c": "InPlayHas",
+     "n": 3,
+     "filter": {
+      "ancient": true
+     }
+    },
+    "n": 1
+   },
+   {
+    "op": "Draw",
+    "n": 1
+   },
+   {
+    "op": "SkipUnless",
+    "cond": {
+     "c": "InPlayHas",
+     "n": 4,
+     "filter": {
+      "ancient": true
+     }
+    },
+    "n": 1
+   },
+   {
+    "op": "Draw",
+    "n": 1
+   },
+   {
+    "op": "SkipUnless",
+    "cond": {
+     "c": "InPlayHas",
+     "n": 5,
+     "filter": {
+      "ancient": true
+     }
+    },
+    "n": 1
+   },
+   {
+    "op": "Draw",
+    "n": 1
+   },
+   {
+    "op": "SkipUnless",
+    "cond": {
+     "c": "InPlayHas",
+     "n": 6,
+     "filter": {
+      "ancient": true
+     }
+    },
+    "n": 1
+   },
+   {
+    "op": "Draw",
+    "n": 1
+   }
+  ]
+ },
+ "Babiri Berry": {
+  "effects": [
+   {
+    "op": "ToolReduce",
+    "amount": 60,
+    "vs": {
+     "type": "Metal"
+    },
+    "discard_after": true
+   }
+  ]
+ },
+ "Backtrack Badge": {
+  "effects": [],
+  "approx": "re-flipping an attack's coins not expressible; does nothing"
+ },
+ "Blowtorch": {
+  "effects": [],
+  "modes": [
+   [
+    {
+     "op": "Require",
+     "cond": {
+      "c": "HandHas",
+      "n": 1,
+      "filter": {
+       "kind": "BasicEnergy",
+       "type": "Fire"
+      }
+     }
+    },
+    {
+     "op": "DiscardFromHand",
+     "n": 1,
+     "filter": {
+      "kind": "BasicEnergy",
+      "type": "Fire"
+     }
+    },
+    {
+     "op": "DiscardTargetTool"
+    }
+   ],
+   [
+    {
+     "op": "Require",
+     "cond": {
+      "c": "HandHas",
+      "n": 1,
+      "filter": {
+       "kind": "BasicEnergy",
+       "type": "Fire"
+      }
+     }
+    },
+    {
+     "op": "DiscardFromHand",
+     "n": 1,
+     "filter": {
+      "kind": "BasicEnergy",
+      "type": "Fire"
+     }
+    },
+    {
+     "op": "OppEnergyDiscard",
+     "special_only": true
+    }
+   ],
+   [
+    {
+     "op": "Require",
+     "cond": {
+      "c": "StadiumInPlay"
+     }
+    },
+    {
+     "op": "Require",
+     "cond": {
+      "c": "HandHas",
+      "n": 1,
+      "filter": {
+       "kind": "BasicEnergy",
+       "type": "Fire"
+      }
+     }
+    },
+    {
+     "op": "DiscardFromHand",
+     "n": 1,
+     "filter": {
+      "kind": "BasicEnergy",
+      "type": "Fire"
+     }
+    },
+    {
+     "op": "DiscardStadium"
+    }
+   ]
+  ]
+ },
+ "Boxed Order": {
+  "effects": [
+   {
+    "op": "Search",
+    "n": 2,
+    "filter": {
+     "kind": "Item"
+    }
+   },
+   {
+    "op": "EndTurn"
+   }
+  ]
+ },
+ "Brilliant Blender": {
+  "effects": [
+   {
+    "op": "Search",
+    "n": 5,
+    "dest": "Discard"
+   }
+  ]
+ },
+ "Call Bell": {
+  "effects": [
+   {
+    "op": "RequireNot",
+    "cond": {
+     "c": "WentFirst"
+    }
+   },
+   {
+    "op": "Require",
+    "cond": {
+     "c": "MyFirstTurn"
+    }
+   },
+   {
+    "op": "Search",
+    "n": 1,
+    "filter": {
+     "kind": "Supporter"
+    }
+   }
+  ]
+ },
+ "Canari": {
+  "effects": [
+   {
+    "op": "Search",
+    "n": 4,
+    "filter": {
+     "kind": "Pokemon",
+     "type": "Lightning"
+    }
+   }
+  ],
+  "discard": 1
+ },
+ "Cassiopeia": {
+  "effects": [
+   {
+    "op": "Require",
+    "cond": {
+     "c": "LastCardInHand"
+    }
+   },
+   {
+    "op": "Search",
+    "n": 2
+   }
+  ]
+ },
+ "Cheren": {
+  "effects": [
+   {
+    "op": "Draw",
+    "n": 3
+   }
+  ]
+ },
+ "Chill Teaser Toy": {
+  "effects": [
+   {
+    "op": "RequireNot",
+    "cond": {
+     "c": "WentFirst"
+    }
+   },
+   {
+    "op": "Require",
+    "cond": {
+     "c": "MyFirstTurn"
+    }
+   },
+   {
+    "op": "DiscardEnergy",
+    "who": "OppAny",
+    "n": 1,
+    "dest": "Hand"
+   }
+  ]
+ },
+ "Core Memory": {
+  "effects": [],
+  "approx": "an attack granted by a Tool not expressible; does nothing"
+ },
+ "Custom Vest": {
+  "effects": [
+   {
+    "op": "ToolReduce",
+    "amount": 60,
+    "vs": {
+     "mega": true
+    }
+   }
+  ],
+  "holder": {
+   "mega": false
+  }
+ },
+ "Dangerous Laser": {
+  "effects": [
+   {
+    "op": "OppStatus",
+    "status": "Burned"
+   },
+   {
+    "op": "OppStatus",
+    "status": "Confused"
+   }
+  ]
+ },
+ "Dark Bell": {
+  "effects": [
+   {
+    "op": "SkipIf",
+    "cond": {
+     "c": "ActiveMatch",
+     "filter": {
+      "type": "Darkness"
+     }
+    },
+    "n": 1
+   },
+   {
+    "op": "OwnActiveStatus",
+    "status": "Confused"
+   },
+   {
+    "op": "SkipIf",
+    "cond": {
+     "c": "OppActiveType",
+     "etype": "Darkness"
+    },
+    "n": 1
+   },
+   {
+    "op": "OppStatus",
+    "status": "Confused"
+   }
+  ]
+ },
+ "Deluxe Bomb": {
+  "effects": [],
+  "approx": "a trigger can't discard this Tool after placing the counters, so the 12-counter retaliation is left out; does nothing (weaker)"
+ },
+ "Energy Search Pro": {
+  "effects": [
+   {
+    "op": "Search",
+    "n": 8,
+    "filter": {
+     "kind": "BasicEnergy"
+    },
+    "distinct_types": true
+   }
+  ]
+ },
+ "Energy Swatter": {
+  "effects": [
+   {
+    "op": "Search",
+    "n": 1,
+    "min": 1,
+    "filter": {
+     "kind": "Energy"
+    },
+    "dest": "Bottom",
+    "from": "OppHand"
+   }
+  ]
+ },
+ "Fennel": {
+  "effects": [
+   {
+    "op": "HealAll",
+    "amount": 40
+   }
+  ]
+ },
+ "Firebreather": {
+  "effects": [
+   {
+    "op": "Search",
+    "n": 7,
+    "filter": {
+     "kind": "BasicEnergy",
+     "type": "Fire"
+    }
+   }
+  ]
+ },
+ "Fossil Quarry": {
+  "effects": [],
+  "approx": "putting 'Antique' Item cards onto the Bench (fossils as Pokémon) not expressible; does nothing"
+ },
+ "Full Metal Lab": {
+  "effects": [],
+  "approx": "Stadium damage reduction for Pokémon matching a filter (Metal) not expressible; does nothing"
+ },
+ "Future Booster Energy Capsule": {
+  "effects": [
+   {
+    "op": "ToolRetreat",
+    "n": 99
+   },
+   {
+    "op": "ToolDamage",
+    "amount": 20
+   }
+  ],
+  "holder": {
+   "future": true
+  }
+ },
+ "Granite Cave": {
+  "effects": [],
+  "approx": "Stadium damage reduction for Pokémon matching a filter (Steven's) not expressible; does nothing"
+ },
+ "Great Haul Net": {
+  "effects": [
+   {
+    "op": "Search",
+    "n": 6,
+    "filter": {
+     "kind": "Pokemon",
+     "type": "Water"
+    },
+    "alt": {
+     "kind": "BasicEnergy",
+     "type": "Water"
+    },
+    "n_main": 3,
+    "n_alt": 3,
+    "dest": "Deck",
+    "from": "Discard"
+   }
+  ]
+ },
+ "Grimsley's Move": {
+  "effects": [
+   {
+    "op": "RequireNot",
+    "cond": {
+     "c": "MyFirstTurn"
+    }
+   },
+   {
+    "op": "Search",
+    "n": 1,
+    "min": 1,
+    "look": 7,
+    "filter": {
+     "stage": 0,
+     "type": "Darkness"
+    },
+    "dest": "Bench",
+    "rest": "Bottom",
+    "from": "Top"
+   }
+  ],
+  "approx": "the other looked-at cards go to the bottom in their current order instead of shuffled (information only)"
+ },
+ "Haban Berry": {
+  "effects": [
+   {
+    "op": "ToolReduce",
+    "amount": 60,
+    "vs": {
+     "type": "Dragon"
+    },
+    "discard_after": true
+   }
+  ]
+ },
+ "Heavy Baton": {
+  "effects": [],
+  "approx": "no Tool trigger 'Knocked Out while Active with a Retreat Cost of exactly 4'; does nothing (weaker)"
+ },
+ "Hyper Aroma": {
+  "effects": [
+   {
+    "op": "Search",
+    "n": 3,
+    "filter": {
+     "stage": 1
+    }
+   }
+  ]
+ },
+ "Jacinthe": {
+  "effects": [
+   {
+    "op": "Heal",
+    "amount": 150
+   }
+  ],
+  "target_filter": {
+   "type": "Psychic"
+  }
+ },
+ "Jett": {
+  "effects": [],
+  "approx": "no way to count the opponent's Mega Evolution Pokémon ex in play; draws nothing (weaker)"
+ },
+ "Kofu": {
+  "effects": [
+   {
+    "op": "Require",
+    "cond": {
+     "c": "HandHas",
+     "n": 3,
+     "filter": {}
+    }
+   },
+   {
+    "op": "Search",
+    "n": 2,
+    "min": 2,
+    "dest": "Bottom",
+    "from": "Hand"
+   },
+   {
+    "op": "Draw",
+    "n": 4
+   }
+  ]
+ },
+ "Legendary Pyroduct": {
+  "effects": [
+   {
+    "op": "NoAbilities",
+    "filter": {
+     "evolution": true
+    }
+   }
+  ]
+ },
+ "Levincia": {
+  "effects": [],
+  "action": [
+   {
+    "op": "Require",
+    "cond": {
+     "c": "DiscardHas",
+     "n": 1,
+     "filter": {
+      "kind": "BasicEnergy",
+      "type": "Lightning"
+     }
+    }
+   },
+   {
+    "op": "Search",
+    "n": 2,
+    "filter": {
+     "kind": "BasicEnergy",
+     "type": "Lightning"
+    },
+    "from": "Discard"
+   }
+  ]
+ },
+ "Love Ball": {
+  "effects": [],
+  "approx": "no filter for 'same name as 1 of the opponent's Pokémon in play'; does nothing (weaker)"
+ },
+ "Lt. Surge's Bargain": {
+  "effects": [],
+  "approx": "the opponent's yes/no decision (each player takes a Prize vs. you draw 4) not expressible; does nothing"
+ },
+ "Master Ball": {
+  "effects": [
+   {
+    "op": "Search",
+    "n": 1,
+    "filter": {
+     "kind": "Pokemon"
+    }
+   }
+  ]
+ },
+ "Meddling Memo": {
+  "effects": [],
+  "approx": "'opponent puts their hand on the bottom of their deck and draws that many' not expressible (OppHandBottomDraw draws a fixed n); does nothing"
+ },
+ "Mega Rayquaza Cap": {
+  "effects": [],
+  "approx": "an attack granted by a Tool (Delta Gift) not expressible; does nothing"
+ },
+ "Megaton Blower": {
+  "effects": [
+   {
+    "op": "DiscardTools",
+    "n": 6,
+    "sides": "Opp"
+   },
+   {
+    "op": "DiscardEnergy",
+    "who": "OppAny",
+    "filter": {
+     "kind": "SpecialEnergy"
+    },
+    "all": true
+   },
+   {
+    "op": "DiscardStadium"
+   }
+  ]
+ },
+ "Misty's Vitality": {
+  "effects": [
+   {
+    "op": "Attach",
+    "n": 4,
+    "filter": {
+     "kind": "BasicEnergy",
+     "type": "Water"
+    },
+    "to": {},
+    "one_target": true,
+    "from": "Deck"
+   },
+   {
+    "op": "EndTurn"
+   }
+  ]
+ },
+ "Neutralization Zone": {
+  "effects": [],
+  "approx": "Stadium damage prevention (Pokémon without a Rule Box vs. attacks from Pokémon ex) not expressible; does nothing"
+ },
+ "Ogre's Mask": {
+  "effects": [
+   {
+    "op": "Require",
+    "cond": {
+     "c": "DiscardHas",
+     "n": 1,
+     "filter": {
+      "ex": true,
+      "name_has": "Ogerpon"
+     }
+    }
+   },
+   {
+    "op": "SwapFromDiscard",
+    "filter": {
+     "ex": true,
+     "name_has": "Ogerpon"
+    }
+   }
+  ],
+  "target_filter": {
+   "ex": true,
+   "name_has": "Ogerpon"
+  }
+ },
+ "Perilous Jungle": {
+  "effects": [],
+  "approx": "extra Pokémon Checkup counters on Poisoned non-Darkness Pokémon not expressible; does nothing"
+ },
+ "Perrin": {
+  "effects": [
+   {
+    "op": "Search",
+    "n": 2,
+    "filter": {
+     "kind": "Pokemon"
+    },
+    "dest": "Deck",
+    "from": "Hand"
+   },
+   {
+    "op": "SkipIf",
+    "cond": {
+     "c": "XGe",
+     "n": 2
+    },
+    "n": 2
+   },
+   {
+    "op": "SkipUnless",
+    "cond": {
+     "c": "XGe",
+     "n": 1
+    },
+    "n": 1
+   },
+   {
+    "op": "Search",
+    "n": 1,
+    "filter": {
+     "kind": "Pokemon"
+    }
+   },
+   {
+    "op": "SkipUnless",
+    "cond": {
+     "c": "XGe",
+     "n": 2
+    },
+    "n": 1
+   },
+   {
+    "op": "Search",
+    "n": 2,
+    "filter": {
+     "kind": "Pokemon"
+    }
+   }
+  ]
+ },
+ "Poké Ball": {
+  "effects": [
+   {
+    "op": "Flip"
+   },
+   {
+    "op": "SkipUnless",
+    "cond": {
+     "c": "Heads"
+    },
+    "n": 1
+   },
+   {
+    "op": "Search",
+    "n": 1,
+    "filter": {
+     "kind": "Pokemon"
+    }
+   }
+  ]
+ },
+ "Raifort": {
+  "effects": [
+   {
+    "op": "Search",
+    "n": 5,
+    "look": 5,
+    "dest": "Top",
+    "rest": "Discard",
+    "from": "Top"
+   }
+  ]
+ },
+ "Reboot Pod": {
+  "effects": [
+   {
+    "op": "Attach",
+    "n": 6,
+    "filter": {
+     "kind": "BasicEnergy"
+    },
+    "to": {
+     "filter": {
+      "future": true
+     }
+    },
+    "distinct_targets": true,
+    "from": "Discard"
+   }
+  ],
+  "approx": "the player may stop before attaching to every Future Pokémon"
+ },
+ "Repel": {
+  "effects": [
+   {
+    "op": "OppSwitchOut"
+   }
+  ]
+ },
+ "Rescue Board": {
+  "effects": [
+   {
+    "op": "ToolRetreat",
+    "n": 1
+   }
+  ],
+  "approx": "'no Retreat Cost at 30 HP or less remaining' not expressible; only 1 Colorless less (weaker)"
+ },
+ "Scramble Switch": {
+  "effects": [
+   {
+    "op": "Switch"
+   },
+   {
+    "op": "MoveEnergy",
+    "to": "OwnActive",
+    "n": 60,
+    "upto": true,
+    "from": "Self"
+   }
+  ]
+ },
+ "Team Rocket's Bother-Bot": {
+  "effects": [],
+  "approx": "face-up Prize / hand card exchange not expressible; does nothing"
+ },
+ "Team Rocket's Great Ball": {
+  "effects": [
+   {
+    "op": "Flip"
+   },
+   {
+    "op": "SkipUnless",
+    "cond": {
+     "c": "Heads"
+    },
+    "n": 1
+   },
+   {
+    "op": "Search",
+    "n": 1,
+    "filter": {
+     "evolution": true,
+     "owner": "Team Rocket"
+    }
+   },
+   {
+    "op": "SkipUnless",
+    "cond": {
+     "c": "Tails"
+    },
+    "n": 1
+   },
+   {
+    "op": "Search",
+    "n": 1,
+    "filter": {
+     "stage": 0,
+     "owner": "Team Rocket"
+    }
+   }
+  ]
+ },
+ "Thick Scale": {
+  "effects": [
+   {
+    "op": "ToolReduce",
+    "amount": 50,
+    "vs": {
+     "types": [
+      "Grass",
+      "Fire",
+      "Water",
+      "Lightning"
+     ]
+    }
+   }
+  ],
+  "holder": {
+   "type": "Dragon"
+  }
+ },
+ "Tremendous Bomb": {
+  "effects": [],
+  "approx": "no '240 or more damage' trigger condition and a trigger can't discard this Tool; does nothing (weaker)"
+ },
+ "Waitress": {
+  "effects": [
+   {
+    "op": "Search",
+    "n": 1,
+    "look": 6,
+    "filter": {
+     "kind": "BasicEnergy"
+    },
+    "dest": "Attach",
+    "to": {},
+    "from": "Top"
+   }
+  ]
+ },
+ "Zinnia's Trust": {
+  "effects": [
+   {
+    "op": "Switch"
+   },
+   {
+    "op": "MoveEnergy",
+    "to": "OwnActive",
+    "n": 1,
+    "from": "Self"
+   }
+  ]
+ }
+}

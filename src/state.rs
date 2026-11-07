@@ -6,6 +6,10 @@ use crate::rng::Rng;
 
 pub const NONE: u16 = u16::MAX;
 pub const MAX_ENERGY: usize = 16;
+/// Pokémon in play per player: the Active + up to 8 Benched (Area Zero Underdepths, F27)
+pub const MAX_SLOTS: usize = 9;
+/// the normal Bench size
+pub const BENCH: usize = 5;
 pub const NO_WINNER: u8 = 255;
 pub const DRAW: u8 = 2;
 
@@ -136,6 +140,12 @@ pub struct Slot {
     /// flexible energy units (F21): `flex_n[k]` units, each paying one of the types in `flex_m[k]`
     pub flex_m: [u16; 2],
     pub flex_n: [u8; 2],
+    // ---- round 4 ----
+    /// can't evolve during this turn number (devolved by Strange Timepiece, F26)
+    pub no_evolve_turn: u16,
+    /// takes `vuln_amt` more damage from attacks during this turn number (Pouncing Trap)
+    pub vuln_turn: u16,
+    pub vuln_amt: u16,
 }
 
 /// Slot.shield_flags bits
@@ -184,6 +194,9 @@ impl Slot {
         retal_n: 0,
         flex_m: [0; 2],
         flex_n: [0; 2],
+        no_evolve_turn: 0,
+        vuln_turn: 0,
+        vuln_amt: 0,
     };
     pub fn new(card: u16, turn: u16) -> Slot {
         let mut s = Slot::EMPTY;
@@ -219,6 +232,7 @@ impl Slot {
         self.no_weak_turn = 0;
         self.cost_up_turn = 0;
         self.retal_turn = 0;
+        self.vuln_turn = 0;
     }
 }
 
@@ -228,7 +242,7 @@ pub struct Player {
     pub hand: Zone<60>,
     pub discard: Zone<60>,
     pub prizes: Zone<6>,
-    pub slots: [Slot; 6],
+    pub slots: [Slot; MAX_SLOTS],
     pub n: u8, // Pokémon in play
     /// true when the Active was KO'd and a new one has not been promoted yet
     /// (then slots[0..n] are all Bench Pokémon).
@@ -242,8 +256,8 @@ pub struct Player {
     pub ko_flag: bool,
     pub ko_last_turn: bool,
     /// the Pokémon (top cards) KO'd during the opponent's turn in progress / last turn
-    pub ko_cards: [u16; 4],
-    pub ko_last_cards: [u16; 4],
+    pub ko_cards: [u16; MAX_SLOTS],
+    pub ko_last_cards: [u16; MAX_SLOTS],
     pub bonuses: [Bonus; 4],
     pub n_bonus: u8,
     /// can't play Item cards during this turn number
@@ -273,8 +287,8 @@ pub struct Player {
     /// a once-per-game prize reduction (Legacy Energy) was applied
     pub legacy_used: bool,
     /// bit k: ko_cards[k] / ko_last_cards[k] was KO'd by damage from an attack
-    pub ko_by_atk: u8,
-    pub ko_last_by_atk: u8,
+    pub ko_by_atk: u16,
+    pub ko_last_by_atk: u16,
     /// the Stadium's once-per-turn action was used this turn (F16)
     pub stadium_used: bool,
     /// deck cards whose identity and position the owner knows: top / bottom (F11)
@@ -298,6 +312,18 @@ pub struct Player {
     /// "I have more Prizes remaining than the opponent" (`e_more`)
     pub e_boost: EffRef,
     pub e_more: bool,
+    // ---- round 4 ----
+    /// the card whose attack was last used (`last_atk_idx` indexes its attacks): differs from
+    /// `last_atk_card` (the attacker) for copied / Memory Helix attacks (F25)
+    pub last_atk_def: u16,
+    /// "during your next turn this Pokémon can't use <attack>" for a copied attack (F25): the Pokémon (uid),
+    /// the attack (card, index) and the turn
+    pub clock_uid: u8,
+    pub clock_card: u16,
+    pub clock_idx: u8,
+    pub clock_turn: u16,
+    /// during this turn number each Trainer played from hand needs heads (Quaking Fist)
+    pub trainer_coin_turn: u16,
 }
 
 pub const MAX_SEEN: usize = 48;
@@ -318,7 +344,7 @@ impl Player {
             hand: Zone::new(),
             discard: Zone::new(),
             prizes: Zone::new(),
-            slots: [Slot::EMPTY; 6],
+            slots: [Slot::EMPTY; MAX_SLOTS],
             n: 0,
             need_active: false,
             status: 0,
@@ -328,8 +354,8 @@ impl Player {
             stadium_played: false,
             ko_flag: false,
             ko_last_turn: false,
-            ko_cards: [NONE; 4],
-            ko_last_cards: [NONE; 4],
+            ko_cards: [NONE; MAX_SLOTS],
+            ko_last_cards: [NONE; MAX_SLOTS],
             bonuses: [Bonus { amount: 0, vs_ex: false, etype: 255, no_rule_box: false }; 4],
             n_bonus: 0,
             item_lock_turn: 0,
@@ -362,6 +388,12 @@ impl Player {
             attacks_done: 0,
             e_boost: EffRef::NONE,
             e_more: false,
+            last_atk_def: NONE,
+            clock_uid: 0,
+            clock_card: NONE,
+            clock_idx: 0,
+            clock_turn: 0,
+            trainer_coin_turn: 0,
         }
     }
     /// Most copies of card `c` ever public at once (F29).
@@ -433,6 +465,8 @@ pub enum Purpose {
     RunYesNo,
     /// recipient of the card in `Choice.pending` (Dst::AttachChosen)
     AttachRecipient,
+    /// the Bench is over its size (F27): the chooser discards 1 of its Benched Pokémon
+    BenchDiscard,
 }
 
 /// Pointer to an immutable effect in the Pool: `list` 0 trainer effects, 1 ability,
@@ -631,12 +665,31 @@ pub struct Game {
     pub track_info: bool,
     // ---- round 3 ----
     /// multi-target picks of the resolving effect: hits per opponent slot (DamageMulti, MultiplyCounters)
-    pub mhits: [u8; 6],
+    pub mhits: [u8; MAX_SLOTS],
     /// a second attack this turn is allowed and nothing else (Festival Lead, F22)
     pub attack_only: bool,
     /// end-of-turn effects in progress (F23): 0 = idle, 1 + slot = next slot to process
     pub eot: u8,
+    // ---- round 4 ----
+    /// CopyAttack (F25): the cards whose attacks may be copied (the PickOpt options are their attacks)
+    pub copy_src: [u16; MAX_COPY_SRC],
+    pub n_copy_src: u8,
+    /// the CopyAttack is "you may" (the last option declines)
+    pub copy_optional: bool,
+    /// the player who played the last Stadium that left play: discards first when both Benches shrink (F27)
+    pub bench_first: u8,
+    /// 1 + uid of the current player's Pokémon that last moved from the Active Spot to the Bench (OnToBench), 0 = none
+    pub down_uid: u8,
+    /// 1 + uid of the current player's Pokémon that last moved from the Bench to the Active Spot (OnToActive)
+    pub up_uid: u8,
 }
+
+pub const MAX_COPY_SRC: usize = 10;
+/// Action::Attack codes >= this are Memory Helix attacks: ATK_BENCH | bench slot << 3 | attack (F25)
+pub const ATK_BENCH: u8 = 0x80;
+/// Action::Attack codes in ATK_PREV..ATK_BENCH: an attack of an Evolution card under the Active
+/// (Memory Dive): ATK_PREV | stack index << 3 | attack
+pub const ATK_PREV: u8 = 0x40;
 
 /// Every decision in the game is one of these. Hand indices refer to the
 /// hand at the time `legal()` was called.
@@ -650,6 +703,8 @@ pub enum Action {
     Attach(u8, u8),
     Trainer(u8, u8),
     Ability(u8),
+    /// use the ability of the Pokémon card in hand at this index (`Trigger::InHand`, Talonflame ex)
+    HandAbility(u8),
     Retreat(u8),
     Attack(u8),
     EndTurn,

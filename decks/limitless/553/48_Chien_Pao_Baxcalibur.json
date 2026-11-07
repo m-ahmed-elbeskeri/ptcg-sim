@@ -1,0 +1,175 @@
+{
+ "placing": 48,
+ "archetype": "Chien-Pao Baxcalibur",
+ "list_id": "23656",
+ "cards": [
+  {
+   "count": 3,
+   "name": "Frigibax",
+   "set": "PAF",
+   "number": "17",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "Arctibax",
+   "set": "PAL",
+   "number": "59",
+   "pool_index": null
+  },
+  {
+   "count": 3,
+   "name": "Baxcalibur",
+   "set": "PAL",
+   "number": "60",
+   "pool_index": null
+  },
+  {
+   "count": 3,
+   "name": "Chien-Pao ex",
+   "set": "PAL",
+   "number": "61",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "Wellspring Mask Ogerpon ex",
+   "set": "TWM",
+   "number": "64",
+   "pool_index": 1936
+  },
+  {
+   "count": 1,
+   "name": "Psyduck",
+   "set": "ASC",
+   "number": "39",
+   "pool_index": 1400
+  },
+  {
+   "count": 1,
+   "name": "Fezandipiti ex",
+   "set": "ASC",
+   "number": "142",
+   "pool_index": 547
+  },
+  {
+   "count": 1,
+   "name": "Latias ex",
+   "set": "SSP",
+   "number": "76",
+   "pool_index": 912
+  },
+  {
+   "count": 1,
+   "name": "Regigigas",
+   "set": "PRE",
+   "number": "86",
+   "pool_index": 1437
+  },
+  {
+   "count": 4,
+   "name": "Arven",
+   "set": "OBF",
+   "number": "186",
+   "pool_index": null
+  },
+  {
+   "count": 4,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 2,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 3,
+   "name": "Buddy-Buddy Poffin",
+   "set": "TEF",
+   "number": "144",
+   "pool_index": 2046
+  },
+  {
+   "count": 3,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 3,
+   "name": "Rare Candy",
+   "set": "MEG",
+   "number": "125",
+   "pool_index": 2205
+  },
+  {
+   "count": 2,
+   "name": "Nest Ball",
+   "set": "SVI",
+   "number": "181",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "Super Rod",
+   "set": "PAL",
+   "number": "188",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "Superior Energy Retrieval",
+   "set": "PAL",
+   "number": "189",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Secret Box",
+   "set": "TWM",
+   "number": "163",
+   "pool_index": 2222
+  },
+  {
+   "count": 1,
+   "name": "Counter Catcher",
+   "set": "PAR",
+   "number": "160",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "Technical Machine: Evolution",
+   "set": "PAR",
+   "number": "178",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "Vitality Band",
+   "set": "SVI",
+   "number": "197",
+   "pool_index": null
+  },
+  {
+   "count": 3,
+   "name": "Surfing Beach",
+   "set": "MEG",
+   "number": "129",
+   "pool_index": 2230
+  },
+  {
+   "count": 9,
+   "name": "Water Energy",
+   "set": "MEE",
+   "number": "11",
+   "pool_index": 41
+  }
+ ]
+}

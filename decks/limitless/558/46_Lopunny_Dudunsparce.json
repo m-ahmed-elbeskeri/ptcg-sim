@@ -1,0 +1,189 @@
+{
+ "placing": 46,
+ "archetype": "Lopunny Dudunsparce",
+ "list_id": "26544",
+ "cards": [
+  {
+   "count": 3,
+   "name": "Dunsparce",
+   "set": "JTG",
+   "number": "120",
+   "pool_index": 440
+  },
+  {
+   "count": 1,
+   "name": "Dunsparce",
+   "set": "TEF",
+   "number": "128",
+   "pool_index": 441
+  },
+  {
+   "count": 3,
+   "name": "Dudunsparce",
+   "set": "TEF",
+   "number": "129",
+   "pool_index": 438
+  },
+  {
+   "count": 1,
+   "name": "Dudunsparce ex",
+   "set": "JTG",
+   "number": "121",
+   "pool_index": 439
+  },
+  {
+   "count": 2,
+   "name": "Buneary",
+   "set": "PFL",
+   "number": "83",
+   "pool_index": 202
+  },
+  {
+   "count": 2,
+   "name": "Mega Lopunny ex",
+   "set": "PFL",
+   "number": "84",
+   "pool_index": 1086
+  },
+  {
+   "count": 2,
+   "name": "Snorunt",
+   "set": "ASC",
+   "number": "46",
+   "pool_index": 1631
+  },
+  {
+   "count": 2,
+   "name": "Mega Froslass ex",
+   "set": "ASC",
+   "number": "47",
+   "pool_index": 1068
+  },
+  {
+   "count": 1,
+   "name": "Meowth ex",
+   "set": "POR",
+   "number": "62",
+   "pool_index": 1125
+  },
+  {
+   "count": 1,
+   "name": "Shaymin",
+   "set": "DRI",
+   "number": "10",
+   "pool_index": 1549
+  },
+  {
+   "count": 1,
+   "name": "Fan Rotom",
+   "set": "SCR",
+   "number": "118",
+   "pool_index": 530
+  },
+  {
+   "count": 1,
+   "name": "Psyduck",
+   "set": "ASC",
+   "number": "39",
+   "pool_index": 1400
+  },
+  {
+   "count": 4,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 4,
+   "name": "Wally's Compassion",
+   "set": "MEG",
+   "number": "132",
+   "pool_index": 2262
+  },
+  {
+   "count": 3,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 2,
+   "name": "Hilda",
+   "set": "WHT",
+   "number": "84",
+   "pool_index": 2124
+  },
+  {
+   "count": 1,
+   "name": "Judge",
+   "set": "POR",
+   "number": "76",
+   "pool_index": 2138
+  },
+  {
+   "count": 4,
+   "name": "Buddy-Buddy Poffin",
+   "set": "TEF",
+   "number": "144",
+   "pool_index": 2046
+  },
+  {
+   "count": 4,
+   "name": "Poké Pad",
+   "set": "POR",
+   "number": "81",
+   "pool_index": 2190
+  },
+  {
+   "count": 4,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 1,
+   "name": "Night Stretcher",
+   "set": "ASC",
+   "number": "196",
+   "pool_index": 2177
+  },
+  {
+   "count": 2,
+   "name": "Air Balloon",
+   "set": "ASC",
+   "number": "181",
+   "pool_index": 2014
+  },
+  {
+   "count": 1,
+   "name": "Hero's Cape",
+   "set": "TEF",
+   "number": "152",
+   "pool_index": 2123
+  },
+  {
+   "count": 3,
+   "name": "Battle Cage",
+   "set": "PFL",
+   "number": "85",
+   "pool_index": 2033
+  },
+  {
+   "count": 4,
+   "name": "Mist Energy",
+   "set": "TEF",
+   "number": "161",
+   "pool_index": 29
+  },
+  {
+   "count": 3,
+   "name": "Water Energy",
+   "set": "MEE",
+   "number": "11",
+   "pool_index": 41
+  }
+ ]
+}

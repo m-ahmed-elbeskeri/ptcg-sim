@@ -199,8 +199,13 @@
  "sv10-11": {
   "attacks": {
    "Ascension": {
-    "effects": [],
-    "approx": "search-and-evolve from deck not supported in attacks; does nothing"
+    "effects": [
+     {
+      "op": "EvolveFromDeck",
+      "target": "Self",
+      "ignore_turn": true
+     }
+    ]
    }
   }
  },

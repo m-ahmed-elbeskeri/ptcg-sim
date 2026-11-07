@@ -534,6 +534,9 @@ pub enum Cond {
     // ---- round 2 ----
     /// my Bench has room for another Pokémon
     BenchSpace,
+    // ---- round 4 ----
+    /// the effect's own Pokémon has at most n HP left
+    SelfHpLeftLe { n: u16 },
 }
 
 impl Cond {
@@ -593,6 +596,8 @@ pub enum Rest {
     Shuffle,
     Bottom,
     Discard,
+    /// shuffled, then put on the bottom (the owner doesn't know their order)
+    ShuffleBottom,
 }
 
 /// A Pokémon position relative to the effect's player and its own Pokémon ("Self").
@@ -938,7 +943,13 @@ pub enum Effect {
     PerOppBench { per: u16 },
     PerOppHand { per: u16 },
     /// per energy of `etype` attached to all my Pokémon (Colorless = any)
-    PerTypeEnergyAll { per: u16, etype: EType },
+    PerTypeEnergyAll {
+        per: u16,
+        etype: EType,
+        /// also count this type ("each Fire Energy and each Lightning Energy"; an any-type unit counts once)
+        #[serde(default)]
+        also: Option<EType>,
+    },
     /// per energy attached to all of the opponent's Pokémon
     PerOppEnergyAll { per: u16 },
     /// per card matching `filter` in my discard pile
@@ -1139,6 +1150,9 @@ pub enum Effect {
         min: Option<u8>,
         #[serde(default)]
         upto: bool,
+        /// every unit goes to the same recipient ("to 1 of your Benched Pokémon")
+        #[serde(default)]
+        one_target: bool,
     },
     /// ability: this Pokémon switches with my Active Pokémon
     SwitchSelfIn,
@@ -1406,6 +1420,135 @@ pub enum Effect {
         #[serde(default)]
         from_filter: FRef,
     },
+    // ---- round 4 (FEATURES.md F25-F27) ----
+    /// attack: choose 1 attack of a card from `from` (matching `filter`) and use it as this attack (F25).
+    /// The copied attack's cost is not paid; attacks that copy are not offered (depth 1); `optional`:
+    /// "you may" (an extra option declines). Nothing to copy: the attack does nothing.
+    CopyAttack {
+        from: CopyFrom,
+        #[serde(default)]
+        filter: FRef,
+        /// OppTop: how many cards are revealed
+        #[serde(default)]
+        look: u8,
+        #[serde(default)]
+        optional: bool,
+    },
+    /// passive: this Pokémon (as the Active) can use the attacks of my Benched Pokémon matching `filter`,
+    /// paying their costs itself (Mew ex Memory Helix)
+    PassiveUseBenchAttacks {
+        #[serde(default)]
+        filter: FRef,
+    },
+    /// stadium: Pokémon matching `filter` can evolve into cards matching `into` during the turn they are
+    /// played, except during their owner's first turn (Forest of Vitality)
+    EvolveAnytime {
+        #[serde(default)]
+        filter: FRef,
+        #[serde(default)]
+        into: FRef,
+    },
+    /// passive (with Require conditions): this Pokémon can evolve during my first turn or the turn it is played
+    PassiveEvolveEarly,
+    /// passive: this Pokémon can evolve into any card matching `filter` played from hand onto it (Rainbow DNA)
+    PassiveEvolvesInto { filter: FRef },
+    /// search my deck for a card matching `filter` that evolves from the target and put it onto it (F26):
+    /// `target` Self (the effect's own Pokémon) | Sel (the first Pokémon in Sel) | Choose (up to `n` of my
+    /// Pokémon matching `pokemon` in `where`, picked one after another). Choose respects the evolution timing
+    /// rules unless `ignore_turn`; X = Pokémon evolved, Sel = the evolved Pokémon.
+    EvolveFromDeck {
+        #[serde(default)]
+        target: EvoTarget,
+        /// where the Evolution card comes from: Deck (default) | Hand (Phantump)
+        #[serde(default)]
+        from: Src,
+        #[serde(default)]
+        filter: FRef,
+        #[serde(default = "one")]
+        n: u8,
+        #[serde(rename = "where", default)]
+        wh: Where,
+        #[serde(default)]
+        pokemon: FRef,
+        #[serde(default)]
+        ignore_turn: bool,
+    },
+    /// devolve evolved Pokémon matching `filter` (F26): the highest Stage card (`any_number`: the player
+    /// picks how many Evolution cards) goes to the owner's hand / deck (`dest`). `side` Own | Opp,
+    /// `target`: Target (the Trainer's target) | Choose (1, picked) | Active | All.
+    Devolve {
+        #[serde(default)]
+        side: Side,
+        #[serde(default)]
+        target: DevolveTarget,
+        #[serde(default)]
+        filter: FRef,
+        #[serde(default)]
+        any_number: bool,
+        #[serde(default = "edest_hand")]
+        dest: EDest,
+    },
+    /// stadium: each player for whom `cond` holds can have up to `n` Pokémon on their Bench (F27)
+    BenchSize {
+        n: u8,
+        #[serde(default)]
+        cond: Option<Cond>,
+    },
+    /// ability used from hand (`Trigger::InHand`): put this Pokémon onto my Bench
+    BenchSelfFromHand,
+    /// passive: my evolved Active can use the attacks of the Evolution cards under it (Relicanth Memory Dive)
+    PassiveUsePrevEvoAttacks,
+    /// attack marker: usable during the first turn of the player going first (Exeggcute)
+    FirstTurnAttack,
+    /// attack scaler: `per` for each of my Benched Pokémon with Energy of type `etype` attached (Flame Legion)
+    PerBenchWithEnergy { per: u16, etype: EType },
+    /// attack: during my next turn the Defending Pokémon takes `amount` more damage from attacks (after W/R)
+    DefenderVulnerableNext { amount: u16 },
+    /// attack: during the opponent's next turn, each Trainer they play from hand works only on heads (else it is
+    /// discarded instead) (Quaking Fist)
+    OppTrainerCoinNext,
+    /// ability marker: this card can't be played from hand to evolve or be put into play by other effects
+    /// than a swap (Palafin ex Hero's Spirit)
+    PlayOnlyBySwap,
+}
+
+fn edest_hand() -> EDest {
+    EDest::Hand
+}
+
+/// `CopyAttack.from`
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Deserialize)]
+pub enum CopyFrom {
+    /// my Benched Pokémon
+    OwnBench,
+    /// the opponent's Active Pokémon
+    OppActive,
+    /// any of the opponent's Pokémon in play
+    OppInPlay,
+    /// discard the top card of my deck; copy from it if it matches
+    MillTop,
+    /// reveal the top `look` cards of the opponent's deck (then shuffle them back)
+    OppTop,
+}
+
+/// `EvolveFromDeck.target`
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Default, Deserialize)]
+pub enum EvoTarget {
+    #[default]
+    #[serde(rename = "Self")]
+    Itself,
+    Sel,
+    Choose,
+}
+
+/// `Devolve.target`
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Default, Deserialize)]
+pub enum DevolveTarget {
+    #[default]
+    Target,
+    Choose,
+    Active,
+    All,
 }
 
 /// `CostLess.per`
@@ -1477,6 +1620,7 @@ impl Effect {
                 | Effect::PerOppDiscard { .. }
                 | Effect::PerBenchCounters { .. }
                 | Effect::PerX { .. }
+                | Effect::PerBenchWithEnergy { .. }
         )
     }
     /// Effects that produce the X register (counted picks); before a `PerX` they run in pass 0.
@@ -1508,6 +1652,12 @@ pub enum Trigger {
     Passive,
     /// after an attack of the opponent damaged this Pokémon (`active_only`, `ko_only`) (F24)
     OnDamaged,
+    /// once during my turn while this card is in my hand (Action::HandAbility, Talonflame ex)
+    InHand,
+    /// when this Pokémon moves from the Active Spot to the Bench during my turn (Palafin Zero to Hero)
+    OnToBench,
+    /// when this Pokémon moves from my Bench to the Active Spot during my turn (Yanmega ex Buzzing Boost)
+    OnToActive,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Default, Deserialize)]
@@ -1547,6 +1697,8 @@ pub enum Target {
     OwnBasic,
     /// any of my Pokémon (Acerola's Mischief)
     OwnInPlay,
+    /// my evolved Pokémon (Strange Timepiece; `target_filter` applies)
+    OwnEvolved,
 }
 
 #[derive(Clone, Debug)]
@@ -1950,6 +2102,17 @@ pub struct Feat {
     pub attack_twice: bool,
     pub boomerang: bool,
     pub no_bench_counters: bool,
+    // ---- round 4 ----
+    /// a Stadium changes the Bench size (F27)
+    pub bench_size: bool,
+    /// evolution rule changes (EvolveAnytime, PassiveEvolveEarly, PassiveEvolvesInto, devolving)
+    pub evolve_mod: bool,
+    /// Memory Helix (PassiveUseBenchAttacks)
+    pub bench_attacks: bool,
+    /// abilities usable from hand
+    pub hand_ability: bool,
+    /// abilities triggered by moving between the Active Spot and the Bench
+    pub to_bench: bool,
 }
 
 pub struct Pool {
@@ -2001,6 +2164,7 @@ fn infer_target(kind: Kind, effects: &[Effect]) -> Target {
             Effect::ToHand => Target::OwnPokemon,
             Effect::SwapFromDiscard { .. } => Target::OwnBasic,
             Effect::ShieldTarget { .. } => Target::OwnInPlay,
+            Effect::Devolve { side: Side::Me, target: DevolveTarget::Target, .. } => Target::OwnEvolved,
             _ => continue,
         };
         return t;
@@ -2077,7 +2241,7 @@ impl Pool {
                     }
                 }
                 for (i, e) in a.effects.iter().enumerate().take(32) {
-                    if matches!(e, Effect::ToTarget { .. }) {
+                    if matches!(e, Effect::ToTarget { .. } | Effect::CopyAttack { .. }) {
                         pass0 |= 1 << i;
                     }
                 }
@@ -2259,6 +2423,11 @@ impl Pool {
             attack_twice: any_eff(&|e| matches!(e, Effect::AttackTwice)),
             boomerang: cards.iter().any(|c| c.boomerang),
             no_bench_counters: any_eff(&|e| matches!(e, Effect::NoBenchCounters)),
+            bench_size: any_eff(&|e| matches!(e, Effect::BenchSize { .. })),
+            evolve_mod: any_eff(&|e| matches!(e, Effect::EvolveAnytime { .. } | Effect::PassiveEvolveEarly | Effect::PassiveEvolvesInto { .. } | Effect::Devolve { .. } | Effect::PlayOnlyBySwap)),
+            to_bench: cards.iter().any(|c| c.ability.as_ref().map_or(false, |a| matches!(a.trigger, Trigger::OnToBench | Trigger::OnToActive))),
+            bench_attacks: any_eff(&|e| matches!(e, Effect::PassiveUseBenchAttacks { .. } | Effect::PassiveUsePrevEvoAttacks)),
+            hand_ability: cards.iter().any(|c| c.ability.as_ref().map_or(false, |a| a.trigger == Trigger::InHand)),
         };
         // root of each evolution line (Stage 2 -> its Basic) for Rare Candy
         let by_nid: HashMap<u16, usize> = cards.iter().enumerate().map(|(i, c)| (c.name_id, i)).collect();

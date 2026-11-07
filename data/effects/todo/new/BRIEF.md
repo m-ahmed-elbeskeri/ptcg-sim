@@ -25,6 +25,7 @@ Project root: /c/Users/A/Downloads/PokemonTCG (Windows; use bash paths).
 - Encode the printed text exactly. Every real decision belongs to the player: use the choice-driven forms, never "pick the best".
 - Write `"approx": "..."` only when the encoding is not exact, and say precisely what differs. Never invent effects. Never encode something **stronger** than printed. If you can't express a drawback, leave the effect out (weaker) and say so.
 - Cards needing a Round 4 feature (copying another attack, evolution-rule changes, devolving, the 8-slot Bench): encode everything else, and put `"approx": "needs-R4: <what>"` on the affected attack or ability.
+- Batches 7–12 only: for any other mechanic the language lacks, encode everything else and write `"approx": "needs-R5: <what>"`. Never write something stronger than printed; leave the effect out instead.
 - Include an attack only if it has text to encode. Base damage is imported from the printed number. For "N×" attacks set `"damage": 0` and use a Per… op.
 - "You may" effects use the optional / yes-no forms from EFFECTS.md.
 

@@ -129,16 +129,39 @@ fn best_attack_damage(pool: &Pool, g: &Game, p: usize, s: usize, payable_only: b
     best
 }
 
-fn attack_estimate(pool: &Pool, g: &Game, p: usize, i: usize) -> f32 {
+/// Value of p's Active using attack i of `card` (its own, a Benched Pokémon's via Memory Helix, or a copied
+/// one; `depth` 1 = inside a copy). A copying attack is worth its best option.
+pub fn attack_estimate(pool: &Pool, g: &Game, p: usize, card: u16, i: usize, depth: u8) -> f32 {
     let sl = &g.p[p].slots[0];
     let d = pool.card(sl.top());
-    let atk = &d.attacks[i];
+    let atk = &pool.card(card).attacks[i];
     let o = &g.p[1 - p];
     let dd = pool.card(o.slots[0].top());
     let mut dmg = atk.damage as f32;
     let mut extra = 0.0;
     for e in &atk.effects {
         match *e {
+            Effect::CopyAttack { from, filter, .. } => {
+                if depth > 0 {
+                    return 0.0;
+                }
+                let mut buf = [NONE; MAX_COPY_SRC];
+                let k = g.copy_cards(pool, p, from, filter, &mut buf);
+                if k == 0 {
+                    // milled / revealed cards: unknown in advance
+                    extra += if matches!(from, CopyFrom::MillTop | CopyFrom::OppTop) { 40.0 } else { 0.0 };
+                    continue;
+                }
+                let mut best = 0.0f32;
+                for &c in &buf[..k] {
+                    for j in 0..pool.card(c).attacks.len() {
+                        if !pool.card(c).attacks[j].effects.iter().any(|x| matches!(x, Effect::CopyAttack { .. })) {
+                            best = best.max(attack_estimate(pool, g, p, c, j, 1));
+                        }
+                    }
+                }
+                return best;
+            }
             Effect::CoinDamage { flips, per } => dmg += flips as f32 * per as f32 * 0.5,
             Effect::CoinOrFail => dmg *= 0.5,
             Effect::PerEnergy { per, .. } => dmg += (per as u32 * sl.etotal as u32) as f32,
@@ -636,7 +659,12 @@ fn score_move(pool: &Pool, g: &Game, a: Action) -> f32 {
                 -5.0
             }
         }
-        Action::Attack(i) => 1.0 + attack_estimate(pool, g, p, i as usize) / 1000.0,
+        Action::Attack(i) => {
+            let (c, j) = g.attack_of(i);
+            1.0 + attack_estimate(pool, g, p, c, j, 0) / 1000.0
+        }
+        // Excited Dive-style "put this Pokémon onto your Bench" from hand
+        Action::HandAbility(_) => 40.0,
         Action::EndTurn => 0.5,
         Action::PickSlot(_) | Action::PickOpt(_) => 0.0,
         Action::StadiumAct => {
@@ -912,6 +940,17 @@ pub fn hint_choice(pool: &Pool, g: &Game, legal: &[Action]) -> Option<Action> {
     let a = match ch.kind {
         ChoiceKind::YesNo => Some(Action::PickOpt(1)),
         ChoiceKind::PickOpt => match eff {
+            Some(Effect::CopyAttack { .. }) => {
+                // the copied attack with the best estimate (declining is the last option, worth 0)
+                let mut best = (0usize, f32::MIN);
+                for k in 0..ch.n_opts as usize {
+                    let v = g.copy_option(pool, k).map_or(0.0, |(c, j)| attack_estimate(pool, g, q, c, j, 1));
+                    if v > best.1 {
+                        best = (k, v);
+                    }
+                }
+                Some(Action::PickOpt(best.0 as u8))
+            }
             Some(Effect::CureOne) => {
                 // the worst condition: Paralyzed > Asleep > Confused > Burned > Poisoned
                 let st = g.p[q].status;
@@ -954,6 +993,16 @@ pub fn hint_choice(pool: &Pool, g: &Game, legal: &[Action]) -> Option<Action> {
             if ch.purpose == Purpose::AttachRecipient {
                 let (et, bench_only, recipient) = attach_type(eff);
                 hint_accel_target(pool, g, q, et, bench_only, recipient, legal_own).map(own_code)
+            } else if ch.purpose == Purpose::BenchDiscard {
+                // the least valuable Benched Pokémon (F27)
+                (1..g.p[q].n as usize)
+                    .filter(|&s| legal_own(s))
+                    .min_by_key(|&s| {
+                        let sl = &g.p[q].slots[s];
+                        let d = pool.card(sl.top());
+                        d.stage as i32 * 50 + sl.etotal as i32 * 20 + d.tags.count_ones() as i32 * 5 + d.hp as i32 / 10 - sl.damage as i32 / 10
+                    })
+                    .map(own_code)
             } else {
                 match (eff?, ch.step) {
                     (Effect::Gust | Effect::CoinGust | Effect::GustAndSwitch | Effect::GustChoose, 0) => hint_best_target(pool, g, o, 0, Where::Bench, false).map(opp_code),
@@ -1107,6 +1156,23 @@ pub fn hint_choice(pool: &Pool, g: &Game, legal: &[Action]) -> Option<Action> {
                         hint_best_legal(pool, g, o, amt, legal).map(opp_code)
                     }
                     (Effect::Heal { .. }, 1) => (0..g.p[q].n as usize).filter(|&s| legal.contains(&own_code(s))).max_by_key(|&s| g.p[q].slots[s].damage).map(own_code),
+                    // ---- round 4 ----
+                    (Effect::EvolveFromDeck { .. }, 1) => {
+                        // the Active first, else the Pokémon with the most energy
+                        (0..g.p[q].n as usize).filter(|&s| legal_own(s)).max_by_key(|&s| (s == 0, g.p[q].slots[s].etotal)).map(own_code)
+                    }
+                    (Effect::Devolve { .. }, 1) => {
+                        // the opponent's highest-Stage Pokémon (most cards under it), Active first on ties
+                        legal
+                            .iter()
+                            .filter_map(|a| if let Action::PickSlot(c) = *a { Some(c) } else { None })
+                            .max_by_key(|&c| {
+                                let t = if c >> 4 == 0 { q } else { o };
+                                let sl = &g.p[t].slots[(c & 15) as usize];
+                                (sl.depth, sl.damage, (c & 15) == 0)
+                            })
+                            .map(Action::PickSlot)
+                    }
                     (Effect::MoveAttackerEnergyToBench, 2) => {
                         // the Benched Pokémon that can use it least
                         (1..g.p[o].n as usize).filter(|&s| legal.contains(&opp_code(s))).min_by_key(|&s| pool.card(g.p[o].slots[s].top()).attacks.iter().map(|a| a.damage).max().unwrap_or(0)).map(opp_code)

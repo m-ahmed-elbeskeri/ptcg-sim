@@ -1,0 +1,196 @@
+{
+ "placing": 57,
+ "archetype": "Dragapult Charizard",
+ "list_id": "22868",
+ "cards": [
+  {
+   "count": 4,
+   "name": "Dreepy",
+   "set": "TWM",
+   "number": "128",
+   "pool_index": 419
+  },
+  {
+   "count": 4,
+   "name": "Drakloak",
+   "set": "TWM",
+   "number": "129",
+   "pool_index": 412
+  },
+  {
+   "count": 2,
+   "name": "Dragapult ex",
+   "set": "TWM",
+   "number": "130",
+   "pool_index": 410
+  },
+  {
+   "count": 2,
+   "name": "Charmander",
+   "set": "PAF",
+   "number": "7",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Charmeleon",
+   "set": "PFL",
+   "number": "12",
+   "pool_index": 256
+  },
+  {
+   "count": 2,
+   "name": "Charizard ex",
+   "set": "OBF",
+   "number": "125",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Fezandipiti ex",
+   "set": "SFA",
+   "number": "38",
+   "pool_index": 547
+  },
+  {
+   "count": 1,
+   "name": "Budew",
+   "set": "PRE",
+   "number": "4",
+   "pool_index": 198
+  },
+  {
+   "count": 1,
+   "name": "Munkidori",
+   "set": "TWM",
+   "number": "95",
+   "pool_index": 1198
+  },
+  {
+   "count": 1,
+   "name": "Hawlucha",
+   "set": "SVI",
+   "number": "118",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Chi-Yu",
+   "set": "PAR",
+   "number": "29",
+   "pool_index": null
+  },
+  {
+   "count": 4,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 3,
+   "name": "Arven",
+   "set": "OBF",
+   "number": "186",
+   "pool_index": null
+  },
+  {
+   "count": 3,
+   "name": "Iono",
+   "set": "PAL",
+   "number": "185",
+   "pool_index": null
+  },
+  {
+   "count": 3,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 4,
+   "name": "Buddy-Buddy Poffin",
+   "set": "TEF",
+   "number": "144",
+   "pool_index": 2046
+  },
+  {
+   "count": 4,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 2,
+   "name": "Rare Candy",
+   "set": "MEG",
+   "number": "125",
+   "pool_index": 2205
+  },
+  {
+   "count": 1,
+   "name": "Counter Catcher",
+   "set": "PAR",
+   "number": "160",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Unfair Stamp",
+   "set": "TWM",
+   "number": "165",
+   "pool_index": 2259
+  },
+  {
+   "count": 1,
+   "name": "Super Rod",
+   "set": "PAL",
+   "number": "188",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Night Stretcher",
+   "set": "SFA",
+   "number": "61",
+   "pool_index": 2177
+  },
+  {
+   "count": 1,
+   "name": "Technical Machine: Evolution",
+   "set": "PAR",
+   "number": "178",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Air Balloon",
+   "set": "BLK",
+   "number": "79",
+   "pool_index": 2015
+  },
+  {
+   "count": 2,
+   "name": "Team Rocket's Watchtower",
+   "set": "DRI",
+   "number": "180",
+   "pool_index": 2248
+  },
+  {
+   "count": 5,
+   "name": "Fire Energy",
+   "set": "MEE",
+   "number": "10",
+   "pool_index": 18
+  },
+  {
+   "count": 4,
+   "name": "Luminous Energy",
+   "set": "PAL",
+   "number": "191",
+   "pool_index": 26
+  }
+ ]
+}

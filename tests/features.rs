@@ -1,6 +1,7 @@
 //! Round-1 features (data/effects/todo/FEATURES.md): F01 F02 F03 F04 F10 F17 F28.
 //! Round-2 features: F05 F06 F07 F11 F12 F13 F14 F15 F16 F29 (second half of the file).
-//! Round-3 features: F18 F19 F09 F08 F24 F20 F21 F23 F22 (end of the file, synthetic pool `SYN3`).
+//! Round-3 features: F18 F19 F09 F08 F24 F20 F21 F23 F22 (synthetic pool `SYN3`).
+//! Round-4 features: F25 F26 F27 (end of the file, synthetic pool `SYN4`).
 
 use ptcg::bots::{hint_choice, play_game, AgentKind};
 use ptcg::cards::*;
@@ -293,6 +294,7 @@ fn f03_conditions() {
     g.p[0].slots[1] = Slot { uid: 1, ..Slot::new(dark, 0) };
     g.p[0].last_atk_uid = 1;
     g.p[0].last_atk_card = dark;
+    g.p[0].last_atk_def = dark;
     g.p[0].last_atk_idx = 0;
     g.p[0].last_atk_turn = 1;
     assert!(c(&g, Cond::AllyAttackedLastTurn { filter: CardFilter { etype: Some(EType::Darkness), ..Default::default() } }));
@@ -2758,4 +2760,504 @@ fn r3_real_dipplin_kyurem_meganium() {
     stock(&mut g, filler, 6);
     attach_real(&pool, &mut g, 0, 0, id(&pool, "Basic Grass Energy"));
     assert_eq!(g.p[0].slots[0].etotal, 2);
+}
+
+// =====================================================================================
+// Round 4 (FEATURES.md F25 F26 F27): attack copying, evolution rules, 8-slot Bench
+// =====================================================================================
+
+const SYN4: &str = r#"[
+ {"name":"Fire Energy","kind":"Energy","basic":true,"provides":["Fire"]},
+ {"name":"Psychic Energy","kind":"Energy","basic":true,"provides":["Psychic"]},
+ {"name":"Wall","kind":"Pokemon","hp":300,"type":"Water","retreat":1,"attacks":[{"name":"Tap","cost":[],"damage":10}]},
+ {"name":"N's Zoroark ex","kind":"Pokemon","ex":true,"hp":280,"type":"Darkness","retreat":2,"attacks":[
+    {"name":"Night Joker","cost":[],"damage":0,"effects":[{"op":"CopyAttack","from":"OwnBench","filter":{"owner":"N"}}]}]},
+ {"name":"N's Mon","kind":"Pokemon","hp":100,"type":"Psychic","attacks":[
+    {"name":"Psy Hit","cost":["Psychic","Psychic","Psychic"],"damage":60},
+    {"name":"Echo","cost":[],"damage":0,"effects":[{"op":"CopyAttack","from":"OppActive"}]}]},
+ {"name":"Weakling","kind":"Pokemon","hp":300,"type":"Water","weakness":"Darkness","retreat":1,"attacks":[
+    {"name":"Tap","cost":[],"damage":10},
+    {"name":"Big","cost":["Fire","Fire","Fire","Fire"],"damage":100,"effects":[{"op":"LockThisAttackNext"}]}]},
+ {"name":"Slowking","kind":"Pokemon","hp":120,"type":"Psychic","attacks":[
+    {"name":"Seek Inspiration","cost":[],"damage":0,"effects":[{"op":"CopyAttack","from":"MillTop","filter":{"kind":"Pokemon","rule_box":false}}]}]},
+ {"name":"Mew ex","kind":"Pokemon","ex":true,"hp":160,"type":"Psychic","retreat":0,"attacks":[{"name":"Tap","cost":[],"damage":10}],
+    "ability":{"name":"Memory Helix","trigger":"Passive","effects":[{"op":"PassiveUseBenchAttacks"}]}},
+ {"name":"Big Mon","kind":"Pokemon","hp":100,"type":"Fire","attacks":[{"name":"Blast","cost":["Fire","Fire"],"damage":90}]},
+ {"name":"Foul","kind":"Pokemon","hp":120,"type":"Darkness","attacks":[{"name":"Foul Play","cost":[],"damage":0,"effects":[{"op":"CopyAttack","from":"OppActive"}]}]},
+ {"name":"Helper","kind":"Supporter","effects":[{"op":"Draw","n":2}]},
+ {"name":"Sprout","kind":"Pokemon","hp":60,"type":"Grass","attacks":[{"name":"Tap","cost":[],"damage":10}]},
+ {"name":"Bloom","kind":"Pokemon","stage":1,"from":"Sprout","hp":90,"type":"Grass","attacks":[{"name":"Tap","cost":[],"damage":10}]},
+ {"name":"Blossom","kind":"Pokemon","stage":2,"from":"Bloom","hp":150,"type":"Grass","attacks":[{"name":"Tap","cost":[],"damage":10}]},
+ {"name":"Forest","kind":"Stadium","effects":[{"op":"EvolveAnytime","filter":{"type":"Grass"},"into":{"type":"Grass"}}]},
+ {"name":"Eevee ex","kind":"Pokemon","ex":true,"tags":["tera"],"hp":200,"type":"Colorless","attacks":[{"name":"Tap","cost":[],"damage":10}],
+    "ability":{"name":"Rainbow DNA","trigger":"Passive","effects":[{"op":"PassiveEvolvesInto","filter":{"ex":true,"evolves_from":"Eevee"}}]}},
+ {"name":"Eevee","kind":"Pokemon","hp":60,"type":"Colorless","attacks":[{"name":"Tap","cost":[],"damage":10}],
+    "ability":{"name":"Boosted Evolution","trigger":"Passive","effects":[{"op":"Require","cond":{"c":"SelfActive"}},{"op":"PassiveEvolveEarly"}]}},
+ {"name":"Sylveon ex","kind":"Pokemon","ex":true,"stage":1,"from":"Eevee","hp":270,"type":"Psychic","attacks":[{"name":"Tap","cost":[],"damage":10}]},
+ {"name":"Ralts","kind":"Pokemon","hp":70,"type":"Psychic","attacks":[{"name":"Tap","cost":[],"damage":10}]},
+ {"name":"Kirlia","kind":"Pokemon","stage":1,"from":"Ralts","hp":90,"type":"Psychic","attacks":[{"name":"Tap","cost":[],"damage":10}]},
+ {"name":"Gardevoir","kind":"Pokemon","stage":2,"from":"Kirlia","hp":140,"type":"Psychic","attacks":[{"name":"Tap","cost":[],"damage":10}]},
+ {"name":"Timepiece","kind":"Item","target_filter":{"type":"Psychic"},"effects":[{"op":"Devolve","side":"Me","target":"Target","any_number":true}]},
+ {"name":"Salvatore","kind":"Supporter","effects":[{"op":"EvolveFromDeck","target":"Choose","filter":{"has_ability":false},"ignore_turn":true}]},
+ {"name":"Grand Tree","kind":"Stadium","effects":[],"action":[
+    {"op":"EvolveFromDeck","target":"Choose","filter":{"stage":1},"pokemon":{"stage":0}},
+    {"op":"SkipUnless","cond":{"c":"XGe","n":1},"n":1},
+    {"op":"EvolveFromDeck","target":"Sel","filter":{"stage":2},"ignore_turn":true}]},
+ {"name":"Dwebble","kind":"Pokemon","hp":70,"type":"Grass","attacks":[{"name":"Ascension","cost":[],"damage":0,"effects":[{"op":"EvolveFromDeck","target":"Self","ignore_turn":true}]}]},
+ {"name":"Crustle","kind":"Pokemon","stage":1,"from":"Dwebble","hp":150,"type":"Grass","attacks":[{"name":"Tap","cost":[],"damage":10}]},
+ {"name":"Area Zero","kind":"Stadium","effects":[{"op":"BenchSize","n":8,"cond":{"c":"HaveTera"}}]},
+ {"name":"Plain Stadium","kind":"Stadium","effects":[]},
+ {"name":"Tera Mon","kind":"Pokemon","tags":["tera"],"hp":200,"type":"Fire","attacks":[{"name":"Tap","cost":[],"damage":10}]},
+ {"name":"Espeon","kind":"Pokemon","hp":100,"type":"Psychic","attacks":[{"name":"Shine","cost":[],"damage":0,"effects":[{"op":"Devolve","side":"Opp","target":"All"}]}]},
+ {"name":"Talon","kind":"Pokemon","stage":2,"from":"Bloom","hp":280,"type":"Colorless","attacks":[{"name":"Tap","cost":[],"damage":10}],
+    "ability":{"name":"Excited Dive","trigger":"InHand","effects":[{"op":"Require","cond":{"c":"BenchSpace"}},{"op":"BenchSelfFromHand"}]}},
+ {"name":"Stun","kind":"Pokemon","hp":110,"type":"Lightning","attacks":[{"name":"Pouncing Trap","cost":[],"damage":10,"effects":[{"op":"OppNoRetreat"},{"op":"DefenderVulnerableNext","amount":100}]}]},
+ {"name":"Armar","kind":"Pokemon","hp":140,"type":"Fire","attacks":[{"name":"Flame Legion","cost":[],"damage":40,"effects":[{"op":"PerBenchWithEnergy","per":40,"etype":"Fire"}]}]},
+ {"name":"Toad","kind":"Pokemon","hp":160,"type":"Fighting","attacks":[{"name":"Quaking Fist","cost":[],"damage":60,"effects":[{"op":"OppTrainerCoinNext"}]}]},
+ {"name":"Finizen","kind":"Pokemon","hp":60,"type":"Water","attacks":[{"name":"Tap","cost":[],"damage":10}]},
+ {"name":"Palafin","kind":"Pokemon","stage":1,"from":"Finizen","hp":100,"type":"Water","retreat":0,"attacks":[{"name":"Tap","cost":[],"damage":10}],
+    "ability":{"name":"Zero to Hero","trigger":"OnToBench","optional":true,"effects":[{"op":"SwapFromDeck","filter":{"name":"Palafin ex"}}]}},
+ {"name":"Palafin ex","kind":"Pokemon","ex":true,"stage":1,"from":"Finizen","hp":340,"type":"Water","attacks":[{"name":"Giga Impact","cost":[],"damage":250}],
+    "ability":{"name":"Hero's Spirit","trigger":"Passive","effects":[{"op":"PlayOnlyBySwap"}]}}
+]"#;
+
+fn syn4() -> Pool {
+    Pool::from_json(SYN4).unwrap()
+}
+
+/// A turn-3 game of SYN4: player 0 `mine` Active vs player 1 `theirs`; decks stocked with Walls.
+fn duel4(pool: &Pool, mine: &str, theirs: &str) -> Game {
+    let filler = id(pool, "Wall");
+    let mut g = blank(pool, filler);
+    put(&mut g, 0, id(pool, mine));
+    put(&mut g, 1, id(pool, theirs));
+    stock(&mut g, filler, 6);
+    g
+}
+
+#[test]
+fn f25_night_joker_copies_a_benched_n_attack_with_its_own_type() {
+    let pool = syn4();
+    let mut g = duel4(&pool, "N's Zoroark ex", "Weakling");
+    put(&mut g, 0, id(&pool, "N's Mon"));
+    // the copied attack's cost (PPP) is not paid; "Echo" copies too, so it is not offered: no decision
+    attack_with(&pool, &mut g, 0, &[]);
+    assert_eq!(g.p[1].slots[0].damage, 120, "60 doubled by Weakness to Darkness (the attacker's type)");
+    assert_eq!(g.p[0].last_atk_def, id(&pool, "N's Mon"));
+    // nothing on the Bench: the attack does nothing
+    let mut g = duel4(&pool, "N's Zoroark ex", "Weakling");
+    attack_with(&pool, &mut g, 0, &[]);
+    assert_eq!(g.p[1].slots[0].damage, 0);
+}
+
+#[test]
+fn f25_slowking_mills_then_copies_only_a_pokemon_without_rule_box() {
+    let pool = syn4();
+    let mut g = duel4(&pool, "Slowking", "Wall");
+    g.p[0].deck.push(id(&pool, "Helper"));
+    attack_with(&pool, &mut g, 0, &[]);
+    assert_eq!(g.p[1].slots[0].damage, 0, "a Trainer: nothing");
+    assert_eq!(*g.p[0].discard.as_slice().last().unwrap(), id(&pool, "Helper"));
+    let mut g = duel4(&pool, "Slowking", "Wall");
+    g.p[0].deck.push(id(&pool, "Mew ex"));
+    attack_with(&pool, &mut g, 0, &[]);
+    assert_eq!(g.p[1].slots[0].damage, 0, "a Rule Box: nothing");
+    let mut g = duel4(&pool, "Slowking", "Wall");
+    g.p[0].deck.push(id(&pool, "Big Mon"));
+    attack_with(&pool, &mut g, 0, &[]);
+    assert_eq!(g.p[1].slots[0].damage, 90);
+}
+
+#[test]
+fn f25_mew_lists_a_benched_attack_only_when_it_can_pay() {
+    let pool = syn4();
+    let mut g = duel4(&pool, "Mew ex", "Wall");
+    put(&mut g, 0, id(&pool, "Big Mon"));
+    let code = Action::Attack(ATK_BENCH | 1 << 3);
+    assert!(!legal(&pool, &g).contains(&code));
+    attach(&pool, &mut g, 0, 0, id(&pool, "Fire Energy"));
+    attach(&pool, &mut g, 0, 0, id(&pool, "Fire Energy"));
+    assert!(legal(&pool, &g).contains(&code));
+    // the Benched Pokémon's own energy does not count
+    let mut g2 = duel4(&pool, "Mew ex", "Wall");
+    put(&mut g2, 0, id(&pool, "Big Mon"));
+    attach(&pool, &mut g2, 0, 1, id(&pool, "Fire Energy"));
+    attach(&pool, &mut g2, 0, 1, id(&pool, "Fire Energy"));
+    assert!(!legal(&pool, &g2).contains(&code));
+    g.step(&pool, code);
+    assert_eq!(g.p[1].slots[0].damage, 90);
+    assert_eq!(g.p[0].n_energy_total(), 2, "Memory Helix discards nothing");
+}
+
+trait EnergyTotal {
+    fn n_energy_total(&self) -> usize;
+}
+impl EnergyTotal for Player {
+    fn n_energy_total(&self) -> usize {
+        self.in_play().iter().map(|s| s.n_energy as usize).sum()
+    }
+}
+
+#[test]
+fn f25_foul_play_is_a_choice_and_a_copied_lock_holds_by_name() {
+    let pool = syn4();
+    let (weak, foul) = (id(&pool, "Weakling"), id(&pool, "Foul"));
+    let mut g = duel4(&pool, "Foul", "Weakling");
+    g.step(&pool, Action::Attack(0));
+    assert_eq!(g.phase, Phase::Choose(0));
+    assert_eq!(legal(&pool, &g), vec![Action::PickOpt(0), Action::PickOpt(1)]);
+    let h = hint_choice(&pool, &g, &legal(&pool, &g));
+    assert_eq!(h, Some(Action::PickOpt(1)), "the hint copies the stronger attack");
+    g.step(&pool, Action::PickOpt(1));
+    assert_eq!(g.p[1].slots[0].damage, 200, "Big (100, Weakness to Foul's Darkness): its FFFF cost is not paid");
+    assert_eq!((g.p[0].clock_card, g.p[0].clock_turn), (weak, 5));
+    // my next turn: Foul can't use "Big" again (only Tap remains: no decision)
+    g.turn = 5;
+    assert!(g.copy_locked(&pool, 0, weak, 1));
+    assert!(!g.copy_locked(&pool, 0, weak, 0));
+    let _ = foul;
+}
+
+#[test]
+fn f26_forest_of_vitality_same_turn_grass_evolution() {
+    let pool = syn4();
+    let (sprout, bloom, blossom, forest) = (id(&pool, "Sprout"), id(&pool, "Bloom"), id(&pool, "Blossom"), id(&pool, "Forest"));
+    let mut g = duel4(&pool, "Wall", "Wall");
+    let s = put(&mut g, 0, sprout);
+    g.p[0].slots[s].entered = g.turn;
+    g.p[0].hand.push(bloom);
+    g.p[0].hand.push(blossom);
+    let ev = |g: &Game| legal(&pool, g).iter().any(|a| matches!(a, Action::Evolve(_, 1)));
+    assert!(!ev(&g), "played this turn");
+    g.stadium = forest;
+    assert!(ev(&g));
+    g.step(&pool, Action::Evolve(hand_idx(&g, 0, bloom), 1));
+    assert!(ev(&g), "and on into the Stage 2 the same turn");
+    // not during the player's first turn
+    g.turn = 1;
+    assert!(!ev(&g));
+}
+
+#[test]
+fn f26_eevee_ex_rainbow_dna_and_boosted_evolution() {
+    let pool = syn4();
+    let (eex, syl, eevee) = (id(&pool, "Eevee ex"), id(&pool, "Sylveon ex"), id(&pool, "Eevee"));
+    let mut g = duel4(&pool, "Eevee ex", "Wall");
+    g.p[0].hand.push(syl);
+    assert!(legal(&pool, &g).contains(&Action::Evolve(0, 0)), "Eevee ex accepts Sylveon ex");
+    g.p[0].slots[0].entered = g.turn;
+    assert!(!legal(&pool, &g).contains(&Action::Evolve(0, 0)), "not the turn it was played");
+    let _ = eex;
+    // Eevee: as the Active, on the turn it is played (and the first turn)
+    let mut g = duel4(&pool, "Eevee", "Wall");
+    g.p[0].slots[0].entered = g.turn;
+    g.p[0].hand.push(syl);
+    assert!(legal(&pool, &g).contains(&Action::Evolve(0, 0)));
+    g.turn = 1;
+    assert!(legal(&pool, &g).contains(&Action::Evolve(0, 0)));
+    let s = put(&mut g, 0, eevee);
+    assert!(!legal(&pool, &g).contains(&Action::Evolve(0, s as u8)), "only as the Active");
+}
+
+#[test]
+fn f26_strange_timepiece_devolves_and_blocks_evolution() {
+    let pool = syn4();
+    let (ralts, kirlia, gard, tp) = (id(&pool, "Ralts"), id(&pool, "Kirlia"), id(&pool, "Gardevoir"), id(&pool, "Timepiece"));
+    let mut g = duel4(&pool, "Ralts", "Wall");
+    let sl = &mut g.p[0].slots[0];
+    sl.stack = [ralts, kirlia, gard];
+    sl.depth = 3;
+    g.p[0].slots[0].damage = 80;
+    g.p[0].hand.push(tp);
+    g.step(&pool, Action::Trainer(0, 0));
+    assert_eq!(legal(&pool, &g), vec![Action::PickOpt(0), Action::PickOpt(1)], "1 or 2 Evolution cards");
+    g.step(&pool, Action::PickOpt(1));
+    assert_eq!((g.p[0].slots[0].depth, g.p[0].slots[0].top()), (1, ralts));
+    assert!(g.p[0].hand.position(kirlia).is_some() && g.p[0].hand.position(gard).is_some());
+    // the Basic can't evolve this turn; 80 damage KOs Ralts (70 HP)
+    assert_eq!(g.phase, Phase::Over, "the devolved Pokémon is Knocked Out (its only Pokémon)");
+    let mut g = duel4(&pool, "Ralts", "Wall");
+    put(&mut g, 0, id(&pool, "Wall"));
+    let sl = &mut g.p[0].slots[0];
+    sl.stack = [ralts, kirlia, NONE];
+    sl.depth = 2;
+    g.p[0].hand.push(tp);
+    g.step(&pool, Action::Trainer(0, 0));
+    assert_eq!(g.p[0].slots[0].top(), ralts, "one Evolution card: no decision");
+    assert!(!legal(&pool, &g).iter().any(|a| matches!(a, Action::Evolve(_, 0))), "can't evolve this turn");
+}
+
+#[test]
+fn f26_salvatore_grand_tree_and_ascension() {
+    let pool = syn4();
+    let (ralts, kirlia, sprout, bloom, blossom) = (id(&pool, "Ralts"), id(&pool, "Kirlia"), id(&pool, "Sprout"), id(&pool, "Bloom"), id(&pool, "Blossom"));
+    // Salvatore: a Pokémon put into play this turn
+    let mut g = duel4(&pool, "Ralts", "Wall");
+    g.p[0].slots[0].entered = g.turn;
+    g.p[0].deck.push(kirlia);
+    g.p[0].hand.push(id(&pool, "Salvatore"));
+    g.step(&pool, Action::Trainer(0, 0));
+    assert!(legal(&pool, &g).contains(&own(0)));
+    g.step(&pool, own(0));
+    g.step(&pool, Action::Pick(kirlia));
+    assert_eq!(g.p[0].slots[0].top(), kirlia);
+    let _ = ralts;
+    // Grand Tree: Basic -> Stage 1 -> Stage 2, not on a Basic played this turn
+    let mut g = duel4(&pool, "Sprout", "Wall");
+    g.stadium = id(&pool, "Grand Tree");
+    g.p[0].deck.push(bloom);
+    g.p[0].deck.push(blossom);
+    g.step(&pool, Action::StadiumAct);
+    g.step(&pool, own(0));
+    g.step(&pool, Action::Pick(bloom));
+    assert!(legal(&pool, &g).contains(&Action::Pick(blossom)), "then the Stage 2 (may)");
+    g.step(&pool, Action::Pick(blossom));
+    assert_eq!((g.p[0].slots[0].top(), g.p[0].slots[0].depth), (blossom, 3));
+    let mut g = duel4(&pool, "Sprout", "Wall");
+    g.stadium = id(&pool, "Grand Tree");
+    g.p[0].slots[0].entered = g.turn;
+    g.p[0].deck.push(bloom);
+    g.step(&pool, Action::StadiumAct);
+    assert_eq!(g.phase, Phase::Main, "no legal target");
+    assert_eq!(g.p[0].slots[0].top(), sprout);
+    // Dwebble Ascension (attack)
+    let mut g = duel4(&pool, "Dwebble", "Wall");
+    let crustle = id(&pool, "Crustle");
+    g.p[0].deck.push(crustle);
+    attack_with(&pool, &mut g, 0, &[Action::Pick(crustle)]);
+    if g.phase == Phase::Main && g.cur == 1 {
+        assert_eq!(g.p[0].slots[0].top(), crustle);
+    }
+}
+
+#[test]
+fn f26_devolve_each_opponent_pokemon() {
+    let pool = syn4();
+    let (ralts, kirlia, gard) = (id(&pool, "Ralts"), id(&pool, "Kirlia"), id(&pool, "Gardevoir"));
+    let mut g = duel4(&pool, "Espeon", "Wall");
+    let s = put(&mut g, 1, ralts);
+    g.p[1].slots[s].stack = [ralts, kirlia, gard];
+    g.p[1].slots[s].depth = 3;
+    attack_with(&pool, &mut g, 0, &[]);
+    assert_eq!(g.p[1].slots[s].top(), kirlia, "the highest Stage card only");
+    assert!(g.p[1].hand.position(gard).is_some());
+}
+
+#[test]
+fn f27_area_zero_eight_bench_and_shrink() {
+    let pool = syn4();
+    let (wall, tera, az, plain) = (id(&pool, "Wall"), id(&pool, "Tera Mon"), id(&pool, "Area Zero"), id(&pool, "Plain Stadium"));
+    let mut g = duel4(&pool, "Tera Mon", "Wall");
+    g.stadium = az;
+    g.stadium_owner = 1;
+    for _ in 0..7 {
+        put(&mut g, 0, wall);
+    }
+    g.p[0].hand.push(wall);
+    assert!(legal(&pool, &g).contains(&Action::PlayBasic(0)), "8th Benched Pokémon");
+    g.step(&pool, Action::PlayBasic(0));
+    assert_eq!(g.p[0].n, 9);
+    g.p[0].hand.push(wall);
+    assert!(!legal(&pool, &g).contains(&Action::PlayBasic(0)), "no 9th");
+    // player 1 (who played Area Zero) has a Tera and 6 Benched
+    g.p[1].slots[0] = Slot { uid: 50, ..Slot::new(tera, 0) };
+    for _ in 0..6 {
+        put(&mut g, 1, wall);
+    }
+    // the Stadium leaves: player 1 discards first, then player 0 (each one at a time, their choice)
+    g.p[0].hand.clear();
+    g.p[0].hand.push(plain);
+    g.step(&pool, Action::Trainer(0, 0));
+    assert_eq!(g.phase, Phase::Choose(1));
+    assert_eq!(legal(&pool, &g).len(), 6);
+    g.step(&pool, own(3));
+    assert_eq!(g.p[1].n, 6);
+    for k in 0..3 {
+        assert_eq!(g.phase, Phase::Choose(0), "step {k}");
+        g.step(&pool, own(1));
+    }
+    assert_eq!((g.phase, g.p[0].n), (Phase::Main, 6));
+    // losing the last Tera with Area Zero in play: discard down to 5
+    let mut g = duel4(&pool, "Wall", "Wall");
+    g.stadium = az;
+    let t = put(&mut g, 0, tera);
+    for _ in 0..6 {
+        put(&mut g, 0, wall);
+    }
+    assert!(!matches!(g.phase, Phase::Choose(_)));
+    g.p[0].slots[t].stack[0] = wall; // the Tera is gone
+    g.step(&pool, Action::EndTurn);
+    assert_eq!(g.phase, Phase::Choose(0), "after the turn passes, player 0 must discard");
+    g.step(&pool, own(2));
+    g.step(&pool, own(2));
+    assert_eq!(g.p[0].n, 6);
+}
+
+#[test]
+fn f27_bench_discard_hint_is_legal() {
+    let pool = syn4();
+    let (wall, az, plain) = (id(&pool, "Wall"), id(&pool, "Area Zero"), id(&pool, "Plain Stadium"));
+    let mut g = duel4(&pool, "Tera Mon", "Wall");
+    g.stadium = az;
+    for _ in 0..8 {
+        put(&mut g, 0, wall);
+    }
+    g.p[0].hand.push(plain);
+    g.step(&pool, Action::Trainer(0, 0));
+    let l = legal(&pool, &g);
+    assert!(l.contains(&hint_choice(&pool, &g, &l).unwrap()));
+}
+
+#[test]
+fn r4_talonflame_from_hand_and_palafin_swap() {
+    let pool = syn4();
+    let (talon, wall, pal, palex, fin) = (id(&pool, "Talon"), id(&pool, "Wall"), id(&pool, "Palafin"), id(&pool, "Palafin ex"), id(&pool, "Finizen"));
+    let mut g = duel4(&pool, "Wall", "Wall");
+    g.p[0].hand.push(talon);
+    assert!(legal(&pool, &g).contains(&Action::HandAbility(0)));
+    g.step(&pool, Action::HandAbility(0));
+    assert_eq!((g.p[0].n, g.p[0].slots[1].top()), (2, talon));
+    // Palafin retreats: Zero to Hero swaps in Palafin ex from the deck
+    let mut g = duel4(&pool, "Palafin", "Wall");
+    put(&mut g, 0, wall);
+    g.p[0].slots[0].stack = [fin, pal, NONE];
+    g.p[0].slots[0].depth = 2;
+    g.p[0].slots[0].damage = 30;
+    g.p[0].deck.push(palex);
+    g.p[0].hand.push(palex);
+    assert!(!legal(&pool, &g).iter().any(|a| matches!(a, Action::Evolve(..))), "Palafin ex can't be played to evolve");
+    g.step(&pool, Action::Retreat(1));
+    assert_eq!(g.phase, Phase::Choose(0), "you may");
+    g.step(&pool, Action::PickOpt(1));
+    g.step(&pool, Action::Pick(palex));
+    let sl = &g.p[0].slots[1];
+    assert_eq!((sl.top(), sl.damage, sl.depth), (palex, 30, 2));
+    assert!(g.p[0].deck.position(pal).is_some(), "Palafin goes into the deck");
+}
+
+#[test]
+fn r4_pouncing_trap_flame_legion_quaking_fist() {
+    let pool = syn4();
+    let (wall, fire, helper) = (id(&pool, "Wall"), id(&pool, "Fire Energy"), id(&pool, "Helper"));
+    let mut g = duel4(&pool, "Stun", "Wall");
+    attack_with(&pool, &mut g, 0, &[]);
+    assert_eq!(g.p[1].slots[0].damage, 10);
+    g.step(&pool, Action::EndTurn);
+    assert_eq!(g.cur, 0);
+    attack_with(&pool, &mut g, 0, &[]);
+    assert_eq!(g.p[1].slots[0].damage, 120, "10 + 100 more during my next turn");
+    let mut g = duel4(&pool, "Armar", "Wall");
+    for k in 0..3 {
+        let s = put(&mut g, 0, wall);
+        if k < 2 {
+            attach(&pool, &mut g, 0, s, fire);
+        }
+    }
+    attack_with(&pool, &mut g, 0, &[]);
+    assert_eq!(g.p[1].slots[0].damage, 120, "40 + 2 x 40");
+    // Quaking Fist: the opponent's Trainers need heads; over many seeds both outcomes happen
+    let (mut used, mut lost) = (0, 0);
+    for seed in 0..40u64 {
+        let mut g = duel4(&pool, "Toad", "Wall");
+        g.rng = Rng::new(seed);
+        attack_with(&pool, &mut g, 0, &[]);
+        assert_eq!(g.cur, 1);
+        g.p[1].hand.clear();
+        g.p[1].hand.push(helper);
+        let before = g.p[1].hand.len();
+        g.step(&pool, Action::Trainer(0, 0));
+        assert!(g.p[1].supporter, "it counts as the Supporter for the turn");
+        if g.p[1].hand.len() > before - 1 {
+            used += 1;
+        } else {
+            lost += 1;
+        }
+    }
+    assert!(used > 5 && lost > 5, "{used} {lost}");
+}
+
+#[test]
+fn r4_choice_fuzz() {
+    let pool = syn4();
+    let mut rng = Rng::new(9876);
+    let mut list = ActList::new();
+    for gi in 0..2000u64 {
+        let d0 = deck::random_deck(&pool, &mut rng);
+        let d1 = deck::random_deck(&pool, &mut rng);
+        let mut g = Game::new(&pool, &d0, &d1, gi);
+        let mut steps = 0u64;
+        while !g.is_over() {
+            g.legal(&pool, &mut list);
+            assert!(list.n > 0, "no legal moves in {:?} {:?}", g.phase, g.choice.kind);
+            if let Phase::Choose(_) = g.phase {
+                assert!(list.n > 1, "single-option decision surfaced: {:?}", g.choice);
+                if steps % 5 == 0 {
+                    let dz = g.determinize(g.actor(), steps);
+                    assert_eq!((dz.card_count(0), dz.card_count(1)), (60, 60));
+                }
+            }
+            for q in 0..2 {
+                assert!(g.p[q].n as usize <= 1 + 8);
+            }
+            let a = list.a[rng.below(list.n as u32) as usize];
+            g.step(&pool, a);
+            for q in 0..2 {
+                assert_eq!(g.card_count(q), 60, "game {gi} step {steps} after {a:?}");
+            }
+            steps += 1;
+            assert!(steps < 20000);
+        }
+    }
+}
+
+#[test]
+fn r4_heuristic_and_greedy_play_round4_pool() {
+    let pool = syn4();
+    let mut rng = Rng::new(6);
+    for gi in 0..200u64 {
+        let d0 = deck::random_deck(&pool, &mut rng);
+        let d1 = deck::random_deck(&pool, &mut rng);
+        let mut x = AgentKind::Heuristic.make(gi);
+        let mut y = AgentKind::parse("greedy:1").unwrap().make(gi + 1);
+        let r = play_game(&pool, &d0, &d1, x.as_mut(), y.as_mut(), gi);
+        assert!(r.turns > 0);
+    }
+}
+
+#[test]
+fn r4_cards_are_exact() {
+    let Ok(text) = std::fs::read_to_string("data/coverage.json") else { return };
+    let cov: serde_json::Value = serde_json::from_str(&text).unwrap();
+    let st = &cov["status"];
+    let r4 = [
+        "me2pt5-137", "sv7-58", "me55-66", "me2pt5-97", "sv10-93", "rsv10pt5-62", // F25
+        "sv10-11", "sv8pt5-74", "sv8pt5-75", "sv8pt5-94", "me3-109", "sv7-136", "sv5-160", "me1-128", // F26 / F27
+    ];
+    let bad: Vec<_> = r4.iter().filter(|k| st[**k].as_str().map_or(false, |s| s != "exact")).collect();
+    assert!(bad.is_empty(), "not exact: {bad:?}");
+}
+
+/// Real cards: N's Zoroark ex copies a Benched N's Pokémon; Area Zero lets a Tera deck bench 8.
+#[test]
+fn r4_real_zoroark_and_area_zero() {
+    let Some(pool) = real() else { return };
+    let (zor, filler) = (id(&pool, "me2pt5-137"), id(&pool, "me2-63"));
+    let mut g = blank(&pool, filler);
+    put(&mut g, 0, zor);
+    put(&mut g, 1, filler);
+    stock(&mut g, filler, 6);
+    attach_real(&pool, &mut g, 0, 0, id(&pool, "Darkness Energy"));
+    attach_real(&pool, &mut g, 0, 0, id(&pool, "Darkness Energy"));
+    assert!(legal(&pool, &g).contains(&Action::Attack(0)));
+    g.step(&pool, Action::Attack(0));
+    assert_eq!(g.p[1].slots[0].damage, 0, "no Benched N's Pokémon: nothing");
+    let az = id(&pool, "sv8pt5-94");
+    let mut g = blank(&pool, filler);
+    g.stadium = az;
+    put(&mut g, 0, filler);
+    put(&mut g, 1, filler);
+    assert_eq!(g.bench_max(&pool, 0), 5);
+    let tera = pool.cards.iter().find(|c| c.is_basic() && c.has(tag::TERA)).unwrap().id;
+    put(&mut g, 0, tera);
+    assert_eq!(g.bench_max(&pool, 0), 8);
 }

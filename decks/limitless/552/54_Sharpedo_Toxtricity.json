@@ -1,0 +1,196 @@
+{
+ "placing": 54,
+ "archetype": "Sharpedo Toxtricity",
+ "list_id": "25643",
+ "cards": [
+  {
+   "count": 3,
+   "name": "Carvanha",
+   "set": "PFL",
+   "number": "60",
+   "pool_index": 219
+  },
+  {
+   "count": 3,
+   "name": "Mega Sharpedo ex",
+   "set": "PFL",
+   "number": "61",
+   "pool_index": 1098
+  },
+  {
+   "count": 2,
+   "name": "Toxel",
+   "set": "PFL",
+   "number": "67",
+   "pool_index": 1829
+  },
+  {
+   "count": 2,
+   "name": "Toxtricity",
+   "set": "PFL",
+   "number": "68",
+   "pool_index": 1835
+  },
+  {
+   "count": 2,
+   "name": "Munkidori",
+   "set": "TWM",
+   "number": "95",
+   "pool_index": 1198
+  },
+  {
+   "count": 1,
+   "name": "Seviper",
+   "set": "PFL",
+   "number": "62",
+   "pool_index": 1543
+  },
+  {
+   "count": 1,
+   "name": "Pecharunt ex",
+   "set": "SFA",
+   "number": "39",
+   "pool_index": 1317
+  },
+  {
+   "count": 1,
+   "name": "Yveltal",
+   "set": "MEG",
+   "number": "88",
+   "pool_index": 1967
+  },
+  {
+   "count": 4,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 3,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 3,
+   "name": "Iono",
+   "set": "PAL",
+   "number": "185",
+   "pool_index": null
+  },
+  {
+   "count": 3,
+   "name": "Professor's Research",
+   "set": "JTG",
+   "number": "155",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Professor Turo's Scenario",
+   "set": "PAR",
+   "number": "171",
+   "pool_index": null
+  },
+  {
+   "count": 4,
+   "name": "Buddy-Buddy Poffin",
+   "set": "TEF",
+   "number": "144",
+   "pool_index": 2046
+  },
+  {
+   "count": 3,
+   "name": "Poké Pad",
+   "set": "POR",
+   "number": "81",
+   "pool_index": 2190
+  },
+  {
+   "count": 2,
+   "name": "Night Stretcher",
+   "set": "ASC",
+   "number": "196",
+   "pool_index": 2177
+  },
+  {
+   "count": 2,
+   "name": "Mega Signal",
+   "set": "MEG",
+   "number": "121",
+   "pool_index": 2166
+  },
+  {
+   "count": 1,
+   "name": "Enhanced Hammer",
+   "set": "TWM",
+   "number": "148",
+   "pool_index": 2093
+  },
+  {
+   "count": 1,
+   "name": "Nest Ball",
+   "set": "SVI",
+   "number": "181",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Super Rod",
+   "set": "PAL",
+   "number": "188",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 2,
+   "name": "Binding Mochi",
+   "set": "PRE",
+   "number": "95",
+   "pool_index": 2036
+  },
+  {
+   "count": 1,
+   "name": "Hero's Cape",
+   "set": "TEF",
+   "number": "152",
+   "pool_index": 2123
+  },
+  {
+   "count": 1,
+   "name": "Punk Helmet",
+   "set": "PFL",
+   "number": "92",
+   "pool_index": 2203
+  },
+  {
+   "count": 2,
+   "name": "Gravity Mountain",
+   "set": "SSP",
+   "number": "177",
+   "pool_index": 2112
+  },
+  {
+   "count": 1,
+   "name": "Nighttime Mine",
+   "set": "ASC",
+   "number": "197",
+   "pool_index": 2178
+  },
+  {
+   "count": 9,
+   "name": "Darkness Energy",
+   "set": "MEE",
+   "number": "15",
+   "pool_index": 14
+  }
+ ]
+}

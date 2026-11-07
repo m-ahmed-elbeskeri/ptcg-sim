@@ -1,0 +1,182 @@
+{
+ "placing": 32,
+ "archetype": "Iron Hands Magneton",
+ "list_id": "24478",
+ "cards": [
+  {
+   "count": 1,
+   "name": "Magnemite",
+   "set": "MEG",
+   "number": "45",
+   "pool_index": 981
+  },
+  {
+   "count": 1,
+   "name": "Magnemite",
+   "set": "PAL",
+   "number": "65",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "Magneton",
+   "set": "SSP",
+   "number": "59",
+   "pool_index": 984
+  },
+  {
+   "count": 2,
+   "name": "Miraidon ex",
+   "set": "SVI",
+   "number": "81",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "Iron Hands ex",
+   "set": "PAR",
+   "number": "70",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Bloodmoon Ursaluna ex",
+   "set": "TWM",
+   "number": "141",
+   "pool_index": 165
+  },
+  {
+   "count": 1,
+   "name": "Zekrom ex",
+   "set": "BLK",
+   "number": "34",
+   "pool_index": 1988
+  },
+  {
+   "count": 1,
+   "name": "Latias ex",
+   "set": "SSP",
+   "number": "76",
+   "pool_index": 912
+  },
+  {
+   "count": 1,
+   "name": "Fezandipiti ex",
+   "set": "ASC",
+   "number": "142",
+   "pool_index": 547
+  },
+  {
+   "count": 1,
+   "name": "Mew ex",
+   "set": "MEW",
+   "number": "151",
+   "pool_index": 1135
+  },
+  {
+   "count": 1,
+   "name": "Squawkabilly ex",
+   "set": "PAL",
+   "number": "169",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Iron Bundle",
+   "set": "PAR",
+   "number": "56",
+   "pool_index": null
+  },
+  {
+   "count": 4,
+   "name": "Carmine",
+   "set": "TWM",
+   "number": "145",
+   "pool_index": 2051
+  },
+  {
+   "count": 4,
+   "name": "Professor's Research",
+   "set": "JTG",
+   "number": "155",
+   "pool_index": null
+  },
+  {
+   "count": 4,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 4,
+   "name": "Nest Ball",
+   "set": "SVI",
+   "number": "181",
+   "pool_index": null
+  },
+  {
+   "count": 4,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 4,
+   "name": "Electric Generator",
+   "set": "SVI",
+   "number": "170",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Super Rod",
+   "set": "PAL",
+   "number": "188",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Night Stretcher",
+   "set": "ASC",
+   "number": "196",
+   "pool_index": 2177
+  },
+  {
+   "count": 1,
+   "name": "Switch",
+   "set": "MEG",
+   "number": "130",
+   "pool_index": 2232
+  },
+  {
+   "count": 1,
+   "name": "Prime Catcher",
+   "set": "TEF",
+   "number": "157",
+   "pool_index": 2201
+  },
+  {
+   "count": 1,
+   "name": "Defiance Band",
+   "set": "SVI",
+   "number": "169",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Academy at Night",
+   "set": "SFA",
+   "number": "54",
+   "pool_index": 2009
+  },
+  {
+   "count": 15,
+   "name": "Lightning Energy",
+   "set": "MEE",
+   "number": "12",
+   "pool_index": 25
+  }
+ ]
+}

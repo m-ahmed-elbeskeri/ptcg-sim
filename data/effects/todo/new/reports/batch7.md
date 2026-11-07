@@ -1,0 +1,17 @@
+# batch7 missing features (119 Pokémon: 92 exact, 27 approx, 18 needs-R5; 4 Energy needs-R5)
+- Opponent's Active has a Special Condition (2): Malamar Brain Crush (0 damage until then), Qwilfish Venoshock
+- Count/compare conditions (3): same Energy as the opponent's Active (Flamigo ex); >=3 Darkness Energy in play (Absol); a Benched Pancham is damaged (Pangoro)
+- Next-turn self buffs (2): Komala; Watchog Focus Energy
+- Self "takes N more damage next turn" (1): Mabosstiff (0 damage until then)
+- Discard the opponent's Active Tools before damage (2): Raticate, Spearow
+- Hand/deck info (3): random opponent hand card to their deck (Aipom); reveal only (Pidove); look at the top and optionally shuffle (Inkay)
+- Random discard from the opponent's hand (2): Inkay dlr-68, Liepard
+- Evolution Pokémon from deck to Bench (1): Maushold
+- Scalers (2): Bench-only filtered count (Igglybuff); per distinct type revealed from hand (Kecleon)
+- Conditional attack cost (1): Crawdaunt
+- Checkup trigger (1): Snorlax me55-119
+- Defending can't attack (1): Oinkologne
+- Energy-card passives (4): Magnetic Metal, Nitro Fire, Shadowy Darkness, Voltaic Lightning
+- Attack-name filter (1): Wigglytuff Round
+- `rest: ShuffleBottom` rejected by the snapshot (1): Delibird
+- ENGINE LIMIT: the 32-effect cap caps coin chains at 8-10 coins

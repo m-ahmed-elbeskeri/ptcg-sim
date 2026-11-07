@@ -1,0 +1,4171 @@
+[
+ {
+  "id": "sv6-20",
+  "printings": [
+   "sv6-20",
+   "sv6-171"
+  ],
+  "name": "Poltchageist",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 30,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [
+   {
+    "name": "Storehouse Hideaway",
+    "text": "As long as this Pokémon is on your Bench, prevent all damage from and effects of attacks from your opponent's Pokémon done to this Pokémon."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Hook",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "10",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv6-21",
+  "printings": [
+   "sv6-21"
+  ],
+  "name": "Poltchageist",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 40,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Tea Server",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "",
+    "text": "Put a Basic Grass Energy card from your discard pile into your hand."
+   },
+   {
+    "name": "Surprise Attack",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "30",
+    "text": "Flip a coin. If tails, this attack does nothing."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv8-14",
+  "printings": [
+   "sv8-14"
+  ],
+  "name": "Rabsca",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 70,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Rellor",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Triple Draw",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Draw 3 cards."
+   },
+   {
+    "name": "Counterturn",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "40+",
+    "text": "If there are 3 or fewer cards in your deck, this attack does 200 more damage."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv5-8",
+  "printings": [
+   "sv5-8"
+  ],
+  "name": "Roselia",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 60,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [
+   {
+    "name": "Poison Point",
+    "text": "If this Pokémon is in the Active Spot and is damaged by an attack from your opponent's Pokémon (even if this Pokémon is Knocked Out), the Attacking Pokémon is now Poisoned."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Leaf Step",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "10",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv5-9",
+  "printings": [
+   "sv5-9"
+  ],
+  "name": "Roserade",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 130,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Roselia",
+  "abilities": [
+   {
+    "name": "Poison Point",
+    "text": "If this Pokémon is in the Active Spot and is damaged by an attack from your opponent's Pokémon (even if this Pokémon is Knocked Out), the Attacking Pokémon is now Poisoned."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Bind Down",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "70",
+    "text": "During your opponent's next turn, the Defending Pokémon can't retreat."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv8-6",
+  "printings": [
+   "sv8-6"
+  ],
+  "name": "Spewpa",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 80,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Scatterbug",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Wander About",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Switch this Pokémon with 1 of your Benched Pokémon."
+   },
+   {
+    "name": "Tackle",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "30",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv5-4",
+  "printings": [
+   "sv5-4"
+  ],
+  "name": "Nuzleaf",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 90,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Seedot",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Corkscrew Punch",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "20",
+    "text": ""
+   },
+   {
+    "name": "Comet Slap",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "30×",
+    "text": "Flip 3 coins. This attack does 30 damage for each heads."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me1-13",
+  "printings": [
+   "me1-13"
+  ],
+  "name": "Seedot",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 60,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Nap",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Heal 20 damage from this Pokémon."
+   },
+   {
+    "name": "Seed Bomb",
+    "cost": [
+     "Grass",
+     "Colorless"
+    ],
+    "damage": "20",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv5-3",
+  "printings": [
+   "sv5-3"
+  ],
+  "name": "Seedot",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 60,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Rigidify",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "",
+    "text": "During your opponent's next turn, this Pokémon takes 30 less damage from attacks (after applying Weakness and Resistance)."
+   },
+   {
+    "name": "Hang Down",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "20",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "rsv10pt5-2",
+  "printings": [
+   "rsv10pt5-2",
+   "rsv10pt5-88"
+  ],
+  "name": "Swadloon",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 80,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Sewaddle",
+  "abilities": [
+   {
+    "name": "Healing Leaves",
+    "text": "Once during your turn, you may heal 20 damage from your Active Pokémon."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Bug Buzz",
+    "cost": [
+     "Grass",
+     "Colorless"
+    ],
+    "damage": "40",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-8",
+  "printings": [
+   "dlr-8"
+  ],
+  "name": "Shaymin",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 80,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Overrun",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "20",
+    "text": "This attack also does 20 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "rsv10pt5-9",
+  "printings": [
+   "rsv10pt5-9",
+   "rsv10pt5-94"
+  ],
+  "name": "Accelgor",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 100,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Shelmet",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Acid Spray",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "50",
+    "text": "Flip a coin. If heads, discard an Energy from your opponent's Active Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv9-12",
+  "printings": [
+   "sv9-12"
+  ],
+  "name": "Shelmet",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Shell Smack",
+    "cost": [
+     "Grass",
+     "Colorless"
+    ],
+    "damage": "20",
+    "text": "Flip a coin. If heads, during your opponent's next turn, prevent all damage done to this Pokémon by attacks."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv10-6",
+  "printings": [
+   "sv10-6"
+  ],
+  "name": "Breloom",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 120,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Shroomish",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Damage Rush",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "30+",
+    "text": "Flip a coin until you get tails. This attack does 50 more damage for each heads."
+   },
+   {
+    "name": "Mega Drain",
+    "cost": [
+     "Grass",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "90",
+    "text": "Heal 30 damage from this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv5-7",
+  "printings": [
+   "sv5-7"
+  ],
+  "name": "Breloom",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 120,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Shroomish",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Punch",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "30",
+    "text": ""
+   },
+   {
+    "name": "Knuckle Impact",
+    "cost": [
+     "Grass",
+     "Colorless"
+    ],
+    "damage": "120",
+    "text": "During your next turn, this Pokémon can't attack."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv5-6",
+  "printings": [
+   "sv5-6"
+  ],
+  "name": "Shroomish",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 60,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Double Headbutt",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "10×",
+    "text": "Flip 2 coins. This attack does 10 damage for each heads."
+   },
+   {
+    "name": "Seed Bomb",
+    "cost": [
+     "Grass",
+     "Colorless"
+    ],
+    "damage": "20",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2pt5-13",
+  "printings": [
+   "me2pt5-13",
+   "me2pt5-219"
+  ],
+  "name": "Beautifly",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2"
+  ],
+  "hp": 130,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Silcoon",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Stun Spore",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "40",
+    "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+   },
+   {
+    "name": "Energy Straw",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "80×",
+    "text": "Your opponent reveals their hand, and this attack does 80 damage for each Energy card you find there."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "zsv10pt5-2",
+  "printings": [
+   "zsv10pt5-2",
+   "zsv10pt5-88"
+  ],
+  "name": "Servine",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 100,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Snivy",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Wrap",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "20",
+    "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+   },
+   {
+    "name": "Vine Whip",
+    "cost": [
+     "Grass",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "60",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me3-4",
+  "printings": [
+   "me3-4"
+  ],
+  "name": "Snivy",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Reckless Charge",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "30",
+    "text": "This Pokémon also does 10 damage to itself."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me55-8",
+  "printings": [
+   "me55-8"
+  ],
+  "name": "Vivillon",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2"
+  ],
+  "hp": 120,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Spewpa",
+  "abilities": [
+   {
+    "name": "Guiding Dance",
+    "text": "Once during your turn, you may use this Ability. Flip a coin. If heads, search your deck for a Pokémon, reveal it, and put it into your hand. Then, shuffle your deck."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Poison Powder",
+    "cost": [
+     "Grass",
+     "Colorless"
+    ],
+    "damage": "60",
+    "text": "Your opponent's Active Pokémon is now Poisoned."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me3-2",
+  "printings": [
+   "me3-2"
+  ],
+  "name": "Ariados",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 110,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Spinarak",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Poison Ring",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "50",
+    "text": "Your opponent's Active Pokémon is now Poisoned. During your opponent's next turn, that Pokémon can't retreat."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me3-1",
+  "printings": [
+   "me3-1"
+  ],
+  "name": "Spinarak",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 60,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Gooey Thread",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "10",
+    "text": "During your opponent's next turn, the Defending Pokémon can't retreat."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv9-17",
+  "printings": [
+   "sv9-17"
+  ],
+  "name": "Floragato",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 90,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Sprigatito",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Magical Leaf",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "30+",
+    "text": "Flip a coin. If heads, this attack does 30 more damage, and heal 30 damage from this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-12",
+  "printings": [
+   "dlr-12",
+   "dlr-105"
+  ],
+  "name": "Sprigatito",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Play Rough",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "10+",
+    "text": "Flip a coin. If heads, this attack does 20 more damage."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv9-16",
+  "printings": [
+   "sv9-16"
+  ],
+  "name": "Sprigatito",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 60,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Tons of Treading",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "10×",
+    "text": "Flip 3 coins. This attack does 10 damage for each heads."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2pt5-251",
+  "printings": [
+   "me2pt5-251",
+   "svp-87"
+  ],
+  "name": "Sprigatito ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic",
+   "ex"
+  ],
+  "hp": 200,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Scratch",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "20",
+    "text": ""
+   },
+   {
+    "name": "Magical Leaf",
+    "cost": [
+     "Grass",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "100",
+    "text": "Heal 30 damage from this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv6-7",
+  "printings": [
+   "sv6-7",
+   "sv6-169"
+  ],
+  "name": "Sunflora",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 100,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Sunkern",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Redirected Sunlight",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "60×",
+    "text": "This attack does 60 damage for each Fire Energy attached to all of your opponent's Pokémon."
+   },
+   {
+    "name": "Mega Drain",
+    "cost": [
+     "Grass",
+     "Colorless"
+    ],
+    "damage": "50",
+    "text": "Heal 30 damage from this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv6-6",
+  "printings": [
+   "sv6-6"
+  ],
+  "name": "Sunkern",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 40,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Bullet Seed",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "10×",
+    "text": "Flip 4 coins. This attack does 10 damage for each heads."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-3",
+  "printings": [
+   "dlr-3",
+   "dlr-104"
+  ],
+  "name": "Masquerain",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 110,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Surskit",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Frightening Pattern",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "30",
+    "text": "During your opponent's next turn, the Defending Pokémon can't use attacks."
+   },
+   {
+    "name": "Bug Out",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "50×",
+    "text": "Reveal the bottom 7 cards of your deck, and this attack does 50 damage for each Pokémon you find there that has the Bug Out attack. Then, shuffle any revealed Pokémon back into your deck. Discard the other cards."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me1-6",
+  "printings": [
+   "me1-6"
+  ],
+  "name": "Tangela",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 80,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Poison Powder",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "",
+    "text": "Your opponent's Active Pokémon is now Poisoned."
+   },
+   {
+    "name": "Hook",
+    "cost": [
+     "Grass",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "30",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me1-7",
+  "printings": [
+   "me1-7"
+  ],
+  "name": "Tangrowth",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 150,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Tangela",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Absorb",
+    "cost": [
+     "Grass",
+     "Colorless"
+    ],
+    "damage": "30",
+    "text": "Heal 30 damage from this Pokémon."
+   },
+   {
+    "name": "Pumped-Up Whip",
+    "cost": [
+     "Grass",
+     "Grass",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "120+",
+    "text": "If this Pokémon has at least 2 extra Energy attached (in addition to this attack's cost), this attack does 140 more damage."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv6-2",
+  "printings": [
+   "sv6-2"
+  ],
+  "name": "Tangrowth",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 150,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Tangela",
+  "abilities": [
+   {
+    "name": "Thicket Body",
+    "text": "This Pokémon takes 30 less damage from attacks (after applying Weakness and Resistance)."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Loom Over",
+    "cost": [
+     "Grass",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "150-",
+    "text": "This attack does 10 less damage for each damage counter on this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv7-18",
+  "printings": [
+   "sv7-18"
+  ],
+  "name": "Toedscruel",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 140,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Toedscool",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Mega Drain",
+    "cost": [
+     "Grass",
+     "Colorless"
+    ],
+    "damage": "30",
+    "text": "Heal 30 damage from this Pokémon."
+   },
+   {
+    "name": "Whip Smash",
+    "cost": [
+     "Grass",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "90",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me55-5",
+  "printings": [
+   "me55-5"
+  ],
+  "name": "Tropius",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 120,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Rally Back",
+    "cost": [
+     "Grass",
+     "Colorless"
+    ],
+    "damage": "30+",
+    "text": "If any of your Pokémon were Knocked Out by damage from an attack during your opponent's last turn, this attack does 90 more damage."
+   },
+   {
+    "name": "Cutting Wind",
+    "cost": [
+     "Grass",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "90",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv5-11",
+  "printings": [
+   "sv5-11",
+   "sv5-164"
+  ],
+  "name": "Grotle",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 120,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Turtwig",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Cut",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "20",
+    "text": ""
+   },
+   {
+    "name": "Ramming Shell",
+    "cost": [
+     "Grass",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "50",
+    "text": "During your opponent's next turn, this Pokémon takes 20 less damage from attacks (after applying Weakness and Resistance)."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv5-10",
+  "printings": [
+   "sv5-10"
+  ],
+  "name": "Turtwig",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 80,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [
+   {
+    "name": "Solid Shell",
+    "text": "This Pokémon takes 20 less damage from attacks (after applying Weakness and Resistance)."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Leafage",
+    "cost": [
+     "Grass",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "30",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-9",
+  "printings": [
+   "dlr-9"
+  ],
+  "name": "Virizion",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 120,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Double Draw",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Draw 2 cards."
+   },
+   {
+    "name": "Solar Beam",
+    "cost": [
+     "Grass",
+     "Grass",
+     "Colorless"
+    ],
+    "damage": "110",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "rsv10pt5-10",
+  "printings": [
+   "rsv10pt5-10",
+   "rsv10pt5-95"
+  ],
+  "name": "Virizion",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 120,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Giga Drain",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "30",
+    "text": "Heal from this Pokémon the same amount of damage you did to your opponent's Active Pokémon."
+   },
+   {
+    "name": "Emerald Blade",
+    "cost": [
+     "Grass",
+     "Grass",
+     "Colorless"
+    ],
+    "damage": "130",
+    "text": "During your next turn, this Pokémon can't use attacks."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv9-15",
+  "printings": [
+   "sv9-15"
+  ],
+  "name": "Virizion",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 120,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Leaf Drain",
+    "cost": [
+     "Grass",
+     "Colorless"
+    ],
+    "damage": "30",
+    "text": "Heal 30 damage from this Pokémon."
+   },
+   {
+    "name": "Slicing Blade",
+    "cost": [
+     "Grass",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "100",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv8-15",
+  "printings": [
+   "sv8-15"
+  ],
+  "name": "Wo-Chien",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 130,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Hazardous Greed",
+    "cost": [
+     "Grass",
+     "Colorless"
+    ],
+    "damage": "20",
+    "text": "If there are 3 or fewer cards in your deck, this attack also does 120 damage to 2 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+   },
+   {
+    "name": "Entangling Whip",
+    "cost": [
+     "Grass",
+     "Grass",
+     "Colorless"
+    ],
+    "damage": "130",
+    "text": "Discard the top 3 cards of your deck."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2pt5-14",
+  "printings": [
+   "me2pt5-14"
+  ],
+  "name": "Cascoon",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 90,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Wurmple",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Trading Places",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "",
+    "text": "Switch this Pokémon with 1 of your Benched Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2pt5-12",
+  "printings": [
+   "me2pt5-12"
+  ],
+  "name": "Silcoon",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 90,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Wurmple",
+  "abilities": [
+   {
+    "name": "Multiplying Cocoon",
+    "text": "Once during your turn, when you play this Pokémon from your hand to evolve 1 of your Pokémon, you may use this Ability. Search your deck for a Silcoon or a Cascoon and put it onto your Bench. Then, shuffle your deck."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Tackle",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "30",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv10-3",
+  "printings": [
+   "sv10-3",
+   "sv10-206",
+   "sv10-228"
+  ],
+  "name": "Yanmega ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1",
+   "ex"
+  ],
+  "hp": 280,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Yanma",
+  "abilities": [
+   {
+    "name": "Buzzing Boost",
+    "text": "Once during your turn, when this Pokémon moves from your Bench to the Active Spot, you may search your deck for up to 3 Basic Grass Energy cards and attach them to this Pokémon. Then, shuffle your deck."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Jet Cyclone",
+    "cost": [
+     "Grass",
+     "Grass",
+     "Grass",
+     "Colorless"
+    ],
+    "damage": "210",
+    "text": "Move 3 Energy from this Pokémon to 1 of your Benched Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv9-46",
+  "printings": [
+   "sv9-46"
+  ],
+  "name": "Alolan Golem",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2"
+  ],
+  "hp": 180,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": "Alolan Graveler",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Electromagnetic Catapult",
+    "cost": [
+     "Lightning"
+    ],
+    "damage": "70×",
+    "text": "Flip a coin until you get tails. This attack does 70 damage for each heads."
+   },
+   {
+    "name": "Megaton Fall",
+    "cost": [
+     "Lightning",
+     "Colorless"
+    ],
+    "damage": "160",
+    "text": "This Pokémon also does 40 damage to itself."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv8-62",
+  "printings": [
+   "sv8-62"
+  ],
+  "name": "Blitzle",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Add On",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Draw a card."
+   },
+   {
+    "name": "Static Shock",
+    "cost": [
+     "Lightning",
+     "Colorless"
+    ],
+    "damage": "20",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "rsv10pt5-32",
+  "printings": [
+   "rsv10pt5-32",
+   "rsv10pt5-115"
+  ],
+  "name": "Zebstrika",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 120,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": "Blitzle",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Smash Kick",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "30",
+    "text": ""
+   },
+   {
+    "name": "Electrobullet",
+    "cost": [
+     "Lightning",
+     "Lightning",
+     "Colorless"
+    ],
+    "damage": "100",
+    "text": "This attack also does 30 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv7-48",
+  "printings": [
+   "sv7-48"
+  ],
+  "name": "Chinchou",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Double Voltage",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "20×",
+    "text": "Flip 2 coins. This attack does 20 damage for each heads."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv7-49",
+  "printings": [
+   "sv7-49"
+  ],
+  "name": "Lanturn",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 120,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": "Chinchou",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Disorienting Flash",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Your opponent's Active Pokémon is now Confused. Put 8 damage counters instead of 3 on that Pokémon for this Special Condition."
+   },
+   {
+    "name": "Thunderous Bolt",
+    "cost": [
+     "Lightning",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "140",
+    "text": "During your next turn, this Pokémon can't attack."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "zsv10pt5-32",
+  "printings": [
+   "zsv10pt5-32",
+   "zsv10pt5-115"
+  ],
+  "name": "Eelektross",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2"
+  ],
+  "hp": 160,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": "Eelektrik",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Thunder Fang",
+    "cost": [
+     "Lightning"
+    ],
+    "damage": "60",
+    "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+   },
+   {
+    "name": "Buzz Flip",
+    "cost": [
+     "Lightning",
+     "Lightning",
+     "Lightning",
+     "Colorless"
+    ],
+    "damage": "100×",
+    "text": "Flip 4 coins. This attack does 100 damage for each heads."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-32",
+  "printings": [
+   "dlr-32"
+  ],
+  "name": "Jolteon",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 110,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": "Eevee",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Tackle",
+    "cost": [
+     "Lightning"
+    ],
+    "damage": "30",
+    "text": ""
+   },
+   {
+    "name": "Thunderbolt",
+    "cost": [
+     "Lightning",
+     "Lightning",
+     "Lightning"
+    ],
+    "damage": "220",
+    "text": "Discard all Energy from this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv7-46",
+  "printings": [
+   "sv7-46"
+  ],
+  "name": "Electabuzz",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 90,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Collect",
+    "cost": [
+     "Lightning"
+    ],
+    "damage": "",
+    "text": "Draw a card."
+   },
+   {
+    "name": "Magnum Punch",
+    "cost": [
+     "Lightning",
+     "Lightning"
+    ],
+    "damage": "40",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-31",
+  "printings": [
+   "dlr-31",
+   "dlr-108"
+  ],
+  "name": "Electivire",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 140,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": "Electabuzz",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Body Slam",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "30",
+    "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+   },
+   {
+    "name": "Voltaic Hammer",
+    "cost": [
+     "Lightning",
+     "Lightning",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "60×",
+    "text": "Discard any amount of Basic Energy from this Pokémon, and this attack does 60 damage for each card you discarded in this way."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv7-47",
+  "printings": [
+   "sv7-47"
+  ],
+  "name": "Electivire",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 150,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": "Electabuzz",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Electroslug",
+    "cost": [
+     "Lightning"
+    ],
+    "damage": "40",
+    "text": ""
+   },
+   {
+    "name": "Unleash Lightning",
+    "cost": [
+     "Lightning",
+     "Lightning"
+    ],
+    "damage": "220",
+    "text": "During your next turn, your Pokémon can't attack. (This includes new Pokémon that come into play.)"
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv5-54",
+  "printings": [
+   "sv5-54"
+  ],
+  "name": "Electivire",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 140,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": "Electabuzz",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Short-Circuit Knuckle",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "40+",
+    "text": "If your opponent has any Water Pokémon in play, this attack does 120 more damage."
+   },
+   {
+    "name": "Electroslug",
+    "cost": [
+     "Lightning",
+     "Lightning",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "140",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me5-23",
+  "printings": [
+   "me5-23"
+  ],
+  "name": "Electrike",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Collect",
+    "cost": [
+     "Lightning"
+    ],
+    "damage": "",
+    "text": "Draw a card."
+   },
+   {
+    "name": "Tackle",
+    "cost": [
+     "Lightning",
+     "Lightning"
+    ],
+    "damage": "30",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv10-76",
+  "printings": [
+   "sv10-76"
+  ],
+  "name": "Manectric",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 120,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": "Electrike",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Zap Kick",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "30",
+    "text": ""
+   },
+   {
+    "name": "Flash Impact",
+    "cost": [
+     "Lightning",
+     "Colorless"
+    ],
+    "damage": "120",
+    "text": "This attack also does 40 damage to 1 of your Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me4-30",
+  "printings": [
+   "me4-30"
+  ],
+  "name": "Emolga",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Minor Errand-Running",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Search your deck for up to 2 Basic Energy cards, reveal them, and put them into your hand. Then, shuffle your deck."
+   },
+   {
+    "name": "Sky Return",
+    "cost": [
+     "Lightning"
+    ],
+    "damage": "30",
+    "text": "Put this Pokémon and all attached cards into your hand."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv6-69",
+  "printings": [
+   "sv6-69"
+  ],
+  "name": "Emolga",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 60,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Sky Wave",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "10",
+    "text": "This attack also does 10 damage to each Benched Pokémon (both yours and your opponent's). (Don't apply Weakness and Resistance for Benched Pokémon.)"
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me1-53",
+  "printings": [
+   "me1-53"
+  ],
+  "name": "Heliolisk",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 120,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": "Helioptile",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Dazzle Blast",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "20",
+    "text": "Your opponent's Active Pokémon is now Confused."
+   },
+   {
+    "name": "Head Bolt",
+    "cost": [
+     "Lightning",
+     "Colorless"
+    ],
+    "damage": "70",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv6-71",
+  "printings": [
+   "sv6-71",
+   "sv6-177"
+  ],
+  "name": "Heliolisk",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 100,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": "Helioptile",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Wild Charge",
+    "cost": [
+     "Lightning"
+    ],
+    "damage": "70",
+    "text": "This Pokémon also does 20 damage to itself."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me1-52",
+  "printings": [
+   "me1-52",
+   "me1-143"
+  ],
+  "name": "Helioptile",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Double Scratch",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "10×",
+    "text": "Flip 2 coins. This attack does 10 damage for each heads."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv6-70",
+  "printings": [
+   "sv6-70"
+  ],
+  "name": "Helioptile",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 60,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Collect",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Draw a card."
+   },
+   {
+    "name": "Static Shock",
+    "cost": [
+     "Lightning"
+    ],
+    "damage": "10",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv9-47",
+  "printings": [
+   "sv9-47"
+  ],
+  "name": "Iono's Voltorb",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Voltaic Chain",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "20+",
+    "text": "This attack does 20 more damage for each Lightning Energy attached to all of your Iono's Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv5-62",
+  "printings": [
+   "sv5-62",
+   "svp-98"
+  ],
+  "name": "Iron Thorns",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic",
+   "Future"
+  ],
+  "hp": 140,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Destructo-Press",
+    "cost": [
+     "Lightning",
+     "Colorless"
+    ],
+    "damage": "70×",
+    "text": "Reveal the top 5 cards of your deck. This attack does 70 damage for each Future card you find there. Then, discard those Future cards and shuffle the other cards back into your deck."
+   },
+   {
+    "name": "Megaton Lariat",
+    "cost": [
+     "Lightning",
+     "Lightning",
+     "Lightning",
+     "Colorless"
+    ],
+    "damage": "140",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "rsv10pt5-34",
+  "printings": [
+   "rsv10pt5-34",
+   "rsv10pt5-117"
+  ],
+  "name": "Galvantula",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 90,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": "Joltik",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Discharge",
+    "cost": [
+     "Lightning"
+    ],
+    "damage": "50×",
+    "text": "Discard all Lightning Energy from this Pokémon. This attack does 50 damage for each card you discarded in this way."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "rsv10pt5-33",
+  "printings": [
+   "rsv10pt5-33",
+   "rsv10pt5-116"
+  ],
+  "name": "Joltik",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 40,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Surprise Attack",
+    "cost": [
+     "Lightning"
+    ],
+    "damage": "30",
+    "text": "Flip a coin. If tails, this attack does nothing."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me1-46",
+  "printings": [
+   "me1-46"
+  ],
+  "name": "Magneton",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 90,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": "Magnemite",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Thunder Shock",
+    "cost": [
+     "Lightning"
+    ],
+    "damage": "30",
+    "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv8-60",
+  "printings": [
+   "sv8-60"
+  ],
+  "name": "Magnezone",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2"
+  ],
+  "hp": 170,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": "Magneton",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Mighty Magnetism",
+    "cost": [
+     "Lightning",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "80",
+    "text": "Your opponent's Active Pokémon is now Confused. During your opponent's next turn, that Pokémon can't retreat."
+   },
+   {
+    "name": "Zap Cannon",
+    "cost": [
+     "Lightning",
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "180",
+    "text": "During your next turn, this Pokémon can't use Zap Cannon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me4-27",
+  "printings": [
+   "me4-27"
+  ],
+  "name": "Mareep",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Thunder Wave",
+    "cost": [
+     "Lightning",
+     "Colorless"
+    ],
+    "damage": "20",
+    "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-42",
+  "printings": [
+   "dlr-42"
+  ],
+  "name": "Miraidon",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 120,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Claw Slash",
+    "cost": [
+     "Lightning",
+     "Colorless"
+    ],
+    "damage": "50",
+    "text": ""
+   },
+   {
+    "name": "Flashing Bolt",
+    "cost": [
+     "Lightning",
+     "Lightning",
+     "Colorless"
+    ],
+    "damage": "120",
+    "text": "During your next turn, this Pokémon can't use Flashing Bolt."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "mep-82",
+  "printings": [
+   "mep-82"
+  ],
+  "name": "Miraidon",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 120,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": null,
+  "abilities": [
+   {
+    "name": "Photon Cord",
+    "text": "If this Pokémon is in the Active Spot and is Knocked Out by damage from an attack from your opponent's Pokémon, move up to 2 Basic Lightning Energy cards from this Pokémon to 1 of your Benched Pokémon."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Thunder",
+    "cost": [
+     "Lightning",
+     "Lightning"
+    ],
+    "damage": "90",
+    "text": "This Pokémon also does 30 damage to itself."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me55-62",
+  "printings": [
+   "me55-62"
+  ],
+  "name": "Miraidon",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 120,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Mach Bolt",
+    "cost": [
+     "Lightning"
+    ],
+    "damage": "20",
+    "text": ""
+   },
+   {
+    "name": "Electro Drift",
+    "cost": [
+     "Lightning",
+     "Lightning",
+     "Colorless"
+    ],
+    "damage": "140",
+    "text": "Discard 2 Lightning Energy from this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me5-28",
+  "printings": [
+   "me5-28"
+  ],
+  "name": "Miraidon",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 120,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": null,
+  "abilities": [
+   {
+    "name": "Photon Cord",
+    "text": "If this Pokémon is in the Active Spot and is Knocked Out by damage from an attack from your opponent's Pokémon, move up to 2 Basic Lightning Energy cards from this Pokémon to 1 of your Benched Pokémon."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Thunder",
+    "cost": [
+     "Lightning",
+     "Lightning"
+    ],
+    "damage": "90",
+    "text": "This Pokémon also does 30 damage to itself."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me55-61",
+  "printings": [
+   "me55-61",
+   "me55-135"
+  ],
+  "name": "Morpeko",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Select a Snack",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Discard the top 3 cards of your deck and put 1 of them into your hand."
+   },
+   {
+    "name": "Slap",
+    "cost": [
+     "Lightning"
+    ],
+    "damage": "30",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-37",
+  "printings": [
+   "dlr-37"
+  ],
+  "name": "Pawmi",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 60,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Quick Attack",
+    "cost": [
+     "Lightning"
+    ],
+    "damage": "10+",
+    "text": "Flip a coin. If heads, this attack does 20 more damage."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2-32",
+  "printings": [
+   "me2-32"
+  ],
+  "name": "Pawmi",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 60,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Growl",
+    "cost": [
+     "Lightning"
+    ],
+    "damage": "",
+    "text": "During your opponent's next turn, attacks used by the Defending Pokémon do 30 less damage (before applying Weakness and Resistance)."
+   },
+   {
+    "name": "Tiny Charge",
+    "cost": [
+     "Lightning"
+    ],
+    "damage": "10",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv7-56",
+  "printings": [
+   "sv7-56"
+  ],
+  "name": "Pawmi",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 40,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Targeted Spark",
+    "cost": [
+     "Lightning"
+    ],
+    "damage": "",
+    "text": "This attack does 20 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me55-23",
+  "printings": [
+   "me55-23"
+  ],
+  "name": "Pikachu",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Thunder Shock",
+    "cost": [
+     "Lightning",
+     "Colorless"
+    ],
+    "damage": "20",
+    "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me55-24",
+  "printings": [
+   "me55-24"
+  ],
+  "name": "Pikachu",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Volt Tackle",
+    "cost": [
+     "Lightning",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "80",
+    "text": "This Pokémon also does 30 damage to itself."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me55-25",
+  "printings": [
+   "me55-25"
+  ],
+  "name": "Pikachu",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Spark",
+    "cost": [
+     "Lightning",
+     "Colorless"
+    ],
+    "damage": "20",
+    "text": "This attack also does 20 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me55-26",
+  "printings": [
+   "me55-26"
+  ],
+  "name": "Pikachu",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Peer At",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Your opponent reveals their hand."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me55-27",
+  "printings": [
+   "me55-27"
+  ],
+  "name": "Pikachu",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 80,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Nap",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Heal 30 damage from this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me55-28",
+  "printings": [
+   "me55-28"
+  ],
+  "name": "Pikachu",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 60,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": null,
+  "abilities": [
+   {
+    "name": "Lonely Gaze",
+    "text": "As long as this Pokémon is in the Active Spot, attacks used by your opponent's Active Pokémon do 20 less damage (before applying Weakness and Resistance)."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Pika Ball",
+    "cost": [
+     "Lightning",
+     "Colorless"
+    ],
+    "damage": "20",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me55-32",
+  "printings": [
+   "me55-32"
+  ],
+  "name": "Pikachu",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 50,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Scurry About",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Switch this Pokémon with 1 of your Benched Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me55-33",
+  "printings": [
+   "me55-33"
+  ],
+  "name": "Pikachu",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 60,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": null,
+  "abilities": [
+   {
+    "name": "Keep Hidden",
+    "text": "As long as this Pokémon is on your Bench, prevent all damage from and effects of attacks from your opponent's Pokémon done to this Pokémon."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Tiny Charge",
+    "cost": [
+     "Lightning"
+    ],
+    "damage": "10",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me55-36",
+  "printings": [
+   "me55-36"
+  ],
+  "name": "Pikachu",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Slight Intrusion",
+    "cost": [
+     "Lightning",
+     "Colorless"
+    ],
+    "damage": "40",
+    "text": "This Pokémon also does 10 damage to itself."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me55-37",
+  "printings": [
+   "me55-37"
+  ],
+  "name": "Pikachu",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Energized Tail",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Search your deck for an Energy card, reveal it, and put it into your hand. Then, shuffle your deck."
+   },
+   {
+    "name": "Pika Punch",
+    "cost": [
+     "Lightning",
+     "Colorless"
+    ],
+    "damage": "30",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me55-38",
+  "printings": [
+   "me55-38"
+  ],
+  "name": "Pikachu",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 60,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Targeted Spark",
+    "cost": [
+     "Lightning"
+    ],
+    "damage": "",
+    "text": "This attack does 20 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me55-39",
+  "printings": [
+   "me55-39"
+  ],
+  "name": "Pikachu",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Iron Tail",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "20×",
+    "text": "Flip a coin until you get tails. This attack does 20 damage for each heads."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me55-42",
+  "printings": [
+   "me55-42"
+  ],
+  "name": "Pikachu",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 60,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Charge-Up Dash",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Flip a coin until you get tails. Search your deck for an amount of Basic Lightning Energy up to the number of heads and attach it to this Pokémon. Then, shuffle your deck."
+   },
+   {
+    "name": "Pika Bolt",
+    "cost": [
+     "Lightning",
+     "Lightning",
+     "Colorless"
+    ],
+    "damage": "50",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me55-44",
+  "printings": [
+   "me55-44"
+  ],
+  "name": "Pikachu",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 60,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Agility",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "10",
+    "text": "Flip a coin. If heads, during your opponent's next turn, prevent all damage from and effects of attacks done to this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me55-45",
+  "printings": [
+   "me55-45"
+  ],
+  "name": "Pikachu",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 60,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Nightime Stroll",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Draw a card."
+   },
+   {
+    "name": "Static Shock",
+    "cost": [
+     "Lightning",
+     "Colorless"
+    ],
+    "damage": "20",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me55-46",
+  "printings": [
+   "me55-46"
+  ],
+  "name": "Pikachu",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 60,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Get Some Air",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "This Pokémon recovers from all Special Conditions."
+   },
+   {
+    "name": "Smash Kick",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "20",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me55-47",
+  "printings": [
+   "me55-47"
+  ],
+  "name": "Pikachu",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Play Rough",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "10+",
+    "text": "Flip a coin. If heads, this attack does 20 more damage."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me55-48",
+  "printings": [
+   "me55-48"
+  ],
+  "name": "Pikachu",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Store Up",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Put up to 2 Basic Energy cards from your discard pile into your hand."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me55-49",
+  "printings": [
+   "me55-49"
+  ],
+  "name": "Pikachu",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 80,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Fighting Lightning",
+    "cost": [
+     "Lightning",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "20+",
+    "text": "If your opponent's Active Pokémon is a Pokémon ex, this attack does 80 more damage."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me55-51",
+  "printings": [
+   "me55-51"
+  ],
+  "name": "Pikachu",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Lightning Crash",
+    "cost": [
+     "Lightning",
+     "Lightning",
+     "Lightning"
+    ],
+    "damage": "",
+    "text": "Discard all Lightning Energy from this Pokémon, and this attack does 90 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me55-52",
+  "printings": [
+   "me55-52"
+  ],
+  "name": "Pikachu",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Angry Bolt",
+    "cost": [
+     "Lightning"
+    ],
+    "damage": "10+",
+    "text": "This attack does 10 more damage for each damage counter on this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv5-51",
+  "printings": [
+   "sv5-51"
+  ],
+  "name": "Pikachu",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Random Spark",
+    "cost": [
+     "Lightning"
+    ],
+    "damage": "",
+    "text": "This attack does 10 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2pt5-56",
+  "printings": [
+   "me2pt5-56"
+  ],
+  "name": "Raichu",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 130,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": "Pikachu",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Quick Blow",
+    "cost": [
+     "Lightning"
+    ],
+    "damage": "20+",
+    "text": "Flip a coin. If heads, this attack does 50 more damage."
+   },
+   {
+    "name": "Strong Volt",
+    "cost": [
+     "Lightning",
+     "Lightning",
+     "Colorless"
+    ],
+    "damage": "150",
+    "text": "Discard a Lightning Energy from this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv8pt5-28",
+  "printings": [
+   "sv8pt5-28"
+  ],
+  "name": "Pikachu ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic",
+   "Tera",
+   "ex"
+  ],
+  "hp": 190,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Tail Whap",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "30",
+    "text": ""
+   },
+   {
+    "name": "Thunder",
+    "cost": [
+     "Lightning",
+     "Lightning",
+     "Colorless"
+    ],
+    "damage": "220",
+    "text": "This Pokémon also does 30 damage to itself."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-36",
+  "printings": [
+   "dlr-36",
+   "dlr-109"
+  ],
+  "name": "Pincurchin",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 80,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Energy Crush",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "20×",
+    "text": "This attack does 20 damage for each Energy attached to all of your opponent's Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me1-48",
+  "printings": [
+   "me1-48"
+  ],
+  "name": "Raikou",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 120,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Electro Fall",
+    "cost": [
+     "Lightning",
+     "Lightning"
+    ],
+    "damage": "30+",
+    "text": "If you have at least 4 Lightning Energy in play, this attack does 90 more damage."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-34",
+  "printings": [
+   "dlr-34"
+  ],
+  "name": "Rotom",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 80,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Thunder Shock",
+    "cost": [
+     "Lightning",
+     "Colorless"
+    ],
+    "damage": "50",
+    "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv6-67",
+  "printings": [
+   "sv6-67"
+  ],
+  "name": "Luxio",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 90,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": "Shinx",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Big Bite",
+    "cost": [
+     "Lightning",
+     "Lightning"
+    ],
+    "damage": "60",
+    "text": "During your opponent's next turn, the Defending Pokémon can't retreat."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me3-26",
+  "printings": [
+   "me3-26"
+  ],
+  "name": "Shinx",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Double Scratch",
+    "cost": [
+     "Lightning"
+    ],
+    "damage": "10×",
+    "text": "Flip 2 coins. This attack does 10 damage for each heads."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv6-66",
+  "printings": [
+   "sv6-66"
+  ],
+  "name": "Shinx",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 60,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Curiosity",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Your opponent reveals their hand."
+   },
+   {
+    "name": "Static Shock",
+    "cost": [
+     "Lightning",
+     "Lightning"
+    ],
+    "damage": "30",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "rsv10pt5-35",
+  "printings": [
+   "rsv10pt5-35",
+   "rsv10pt5-118"
+  ],
+  "name": "Stunfisk",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 110,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Muddy Bolt",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "20+",
+    "text": "If this Pokémon has any Fighting Energy attached, this attack does 20 more damage."
+   },
+   {
+    "name": "Flop",
+    "cost": [
+     "Lightning",
+     "Colorless"
+    ],
+    "damage": "50",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv8-64",
+  "printings": [
+   "sv8-64",
+   "sv8-202"
+  ],
+  "name": "Stunfisk",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 110,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Paralyzing Crackle",
+    "cost": [
+     "Lightning",
+     "Colorless"
+    ],
+    "damage": "50",
+    "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed, and discard an Energy from that Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv6-74",
+  "printings": [
+   "sv6-74"
+  ],
+  "name": "Bellibolt",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 140,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": "Tadbulb",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Thunder Shock",
+    "cost": [
+     "Lightning",
+     "Colorless"
+    ],
+    "damage": "50",
+    "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+   },
+   {
+    "name": "Electric Ball",
+    "cost": [
+     "Lightning",
+     "Lightning",
+     "Colorless"
+    ],
+    "damage": "130",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-35",
+  "printings": [
+   "dlr-35"
+  ],
+  "name": "Thundurus",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 120,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": null,
+  "abilities": [
+   {
+    "name": "Incarnate Solidarity",
+    "text": "If you have Tornadus, Thundurus, Landorus, and Enamorus in play, ignore all Colorless Energy in the costs of attacks used by this Pokémon."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Thunderous Edge",
+    "cost": [
+     "Lightning",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "90",
+    "text": "This attack's damage isn't affected by any effects on your opponent's Active Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "zsv10pt5-33",
+  "printings": [
+   "zsv10pt5-33"
+  ],
+  "name": "Thundurus",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 120,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Charge",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Search your deck for a Basic Lightning Energy card and attach it to this Pokémon. Then, shuffle your deck."
+   },
+   {
+    "name": "Disaster Volt",
+    "cost": [
+     "Lightning",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "110",
+    "text": "Discard an Energy from this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv9-50",
+  "printings": [
+   "sv9-50"
+  ],
+  "name": "Togedemaru",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 80,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Toge Spark",
+    "cost": [
+     "Lightning",
+     "Colorless"
+    ],
+    "damage": "40",
+    "text": "Flip a coin. If heads, during your opponent's next turn, prevent all damage from and effects of attacks done to this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv7-54",
+  "printings": [
+   "sv7-54"
+  ],
+  "name": "Togedemaru",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 80,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Electrifying Chance",
+    "cost": [
+     "Lightning"
+    ],
+    "damage": "30",
+    "text": "If you have exactly 1 Prize card remaining, your opponent's Active Pokémon is now Paralyzed."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me55-60",
+  "printings": [
+   "me55-60",
+   "me55-134"
+  ],
+  "name": "Toxtricity",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 140,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": "Toxel",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Light Punch",
+    "cost": [
+     "Lightning"
+    ],
+    "damage": "40",
+    "text": ""
+   },
+   {
+    "name": "Thunderous Bolt",
+    "cost": [
+     "Lightning",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "150",
+    "text": "During your next turn, this Pokémon can't use attacks."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2pt5-58",
+  "printings": [
+   "me2pt5-58"
+  ],
+  "name": "Voltorb ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic",
+   "ex"
+  ],
+  "hp": 170,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Hundred-Hitting Ball",
+    "cost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "100+",
+    "text": "Flip a coin until you get tails. This attack does 100 more damage for each heads."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv6-76",
+  "printings": [
+   "sv6-76"
+  ],
+  "name": "Kilowattrel",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 120,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": "Wattrel",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Wind Power Charge",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "10",
+    "text": "During your next turn, attacks used by this Pokémon do 120 more damage to your opponent's Active Pokémon (before applying Weakness and Resistance)."
+   },
+   {
+    "name": "Strong Volt",
+    "cost": [
+     "Lightning",
+     "Colorless"
+    ],
+    "damage": "100",
+    "text": "Discard an Energy from this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-40",
+  "printings": [
+   "dlr-40"
+  ],
+  "name": "Wattrel",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 60,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Agility",
+    "cost": [
+     "Lightning"
+    ],
+    "damage": "10",
+    "text": "Flip a coin. If heads, during your opponent's next turn, prevent all damage from and effects of attacks done to this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv8-66",
+  "printings": [
+   "sv8-66"
+  ],
+  "name": "Wattrel",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 60,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Aerial Ace",
+    "cost": [
+     "Lightning"
+    ],
+    "damage": "10+",
+    "text": "Flip a coin. If heads, this attack does 20 more damage."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv6-75",
+  "printings": [
+   "sv6-75",
+   "sv6-178"
+  ],
+  "name": "Wattrel",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 60,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Thunder Shock",
+    "cost": [
+     "Lightning"
+    ],
+    "damage": "10",
+    "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2-31",
+  "printings": [
+   "me2-31"
+  ],
+  "name": "Boltund",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 130,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": "Yamper",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Electric Run",
+    "cost": [
+     "Lightning",
+     "Colorless"
+    ],
+    "damage": "70+",
+    "text": "Flip a coin. If heads, this attack does 70 more damage."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2-30",
+  "printings": [
+   "me2-30",
+   "me2-99"
+  ],
+  "name": "Yamper",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Play Rough",
+    "cost": [
+     "Lightning",
+     "Colorless"
+    ],
+    "damage": "20+",
+    "text": "Flip a coin. If heads, this attack does 20 more damage."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv5-58",
+  "printings": [
+   "sv5-58"
+  ],
+  "name": "Yamper",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Whimsy Tackle",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "20",
+    "text": "Flip a coin. If tails, this attack does nothing."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "svp-157",
+  "printings": [
+   "svp-157"
+  ],
+  "name": "Zapdos",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 110,
+  "types": [
+   "Lightning"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Follow-Up Bolt",
+    "cost": [
+     "Lightning",
+     "Colorless"
+    ],
+    "damage": "20+",
+    "text": "This attack does 10 more damage for each damage counter on your opponent's Active Pokémon."
+   },
+   {
+    "name": "Drill Peck",
+    "cost": [
+     "Lightning",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "80",
+    "text": ""
+   }
+  ],
+  "rules": []
+ }
+]

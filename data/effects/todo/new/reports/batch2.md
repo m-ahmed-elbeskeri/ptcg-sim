@@ -1,0 +1,22 @@
+# batch2 missing features (136 Pokémon: 89 exact, 38 approx, 5 needs-R4, 4 left todo because any encoding would be stronger than printed)
+- Todo cards: Zarude x2 Overhead Throw (30 to 1 of your own Benched Pokémon; PlaceOwnCounters with a chosen target returns None); Hop's Sandaconda Break Ground (damage to your own Bench only); Spinarak Bug Out (counts cards with the Bug Out attack, shared by 4 names; discards your own cards).
+- Poison set to N counters per Checkup (3): TR Nidoking ex Tainted Horn
+- Put counters until remaining HP is N (2): Medicham ex Chi-Atsu
+- Conditions/scalers on the opponent's side (5): their Active has a Special Condition, or per condition (Scolipede, TR Muk); Special Energy on their Active (Haxorus); a Future Pokémon in their play (Slither Wing); per Special Energy on their Pokémon (Diancie)
+- Damage to your own Bench, one target or Bench only (3)
+- Damaged filter or condition (2): Yveltal Corrosive Winds, Hisuian Arcanine
+- Condition on cards attached to Benched Pokémon (2): Zarude Shadowy Whip
+- Energy-in-play count condition (1): Sandy Shocks
+- Lingering next-turn effects (3): own attack +150 next turn (Rampardos ex); Defending Pokémon can't attack (Paldean Tauros); discard the Defending Pokémon at the end of their turn (TR Grimer)
+- Locks and triggers on opponent actions (8): retreat coin flip (Goodra x2); TR Dugtrio Holes; Seismitoad; Rhyperior Wide Wall (blocks Supporter effects); Glimmora energy-attach lock; Yveltal heal lock; TR Tyranitar Checkup counters on Basics
+- Not-owner filter (1): TR Arbok
+- Bench-only PassiveAbilityLock (1): Gastrodon
+- Triggers on another of my Pokémon (2): Spiritomb, Latios
+- Counters on 2 distinct targets (1): Crobat ex Biting Spree
+- KO effects (2): KO an opponent's Benched Basic (Alolan Exeggutor ex); KO every Pokémon at <=50 HP (Yveltal ex)
+- Passive extra Prize with a defender filter (1): Hydreigon ex
+- Attach from the opponent's discard to their Pokémon (1): Grafaiai
+- Random discard from the opponent's hand (1): Mandibuzz ex
+- BUG: PassiveBoost is deduplicated by name even when the card does not say "doesn't stack" (Garganacl x2 should add +60). Stacking should be a per-ability flag.
+- MERGE CHECK: new2 overrides batch4's Hariyama me1-73 entry; confirm batch4's ability encoding is not lost.
+- needs-R4 (5): TR Nidorina, Sandshrew, TR Pupitar (evolve from deck); Claydol (devolve); Relicanth (copy attacks)

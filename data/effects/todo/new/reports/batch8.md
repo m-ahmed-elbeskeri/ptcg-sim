@@ -1,0 +1,17 @@
+# batch8 missing features (124 Pokémon: 79 exact, 45 approx, all needs-R5 and all weaker; new8 overrides partial new2 entries for dlr-58, mep-88, me5-56, sv9-87)
+- Own-Bench-only damage (6): Overhead Throw x2, Break Ground x2, Earthquake x2
+- Defending "takes N more damage next turn"; Smokescreen "flip or the attack fails" (4)
+- "My Benched Pokémon have damage counters" condition (3): Great Tusk, Hawlucha, Marowak
+- Opponent's Active is Poisoned (2): Venoshock
+- Other opponent conditions (4): Active has a Tool; has Fighting Resistance; hand <=5; equal Energy on both Actives
+- Dual typing (2): Carbink, Scovillain ex
+- Random discard from the opponent's hand (2): Knock Off
+- Scalers/filters (8): Basic Energy only (Palkia); minus Retreat Cost (Throh); Prizes taken last turn (Okidogi); damage taken last turn (Lycanroc); damaged named Pokémon count (Paldean Tauros); +HP per Energy (Conkeldurr); Bench target has damage counters (Excadrill ex); Bench target has Special Energy (Mandibuzz)
+- Delayed/triggered (3): next turn +120 (No Reprieve); Protect if this attack KOs (Shadowy Side Kick); prevent damage <=40 (Harden)
+- Singles:
+  - choose a Special Condition (Grafaiai); Defending can't attack (Appletun)
+  - conditional cost vs a Pokémon with no Ability (Grapploct); Item/Supporter effect immunity (Fraxure)
+  - weaken opposing attackers holding a Tool (Garbodor)
+  - move all Energy to one Benched Pokémon (Castform); Bug Out bottom-7 (Spinarak)
+  - filtered spread to both Benches (Super Sandstorm); per-Pokémon flips (Mega Zygarde ex)
+  - rest: Top (Rockruff Dig It Up)

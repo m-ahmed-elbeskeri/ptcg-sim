@@ -1,0 +1,161 @@
+{
+ "placing": 15,
+ "archetype": "Great Tusk Mill",
+ "list_id": "24746",
+ "cards": [
+  {
+   "count": 4,
+   "name": "Great Tusk",
+   "set": "TEF",
+   "number": "97",
+   "pool_index": 675
+  },
+  {
+   "count": 2,
+   "name": "Solrock",
+   "set": "MEG",
+   "number": "75",
+   "pool_index": 1641
+  },
+  {
+   "count": 2,
+   "name": "Lunatone",
+   "set": "MEG",
+   "number": "74",
+   "pool_index": 963
+  },
+  {
+   "count": 1,
+   "name": "Abra",
+   "set": "TWM",
+   "number": "80",
+   "pool_index": 44
+  },
+  {
+   "count": 1,
+   "name": "Psyduck",
+   "set": "ASC",
+   "number": "39",
+   "pool_index": 1400
+  },
+  {
+   "count": 4,
+   "name": "Professor Sada's Vitality",
+   "set": "PAR",
+   "number": "170",
+   "pool_index": null
+  },
+  {
+   "count": 4,
+   "name": "Explorer's Guidance",
+   "set": "TEF",
+   "number": "147",
+   "pool_index": 2096
+  },
+  {
+   "count": 1,
+   "name": "Iono",
+   "set": "PAL",
+   "number": "185",
+   "pool_index": null
+  },
+  {
+   "count": 4,
+   "name": "Poké Pad",
+   "set": "ASC",
+   "number": "198",
+   "pool_index": 2190
+  },
+  {
+   "count": 4,
+   "name": "Pokégear 3.0",
+   "set": "SVI",
+   "number": "186",
+   "pool_index": 2192
+  },
+  {
+   "count": 4,
+   "name": "Fighting Gong",
+   "set": "MEG",
+   "number": "116",
+   "pool_index": 2100
+  },
+  {
+   "count": 4,
+   "name": "Counter Catcher",
+   "set": "PAR",
+   "number": "160",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "Pal Pad",
+   "set": "SVI",
+   "number": "182",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "Super Rod",
+   "set": "PAL",
+   "number": "188",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "Earthen Vessel",
+   "set": "PAR",
+   "number": "163",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Redeemable Ticket",
+   "set": "JTG",
+   "number": "156",
+   "pool_index": 2207
+  },
+  {
+   "count": 4,
+   "name": "Handheld Fan",
+   "set": "TWM",
+   "number": "150",
+   "pool_index": 2119
+  },
+  {
+   "count": 2,
+   "name": "Artazon",
+   "set": "PAL",
+   "number": "171",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "Lively Stadium",
+   "set": "SSP",
+   "number": "180",
+   "pool_index": 2154
+  },
+  {
+   "count": 1,
+   "name": "Neutralization Zone",
+   "set": "SFA",
+   "number": "60",
+   "pool_index": 2176
+  },
+  {
+   "count": 7,
+   "name": "Fighting Energy",
+   "set": "MEE",
+   "number": "14",
+   "pool_index": 17
+  },
+  {
+   "count": 2,
+   "name": "Jet Energy",
+   "set": "PAL",
+   "number": "190",
+   "pool_index": 23
+  }
+ ]
+}

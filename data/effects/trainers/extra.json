@@ -158,8 +158,18 @@
   ]
  },
  "Strange Timepiece": {
-  "effects": [],
-  "approx": "not implemented: devolving"
+  "effects": [
+   {
+    "op": "Devolve",
+    "side": "Me",
+    "target": "Target",
+    "any_number": true,
+    "dest": "Hand"
+   }
+  ],
+  "target_filter": {
+   "type": "Psychic"
+  }
  },
  "Bianca's Devotion": {
   "target_max_left": 30,
@@ -277,18 +287,45 @@
  "Salvatore": {
   "effects": [
    {
-    "op": "Search",
-    "n": 1,
+    "op": "EvolveFromDeck",
+    "target": "Choose",
     "filter": {
-     "evolution": true
-    }
+     "has_ability": false
+    },
+    "ignore_turn": true
    }
-  ],
-  "approx": "puts the Evolution card into hand instead of evolving directly (no same-turn evolution), and does not require it to have no Abilities"
+  ]
  },
  "Grand Tree": {
   "effects": [],
-  "approx": "not implemented: once-per-turn stadium action (evolve Basic to Stage 1 and Stage 2 from deck)"
+  "action": [
+   {
+    "op": "EvolveFromDeck",
+    "target": "Choose",
+    "filter": {
+     "stage": 1
+    },
+    "pokemon": {
+     "stage": 0
+    }
+   },
+   {
+    "op": "SkipUnless",
+    "cond": {
+     "c": "XGe",
+     "n": 1
+    },
+    "n": 1
+   },
+   {
+    "op": "EvolveFromDeck",
+    "target": "Sel",
+    "filter": {
+     "stage": 2
+    },
+    "ignore_turn": true
+   }
+  ]
  },
  "Powerglass": {
   "effects": [],

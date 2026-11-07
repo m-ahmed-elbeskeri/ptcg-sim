@@ -1,0 +1,175 @@
+{
+ "placing": 4,
+ "archetype": "Lucario Hariyama",
+ "list_id": "22613",
+ "cards": [
+  {
+   "count": 3,
+   "name": "Riolu",
+   "set": "MEG",
+   "number": "76",
+   "pool_index": 1464
+  },
+  {
+   "count": 3,
+   "name": "Mega Lucario ex",
+   "set": "MEG",
+   "number": "77",
+   "pool_index": 1089
+  },
+  {
+   "count": 2,
+   "name": "Makuhita",
+   "set": "MEG",
+   "number": "72",
+   "pool_index": 988
+  },
+  {
+   "count": 2,
+   "name": "Hariyama",
+   "set": "MEG",
+   "number": "73",
+   "pool_index": 704
+  },
+  {
+   "count": 2,
+   "name": "Solrock",
+   "set": "MEG",
+   "number": "75",
+   "pool_index": 1641
+  },
+  {
+   "count": 2,
+   "name": "Lunatone",
+   "set": "MEG",
+   "number": "74",
+   "pool_index": 963
+  },
+  {
+   "count": 2,
+   "name": "Cornerstone Mask Ogerpon ex",
+   "set": "TWM",
+   "number": "112",
+   "pool_index": 307
+  },
+  {
+   "count": 1,
+   "name": "Iron Bundle",
+   "set": "PAR",
+   "number": "56",
+   "pool_index": null
+  },
+  {
+   "count": 4,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 3,
+   "name": "Iono",
+   "set": "PAL",
+   "number": "185",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 2,
+   "name": "Professor Turo's Scenario",
+   "set": "PAR",
+   "number": "171",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "Professor's Research",
+   "set": "JTG",
+   "number": "155",
+   "pool_index": null
+  },
+  {
+   "count": 4,
+   "name": "Fighting Gong",
+   "set": "MEG",
+   "number": "116",
+   "pool_index": 2100
+  },
+  {
+   "count": 3,
+   "name": "Premium Power Pro",
+   "set": "MEG",
+   "number": "124",
+   "pool_index": 2200
+  },
+  {
+   "count": 3,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 2,
+   "name": "Nest Ball",
+   "set": "SVI",
+   "number": "181",
+   "pool_index": null
+  },
+  {
+   "count": 2,
+   "name": "Night Stretcher",
+   "set": "SFA",
+   "number": "61",
+   "pool_index": 2177
+  },
+  {
+   "count": 2,
+   "name": "Air Balloon",
+   "set": "BLK",
+   "number": "79",
+   "pool_index": 2015
+  },
+  {
+   "count": 1,
+   "name": "Maximum Belt",
+   "set": "TEF",
+   "number": "154",
+   "pool_index": 2163
+  },
+  {
+   "count": 2,
+   "name": "Gravity Mountain",
+   "set": "SSP",
+   "number": "177",
+   "pool_index": 2112
+  },
+  {
+   "count": 1,
+   "name": "Town Store",
+   "set": "OBF",
+   "number": "196",
+   "pool_index": null
+  },
+  {
+   "count": 9,
+   "name": "Fighting Energy",
+   "set": "MEE",
+   "number": "14",
+   "pool_index": 17
+  },
+  {
+   "count": 1,
+   "name": "Reversal Energy",
+   "set": "PAL",
+   "number": "192",
+   "pool_index": null
+  }
+ ]
+}

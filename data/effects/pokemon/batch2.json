@@ -212,8 +212,16 @@
  "sv7-58": {
   "attacks": {
    "Seek Inspiration": {
-    "effects": [],
-    "approx": "copying attacks not supported (discard top card and use its attack); attack does nothing"
+    "effects": [
+     {
+      "op": "CopyAttack",
+      "from": "MillTop",
+      "filter": {
+       "kind": "Pokemon",
+       "rule_box": false
+      }
+     }
+    ]
    }
   }
  },
@@ -659,8 +667,17 @@
  "sv8pt5-74": {
   "ability": {
    "trigger": "Passive",
-   "effects": [],
-   "approx": "evolving on the first turn / turn played not supported; ability does nothing"
+   "effects": [
+    {
+     "op": "Require",
+     "cond": {
+      "c": "SelfActive"
+     }
+    },
+    {
+     "op": "PassiveEvolveEarly"
+    }
+   ]
   },
   "attacks": {
    "Reckless Charge": {

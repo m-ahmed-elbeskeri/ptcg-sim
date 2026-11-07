@@ -1,0 +1,189 @@
+{
+ "placing": 37,
+ "archetype": "Slowking",
+ "list_id": "24481",
+ "cards": [
+  {
+   "count": 4,
+   "name": "Slowpoke",
+   "set": "SCR",
+   "number": "57",
+   "pool_index": 1607
+  },
+  {
+   "count": 3,
+   "name": "Slowking",
+   "set": "SCR",
+   "number": "58",
+   "pool_index": 1602
+  },
+  {
+   "count": 2,
+   "name": "Kyurem",
+   "set": "SFA",
+   "number": "47",
+   "pool_index": 883
+  },
+  {
+   "count": 2,
+   "name": "Latias ex",
+   "set": "SSP",
+   "number": "76",
+   "pool_index": 912
+  },
+  {
+   "count": 2,
+   "name": "Mega Kangaskhan ex",
+   "set": "MEG",
+   "number": "104",
+   "pool_index": 1083
+  },
+  {
+   "count": 1,
+   "name": "Budew",
+   "set": "ASC",
+   "number": "16",
+   "pool_index": 197
+  },
+  {
+   "count": 1,
+   "name": "Haxorus",
+   "set": "BLK",
+   "number": "70",
+   "pool_index": 712
+  },
+  {
+   "count": 1,
+   "name": "Annihilape",
+   "set": "SSP",
+   "number": "100",
+   "pool_index": 81
+  },
+  {
+   "count": 1,
+   "name": "Squawkabilly ex",
+   "set": "PAL",
+   "number": "169",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Fezandipiti ex",
+   "set": "ASC",
+   "number": "142",
+   "pool_index": 547
+  },
+  {
+   "count": 4,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 4,
+   "name": "Ciphermaniac's Codebreaking",
+   "set": "TEF",
+   "number": "145",
+   "pool_index": 2056
+  },
+  {
+   "count": 2,
+   "name": "Carmine",
+   "set": "TWM",
+   "number": "145",
+   "pool_index": 2051
+  },
+  {
+   "count": 1,
+   "name": "Lana's Aid",
+   "set": "TWM",
+   "number": "155",
+   "pool_index": 2144
+  },
+  {
+   "count": 4,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 4,
+   "name": "Nest Ball",
+   "set": "SVI",
+   "number": "181",
+   "pool_index": null
+  },
+  {
+   "count": 3,
+   "name": "Wondrous Patch",
+   "set": "PFL",
+   "number": "94",
+   "pool_index": 2263
+  },
+  {
+   "count": 2,
+   "name": "Night Stretcher",
+   "set": "ASC",
+   "number": "196",
+   "pool_index": 2177
+  },
+  {
+   "count": 1,
+   "name": "Enhanced Hammer",
+   "set": "TWM",
+   "number": "148",
+   "pool_index": 2093
+  },
+  {
+   "count": 1,
+   "name": "Super Rod",
+   "set": "PAL",
+   "number": "188",
+   "pool_index": null
+  },
+  {
+   "count": 1,
+   "name": "Secret Box",
+   "set": "TWM",
+   "number": "163",
+   "pool_index": 2222
+  },
+  {
+   "count": 2,
+   "name": "Powerglass",
+   "set": "SFA",
+   "number": "63",
+   "pool_index": 2198
+  },
+  {
+   "count": 1,
+   "name": "Technical Machine: Devolution",
+   "set": "PAR",
+   "number": "177",
+   "pool_index": null
+  },
+  {
+   "count": 4,
+   "name": "Academy at Night",
+   "set": "SFA",
+   "number": "54",
+   "pool_index": 2009
+  },
+  {
+   "count": 5,
+   "name": "Psychic Energy",
+   "set": "MEE",
+   "number": "13",
+   "pool_index": 34
+  },
+  {
+   "count": 3,
+   "name": "Jet Energy",
+   "set": "PAL",
+   "number": "190",
+   "pool_index": 23
+  }
+ ]
+}

@@ -1,0 +1,1491 @@
+{
+ "_doc": "new12",
+ "sv8-54": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "PassiveReduce",
+     "amount": 30
+    }
+   ]
+  }
+ },
+ "sv8-53": {
+  "attacks": {
+   "Draining Fin": {
+    "effects": [
+     {
+      "op": "HealSelf",
+      "amount": 20
+     }
+    ]
+   }
+  }
+ },
+ "sv10-55": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [],
+   "approx": "needs-R5: KO replacement trigger (the Basic Water Energy of a Knocked Out Water Pokémon goes to hand instead of the discard pile); ability does nothing"
+  }
+ },
+ "me1-33": {
+  "attacks": {
+   "Take Down": {
+    "effects": [
+     {
+      "op": "SelfDamage",
+      "amount": 10
+     }
+    ]
+   }
+  }
+ },
+ "sv6-48": {
+  "attacks": {
+   "Snip Snip": {
+    "effects": [
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 1
+     },
+     {
+      "op": "MillOpp",
+      "n": 1
+     },
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 1
+     },
+     {
+      "op": "MillOpp",
+      "n": 1
+     }
+    ]
+   },
+   "Rampaging Hammer": {
+    "effects": [
+     {
+      "op": "CantAttackNext"
+     }
+    ]
+   }
+  }
+ },
+ "zsv10pt5-26": {
+  "attacks": {
+   "Continuous Headbutt": {
+    "effects": [
+     {
+      "op": "CoinUntilTails",
+      "per": 50
+     }
+    ],
+    "damage": 0
+   },
+   "Sheer Cold": {
+    "effects": [
+     {
+      "op": "LockDefenderAttack"
+     }
+    ],
+    "approx": "needs-R5: 'the Defending Pokémon can't use attacks' (all of them); locks only 1 of its attacks (attacker's pick) (weaker if it has 2+ attacks)"
+   }
+  }
+ },
+ "zsv10pt5-25": {
+  "attacks": {
+   "Snotted Up": {
+    "effects": [
+     {
+      "op": "LockDefenderAttack"
+     }
+    ],
+    "approx": "needs-R5: 'the Defending Pokémon can't use attacks' (all of them); locks only 1 of its attacks (attacker's pick) (weaker if it has 2+ attacks)"
+   }
+  }
+ },
+ "sv10-52": {
+  "attacks": {
+   "Undulate": {
+    "effects": [
+     {
+      "op": "CoinProtect"
+     }
+    ]
+   }
+  }
+ },
+ "sv10-53": {
+  "attacks": {
+   "Aqua Split": {
+    "effects": [
+     {
+      "op": "DamageMulti",
+      "targets": 2,
+      "amount": 30,
+      "where": "Bench"
+     }
+    ]
+   }
+  }
+ },
+ "sv10-66": {
+  "attacks": {
+   "Avenging Billow": {
+    "effects": [
+     {
+      "op": "PerSelfCounter",
+      "per": 10
+     }
+    ]
+   },
+   "Dynamic Dive": {
+    "effects": [
+     {
+      "op": "Optional",
+      "n": 2
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 120
+     },
+     {
+      "op": "SelfDamage",
+      "amount": 50
+     }
+    ]
+   }
+  }
+ },
+ "rsv10pt5-25": {
+  "attacks": {
+   "Firefighting": {
+    "effects": [
+     {
+      "op": "DiscardEnergy",
+      "who": "OppActive",
+      "n": 1,
+      "filter": {
+       "type": "Fire"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "rsv10pt5-26": {
+  "attacks": {
+   "Air Slash": {
+    "effects": [
+     {
+      "op": "DiscardEnergy",
+      "who": "Self",
+      "n": 1
+     }
+    ]
+   }
+  }
+ },
+ "me1-44": {
+  "attacks": {
+   "Freezing Headbutt": {
+    "effects": [
+     {
+      "op": "CoinStatus",
+      "status": "Paralyzed"
+     }
+    ]
+   }
+  }
+ },
+ "me5-21": {
+  "attacks": {
+   "Draining Fin": {
+    "effects": [
+     {
+      "op": "HealSelf",
+      "amount": 20
+     }
+    ]
+   }
+  }
+ },
+ "me5-22": {
+  "attacks": {
+   "Knuckle Justice": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "OppPrizesEq",
+       "n": 1
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 200
+     }
+    ]
+   }
+  }
+ },
+ "sv7-36": {
+  "attacks": {
+   "Return": {
+    "effects": [
+     {
+      "op": "Optional",
+      "n": 1
+     },
+     {
+      "op": "DrawUntil",
+      "n": 6
+     }
+    ]
+   }
+  }
+ },
+ "sv7-41": {
+  "attacks": {
+   "Shifting Shuriken": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 1,
+      "per": 100
+     }
+    ]
+   }
+  }
+ },
+ "me2pt5-54": {
+  "attacks": {
+   "Ice Shot": {
+    "effects": [
+     {
+      "op": "Snipe",
+      "amount": 20
+     }
+    ]
+   },
+   "Frosty Typhoon": {
+    "effects": [
+     {
+      "op": "LockThisAttackNext"
+     }
+    ]
+   }
+  }
+ },
+ "me5-14": {
+  "attacks": {
+   "Hydro Jet": {
+    "effects": [
+     {
+      "op": "PerEnergy",
+      "per": 30,
+      "etype": "Water"
+     },
+     {
+      "op": "ToTarget",
+      "where": "Any"
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "sv6-45": {
+  "attacks": {
+   "Peck Off": {
+    "effects": [],
+    "approx": "needs-R5: discard all Pokémon Tools from the opponent's Active Pokémon before doing damage (no Active-only Tool discard); left out (weaker)"
+   }
+  }
+ },
+ "sv8-55": {
+  "attacks": {
+   "Gusting Collision": {
+    "effects": [],
+    "damage": 0,
+    "approx": "needs-R5: '50 less damage for each Colorless in the opponent's Active's Retreat Cost' scaler; encoded as 0 damage so it is never stronger"
+   }
+  }
+ },
+ "sv6-62": {
+  "attacks": {
+   "Interjet": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "BenchHas",
+       "n": 1,
+       "filter": {}
+      },
+      "n": 2
+     },
+     {
+      "op": "SwitchSelf"
+     },
+     {
+      "op": "OppSwitchOut"
+     }
+    ]
+   }
+  }
+ },
+ "sv6-46": {
+  "attacks": {
+   "Inviting Kiss": {
+    "effects": [
+     {
+      "op": "Search",
+      "n": 1,
+      "filter": {
+       "stage": 0
+      },
+      "dest": "Bench"
+     }
+    ],
+    "approx": "needs-R5: 'move an Energy from this Pokémon to the new Benched Pokémon' (Search to Bench doesn't set Sel); the move is left out"
+   }
+  }
+ },
+ "me4-19": {
+  "attacks": {
+   "Shoot Through": {
+    "effects": [
+     {
+      "op": "Snipe",
+      "amount": 20
+     }
+    ]
+   },
+   "Reflect Energy": {
+    "effects": [
+     {
+      "op": "MoveEnergy",
+      "from": "Self",
+      "to": "OwnBench",
+      "n": 1
+     }
+    ]
+   }
+  }
+ },
+ "sv5-44": {
+  "attacks": {
+   "Rapid Draw": {
+    "effects": [
+     {
+      "op": "Draw",
+      "n": 2
+     }
+    ]
+   }
+  }
+ },
+ "dlr-26": {
+  "attacks": {
+   "Brutal Whirlpool": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "StadiumIs",
+       "filter": {
+        "name_has": "Legendary"
+       }
+      },
+      "n": 1
+     },
+     {
+      "op": "SpreadBench",
+      "amount": 50
+     }
+    ]
+   }
+  }
+ },
+ "me55-19": {
+  "attacks": {
+   "Hydro Pump": {
+    "effects": [
+     {
+      "op": "PerEnergy",
+      "per": 30,
+      "etype": "Water"
+     }
+    ]
+   }
+  }
+ },
+ "me1-34": {
+  "attacks": {
+   "Riptide": {
+    "effects": [
+     {
+      "op": "PerDiscard",
+      "per": 20,
+      "filter": {
+       "kind": "BasicEnergy",
+       "type": "Water"
+      }
+     },
+     {
+      "op": "Search",
+      "n": 60,
+      "min": 60,
+      "from": "Discard",
+      "dest": "Deck",
+      "filter": {
+       "kind": "BasicEnergy",
+       "type": "Water"
+      }
+     }
+    ],
+    "damage": 0
+   },
+   "Swirling Waves": {
+    "effects": [
+     {
+      "op": "DiscardEnergy",
+      "who": "Self",
+      "n": 2
+     }
+    ]
+   }
+  }
+ },
+ "zsv10pt5-28": {
+  "attacks": {
+   "Blizzard Burst": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "OppPrizesLe",
+       "n": 5
+      },
+      "n": 1
+     },
+     {
+      "op": "SpreadBench",
+      "amount": 10
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "OppPrizesLe",
+       "n": 4
+      },
+      "n": 1
+     },
+     {
+      "op": "SpreadBench",
+      "amount": 10
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "OppPrizesLe",
+       "n": 3
+      },
+      "n": 1
+     },
+     {
+      "op": "SpreadBench",
+      "amount": 10
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "OppPrizesLe",
+       "n": 2
+      },
+      "n": 1
+     },
+     {
+      "op": "SpreadBench",
+      "amount": 10
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "OppPrizesLe",
+       "n": 1
+      },
+      "n": 1
+     },
+     {
+      "op": "SpreadBench",
+      "amount": 10
+     }
+    ],
+    "approx": "done as one 10-damage Bench spread per Prize card the opponent has taken (up to 5); a per-hit damage reduction on a Benched Pokémon applies to each hit (weaker)"
+   }
+  }
+ },
+ "me3-22": {
+  "attacks": {
+   "Hydro Turn": {
+    "effects": [
+     {
+      "op": "PerEnergy",
+      "per": 30,
+      "etype": "Water"
+     },
+     {
+      "op": "SwitchSelf"
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "me1-32": {
+  "attacks": {
+   "Call for Family": {
+    "effects": [
+     {
+      "op": "Search",
+      "n": 2,
+      "filter": {
+       "stage": 0
+      },
+      "dest": "Bench"
+     }
+    ]
+   }
+  }
+ },
+ "sv8-40": {
+  "attacks": {
+   "Aqua Dive": {
+    "effects": [
+     {
+      "op": "DamageAny",
+      "amount": 50
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "sv7-34": {
+  "attacks": {
+   "Bubble Beam": {
+    "effects": [
+     {
+      "op": "CoinStatus",
+      "status": "Paralyzed"
+     }
+    ]
+   }
+  }
+ },
+ "mep-51": {
+  "attacks": {
+   "Razor Shell": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 1,
+      "per": 30
+     }
+    ]
+   }
+  }
+ },
+ "me55-20": {
+  "attacks": {
+   "Wormhole": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "BenchHas",
+       "n": 1,
+       "filter": {}
+      },
+      "n": 2
+     },
+     {
+      "op": "SwitchSelf"
+     },
+     {
+      "op": "OppSwitchOut"
+     }
+    ]
+   }
+  }
+ },
+ "zsv10pt5-21": {
+  "attacks": {
+   "Round": {
+    "effects": [
+     {
+      "op": "BonusDamage",
+      "amount": 70
+     },
+     {
+      "op": "PerInPlay",
+      "per": 70,
+      "filter": {
+       "name": "Tympole"
+      }
+     },
+     {
+      "op": "PerInPlay",
+      "per": 70,
+      "filter": {
+       "name": "Palpitoad"
+      }
+     }
+    ],
+    "damage": 0,
+    "approx": "needs-R5: filter 'has an attack named Round'; counts this Pokémon plus my Tympole and Palpitoad only (other Round users, e.g. Seismitoad zsv10pt5-21 or Wigglytuff me2-77, are not counted; weaker)"
+   }
+  }
+ },
+ "zsv10pt5-17": {
+  "attacks": {
+   "Collect": {
+    "effects": [
+     {
+      "op": "Draw",
+      "n": 1
+     }
+    ]
+   }
+  }
+ },
+ "me2-25": {
+  "attacks": {
+   "Wreck": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "StadiumInPlay"
+      },
+      "n": 2
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 120
+     },
+     {
+      "op": "DiscardStadium"
+     }
+    ]
+   },
+   "Blizzard Edge": {
+    "effects": [
+     {
+      "op": "DiscardEnergy",
+      "who": "Self",
+      "n": 2
+     }
+    ]
+   }
+  }
+ },
+ "me2-28": {
+  "attacks": {
+   "Targeted Dive": {
+    "effects": [
+     {
+      "op": "DamageAny",
+      "amount": 70,
+      "where": "Bench"
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "sv6-41": {
+  "attacks": {
+   "Tail Rap": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 2,
+      "per": 20
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "sv6-42": {
+  "attacks": {
+   "Hypnosis": {
+    "effects": [
+     {
+      "op": "Status",
+      "status": "Asleep"
+     }
+    ]
+   },
+   "Double Slap": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 2,
+      "per": 30
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "sv6-43": {
+  "attacks": {
+   "Hypnosis": {
+    "effects": [
+     {
+      "op": "Status",
+      "status": "Asleep"
+     }
+    ]
+   },
+   "Jumping Uppercut": {
+    "effects": [
+     {
+      "op": "Optional",
+      "n": 2
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 120
+     },
+     {
+      "op": "ShuffleSelfIntoDeck"
+     }
+    ]
+   }
+  }
+ },
+ "mep-45": {
+  "attacks": {
+   "Disarming Voice": {
+    "effects": [
+     {
+      "op": "Status",
+      "status": "Confused"
+     }
+    ]
+   }
+  }
+ },
+ "sv8-50": {
+  "attacks": {
+   "Aerial Ace": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 1,
+      "per": 20
+     }
+    ]
+   }
+  }
+ },
+ "sv9-42": {
+  "attacks": {
+   "Blizzard": {
+    "effects": [
+     {
+      "op": "SpreadBench",
+      "amount": 10
+     }
+    ]
+   }
+  }
+ },
+ "me2pt5-48": {
+  "attacks": {
+   "Regi Charge": {
+    "effects": [
+     {
+      "op": "Attach",
+      "from": "Discard",
+      "n": 2,
+      "filter": {
+       "kind": "BasicEnergy",
+       "type": "Water"
+      },
+      "to": {
+       "where": "Self"
+      }
+     }
+    ]
+   },
+   "Ice Prison": {
+    "effects": [
+     {
+      "op": "DiscardEnergy",
+      "who": "Self",
+      "n": 2
+     },
+     {
+      "op": "Status",
+      "status": "Paralyzed"
+     }
+    ]
+   }
+  }
+ },
+ "me5-17": {
+  "attacks": {
+   "Fossil Beatdown": {
+    "effects": [
+     {
+      "op": "PerInPlay",
+      "per": 30,
+      "filter": {
+       "name_has": "Antique"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "me4-17": {
+  "attacks": {
+   "Jet of Ink": {
+    "effects": [],
+    "approx": "needs-R5: 'the Defending Pokémon's attack needs 2 heads during the opponent's next turn'; left out (weaker)"
+   },
+   "Tantrum": {
+    "effects": [
+     {
+      "op": "SelfStatus",
+      "status": "Confused"
+     }
+    ]
+   }
+  }
+ },
+ "sv9-34": {
+  "attacks": {
+   "Aqua Wash": {
+    "effects": [
+     {
+      "op": "Optional",
+      "n": 1
+     },
+     {
+      "op": "DiscardEnergy",
+      "who": "OppActive",
+      "n": 1,
+      "dest": "Hand"
+     }
+    ]
+   },
+   "Octo Beatdown": {
+    "effects": [
+     {
+      "op": "CoinUntilTails",
+      "per": 90
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "sv9-33": {
+  "attacks": {
+   "Flail": {
+    "effects": [
+     {
+      "op": "PerSelfCounter",
+      "per": 10
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "me2-22": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [],
+   "approx": "needs-R5: a Pokémon passive reducing damage only from attackers matching a filter (Fire or Water); left out (weaker)"
+  },
+  "attacks": {
+   "Slam": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 2,
+      "per": 70
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "me2-21": {
+  "attacks": {
+   "Bubble Drain": {
+    "effects": [
+     {
+      "op": "HealSelf",
+      "amount": 20
+     }
+    ]
+   }
+  }
+ },
+ "sv8pt5-19": {
+  "attacks": {
+   "Wash the Slate Clean": {
+    "effects": [
+     {
+      "op": "Optional",
+      "n": 1
+     },
+     {
+      "op": "DiscardEnergy",
+      "who": "OppActive",
+      "n": 2,
+      "dest": "Hand"
+     }
+    ]
+   }
+  }
+ },
+ "me55-16": {
+  "attacks": {
+   "Well-Hidden": {
+    "effects": [
+     {
+      "op": "CoinProtect"
+     }
+    ]
+   }
+  }
+ },
+ "me2pt5-44": {
+  "attacks": {
+   "Beset": {
+    "effects": [
+     {
+      "op": "OppNoRetreat"
+     }
+    ]
+   }
+  }
+ },
+ "me2pt5-45": {
+  "attacks": {
+   "Hail Claw": {
+    "effects": [
+     {
+      "op": "DiscardEnergy",
+      "who": "Self",
+      "all": true
+     },
+     {
+      "op": "Status",
+      "status": "Paralyzed"
+     }
+    ]
+   }
+  }
+ },
+ "me2pt5-53": {
+  "ability": {
+   "trigger": "Activated",
+   "effects": [
+    {
+     "op": "Require",
+     "cond": {
+      "c": "SelfActive"
+     }
+    },
+    {
+     "op": "CoinDraw",
+     "heads": 1,
+     "tails": 1,
+     "both": true
+    }
+   ]
+  },
+  "attacks": {
+   "Cold Cyclone": {
+    "effects": [
+     {
+      "op": "MoveEnergy",
+      "from": "Self",
+      "to": "OwnBench",
+      "n": 1,
+      "filter": {
+       "type": "Water"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "me1-43": {
+  "attacks": {
+   "Chilling Wings": {
+    "effects": [
+     {
+      "op": "SpreadBench",
+      "amount": 20
+     },
+     {
+      "op": "Status",
+      "status": "Asleep"
+     }
+    ],
+    "damage": 20
+   }
+  }
+ },
+ "sv5-46": {
+  "attacks": {
+   "Freezing Chill": {
+    "effects": [
+     {
+      "op": "LockDefenderAttack"
+     }
+    ],
+    "approx": "needs-R5: 'the Defending Pokémon can't use attacks' (all of them); locks only 1 of its attacks (attacker's pick) (weaker if it has 2+ attacks)"
+   }
+  }
+ },
+ "me1-42": {
+  "attacks": {
+   "Hide": {
+    "effects": [
+     {
+      "op": "CoinProtect"
+     }
+    ]
+   }
+  }
+ },
+ "sv5-45": {
+  "attacks": {
+   "Powder Snow": {
+    "effects": [
+     {
+      "op": "Status",
+      "status": "Asleep"
+     }
+    ]
+   }
+  }
+ },
+ "sv10-60": {
+  "attacks": {
+   "Frozen Wood": {
+    "effects": [],
+    "approx": "needs-R5: condition 'this Pokémon has 2 or more Grass Energy attached' (typed energy count); the +120 is left out (weaker)"
+   }
+  }
+ },
+ "mep-39": {
+  "attacks": {
+   "Bubble": {
+    "effects": [
+     {
+      "op": "CoinStatus",
+      "status": "Paralyzed"
+     }
+    ]
+   }
+  }
+ },
+ "me2-26": {
+  "attacks": {
+   "Crystal Fall": {
+    "effects": [],
+    "approx": "needs-R5: condition 'at least 4 Water Energy in play' (typed energy count over all my Pokémon); the +90 is left out (weaker)"
+   }
+  }
+ },
+ "sv8pt5-24": {
+  "attacks": {
+   "Overrun": {
+    "effects": [
+     {
+      "op": "Snipe",
+      "amount": 30
+     }
+    ]
+   }
+  }
+ },
+ "me2-24": {
+  "attacks": {
+   "Rising Lunge": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 1,
+      "per": 30
+     }
+    ]
+   }
+  }
+ },
+ "zsv10pt5-23": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [],
+   "approx": "needs-R5: damage + effect prevention against attackers that have any Special Energy attached (filters can't see attached cards); left out (weaker)"
+  },
+  "attacks": {
+   "Big Bite": {
+    "effects": [
+     {
+      "op": "OppNoRetreat"
+     }
+    ]
+   }
+  }
+ },
+ "me2pt5-42": {
+  "attacks": {
+   "Crunch": {
+    "effects": [
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 1
+     },
+     {
+      "op": "DiscardEnergy",
+      "who": "OppActive",
+      "n": 1
+     }
+    ]
+   }
+  }
+ },
+ "me2pt5-41": {
+  "attacks": {
+   "Slight Intrusion": {
+    "effects": [
+     {
+      "op": "SelfDamage",
+      "amount": 10
+     }
+    ]
+   }
+  }
+ },
+ "zsv10pt5-20": {
+  "attacks": {
+   "Round": {
+    "effects": [
+     {
+      "op": "PerInPlay",
+      "per": 40,
+      "filter": {
+       "name": "Tympole"
+      }
+     },
+     {
+      "op": "PerInPlay",
+      "per": 40,
+      "filter": {
+       "name": "Palpitoad"
+      }
+     }
+    ],
+    "damage": 0,
+    "approx": "needs-R5: filter 'has an attack named Round'; counts my Tympole and Palpitoad only (other Round users, e.g. Seismitoad zsv10pt5-21 or Wigglytuff me2-77, are not counted; weaker)"
+   }
+  }
+ },
+ "zsv10pt5-19": {
+  "attacks": {
+   "Round": {
+    "effects": [
+     {
+      "op": "PerInPlay",
+      "per": 20,
+      "filter": {
+       "name": "Tympole"
+      }
+     },
+     {
+      "op": "PerInPlay",
+      "per": 20,
+      "filter": {
+       "name": "Palpitoad"
+      }
+     }
+    ],
+    "damage": 0,
+    "approx": "needs-R5: filter 'has an attack named Round'; counts my Tympole and Palpitoad only (other Round users, e.g. Seismitoad zsv10pt5-21 or Wigglytuff me2-77, are not counted; weaker)"
+   }
+  }
+ },
+ "rsv10pt5-29": {
+  "attacks": {
+   "Double Freeze": {
+    "effects": [
+     {
+      "op": "CoinCount",
+      "flips": 2
+     },
+     {
+      "op": "PerX",
+      "per": 90
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "XGe",
+       "n": 1
+      },
+      "n": 1
+     },
+     {
+      "op": "Status",
+      "status": "Paralyzed"
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "rsv10pt5-28": {
+  "attacks": {
+   "Ice Beam": {
+    "effects": [
+     {
+      "op": "CoinStatus",
+      "status": "Paralyzed"
+     }
+    ]
+   }
+  }
+ },
+ "rsv10pt5-27": {
+  "attacks": {
+   "Ice Edge": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 1,
+      "per": 20
+     }
+    ]
+   }
+  }
+ },
+ "sv7-45": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [],
+   "approx": "needs-R5: cost reduction of 1 Colorless per Kofu card in my discard pile (CostLess has no per-discard count); left out (weaker)"
+  },
+  "attacks": {
+   "Sonic Edge": {
+    "effects": [
+     {
+      "op": "IgnoreEffects"
+     }
+    ]
+   }
+  }
+ },
+ "sv9-43": {
+  "attacks": {
+   "Purging Strike": {
+    "effects": [
+     {
+      "op": "Optional",
+      "n": 2
+     },
+     {
+      "op": "DiscardFromHand",
+      "n": 60,
+      "min": 1,
+      "min_to_draw": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 120
+     }
+    ]
+   }
+  }
+ },
+ "me3-25": {
+  "attacks": {
+   "Powerful Steam": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "SelfHasEnergy",
+       "etype": "Water"
+      },
+      "n": 1
+     },
+     {
+      "op": "CoinDamage",
+      "flips": 1,
+      "per": 90
+     }
+    ],
+    "damage": 0,
+    "approx": "needs-R5: one coin per Water Energy attached (no typed energy count); flips only 1 coin if any Water Energy is attached (weaker)"
+   }
+  }
+ },
+ "sv9-41": {
+  "attacks": {
+   "Hydro Pump": {
+    "effects": [
+     {
+      "op": "PerEnergy",
+      "per": 50,
+      "etype": "Water"
+     }
+    ]
+   }
+  }
+ },
+ "me5-16": {
+  "attacks": {
+   "Falling Down": {
+    "effects": [
+     {
+      "op": "SelfStatus",
+      "status": "Asleep"
+     }
+    ]
+   }
+  }
+ },
+ "sv10-61": {
+  "attacks": {
+   "Manual Wash": {
+    "effects": [
+     {
+      "op": "HealAll",
+      "amount": 10
+     }
+    ]
+   },
+   "Gadget Show": {
+    "effects": [],
+    "damage": 0,
+    "approx": "needs-R5: scaler 'per Pokémon Tool attached to all of your Pokémon'; does 0 damage"
+   }
+  }
+ },
+ "me4-26": {
+  "attacks": {
+   "Critical Slash": {
+    "effects": [],
+    "approx": "needs-R5: condition 'the opponent's Pokémon was Knocked Out by damage from this attack' (then Protect); the protection is left out (weaker)"
+   },
+   "Boundless Power": {
+    "effects": [
+     {
+      "op": "CantAttackNext"
+     }
+    ]
+   }
+  }
+ },
+ "me55-22": {
+  "ability": {
+   "trigger": "OnDamaged",
+   "active_only": true,
+   "effects": [
+    {
+     "op": "DamageAttacker",
+     "amount": 30
+    }
+   ],
+   "approx": "triggers only when this Wishiwashi itself is the damaged Active; a Benched Wishiwashi does not trigger for another Active Wishiwashi / Wishiwashi ex (weaker)"
+  },
+  "attacks": {
+   "Surprise Attack": {
+    "effects": [
+     {
+      "op": "CoinOrFail"
+     }
+    ]
+   }
+  }
+ },
+ "svp-156": {
+  "attacks": {
+   "Drenched Headbutt": {
+    "effects": [
+     {
+      "op": "Search",
+      "n": 3,
+      "min": 3,
+      "from": "Top",
+      "look": 3,
+      "filter": {
+       "kind": "Energy"
+      },
+      "dest": "Discard",
+      "rest": "Discard"
+     },
+     {
+      "op": "PerX",
+      "per": 80
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "svp-155": {
+  "attacks": {
+   "Scoop Water": {
+    "effects": [
+     {
+      "op": "Search",
+      "n": 3,
+      "from": "Discard",
+      "dest": "Deck",
+      "filter": {
+       "kind": "BasicEnergy",
+       "type": "Water"
+      }
+     }
+    ]
+   }
+  }
+ }
+}

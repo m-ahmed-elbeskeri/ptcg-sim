@@ -1,0 +1,18 @@
+# batch6 missing features (60 Pokémon: 44 exact, 14 approx, 2 needs-R4; 71 Trainers: 41 exact, 30 approx, 25 of those do nothing)
+- STRONGER, on the exclusion list: Palafin ex sv8pt5-151 (the "only via Zero to Hero" restriction)
+- Item played as a Pokémon (fossils) (8): 7 Antique Fossils, Fossil Quarry
+- Stadium damage reduction/prevention by filter (3): Full Metal Lab, Granite Cave, Neutralization Zone
+- Attacks granted by a Tool (2): Core Memory, Mega Rayquaza Cap
+- Tool triggers: discard itself, KO or damage threshold (3): Deluxe Bomb, Tremendous Bomb, Heavy Baton
+- Tool-granted status immunity (1): Ancient Booster Energy Capsule
+- Conditional Tool retreat (<=30 HP left) (1): Rescue Board
+- Conditions: opponent's Active has a Special Condition (Walking Wake ex); evolved this turn (Misty's Starmie); count the opponent's Pokémon by filter (Jett)
+- Filter "same name as an opponent's Pokémon in play" (1): Love Ball
+- Delayed end-of-opponent-turn effects (2): Glaceon, Amarys drawback
+- Opponent-side actions (4): Delibird (opponent attaches), Lt. Surge's Bargain (opponent decides), Accompanying Flute (search the opponent's deck), Meddling Memo
+- Damage to each opponent Pokémon matching a filter (1): Vaporeon ex Severe Squall
+- Knock Out a chosen Pokémon (3): Inteleon Bring Down x2, Glaceon ex Euclase
+- Defending Pokémon can't attack, all attacks (2): N's Vanillish, Walrein
+- Team-wide passive HP (1): Ludicolo
+- One each: random hand card into deck (Snorunt); self to top of deck (Misty's Psyduck); coin re-flip (Backtrack Badge); Prize/hand exchange (Bother-Bot); "can't be put into hand" lock (Milotic); lockable "ignore effects" passive (Walking Wake ex)
+- needs-R4 (2): Palafin sv6-60 Zero to Hero, Palafin ex

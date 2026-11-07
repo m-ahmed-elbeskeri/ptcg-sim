@@ -1,0 +1,4212 @@
+[
+ {
+  "id": "mep-41",
+  "printings": [
+   "mep-41"
+  ],
+  "name": "Chimchar",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 60,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Fury Swipes",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "20×",
+    "text": "Flip 3 coins. This attack does 20 damage for each heads."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv6-31",
+  "printings": [
+   "sv6-31"
+  ],
+  "name": "Chimchar",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 60,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Firebreathing",
+    "cost": [
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "20+",
+    "text": "Flip a coin. If heads, this attack does 20 more damage."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2-16",
+  "printings": [
+   "me2-16"
+  ],
+  "name": "Darmanitan",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 150,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": "Darumaka",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Blaze Ball",
+    "cost": [
+     "Colorless",
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "40+",
+    "text": "This attack does 40 more damage for each Fire Energy attached to this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "zsv10pt5-14",
+  "printings": [
+   "zsv10pt5-14",
+   "zsv10pt5-98"
+  ],
+  "name": "Darmanitan",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 140,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": "Darumaka",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Searing Flame",
+    "cost": [
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "50",
+    "text": "Your opponent's Active Pokémon is now Burned."
+   },
+   {
+    "name": "Smashing Headbutt",
+    "cost": [
+     "Fire",
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "180",
+    "text": "Discard 2 Energy from this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv6-35",
+  "printings": [
+   "sv6-35"
+  ],
+  "name": "Darmanitan",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 140,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": "Darumaka",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Rolling Tackle",
+    "cost": [
+     "Fire",
+     "Fire"
+    ],
+    "damage": "60",
+    "text": ""
+   },
+   {
+    "name": "Inferno Onrush",
+    "cost": [
+     "Fire",
+     "Fire",
+     "Fire"
+    ],
+    "damage": "210",
+    "text": "This Pokémon also does 70 damage to itself."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2-15",
+  "printings": [
+   "me2-15"
+  ],
+  "name": "Darumaka",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 80,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Blaze Ball",
+    "cost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "10+",
+    "text": "This attack does 20 more damage for each Fire Energy attached to this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv6-34",
+  "printings": [
+   "sv6-34"
+  ],
+  "name": "Darumaka",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 80,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Strength",
+    "cost": [
+     "Fire"
+    ],
+    "damage": "10",
+    "text": ""
+   },
+   {
+    "name": "Fire Tackle",
+    "cost": [
+     "Fire",
+     "Fire"
+    ],
+    "damage": "50",
+    "text": "This Pokémon also does 20 damage to itself."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2pt5-25",
+  "printings": [
+   "me2pt5-25"
+  ],
+  "name": "Entei",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 140,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Flare Fall",
+    "cost": [
+     "Fire",
+     "Fire"
+    ],
+    "damage": "30+",
+    "text": "If you have at least 4 Fire Energy in play, this attack does 90 more damage."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me3-14",
+  "printings": [
+   "me3-14",
+   "me3-91"
+  ],
+  "name": "Talonflame",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2"
+  ],
+  "hp": 150,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": "Fletchinder",
+  "abilities": [
+   {
+    "name": "Sky Hunt",
+    "text": "Once during your turn, you may use this Ability. Flip a coin. If heads, discard a random card from your opponent's hand."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Fire Wing",
+    "cost": [
+     "Fire",
+     "Fire"
+    ],
+    "damage": "110",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "mep-62",
+  "printings": [
+   "mep-62"
+  ],
+  "name": "Fuecoco",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 90,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Flamethrower",
+    "cost": [
+     "Fire",
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "70",
+    "text": "Discard an Energy from this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me55-15",
+  "printings": [
+   "me55-15",
+   "me55-147"
+  ],
+  "name": "Fuecoco ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic",
+   "ex"
+  ],
+  "hp": 210,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Singe",
+    "cost": [
+     "Fire"
+    ],
+    "damage": "",
+    "text": "Your opponent's Active Pokémon is now Burned."
+   },
+   {
+    "name": "Cheerful Flame",
+    "cost": [
+     "Fire",
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "70×",
+    "text": "This attack does 70 damage for each Prize card you have taken."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-19",
+  "printings": [
+   "dlr-19"
+  ],
+  "name": "Arcanine",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 150,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": "Growlithe",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Fervent Fang",
+    "cost": [
+     "Fire",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "90+",
+    "text": "If your opponent has 4 or fewer Prize cards remaining, this attack does 90 more damage."
+   },
+   {
+    "name": "Heat Tackle",
+    "cost": [
+     "Fire",
+     "Fire",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "200",
+    "text": "This Pokémon also does 50 damage to itself."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv10-28",
+  "printings": [
+   "sv10-28"
+  ],
+  "name": "Arcanine",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 140,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": "Growlithe",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Flare",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "50",
+    "text": ""
+   },
+   {
+    "name": "Punishing Fang",
+    "cost": [
+     "Fire",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "100+",
+    "text": "If your opponent's Active Pokémon is a Darkness Pokémon, this attack does 100 more damage."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-18",
+  "printings": [
+   "dlr-18",
+   "dlr-106"
+  ],
+  "name": "Growlithe",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 80,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Roar",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Switch out your opponent's Active Pokémon to the Bench. (Your opponent chooses the new Active Pokémon.)"
+   },
+   {
+    "name": "Rear Kick",
+    "cost": [
+     "Fire",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "50",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv10-43",
+  "printings": [
+   "sv10-43"
+  ],
+  "name": "Heat Rotom",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 80,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Singe",
+    "cost": [
+     "Fire"
+    ],
+    "damage": "",
+    "text": "Your opponent's Active Pokémon is now Burned."
+   },
+   {
+    "name": "Gadget Show",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "30×",
+    "text": "This attack does 30 damage for each Pokémon Tool attached to all of your Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-23",
+  "printings": [
+   "dlr-23",
+   "dlr-119"
+  ],
+  "name": "Heat Rotom ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic",
+   "ex"
+  ],
+  "hp": 190,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Rewarm",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "30×",
+    "text": "This attack does 30 damage for each Basic Fire Energy card in your discard pile. Then, shuffle those cards into your deck."
+   },
+   {
+    "name": "Strong Flare",
+    "cost": [
+     "Fire",
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "170",
+    "text": "Discard 2 Energy from this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-24",
+  "printings": [
+   "dlr-24"
+  ],
+  "name": "Heatmor",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 110,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Destructive Flame",
+    "cost": [
+     "Fire"
+    ],
+    "damage": "30",
+    "text": "Flip a coin. If heads, discard an Energy from your opponent's Active Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv5-31",
+  "printings": [
+   "sv5-31"
+  ],
+  "name": "Heatmor",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 110,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Live Coal",
+    "cost": [
+     "Fire"
+    ],
+    "damage": "20",
+    "text": ""
+   },
+   {
+    "name": "Licking Flames",
+    "cost": [
+     "Fire",
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "130",
+    "text": "Flip 3 coins. For each tails, discard an Energy from this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me5-7",
+  "printings": [
+   "me5-7"
+  ],
+  "name": "Heatran",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 140,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Singe",
+    "cost": [
+     "Fire"
+    ],
+    "damage": "",
+    "text": "Your opponent's Active Pokémon is now Burned."
+   },
+   {
+    "name": "Lava Wall",
+    "cost": [
+     "Fire",
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "120",
+    "text": "During your opponent's next turn, prevent all damage done to this Pokémon by attacks from Burned Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me55-12",
+  "printings": [
+   "me55-12"
+  ],
+  "name": "Ho-Oh",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 130,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Sacred Breath",
+    "cost": [
+     "Fire",
+     "Fire"
+    ],
+    "damage": "",
+    "text": "Discard all Energy from this Pokémon. Heal all damage from 1 of your Benched Pokémon."
+   },
+   {
+    "name": "Fire Wing",
+    "cost": [
+     "Fire",
+     "Fire",
+     "Fire"
+    ],
+    "damage": "100",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv6pt5-8",
+  "printings": [
+   "sv6pt5-8",
+   "sv6pt5-66"
+  ],
+  "name": "Houndoom",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 120,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": "Houndour",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Bite",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "50",
+    "text": ""
+   },
+   {
+    "name": "Snarl",
+    "cost": [
+     "Fire",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "100",
+    "text": "During your opponent's next turn, attacks used by the Defending Pokémon do 100 less damage (before applying Weakness and Resistance)."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv6pt5-9",
+  "printings": [
+   "sv6pt5-9"
+  ],
+  "name": "Iron Moth",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic",
+   "Future"
+  ],
+  "hp": 120,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Suction",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "30",
+    "text": "Heal from this Pokémon the same amount of damage you did to your opponent's Active Pokémon."
+   },
+   {
+    "name": "Anachronism Repulsor",
+    "cost": [
+     "Fire",
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "120",
+    "text": "During your opponent's next turn, prevent all damage done to this Pokémon by attacks from Ancient Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "rsv10pt5-18",
+  "printings": [
+   "rsv10pt5-18",
+   "rsv10pt5-103"
+  ],
+  "name": "Chandelure",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2"
+  ],
+  "hp": 150,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": "Lampent",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Incendiary Pillar",
+    "cost": [
+     "Fire"
+    ],
+    "damage": "50+",
+    "text": "If you have 10 or more Basic Fire Energy cards in your discard pile, this attack does 100 more damage."
+   },
+   {
+    "name": "Burn It All Up",
+    "cost": [
+     "Fire",
+     "Fire"
+    ],
+    "damage": "180",
+    "text": "Discard all Energy from this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv8-25",
+  "printings": [
+   "sv8-25"
+  ],
+  "name": "Volcarona",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 140,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": "Larvesta",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Leech Life",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "30",
+    "text": "Heal from this Pokémon the same amount of damage you did to your opponent's Active Pokémon."
+   },
+   {
+    "name": "Turbulent Wings",
+    "cost": [
+     "Fire",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "150",
+    "text": "This Pokémon also does 50 damage to itself."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me4-15",
+  "printings": [
+   "me4-15",
+   "me4-99"
+  ],
+  "name": "Mega Pyroar ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1",
+   "MEGA",
+   "ex"
+  ],
+  "hp": 340,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": "Litleo",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Ferocious Bellow",
+    "cost": [
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "80",
+    "text": "During your opponent's next turn, attacks used by the Defending Pokémon do 50 less damage (before applying Weakness and Resistance)."
+   },
+   {
+    "name": "Fiery Big Bang",
+    "cost": [
+     "Fire",
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "290-",
+    "text": "This attack does 10 less damage for each damage counter on this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "mep-44",
+  "printings": [
+   "mep-44"
+  ],
+  "name": "Litten",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Fire Fang",
+    "cost": [
+     "Fire",
+     "Fire"
+    ],
+    "damage": "20",
+    "text": "Your opponent's Active Pokémon is now Burned."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv5-33",
+  "printings": [
+   "sv5-33"
+  ],
+  "name": "Torracat",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 100,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": "Litten",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Bite",
+    "cost": [
+     "Fire"
+    ],
+    "damage": "30",
+    "text": ""
+   },
+   {
+    "name": "Flare Strike",
+    "cost": [
+     "Fire",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "80",
+    "text": "During your next turn, this Pokémon can't use Flare Strike."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "rsv10pt5-17",
+  "printings": [
+   "rsv10pt5-17",
+   "rsv10pt5-102"
+  ],
+  "name": "Lampent",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 80,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": "Litwick",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Fire Blast",
+    "cost": [
+     "Fire"
+    ],
+    "damage": "50",
+    "text": "Discard an Energy from this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "rsv10pt5-16",
+  "printings": [
+   "rsv10pt5-16",
+   "rsv10pt5-101"
+  ],
+  "name": "Litwick",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 60,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Brighten and Burn",
+    "cost": [
+     "Fire"
+    ],
+    "damage": "",
+    "text": "Look at the top card of your deck. You may discard that card."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv9-20",
+  "printings": [
+   "sv9-20"
+  ],
+  "name": "Magmar",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 80,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Searing Flame",
+    "cost": [
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "30",
+    "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Burned."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-21",
+  "printings": [
+   "dlr-21",
+   "dlr-107"
+  ],
+  "name": "Magmortar",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 140,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": "Magmar",
+  "abilities": [
+   {
+    "name": "Buddy Boost",
+    "text": "Once during your turn, you may use this Ability. Attach a Basic Fire Energy card, a Basic Lightning Energy card, or 1 of each from your hand to your Electivire and Magmortar in any way you like."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Heat Crash",
+    "cost": [
+     "Fire",
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "80",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "mep-96",
+  "printings": [
+   "mep-96"
+  ],
+  "name": "Moltres",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 120,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [
+   {
+    "name": "Fiery Flapping",
+    "text": "Once during your turn, if you have Articuno and Zapdos in play, you may use this Ability. Attach a Basic Fire Energy card from your hand to this Pokémon."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Fire Spin",
+    "cost": [
+     "Fire",
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "130",
+    "text": "Discard 2 Energy from this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me55-11",
+  "printings": [
+   "me55-11",
+   "me55-130"
+  ],
+  "name": "Moltres",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 120,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [
+   {
+    "name": "Fiery Flapping",
+    "text": "Once during your turn, if you have Articuno and Zapdos in play, you may use this Ability. Attach a Basic Fire Energy card from your hand to this Pokémon."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Fire Spin",
+    "cost": [
+     "Fire",
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "130",
+    "text": "Discard 2 Energy from this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2pt5-28",
+  "printings": [
+   "me2pt5-28"
+  ],
+  "name": "Camerupt",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 140,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": "Numel",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Roasting Burn",
+    "cost": [
+     "Fire"
+    ],
+    "damage": "110",
+    "text": "If your opponent's Active Pokémon isn't Burned, this attack does nothing."
+   },
+   {
+    "name": "Power Stomp",
+    "cost": [
+     "Fire",
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "170",
+    "text": "Discard 2 Energy from this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me1-22",
+  "printings": [
+   "me1-22",
+   "me1-156"
+  ],
+  "name": "Mega Camerupt ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1",
+   "MEGA",
+   "ex"
+  ],
+  "hp": 340,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": "Numel",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Roasting Heat",
+    "cost": [
+     "Fire"
+    ],
+    "damage": "80+",
+    "text": "If your opponent's Active Pokémon is Burned, this attack does 160 more damage."
+   },
+   {
+    "name": "Volcanic Meteor",
+    "cost": [
+     "Fire",
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "280",
+    "text": "Discard 2 Energy from this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2pt5-27",
+  "printings": [
+   "me2pt5-27",
+   "me2pt5-223"
+  ],
+  "name": "Numel",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 80,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [
+   {
+    "name": "Incandescent Body",
+    "text": "If this Pokémon is in the Active Spot and is damaged by an attack from your opponent's Pokémon (even if this Pokémon is Knocked Out), the Attacking Pokémon is now Burned."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Combustion",
+    "cost": [
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "20",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me1-21",
+  "printings": [
+   "me1-21"
+  ],
+  "name": "Numel",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 80,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Call for Family",
+    "cost": [
+     "Fire"
+    ],
+    "damage": "",
+    "text": "Search your deck for up to 2 Basic Pokémon and put them onto your Bench. Then, shuffle your deck."
+   },
+   {
+    "name": "Flare",
+    "cost": [
+     "Fire",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "30",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "rsv10pt5-14",
+  "printings": [
+   "rsv10pt5-14",
+   "rsv10pt5-99"
+  ],
+  "name": "Pansear",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Collect",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Draw a card."
+   },
+   {
+    "name": "Scratch",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "30",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv8-23",
+  "printings": [
+   "sv8-23"
+  ],
+  "name": "Simisear",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 90,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": "Pansear",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Double Smash",
+    "cost": [
+     "Fire"
+    ],
+    "damage": "70×",
+    "text": "Flip 2 coins. This attack does 70 damage for each heads."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv10-29",
+  "printings": [
+   "sv10-29"
+  ],
+  "name": "Ponyta",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Double Headbutt",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "10×",
+    "text": "Flip 2 coins. This attack does 10 damage for each heads."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv5-26",
+  "printings": [
+   "sv5-26"
+  ],
+  "name": "Ponyta",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Charge Energy",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Search your deck for a Basic Energy card, reveal it, and put it into your hand. Then, shuffle your deck."
+   },
+   {
+    "name": "Flame Tail",
+    "cost": [
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "20",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv7-20",
+  "printings": [
+   "sv7-20"
+  ],
+  "name": "Rapidash",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 120,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": "Ponyta",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Burning Run",
+    "cost": [
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "60+",
+    "text": "Flip a coin. If heads, this attack does 60 more damage."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv5-27",
+  "printings": [
+   "sv5-27"
+  ],
+  "name": "Rapidash",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 110,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": "Ponyta",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Combustion",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "20",
+    "text": ""
+   },
+   {
+    "name": "Inferno Onrush",
+    "cost": [
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "120",
+    "text": "This Pokémon also does 30 damage to itself."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2-17",
+  "printings": [
+   "me2-17"
+  ],
+  "name": "Reshiram",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 130,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Combustion",
+    "cost": [
+     "Fire"
+    ],
+    "damage": "30",
+    "text": ""
+   },
+   {
+    "name": "Burning Flare",
+    "cost": [
+     "Fire",
+     "Fire",
+     "Fire",
+     "Fire"
+    ],
+    "damage": "240",
+    "text": "This Pokémon also does 60 damage to itself."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv9-30",
+  "printings": [
+   "sv9-30"
+  ],
+  "name": "Reshiram ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic",
+   "ex"
+  ],
+  "hp": 220,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Fire Wing",
+    "cost": [
+     "Fire"
+    ],
+    "damage": "40",
+    "text": ""
+   },
+   {
+    "name": "Scorching Fire",
+    "cost": [
+     "Fire",
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "200",
+    "text": "Discard an Energy from this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2pt5-34",
+  "printings": [
+   "me2pt5-34",
+   "sv7-23"
+  ],
+  "name": "Salandit",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Ember",
+    "cost": [
+     "Fire"
+    ],
+    "damage": "30",
+    "text": "Discard an Energy from this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me1-27",
+  "printings": [
+   "me1-27"
+  ],
+  "name": "Raboot",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 100,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": "Scorbunny",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Jumping Kick",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "This attack does 40 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "mep-53",
+  "printings": [
+   "mep-53"
+  ],
+  "name": "Scorbunny",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Double Kick",
+    "cost": [
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "20×",
+    "text": "Flip 2 coins. This attack does 20 damage for each heads."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2pt5-36",
+  "printings": [
+   "me2pt5-36",
+   "me2pt5-225",
+   "sv7-26"
+  ],
+  "name": "Scorbunny",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Quick Attack",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "10+",
+    "text": "Flip a coin. If heads, this attack does 10 more damage."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me1-26",
+  "printings": [
+   "me1-26"
+  ],
+  "name": "Scorbunny",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Wild Kick",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "30",
+    "text": "Flip a coin. If tails, this attack does nothing."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me1-30",
+  "printings": [
+   "me1-30"
+  ],
+  "name": "Centiskorch",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 140,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": "Sizzlipede",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Coiling Crush",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "50",
+    "text": "Flip 2 coins. For each heads, discard an Energy from your opponent's Active Pokémon."
+   },
+   {
+    "name": "Heat Crawler",
+    "cost": [
+     "Fire",
+     "Fire",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "140",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv5-37",
+  "printings": [
+   "sv5-37"
+  ],
+  "name": "Centiskorch",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 140,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": "Sizzlipede",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Singe",
+    "cost": [
+     "Fire"
+    ],
+    "damage": "",
+    "text": "Your opponent's Active Pokémon is now Burned."
+   },
+   {
+    "name": "Charring Breath",
+    "cost": [
+     "Fire",
+     "Fire"
+    ],
+    "damage": "180",
+    "text": "If your opponent's Active Pokémon isn't Burned, this attack does nothing."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv6-29",
+  "printings": [
+   "sv6-29",
+   "sv6-191"
+  ],
+  "name": "Magcargo ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1",
+   "Tera",
+   "ex"
+  ],
+  "hp": 270,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": "Slugma",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Hot Magma",
+    "cost": [
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "70",
+    "text": "Your opponent's Active Pokémon is now Burned."
+   },
+   {
+    "name": "Ground Burn",
+    "cost": [
+     "Fire",
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "140+",
+    "text": "Discard the top card of each player's deck. This attack does 140 more damage for each Energy card discarded in this way."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv6-28",
+  "printings": [
+   "sv6-28"
+  ],
+  "name": "Slugma",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 80,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Hot Magma",
+    "cost": [
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "20",
+    "text": "Your opponent's Active Pokémon is now Burned."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv5-28",
+  "printings": [
+   "sv5-28"
+  ],
+  "name": "Slugma",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 80,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Roasting Heat",
+    "cost": [
+     "Fire"
+    ],
+    "damage": "10+",
+    "text": "If your opponent's Active Pokémon is Burned, this attack does 40 more damage."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2pt5-30",
+  "printings": [
+   "me2pt5-30"
+  ],
+  "name": "Pignite",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 110,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": "Tepig",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Super Singe",
+    "cost": [
+     "Fire",
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "70",
+    "text": "Your opponent's Active Pokémon is now Burned."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "mep-50",
+  "printings": [
+   "mep-50"
+  ],
+  "name": "Tepig",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 80,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Ember",
+    "cost": [
+     "Fire",
+     "Fire"
+    ],
+    "damage": "40",
+    "text": "Discard an Energy from this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-22",
+  "printings": [
+   "dlr-22"
+  ],
+  "name": "Torkoal",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 130,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Searing Flame",
+    "cost": [
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "30",
+    "text": "Your opponent's Active Pokémon is now Burned."
+   },
+   {
+    "name": "Combustion Blast",
+    "cost": [
+     "Fire",
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "120",
+    "text": "During your next turn, this Pokémon can't use Combustion Blast."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv6-30",
+  "printings": [
+   "sv6-30",
+   "sv6-172"
+  ],
+  "name": "Torkoal",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 130,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Ramming Shell",
+    "cost": [
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "30",
+    "text": "During your opponent's next turn, this Pokémon takes 30 less damage from attacks (after applying Weakness and Resistance)."
+   },
+   {
+    "name": "Fire Spin",
+    "cost": [
+     "Fire",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "110",
+    "text": "Discard 2 Energy from this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me3-17",
+  "printings": [
+   "me3-17"
+  ],
+  "name": "Turtonator",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 120,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [
+   {
+    "name": "Shell Spikes",
+    "text": "If this Pokémon is in the Active Spot and is damaged by an attack from your opponent's Pokémon (even if this Pokémon is Knocked Out), discard an Energy from the Attacking Pokémon."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Heat Breath",
+    "cost": [
+     "Fire",
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "80+",
+    "text": "Flip a coin. If heads, this attack does 80 more damage."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv7-25",
+  "printings": [
+   "sv7-25",
+   "sv7-146"
+  ],
+  "name": "Turtonator",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 130,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Ring of Fire",
+    "cost": [
+     "Fire",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "50",
+    "text": "Your opponent's Active Pokémon is now Burned. During your opponent's next turn, that Pokémon can't retreat."
+   },
+   {
+    "name": "Inferno Onrush",
+    "cost": [
+     "Fire",
+     "Fire",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "180",
+    "text": "This Pokémon also does 60 damage to itself."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv5-35",
+  "printings": [
+   "sv5-35"
+  ],
+  "name": "Turtonator",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 120,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Spit-Out Shot",
+    "cost": [
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "This attack does 40 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+   },
+   {
+    "name": "Steam Artillery",
+    "cost": [
+     "Fire",
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "100",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "rsv10pt5-172",
+  "printings": [
+   "rsv10pt5-172",
+   "zsv10pt5-12",
+   "zsv10pt5-171"
+  ],
+  "name": "Victini",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 80,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "V-Force",
+    "cost": [
+     "Fire",
+     "Fire"
+    ],
+    "damage": "120",
+    "text": "If you have 4 or fewer Benched Pokémon, this attack does nothing."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me1-25",
+  "printings": [
+   "me1-25"
+  ],
+  "name": "Volcanion",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 130,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Singe",
+    "cost": [
+     "Fire"
+    ],
+    "damage": "",
+    "text": "Your opponent's Active Pokémon is now Burned."
+   },
+   {
+    "name": "Backfire",
+    "cost": [
+     "Fire",
+     "Fire",
+     "Colorless"
+    ],
+    "damage": "130",
+    "text": "Put 2 Fire Energy attached to this Pokémon into your hand."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv8-17",
+  "printings": [
+   "sv8-17"
+  ],
+  "name": "Ninetales",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 120,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": "Vulpix",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Fire Soul",
+    "cost": [
+     "Fire"
+    ],
+    "damage": "50",
+    "text": "This attack also does 30 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv6-27",
+  "printings": [
+   "sv6-27"
+  ],
+  "name": "Ninetales",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 120,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": "Vulpix",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Eerie Glow",
+    "cost": [
+     "Fire",
+     "Fire"
+    ],
+    "damage": "90",
+    "text": "Your opponent's Active Pokémon is now Burned and Confused."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me55-9",
+  "printings": [
+   "me55-9"
+  ],
+  "name": "Vulpix",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Wild Kick",
+    "cost": [
+     "Fire"
+    ],
+    "damage": "30",
+    "text": "Flip a coin. If tails, this attack does nothing."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me4-8",
+  "printings": [
+   "me4-8"
+  ],
+  "name": "Vulpix",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Singe",
+    "cost": [
+     "Fire"
+    ],
+    "damage": "",
+    "text": "Your opponent's Active Pokémon is now Burned."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv8-16",
+  "printings": [
+   "sv8-16"
+  ],
+  "name": "Vulpix",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Fire"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Take Down",
+    "cost": [
+     "Fire"
+    ],
+    "damage": "30",
+    "text": "This Pokémon also does 10 damage to itself."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv7-5",
+  "printings": [
+   "sv7-5",
+   "sv7-145"
+  ],
+  "name": "Lileep",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 100,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Antique Root Fossil",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Bind Down",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "50",
+    "text": "During your opponent's next turn, the Defending Pokémon can't retreat."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv10-17",
+  "printings": [
+   "sv10-17"
+  ],
+  "name": "Dipplin",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 90,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Applin",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Energy Loop",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "50",
+    "text": "Put an Energy attached to this Pokémon into your hand."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv5-21",
+  "printings": [
+   "sv5-21"
+  ],
+  "name": "Brambleghast",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 100,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Bramblin",
+  "abilities": [
+   {
+    "name": "Resilient Soul",
+    "text": "This Pokémon gets +50 HP for each Prize card your opponent has taken."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Powerful Needles",
+    "cost": [
+     "Grass",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "80×",
+    "text": "Flip a coin for each Energy attached to this Pokémon. This attack does 80 damage for each heads."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "mep-37",
+  "printings": [
+   "mep-37"
+  ],
+  "name": "Bulbasaur",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 80,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Leech Seed",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "10",
+    "text": "Heal 10 damage from this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-4",
+  "printings": [
+   "dlr-4"
+  ],
+  "name": "Cacnea",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Knock Away",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "10+",
+    "text": "Flip a coin. If heads, this attack does 10 more damage."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-5",
+  "printings": [
+   "dlr-5"
+  ],
+  "name": "Cacturne",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 130,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Cacnea",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Linear Attack",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "This attack does 30 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+   },
+   {
+    "name": "Punishing Needles",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "10+",
+    "text": "This attack does 50 more damage for each of your opponent's Pokémon in play that has an Ability."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv5-22",
+  "printings": [
+   "sv5-22"
+  ],
+  "name": "Scovillain ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1",
+   "ex"
+  ],
+  "hp": 260,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Capsakid",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Chili Snapper Bind",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Your opponent's Active Pokémon is now Burned. During your opponent's next turn, that Pokémon can't retreat."
+   },
+   {
+    "name": "Two-Headed Crushing",
+    "cost": [
+     "Grass",
+     "Grass"
+    ],
+    "damage": "140",
+    "text": "Discard a random card from your opponent's hand. Discard the top card of your opponent's deck."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me4-4",
+  "printings": [
+   "me4-4"
+  ],
+  "name": "Carnivine",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 110,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Chomp Whole",
+    "cost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "80+",
+    "text": "If your opponent's Active Pokémon has no Retreat Cost, this attack does 80 more damage."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv7-7",
+  "printings": [
+   "sv7-7"
+  ],
+  "name": "Carnivine",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 110,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Nosh",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Heal 40 damage from this Pokémon."
+   },
+   {
+    "name": "Loom Over",
+    "cost": [
+     "Grass",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "130-",
+    "text": "This attack does 10 less damage for each damage counter on this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2pt5-15",
+  "printings": [
+   "me2pt5-15",
+   "me2pt5-220"
+  ],
+  "name": "Dustox",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2"
+  ],
+  "hp": 140,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Cascoon",
+  "abilities": [
+   {
+    "name": "Boisterous Wind",
+    "text": "Once during your turn, you may use this Ability. Flip a coin. If heads, put an Energy attached to your opponent's Active Pokémon into their hand."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Twilight Poison",
+    "cost": [
+     "Grass",
+     "Grass"
+    ],
+    "damage": "100",
+    "text": "Your opponent's Active Pokémon is now Asleep and Poisoned."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv9-2",
+  "printings": [
+   "sv9-2"
+  ],
+  "name": "Metapod",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 90,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Caterpie",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Harden",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "",
+    "text": "During your opponent's next turn, prevent all damage done to this Pokémon by attacks if that damage is 60 or less."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv7-4",
+  "printings": [
+   "sv7-4"
+  ],
+  "name": "Celebi",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 80,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Collect",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Draw a card."
+   },
+   {
+    "name": "Leaf Step",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "30",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "mep-58",
+  "printings": [
+   "mep-58"
+  ],
+  "name": "Chespin",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Pin Missile",
+    "cost": [
+     "Grass",
+     "Colorless"
+    ],
+    "damage": "10×",
+    "text": "Flip 4 coins. This attack does 10 damage for each heads."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me4-6",
+  "printings": [
+   "me4-6"
+  ],
+  "name": "Quilladin",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 100,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Chespin",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Leafy Charge",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "20",
+    "text": "Search your deck for a Basic Grass Energy card and attach it to this Pokémon. Then, shuffle your deck."
+   },
+   {
+    "name": "Vine Whip",
+    "cost": [
+     "Grass",
+     "Grass",
+     "Colorless"
+    ],
+    "damage": "80",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-7",
+  "printings": [
+   "dlr-7"
+  ],
+  "name": "Vespiquen",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 120,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Combee",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Pierce",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "40",
+    "text": ""
+   },
+   {
+    "name": "Clean Hit",
+    "cost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "80+",
+    "text": "If your opponent's Active Pokémon is an Evolution Pokémon, this attack does 80 more damage."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "rsv10pt5-4",
+  "printings": [
+   "rsv10pt5-4",
+   "rsv10pt5-90"
+  ],
+  "name": "Cottonee",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 60,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Absorb",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "10",
+    "text": "Heal 10 damage from this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv8pt5-7",
+  "printings": [
+   "sv8pt5-7",
+   "sv5-14"
+  ],
+  "name": "Cottonee",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 60,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Triple Spin",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "10×",
+    "text": "Flip 3 coins. This attack does 10 damage for each heads."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv8pt5-8",
+  "printings": [
+   "sv8pt5-8",
+   "sv5-15"
+  ],
+  "name": "Whimsicott",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 100,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Cottonee",
+  "abilities": [
+   {
+    "name": "Wafting Heal",
+    "text": "When you play this Pokémon from your hand to evolve 1 of your Pokémon during your turn, you may heal all damage from your Active Grass Pokémon. If you healed any damage in this way, discard all Energy from that Pokémon."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Seed Bomb",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "40",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv5-16",
+  "printings": [
+   "sv5-16",
+   "sv5-165"
+  ],
+  "name": "Deerling",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Flop",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "10",
+    "text": ""
+   },
+   {
+    "name": "Leaf Litter Tackle",
+    "cost": [
+     "Grass",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "40",
+    "text": "Discard a Grass Energy from this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "rsv10pt5-7",
+  "printings": [
+   "rsv10pt5-7",
+   "rsv10pt5-92"
+  ],
+  "name": "Sawsbuck",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 130,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Deerling",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Push Down",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "50",
+    "text": "Switch out your opponent's Active Pokémon to the Bench. (Your opponent chooses the new Active Pokémon.)"
+   },
+   {
+    "name": "Solar Beam",
+    "cost": [
+     "Grass",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "100",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me1-18",
+  "printings": [
+   "me1-18"
+  ],
+  "name": "Dhelmise",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 120,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Earthen Power",
+    "cost": [
+     "Grass",
+     "Colorless"
+    ],
+    "damage": "30+",
+    "text": "If you have a Stadium in play, this attack does 50 more damage."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv9-14",
+  "printings": [
+   "sv9-14"
+  ],
+  "name": "Durant",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 90,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Crunch",
+    "cost": [
+     "Grass",
+     "Colorless"
+    ],
+    "damage": "50",
+    "text": "Flip a coin. If heads, discard an Energy from your opponent's Active Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv8pt5-5",
+  "printings": [
+   "sv8pt5-5",
+   "sv6-11"
+  ],
+  "name": "Leafeon",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 120,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Eevee",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Leaflet Blessings",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Attach a Basic Grass Energy card from your hand to 1 of your Benched Pokémon. If you do, heal all damage from that Pokémon."
+   },
+   {
+    "name": "Solar Beam",
+    "cost": [
+     "Grass",
+     "Colorless"
+    ],
+    "damage": "70",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv8-2",
+  "printings": [
+   "sv8-2"
+  ],
+  "name": "Exeggcute",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 50,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Absorb",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "10",
+    "text": "Heal 10 damage from this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me1-5",
+  "printings": [
+   "me1-5",
+   "me1-135"
+  ],
+  "name": "Exeggutor",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 140,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Exeggcute",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Guard Press",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "30",
+    "text": "During your opponent's next turn, this Pokémon takes 30 less damage from attacks (after applying Weakness and Resistance)."
+   },
+   {
+    "name": "Stomping Wood",
+    "cost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "60+",
+    "text": "This attack does 30 more damage for each Grass Energy attached to this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv8pt5-2",
+  "printings": [
+   "sv8pt5-2"
+  ],
+  "name": "Exeggutor",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 140,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Exeggcute",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Mega Drain",
+    "cost": [
+     "Grass",
+     "Colorless"
+    ],
+    "damage": "50",
+    "text": "Heal 30 damage from this Pokémon."
+   },
+   {
+    "name": "Solar Beam",
+    "cost": [
+     "Grass",
+     "Grass",
+     "Colorless"
+    ],
+    "damage": "130",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv8-3",
+  "printings": [
+   "sv8-3"
+  ],
+  "name": "Exeggutor",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 130,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Exeggcute",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Barrage O'Clock",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "60×",
+    "text": "Flip a coin for each Energy attached to both Active Pokémon. This attack does 60 damage for each heads."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me5-3",
+  "printings": [
+   "me5-3",
+   "me5-85"
+  ],
+  "name": "Fomantis",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Reckless Charge",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "30",
+    "text": "This Pokémon also does 10 damage to itself."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv10-14",
+  "printings": [
+   "sv10-14"
+  ],
+  "name": "Lurantis",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 120,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Fomantis",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Razor Leaf",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "30",
+    "text": ""
+   },
+   {
+    "name": "Petal Blade Dance",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "130",
+    "text": "Discard 2 Basic Grass Energy cards from your hand. If you can't discard 2 cards in this way, this attack does nothing."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv9-11",
+  "printings": [
+   "sv9-11"
+  ],
+  "name": "Amoonguss ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1",
+   "ex"
+  ],
+  "hp": 260,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Foongus",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Spore Ball",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "30",
+    "text": "Your opponent's Active Pokémon is now Asleep."
+   },
+   {
+    "name": "Champignon's Swing",
+    "cost": [
+     "Grass",
+     "Colorless"
+    ],
+    "damage": "100+",
+    "text": "Flip a coin. If heads, this attack does 80 more damage."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "zsv10pt5-10",
+  "printings": [
+   "zsv10pt5-10",
+   "zsv10pt5-95"
+  ],
+  "name": "Foongus",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 50,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Toxic Spore",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Your opponent's Active Pokémon is now Poisoned."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv9-10",
+  "printings": [
+   "sv9-10"
+  ],
+  "name": "Foongus",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 50,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Spore Ball",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "10",
+    "text": "Your opponent's Active Pokémon is now Asleep."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv7-10",
+  "printings": [
+   "sv7-10"
+  ],
+  "name": "Gossifleur",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 60,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Double Spin",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "10×",
+    "text": "Flip 2 coins. This attack does 10 damage for each heads."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv5-12",
+  "printings": [
+   "sv5-12",
+   "sv5-185"
+  ],
+  "name": "Torterra ex",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2",
+   "ex"
+  ],
+  "hp": 340,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Grotle",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Forest March",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "30×",
+    "text": "This attack does 30 damage for each of your Grass Pokémon in play."
+   },
+   {
+    "name": "Jungle Hammer",
+    "cost": [
+     "Grass",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "150",
+    "text": "Heal 50 damage from this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me5-2",
+  "printings": [
+   "me5-2"
+  ],
+  "name": "Grubbin",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "String Shot",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "10",
+    "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2pt5-17",
+  "printings": [
+   "me2pt5-17",
+   "sv7-9"
+  ],
+  "name": "Grubbin",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Ambush",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "10+",
+    "text": "Flip a coin. If heads, this attack does 30 more damage."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv5-18",
+  "printings": [
+   "sv5-18"
+  ],
+  "name": "Grubbin",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Flock",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Search your deck for up to 2 Grubbin and put them onto your Bench. Then, shuffle your deck."
+   },
+   {
+    "name": "Vise Grip",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "10",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "dlr-1",
+  "printings": [
+   "dlr-1"
+  ],
+  "name": "Heracross",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 130,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Spike Draw",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "20",
+    "text": "Draw 2 cards."
+   },
+   {
+    "name": "High Horsepower",
+    "cost": [
+     "Grass",
+     "Grass",
+     "Colorless"
+    ],
+    "damage": "130",
+    "text": "This Pokémon also does 30 damage to itself."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv6-8",
+  "printings": [
+   "sv6-8"
+  ],
+  "name": "Heracross",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 120,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Body Slam",
+    "cost": [
+     "Grass",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "60",
+    "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed."
+   },
+   {
+    "name": "Seismic Toss",
+    "cost": [
+     "Grass",
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "130",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv6pt5-1",
+  "printings": [
+   "sv6pt5-1"
+  ],
+  "name": "Joltik",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 40,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Splashing Dodge",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "10",
+    "text": "Flip a coin. If heads, during your opponent's next turn, prevent all damage from and effects of attacks done to this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "zsv10pt5-9",
+  "printings": [
+   "zsv10pt5-9",
+   "zsv10pt5-94"
+  ],
+  "name": "Karrablast",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 60,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [
+   {
+    "name": "Stimulated Evolution",
+    "text": "If you have Shelmet in play, this Pokémon can evolve during your first turn or the turn you play it."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Horn Attack",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "10",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv9-9",
+  "printings": [
+   "sv9-9"
+  ],
+  "name": "Karrablast",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 60,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Push Down",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "10",
+    "text": "Switch out your opponent's Active Pokémon to the Bench. (Your opponent chooses the new Active Pokémon.)"
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv7-6",
+  "printings": [
+   "sv7-6"
+  ],
+  "name": "Cradily",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2"
+  ],
+  "hp": 150,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Lileep",
+  "abilities": [
+   {
+    "name": "Selective Slime",
+    "text": "Once during your turn, you may flip a coin. If heads, choose Burned, Confused, or Poisoned. Your opponent's Active Pokémon is now affected by that Special Condition."
+   }
+  ],
+  "attacks": [
+   {
+    "name": "Miasma Wind",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "100×",
+    "text": "This attack does 100 damage for each Special Condition affecting your opponent's Active Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2-6",
+  "printings": [
+   "me2-6"
+  ],
+  "name": "Lombre",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 90,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Lotad",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Mega Drain",
+    "cost": [
+     "Grass",
+     "Colorless"
+    ],
+    "damage": "30",
+    "text": "Heal 30 damage from this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "zsv10pt5-8",
+  "printings": [
+   "zsv10pt5-8",
+   "zsv10pt5-93"
+  ],
+  "name": "Maractus",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 100,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Lively Needles",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "20+",
+    "text": "If this Pokémon was healed during this turn, this attack does 100 more damage."
+   },
+   {
+    "name": "Pierce",
+    "cost": [
+     "Grass",
+     "Colorless"
+    ],
+    "damage": "50",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv9-3",
+  "printings": [
+   "sv9-3"
+  ],
+  "name": "Butterfree",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2"
+  ],
+  "hp": 120,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Metapod",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Scale Hurricane",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "60×",
+    "text": "Flip 4 coins. This attack does 60 damage for each heads. If at least 2 of them are heads, your opponent's Active Pokémon is now Paralyzed."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv10-9",
+  "printings": [
+   "sv10-9"
+  ],
+  "name": "Mow Rotom",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Trimming Mower",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "20",
+    "text": "Discard a Stadium in play."
+   },
+   {
+    "name": "Gadget Show",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "30×",
+    "text": "This attack does 30 damage for each Pokémon Tool attached to all of your Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me1-15",
+  "printings": [
+   "me1-15"
+  ],
+  "name": "Shiftry",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 2"
+  ],
+  "hp": 160,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Nuzleaf",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Reversing Gust",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "",
+    "text": "Flip a coin. If heads, choose 1 of your opponent's Pokémon. Shuffle that Pokémon and all attached cards into their deck."
+   },
+   {
+    "name": "Perplex",
+    "cost": [
+     "Grass",
+     "Colorless"
+    ],
+    "damage": "100",
+    "text": "Your opponent's Active Pokémon is now Confused."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "me2-9",
+  "printings": [
+   "me2-9",
+   "me2-96"
+  ],
+  "name": "Nymble",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 50,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Flail Around",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "10×",
+    "text": "Flip 3 coins. This attack does 10 damage for each heads."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "zsv10pt5-4",
+  "printings": [
+   "zsv10pt5-4",
+   "zsv10pt5-89"
+  ],
+  "name": "Pansage",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Collect",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Draw a card."
+   },
+   {
+    "name": "Scratch",
+    "cost": [
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "30",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv9-4",
+  "printings": [
+   "sv9-4"
+  ],
+  "name": "Paras",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Leech Life",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "10",
+    "text": "Heal from this Pokémon the same amount of damage you did to your opponent's Active Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv9-5",
+  "printings": [
+   "sv9-5"
+  ],
+  "name": "Parasect",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 120,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Paras",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Spore",
+    "cost": [
+     "Colorless"
+    ],
+    "damage": "",
+    "text": "Your opponent's Active Pokémon is now Asleep."
+   },
+   {
+    "name": "Scissor Swing",
+    "cost": [
+     "Grass",
+     "Colorless"
+    ],
+    "damage": "60+",
+    "text": "Flip 2 coins. This attack does 30 more damage for each heads."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "zsv10pt5-7",
+  "printings": [
+   "zsv10pt5-7",
+   "zsv10pt5-92"
+  ],
+  "name": "Lilligant",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 100,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Petilil",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Bemusing Aroma",
+    "cost": [
+     "Grass"
+    ],
+    "damage": "30",
+    "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed and Poisoned. If tails, your opponent's Active Pokémon is now Confused."
+   },
+   {
+    "name": "Cut",
+    "cost": [
+     "Grass",
+     "Colorless",
+     "Colorless"
+    ],
+    "damage": "70",
+    "text": ""
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv6-12",
+  "printings": [
+   "sv6-12"
+  ],
+  "name": "Phantump",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Basic"
+  ],
+  "hp": 70,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": null,
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Leech Seed",
+    "cost": [
+     "Grass",
+     "Colorless"
+    ],
+    "damage": "20",
+    "text": "Heal 20 damage from this Pokémon."
+   }
+  ],
+  "rules": []
+ },
+ {
+  "id": "sv6-13",
+  "printings": [
+   "sv6-13"
+  ],
+  "name": "Trevenant",
+  "supertype": "Pokémon",
+  "subtypes": [
+   "Stage 1"
+  ],
+  "hp": 120,
+  "types": [
+   "Grass"
+  ],
+  "evolvesFrom": "Phantump",
+  "abilities": [],
+  "attacks": [
+   {
+    "name": "Giga Drain",
+    "cost": [
+     "Grass",
+     "Colorless"
+    ],
+    "damage": "50",
+    "text": "Heal from this Pokémon the same amount of damage you did to your opponent's Active Pokémon."
+   },
+   {
+    "name": "Forest Dump",
+    "cost": [
+     "Grass",
+     "Grass",
+     "Colorless"
+    ],
+    "damage": "130",
+    "text": ""
+   }
+  ],
+  "rules": []
+ }
+]

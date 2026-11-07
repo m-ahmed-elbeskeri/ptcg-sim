@@ -1,0 +1,2575 @@
+{
+ "_doc": "new5",
+ "sv7-103": {
+  "attacks": {
+   "Knickknack Carrying": {
+    "effects": [
+     {
+      "op": "Search",
+      "n": 1,
+      "filter": {
+       "kind": "Tool"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "sv5-115": {
+  "attacks": {
+   "Meteor Mash": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "UsedAttackLastTurn",
+       "name": "Meteor Mash"
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 60
+     }
+    ]
+   },
+   "Luster Blast": {
+    "effects": [
+     {
+      "op": "DiscardEnergy",
+      "who": "Self",
+      "n": 2
+     }
+    ]
+   }
+  }
+ },
+ "sv9-105": {
+  "attacks": {
+   "Triple Smash": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 3,
+      "per": 120
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "sv9-104": {
+  "attacks": {
+   "Spinning Gears": {
+    "effects": [
+     {
+      "op": "Status",
+      "status": "Confused"
+     }
+    ]
+   }
+  }
+ },
+ "sv9-103": {
+  "attacks": {
+   "Double Spin": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 2,
+      "per": 10
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "me1-93": {
+  "attacks": {
+   "Welcoming Tail": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "MyPrizesEq",
+       "n": 6
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 200
+     }
+    ]
+   }
+  }
+ },
+ "sv7-110": {
+  "ability": {
+   "trigger": "OnDamaged",
+   "active_only": false,
+   "effects": [
+    {
+     "op": "SkipUnless",
+     "cond": {
+      "c": "SelfHasEnergy",
+      "etype": "Metal"
+     },
+     "n": 1
+    },
+    {
+     "op": "DamageAttacker",
+     "amount": 20
+    }
+   ],
+   "approx": "2 counters if any Metal Energy is attached; does not scale per Metal Energy (needs a per-energy trigger amount); weaker"
+  },
+  "attacks": {
+   "Rock Tomb": {
+    "effects": [
+     {
+      "op": "OppNoRetreat"
+     }
+    ]
+   }
+  }
+ },
+ "me2pt5-147": {
+  "attacks": {
+   "Rapid Draw": {
+    "effects": [
+     {
+      "op": "Draw",
+      "n": 2
+     }
+    ]
+   }
+  }
+ },
+ "me2pt5-146": {
+  "attacks": {
+   "Push Down": {
+    "effects": [
+     {
+      "op": "OppSwitchOut"
+     }
+    ]
+   }
+  }
+ },
+ "sv10-140": {
+  "attacks": {
+   "Iron Shake-Up": {
+    "effects": [
+     {
+      "op": "MoveEnergy",
+      "from": "OwnAny",
+      "to": "OwnOther",
+      "n": 60,
+      "filter": {
+       "type": "Metal"
+      },
+      "upto": true
+     }
+    ]
+   },
+   "Hurricane of Needles": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 4,
+      "per": 80
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "me2pt5-145": {
+  "attacks": {
+   "Regi Charge": {
+    "effects": [
+     {
+      "op": "Attach",
+      "from": "Discard",
+      "n": 2,
+      "filter": {
+       "kind": "BasicEnergy",
+       "type": "Metal"
+      },
+      "to": {
+       "where": "Self"
+      }
+     }
+    ]
+   },
+   "Protecting Steel": {
+    "effects": [
+     {
+      "op": "ReduceDamageNext",
+      "amount": 50
+     }
+    ]
+   }
+  }
+ },
+ "sv5-111": {
+  "attacks": {
+   "Steel Wing": {
+    "effects": [
+     {
+      "op": "ReduceDamageNext",
+      "amount": 50
+     }
+    ]
+   },
+   "Cross Breaker": {
+    "effects": [
+     {
+      "op": "DiscardEnergy",
+      "who": "Self",
+      "n": 2,
+      "filter": {
+       "type": "Metal"
+      },
+      "upto": true
+     },
+     {
+      "op": "PerX",
+      "per": 120
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "mep-85": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [],
+   "approx": "not encoded: needs a bench-conditional team damage shield against attackers with 2 or less Energy attached (attacker energy-count filter); weaker"
+  }
+ },
+ "sv6-119": {
+  "attacks": {
+   "Big Storm": {
+    "effects": [
+     {
+      "op": "DiscardStadium"
+     }
+    ]
+   }
+  }
+ },
+ "sv10-142": {
+  "attacks": {
+   "Sonic Double": {
+    "effects": [
+     {
+      "op": "DamageMulti",
+      "targets": 2,
+      "amount": 50
+     }
+    ]
+   }
+  }
+ },
+ "me1-97": {
+  "ability": {
+   "trigger": "OnEvolve",
+   "effects": [
+    {
+     "op": "Flip"
+    },
+    {
+     "op": "SkipUnless",
+     "cond": {
+      "c": "Heads"
+     },
+     "n": 1
+    },
+    {
+     "op": "DiscardEnergy",
+     "who": "OppActive",
+     "n": 1
+    }
+   ]
+  }
+ },
+ "me1-98": {
+  "attacks": {
+   "Windup Swing": {
+    "effects": [],
+    "damage": 0,
+    "approx": "needs a negative per-opponent-Active-Energy scaler (240 minus 60 each); encoded as 0 damage (weaker)"
+   }
+  }
+ },
+ "me2-73": {
+  "attacks": {
+   "Find a Friend": {
+    "effects": [
+     {
+      "op": "Search",
+      "n": 1,
+      "filter": {
+       "kind": "Pokemon"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "sv6pt5-43": {
+  "attacks": {
+   "Rigidify": {
+    "effects": [
+     {
+      "op": "ReduceDamageNext",
+      "amount": 30
+     }
+    ]
+   }
+  }
+ },
+ "sv10-146": {
+  "attacks": {
+   "Strong Bash": {
+    "effects": [],
+    "approx": "retaliation equal to the damage taken not expressible (RetaliateNext is a fixed count); left out (weaker)"
+   }
+  }
+ },
+ "me2pt5-75": {
+  "attacks": {
+   "Metronome": {
+    "effects": [
+     {
+      "op": "CopyAttack",
+      "from": "OppActive"
+     }
+    ]
+   }
+  }
+ },
+ "me3-30": {
+  "attacks": {
+   "Follow Me": {
+    "effects": [
+     {
+      "op": "GustChoose"
+     }
+    ]
+   }
+  }
+ },
+ "mep-72": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "PassivePreventEffects",
+     "from": [
+      "Abilities"
+     ]
+    }
+   ]
+  },
+  "attacks": {
+   "Shooting Moons": {
+    "effects": [
+     {
+      "op": "DiscardFromHand",
+      "n": 4,
+      "filter": {
+       "kind": "Energy"
+      },
+      "upto": true
+     },
+     {
+      "op": "PerX",
+      "per": 40
+     }
+    ]
+   }
+  }
+ },
+ "me3-31": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "PassivePreventEffects",
+     "from": [
+      "Abilities"
+     ]
+    }
+   ]
+  },
+  "attacks": {
+   "Shooting Moons": {
+    "effects": [
+     {
+      "op": "DiscardFromHand",
+      "n": 4,
+      "filter": {
+       "kind": "Energy"
+      },
+      "upto": true
+     },
+     {
+      "op": "PerX",
+      "per": 40
+     }
+    ]
+   }
+  }
+ },
+ "sv7-63": {
+  "attacks": {
+   "Flower Shower": {
+    "effects": [
+     {
+      "op": "CoinDraw",
+      "heads": 3,
+      "tails": 3,
+      "both": true
+     }
+    ]
+   },
+   "Play Rough": {
+    "effects": [
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 20
+     }
+    ]
+   }
+  }
+ },
+ "me55-79": {
+  "attacks": {
+   "Stiffen": {
+    "effects": [
+     {
+      "op": "ReduceDamageNext",
+      "amount": 60
+     }
+    ]
+   }
+  }
+ },
+ "mep-18": {
+  "attacks": {
+   "Collect": {
+    "effects": [
+     {
+      "op": "Draw",
+      "n": 1
+     }
+    ]
+   }
+  }
+ },
+ "mep-19": {
+  "attacks": {
+   "Healing Fluff": {
+    "effects": [],
+    "approx": "Benched-only chosen full heal not expressible (Heal target Choose includes the Active); left out (weaker)"
+   },
+   "U-turn": {
+    "effects": [
+     {
+      "op": "SwitchSelf"
+     }
+    ]
+   }
+  }
+ },
+ "me2-39": {
+  "attacks": {
+   "Swelling Light": {
+    "effects": [
+     {
+      "op": "Attach",
+      "from": "Deck",
+      "n": 2,
+      "filter": {
+       "kind": "BasicEnergy",
+       "type": "Psychic"
+      },
+      "to": {
+       "where": "Self"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "sv6pt5-21": {
+  "attacks": {
+   "Healing Pirouette": {
+    "effects": [
+     {
+      "op": "HealAll",
+      "amount": 20
+     }
+    ]
+   },
+   "Crescent Purge": {
+    "effects": [],
+    "approx": "face-up Prize cards not modeled; the optional +80 is left out (weaker)"
+   }
+  }
+ },
+ "sv5-75": {
+  "attacks": {
+   "Mini Drain": {
+    "effects": [
+     {
+      "op": "HealSelf",
+      "amount": 10
+     }
+    ]
+   }
+  }
+ },
+ "sv5-76": {
+  "attacks": {
+   "Plentiful Pollen": {
+    "effects": [],
+    "approx": "delayed 'during your next turn, if the Defending Pokemon is Knocked Out, take 2 more Prizes' not expressible; left out (weaker)"
+   }
+  }
+ },
+ "me4-31": {
+  "attacks": {
+   "Genome Charge": {
+    "effects": [
+     {
+      "op": "Attach",
+      "from": "Deck",
+      "n": 2,
+      "filter": {
+       "kind": "BasicEnergy",
+       "type": "Psychic"
+      },
+      "to": {
+       "where": "Self"
+      }
+     }
+    ]
+   },
+   "Psychic": {
+    "effects": [
+     {
+      "op": "PerOppEnergy",
+      "per": 20
+     }
+    ]
+   }
+  }
+ },
+ "me4-33": {
+  "attacks": {
+   "Psy Protection": {
+    "effects": [
+     {
+      "op": "Shield",
+      "damage": true,
+      "attacker": {
+       "has_ability": true
+      }
+     }
+    ]
+   }
+  }
+ },
+ "me4-34": {
+  "attacks": {
+   "Psyspeed": {
+    "effects": [
+     {
+      "op": "Optional",
+      "n": 1
+     },
+     {
+      "op": "DrawUntil",
+      "n": 5
+     }
+    ]
+   }
+  }
+ },
+ "sv9-70": {
+  "attacks": {
+   "Bind Down": {
+    "effects": [
+     {
+      "op": "OppNoRetreat"
+     }
+    ]
+   }
+  }
+ },
+ "zsv10pt5-39": {
+  "attacks": {
+   "Cellular Ascension": {
+    "effects": [
+     {
+      "op": "EvolveFromDeck",
+      "target": "Choose",
+      "n": 8,
+      "where": "Bench",
+      "ignore_turn": true
+     }
+    ]
+   },
+   "Evo-Lariat": {
+    "effects": [
+     {
+      "op": "PerInPlay",
+      "per": 40,
+      "filter": {
+       "evolution": true
+      }
+     }
+    ]
+   }
+  }
+ },
+ "sv5-72": {
+  "attacks": {
+   "Summoning Gate": {
+    "effects": [
+     {
+      "op": "Search",
+      "n": 8,
+      "filter": {
+       "kind": "Pokemon"
+      },
+      "from": "Top",
+      "look": 8,
+      "dest": "Bench",
+      "rest": "Shuffle"
+     }
+    ]
+   },
+   "Brain Shake": {
+    "effects": [
+     {
+      "op": "Status",
+      "status": "Confused"
+     }
+    ]
+   }
+  }
+ },
+ "me55-69": {
+  "attacks": {
+   "Miraculous Shine": {
+    "effects": [
+     {
+      "op": "Devolve",
+      "side": "Opp",
+      "target": "All"
+     }
+    ]
+   }
+  }
+ },
+ "me55-70": {
+  "attacks": {
+   "Solar Beatdown": {
+    "effects": [
+     {
+      "op": "PerInPlay",
+      "per": 30
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "sv8pt5-34": {
+  "attacks": {
+   "Psych Out": {
+    "effects": [
+     {
+      "op": "OppDiscardFromHand",
+      "n": 1
+     }
+    ],
+    "approx": "the opponent chooses the discarded card instead of a random one (weaker)"
+   },
+   "Amazez": {
+    "effects": [
+     {
+      "op": "Devolve",
+      "side": "Opp",
+      "target": "All",
+      "dest": "Deck"
+     }
+    ]
+   }
+  }
+ },
+ "sv8pt5-40": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "PassiveImmune",
+     "filter": {
+      "ex": true
+     }
+    }
+   ]
+  }
+ },
+ "sv6pt5-22": {
+  "attacks": {
+   "Mystical Return": {
+    "effects": [
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 1
+     },
+     {
+      "op": "ShuffleOppBench",
+      "targets": 1
+     }
+    ]
+   },
+   "Disarming Voice": {
+    "effects": [
+     {
+      "op": "Status",
+      "status": "Confused"
+     }
+    ]
+   }
+  }
+ },
+ "mep-100": {
+  "attacks": {
+   "Colorful Harmony": {
+    "effects": [],
+    "damage": 0,
+    "approx": "needs a per-distinct-Basic-Energy-type scaler over all my Pokemon; encoded as 0 damage (weaker)"
+   }
+  }
+ },
+ "me55-71": {
+  "attacks": {
+   "Colorful Harmony": {
+    "effects": [],
+    "damage": 0,
+    "approx": "needs a per-distinct-Basic-Energy-type scaler over all my Pokemon; encoded as 0 damage (weaker)"
+   }
+  }
+ },
+ "dlr-48": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "Require",
+     "cond": {
+      "c": "InPlayHas",
+      "n": 1,
+      "filter": {
+       "name": "Tornadus"
+      }
+     }
+    },
+    {
+     "op": "Require",
+     "cond": {
+      "c": "InPlayHas",
+      "n": 1,
+      "filter": {
+       "name": "Thundurus"
+      }
+     }
+    },
+    {
+     "op": "Require",
+     "cond": {
+      "c": "InPlayHas",
+      "n": 1,
+      "filter": {
+       "name": "Landorus"
+      }
+     }
+    },
+    {
+     "op": "CostLess",
+     "attack": "Rising Heart",
+     "n": 2
+    }
+   ],
+   "approx": "removes the 2 printed Colorless; Colorless added to the cost by other effects is not ignored"
+  },
+  "attacks": {
+   "Rising Heart": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "OppActiveEx"
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 100
+     }
+    ]
+   }
+  }
+ },
+ "sv8-84": {
+  "attacks": {
+   "See Through": {
+    "effects": [],
+    "approx": "reveal only; hidden information is not modeled, no game effect"
+   }
+  }
+ },
+ "sv8-85": {
+  "ability": {
+   "trigger": "Activated",
+   "effects": [
+    {
+     "op": "Require",
+     "cond": {
+      "c": "HandHas",
+      "n": 1,
+      "filter": {
+       "name": "Chill Teaser Toy"
+      }
+     }
+    },
+    {
+     "op": "DiscardFromHand",
+     "n": 1,
+     "filter": {
+      "name": "Chill Teaser Toy"
+     }
+    },
+    {
+     "op": "Gust"
+    }
+   ]
+  }
+ },
+ "sv7-67": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [],
+   "approx": "not encoded: needs heal-all on Evolution Pokemon only plus discarding all Energy from the healed ones; weaker"
+  },
+  "attacks": {
+   "Wonder Shine": {
+    "effects": [
+     {
+      "op": "Status",
+      "status": "Confused"
+     }
+    ]
+   }
+  }
+ },
+ "sv7-66": {
+  "attacks": {
+   "Pleasant Aroma": {
+    "effects": [
+     {
+      "op": "Search",
+      "n": 1,
+      "filter": {
+       "kind": "Pokemon",
+       "stage": 0
+      },
+      "dest": "Bench"
+     }
+    ]
+   }
+  }
+ },
+ "sv6-86": {
+  "attacks": {
+   "Bind Wound": {
+    "effects": [
+     {
+      "op": "Heal",
+      "amount": 30,
+      "target": "Choose"
+     }
+    ]
+   }
+  }
+ },
+ "sv6-87": {
+  "attacks": {
+   "Minor Errand-Running": {
+    "effects": [
+     {
+      "op": "Search",
+      "n": 3,
+      "filter": {
+       "kind": "BasicEnergy"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "sv8-95": {
+  "attacks": {
+   "Mystical Eyes": {
+    "effects": [
+     {
+      "op": "Devolve",
+      "side": "Opp",
+      "target": "Choose"
+     }
+    ]
+   },
+   "Spiral Drain": {
+    "effects": [
+     {
+      "op": "HealSelf",
+      "amount": 30
+     }
+    ]
+   }
+  }
+ },
+ "sv8-94": {
+  "attacks": {
+   "Splashing Dodge": {
+    "effects": [
+     {
+      "op": "CoinProtect"
+     }
+    ]
+   }
+  }
+ },
+ "sv6-88": {
+  "ability": {
+   "trigger": "Activated",
+   "effects": [
+    {
+     "op": "Flip"
+    },
+    {
+     "op": "SkipUnless",
+     "cond": {
+      "c": "Heads"
+     },
+     "n": 2
+    },
+    {
+     "op": "Gust"
+    },
+    {
+     "op": "OppStatus",
+     "status": "Confused"
+    }
+   ]
+  }
+ },
+ "sv8-96": {
+  "attacks": {
+   "Perplexing Transfer": {
+    "effects": [
+     {
+      "op": "MoveCountersChoose",
+      "from": "OwnBench",
+      "to": "OppActive",
+      "all": true,
+      "from_filter": {
+       "ancient": true
+      }
+     }
+    ]
+   },
+   "Moonblast": {
+    "effects": [
+     {
+      "op": "WeakenDefender",
+      "amount": 30
+     }
+    ]
+   }
+  }
+ },
+ "sv6-83": {
+  "attacks": {
+   "Dual Headbutt": {
+    "effects": [
+     {
+      "op": "PlaceOwnCounters",
+      "n": 1
+     }
+    ],
+    "approx": "the 10 damage goes to this Pokemon as 1 counter instead of to a chosen Benched Pokemon (also when the Bench is empty)"
+   }
+  }
+ },
+ "sv5-66": {
+  "attacks": {
+   "Psychic Assault": {
+    "effects": [
+     {
+      "op": "PerOppCounter",
+      "per": 10
+     }
+    ]
+   }
+  }
+ },
+ "dlr-45": {
+  "attacks": {
+   "Chaos Crawler": {
+    "effects": [
+     {
+      "op": "RequireNot",
+      "cond": {
+       "c": "AnyUsedAttackLastTurn",
+       "name": "Chaos Crawler"
+      }
+     },
+     {
+      "op": "Shield",
+      "damage": true
+     }
+    ]
+   }
+  }
+ },
+ "dlr-47": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "CantAttackUnless",
+     "cond": {
+      "c": "HandHas",
+      "n": 10,
+      "filter": {}
+     }
+    }
+   ]
+  },
+  "attacks": {
+   "Goliath's Punch": {
+    "effects": [
+     {
+      "op": "SelfDamage",
+      "amount": 30
+     }
+    ]
+   }
+  }
+ },
+ "rsv10pt5-42": {
+  "attacks": {
+   "Fortunate Eye": {
+    "effects": [],
+    "approx": "look at / reorder the opponent's top 5 not modeled; no effect"
+   }
+  }
+ },
+ "rsv10pt5-43": {
+  "ability": {
+   "trigger": "Activated",
+   "effects": [
+    {
+     "op": "Require",
+     "cond": {
+      "c": "SelfActive"
+     }
+    },
+    {
+     "op": "OppShuffleHandDraw",
+     "n": 3
+    }
+   ]
+  },
+  "attacks": {
+   "Synchro Shot": {
+    "effects": [],
+    "approx": "needs an equal-hand-size condition; the +90 is left out (weaker)"
+   }
+  }
+ },
+ "sv8pt5-46": {
+  "attacks": {
+   "Adjusted Horn": {
+    "effects": [],
+    "damage": 0,
+    "approx": "needs an equal-hand-size condition (FailUnless); encoded as doing nothing (weaker)"
+   }
+  }
+ },
+ "me5-32": {
+  "attacks": {
+   "Intense Kiss": {
+    "effects": [],
+    "approx": "delayed 'discard the Defending Pokemon at the end of the opponent's next turn' not expressible; no effect (weaker)"
+   },
+   "Psy Bolt": {
+    "effects": [
+     {
+      "op": "CoinStatus",
+      "status": "Paralyzed"
+     }
+    ]
+   }
+  }
+ },
+ "mep-32": {
+  "attacks": {
+   "Overflowing Wishes": {
+    "effects": [
+     {
+      "op": "Attach",
+      "from": "Deck",
+      "n": 8,
+      "filter": {
+       "kind": "BasicEnergy",
+       "type": "Psychic"
+      },
+      "to": {
+       "where": "Bench"
+      },
+      "distinct_targets": true
+     }
+    ]
+   },
+   "Mega Symphonia": {
+    "effects": [
+     {
+      "op": "PerTypeEnergyAll",
+      "per": 50,
+      "etype": "Psychic"
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "me2pt5-89": {
+  "attacks": {
+   "Overflowing Wishes": {
+    "effects": [
+     {
+      "op": "Attach",
+      "from": "Deck",
+      "n": 8,
+      "filter": {
+       "kind": "BasicEnergy",
+       "type": "Psychic"
+      },
+      "to": {
+       "where": "Bench"
+      },
+      "distinct_targets": true
+     }
+    ]
+   },
+   "Mega Symphonia": {
+    "effects": [
+     {
+      "op": "PerTypeEnergyAll",
+      "per": 50,
+      "etype": "Psychic"
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "me1-60": {
+  "attacks": {
+   "Overflowing Wishes": {
+    "effects": [
+     {
+      "op": "Attach",
+      "from": "Deck",
+      "n": 8,
+      "filter": {
+       "kind": "BasicEnergy",
+       "type": "Psychic"
+      },
+      "to": {
+       "where": "Bench"
+      },
+      "distinct_targets": true
+     }
+    ]
+   },
+   "Mega Symphonia": {
+    "effects": [
+     {
+      "op": "PerTypeEnergyAll",
+      "per": 50,
+      "etype": "Psychic"
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "me5-38": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [],
+   "approx": "not encoded: needs a passive +1 Colorless Retreat Cost on the opponent's Active; weaker"
+  },
+  "attacks": {
+   "Phantom Maze": {
+    "effects": [],
+    "approx": "needs a per-Colorless-in-opponent's-Retreat-Cost scaler; the bonus is left out (weaker)"
+   }
+  }
+ },
+ "me5-115": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [],
+   "approx": "not encoded: needs a passive +1 Colorless Retreat Cost on the opponent's Active; weaker"
+  },
+  "attacks": {
+   "Phantom Maze": {
+    "effects": [],
+    "approx": "needs a per-Colorless-in-opponent's-Retreat-Cost scaler; the bonus is left out (weaker)"
+   }
+  }
+ },
+ "sv9-68": {
+  "attacks": {
+   "Inviting Flowers": {
+    "effects": [
+     {
+      "op": "Search",
+      "n": 8,
+      "filter": {
+       "kind": "Pokemon",
+       "stage": 0,
+       "owner": "Lillie"
+      },
+      "dest": "Bench"
+     }
+    ]
+   },
+   "Fade Out": {
+    "effects": [
+     {
+      "op": "SelfToHand"
+     }
+    ]
+   }
+  }
+ },
+ "sv9-66": {
+  "attacks": {
+   "Hold Still": {
+    "effects": [
+     {
+      "op": "HealSelf",
+      "amount": 10
+     }
+    ]
+   }
+  }
+ },
+ "sv9-67": {
+  "ability": {
+   "trigger": "OnEvolve",
+   "effects": [
+    {
+     "op": "Search",
+     "n": 8,
+     "filter": {
+      "kind": "Pokemon",
+      "stage": 0
+     },
+     "from": "OppHand",
+     "dest": "Bench"
+    }
+   ]
+  }
+ },
+ "me5-37": {
+  "attacks": {
+   "Spreading Light": {
+    "effects": [
+     {
+      "op": "Search",
+      "n": 3,
+      "filter": {
+       "name": "Lampent"
+      },
+      "dest": "Bench"
+     }
+    ]
+   }
+  }
+ },
+ "sv8-74": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "Require",
+     "cond": {
+      "c": "HaveTera"
+     }
+    },
+    {
+     "op": "CostSet",
+     "attack": "Double-Edge",
+     "cost": [
+      "Psychic"
+     ]
+    }
+   ]
+  },
+  "attacks": {
+   "Double-Edge": {
+    "effects": [
+     {
+      "op": "SelfDamage",
+      "amount": 50
+     }
+    ]
+   }
+  }
+ },
+ "me2pt5-84": {
+  "ability": {
+   "trigger": "Activated",
+   "limit": "unlimited",
+   "effects": [
+    {
+     "op": "MoveEnergy",
+     "from": "OwnOther",
+     "to": "Self",
+     "n": 1
+    }
+   ]
+  },
+  "attacks": {
+   "Energized Balloon": {
+    "effects": [
+     {
+      "op": "PerEnergy",
+      "per": 40,
+      "etype": "Psychic"
+     }
+    ]
+   }
+  }
+ },
+ "me2pt5-83": {
+  "attacks": {
+   "Hide": {
+    "effects": [
+     {
+      "op": "CoinProtect"
+     }
+    ]
+   }
+  }
+ },
+ "me2pt5-267": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "PassiveReduce",
+     "amount": 30
+    }
+   ]
+  },
+  "attacks": {
+   "Garland Ray": {
+    "effects": [
+     {
+      "op": "DiscardEnergy",
+      "who": "Self",
+      "n": 2,
+      "upto": true
+     },
+     {
+      "op": "PerX",
+      "per": 120
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "me4-35": {
+  "attacks": {
+   "Gentle Light": {
+    "effects": [],
+    "approx": "heal 30 from each Pokemon of both players: healing the opponent's Pokemon not expressible, so left out entirely"
+   },
+   "Eternity Bloom": {
+    "effects": [
+     {
+      "op": "Attach",
+      "from": "Deck",
+      "n": 4,
+      "filter": {
+       "kind": "BasicEnergy",
+       "type": "Psychic"
+      },
+      "to": {
+       "where": "Bench"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "zsv10pt5-44": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [],
+   "approx": "not encoded: attacking during the first turn when going first is an engine rule change; weaker"
+  },
+  "attacks": {
+   "Echoed Voice": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "UsedAttackLastTurn",
+       "name": "Echoed Voice"
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 80
+     }
+    ]
+   }
+  }
+ },
+ "sv8-79": {
+  "attacks": {
+   "Full Heart": {
+    "effects": [
+     {
+      "op": "Attach",
+      "from": "Hand",
+      "n": 2,
+      "filter": {
+       "kind": "BasicEnergy",
+       "type": "Psychic"
+      },
+      "to": {
+       "where": "Any"
+      }
+     }
+    ]
+   },
+   "Guardian Burst": {
+    "effects": [
+     {
+      "op": "FailUnless",
+      "cond": {
+       "c": "BenchHas",
+       "n": 1,
+       "filter": {
+        "name": "Uxie"
+       }
+      }
+     },
+     {
+      "op": "FailUnless",
+      "cond": {
+       "c": "BenchHas",
+       "n": 1,
+       "filter": {
+        "name": "Azelf"
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ "sv9-63": {
+  "attacks": {
+   "Conjoined Beams": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "BenchHas",
+       "n": 1,
+       "filter": {
+        "name": "Beldum"
+       }
+      },
+      "n": 2
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "BenchHas",
+       "n": 1,
+       "filter": {
+        "name": "Metang"
+       }
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 150
+     }
+    ]
+   }
+  }
+ },
+ "me55-63": {
+  "attacks": {
+   "Empower": {
+    "effects": [
+     {
+      "op": "Attach",
+      "from": "Discard",
+      "n": 2,
+      "filter": {
+       "kind": "BasicEnergy"
+      },
+      "one_target": true
+     }
+    ]
+   },
+   "Psydrive": {
+    "effects": [
+     {
+      "op": "DiscardEnergy",
+      "who": "Self",
+      "n": 1
+     }
+    ]
+   }
+  }
+ },
+ "me55-64": {
+  "attacks": {
+   "Photon Bullets": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "OppActiveEx"
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 50
+     }
+    ],
+    "damage": 0,
+    "approx": "only the Active Pokemon ex is hit; the 50 to each Benched Pokemon ex is left out (needs SpreadBench with a filter; weaker)"
+   },
+   "Psychic Powers": {
+    "effects": [
+     {
+      "op": "CantAttackNext"
+     }
+    ]
+   }
+  }
+ },
+ "sv7-65": {
+  "attacks": {
+   "Colorful Confection": {
+    "effects": [],
+    "approx": "search for Pokemon of the same type as a Basic Energy attached to this Pokemon not expressible; no effect (weaker)"
+   }
+  }
+ },
+ "sv9-69": {
+  "attacks": {
+   "Mischievous Hands": {
+    "effects": [
+     {
+      "op": "DamageMulti",
+      "targets": 2,
+      "amount": 30,
+      "ignore_wr": true
+     }
+    ],
+    "approx": "30 damage (no W/R) instead of 3 damage counters: damage reductions / damage prevention apply, and my +damage effects apply on the Active"
+   },
+   "Ghostly Trip": {
+    "effects": [
+     {
+      "op": "Status",
+      "status": "Confused"
+     }
+    ]
+   }
+  }
+ },
+ "me2pt5-85": {
+  "attacks": {
+   "Ascension": {
+    "effects": [
+     {
+      "op": "EvolveFromDeck",
+      "target": "Self",
+      "ignore_turn": true
+     }
+    ]
+   }
+  }
+ },
+ "me2-36": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [],
+   "approx": "not encoded: needs a trigger when the opponent's Active moves to the Bench (new Active is Confused); weaker"
+  },
+  "attacks": {
+   "Hexa-Magic": {
+    "effects": [
+     {
+      "op": "Optional",
+      "n": 1
+     },
+     {
+      "op": "DrawUntil",
+      "n": 6
+     }
+    ]
+   }
+  }
+ },
+ "sv5-63": {
+  "attacks": {
+   "Look-Alike Show": {
+    "effects": [],
+    "approx": "using the effect of a Supporter in the opponent's hand not expressible; no effect"
+   },
+   "Eerie Wave": {
+    "effects": [
+     {
+      "op": "Status",
+      "status": "Confused"
+     }
+    ]
+   }
+  }
+ },
+ "sv9-64": {
+  "attacks": {
+   "Victory Symbol": {
+    "effects": [],
+    "approx": "'you win this game' not expressible; no effect (weaker)"
+   }
+  }
+ },
+ "me1-61": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [],
+   "approx": "not encoded: needs a passive 'no Prizes when KO'd by damage from a Pokemon ex' (prize_reduce exists only on Tools / Energy); weaker"
+  },
+  "attacks": {
+   "Damage Beat": {
+    "effects": [
+     {
+      "op": "PerOppCounter",
+      "per": 20
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "sv8-89": {
+  "attacks": {
+   "Energy Assist": {
+    "effects": [
+     {
+      "op": "Attach",
+      "from": "Discard",
+      "n": 2,
+      "filter": {
+       "kind": "BasicEnergy"
+      },
+      "to": {
+       "where": "Bench"
+      },
+      "one_target": true
+     }
+    ]
+   },
+   "Dazzle Dance": {
+    "effects": [
+     {
+      "op": "Status",
+      "status": "Confused"
+     }
+    ]
+   }
+  }
+ },
+ "me4-38": {
+  "ability": {
+   "trigger": "Activated",
+   "effects": [
+    {
+     "op": "RequireNot",
+     "cond": {
+      "c": "MyFirstTurn"
+     }
+    },
+    {
+     "op": "EvolveFromDeck",
+     "target": "Self",
+     "from": "Hand",
+     "ignore_turn": true
+    },
+    {
+     "op": "SkipUnless",
+     "cond": {
+      "c": "XGe",
+      "n": 1
+     },
+     "n": 1
+    },
+    {
+     "op": "PlaceOwnCounters",
+     "n": 2,
+     "target": "Sel"
+    }
+   ]
+  }
+ },
+ "me2pt5-92": {
+  "attacks": {
+   "Roto Call": {
+    "effects": [
+     {
+      "op": "Search",
+      "n": 8,
+      "filter": {
+       "kind": "Pokemon",
+       "name_has": "Rotom"
+      },
+      "dest": "Bench"
+     }
+    ]
+   },
+   "Gadget Show": {
+    "effects": [],
+    "damage": 0,
+    "approx": "needs a per-attached-Tool scaler; encoded as 0 damage (weaker)"
+   }
+  }
+ },
+ "sv8-91": {
+  "attacks": {
+   "Sand Tomb": {
+    "effects": [
+     {
+      "op": "OppNoRetreat"
+     }
+    ]
+   },
+   "Barite Jail": {
+    "effects": [],
+    "approx": "'counters on each Benched Pokemon until its remaining HP is 100' not expressible; no effect (weaker)"
+   }
+  }
+ },
+ "sv6-91": {
+  "attacks": {
+   "Sand Attack": {
+    "effects": [],
+    "approx": "'the Defending Pokemon's attack needs heads next turn' not expressible; left out (weaker)"
+   }
+  }
+ },
+ "sv5-77": {
+  "attacks": {
+   "Supportive Singing": {
+    "effects": [],
+    "approx": "heal on 1 chosen Benched Ancient Pokemon not expressible (Heal Choose has no filter); left out (weaker)"
+   }
+  }
+ },
+ "sv6-94": {
+  "attacks": {
+   "Scream": {
+    "effects": [
+     {
+      "op": "Require",
+      "cond": {
+       "c": "MyFirstTurn"
+      }
+     },
+     {
+      "op": "RequireNot",
+      "cond": {
+       "c": "WentFirst"
+      }
+     }
+    ],
+    "approx": "the opponent's Supporter lock for their next turn is not expressible (only OppItemLock exists); left out (weaker)"
+   },
+   "Crunch": {
+    "effects": [
+     {
+      "op": "DiscardEnergy",
+      "who": "OppActive",
+      "n": 1
+     }
+    ]
+   }
+  }
+ },
+ "mep-83": {
+  "attacks": {
+   "All Out": {
+    "effects": [
+     {
+      "op": "SkipIf",
+      "cond": {
+       "c": "HandHas",
+       "n": 1,
+       "filter": {}
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 160
+     }
+    ]
+   }
+  }
+ },
+ "mep-86": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "PassiveStatusImmune",
+     "statuses": [
+      "Confused"
+     ]
+    }
+   ]
+  }
+ },
+ "me5-29": {
+  "attacks": {
+   "All-You-Can-Yeet": {
+    "effects": [
+     {
+      "op": "DiscardFromHand",
+      "n": 60,
+      "filter": {},
+      "upto": true
+     }
+    ]
+   }
+  }
+ },
+ "zsv10pt5-38": {
+  "attacks": {
+   "Cellular Evolution": {
+    "effects": [
+     {
+      "op": "EvolveFromDeck",
+      "target": "Choose",
+      "ignore_turn": true
+     }
+    ]
+   }
+  }
+ },
+ "me1-63": {
+  "ability": {
+   "trigger": "OnEvolve",
+   "effects": [
+    {
+     "op": "Search",
+     "n": 4,
+     "filter": {
+      "kind": "BasicEnergy"
+     },
+     "from": "Top",
+     "look": 4,
+     "dest": "AttachChosen",
+     "rest": "Shuffle"
+    }
+   ]
+  }
+ },
+ "me1-62": {
+  "attacks": {
+   "Triple Spin": {
+    "effects": [
+     {
+      "op": "CoinDamage",
+      "flips": 3,
+      "per": 10
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "me3-36": {
+  "ability": {
+   "trigger": "Activated",
+   "effects": [
+    {
+     "op": "Search",
+     "n": 2,
+     "filter": {
+      "kind": "BasicEnergy",
+      "type": "Psychic"
+     }
+    }
+   ]
+  },
+  "attacks": {
+   "Draining Kiss": {
+    "effects": [
+     {
+      "op": "HealSelf",
+      "amount": 30
+     }
+    ]
+   }
+  }
+ },
+ "me3-35": {
+  "attacks": {
+   "Sweet Scent": {
+    "effects": [
+     {
+      "op": "Heal",
+      "amount": 30,
+      "target": "Choose"
+     }
+    ]
+   }
+  }
+ },
+ "sv10-83": {
+  "attacks": {
+   "Summoning Sign": {
+    "effects": [
+     {
+      "op": "Search",
+      "n": 2,
+      "filter": {
+       "kind": "Pokemon",
+       "stage": 0,
+       "owner": "Steven"
+      },
+      "dest": "Bench"
+     }
+    ]
+   }
+  }
+ },
+ "sv10-84": {
+  "attacks": {
+   "Eerie Light": {
+    "effects": [
+     {
+      "op": "Status",
+      "status": "Confused"
+     }
+    ]
+   },
+   "Clay Blast": {
+    "effects": [
+     {
+      "op": "DiscardEnergy",
+      "who": "Self",
+      "all": true
+     }
+    ]
+   }
+  }
+ },
+ "sv10-86": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "RequireNot",
+     "cond": {
+      "c": "SelfActive"
+     }
+    },
+    {
+     "op": "PassiveReduceAll",
+     "amount": 30,
+     "filter": {
+      "owner": "Steven"
+     }
+    }
+   ]
+  }
+ },
+ "sv6-89": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [
+    {
+     "op": "Require",
+     "cond": {
+      "c": "StadiumIs",
+      "filter": {
+       "name": "Festival Grounds"
+      }
+     }
+    },
+    {
+     "op": "AttackTwice"
+    }
+   ]
+  },
+  "attacks": {
+   "Sneaky Placement": {
+    "effects": [
+     {
+      "op": "PlaceCounters",
+      "n": 2,
+      "where": "Any"
+     }
+    ]
+   }
+  }
+ },
+ "sv10-88": {
+  "attacks": {
+   "Disruptive Radar": {
+    "effects": [],
+    "approx": "look at / reorder the opponent's top 5 not modeled; no effect"
+   }
+  }
+ },
+ "sv10-85": {
+  "attacks": {
+   "Chiming Commotion": {
+    "effects": [
+     {
+      "op": "OppDiscardFromHand",
+      "n": 1
+     }
+    ],
+    "approx": "the opponent chooses the discarded card instead of a random one (weaker)"
+   }
+  }
+ },
+ "sv10-89": {
+  "ability": {
+   "trigger": "Activated",
+   "limit": "unlimited",
+   "effects": [
+    {
+     "op": "MoveCountersChoose",
+     "from": "OwnAny",
+     "to": "OwnOther",
+     "from_filter": {
+      "owner": "Team Rocket"
+     }
+    }
+   ]
+  },
+  "attacks": {
+   "Psychic": {
+    "effects": [
+     {
+      "op": "PerOppEnergy",
+      "per": 40
+     }
+    ]
+   }
+  }
+ },
+ "me2pt5-81": {
+  "attacks": {
+   "Draining Kiss": {
+    "effects": [
+     {
+      "op": "HealSelf",
+      "amount": 30
+     }
+    ]
+   }
+  }
+ },
+ "me2pt5-82": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [],
+   "approx": "not encoded: needs a coin-flip extra Prize when the opponent's Active is Knocked Out; weaker"
+  }
+ },
+ "sv8-78": {
+  "attacks": {
+   "Painful Memories": {
+    "effects": [
+     {
+      "op": "CountersEach",
+      "n": 2
+     }
+    ]
+   }
+  }
+ },
+ "me1-64": {
+  "attacks": {
+   "Geo Gate": {
+    "effects": [
+     {
+      "op": "Search",
+      "n": 3,
+      "filter": {
+       "kind": "Pokemon",
+       "stage": 0,
+       "type": "Psychic"
+      },
+      "dest": "Bench"
+     }
+    ]
+   },
+   "Bright Horns": {
+    "effects": [
+     {
+      "op": "LockThisAttackNext"
+     }
+    ]
+   }
+  }
+ },
+ "rsv10pt5-39": {
+  "attacks": {
+   "Focused Wish": {
+    "effects": [
+     {
+      "op": "Flip"
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "Heads"
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 20
+     }
+    ]
+   }
+  }
+ },
+ "mep-15": {
+  "attacks": {
+   "Limit Break": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "OppPrizesLe",
+       "n": 3
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 90
+     }
+    ]
+   }
+  }
+ },
+ "me2-45": {
+  "attacks": {
+   "Limit Break": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "OppPrizesLe",
+       "n": 3
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 90
+     }
+    ]
+   }
+  }
+ },
+ "zsv10pt5-24": {
+  "ability": {
+   "trigger": "Activated",
+   "effects": [
+    {
+     "op": "Require",
+     "cond": {
+      "c": "SelfActive"
+     }
+    },
+    {
+     "op": "Search",
+     "n": 1,
+     "filter": {
+      "kind": "Pokemon",
+      "stage": 0,
+      "max_hp": 70
+     },
+     "from": "Discard",
+     "dest": "Bench"
+    }
+   ]
+  }
+ },
+ "me3-24": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [],
+   "approx": "not encoded: needs a damage-reduction filter 'Pokemon with Water Energy attached'; weaker"
+  },
+  "attacks": {
+   "Freezing Chill": {
+    "effects": [
+     {
+      "op": "LockDefenderAttack"
+     }
+    ],
+    "approx": "locks only 1 attack picked by the attacker instead of all of the Defending Pokemon's attacks (weaker)"
+   }
+  }
+ },
+ "zsv10pt5-22": {
+  "attacks": {
+   "Ancient Seaweed": {
+    "effects": [
+     {
+      "op": "PerOppDiscard",
+      "per": 30,
+      "filter": {
+       "kind": "Item"
+      }
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "sv7-37": {
+  "attacks": {
+   "Splashing Turn": {
+    "effects": [
+     {
+      "op": "SwitchSelf"
+     }
+    ]
+   }
+  }
+ },
+ "me3-23": {
+  "attacks": {
+   "Icy Wind": {
+    "effects": [
+     {
+      "op": "Status",
+      "status": "Asleep"
+     }
+    ]
+   }
+  }
+ },
+ "sv9-32": {
+  "attacks": {
+   "Frigid Fluttering": {
+    "effects": [
+     {
+      "op": "Attach",
+      "from": "Deck",
+      "n": 2,
+      "filter": {
+       "kind": "BasicEnergy",
+       "type": "Water"
+      },
+      "to": {
+       "where": "Self"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "sv8-48": {
+  "attacks": {
+   "Ice Age": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "OppActiveType",
+       "etype": "Dragon"
+      },
+      "n": 1
+     },
+     {
+      "op": "Status",
+      "status": "Paralyzed"
+     }
+    ]
+   },
+   "Black Frost": {
+    "effects": [
+     {
+      "op": "SelfDamage",
+      "amount": 30
+     }
+    ]
+   }
+  }
+ },
+ "me5-20": {
+  "ability": {
+   "trigger": "OnEvolve",
+   "effects": [
+    {
+     "op": "Heal",
+     "amount": 990,
+     "target": "Choose"
+    }
+   ]
+  },
+  "attacks": {
+   "Aqua Return": {
+    "effects": [
+     {
+      "op": "ShuffleSelfIntoDeck"
+     }
+    ]
+   }
+  }
+ },
+ "sv10-65": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [],
+   "approx": "not encoded: needs protection from effects of the opponent's Item / Supporter cards; weaker"
+  },
+  "attacks": {
+   "Crushing Press": {
+    "effects": [
+     {
+      "op": "Optional",
+      "n": 2
+     },
+     {
+      "op": "DiscardStadium"
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 140
+     }
+    ]
+   }
+  }
+ },
+ "sv7-44": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [],
+   "approx": "not encoded: needs 'prevent attack damage if it is 200 or more'; weaker"
+  },
+  "attacks": {
+   "Hard Crunch": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "OppActiveDamaged"
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 80
+     }
+    ]
+   }
+  }
+ },
+ "sv10-54": {
+  "attacks": {
+   "Shell Press": {
+    "effects": [
+     {
+      "op": "ReduceDamageNext",
+      "amount": 10
+     }
+    ]
+   }
+  }
+ },
+ "sv10-56": {
+  "attacks": {
+   "Crescendo Wave": {
+    "effects": [
+     {
+      "op": "PerEnergy",
+      "per": 30,
+      "etype": "Water"
+     },
+     {
+      "op": "Attach",
+      "from": "Hand",
+      "n": 60,
+      "filter": {
+       "kind": "BasicEnergy",
+       "type": "Water"
+      },
+      "to": {
+       "where": "Self"
+      }
+     },
+     {
+      "op": "PerX",
+      "per": 30
+     }
+    ],
+    "damage": 0
+   }
+  }
+ },
+ "me1-38": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [],
+   "approx": "not encoded: needs a trigger when this Pokemon moves from the Active Spot to the Bench; weaker"
+  },
+  "attacks": {
+   "Aqua Launcher": {
+    "effects": [
+     {
+      "op": "DiscardEnergy",
+      "who": "Self",
+      "all": true
+     }
+    ]
+   }
+  }
+ },
+ "sv7-42": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [],
+   "approx": "not encoded: needs CostLess per Kofu card in my discard pile; weaker"
+  },
+  "attacks": {
+   "Haymaker": {
+    "effects": [
+     {
+      "op": "LockThisAttackNext"
+     }
+    ]
+   }
+  }
+ },
+ "sv6-58": {
+  "attacks": {
+   "Spit Shot": {
+    "effects": [
+     {
+      "op": "DiscardEnergy",
+      "who": "Self",
+      "all": true
+     },
+     {
+      "op": "DamageAny",
+      "amount": 120
+     }
+    ]
+   }
+  }
+ },
+ "sv5-41": {
+  "ability": {
+   "trigger": "Passive",
+   "effects": [],
+   "approx": "not encoded: needs a this-turn damage bonus for this Pokemon only (TurnBonus applies to every attacker of mine, which would be stronger); weaker"
+  },
+  "attacks": {
+   "Giant Wave": {
+    "effects": [
+     {
+      "op": "LockThisAttackNext"
+     }
+    ]
+   }
+  }
+ },
+ "mep-36": {
+  "attacks": {
+   "Mortal Crunch": {
+    "effects": [
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "OppActiveDamaged"
+      },
+      "n": 1
+     },
+     {
+      "op": "BonusDamage",
+      "amount": 200
+     }
+    ]
+   }
+  }
+ }
+}
