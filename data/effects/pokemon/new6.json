@@ -178,29 +178,17 @@
    "Severe Squall": {
     "effects": [
      {
-      "op": "IgnoreWR"
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "OppActiveEx"
-      },
-      "n": 1
-     },
-     {
-      "op": "BonusDamage",
-      "amount": 60
-     },
-     {
-      "op": "Snipe",
+      "op": "DamageEach",
       "amount": 60,
+      "side": "Opp",
+      "where": "Any",
       "filter": {
        "ex": true
-      }
+      },
+      "ignore_wr": true
      }
     ],
-    "damage": 0,
-    "approx": "60 to the Active (if ex) and to only 1 Benched Pokémon ex of the attacker's choice, not each Benched Pokémon ex (weaker)"
+    "damage": 0
    },
    "Aquamarine": {
     "effects": [
@@ -699,11 +687,10 @@
    "trigger": "Passive",
    "effects": [
     {
-     "op": "PassiveHp",
+     "op": "PassiveHpAll",
      "amount": 40
     }
-   ],
-   "approx": "+40 HP only for this Ludicolo, not all of your Pokémon (weaker)"
+   ]
   }
  },
  "sv9-36": {

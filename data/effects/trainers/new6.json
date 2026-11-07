@@ -232,8 +232,16 @@
   ]
  },
  "Backtrack Badge": {
-  "effects": [],
-  "approx": "re-flipping an attack's coins not expressible; does nothing"
+  "effects": [
+   {
+    "op": "ToolReflip",
+    "once_per_turn": true
+   }
+  ],
+  "holder": {
+   "type": "Colorless"
+  },
+  "approx": "weaker: only coins flipped before the damage (pass 0) can be flipped again, and only when every pass-0 effect is a scaler; coins flipped after the damage (CoinStatus, Shield coin, CoinProtect, CoinCount without a PerX) and attacks with a target pick before the damage get no re-flip"
  },
  "Blowtorch": {
   "effects": [],
@@ -484,7 +492,15 @@
  },
  "Deluxe Bomb": {
   "effects": [],
-  "approx": "a trigger can't discard this Tool after placing the counters, so the 12-counter retaliation is left out; does nothing (weaker)"
+  "on_damaged": [
+   {
+    "op": "DamageAttacker",
+    "amount": 120
+   },
+   {
+    "op": "DiscardSource"
+   }
+  ]
  },
  "Energy Search Pro": {
   "effects": [
@@ -537,8 +553,15 @@
   "approx": "putting 'Antique' Item cards onto the Bench (fossils as Pokémon) not expressible; does nothing"
  },
  "Full Metal Lab": {
-  "effects": [],
-  "approx": "Stadium damage reduction for Pokémon matching a filter (Metal) not expressible; does nothing"
+  "effects": [
+   {
+    "op": "StadiumReduce",
+    "amount": 30,
+    "filter": {
+     "type": "Metal"
+    }
+   }
+  ]
  },
  "Future Booster Energy Capsule": {
   "effects": [
@@ -556,8 +579,15 @@
   }
  },
  "Granite Cave": {
-  "effects": [],
-  "approx": "Stadium damage reduction for Pokémon matching a filter (Steven's) not expressible; does nothing"
+  "effects": [
+   {
+    "op": "StadiumReduce",
+    "amount": 30,
+    "filter": {
+     "owner": "Steven"
+    }
+   }
+  ]
  },
  "Great Haul Net": {
   "effects": [
@@ -797,8 +827,17 @@
   }
  },
  "Perilous Jungle": {
-  "effects": [],
-  "approx": "extra Pokémon Checkup counters on Poisoned non-Darkness Pokémon not expressible; does nothing"
+  "effects": [
+   {
+    "op": "CheckupExtra",
+    "status": "Poisoned",
+    "n": 2,
+    "side": "Both",
+    "filter": {
+     "not_type": "Darkness"
+    }
+   }
+  ]
  },
  "Perrin": {
   "effects": [
@@ -995,7 +1034,30 @@
  },
  "Tremendous Bomb": {
   "effects": [],
-  "approx": "no '240 or more damage' trigger condition and a trigger can't discard this Tool; does nothing (weaker)"
+  "holder": {
+   "mega": false
+  },
+  "attacker": {
+   "mega": true,
+   "ex": true
+  },
+  "on_damaged": [
+   {
+    "op": "SkipUnless",
+    "cond": {
+     "c": "XGe",
+     "n": 24
+    },
+    "n": 2
+   },
+   {
+    "op": "DamageAttacker",
+    "amount": 120
+   },
+   {
+    "op": "DiscardSource"
+   }
+  ]
  },
  "Waitress": {
   "effects": [

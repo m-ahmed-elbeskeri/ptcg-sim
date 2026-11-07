@@ -776,6 +776,10 @@ pub enum Cond {
     },
     // ---- R5 P1 ----
     // ---- R5 P2 ----
+    /// attack pass 1 (F37): a hit of this attack Knocked Out its target (damage >= HP)
+    KoByThisAttack,
+    /// on-damaged (F37): the holder's Weakness is the Attacking Pokémon's type
+    WeakToAttacker,
     // ---- R5 P3 ----
     // ---- R5 P4 ----
     // ---- R5 P5 ----
@@ -1034,6 +1038,8 @@ impl Cond {
     /// inside attacks they are evaluated where they stand, after preceding side effects.
     pub fn reads_registers(&self) -> bool {
         matches!(self, Cond::XGe { .. } | Cond::SelHasActive) || matches!(self, Cond::Cmp { a, b, .. } if a.reads_x() || b.reads_x())
+            // [R5 P2] read after the damage (pass 1)
+            || matches!(self, Cond::KoByThisAttack)
     }
 }
 
@@ -1193,22 +1199,43 @@ pub enum Effect {
     PerBench { per: u16 },
     BonusIfDamaged { amount: u16 },
     // ---- attack side effects (attack only) ----
-    Status { status: Status },
-    CoinStatus { status: Status },
+    /// `counters` [R5 P2, F38]: a Poisoning that places this many counters each Checkup (0 = the normal 1)
+    Status {
+        status: Status,
+        #[serde(default)]
+        counters: u8,
+    },
+    CoinStatus {
+        status: Status,
+        #[serde(default)]
+        counters: u8,
+    },
     SelfDamage { amount: u16 },
     /// damage to 1 of the opponent's Benched Pokémon (matching `filter`), the attacker's choice
     Snipe {
         amount: u16,
         #[serde(default)]
         filter: FRef,
+        /// [R5 P2, F34] Opp (default) | Own: 1 of my Benched Pokémon
+        #[serde(default = "sides_opp")]
+        side: Sides,
     },
     /// damage to each of the opponent's Benched Pokémon (`both`: also mine)
     SpreadBench {
         amount: u16,
         #[serde(default)]
         both: bool,
+        /// [R5 P2, F34] Opp (default) | Own | Both (`both: true` = Both)
+        #[serde(default = "sides_opp")]
+        side: Sides,
     },
-    HealSelf { amount: u16 },
+    /// [R5 P2, F37] `from_damage`: heal the damage this attack did to the opponent's Active
+    HealSelf {
+        #[serde(default)]
+        amount: u16,
+        #[serde(default)]
+        from_damage: bool,
+    },
     DiscardSelfEnergy { n: u8 },
     DiscardOppEnergy { n: u8 },
     CantAttackNext,
@@ -1319,7 +1346,12 @@ pub enum Effect {
     SkipUnless { cond: Cond, n: u8 },
     // ---- triggers ----
     /// put damage on the attacking Pokémon (on_damaged triggers)
-    DamageAttacker { amount: u16 },
+    /// [R5 P2, F37] `per_x`: amount × X
+    DamageAttacker {
+        amount: u16,
+        #[serde(default)]
+        per_x: bool,
+    },
     /// switch the target Benched Pokémon into the Active Spot (Jet Energy)
     PromoteTarget,
     // ---- tools (attached passives) ----
@@ -1345,7 +1377,16 @@ pub enum Effect {
     BenchPenalty { amount: u16, filter: CardFilter },
     // ---- damage counters (not affected by Weakness/Resistance) ----
     /// put n counters on the best opponent target (KO first); where: Any | Active | Bench
-    PlaceCounters { n: u8, #[serde(default)] r#where: Where },
+    /// [R5 P2, F35] `targets`: that many different Pokémon get n counters each; `per_x`: n × X counters
+    PlaceCounters {
+        n: u8,
+        #[serde(default)]
+        r#where: Where,
+        #[serde(default = "one")]
+        targets: u8,
+        #[serde(default)]
+        per_x: bool,
+    },
     /// spread n counters over the opponent's Bench to KO as much as possible
     DistributeCounters { n: u8, #[serde(default)] r#where: Where },
     /// move up to n counters from my most damaged Pokémon to the best opponent target
@@ -1412,7 +1453,12 @@ pub enum Effect {
     /// during Checkup, 1 counter on each Pokémon with an Ability (except ones with this passive)
     PassiveCheckupCounters { n: u8 },
     /// this Pokémon takes `amount` less damage from attacks (after W/R)
-    PassiveReduce { amount: u16 },
+    /// [R5 P2, F36] `attacker`: only from attackers matching
+    PassiveReduce {
+        amount: u16,
+        #[serde(default)]
+        attacker: FRef,
+    },
     /// prevent all attack damage to this Pokémon from attackers matching `filter`
     PassiveImmune { filter: CardFilter },
     /// my attackers matching `filter` do `amount` more damage to the opponent's Active
@@ -1451,7 +1497,12 @@ pub enum Effect {
     /// the attacker gets a Special Condition
     SelfStatus { status: Status },
     /// during the opponent's next turn this Pokémon takes `amount` less damage
-    ReduceDamageNext { amount: u16 },
+    /// [R5 P2, F36] `attacker`: only damage from attackers matching
+    ReduceDamageNext {
+        amount: u16,
+        #[serde(default)]
+        attacker: FRef,
+    },
     /// during the opponent's next turn the Defending Pokémon's attacks do `amount` less
     WeakenDefender { amount: u16 },
     /// discard n cards matching `filter` from my hand (ability/attack cost; pair with Require HandHas)
@@ -1501,7 +1552,20 @@ pub enum Effect {
     /// damage isn't affected by effects on the opponent's Active (protection, reductions, immunity)
     IgnoreEffects,
     /// passive: my Pokémon matching `filter` take `amount` less damage (doesn't stack per name)
-    PassiveReduceAll { amount: u16, filter: CardFilter },
+    /// [R5 P2, F36] `prevent`: no damage at all; `attacker`: only from attackers matching; `bench_only`: only
+    /// while the holder is on the Bench
+    PassiveReduceAll {
+        #[serde(default)]
+        amount: u16,
+        #[serde(default)]
+        filter: CardFilter,
+        #[serde(default)]
+        prevent: bool,
+        #[serde(default)]
+        attacker: FRef,
+        #[serde(default)]
+        bench_only: bool,
+    },
     // ---- round 1 (FEATURES.md F02-F17) ----
     /// "you may": the player decides (YesNo) whether the next `n` effects happen.
     /// Auto-declined when the next effect can't be done.
@@ -1749,6 +1813,15 @@ pub enum Effect {
         attacker: FRef,
         #[serde(default)]
         coin: bool,
+        /// [R5 P2, F36] only damage of this much or less is prevented (0 = all)
+        #[serde(default)]
+        max_damage: u16,
+        /// [R5 P2, F36] team shield: each of my Pokémon matching `team` instead of this one (Player
+        /// `team_shield_*`); `while_active`: it ends when this Pokémon is no longer my Active
+        #[serde(default)]
+        team: FRef,
+        #[serde(default)]
+        while_active: bool,
     },
     /// trainer: the same for the target Pokémon of mine (not an attack effect: stays on the Bench)
     ShieldTarget {
@@ -1863,7 +1936,13 @@ pub enum Effect {
     ToolRetreatBoth { delta: u8 },
     /// attack: during the opponent's next turn, if this Pokémon is damaged by an attack, n counters on the
     /// Attacking Pokémon
-    RetaliateNext { counters: u8 },
+    /// [R5 P2, F37] `equal`: counters equal to the damage taken (/ 10)
+    RetaliateNext {
+        #[serde(default)]
+        counters: u8,
+        #[serde(default)]
+        equal: bool,
+    },
     /// trigger: the Attacking Pokémon (if Active) gets a Special Condition
     StatusAttacker { status: Status },
     /// trigger: the holder's owner moves an Energy from the Attacking Pokémon to 1 of its owner's Benched Pokémon
@@ -2010,6 +2089,125 @@ pub enum Effect {
     // Each package adds its ops below its own anchor (and nowhere else in this enum).
     // ---- R5 P1 ---- counts, conditions, filters (F31, F32, F57a)
     // ---- R5 P2 ---- damage pipeline, counters, Checkup (F34-F38, F53)
+    /// attack (F34): `amount` damage to each Pokémon of `side` (Opp / Own / Both) in `where` matching `filter`
+    /// (the set is fixed before the first hit); `except_self`: not the attacker; `ignore_wr`: no W/R on the
+    /// opponent's Active; `coin`: one flip per target, damage on heads; `amount_per_x`: one hit of amount × X
+    DamageEach {
+        amount: u16,
+        #[serde(default = "sides_opp")]
+        side: Sides,
+        #[serde(rename = "where", default)]
+        wh: Where,
+        #[serde(default)]
+        filter: FRef,
+        #[serde(default)]
+        except_self: bool,
+        #[serde(default)]
+        ignore_wr: bool,
+        #[serde(default)]
+        coin: bool,
+        #[serde(default)]
+        amount_per_x: bool,
+    },
+    /// attack / ability (F35): put counters on the opponent's Pokémon until its remaining HP is `hp`
+    /// (Active, or each Benched Pokémon separately); counters, not damage
+    CountersToHp {
+        hp: u16,
+        #[serde(rename = "where", default)]
+        wh: CtWhere,
+    },
+    /// stadium (F36 step 5): Pokémon matching `filter` (both players') take `amount` less damage from attacks
+    /// of the opponent's Pokémon matching `attacker` (`prevent`: no damage at all)
+    StadiumReduce {
+        #[serde(default)]
+        amount: u16,
+        #[serde(default)]
+        prevent: bool,
+        #[serde(default)]
+        filter: FRef,
+        #[serde(default)]
+        attacker: FRef,
+    },
+    /// passive (F36): prevent attack damage to this Pokémon if it is `n` or more (after all modifiers)
+    PassivePreventIfGe { n: u16 },
+    /// passive (F36 step 2): attacks of the opponent's Active (matching `attacker`) do `amount` less damage
+    /// (before W/R)
+    PassiveWeakenOpp {
+        amount: u16,
+        #[serde(default)]
+        attacker: FRef,
+    },
+    /// passive (F36 step 3): Weakness of both Active Pokémon is ×`factor`
+    PassiveWeaknessMult { factor: u8 },
+    /// passive (F36 step 5): damage of this Pokémon's attacks isn't affected by effects on the opponent's Active
+    PassiveIgnoreEffects,
+    /// passive (F36): my Pokémon matching `filter` get +`amount` HP
+    PassiveHpAll {
+        amount: i16,
+        #[serde(default)]
+        filter: FRef,
+    },
+    /// passive (F36): this Pokémon is these types (replaces its printed type)
+    PassiveTypes {
+        #[serde(deserialize_with = "de_type_mask")]
+        types: u16,
+    },
+    /// attack (F36): until the end of my next turn the Defending Pokémon's Weakness is `etype`
+    DefenderWeakness { etype: EType },
+    /// attack (F36): during my next turn this Pokémon's attacks (`this_attack`: only this attack) do `amount`
+    /// more damage to the opponent's Active (before W/R)
+    BoostNext {
+        amount: u16,
+        #[serde(default)]
+        this_attack: bool,
+        /// only the attack with this name (Watchog Focus Energy: "Hyper Fang's base damage is 240" =
+        /// amount 160 on Hyper Fang)
+        #[serde(default)]
+        attack: Option<Name32>,
+    },
+    /// ability (F36): during this turn this Pokémon's attacks do `amount` more damage to the opponent's
+    /// Active (before W/R)
+    BoostThisTurn { amount: u16 },
+    /// attack (F36): during the opponent's next turn this Pokémon takes `amount` more damage from attacks
+    /// (after W/R)
+    SelfVulnerableNext { amount: u16 },
+    /// tool / energy (F36 step 5): prevent all damage from the opponent's attacks to the holder while it is
+    /// in `where`
+    ToolShield {
+        #[serde(default = "yes")]
+        damage: bool,
+        #[serde(rename = "where", default)]
+        wh: Where,
+    },
+    /// tool (F53): once per turn after the holder's attack flipped coins (before damage), its owner may
+    /// flip all of them again
+    ToolReflip {
+        #[serde(default)]
+        once_per_turn: bool,
+    },
+    /// passive / stadium (F38): during Pokémon Checkup `n` more counters on each Pokémon of `side`
+    /// (relative to the holder / to both for a Stadium) matching `filter` and affected by `status`
+    /// (no status: every matching Pokémon); `active_only`: the holder must be the Active
+    CheckupExtra {
+        #[serde(default)]
+        status: Option<Status>,
+        n: u8,
+        #[serde(default)]
+        side: Sides,
+        #[serde(default)]
+        filter: FRef,
+        #[serde(default)]
+        active_only: bool,
+    },
+    /// on-damaged list (F37): discard the Tool / Energy whose list runs, if the previous `DamageAttacker`
+    /// placed counters
+    DiscardSource,
+    /// attack (F38): the attacker chooses 1 of the Special Conditions in `options` (default all) for the
+    /// opponent's Active
+    StatusChoose {
+        #[serde(default = "all_statuses", deserialize_with = "de_statuses")]
+        options: u8,
+    },
     // ---- R5 P3 ---- turn structure, triggers, locks (F42-F44, F47)
     // ---- R5 P4 ---- removal, Prizes, hands, zones, hidden info (F33, F39, F40, F46, F49)
     // ---- R5 P5 ---- attached cards, Trainers, fossils, small ops (F45, F48, F50-F52, F54)
@@ -2070,6 +2268,30 @@ pub enum CostSym {
 
 fn one() -> u8 {
     1
+}
+
+// ---- R5 P2: helper types of the damage / counters / Checkup ops ----
+
+fn sides_opp() -> Sides {
+    Sides::Opp
+}
+
+fn all_statuses() -> u8 {
+    0x1f
+}
+
+/// `"types": ["Fighting","Metal"]` as a bit mask (PassiveTypes).
+fn de_type_mask<'de, D: Deserializer<'de>>(d: D) -> Result<u16, D::Error> {
+    let v: Vec<EType> = Vec::deserialize(d)?;
+    Ok(v.iter().fold(0u16, |m, t| m | 1 << *t as u16))
+}
+
+/// `CountersToHp.where`
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Default, Deserialize)]
+pub enum CtWhere {
+    #[default]
+    Active,
+    EachBench,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Default, Deserialize)]
@@ -2183,6 +2405,8 @@ pub enum Trigger {
     OnToActive,
     // ---- R5 P1 ----
     // ---- R5 P2 ----
+    /// [P2, F38] during Pokémon Checkup, after the Special Conditions (in play only)
+    OnCheckup,
     // ---- R5 P3 ----
     // ---- R5 P4 ----
     // ---- R5 P5 ----
@@ -2321,6 +2545,11 @@ pub struct AbilityDef {
     pub trigger2: Option<Trigger>,
     // ---- R5 P1 ----
     // ---- R5 P2 ----
+    /// [P2] "doesn't stack": several working copies count once (by name); without it every copy counts
+    pub no_stack: bool,
+    /// [P2, F37] OnDamaged: triggers when one of its owner's Pokémon matching `watch` is damaged (with
+    /// `active_only`: that Pokémon was the Active), instead of only this Pokémon
+    pub watch: Option<CardFilter>,
     // ---- R5 P3 ----
     // ---- R5 P4 ----
     // ---- R5 P5 ----
@@ -2457,6 +2686,10 @@ pub struct CardDef {
     // ---- round 5: card fields; each package adds its own below its anchor (and in RawCard / from_json) ----
     // ---- R5 P1 ----
     // ---- R5 P2 ----
+    /// [P2, F37] tool / energy `on_damaged`: only if the holder is Knocked Out by that damage
+    pub on_damaged_ko_only: bool,
+    /// [P2, F37] tool / energy `on_damaged`: only for an Attacking Pokémon matching this
+    pub on_damaged_attacker: Option<CardFilter>,
     // ---- R5 P3 ----
     // ---- R5 P4 ----
     // ---- R5 P5 ----
@@ -2541,6 +2774,10 @@ struct RawAbility {
     ko_only: bool,
     // ---- R5 P1 ----
     // ---- R5 P2 ----
+    #[serde(default)]
+    no_stack: bool,
+    #[serde(default)]
+    watch: Option<CardFilter>,
     // ---- R5 P3 ----
     // ---- R5 P4 ----
     // ---- R5 P5 ----
@@ -2653,6 +2890,10 @@ struct RawCard {
     // ---- round 5 ----
     // ---- R5 P1 ----
     // ---- R5 P2 ----
+    #[serde(default)]
+    ko_only: bool,
+    #[serde(default)]
+    attacker: Option<CardFilter>,
     // ---- R5 P3 ----
     // ---- R5 P4 ----
     // ---- R5 P5 ----
@@ -2718,6 +2959,16 @@ pub struct Feat {
     pub fossils: bool,
     // ---- R5 P1 ----
     // ---- R5 P2 ----
+    /// PassiveTypes (type changes read by W/R and type filters)
+    pub ptypes: bool,
+    /// ToolReflip (F53)
+    pub reflip: bool,
+    /// a filter with `has_ability` is matched live (an Ability switched off doesn't count)
+    pub live_ability: bool,
+    /// PassiveHpAll (HP of other Pokémon: `hp` scans the holder's side)
+    pub hp_all: bool,
+    /// an OnDamaged ability with `watch` (resolve_pend scans the owner's Pokémon)
+    pub watch: bool,
     // ---- R5 P3 ----
     // ---- R5 P4 ----
     // ---- R5 P5 ----
@@ -3041,6 +3292,8 @@ impl Pool {
                         trigger2,
                         // ---- R5 P1 ----
                         // ---- R5 P2 ----
+                        no_stack: a.no_stack,
+                        watch: a.watch,
                         // ---- R5 P3 ----
                         // ---- R5 P4 ----
                         // ---- R5 P5 ----
@@ -3121,6 +3374,8 @@ impl Pool {
                 end_turn: r.end_turn,
                 // ---- R5 P1 ----
                 // ---- R5 P2 ----
+                on_damaged_ko_only: r.ko_only,
+                on_damaged_attacker: r.attacker,
                 // ---- R5 P3 ----
                 // ---- R5 P4 ----
                 // ---- R5 P5 ----
@@ -3207,6 +3462,59 @@ impl Pool {
         feat.energy_effects = cards.iter().any(|c| c.kind == Kind::Energy && !c.effects.is_empty());
         // ---- R5 P1 ----
         // ---- R5 P2 ----
+        feat.dmg_mod = any_eff(&|e| {
+            matches!(
+                e,
+                Effect::StadiumReduce { .. }
+                    | Effect::PassivePreventIfGe { .. }
+                    | Effect::PassiveWeakenOpp { .. }
+                    | Effect::PassiveWeaknessMult { .. }
+                    | Effect::PassiveIgnoreEffects
+                    | Effect::DefenderWeakness { .. }
+                    | Effect::BoostNext { .. }
+                    | Effect::BoostThisTurn { .. }
+                    | Effect::ToolShield { .. }
+                    | Effect::Shield { max_damage: 1.., .. }
+                    | Effect::PassiveReduce { attacker: FRef(0..=0xFFFE), .. }
+                    | Effect::PassiveReduceAll { prevent: true, .. }
+                    | Effect::PassiveReduceAll { attacker: FRef(0..=0xFFFE), .. }
+                    | Effect::PassiveReduceAll { bench_only: true, .. }
+                    | Effect::PassiveTypes { .. }
+                    | Effect::Shield { team: FRef(0..=0xFFFE), .. }
+                    | Effect::ReduceDamageNext { attacker: FRef(0..=0xFFFE), .. }
+            )
+        });
+        feat.hp_all = any_eff(&|e| matches!(e, Effect::PassiveHpAll { .. }));
+        feat.dmg_memory = any_eff(&|e| {
+            matches!(
+                e,
+                Effect::RetaliateNext { equal: true, .. }
+                    | Effect::DamageAttacker { per_x: true, .. }
+                    | Effect::HealSelf { from_damage: true, .. }
+                    | Effect::DiscardSource
+                    | Effect::SkipUnless { cond: Cond::KoByThisAttack, .. }
+                    | Effect::SkipIf { cond: Cond::KoByThisAttack, .. }
+            )
+        });
+        feat.checkup_mod = any_eff(&|e| matches!(e, Effect::CheckupExtra { .. } | Effect::Status { counters: 1.., .. } | Effect::CoinStatus { counters: 1.., .. }))
+            || cards.iter().any(|c| c.ability.as_ref().map_or(false, |a| a.has_trigger(Trigger::OnCheckup)));
+        feat.stack_dedup = cards.iter().any(|c| c.ability.as_ref().map_or(false, |a| a.no_stack));
+        feat.ptypes = any_eff(&|e| matches!(e, Effect::PassiveTypes { .. }));
+        feat.reflip = any_eff(&|e| matches!(e, Effect::ToolReflip { .. }));
+        feat.watch = cards.iter().any(|c| c.ability.as_ref().map_or(false, |a| a.watch.is_some()));
+        feat.live_ability = filters.iter().any(|f| f.has_ability.is_some())
+            || any_eff(&|e| match e {
+                Effect::PassiveImmune { filter } | Effect::PassiveReduceAll { filter, .. } | Effect::StadiumHp { filter, .. } | Effect::BenchPenalty { filter, .. } => filter.has_ability.is_some(),
+                Effect::PassiveBoost { filter, vs, .. } => filter.has_ability.is_some() || vs.as_ref().map_or(false, |v| v.has_ability.is_some()),
+                Effect::CountersEach { filter: Some(f), .. } => f.has_ability.is_some(),
+                _ => false,
+            });
+        // a live `has_ability` inside an ability-lock filter would recurse (ability_off -> pmatch -> ability_off)
+        if let Some(c) = cards.iter().find(|c| {
+            c.effects.iter().chain(c.ability.iter().flat_map(|a| a.effects.iter())).any(|e| matches!(e, Effect::NoAbilities { filter } | Effect::PassiveAbilityLock { filter, .. } if filter.has_ability.is_some()))
+        }) {
+            return Err(format!("card {}: `has_ability` is not allowed in an ability-lock filter", c.name));
+        }
         // ---- R5 P3 ----
         // ---- R5 P4 ----
         // ---- R5 P5 ----

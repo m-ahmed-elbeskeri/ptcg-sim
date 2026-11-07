@@ -181,22 +181,17 @@
    "Sonic Peridot": {
     "effects": [
      {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "OppActiveEx"
+      "op": "DamageEach",
+      "amount": 100,
+      "side": "Opp",
+      "where": "Any",
+      "filter": {
+       "ex": true
       },
-      "n": 1
-     },
-     {
-      "op": "BonusDamage",
-      "amount": 100
-     },
-     {
-      "op": "IgnoreWR"
+      "ignore_wr": true
      }
     ],
-    "damage": 0,
-    "approx": "weaker: only the opponent's Active Pokemon ex is hit; the 100 damage to each Benched Pokemon ex is missing (no filtered spread-damage op); no Pokemon V are legal"
+    "damage": 0
    }
   }
  },
@@ -1031,11 +1026,10 @@
      }
     },
     {
-     "op": "PassiveReduce",
+     "op": "PassiveWeakenOpp",
      "amount": 30
     }
-   ],
-   "approx": "weaker: encoded as this Pokemon taking 30 less damage (after Weakness/Resistance) while Active, instead of the opponent's Active's attacks doing 30 less before Weakness/Resistance (also to the Bench)"
+   ]
   },
   "attacks": {
    "Searing Flame": {
@@ -1122,8 +1116,14 @@
  "sv9-21": {
   "ability": {
    "trigger": "Passive",
-   "effects": [],
-   "approx": "'3 more damage counters on the opponent's Burned Pokemon during Pokemon Checkup' not encoded (no Checkup burn modifier)"
+   "effects": [
+    {
+     "op": "CheckupExtra",
+     "status": "Burned",
+     "n": 3,
+     "side": "Opp"
+    }
+   ]
   },
   "attacks": {
    "Searing Flame": {
@@ -1481,8 +1481,13 @@
  "sv8-28": {
   "attacks": {
    "Billowing Heat Wave": {
-    "effects": [],
-    "approx": "STRONGER: the drawback '30 damage to each of your own Benched Pokemon' is missing (no op damages only my own Bench)"
+    "effects": [
+     {
+      "op": "SpreadBench",
+      "amount": 30,
+      "side": "Own"
+     }
+    ]
    }
   }
  },
@@ -2251,8 +2256,22 @@
  "me55-4": {
   "ability": {
    "trigger": "Passive",
-   "effects": [],
-   "approx": "'with Volbeat in play, Weakness for both Active Pokemon is x3' not encoded (no Weakness-multiplier passive)"
+   "effects": [
+    {
+     "op": "Require",
+     "cond": {
+      "c": "InPlayHas",
+      "n": 1,
+      "filter": {
+       "name": "Volbeat"
+      }
+     }
+    },
+    {
+     "op": "PassiveWeaknessMult",
+     "factor": 3
+    }
+   ]
   }
  },
  "sv6-10": {

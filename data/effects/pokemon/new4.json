@@ -1536,10 +1536,13 @@
       "damage": true,
       "attacker": {
        "ex": true
-      }
+      },
+      "team": {
+       "future": true
+      },
+      "while_active": true
      }
-    ],
-    "approx": "protects only this Pokémon (printed: each of your Future Pokémon while this one stays Active)"
+    ]
    }
   }
  },
@@ -1699,8 +1702,12 @@
  "me55-40": {
   "attacks": {
    "Overwriting Bolt": {
-    "effects": [],
-    "approx": "changing the Defending Pokémon's Weakness until the end of your next turn not in the language; left out"
+    "effects": [
+     {
+      "op": "DefenderWeakness",
+      "etype": "Lightning"
+     }
+    ]
    }
   }
  },
@@ -2945,8 +2952,24 @@
  "sv5-118": {
   "ability": {
    "trigger": "Passive",
-   "effects": [],
-   "approx": "type change (Fighting and Metal with Future Booster Energy Capsule) not in the language; left out"
+   "effects": [
+    {
+     "op": "Require",
+     "cond": {
+      "c": "SelfHasCard",
+      "filter": {
+       "name": "Future Booster Energy Capsule"
+      }
+     }
+    },
+    {
+     "op": "PassiveTypes",
+     "types": [
+      "Fighting",
+      "Metal"
+     ]
+    }
+   ]
   },
   "attacks": {
    "Wheel Pass": {

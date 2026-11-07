@@ -44,6 +44,8 @@ ATTACK_KEYS = ("free_if",)
 # ---- round 5: each package adds the override keys it introduces to the sets above, below its anchor ----
 # ---- R5 P1 ----
 # ---- R5 P2 ----
+ABILITY_KEYS = ABILITY_KEYS + ("no_stack", "watch")  # "doesn't stack" (set automatically from the text, P2-bugs 1); OnDamaged watch (F37)
+ENGINE_KEYS |= {"ko_only", "attacker"}  # tool / energy on_damaged: only on a Knock Out / only for these attackers (F37)
 # ---- R5 P3 ----
 # ---- R5 P4 ----
 # ---- R5 P5 ----
@@ -207,6 +209,8 @@ def main():
                     for k in ABILITY_KEYS:
                         if k in o:
                             e["ability"][k] = o[k]
+                    if "doesn't stack" in (ab.get("text") or "") and "no_stack" not in o:  # R5 P2
+                        e["ability"]["no_stack"] = True
                     if o.get("approx"):
                         state = "approx" if state == "exact" else state
                         approx_notes.setdefault(key, []).append(f"{ab['name']}: {o['approx']}")

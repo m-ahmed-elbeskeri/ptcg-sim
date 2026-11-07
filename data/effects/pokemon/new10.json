@@ -597,8 +597,12 @@
  "rsv10pt5-10": {
   "attacks": {
    "Giga Drain": {
-    "effects": [],
-    "approx": "needs-R5: heal equal to the damage done to the opponent's Active; heal left out (weaker)"
+    "effects": [
+     {
+      "op": "HealSelf",
+      "from_damage": true
+     }
+    ]
    },
    "Emerald Blade": {
     "effects": [
@@ -923,11 +927,11 @@
    "Flash Impact": {
     "effects": [
      {
-      "op": "PlaceOwnCounters",
-      "n": 4
+      "op": "Snipe",
+      "amount": 40,
+      "side": "Own"
      }
-    ],
-    "approx": "needs-R5: 40 damage to 1 of your own Benched Pokémon; done as 4 damage counters on this Pokémon (also when the Bench is empty)"
+    ]
    }
   }
  },
@@ -1345,11 +1349,10 @@
      }
     },
     {
-     "op": "PassiveReduce",
+     "op": "PassiveWeakenOpp",
      "amount": 20
     }
-   ],
-   "approx": "needs-R5: 'attacks of the opponent's Active do 20 less (before W/R)' to all your Pokémon; only this Pokémon takes 20 less, after W/R (weaker)"
+   ]
   }
  },
  "me55-32": {
@@ -1893,8 +1896,12 @@
  "sv6-76": {
   "attacks": {
    "Wind Power Charge": {
-    "effects": [],
-    "approx": "needs-R5: '+120 damage during your next turn' for this Pokémon's attacks; left out (weaker)"
+    "effects": [
+     {
+      "op": "BoostNext",
+      "amount": 120
+     }
+    ]
    },
    "Strong Volt": {
     "effects": [

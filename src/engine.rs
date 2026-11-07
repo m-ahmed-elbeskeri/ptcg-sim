@@ -12,6 +12,26 @@ use crate::cards::*;
 use crate::rng::Rng;
 use crate::state::*;
 
+// ---- R5 P2: live filter evaluation (has_ability / PassiveTypes) without recursion ----
+thread_local! {
+    static LIVE_DEPTH: std::cell::Cell<u8> = const { std::cell::Cell::new(0) };
+}
+
+/// Run `f` with the live filter parts switched off (printed values are used inside).
+#[inline]
+fn live_guard<T>(f: impl FnOnce() -> T) -> T {
+    LIVE_DEPTH.with(|c| c.set(c.get() + 1));
+    let r = f();
+    LIVE_DEPTH.with(|c| c.set(c.get() - 1));
+    r
+}
+
+/// Does `f` need the live card match (`Game::card_match_live`)?
+#[inline]
+fn live_needed(pool: &Pool, f: &CardFilter) -> bool {
+    (pool.feat.live_ability && f.has_ability.is_some()) || (pool.feat.ptypes && (f.etype.is_some() || f.not_type.is_some() || f.types.is_some()))
+}
+
 struct Seen {
     n: usize,
     a: [u16; 64],
@@ -475,7 +495,70 @@ impl Game {
     #[inline]
     pub fn pmatch(&self, pool: &Pool, f: &CardFilter, q: usize, s: usize) -> bool {
         let c = self.p[q].slots[s].top();
-        f.matches(pool.card(c)) && self.xmatch(pool, f.x, Some((q, s)), c)
+        (if live_needed(pool, f) { self.card_match_live(pool, f, q, s) } else { f.matches(pool.card(c)) }) && self.xmatch(pool, f.x, Some((q, s)), c)
+    }
+
+    /// [R5 P2] the card part of `f` for q's Pokémon in slot s with live `has_ability` (an Ability that is
+    /// switched off doesn't count) and live types (`types_of`). Inside an ability-lock / type evaluation the
+    /// printed values are used (no recursion).
+    #[cold]
+    fn card_match_live(&self, pool: &Pool, f: &CardFilter, q: usize, s: usize) -> bool {
+        let d = pool.card(self.p[q].slots[s].top());
+        if LIVE_DEPTH.with(|c| c.get()) > 0 {
+            return f.matches(d);
+        }
+        let live_ab = pool.feat.live_ability && f.has_ability.is_some();
+        let live_ty = pool.feat.ptypes && d.is_pokemon() && (f.etype.is_some() || f.not_type.is_some() || f.types.is_some());
+        let mut g = *f;
+        if live_ab {
+            g.has_ability = None;
+        }
+        if live_ty {
+            g.etype = None;
+            g.not_type = None;
+            g.types = None;
+        }
+        if !g.matches(d) {
+            return false;
+        }
+        if let (true, Some(h)) = (live_ab, f.has_ability) {
+            let on = d.is_pokemon() && d.ability.is_some() && !live_guard(|| self.ability_off(pool, q, s));
+            if on != h {
+                return false;
+            }
+        }
+        if live_ty {
+            let m = self.types_of(pool, q, s);
+            if f.etype.map_or(false, |t| m & (1 << t as u16) == 0) || f.not_type.map_or(false, |t| m & (1 << t as u16) != 0) || f.types.map_or(false, |k| m & k == 0) {
+                return false;
+            }
+        }
+        true
+    }
+
+    /// [R5 P2, F36] the types of q's Pokémon in slot s as a mask (a working PassiveTypes replaces the printed type).
+    pub fn types_of(&self, pool: &Pool, q: usize, s: usize) -> u16 {
+        let d = pool.card(self.p[q].slots[s].top());
+        let base = 1u16 << d.ptype as u16;
+        if !pool.feat.ptypes || LIVE_DEPTH.with(|c| c.get()) > 0 {
+            return base;
+        }
+        match &d.ability {
+            Some(ab) if ab.effects.iter().any(|e| matches!(e, Effect::PassiveTypes { .. })) => live_guard(|| {
+                self.passive_on(pool, q, s).and_then(|ab| ab.effects.iter().find_map(|e| if let Effect::PassiveTypes { types } = *e { Some(types) } else { None })).unwrap_or(base)
+            }),
+            _ => base,
+        }
+    }
+
+    /// [R5 P2] the attacking Pokémon's types (`types_of` its slot; the printed type if it isn't found).
+    fn attacker_types(&self, pool: &Pool, by: usize, src: u16) -> u16 {
+        if pool.feat.ptypes {
+            if let Some(s) = self.attacking_slot(by, src) {
+                return self.types_of(pool, by, s);
+            }
+        }
+        1u16 << pool.card(src).ptype as u16
     }
 
     /// `pmatch` for an out-of-line filter (`FRef::NONE` matches every Pokémon).
@@ -487,6 +570,11 @@ impl Game {
     /// `pmatch` for a slot given by reference (its index is found by address, else by uid).
     #[inline]
     pub fn pmatch_sl(&self, pool: &Pool, f: &CardFilter, q: usize, sl: &Slot) -> bool {
+        if live_needed(pool, f) {
+            if let Some(s) = self.slot_of(q, sl) {
+                return self.pmatch(pool, f, q, s);
+            }
+        }
         f.matches(pool.card(sl.top())) && (f.x.is_none() || self.slot_of(q, sl).map_or(false, |s| self.xmatch(pool, f.x, Some((q, s)), sl.top())))
     }
 
@@ -511,7 +599,7 @@ impl Game {
     /// else `by`'s Active if `src` is on top of it; otherwise only the card part (and card fields) is read.
     #[inline]
     pub fn pmatch_attacker(&self, pool: &Pool, f: &CardFilter, by: usize, src: u16) -> bool {
-        if f.x.is_none() {
+        if f.x.is_none() && !live_needed(pool, f) {
             return f.matches(pool.card(src));
         }
         match self.attacking_slot(by, src) {
@@ -580,6 +668,14 @@ impl Game {
             Count::X => self.x as i32,
             // ---- R5 P1 ----
             // ---- R5 P2 ----
+            // F37: damage (/ 10) done to the effect's own Pokémon by attacks during the opponent's last turn
+            Count::DamageTakenLastTurn => {
+                let pl = &self.p[p];
+                match pl.slots.get(me_slot) {
+                    Some(sl) if me_slot < pl.n as usize && self.turn > 0 && sl.dm_taken_turn + 1 == self.turn => sl.dm_taken as i32,
+                    _ => 0,
+                }
+            }
             // ---- R5 P3 ----
             // ---- R5 P4 ----
             // ---- R5 P5 ----
@@ -615,6 +711,28 @@ impl Game {
                 for e in &ab.effects {
                     if let Effect::PassiveHp { amount } = *e {
                         hp += amount as i32;
+                    }
+                }
+            }
+        }
+        // [R5 P2, F36] PassiveHpAll of q's Pokémon (every copy, unless `no_stack`)
+        if pool.feat.hp_all {
+            let mut seen = [u16::MAX; MAX_SLOTS];
+            for t in 0..self.p[q].n as usize {
+                if let Some(ab) = self.passive_on(pool, q, t) {
+                    if ab.no_stack {
+                        let nid = pool.card(self.p[q].slots[t].top()).name_id;
+                        if seen.contains(&nid) {
+                            continue;
+                        }
+                        seen[t] = nid;
+                    }
+                    for e in &ab.effects {
+                        if let Effect::PassiveHpAll { amount, filter } = *e {
+                            if self.pmatch_r(pool, filter, q, s) {
+                                hp += amount as i32;
+                            }
+                        }
                     }
                 }
             }
@@ -741,6 +859,10 @@ impl Game {
             return None;
         }
         let d = pool.card(sl.top());
+        // [R5 P2, F36] DefenderWeakness: "until the end of your next turn"
+        if sl.dm_weak_turn >= self.turn && sl.dm_weak_turn > 0 {
+            return Some(ALL_TYPES[sl.dm_weak as usize]);
+        }
         if pool.any_passive_weakness {
             let o = 1 - q;
             for t in 0..self.p[o].n as usize {
@@ -1302,7 +1424,7 @@ impl Game {
     /// immunity on it (F19 step 5 prevention)? `src` = the attacking card.
     pub fn dmg_shielded(&self, pool: &Pool, q: usize, s: usize, src: u16) -> bool {
         let sl = &self.p[q].slots[s];
-        if sl.shield_turn == self.turn && self.turn > 0 && sl.shield_flags & sh::DMG != 0 && self.pmatch_attacker_r(pool, self.shield_attacker(pool, sl), 1 - q, src) {
+        if sl.shield_turn == self.turn && self.turn > 0 && sl.shield_flags & sh::DMG != 0 && self.pmatch_attacker_r(pool, self.shield_attacker(pool, sl), 1 - q, src) && !matches!(Game::eff_at(pool, sl.shield_ref), Some(Effect::Shield { max_damage: 1.., .. })) {
             return true;
         }
         if let Some(ab) = self.passive_on(pool, q, s) {
@@ -1469,6 +1591,10 @@ impl Game {
         if self.p[q].n == 0 || self.p[q].need_active || self.status_immune(pool, q, st.bit()) {
             return;
         }
+        if st == Status::Poisoned {
+            // [R5 P2, F38] a new Poisoning replaces the old amount
+            self.p[q].poison_n = 0;
+        }
         let s = &mut self.p[q].status;
         match st {
             Status::Poisoned => *s |= POISON,
@@ -1631,6 +1757,13 @@ impl Game {
             Cond::Cmp { .. } | Cond::SelfMatch { .. } | Cond::OppActiveMatch { .. } => unreachable!("evaluated by Round 5 P1"),
             // ---- R5 P1 ----
             // ---- R5 P2 ----
+            Cond::KoByThisAttack => self.atk.ko_hit,
+            Cond::WeakToAttacker => {
+                // the holder (player p's `target`) vs the Pokémon attacking it now (the opponent's attacker)
+                let a = 1 - p;
+                let src = self.attacker_card(a);
+                target < me.n as usize && src != NONE && self.weakness_of(pool, p, target).map_or(false, |w| self.attacker_types(pool, a, src) & (1 << w as u16) != 0)
+            }
             // ---- R5 P3 ----
             // ---- R5 P4 ----
             // ---- R5 P5 ----
@@ -1969,9 +2102,12 @@ impl Game {
             (Effect::GustAndSwitch | Effect::SwitchSelf, 1) => s > 0,
             (Effect::SwitchOwn { filter }, 1) => s > 0 && self.pmatch(pool, filter, t, s),
             (Effect::MoveBasicEnergy, 1) => s != ch.ctx_slot as usize && (0..sl.n_energy as usize).any(|k| pool.card(sl.energy[k]).basic_energy),
-            (&Effect::PlaceCounters { r#where, .. } | &Effect::DistributeCounters { r#where, .. }, 1) => wh_ok(r#where) && counters(self),
+            (&Effect::PlaceCounters { r#where, targets, .. }, 1) => wh_ok(r#where) && !(targets > 1 && self.mhits[s] > 0) && counters(self),
+            (&Effect::DistributeCounters { r#where, .. }, 1) => wh_ok(r#where) && counters(self),
             (Effect::MoveCounters { .. }, 1) => sl.damage >= 10,
             (Effect::MoveCounters { .. }, 2) => counters(self),
+            // own Bench (F34): only the Tera rule protects ("from the opponent's" shields don't)
+            (&Effect::Snipe { filter, .. }, 1) if t == q => s > 0 && !pool.card(sl.top()).has(tag::TERA) && self.pmatch_r(pool, filter, t, s),
             (&Effect::Snipe { filter, .. }, 1) => s > 0 && !self.bench_protected(pool, t, s) && self.pmatch_r(pool, filter, t, s),
             (&Effect::DamageAny { wh, filter, .. }, 1) => wh_ok(wh) && (s == 0 || !self.bench_protected(pool, t, s)) && self.pmatch_r(pool, filter, t, s),
             // ---- round 3 ----
@@ -3449,9 +3585,21 @@ impl Game {
                     self.end_choice(pool);
                 }
             }
-            (&Effect::PlaceCounters { n, .. }, 1) => {
-                self.p[t].slots[s].damage += n as u16 * 10;
-                self.end_choice(pool);
+            (&Effect::PlaceCounters { n, targets, per_x, .. }, 1) => {
+                let n = if per_x { n as u16 * self.x as u16 } else { n as u16 };
+                self.p[t].slots[s].damage += n * 10;
+                if targets > 1 {
+                    // F35: the next different target
+                    self.mhits[s] = 1;
+                    self.choice.picked += 1;
+                    self.choice.left = self.choice.left.saturating_sub(1);
+                    if self.choice.left == 0 || !self.any_slot(pool, p) {
+                        self.mhits = [0; MAX_SLOTS];
+                        self.end_choice(pool);
+                    }
+                } else {
+                    self.end_choice(pool);
+                }
             }
             (Effect::DistributeCounters { .. }, 1) => {
                 // how many of the remaining counters go here ("in any way you like")
@@ -3671,6 +3819,20 @@ impl Game {
                     // ---- round 5: PickOpt / PickAmount answers of new ops ----
                     // ---- R5 P1 ----
                     // ---- R5 P2 ----
+                    (Effect::StatusChoose { options }, _) => {
+                        // option k = the k-th set bit of `options` (POISON, BURN, ASLEEP, PARA, CONF order)
+                        let o = 1 - p;
+                        if let Some(st) = [Status::Poisoned, Status::Burned, Status::Asleep, Status::Paralyzed, Status::Confused].into_iter().filter(|s| options & s.bit() != 0).nth(k as usize) {
+                            self.inflict(pool, o, st);
+                        }
+                        self.end_choice(pool);
+                    }
+                    (Effect::ToolReflip { once_per_turn }, _) => {
+                        if k == 1 {
+                            self.reflip_restart(pool, once_per_turn);
+                        }
+                        self.end_choice(pool);
+                    }
                     // ---- R5 P3 ----
                     // ---- R5 P4 ----
                     // ---- R5 P5 ----
@@ -4379,13 +4541,17 @@ impl Game {
                     }
                 }
             }
-            Effect::DamageAttacker { amount } => {
-                // trigger of player p's Pokémon `target`: counters on the Attacking Pokémon (F24)
+            Effect::DamageAttacker { amount, per_x } => {
+                // trigger of player p's Pokémon `target`: counters on the Attacking Pokémon (F24);
+                // `per_x`: amount × X (F37); `x_placed` records whether any were placed (DiscardSource)
+                self.atk.x_placed = false;
                 if let Some(sa) = self.attacker_slot() {
                     let a = 1 - p;
                     let src = self.p[p].slots[target.min(MAX_SLOTS - 1)].top();
-                    if !self.fx_blocked(pool, p, Game::fx_kind(pool, er), src, a, sa) {
+                    let amount = if per_x { amount.saturating_mul(self.x as u16) } else { amount };
+                    if amount > 0 && !self.fx_blocked(pool, p, Game::fx_kind(pool, er), src, a, sa) {
                         self.p[a].slots[sa].damage += amount;
+                        self.atk.x_placed = true;
                     }
                 }
             }
@@ -4424,7 +4590,19 @@ impl Game {
                     pl.n_bonus += 1;
                 }
             }
-            Effect::PlaceCounters { r#where, .. } => return self.open_slot(pool, p, 2, r#where == Where::Bench, er, 1, 0, 0),
+            Effect::PlaceCounters { r#where, targets, .. } => {
+                // F35: `targets` different Pokémon (fewer if there aren't enough legal ones)
+                if targets > 1 {
+                    self.mhits = [0; MAX_SLOTS];
+                    if self.open_slot(pool, p, 2, r#where == Where::Bench, er, 1, 0, targets) {
+                        let cand = (0..self.p[o].n as usize).filter(|&s| self.slot_ok(pool, p, o, s)).count() as u8;
+                        self.choice.min = targets.min(cand);
+                        return true;
+                    }
+                    return false;
+                }
+                return self.open_slot(pool, p, 2, r#where == Where::Bench, er, 1, 0, 0);
+            }
             Effect::DistributeCounters { n, r#where } => return self.open_slot(pool, p, 2, r#where == Where::Bench, er, 1, 0, n),
             Effect::MoveCounters { .. } => {
                 // "damage counters can't be moved" (F06)
@@ -4572,6 +4750,46 @@ impl Game {
             // ---- round 5: new ops of Trainers / abilities / attack side effects (pass 1 falls through to here) ----
             // ---- R5 P1 ----
             // ---- R5 P2 ----
+            // F36: "during this turn, attacks used by this Pokémon do N more damage" (an Ability: kept on the Bench)
+            Effect::BoostThisTurn { amount } => {
+                if target < self.p[p].n as usize {
+                    let turn = self.turn;
+                    let sl = &mut self.p[p].slots[target];
+                    sl.dm_boost_turn = turn;
+                    sl.dm_boost_amt = (amount / 10).min(255) as u8;
+                    sl.dm_boost_atk = BOOST_KEEP;
+                }
+            }
+            // F35: counters (not damage) until the remaining HP is `hp`
+            Effect::CountersToHp { hp, wh } => {
+                let kind = Game::fx_kind(pool, er);
+                let range = match wh {
+                    CtWhere::Active => 0..1,
+                    CtWhere::EachBench => 1..self.p[o].n as usize,
+                };
+                for s in range {
+                    if s >= self.p[o].n as usize || (s == 0 && self.p[o].need_active) || !self.counters_ok(pool, kind, p, o, s) {
+                        continue;
+                    }
+                    let left = self.hp(pool, o, s).saturating_sub(self.p[o].slots[s].damage);
+                    if left > hp {
+                        self.p[o].slots[s].damage += (left - hp) / 10 * 10;
+                    }
+                }
+            }
+            // F37: discard the Tool / Energy card whose list runs (`er.card`) from its holder `target`, if the
+            // previous DamageAttacker placed counters
+            Effect::DiscardSource => {
+                if self.atk.x_placed && target < self.p[p].n as usize {
+                    let c = er.card;
+                    if self.p[p].slots[target].tool == c {
+                        self.p[p].slots[target].tool = NONE;
+                        self.p[p].discard.push(c);
+                    } else if let Some(k) = self.energy_index(p, target, c) {
+                        self.discard_energy(pool, p, target, k);
+                    }
+                }
+            }
             // ---- R5 P3 ----
             // ---- R5 P4 ----
             // ---- R5 P5 ----
@@ -4623,6 +4841,8 @@ impl Game {
             self.atk.psrc += 1;
             let sl = self.p[o].slots[s];
             let n_e = sl.n_energy;
+            // F37: X = the damage (/ 10) this attack did to this Pokémon
+            let taken = self.atk.pend_amt[self.atk.pidx as usize];
             // sources: 0 = Tool, 1..=MAX_ENERGY = attached card k-1, 17 = Ability, 18 = retaliation
             let (card, list) = match k {
                 0 => {
@@ -4644,7 +4864,7 @@ impl Game {
                 17 => {
                     let top = sl.top();
                     match &pool.card(top).ability {
-                        Some(ab) if ab.has_trigger(Trigger::OnDamaged) && !self.ability_off(pool, o, s) && (!ab.ko_only || self.is_ko(pool, o, s)) && (!ab.active_only || was_active) && self.requires_ok(pool, &ab.effects, o, s) => {
+                        Some(ab) if ab.has_trigger(Trigger::OnDamaged) && ab.watch.is_none() && !self.ability_off(pool, o, s) && (!ab.ko_only || self.is_ko(pool, o, s)) && (!ab.active_only || was_active) && self.requires_ok(pool, &ab.effects, o, s) => {
                             (top, 1)
                         }
                         _ => continue,
@@ -4656,9 +4876,38 @@ impl Game {
                             let a = self.cur as usize;
                             // an effect of the defender's attack (Ready to Ram) done to the attacker
                             if !self.fx_blocked(pool, o, fx::ATTACK, sl.top(), a, sa) {
-                                self.p[a].slots[sa].damage += sl.retal_n as u16 * 10;
+                                // F37 `equal` (0xFF): as many counters as the damage it took
+                                let n = if sl.retal_n == 0xFF { taken } else { sl.retal_n };
+                                self.p[a].slots[sa].damage += n as u16 * 10;
                             }
                         }
+                    }
+                    continue;
+                }
+                // [R5 P2, F37] OnDamaged abilities with `watch` on any of the owner's Pokémon (Spiteful Swirl)
+                19..=34 => {
+                    let t = k as usize - 19;
+                    if t >= self.p[o].n as usize || !pool.feat.watch {
+                        self.atk.psrc = 35;
+                        continue;
+                    }
+                    let top = self.p[o].slots[t].top();
+                    match &pool.card(top).ability {
+                        Some(ab)
+                            if ab.has_trigger(Trigger::OnDamaged)
+                                && ab.watch.as_ref().map_or(false, |f| self.pmatch(pool, f, o, s))
+                                && (!ab.active_only || was_active)
+                                && (!ab.ko_only || self.is_ko(pool, o, s))
+                                && !self.ability_off(pool, o, t)
+                                && self.requires_ok(pool, &ab.effects, o, t) =>
+                        {
+                            self.x = taken;
+                            self.run_effects(pool, o, top, 1, 0, t);
+                            if self.is_over() || matches!(self.phase, Phase::Choose(_)) {
+                                return true;
+                            }
+                        }
+                        _ => {}
                     }
                     continue;
                 }
@@ -4668,9 +4917,12 @@ impl Game {
                     continue;
                 }
             };
-            if list == ON_DAMAGED_LIST && (pool.card(card).on_damaged.is_empty() || (pool.card(card).on_damaged_active_only && !was_active)) {
+            if list == ON_DAMAGED_LIST && (pool.card(card).on_damaged.is_empty() || (pool.card(card).on_damaged_active_only && !was_active) || (pool.card(card).on_damaged_ko_only && !self.is_ko(pool, o, s))
+                    || pool.card(card).on_damaged_attacker.as_ref().map_or(false, |f| !self.pmatch_attacker(pool, f, 1 - o, self.atk.attacker)))
+            {
                 continue;
             }
+            self.x = taken;
             // a "you may" ability (Flygon's two-trigger Sandy Flapping, F30 d): the owner decides
             if list == 1 && pool.card(card).ability.as_ref().map_or(false, |a| a.optional) {
                 self.reset_registers();
@@ -4947,6 +5199,10 @@ impl Game {
                     _ => {}
                 }
             }
+            // ---- R5 P2 ---- F53: coin re-flip (Backtrack Badge) before the damage
+            if pool.feat.reflip && self.reflip_offer(pool) {
+                return;
+            }
             self.atk.pass = 1;
             self.atk.idx = 0;
             if self.atk.flags & af::FAIL == 0 {
@@ -5133,13 +5389,20 @@ impl Game {
         let ad = pool.card(src);
         let dsl = &self.p[q].slots[s];
         let dd = pool.card(dsl.top());
-        // Tera rule: no damage from attacks while on the Bench
+        // Tera rule: no damage from attacks while on the Bench (any attack, also my own: F34)
         if !active && dd.has(tag::TERA) {
             return (0, false);
         }
+        // damage from my attack to my own Pokémon (F34): no W/R, no boosts, none of the defender's
+        // "from the opponent's Pokémon" reductions / prevention
+        if !opp {
+            return (base, false);
+        }
+        let dmg_mod = pool.feat.dmg_mod;
         let mut dmg = base;
         let att = &self.p[p].slots[0];
-        if opp && active {
+        let turn = self.turn;
+        if active {
             let def_ex = dd.has(tag::EX);
             let rule_box = ad.has(tag::RULE_BOX);
             let poisoned = self.p[p].status & POISON != 0;
@@ -5156,19 +5419,23 @@ impl Game {
                     dmg += b.amount as i32;
                 }
             }
-            // passive boosts on my side (each ability name counts once: "doesn't stack")
+            // passive boosts on my side: every working copy counts, unless the ability "doesn't stack"
+            // (`no_stack`: each ability name once) (R5 P2-bugs 1)
             let mut seen = [u16::MAX; MAX_SLOTS];
             for t in 0..self.p[p].n as usize {
                 if let Some(ab) = self.passive_on(pool, p, t) {
-                    let nid = pool.card(self.p[p].slots[t].top()).name_id;
-                    if seen.contains(&nid) {
-                        continue;
+                    if ab.no_stack {
+                        let nid = pool.card(self.p[p].slots[t].top()).name_id;
+                        if seen.contains(&nid) {
+                            continue;
+                        }
+                        seen[t] = nid;
                     }
-                    seen[t] = nid;
                     for e in &ab.effects {
-                        if let Effect::PassiveBoost { amount, ref filter, self_only, ref vs, .. } = *e {
+                        if let Effect::PassiveBoost { amount, ref filter, self_only, ref vs, ref per } = *e {
                             if self.pmatch_attacker(pool, filter, p, src) && (!self_only || t == 0) && vs.as_ref().map_or(true, |f| self.pmatch(pool, f, q, s)) {
-                                dmg += amount as i32;
+                                let k = per.as_ref().map_or(1, |c| self.count(pool, p, t, c));
+                                dmg += amount as i32 * k;
                             }
                         }
                     }
@@ -5181,79 +5448,185 @@ impl Game {
                     }
                 }
             }
-        }
-        if opp {
-            if att.weaken_turn == self.turn {
-                dmg -= att.weaken_amt as i32;
-            }
-            for &c in &att.energy[..att.n_energy as usize] {
-                dmg -= pool.card(c).damage_minus as i32;
-            }
-        }
-        if active {
-            if flags & af::NO_WEAK == 0 && self.weakness_of(pool, q, s) == Some(ad.ptype) {
-                dmg *= 2;
-            }
-            if flags & af::NO_RES == 0 && dd.resistance == Some(ad.ptype) {
-                dmg -= 30;
-            }
-        }
-        if opp && dsl.vuln_turn == self.turn && self.turn > 0 {
-            // "takes N more damage from attacks (after applying Weakness and Resistance)"
-            dmg += dsl.vuln_amt as i32;
-        }
-        let mut berry = false;
-        let ignore = flags & af::IGNORE_FX_ALL != 0 || (active && flags & af::IGNORE_FX != 0);
-        if opp && !ignore {
-            if dsl.reduce_turn == self.turn {
-                dmg -= dsl.reduce_amt as i32;
-            }
-            if let Some(ab) = self.passive_on(pool, q, s) {
-                for e in &ab.effects {
-                    if let Effect::PassiveReduce { amount } = *e {
-                        dmg -= amount as i32;
+            // BoostNext / BoostThisTurn on the attacking Pokémon (F36)
+            if dmg_mod {
+                if let Some(sa) = self.attacking_slot(p, src) {
+                    let a = &self.p[p].slots[sa];
+                    if a.dm_boost_turn == turn && turn > 0 && (a.dm_boost_atk >= BOOST_KEEP || !self.atk.active || a.dm_boost_atk == self.atk.atk) {
+                        dmg += a.dm_boost_amt as i32 * 10;
                     }
                 }
             }
+        }
+        if att.weaken_turn == turn {
+            dmg -= att.weaken_amt as i32;
+        }
+        for &c in &att.energy[..att.n_energy as usize] {
+            dmg -= pool.card(c).damage_minus as i32;
+        }
+        // "attacks used by your opponent's Active Pokémon do N less damage" (F36, before W/R)
+        if dmg_mod && self.attacking_slot(p, src) == Some(0) {
             let mut seen = [u16::MAX; MAX_SLOTS];
             for t in 0..self.p[q].n as usize {
                 if let Some(ab) = self.passive_on(pool, q, t) {
-                    let nid = pool.card(self.p[q].slots[t].top()).name_id;
-                    if seen.contains(&nid) {
-                        continue;
+                    if ab.no_stack {
+                        let nid = pool.card(self.p[q].slots[t].top()).name_id;
+                        if seen.contains(&nid) {
+                            continue;
+                        }
+                        seen[t] = nid;
                     }
-                    seen[t] = nid;
                     for e in &ab.effects {
-                        if let Effect::PassiveReduceAll { amount, ref filter } = *e {
-                            if self.pmatch(pool, filter, q, s) {
+                        if let Effect::PassiveWeakenOpp { amount, attacker } = *e {
+                            if self.pmatch_attacker_r(pool, attacker, p, src) {
                                 dmg -= amount as i32;
                             }
                         }
                     }
                 }
             }
-            for (from, e) in self.attached_fx(pool, q, dsl) {
-                if let Effect::ToolReduce { amount, vs, discard_after } = *e {
-                    if self.pmatch_attacker_r(pool, vs, p, src) {
-                        dmg -= amount as i32;
-                        // the discard applies to the Tool (an Energy card with this op keeps itself)
-                        berry |= discard_after && from == dsl.tool;
+        }
+        if active {
+            let types = self.attacker_types(pool, p, src);
+            if flags & af::NO_WEAK == 0 && self.weakness_of(pool, q, s).map_or(false, |w| types & (1 << w as u16) != 0) {
+                dmg *= if dmg_mod { self.weakness_factor(pool) } else { 2 };
+            }
+            if flags & af::NO_RES == 0 && dd.resistance.map_or(false, |r| types & (1 << r as u16) != 0) {
+                dmg -= 30;
+            }
+        }
+        if dsl.vuln_turn == turn && turn > 0 {
+            // "takes N more damage from attacks (after applying Weakness and Resistance)"
+            dmg += dsl.vuln_amt as i32;
+        }
+        let mut berry = false;
+        let ignore = flags & af::IGNORE_FX_ALL != 0 || (active && (flags & af::IGNORE_FX != 0 || (dmg_mod && self.attacker_ignores_effects(pool, p, src))));
+        if !ignore {
+            let mut prevent = false;
+            if dsl.reduce_turn == turn && (dsl.dm_reduce_vs == u16::MAX || self.pmatch_attacker_r(pool, FRef(dsl.dm_reduce_vs), p, src)) {
+                dmg -= dsl.reduce_amt as i32;
+            }
+            if let Some(ab) = self.passive_on(pool, q, s) {
+                for e in &ab.effects {
+                    if let Effect::PassiveReduce { amount, attacker } = *e {
+                        if attacker.is_none() || self.pmatch_attacker_r(pool, attacker, p, src) {
+                            dmg -= amount as i32;
+                        }
                     }
                 }
             }
+            let mut seen = [u16::MAX; MAX_SLOTS];
+            for t in 0..self.p[q].n as usize {
+                if let Some(ab) = self.passive_on(pool, q, t) {
+                    if ab.no_stack {
+                        let nid = pool.card(self.p[q].slots[t].top()).name_id;
+                        if seen.contains(&nid) {
+                            continue;
+                        }
+                        seen[t] = nid;
+                    }
+                    for e in &ab.effects {
+                        if let Effect::PassiveReduceAll { amount, ref filter, prevent: pv, attacker, bench_only } = *e {
+                            if (!bench_only || t > 0) && self.pmatch(pool, filter, q, s) && (attacker.is_none() || self.pmatch_attacker_r(pool, attacker, p, src)) {
+                                dmg -= amount as i32;
+                                prevent |= pv;
+                            }
+                        }
+                    }
+                }
+            }
+            for (from, e) in self.attached_fx(pool, q, dsl) {
+                match *e {
+                    Effect::ToolReduce { amount, vs, discard_after } => {
+                        if self.pmatch_attacker_r(pool, vs, p, src) {
+                            dmg -= amount as i32;
+                            // the discard applies to the Tool (an Energy card with this op keeps itself)
+                            berry |= discard_after && from == dsl.tool;
+                        }
+                    }
+                    // Shadowy Darkness Energy (F36): no damage while the holder is in `where`
+                    Effect::ToolShield { damage: true, wh } => {
+                        prevent |= match wh {
+                            Where::Any => true,
+                            Where::Active => active,
+                            Where::Bench => !active,
+                        };
+                    }
+                    _ => {}
+                }
+            }
             let dp = &self.p[q];
-            if dp.team_red_turn == self.turn && self.turn > 0 {
+            if dp.team_red_turn == turn && turn > 0 {
                 if let Some(&Effect::TeamReduceNext { filter, .. }) = Game::eff_at(pool, dp.team_red_ref) {
                     if self.pmatch_r(pool, filter, q, s) {
                         dmg -= dp.team_red_amt as i32;
                     }
                 }
             }
-            if self.dmg_shielded(pool, q, s, src) || self.bench_shield(pool, q, s, false) {
+            if dmg_mod {
+                for e in self.stadium_effects(pool) {
+                    if let Effect::StadiumReduce { amount, prevent: pv, filter, attacker } = *e {
+                        if self.pmatch_r(pool, filter, q, s) && self.pmatch_attacker_r(pool, attacker, p, src) {
+                            dmg -= amount as i32;
+                            prevent |= pv;
+                        }
+                    }
+                }
+                // "prevent damage of N or less" shields compare the damage after reductions
+                if dsl.shield_turn == turn && turn > 0 && dsl.shield_flags & sh::DMG != 0 {
+                    if let Some(&Effect::Shield { max_damage: m @ 1.., attacker, .. }) = Game::eff_at(pool, dsl.shield_ref) {
+                        if dmg <= m as i32 && self.pmatch_attacker_r(pool, attacker, p, src) {
+                            prevent = true;
+                        }
+                    }
+                }
+                // team shield (C.O.D.E.: Protect): while its Pokémon stays my Active if `while_active`
+                let dp = &self.p[q];
+                if dp.team_shield_turn == turn && turn > 0 {
+                    if let Some(&Effect::Shield { damage: true, team, while_active, attacker, .. }) = Game::eff_at(pool, dp.team_shield_ref) {
+                        let on = !while_active || (dp.n > 0 && !dp.need_active && dp.slots[0].uid == dp.team_shield_uid);
+                        if on && self.pmatch_r(pool, team, q, s) && self.pmatch_attacker_r(pool, attacker, p, src) {
+                            prevent = true;
+                        }
+                    }
+                }
+                if let Some(ab) = self.passive_on(pool, q, s) {
+                    for e in &ab.effects {
+                        if let Effect::PassivePreventIfGe { n } = *e {
+                            if dmg >= n as i32 {
+                                prevent = true;
+                            }
+                        }
+                    }
+                }
+            }
+            if prevent || self.dmg_shielded(pool, q, s, src) || self.bench_shield(pool, q, s, false) {
                 dmg = 0;
             }
         }
         (dmg.max(0), berry)
+    }
+
+    /// [R5 P2, F36] the Weakness multiplier: ×`factor` under a working PassiveWeaknessMult, else ×2.
+    fn weakness_factor(&self, pool: &Pool) -> i32 {
+        let mut f = 2;
+        for q in 0..2 {
+            for t in 0..self.p[q].n as usize {
+                if let Some(ab) = self.passive_on(pool, q, t) {
+                    for e in &ab.effects {
+                        if let Effect::PassiveWeaknessMult { factor } = *e {
+                            f = f.max(factor as i32);
+                        }
+                    }
+                }
+            }
+        }
+        f
+    }
+
+    /// [R5 P2, F36] the attacking Pokémon has a working PassiveIgnoreEffects (Walking Wake ex Azure Seas).
+    fn attacker_ignores_effects(&self, pool: &Pool, p: usize, src: u16) -> bool {
+        self.attacking_slot(p, src).map_or(false, |sa| self.passive_on(pool, p, sa).map_or(false, |ab| ab.effects.iter().any(|e| matches!(e, Effect::PassiveIgnoreEffects))))
     }
 
     /// Put the attack damage `amount` on player q's slot s (§3.0 `deal_attack_damage`): coin prevention,
@@ -5320,7 +5693,26 @@ impl Game {
         let sl = &mut self.p[q].slots[s];
         sl.damage += amount;
         sl.atk_hit_turn = turn;
+        // damage memory (F37): damage taken this turn (/ 10), the damage to the opponent's Active
+        if sl.dm_taken_turn != turn {
+            sl.dm_taken_turn = turn;
+            sl.dm_taken = 0;
+        }
+        let tens = (amount / 10).min(255) as u8;
+        sl.dm_taken = sl.dm_taken.saturating_add(tens);
+        if q != p && s == 0 && !self.p[q].need_active {
+            self.atk.dealt_active = self.atk.dealt_active.saturating_add(amount);
+        }
+        if pool.feat.dmg_memory && q != p && self.p[q].slots[s].damage >= self.hp(pool, q, s) {
+            self.atk.ko_hit = true;
+        }
         self.push_pend(pool, q, s);
+        if pool.feat.on_damaged && q != p {
+            let uid = self.p[q].slots[s].uid as u16;
+            if let Some(k) = self.atk.pend[..self.atk.n_pend as usize].iter().position(|&r| r & 0xff == uid) {
+                self.atk.pend_amt[k] = self.atk.pend_amt[k].saturating_add(tens);
+            }
+        }
     }
 
     /// Compute and deal the current attack's damage `base` to player q's slot s with the attack's flags.
@@ -5436,10 +5828,12 @@ impl Game {
                     return true;
                 }
             }
-            Effect::ReduceDamageNext { amount } => {
+            Effect::ReduceDamageNext { amount, attacker } => {
                 let s = &mut self.p[p].slots[0];
                 s.reduce_turn = self.turn + 1;
                 s.reduce_amt = amount;
+                // [R5 P2, F36] only from attackers matching (Metal Block)
+                s.dm_reduce_vs = attacker.0;
             }
             Effect::WeakenDefender { amount } => {
                 if opp_fx(self) {
@@ -5449,22 +5843,26 @@ impl Game {
                 }
             }
             Effect::NoWeaknessNext => self.p[p].slots[0].no_weak_turn = self.turn + 1,
-            Effect::Status { status } => {
+            Effect::Status { status, counters } => {
                 if opp_fx(self) {
-                    self.inflict(pool, o, status)
+                    self.inflict(pool, o, status);
+                    self.set_poison_n(o, status, counters);
                 }
             }
-            Effect::CoinStatus { status } => {
+            Effect::CoinStatus { status, counters } => {
                 if self.rng.coin() && opp_fx(self) {
-                    self.inflict(pool, o, status)
+                    self.inflict(pool, o, status);
+                    self.set_poison_n(o, status, counters);
                 }
             }
             Effect::SelfDamage { amount } => self.p[p].slots[0].damage += amount,
-            Effect::Snipe { .. } => return self.open_slot(pool, p, 2, true, er, 1, 0, 0),
+            // F34: `side: Own` picks 1 of my Benched Pokémon (none: nothing happens)
+            Effect::Snipe { side, .. } => return self.open_slot(pool, p, if side == Sides::Own { 1 } else { 2 }, true, er, 1, 0, 0),
             Effect::DamageAny { wh, .. } => return self.open_slot(pool, p, 2, wh == Where::Bench, er, 1, 0, 0),
-            Effect::SpreadBench { amount, both } => {
+            Effect::SpreadBench { amount, both, side } => {
+                let side = if both { Sides::Both } else { side };
                 for q in [o, p] {
-                    if q == p && !both {
+                    if (q == p && side == Sides::Opp) || (q == o && side == Sides::Own) {
                         continue;
                     }
                     for s in 1..self.p[q].n as usize {
@@ -5497,7 +5895,15 @@ impl Game {
                     Effect::CoinProtect => (true, true, true),
                     _ => (true, true, false),
                 };
-                if !coin || self.rng.coin() {
+                let team = matches!(*e, Effect::Shield { team: FRef(0..=0xFFFE), .. });
+                if team {
+                    // [R5 P2, F36] each of my Pokémon matching `team` (C.O.D.E.: Protect): read in attack_damage
+                    let (turn, uid) = (self.turn + 1, self.atk.uid);
+                    let pl = &mut self.p[p];
+                    pl.team_shield_turn = turn;
+                    pl.team_shield_ref = er;
+                    pl.team_shield_uid = uid;
+                } else if !coin || self.rng.coin() {
                     let turn = self.turn + 1;
                     let s = &mut self.p[p].slots[0];
                     s.shield_turn = turn;
@@ -5505,10 +5911,11 @@ impl Game {
                     s.shield_ref = er;
                 }
             }
-            Effect::RetaliateNext { counters } => {
+            Effect::RetaliateNext { counters, equal } => {
                 let s = &mut self.p[p].slots[0];
                 s.retal_turn = self.turn + 1;
-                s.retal_n = counters;
+                // F37 `equal`: as many counters as the damage taken (sentinel 0xFF)
+                s.retal_n = if equal { 0xFF } else { counters };
             }
             Effect::ToTarget { wh, .. } => {
                 // pass 0: the attacker picks the Pokémon the damage goes to
@@ -5538,7 +5945,7 @@ impl Game {
             }
             Effect::SwitchSelf => return self.open_slot(pool, p, 1, true, er, 1, 0, 0),
             Effect::SelfToHand => self.remove_from_play(p, 0, true),
-            Effect::HealSelf { amount } => self.heal(p, 0, amount),
+            Effect::HealSelf { amount, from_damage } => self.heal(p, 0, if from_damage { self.atk.dealt_active } else { amount }),
             Effect::SelfEnergyToHand { n } | Effect::DiscardSelfEnergy { n } => {
                 let k = self.p[p].slots[0].n_energy;
                 if n >= k {
@@ -5593,6 +6000,81 @@ impl Game {
             Effect::BeforeDamage { .. } => {}
             // ---- R5 P1 ----
             // ---- R5 P2 ----
+            // F34: one hit per Pokémon of the set fixed before the first hit
+            Effect::DamageEach { amount, side, wh, filter, except_self, ignore_wr, coin, amount_per_x } => {
+                let sa = self.attacker_slot();
+                let mut set = [(0u8, 0u8); 2 * MAX_SLOTS];
+                let mut k = 0;
+                for q in [o, p] {
+                    if (q == p && side == Sides::Opp) || (q == o && side == Sides::Own) {
+                        continue;
+                    }
+                    let pl = &self.p[q];
+                    for s in 0..pl.n as usize {
+                        let ok = match wh {
+                            Where::Any => !(s == 0 && pl.need_active),
+                            Where::Active => s == 0 && !pl.need_active,
+                            Where::Bench => s > 0,
+                        };
+                        if ok && !(except_self && q == p && sa == Some(s)) && self.pmatch_r(pool, filter, q, s) {
+                            set[k] = (q as u8, s as u8);
+                            k += 1;
+                        }
+                    }
+                }
+                let extra = if ignore_wr { af::NO_WEAK | af::NO_RES } else { 0 };
+                let amt = if amount_per_x { amount as i32 * self.x as i32 } else { amount as i32 };
+                for &(q, s) in &set[..k] {
+                    if coin && !self.rng.coin() {
+                        continue;
+                    }
+                    self.hit(pool, q as usize, s as usize, amt, extra);
+                }
+            }
+            // F36: during my next turn this Pokémon's attacks (or only this attack) do N more
+            Effect::BoostNext { amount, this_attack, attack } => {
+                let turn = self.turn + 2;
+                let idx = match attack {
+                    // the named attack of this Pokémon (Watchog: Hyper Fang)
+                    Some(n) => pool.card(self.p[p].slots[0].top()).attacks.iter().position(|a| Name32::new(&a.name) == n).map(|k| k as u8),
+                    None if this_attack => Some(self.atk.atk),
+                    None => Some(BOOST_ANY),
+                };
+                if let Some(idx) = idx {
+                    let sl = &mut self.p[p].slots[0];
+                    sl.dm_boost_turn = turn;
+                    sl.dm_boost_amt = (amount / 10).min(255) as u8;
+                    sl.dm_boost_atk = idx;
+                }
+            }
+            // F38: the attacker picks the Special Condition (PickOpt over the set bits of `options`)
+            Effect::StatusChoose { options } => {
+                if opp_fx(self) && options != 0 {
+                    self.choice = Choice { kind: ChoiceKind::PickOpt, purpose: Purpose::Effect, eff: er, who: p as u8, n_opts: options.count_ones() as u8, ..Choice::EMPTY };
+                    self.phase = Phase::Choose(p as u8);
+                    return true;
+                }
+            }
+            // F36: the Defending Pokémon's Weakness is `etype` until the end of my next turn (an effect of the attack)
+            Effect::DefenderWeakness { etype } => {
+                if opp_fx(self) {
+                    let turn = self.turn + 2;
+                    let sl = &mut self.p[o].slots[0];
+                    sl.dm_weak_turn = turn;
+                    sl.dm_weak = etype as u8;
+                }
+            }
+            // F36: during the opponent's next turn this Pokémon takes N more damage from attacks
+            Effect::SelfVulnerableNext { amount } => {
+                let turn = self.turn + 1;
+                let sl = &mut self.p[p].slots[0];
+                if sl.vuln_turn == turn {
+                    sl.vuln_amt += amount;
+                } else {
+                    sl.vuln_turn = turn;
+                    sl.vuln_amt = amount;
+                }
+            }
             // ---- R5 P3 ----
             // ---- R5 P4 ----
             // ---- R5 P5 ----
@@ -5691,6 +6173,8 @@ impl Game {
             self.eot = 0;
         }
         self.cure_both(pool);
+        // F38: extra Poison / Burn counters (Stadium and Abilities), read before the conditions change
+        let extra = if pool.feat.checkup_mod { self.checkup_status_extra(pool) } else { [[0u8; 2]; 2] };
         {
             let Game { p, rng, .. } = self;
             for q in [c, 1 - c] {
@@ -5700,10 +6184,12 @@ impl Game {
                 }
                 let st = pl.status;
                 if st & POISON != 0 {
-                    pl.slots[0].damage += 10;
+                    // Tormenting Poison-style amounts (F38); the counters are not an effect of an attack (§7 T10)
+                    let n = if pl.poison_n > 0 { pl.poison_n } else { 1 };
+                    pl.slots[0].damage += (n as u16 + extra[q][0] as u16) * 10;
                 }
                 if st & BURN != 0 {
-                    pl.slots[0].damage += 20;
+                    pl.slots[0].damage += 20 + extra[q][1] as u16 * 10;
                     if rng.coin() {
                         pl.status &= !BURN;
                     }
@@ -5716,29 +6202,50 @@ impl Game {
                 }
             }
         }
-        for q in 0..2 {
-            let mut n = 0u8;
-            for s in 0..self.p[q].n as usize {
-                let d = pool.card(self.p[q].slots[s].top());
-                if let Some(ab) = &d.ability {
-                    if ab.has_trigger(Trigger::Passive) && !self.ability_off(pool, q, s) {
-                        for e in &ab.effects {
-                            if let Effect::PassiveCheckupCounters { n: k } = *e {
-                                n = n.max(k);
+        // Ability counters (Froslass Freezing Shroud, CheckupExtra without a status), turn player's first.
+        // Each working copy places its own (unless `no_stack`); on the opponent's Pokémon they are effects of
+        // the holder's Ability (`counters_ok`: Hide 'n' Sneak, Battle Cage on the Bench) (R5 P2-bugs 3).
+        for r in [c, 1 - c] {
+            let mut seen = [u16::MAX; MAX_SLOTS];
+            for t in 0..self.p[r].n as usize {
+                // cheap card check first: only Pokémon with a Checkup-counter passive
+                let has = pool.card(self.p[r].slots[t].top()).ability.as_ref().map_or(false, |a| a.effects.iter().any(|e| matches!(e, Effect::PassiveCheckupCounters { .. } | Effect::CheckupExtra { status: None, .. })));
+                if !has {
+                    continue;
+                }
+                let Some(ab) = self.passive_on(pool, r, t) else { continue };
+                if ab.no_stack {
+                    let nid = pool.card(self.p[r].slots[t].top()).name_id;
+                    if seen.contains(&nid) {
+                        continue;
+                    }
+                    seen[t] = nid;
+                }
+                for e in &ab.effects {
+                    match *e {
+                        Effect::PassiveCheckupCounters { n } => {
+                            for q in 0..2 {
+                                for s in 0..self.p[q].n as usize {
+                                    let d = pool.card(self.p[q].slots[s].top());
+                                    let has_ab = d.ability.as_ref().map_or(false, |a| !a.effects.iter().any(|e| matches!(e, Effect::PassiveCheckupCounters { .. })));
+                                    if has_ab && !self.ability_off(pool, q, s) && self.counters_ok(pool, fx::ABILITY, r, q, s) {
+                                        self.p[q].slots[s].damage += n as u16 * 10;
+                                    }
+                                }
                             }
                         }
+                        Effect::CheckupExtra { status: None, n, side, filter, active_only } if pool.feat.checkup_mod && (!active_only || (t == 0 && !self.p[r].need_active)) => {
+                            self.checkup_extra_each(pool, fx::ABILITY, r, side, filter, n);
+                        }
+                        _ => {}
                     }
                 }
             }
-            if n > 0 {
-                for r in 0..2 {
-                    for s in 0..self.p[r].n as usize {
-                        let d = pool.card(self.p[r].slots[s].top());
-                        let has_ab = d.ability.as_ref().map_or(false, |a| !a.effects.iter().any(|e| matches!(e, Effect::PassiveCheckupCounters { .. })));
-                        if has_ab && !self.ability_off(pool, r, s) {
-                            self.p[r].slots[s].damage += n as u16 * 10;
-                        }
-                    }
+        }
+        if pool.feat.checkup_mod {
+            for e in self.stadium_effects(pool) {
+                if let Effect::CheckupExtra { status: None, n, side, filter, .. } = *e {
+                    self.checkup_extra_each(pool, fx::STADIUM, self.stadium_owner as usize, side, filter, n);
                 }
             }
         }
@@ -5748,6 +6255,135 @@ impl Game {
         }
         self.after = After::NextTurn;
         self.next_promote(pool);
+    }
+
+    /// [R5 P2, F38] extra Checkup counters on each player's Poisoned / Burned Active: [player][0 = Poison,
+    /// 1 = Burn] from the Stadium (both players; never prevented) and from working Abilities (each copy,
+    /// unless `no_stack`; on the opponent's Pokémon an effect of that Ability: `counters_ok`).
+    fn checkup_status_extra(&self, pool: &Pool) -> [[u8; 2]; 2] {
+        let mut out = [[0u8; 2]; 2];
+        let mut add = |me: &Game, kind: u8, by: usize, st: Status, n: u8, side: Sides, filter: FRef| {
+            let k = match st {
+                Status::Poisoned => 0,
+                Status::Burned => 1,
+                _ => return,
+            };
+            for q in 0..2 {
+                let pl = &me.p[q];
+                if pl.n == 0 || pl.need_active || pl.status & st.bit() == 0 || (side == Sides::Own && q != by) || (side == Sides::Opp && q == by) {
+                    continue;
+                }
+                if me.pmatch_r(pool, filter, q, 0) && (kind == fx::STADIUM || me.counters_ok(pool, kind, by, q, 0)) {
+                    out[q][k] = out[q][k].saturating_add(n);
+                }
+            }
+        };
+        for e in self.stadium_effects(pool) {
+            if let Effect::CheckupExtra { status: Some(st), n, side, filter, .. } = *e {
+                add(self, fx::STADIUM, self.stadium_owner as usize, st, n, side, filter);
+            }
+        }
+        for r in 0..2 {
+            let mut seen = [u16::MAX; MAX_SLOTS];
+            for t in 0..self.p[r].n as usize {
+                let Some(ab) = self.passive_on(pool, r, t) else { continue };
+                if ab.no_stack {
+                    let nid = pool.card(self.p[r].slots[t].top()).name_id;
+                    if seen.contains(&nid) {
+                        continue;
+                    }
+                    seen[t] = nid;
+                }
+                for e in &ab.effects {
+                    if let Effect::CheckupExtra { status: Some(st), n, side, filter, active_only } = *e {
+                        if !active_only || (t == 0 && !self.p[r].need_active) {
+                            add(self, fx::ABILITY, r, st, n, side, filter);
+                        }
+                    }
+                }
+            }
+        }
+        out
+    }
+
+    /// [R5 P2, F38] `n` counters on each Pokémon of `side` (relative to player `by`) matching `filter`.
+    fn checkup_extra_each(&mut self, pool: &Pool, kind: u8, by: usize, side: Sides, filter: FRef, n: u8) {
+        for q in 0..2 {
+            if (side == Sides::Own && q != by) || (side == Sides::Opp && q == by) {
+                continue;
+            }
+            for s in 0..self.p[q].n as usize {
+                if (s == 0 && self.p[q].need_active) || !self.pmatch_r(pool, filter, q, s) {
+                    continue;
+                }
+                if kind == fx::STADIUM || self.counters_ok(pool, kind, by, q, s) {
+                    self.p[q].slots[s].damage += n as u16 * 10;
+                }
+            }
+        }
+    }
+
+    /// [R5 P2, F38] after inflicting `st` on q's Active: a Poisoning with `counters` places that many each
+    /// Checkup (a new Poisoning replaces the old amount; `inflict` resets it to the normal 1).
+    #[inline]
+    fn set_poison_n(&mut self, q: usize, st: Status, counters: u8) {
+        if st == Status::Poisoned && counters > 0 && self.p[q].status & POISON != 0 {
+            self.p[q].poison_n = counters;
+        }
+    }
+
+    /// [R5 P2, F53] after pass 0: if the attack flipped coins (a coin op of pass 0 ran) and the attacker has a
+    /// working ToolReflip (once per turn if so printed), its owner may flip them all again (YesNo). Only for
+    /// attacks whose pass 0 is scalers only (re-running them is exact). Returns true if the YesNo opened.
+    fn reflip_offer(&mut self, pool: &Pool) -> bool {
+        if self.atk.no_reflip {
+            return false;
+        }
+        self.atk.no_reflip = true;
+        let p = self.cur as usize;
+        let ad = &pool.card(self.atk.card).attacks[self.atk.atk as usize];
+        let mut flipped = false;
+        for (i, e) in ad.effects.iter().enumerate() {
+            if ad.pass0 & (1u64 << (i & 63)) != 0 {
+                if !e.is_scaler() {
+                    return false;
+                }
+                flipped |= self.atk_is_on(i) && matches!(e, Effect::Flip | Effect::CoinDamage { flips: 1.., .. } | Effect::CoinOrFail | Effect::CoinUntilTails { .. });
+            }
+        }
+        let Some(sa) = self.attacker_slot() else { return false };
+        if !flipped {
+            return false;
+        }
+        let sl = self.p[p].slots[sa];
+        let turn = self.turn;
+        for (from, e) in self.attached_fx(pool, p, &sl) {
+            if let Effect::ToolReflip { once_per_turn } = *e {
+                if once_per_turn && self.p[p].reflip_turn == turn {
+                    continue;
+                }
+                let idx = pool.card(from).effects.iter().position(|x| matches!(x, Effect::ToolReflip { .. })).unwrap_or(0);
+                self.open_yesno(p, Purpose::Effect, EffRef { card: from, list: 0, idx: idx as u8 }, 0);
+                return true;
+            }
+        }
+        false
+    }
+
+    /// [R5 P2, F53] "begin flipping those coins again": pass 0 restarts (the RNG goes on).
+    fn reflip_restart(&mut self, pool: &Pool, once_per_turn: bool) {
+        let p = self.cur as usize;
+        if once_per_turn {
+            self.p[p].reflip_turn = self.turn;
+        }
+        self.reset_registers();
+        self.atk.dmg = pool.card(self.atk.card).attacks[self.atk.atk as usize].damage as i32;
+        self.atk.flags = 0;
+        self.atk.on = u64::MAX;
+        self.atk.idx = 0;
+        self.atk.pass = 0;
+        // a printed "once": offered again only without once_per_turn
+        self.atk.no_reflip = once_per_turn;
     }
 
     fn next_turn(&mut self) {

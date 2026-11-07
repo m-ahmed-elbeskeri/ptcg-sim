@@ -446,8 +446,12 @@
  "sv6pt5-9": {
   "attacks": {
    "Suction": {
-    "effects": [],
-    "approx": "needs-R5: heal from this Pokémon the amount of damage done to the opponent's Active; left out (weaker)"
+    "effects": [
+     {
+      "op": "HealSelf",
+      "from_damage": true
+     }
+    ]
    },
    "Anachronism Repulsor": {
     "effects": [
@@ -498,8 +502,12 @@
  "sv8-25": {
   "attacks": {
    "Leech Life": {
-    "effects": [],
-    "approx": "needs-R5: heal from this Pokémon the amount of damage done to the opponent's Active; left out (weaker)"
+    "effects": [
+     {
+      "op": "HealSelf",
+      "from_damage": true
+     }
+    ]
    },
    "Turbulent Wings": {
     "effects": [
@@ -2033,8 +2041,13 @@
  "sv9-2": {
   "attacks": {
    "Harden": {
-    "effects": [],
-    "approx": "needs-R5: prevent attack damage of 60 or less during the opponent's next turn; left out (weaker)"
+    "effects": [
+     {
+      "op": "Shield",
+      "damage": true,
+      "max_damage": 60
+     }
+    ]
    }
   }
  },
@@ -2750,8 +2763,12 @@
  "sv9-4": {
   "attacks": {
    "Leech Life": {
-    "effects": [],
-    "approx": "needs-R5: heal from this Pokémon the amount of damage done to the opponent's Active; left out (weaker)"
+    "effects": [
+     {
+      "op": "HealSelf",
+      "from_damage": true
+     }
+    ]
    }
   }
  },
@@ -2828,8 +2845,12 @@
  "sv6-13": {
   "attacks": {
    "Giga Drain": {
-    "effects": [],
-    "approx": "needs-R5: heal from this Pokémon the amount of damage done to the opponent's Active; left out (weaker)"
+    "effects": [
+     {
+      "op": "HealSelf",
+      "from_damage": true
+     }
+    ]
    }
   }
  }

@@ -106,9 +106,13 @@
  "me3-65": {
   "attacks": {
    "Earthquake": {
-    "effects": [],
-    "damage": 0,
-    "approx": "30 damage to each of your own Benched Pokémon (only) can't be expressed (SpreadBench both would also hit the opponent's Bench); the attack does nothing so it is never stronger than printed"
+    "effects": [
+     {
+      "op": "SpreadBench",
+      "amount": 30,
+      "side": "Own"
+     }
+    ]
    }
   }
  },
@@ -396,8 +400,13 @@
  "me55-123": {
   "attacks": {
    "Swirling Resentment": {
-    "effects": [],
-    "approx": "'place damage counters until its remaining HP is 50' is not in the language; does nothing"
+    "effects": [
+     {
+      "op": "CountersToHp",
+      "hp": 50,
+      "where": "Active"
+     }
+    ]
    }
   }
  },
@@ -796,8 +805,12 @@
  "sv8-156": {
   "attacks": {
    "Now You're in My Power": {
-    "effects": [],
-    "approx": "changing the Defending Pokémon's Weakness to Colorless until the end of your next turn is not in the language; does nothing"
+    "effects": [
+     {
+      "op": "DefenderWeakness",
+      "etype": "Colorless"
+     }
+    ]
    }
   }
  },
@@ -1987,10 +2000,10 @@
     "effects": [
      {
       "op": "Status",
-      "status": "Poisoned"
+      "status": "Poisoned",
+      "counters": 2
      }
-    ],
-    "approx": "Poison with 2 counters per Checkup is not in the language; normal Poison (weaker)"
+    ]
    }
   }
  },
@@ -2660,16 +2673,28 @@
   },
   "attacks": {
    "Mochi Rush": {
-    "effects": [],
-    "approx": "'during your next turn this attack does 50 more damage' is not in the language; left out (weaker)"
+    "effects": [
+     {
+      "op": "BoostNext",
+      "amount": 50,
+      "this_attack": true
+     }
+    ]
    }
   }
  },
  "svp-129": {
   "ability": {
    "trigger": "Passive",
-   "effects": [],
-   "approx": "extra Poison counters during Pokémon Checkup are not in the language; does nothing"
+   "effects": [
+    {
+     "op": "CheckupExtra",
+     "status": "Poisoned",
+     "n": 5,
+     "side": "Opp",
+     "active_only": true
+    }
+   ]
   },
   "attacks": {
    "Poison Chain": {

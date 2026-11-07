@@ -93,10 +93,10 @@
     "effects": [
      {
       "op": "Status",
-      "status": "Poisoned"
+      "status": "Poisoned",
+      "counters": 4
      }
-    ],
-    "approx": "Poison places 1 damage counter during Pokémon Checkup instead of 4: no per-Poison counter amount in the language"
+    ]
    },
    "Stealthy Sting": {
     "effects": [
@@ -132,8 +132,10 @@
      "amount": 10
     }
    ],
-   "approx": "only when Spiritomb itself is the damaged Active Darkness Pokémon; other Active Darkness Pokémon don't trigger it (OnDamaged watches only its own Pokémon)",
-   "active_only": true
+   "active_only": true,
+   "watch": {
+    "type": "Darkness"
+   }
   },
   "attacks": {
    "Mountain Breaker": {
@@ -385,10 +387,10 @@
     "effects": [
      {
       "op": "Status",
-      "status": "Poisoned"
+      "status": "Poisoned",
+      "counters": 8
      }
-    ],
-    "approx": "Poison places 1 damage counter during Pokémon Checkup instead of 8: no per-Poison counter amount in the language"
+    ]
    }
   }
  },
@@ -540,8 +542,13 @@
  "sv6-117": {
   "attacks": {
    "Dastardly Jab": {
-    "effects": [],
-    "approx": "not encoded: 'put counters until its remaining HP is 10' has no op; does nothing"
+    "effects": [
+     {
+      "op": "CountersToHp",
+      "hp": 10,
+      "where": "Active"
+     }
+    ]
    }
   }
  },
@@ -1237,10 +1244,10 @@
     "effects": [
      {
       "op": "Status",
-      "status": "Poisoned"
+      "status": "Poisoned",
+      "counters": 16
      }
-    ],
-    "approx": "Poison places 1 damage counter during Pokémon Checkup instead of 16: no per-Poison counter amount in the language"
+    ]
    }
   }
  },
@@ -1530,8 +1537,12 @@
   },
   "attacks": {
    "Rowdy Hammer": {
-    "effects": [],
-    "approx": "not encoded: 'during your next turn this Pokémon's attacks do 150 more' has no op"
+    "effects": [
+     {
+      "op": "BoostNext",
+      "amount": 150
+     }
+    ]
    }
   }
  },
@@ -2016,8 +2027,13 @@
  "sv7-80": {
   "attacks": {
    "Chi-Atsu": {
-    "effects": [],
-    "approx": "not encoded: 'put counters until its remaining HP is 50' has no op; does nothing"
+    "effects": [
+     {
+      "op": "CountersToHp",
+      "hp": 50,
+      "where": "Active"
+     }
+    ]
    },
    "Yoga Kick": {
     "effects": [
@@ -2809,8 +2825,17 @@
  "sv10-96": {
   "ability": {
    "trigger": "Passive",
-   "effects": [],
-   "approx": "not encoded: Checkup counters on each of the opponent's Basic Pokémon while Active have no op"
+   "effects": [
+    {
+     "op": "CheckupExtra",
+     "n": 2,
+     "side": "Opp",
+     "filter": {
+      "stage": 0
+     },
+     "active_only": true
+    }
+   ]
   },
   "attacks": {
    "Demolition Tackle": {

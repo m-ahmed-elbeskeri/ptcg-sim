@@ -335,8 +335,12 @@
  "sv10-146": {
   "attacks": {
    "Strong Bash": {
-    "effects": [],
-    "approx": "retaliation equal to the damage taken not expressible (RetaliateNext is a fixed count); left out (weaker)"
+    "effects": [
+     {
+      "op": "RetaliateNext",
+      "equal": true
+     }
+    ]
    }
   }
  },
@@ -1028,11 +1032,11 @@
    "Dual Headbutt": {
     "effects": [
      {
-      "op": "PlaceOwnCounters",
-      "n": 1
+      "op": "Snipe",
+      "amount": 10,
+      "side": "Own"
      }
-    ],
-    "approx": "the 10 damage goes to this Pokemon as 1 counter instead of to a chosen Benched Pokemon (also when the Bench is empty)"
+    ]
    }
   }
  },
@@ -1589,19 +1593,16 @@
    "Photon Bullets": {
     "effects": [
      {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "OppActiveEx"
-      },
-      "n": 1
-     },
-     {
-      "op": "BonusDamage",
-      "amount": 50
+      "op": "DamageEach",
+      "amount": 50,
+      "side": "Opp",
+      "where": "Any",
+      "filter": {
+       "ex": true
+      }
      }
     ],
-    "damage": 0,
-    "approx": "only the Active Pokemon ex is hit; the 50 to each Benched Pokemon ex is left out (needs SpreadBench with a filter; weaker)"
+    "damage": 0
    },
    "Psychic Powers": {
     "effects": [
@@ -1625,13 +1626,12 @@
    "Mischievous Hands": {
     "effects": [
      {
-      "op": "DamageMulti",
-      "targets": 2,
-      "amount": 30,
-      "ignore_wr": true
+      "op": "PlaceCounters",
+      "n": 3,
+      "where": "Any",
+      "targets": 2
      }
-    ],
-    "approx": "30 damage (no W/R) instead of 3 damage counters: damage reductions / damage prevention apply, and my +damage effects apply on the Active"
+    ]
    },
    "Ghostly Trip": {
     "effects": [
@@ -1811,8 +1811,13 @@
     ]
    },
    "Barite Jail": {
-    "effects": [],
-    "approx": "'counters on each Benched Pokemon until its remaining HP is 100' not expressible; no effect (weaker)"
+    "effects": [
+     {
+      "op": "CountersToHp",
+      "hp": 100,
+      "where": "EachBench"
+     }
+    ]
    }
   }
  },
@@ -2423,8 +2428,12 @@
  "sv7-44": {
   "ability": {
    "trigger": "Passive",
-   "effects": [],
-   "approx": "not encoded: needs 'prevent attack damage if it is 200 or more'; weaker"
+   "effects": [
+    {
+     "op": "PassivePreventIfGe",
+     "n": 200
+    }
+   ]
   },
   "attacks": {
    "Hard Crunch": {
@@ -2539,9 +2548,17 @@
  },
  "sv5-41": {
   "ability": {
-   "trigger": "Passive",
-   "effects": [],
-   "approx": "not encoded: needs a this-turn damage bonus for this Pokemon only (TurnBonus applies to every attacker of mine, which would be stronger); weaker"
+   "trigger": "Activated",
+   "effects": [
+    {
+     "op": "PlaceOwnCounters",
+     "n": 5
+    },
+    {
+     "op": "BoostThisTurn",
+     "amount": 120
+    }
+   ]
   },
   "attacks": {
    "Giant Wave": {

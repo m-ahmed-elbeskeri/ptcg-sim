@@ -512,9 +512,12 @@
      {
       "op": "SelfStatus",
       "status": "Asleep"
+     },
+     {
+      "op": "BoostNext",
+      "amount": 100
      }
-    ],
-    "approx": "needs-R5: 'during your next turn this Pokémon's attacks do 100 more damage' is not in the language; left out (weaker)"
+    ]
    }
   }
  },
@@ -1165,8 +1168,13 @@
  "rsv10pt5-73": {
   "attacks": {
    "Focus Energy": {
-    "effects": [],
-    "approx": "needs-R5: 'during your next turn Hyper Fang's base damage is 240' is not in the language; does nothing (weaker)"
+    "effects": [
+     {
+      "op": "BoostNext",
+      "amount": 160,
+      "attack": "Hyper Fang"
+     }
+    ]
    },
    "Hyper Fang": {
     "effects": [
@@ -2307,9 +2315,12 @@
  "me5-58": {
   "attacks": {
    "Plunging Headbutt": {
-    "effects": [],
-    "damage": 0,
-    "approx": "needs-R5: the drawback 'during the opponent's next turn this Pokémon takes 100 more damage' is not in the language; the attack does nothing (weaker; 210 without the drawback would be stronger)"
+    "effects": [
+     {
+      "op": "SelfVulnerableNext",
+      "amount": 100
+     }
+    ]
    }
   }
  },

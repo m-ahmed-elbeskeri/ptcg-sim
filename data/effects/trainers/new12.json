@@ -2,11 +2,31 @@
  "_doc": "new12",
  "Adversity Policy": {
   "effects": [],
-  "approx": "needs-R5: on_damaged condition 'the holder has Weakness to the opponent's Active's type'; the Draw 3 is left out (it would be stronger without the condition); does nothing"
+  "on_damaged": [
+   {
+    "op": "SkipUnless",
+    "cond": {
+     "c": "WeakToAttacker"
+    },
+    "n": 1
+   },
+   {
+    "op": "Draw",
+    "n": 3
+   }
+  ]
  },
  "Amulet of Hope": {
   "effects": [],
-  "approx": "needs-R5: Tool trigger when the holder is Knocked Out by attack damage (on_damaged has no ko_only); the search for 3 cards is left out; does nothing"
+  "active_only": false,
+  "ko_only": true,
+  "on_damaged": [
+   {
+    "op": "Search",
+    "n": 3,
+    "filter": {}
+   }
+  ]
  },
  "Anthea & Concordia": {
   "effects": [
