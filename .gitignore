@@ -16,3 +16,6 @@ __pycache__/
 /decks/evolved*/
 /decks/elites/
 /decks/ablation/
+
+# agent worktrees
+/.claude/
