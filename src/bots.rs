@@ -1208,6 +1208,29 @@ pub fn hint_choice(pool: &Pool, g: &Game, legal: &[Action]) -> Option<Action> {
         }
     }
     // ---- R5 P5 ----
+    // ---- FINAL C ---- which of 2 Pokémon Tools goes: my less useful one / the opponent's more useful one
+    if let Some(a) = hint_final_c(pool, g, legal) {
+        return Some(a);
+    }
+    fn hint_final_c(pool: &Pool, g: &Game, legal: &[Action]) -> Option<Action> {
+        let Phase::Choose(q) = g.phase else { return None };
+        let q = q as usize;
+        let ch = &g.choice;
+        if ch.kind != ChoiceKind::PickOpt || !pool.feat.multi_tool {
+            return None;
+        }
+        let (t, s) = match (ch.purpose, g.choice_effect(pool)) {
+            (Purpose::ToolExcess, _) => (q, ch.ctx_slot as usize),
+            (Purpose::Effect, Some(Effect::DiscardTargetTool)) => (1 - q, ch.ctx_slot as usize),
+            (Purpose::Effect, Some(Effect::DiscardTools { .. })) if ch.step == 2 => ((ch.cardx >> 4) as usize & 1, (ch.cardx & 15) as usize),
+            _ => return None,
+        };
+        let sl = g.p[t].slots.get(s)?;
+        let (a, b) = (hint_search_score(pool, g, t, sl.tool), hint_search_score(pool, g, t, sl.tool2));
+        // discard option k: the lower-valued one of mine, the higher-valued one of the opponent's
+        let k = if (t == q) == (b < a) { 1 } else { 0 };
+        legal.contains(&Action::PickOpt(k)).then_some(Action::PickOpt(k))
+    }
     let Phase::Choose(q) = g.phase else { return None };
     let q = q as usize;
     let o = 1 - q;
@@ -1574,6 +1597,10 @@ pub fn evaluate(pool: &Pool, g: &Game, me: usize) -> f32 {
                 v += best_attack_damage(pool, g, q, 0, true) * 0.35;
             }
             if s.tool != NONE {
+                v += 8.0;
+            }
+            // ---- FINAL C ---- a second Tool (Multi Adapter)
+            if s.tool2 != NONE {
                 v += 8.0;
             }
         }

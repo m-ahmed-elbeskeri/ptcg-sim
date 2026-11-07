@@ -175,6 +175,9 @@ pub struct Slot {
     pub dly_turn: u16,
     // ---- R5 P4 ----
     // ---- R5 P5 ----
+    // ---- FINAL C ----
+    /// a second Pokémon Tool (Rotom ex Multi Adapter: `PassiveToolSlots`); NONE unless `tool` is set too
+    pub tool2: u16,
 }
 
 /// [P2] `Slot.dm_boost_atk`: every attack (an attack's boost) / every attack, kept on the Bench (an Ability's)
@@ -248,6 +251,8 @@ impl Slot {
         dly_turn: 0,
         // ---- R5 P4 ----
         // ---- R5 P5 ----
+        // ---- FINAL C ----
+        tool2: NONE,
     };
     pub fn new(card: u16, turn: u16) -> Slot {
         let mut s = Slot::EMPTY;
@@ -296,6 +301,42 @@ impl Slot {
         self.dly_turn = 0;
         // ---- R5 P4 ----
         // ---- R5 P5 ----
+    }
+    // ---- FINAL C ---- Pokémon Tools (up to 2 with Multi Adapter)
+    /// The attached Pokémon Tools (`tool`, then `tool2`; NONE = empty).
+    #[inline]
+    pub fn tools(&self) -> [u16; 2] {
+        [self.tool, self.tool2]
+    }
+    /// How many Pokémon Tools are attached.
+    #[inline]
+    pub fn n_tools(&self) -> usize {
+        (self.tool != NONE) as usize + (self.tool2 != NONE) as usize
+    }
+    /// Attach Tool `c` in the first free place (the caller checked there is room).
+    #[inline]
+    pub fn add_tool(&mut self, c: u16) {
+        if self.tool == NONE {
+            self.tool = c;
+        } else {
+            self.tool2 = c;
+        }
+    }
+    /// Take Tool `c` off (the second one moves up); false if it isn't attached.
+    #[inline]
+    pub fn remove_tool(&mut self, c: u16) -> bool {
+        if c == NONE {
+            return false;
+        }
+        if self.tool2 == c {
+            self.tool2 = NONE;
+        } else if self.tool == c {
+            self.tool = self.tool2;
+            self.tool2 = NONE;
+        } else {
+            return false;
+        }
+        true
     }
 }
 
@@ -587,6 +628,13 @@ pub enum Purpose {
     // ---- R5 P3 ----
     // ---- R5 P4 ----
     // ---- R5 P5 ----
+    // ---- FINAL C ----
+    /// a "you may" PassiveKoTo (Huntail Diver's Catch): the KO'd Pokémon's cards in `Game.koto` (now in the
+    /// discard pile) go to the owner's hand instead (Yes)
+    KoToYes,
+    /// a Pokémon of the chooser (`ctx_slot`) has 2 Pokémon Tools but may have only 1 (Multi Adapter went away):
+    /// PickOpt 0 / 1 = discard `tool` / `tool2`
+    ToolExcess,
 }
 
 /// Pointer to an immutable effect in the Pool: `list` 0 trainer effects, 1 ability,
@@ -869,7 +917,18 @@ pub struct Game {
     pub onattach_p: u8,
     /// [P5] F45: bit s = my slot s was healed by the last HealAll (`ESlot::SelAll`)
     pub heal_mask: u16,
+    // ---- FINAL C ----
+    /// a "you may" PassiveKoTo (Huntail) waiting for its owner's answer (`next_promote` asks): the cards that
+    /// went to `koto_p`'s discard pile, in groups (one per KO'd Pokémon) ending at `koto_end[g]`
+    pub koto: [u16; MAX_KOTO],
+    pub koto_end: [u8; MAX_KOTO_G],
+    pub koto_ng: u8,
+    pub koto_p: u8,
 }
+
+/// [FINAL C] `Game.koto` capacity (cards / KO'd Pokémon); more go to the discard pile as usual
+pub const MAX_KOTO: usize = 12;
+pub const MAX_KOTO_G: usize = 3;
 
 pub const MAX_COPY_SRC: usize = 10;
 /// Action::Attack codes >= this are Memory Helix attacks: ATK_BENCH | bench slot << 3 | attack (F25)
@@ -906,6 +965,10 @@ pub mod ev {
     pub const TO_BENCH: u8 = 3;
     /// a Benched Pokémon of the turn player moved to the Active Spot (event Pokémon = the new Active)
     pub const MOVED_UP: u8 = 4;
+    // ---- FINAL C ----
+    /// a card with a `MilledByOpp` ability was discarded from its owner's deck by the turn player's effect
+    /// (`TrigRec.card` = that card, `owner` = its owner; no Pokémon in play)
+    pub const MILLED: u8 = 5;
 }
 
 pub const MAX_DELAYED: usize = 3;

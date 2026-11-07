@@ -1867,8 +1867,14 @@
  "me2-29": {
   "ability": {
    "trigger": "Passive",
-   "effects": [],
-   "approx": "2 Pokémon Tools per Pokémon not in the language; left out"
+   "effects": [
+    {
+     "op": "PassiveToolSlots",
+     "filter": {
+      "name_has": "Rotom"
+     }
+    }
+   ]
   },
   "attacks": {
    "Thunderbolt": {
@@ -2149,6 +2155,9 @@
       "n": 2
      },
      {
+      "op": "SwitchSelf"
+     },
+     {
       "op": "Attach",
       "from": "Hand",
       "n": 2,
@@ -2159,12 +2168,8 @@
       "to": {
        "where": "Self"
       }
-     },
-     {
-      "op": "SwitchSelf"
      }
-    ],
-    "approx": "the Energy is attached just before the switch: the same result, except that while the Defending-Pokémon lock 'no Energy from hand' (Cursed Roots) is on it, nothing can be attached (weaker)"
+    ]
    },
    "Thunder Lance": {
     "effects": [
@@ -2718,9 +2723,13 @@
  },
  "me4-63": {
   "ability": {
-   "trigger": "Passive",
-   "effects": [],
-   "approx": "trigger 'discarded from the deck by the opponent: mill 8' not in the language; left out"
+   "trigger": "MilledByOpp",
+   "effects": [
+    {
+     "op": "MillOpp",
+     "n": 8
+    }
+   ]
   },
   "attacks": {
    "Special Whip": {

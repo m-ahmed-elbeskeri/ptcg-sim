@@ -997,6 +997,32 @@ Reforged Axe `[BeforeDamage 1, DiscardTools{who: Self, all}, FailUnless XGe 1]`;
 - Event-trigger abilities (F43 `OppEvolveFromHand`, …) honour `no_stack`: one working copy per ability name triggers
   (Team Rocket's Ampharos Darkest Impulse).
 
+### Final round C (tests/final_c.rs)
+
+- Ability trigger `"MilledByOpp"` (Ferrothorn Startling Drop): during the opponent's turn this card is discarded
+  from my deck by an effect of their attack, Ability, Item or Supporter (`MillOpp`, the opponent's part of
+  `MillBoth`, a `Search` of my deck with `dest: Discard` or `rest: Discard`; not a Stadium, Tool or Energy, not my
+  own effects). The card's ability effects run for me through the trigger queue after the effect that milled it
+  (no ability lock applies: the card is in the discard pile). `{"trigger": "MilledByOpp", "effects": [{"op": "MillOpp", "n": 8}]}`.
+- Ability trigger `"OnCheckup"` (Snorlax Good Sleep): runs during Pokémon Checkup after the Special Conditions
+  (each player's after their Ability counters, the turn player first), its `Require`s decide; no choices inside.
+  `[{"op":"Require","cond":{"c":"SelfMatch","filter":{"status":["Asleep"]}}},{"op":"HealFull"}]` = "if this
+  Pokémon remains Asleep, heal all damage from it".
+- `PassiveKoTo{…, "optional": true}` ("you may", Huntail Diver's Catch; needs `cards` and `dest: Hand`): the
+  matching attached cards go to the discard pile with the KO, then (before any promotion) the owner answers Yes /
+  No (`Purpose::KoToYes`, one question per KO'd Pokémon); Yes puts them into the hand.
+- Passive `PassiveToolSlots{filter}` (Rotom ex Multi Adapter `{"name_has":"Rotom"}`): each of my Pokémon matching
+  may have 2 Pokémon Tools (`Slot.tool2`; copies don't add up). Both Tools' effects, `on_damaged`, `end_turn`,
+  `prize_reduce` and attacks apply (the second Tool's attacks are `Action::Attack(ATK_TOOL | 4 | j)`; a Tool has at
+  most 4 attacks); attach legality, `Count Tools`, `has_card`, KO / removal / card counting see both. A Tool
+  discard that hits a Pokémon with 2 different Tools asks which (`DiscardTools`: PickOpt after the Pokémon pick,
+  the same Pokémon may be picked again; `DiscardTargetTool`: PickOpt). When the ability goes away (Knock Out,
+  ability lock, …) the owner discards 1 of the 2 (`Purpose::ToolExcess`, PickOpt 0 / 1), checked after Knock Outs
+  (before promotions) and at the end of every step; until then only the first Tool works.
+- An attack's `Attach{to: {where: Self}}` attaches to the Attacking Pokémon wherever it is (Return Charge
+  `[SkipUnless BenchHas 1 n:2, SwitchSelf, Attach{from: Hand, n: 2, filter: Basic Lightning, to: Self}]`: the
+  switch first, so a "no Energy from hand onto the Defending Pokémon" lock is left behind with the Active Spot).
+
 ## Not yet in the language
 
 If a card needs one of these, encode what you can, add an `approx` note, and list the missing op in your report:

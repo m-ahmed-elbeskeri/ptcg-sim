@@ -26,8 +26,21 @@
  "sv10-55": {
   "ability": {
    "trigger": "Passive",
-   "effects": [],
-   "approx": "PassiveKoTo{cards, ko} would do it, but it has no 'you may' (the Energy would always go to the hand); left out, does nothing (weaker)"
+   "effects": [
+    {
+     "op": "PassiveKoTo",
+     "dest": "Hand",
+     "by_attack": true,
+     "optional": true,
+     "cards": {
+      "kind": "BasicEnergy",
+      "type": "Water"
+     },
+     "ko": {
+      "type": "Water"
+     }
+    }
+   ]
   }
  },
  "me1-33": {

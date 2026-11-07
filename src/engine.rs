@@ -172,6 +172,10 @@ pub fn tool_mods(pool: &Pool, s: &Slot) -> (u16, u8) {
     if s.tool != NONE {
         add(s.tool);
     }
+    // ---- FINAL C ----
+    if s.tool2 != NONE {
+        add(s.tool2);
+    }
     if pool.feat.energy_effects {
         for &c in &s.energy[..s.n_energy as usize] {
             add(c);
@@ -251,7 +255,8 @@ pub struct AttachedFx<'a> {
     pool: &'a Pool,
     it: std::slice::Iter<'a, Effect>,
     card: u16,
-    rest: [u16; MAX_ENERGY],
+    /// [FINAL C] + 1: a second Tool first
+    rest: [u16; MAX_ENERGY + 1],
     n: u8,
     k: u8,
 }
@@ -397,6 +402,11 @@ impl Game {
             onattach_uid: 0,
             onattach_p: 0,
             heal_mask: 0,
+            // ---- FINAL C ----
+            koto: [NONE; MAX_KOTO],
+            koto_end: [0; MAX_KOTO_G],
+            koto_ng: 0,
+            koto_p: 0,
             attack_only: false,
             eot: 0,
             after: After::Checkup,
@@ -508,15 +518,46 @@ impl Game {
         self.stadium_effects(pool).iter().any(|e| matches!(e, Effect::NoTools))
     }
 
+    // ---- FINAL C ---- Multi Adapter (2 Pokémon Tools)
+    /// May player q's Pokémon `sl` have 2 Pokémon Tools (a working `PassiveToolSlots` of q's matches it)?
+    #[inline]
+    pub fn tool2_works(&self, pool: &Pool, q: usize, sl: &Slot) -> bool {
+        pool.feat.multi_tool && self.multi_tool_slots(pool, q, |f| self.pmatch_r_sl(pool, f, q, sl))
+    }
+    /// Does a working `PassiveToolSlots` of player q's have a filter for which `ok` holds?
+    fn multi_tool_slots(&self, pool: &Pool, q: usize, ok: impl Fn(FRef) -> bool) -> bool {
+        (0..self.p[q].n as usize).any(|t| {
+            let top = self.p[q].slots[t].top();
+            pool.card(top).ability.as_ref().map_or(false, |a| a.effects.iter().any(|e| matches!(e, Effect::PassiveToolSlots { .. })))
+                && self.passive_on(pool, q, t).map_or(false, |a| a.effects.iter().any(|e| matches!(*e, Effect::PassiveToolSlots { filter } if ok(filter))))
+        })
+    }
+    /// Can a Pokémon Tool be attached to player q's slot s (no Tool yet, or 1 and Multi Adapter allows 2)?
+    #[inline]
+    pub fn tool_room(&self, pool: &Pool, q: usize, s: usize) -> bool {
+        let sl = &self.p[q].slots[s];
+        sl.tool == NONE || (pool.feat.multi_tool && sl.tool2 == NONE && self.multi_tool_slots(pool, q, |f| self.pmatch_r(pool, f, q, s)))
+    }
+    /// The Tool cards attached to q's Pokémon `sl` that work (the second one only while it may have 2).
+    #[inline]
+    pub fn tools_on(&self, pool: &Pool, q: usize, sl: &Slot) -> [u16; 2] {
+        [sl.tool, if sl.tool2 != NONE && self.tool2_works(pool, q, sl) { sl.tool2 } else { NONE }]
+    }
+
     /// The effects of the cards attached to player q's Pokémon `sl` (F41): its Tool's effects (unless a
     /// NoTools Stadium is in play), then each attached Energy card's `effects` (when `feat.energy_effects`),
     /// each part only while the holder matches that card's `holder` rule. Items are (source card, effect).
     #[inline]
     pub fn attached_fx<'a>(&self, pool: &'a Pool, q: usize, sl: &Slot) -> AttachedFx<'a> {
-        let mut it = AttachedFx { pool, it: [].iter(), card: NONE, rest: [NONE; MAX_ENERGY], n: 0, k: 0 };
+        let mut it = AttachedFx { pool, it: [].iter(), card: NONE, rest: [NONE; MAX_ENERGY + 1], n: 0, k: 0 };
         if sl.tool != NONE && !self.tools_off(pool) && self.holder_sl(pool, sl.tool, q, sl) {
             it.it = pool.card(sl.tool).effects.iter();
             it.card = sl.tool;
+        }
+        // ---- FINAL C ---- the second Tool (Multi Adapter), only while the Pokémon may hold 2
+        if sl.tool2 != NONE && !self.tools_off(pool) && self.holder_sl(pool, sl.tool2, q, sl) && self.tool2_works(pool, q, sl) {
+            it.rest[0] = sl.tool2;
+            it.n = 1;
         }
         if pool.feat.energy_effects {
             for &c in &sl.energy[..sl.n_energy as usize] {
@@ -788,7 +829,7 @@ impl Game {
                 return false;
             }
         }
-        if !x.has_card.is_none() && !(sl.energy[..sl.n_energy as usize].iter().any(|&c| self.cmatch_r(pool, x.has_card, c)) || (sl.tool != NONE && self.cmatch_r(pool, x.has_card, sl.tool))) {
+        if !x.has_card.is_none() && !(sl.energy[..sl.n_energy as usize].iter().any(|&c| self.cmatch_r(pool, x.has_card, c)) || (sl.tool != NONE && self.cmatch_r(pool, x.has_card, sl.tool)) || (sl.tool2 != NONE && self.cmatch_r(pool, x.has_card, sl.tool2))) {
             return false;
         }
         if let Some(m) = x.status {
@@ -895,7 +936,8 @@ impl Game {
                 });
                 mask.get().count_ones() as i32
             }
-            Count::Tools { side, wh } => slots(side, wh, &|q, s| (self.p[q].slots[s].tool != NONE) as i32),
+            // [FINAL C] Multi Adapter: up to 2 per Pokémon
+            Count::Tools { side, wh } => slots(side, wh, &|q, s| self.p[q].slots[s].n_tools() as i32),
             Count::Statuses { side, wh } => slots(side, wh, &|q, s| {
                 let pl = &self.p[q];
                 if s == 0 && !pl.need_active {
@@ -1258,7 +1300,7 @@ impl Game {
             return;
         }
         let sl = pl.slots[s];
-        let mut cards = [NONE; 3 + MAX_ENERGY + 1];
+        let mut cards = [NONE; 3 + MAX_ENERGY + 2];
         let mut k = 0;
         for i in 0..sl.depth as usize {
             cards[k] = sl.stack[i];
@@ -1268,9 +1310,12 @@ impl Game {
             cards[k] = sl.energy[i];
             k += 1;
         }
-        if sl.tool != NONE {
-            cards[k] = sl.tool;
-            k += 1;
+        // [FINAL C] both Tools
+        for t in sl.tools() {
+            if t != NONE {
+                cards[k] = t;
+                k += 1;
+            }
         }
         let track = self.track_info;
         for &c in &cards[..k] {
@@ -1983,11 +2028,11 @@ impl Game {
         let d = pool.card(c);
         if d.kind == Kind::Tool {
             // F51: an Attach of a Pokémon Tool (the recipient rules let only a Pokémon without a Tool get it)
-            let pl = &mut self.p[q];
-            if pl.slots[s].tool == NONE {
-                pl.slots[s].tool = c;
+            // [FINAL C] a second Tool where Multi Adapter allows it
+            if self.tool_room(pool, q, s) {
+                self.p[q].slots[s].add_tool(c);
             } else {
-                pl.discard.push(c);
+                self.p[q].discard.push(c);
             }
             return;
         }
@@ -2221,7 +2266,7 @@ impl Game {
             Cond::SelfHasCard { ref filter } => {
                 target < me.n as usize && {
                     let sl = &me.slots[target];
-                    sl.energy[..sl.n_energy as usize].iter().any(|&c| self.cmatch(pool, filter, c)) || (sl.tool != NONE && self.cmatch(pool, filter, sl.tool))
+                    sl.energy[..sl.n_energy as usize].iter().any(|&c| self.cmatch(pool, filter, c)) || sl.tools().iter().any(|&t| t != NONE && self.cmatch(pool, filter, t))
                 }
             }
             Cond::SelfHasStatus => target == 0 && !me.need_active && me.status != 0,
@@ -2485,7 +2530,8 @@ impl Game {
     fn tool_recipient(&self, pool: &Pool) -> bool {
         let q = self.choice.who as usize;
         let pl = &self.p[q];
-        let free = |s: usize| s < pl.n as usize && pl.slots[s].tool == NONE;
+        // [FINAL C] or a second one where Multi Adapter allows it
+        let free = |s: usize| s < pl.n as usize && self.tool_room(pool, q, s);
         match self.choice.dest {
             Dst::AttachSelf => free(self.choice.ctx_slot as usize),
             Dst::AttachSel => free(if self.n_sel > 0 { (self.sel[0] & 15) as usize } else { 0 }),
@@ -2531,7 +2577,7 @@ impl Game {
             return false;
         }
         // [R5 P5] F51: a Pokémon Tool goes only to a Pokémon without a Tool
-        if c != NONE && pool.card(c).kind == Kind::Tool && pl.slots[s].tool != NONE {
+        if c != NONE && pool.card(c).kind == Kind::Tool && !self.tool_room(pool, q, s) {
             return false;
         }
         match Game::eff_at(pool, self.choice.eff) {
@@ -2839,7 +2885,8 @@ impl Game {
             }
             Target::OwnNoTool => {
                 for s in 0..n {
-                    if pl.slots[s].tool == NONE {
+                    // [FINAL C] or room for a second Tool (Multi Adapter)
+                    if self.tool_room(pool, p, s) {
                         out.push(Action::Trainer(h, s as u8 | m));
                     }
                 }
@@ -3125,7 +3172,7 @@ impl Game {
                         _ => true,
                     }
                     && self.pmatch_r(pool, to.filter, p, s)
-                    && (!tool || pl.slots[s].tool == NONE)
+                    && (!tool || self.tool_room(pool, p, s))
             })
         };
         match *e {
@@ -3294,16 +3341,22 @@ impl Game {
         if a.tool == NONE || self.p[p].need_active || self.tools_off(pool) {
             return;
         }
-        let td = pool.card(a.tool);
-        if td.attacks.is_empty() || !td.tool_user.as_ref().map_or(true, |f| self.pmatch(pool, f, p, 0)) || !self.holder_at(pool, a.tool, p, 0) {
-            return;
-        }
-        for (j, atk) in td.attacks.iter().enumerate().take(8) {
-            if first_only && !atk.effects.iter().any(|e| matches!(e, Effect::FirstTurnAttack)) {
+        // [FINAL C] each working Tool (Multi Adapter: the second one's attacks are ATK_TOOL | 4 | j)
+        for (k, tool) in self.tools_on(pool, p, a).into_iter().enumerate() {
+            if tool == NONE {
                 continue;
             }
-            if self.attack_missing_of(pool, p, 0, a.tool, j) == 0 && self.requires_ok(pool, &atk.effects, p, 0) && !self.copy_locked(pool, p, a.tool, j) {
-                out.push(Action::Attack(ATK_TOOL | j as u8));
+            let td = pool.card(tool);
+            if td.attacks.is_empty() || !td.tool_user.as_ref().map_or(true, |f| self.pmatch(pool, f, p, 0)) || !self.holder_at(pool, tool, p, 0) {
+                continue;
+            }
+            for (j, atk) in td.attacks.iter().enumerate().take(4) {
+                if first_only && !atk.effects.iter().any(|e| matches!(e, Effect::FirstTurnAttack)) {
+                    continue;
+                }
+                if self.attack_missing_of(pool, p, 0, tool, j) == 0 && self.requires_ok(pool, &atk.effects, p, 0) && !self.copy_locked(pool, p, tool, j) {
+                    out.push(Action::Attack(ATK_TOOL | (k as u8) << 2 | j as u8));
+                }
             }
         }
     }
@@ -3493,6 +3546,17 @@ impl Game {
         }
     }
 
+    // ---- FINAL C ----
+    /// Card `c` went from q's deck to the discard pile by an effect (`er`) of player p: a `MilledByOpp` ability
+    /// (Ferrothorn) triggers if it is p's turn, q is p's opponent and the source is an attack, Ability, Item or
+    /// Supporter. Resolved through the trigger queue after the effect.
+    #[inline]
+    fn mill_event(&mut self, pool: &Pool, p: usize, q: usize, c: u16, er: EffRef) {
+        if pool.feat.milled && p == self.cur as usize && q != p && Game::fx_kind(pool, er) & (fx::ATTACK | fx::ABILITY | fx::ITEM | fx::SUPPORTER) != 0 && pool.card(c).ability.as_ref().map_or(false, |a| a.has_trigger(Trigger::MilledByOpp)) {
+            self.enqueue(TrigRec { card: c, owner: q as u8, uid: 0, ev: ev::MILLED, ev_side: q as u8, ev_uid: 0 });
+        }
+    }
+
     #[inline]
     fn enqueue(&mut self, r: TrigRec) {
         debug_assert!((self.n_trig as usize) < MAX_TRIG, "trigger queue overflow");
@@ -3513,6 +3577,21 @@ impl Game {
             self.trigq.copy_within(1..self.n_trig as usize, 0);
             self.n_trig -= 1;
             let (x, owner) = (r.ev_side as usize, r.owner as usize);
+            // ---- FINAL C ---- Startling Drop: the milled card's ability (in the discard pile: no ability lock
+            // applies, no Pokémon in play)
+            if r.ev == ev::MILLED {
+                self.reset_registers();
+                self.run_effects(pool, owner, r.card, 1, 0, 0);
+                if eot {
+                    if matches!(self.phase, Phase::Choose(_)) {
+                        return true;
+                    }
+                } else {
+                    self.settle(pool);
+                    self.midturn(pool);
+                }
+                continue;
+            }
             let Some(es) = (0..self.p[x].n as usize).find(|&s| self.p[x].slots[s].uid == r.ev_uid) else { continue };
             self.ev_side = x as u8;
             self.ev_slot = es as u8;
@@ -3564,8 +3643,8 @@ impl Game {
             let b = ((code >> 3) & 15) as usize;
             (pl.slots[b.min(MAX_SLOTS - 1)].top(), (code & 7) as usize)
         } else if code >= ATK_TOOL {
-            // [R5 P3] an attack of the Active's Tool (F47)
-            (pl.slots[0].tool, (code & 7) as usize)
+            // [R5 P3] an attack of the Active's Tool (F47); [FINAL C] bit 2: its second Tool
+            (if code & 4 != 0 { pl.slots[0].tool2 } else { pl.slots[0].tool }, (code & 3) as usize)
         } else if code >= ATK_PREV {
             let k = ((code >> 3) & 7) as usize;
             (pl.slots[0].stack[k.min(2)], (code & 7) as usize)
@@ -3829,6 +3908,10 @@ impl Game {
         if pool.feat.bench_size && self.phase == Phase::Main {
             self.check_bench(pool);
         }
+        // ---- FINAL C ---- Multi Adapter went away: down to 1 Tool on each Pokémon
+        if pool.feat.multi_tool && self.phase == Phase::Main {
+            self.check_tools(pool, false);
+        }
         if self.end_turn_pending && self.phase == Phase::Main {
             // "your turn ends" (F16): after the effect list and any mid-turn KOs
             self.end_turn_pending = false;
@@ -4068,6 +4151,10 @@ impl Game {
             if sl.tool != NONE {
                 f(sl.tool);
             }
+            // [FINAL C]
+            if sl.tool2 != NONE {
+                f(sl.tool2);
+            }
         }
         if self.stadium != NONE && self.stadium_owner as usize == q {
             f(self.stadium);
@@ -4211,6 +4298,15 @@ impl Game {
                     for i in 0..k {
                         pl.discard.push(pl.deck.c[i]);
                     }
+                    // ---- FINAL C ----
+                    if pool.feat.milled {
+                        let (by, er) = (self.actor(), self.choice.eff);
+                        for i in 0..k {
+                            let c = self.p[q].deck.c[i];
+                            self.mill_event(pool, by, q, c, er);
+                        }
+                    }
+                    let pl = &mut self.p[q];
                     pl.deck.c.copy_within(k..d, 0);
                     pl.deck.len -= k as u8;
                     self.deck_changed(q, 0, true);
@@ -4244,6 +4340,9 @@ impl Game {
                 for _ in 0..k {
                     let c = self.p[q].deck.pop().unwrap();
                     self.p[q].discard.push(c);
+                    // ---- FINAL C ----
+                    let (by, er) = (self.actor(), self.choice.eff);
+                    self.mill_event(pool, by, q, c, er);
                 }
                 self.deck_changed(q, k as u8, false);
             }
@@ -4529,7 +4628,14 @@ impl Game {
                 }
             }
             Dst::Deck => self.p[q].deck.push(c),
-            Dst::Discard => self.p[q].discard.push(c),
+            Dst::Discard => {
+                self.p[q].discard.push(c);
+                // ---- FINAL C ---- a card picked from a deck into the discard pile
+                if pool.feat.milled && matches!(self.choice.zone, Src::Deck | Src::OppDeck | Src::Top | Src::OppTop | Src::Bottom) {
+                    let (by, er) = (self.actor(), self.choice.eff);
+                    self.mill_event(pool, by, q, c, er);
+                }
+            }
             Dst::Top | Dst::Bottom => {
                 if (self.n_hold as usize) < MAX_HOLD {
                     self.hold[self.n_hold as usize] = c;
@@ -4865,9 +4971,17 @@ impl Game {
                 }
             }
             (Effect::DiscardTools { .. }, 1) => {
+                // ---- FINAL C ---- 2 different Tools (Multi Adapter): which one is a decision (PickOpt, step 2)
+                let sl = &self.p[t].slots[s];
+                if sl.tool2 != NONE && sl.tool2 != sl.tool {
+                    self.choice.kind = ChoiceKind::PickOpt;
+                    self.choice.step = 2;
+                    self.choice.n_opts = 2;
+                    self.choice.cardx = (t << 4 | s) as u16;
+                    return;
+                }
                 let tool = self.p[t].slots[s].tool;
-                if tool != NONE {
-                    self.p[t].slots[s].tool = NONE;
+                if self.p[t].slots[s].remove_tool(tool) {
                     self.p[t].discard.push(tool);
                 }
                 self.choice.picked += 1;
@@ -5064,6 +5178,9 @@ impl Game {
                 self.mull_pend[i] = 0;
                 self.open_mulligan();
             }
+            // ---- FINAL C ----
+            Purpose::KoToYes => self.koto_answer(pool, k == 1),
+            Purpose::ToolExcess => self.tool_excess_answer(pool, k),
             Purpose::RunYesNo => {
                 if k == 0 {
                     self.n_resume = self.n_resume.saturating_sub(1);
@@ -5082,6 +5199,38 @@ impl Game {
                 };
                 let p = self.actor();
                 match (*e, ch.step) {
+                    // ---- FINAL C ---- DiscardTargetTool (Ruffian) on a Pokémon with 2 Tools: 0 = `tool`, 1 = `tool2`
+                    (Effect::DiscardTargetTool, _) => {
+                        let (o, s) = (1 - p, ch.ctx_slot as usize);
+                        if s < self.p[o].n as usize {
+                            let sl = self.p[o].slots[s];
+                            let tool = if k == 1 { sl.tool2 } else { sl.tool };
+                            if self.p[o].slots[s].remove_tool(tool) {
+                                self.p[o].discard.push(tool);
+                            }
+                        }
+                        self.end_choice(pool);
+                    }
+                    // ---- FINAL C ---- DiscardTools on a Pokémon with 2 Tools: 0 = `tool`, 1 = `tool2`; then the
+                    // Pokémon picks go on
+                    (Effect::DiscardTools { .. }, 2) => {
+                        let (t, s) = ((ch.cardx >> 4) as usize & 1, (ch.cardx & 15) as usize);
+                        let sl = self.p[t].slots[s];
+                        let tool = if k == 1 { sl.tool2 } else { sl.tool };
+                        if self.p[t].slots[s].remove_tool(tool) {
+                            self.p[t].discard.push(tool);
+                        }
+                        self.choice.kind = ChoiceKind::PickSlot;
+                        self.choice.step = 1;
+                        self.choice.n_opts = 0;
+                        self.choice.cardx = NONE;
+                        self.choice.picked += 1;
+                        self.choice.left = self.choice.left.saturating_sub(1);
+                        if self.choice.left == 0 || !self.any_slot(pool, p) {
+                            self.x = self.choice.picked;
+                            self.end_choice(pool);
+                        }
+                    }
                     (Effect::Optional { n, els, .. }, _) => {
                         if k == 0 {
                             self.decline(ch.eff, n);
@@ -5406,7 +5555,8 @@ impl Game {
                 self.p[p].supporter_card = c;
             }
             Kind::Tool => {
-                self.p[p].slots[t].tool = c;
+                // [FINAL C] the second place when Multi Adapter allows it (the target rule checked room)
+                self.p[p].slots[t].add_tool(c);
                 return;
             }
             Kind::Stadium => {
@@ -5693,7 +5843,7 @@ impl Game {
                     self.mhits = [0; MAX_SLOTS];
                     let tool = filter.kind == Some(FKind::Tool);
                     let pl = &self.p[p];
-                    let k = (0..pl.n as usize).filter(|&s| !(s == 0 && pl.need_active) && self.attach_to_ok(pool, to, p, s) && (!tool || pl.slots[s].tool == NONE)).count() as u8;
+                    let k = (0..pl.n as usize).filter(|&s| !(s == 0 && pl.need_active) && self.attach_to_ok(pool, to, p, s) && (!tool || self.tool_room(pool, p, s))).count() as u8;
                     return self.open_pick(pool, p, p, from, 0, Dst::AttachChosen, n.min(k), n.min(k), er, target);
                 }
                 if to.wh == ToWhere::Itself {
@@ -5823,10 +5973,15 @@ impl Game {
                         for s in 0..self.p[t].n as usize {
                             let ok = self.p[t].slots[s].tool != NONE && who.map_or(true, |w| self.eslot_ok(w, p, t, s, target, None)) && self.fx_ok(pool, kind, p, t, s);
                             if ok {
-                                let tool = self.p[t].slots[s].tool;
+                                // [FINAL C] both Tools
+                                for tool in self.p[t].slots[s].tools() {
+                                    if tool != NONE {
+                                        self.p[t].discard.push(tool);
+                                        k += 1;
+                                    }
+                                }
                                 self.p[t].slots[s].tool = NONE;
-                                self.p[t].discard.push(tool);
-                                k += 1;
+                                self.p[t].slots[s].tool2 = NONE;
                             }
                         }
                     }
@@ -5840,9 +5995,15 @@ impl Game {
             }
             Effect::DiscardTargetTool => {
                 if target < self.p[o].n as usize && self.fx_ok(pool, Game::fx_kind(pool, er), p, o, target) {
+                    // ---- FINAL C ---- 2 different Tools (Multi Adapter): the player picks which (PickOpt 0 / 1)
+                    let sl = &self.p[o].slots[target];
+                    if sl.tool2 != NONE && sl.tool2 != sl.tool {
+                        self.choice = Choice { kind: ChoiceKind::PickOpt, purpose: Purpose::Effect, eff: er, who: p as u8, n_opts: 2, ctx_slot: target as u8, ..Choice::EMPTY };
+                        self.phase = Phase::Choose(p as u8);
+                        return true;
+                    }
                     let tool = self.p[o].slots[target].tool;
-                    if tool != NONE {
-                        self.p[o].slots[target].tool = NONE;
+                    if self.p[o].slots[target].remove_tool(tool) {
                         self.p[o].discard.push(tool);
                     }
                 }
@@ -6122,7 +6283,11 @@ impl Game {
                 let n = if per_x { n.saturating_mul(self.x) } else { n };
                 for _ in 0..n {
                     match self.p[o].deck.pop() {
-                        Some(c) => self.p[o].discard.push(c),
+                        Some(c) => {
+                            self.p[o].discard.push(c);
+                            // ---- FINAL C ----
+                            self.mill_event(pool, p, o, c, er);
+                        }
                         None => break,
                     }
                 }
@@ -6281,6 +6446,8 @@ impl Game {
                             Some(c) => {
                                 k = k.saturating_add(self.cmatch_r(pool, count, c) as u8);
                                 self.p[q].discard.push(c);
+                                // ---- FINAL C ----
+                                self.mill_event(pool, p, q, c, er);
                             }
                             None => break,
                         }
@@ -6322,8 +6489,8 @@ impl Game {
             Effect::DiscardSource => {
                 if self.atk.x_placed && target < self.p[p].n as usize {
                     let c = er.card;
-                    if self.p[p].slots[target].tool == c {
-                        self.p[p].slots[target].tool = NONE;
+                    // [FINAL C] either Tool
+                    if self.p[p].slots[target].remove_tool(c) {
                         self.p[p].discard.push(c);
                     } else if let Some(k) = self.energy_index(p, target, c) {
                         self.discard_energy(pool, p, target, k);
@@ -6679,6 +6846,13 @@ impl Game {
                     }
                     continue;
                 }
+                // ---- FINAL C ---- the second Tool (Multi Adapter)
+                35 => {
+                    if sl.tool2 == NONE || self.tools_off(pool) || !self.holder_at(pool, sl.tool2, o, s) || !self.tool2_works(pool, o, &sl) {
+                        continue;
+                    }
+                    (sl.tool2, ON_DAMAGED_LIST)
+                }
                 _ => {
                     self.atk.pidx += 1;
                     self.atk.psrc = 0;
@@ -6906,6 +7080,10 @@ impl Game {
         }
         if sl.tool != NONE {
             pl.discard.push(sl.tool);
+        }
+        // ---- FINAL C ----
+        if sl.tool2 != NONE {
+            pl.discard.push(sl.tool2);
         }
         let n = pl.n as usize;
         for k in s..n - 1 {
@@ -7167,27 +7345,27 @@ impl Game {
     /// flagged off); 5. unless the attack ignores effects on the target: reductions (ReduceDamageNext,
     /// PassiveReduce(All), ToolReduce, TeamReduceNext) and prevention (shields, PassiveImmune, bench shields);
     /// 6. clamp ≥ 0. Returns (damage, a ToolReduce with `discard_after` applied).
-    pub fn attack_damage(&self, pool: &Pool, p: usize, base: i32, q: usize, s: usize, flags: u8) -> (i32, bool) {
+    pub fn attack_damage(&self, pool: &Pool, p: usize, base: i32, q: usize, s: usize, flags: u8) -> (i32, u8) {
         if base <= 0 || s >= self.p[q].n as usize {
-            return (0, false);
+            return (0, 0);
         }
         let opp = q != p;
         let active = s == 0 && !self.p[q].need_active;
         let src = self.attacker_card(p);
         if src == NONE {
-            return (0, false);
+            return (0, 0);
         }
         let ad = pool.card(src);
         let dsl = &self.p[q].slots[s];
         let dd = pool.card(dsl.top());
         // Tera rule: no damage from attacks while on the Bench (any attack, also my own: F34)
         if !active && dd.has(tag::TERA) {
-            return (0, false);
+            return (0, 0);
         }
         // damage from my attack to my own Pokémon (F34): no W/R, no boosts, none of the defender's
         // "from the opponent's Pokémon" reductions / prevention
         if !opp {
-            return (base, false);
+            return (base, 0);
         }
         let dmg_mod = pool.feat.dmg_mod;
         let mut dmg = base;
@@ -7290,7 +7468,8 @@ impl Game {
             // "takes N more damage from attacks (after applying Weakness and Resistance)"
             dmg += dsl.vuln_amt as i32;
         }
-        let mut berry = false;
+        // [FINAL C] bit 1: discard `tool`, bit 2: `tool2` (ToolReduce discard_after)
+        let mut berry = 0u8;
         let ignore = flags & af::IGNORE_FX_ALL != 0 || (active && (flags & af::IGNORE_FX != 0 || (dmg_mod && self.attacker_ignores_effects(pool, p, src))));
         if !ignore {
             let mut prevent = false;
@@ -7332,7 +7511,7 @@ impl Game {
                         if self.pmatch_attacker_r(pool, vs, p, src) {
                             dmg -= amount as i32;
                             // the discard applies to the Tool (an Energy card with this op keeps itself)
-                            berry |= discard_after && from == dsl.tool;
+                            berry |= (discard_after && from == dsl.tool) as u8 | (((discard_after && from == dsl.tool2) as u8) << 1);
                         }
                     }
                     // Shadowy Darkness Energy (F36): no damage while the holder is in `where`
@@ -7423,15 +7602,21 @@ impl Game {
     /// Put the attack damage `amount` on player q's slot s (§3.0 `deal_attack_damage`): coin prevention,
     /// survive-a-KO (F08), atk_hit_turn (F07), the on-damaged queue (F24). `berry`: discard the holder's
     /// ToolReduce tool afterwards.
-    fn deal_attack_damage(&mut self, pool: &Pool, p: usize, q: usize, s: usize, amount: i32, berry: bool) {
+    fn deal_attack_damage(&mut self, pool: &Pool, p: usize, q: usize, s: usize, amount: i32, berry: u8) {
         // ---- R5 P2 ----
         if s >= self.p[q].n as usize {
             return;
         }
-        if berry {
+        // [FINAL C] second Tool first (removing `tool` moves `tool2` up)
+        if berry & 2 != 0 {
+            let t = self.p[q].slots[s].tool2;
+            if self.p[q].slots[s].remove_tool(t) {
+                self.p[q].discard.push(t);
+            }
+        }
+        if berry & 1 != 0 {
             let t = self.p[q].slots[s].tool;
-            if t != NONE {
-                self.p[q].slots[s].tool = NONE;
+            if self.p[q].slots[s].remove_tool(t) {
                 self.p[q].discard.push(t);
             }
         }
@@ -7465,9 +7650,9 @@ impl Game {
                             if let Effect::ToolSurvive { full_hp_only, discard_after } = *e {
                                 if !full_hp_only || before == 0 {
                                     saved = true;
-                                    if discard_after && from == sl.tool {
-                                        self.p[q].slots[s].tool = NONE;
-                                        self.p[q].discard.push(sl.tool);
+                                    // [FINAL C] either Tool
+                                    if discard_after && (from == sl.tool || from == sl.tool2) && self.p[q].slots[s].remove_tool(from) {
+                                        self.p[q].discard.push(from);
                                     }
                                     break;
                                 }
@@ -7924,6 +8109,12 @@ impl Game {
                 return self.is_over() || matches!(self.phase, Phase::Choose(_));
             }
             // ---- R5 P5 ----
+            // ---- FINAL C ---- "attach … to this Pokémon" after it moved (Return Charge: switch, then attach):
+            // the Attacking Pokémon wherever it is now
+            Effect::Attach { to: AttachTo { wh: ToWhere::Itself, .. }, .. } => {
+                let sa = self.attacker_slot().unwrap_or(0);
+                return self.apply_effect(pool, p, e, sa, er);
+            }
             ref e => return self.apply_effect(pool, p, e, 0, er),
         }
         false
@@ -7951,6 +8142,15 @@ impl Game {
     }
 
     fn next_promote(&mut self, pool: &Pool) {
+        // ---- FINAL C ---- a "you may" PassiveKoTo of the Knock Outs just processed (Huntail): its owner answers first
+        if self.koto_ng > 0 {
+            self.open_yesno(self.koto_p as usize, Purpose::KoToYes, EffRef::NONE, 0);
+            return;
+        }
+        // Multi Adapter went away with a Knock Out: down to 1 Tool on each Pokémon first
+        if pool.feat.multi_tool && self.check_tools(pool, true) {
+            return;
+        }
         let c = self.cur as usize;
         for q in [1 - c, c] {
             if self.p[q].need_active && self.p[q].n > 0 {
@@ -8011,13 +8211,20 @@ impl Game {
             }
             self.eot = 1;
         }
-        while ((self.eot - 1) as usize) < self.p[p].n as usize {
-            let s = (self.eot - 1) as usize;
+        // [FINAL C] Multi Adapter: then each second Tool (eot - 1 = n + slot)
+        let lim = if pool.feat.multi_tool { 2 } else { 1 };
+        while ((self.eot - 1) as usize) < lim * self.p[p].n as usize {
+            let (s, second) = {
+                let k = (self.eot - 1) as usize;
+                let n = self.p[p].n as usize;
+                if k < n { (k, false) } else { (k - n, true) }
+            };
             self.eot += 1;
             let sl = self.p[p].slots[s];
-            if sl.tool != NONE && !pool.card(sl.tool).end_turn.is_empty() && !self.tools_off(pool) && self.holder_at(pool, sl.tool, p, s) && self.requires_ok(pool, &pool.card(sl.tool).end_turn, p, s) {
+            let tool = if second { if self.tool2_works(pool, p, &sl) { sl.tool2 } else { NONE } } else { sl.tool };
+            if tool != NONE && !pool.card(tool).end_turn.is_empty() && !self.tools_off(pool) && self.holder_at(pool, tool, p, s) && self.requires_ok(pool, &pool.card(tool).end_turn, p, s) {
                 self.reset_registers();
-                self.run_effects(pool, p, sl.tool, END_TURN_LIST, 0, s);
+                self.run_effects(pool, p, tool, END_TURN_LIST, 0, s);
                 if self.is_over() || matches!(self.phase, Phase::Choose(_)) {
                     return true;
                 }
@@ -8107,6 +8314,10 @@ impl Game {
                     }
                 }
             }
+            // ---- FINAL C ---- r's OnCheckup abilities (Snorlax Good Sleep), after r's Ability counters
+            if pool.feat.on_checkup {
+                self.on_checkup(pool, r);
+            }
         }
         if pool.feat.checkup_mod {
             for e in self.stadium_effects(pool) {
@@ -8121,6 +8332,26 @@ impl Game {
         }
         self.after = After::NextTurn;
         self.next_promote(pool);
+    }
+
+    // ---- FINAL C ----
+    /// Player r's working `OnCheckup` abilities run (after the Special Conditions; the ability's `Require`s
+    /// decide, e.g. Good Sleep `SelfMatch{status: [Asleep]}`: an Active still Asleep after its flip). Their
+    /// effects make no choices (Heal / HealFull of the ability's Pokémon).
+    fn on_checkup(&mut self, pool: &Pool, r: usize) {
+        for t in 0..self.p[r].n as usize {
+            if t == 0 && self.p[r].need_active {
+                continue;
+            }
+            let top = self.p[r].slots[t].top();
+            let Some(ab) = &pool.card(top).ability else { continue };
+            if !ab.has_trigger(Trigger::OnCheckup) || self.ability_off(pool, r, t) || !self.requires_ok(pool, &ab.effects, r, t) {
+                continue;
+            }
+            self.reset_registers();
+            self.run_effects(pool, r, top, 1, 0, t);
+            debug_assert!(!matches!(self.phase, Phase::Choose(_)), "an OnCheckup ability made a choice");
+        }
     }
 
     /// [R5 P2, F38] extra Checkup counters on each player's Poisoned / Burned Active: [player][0 = Poison,
@@ -8332,6 +8563,8 @@ impl Game {
             let mut ko = [0u16; 2];
             let mut pz = [[0u8; MAX_SLOTS]; 2];
             let mut dest = [[(None, None); MAX_SLOTS]; 2];
+            // ---- FINAL C ---- "you may" PassiveKoTo (Huntail): the attached cards it may return
+            let mut kopt = [[FRef::NONE; MAX_SLOTS]; 2];
             for q in 0..2 {
                 for i in 0..self.p[q].n as usize {
                     if self.is_ko(pool, q, i) {
@@ -8340,6 +8573,9 @@ impl Game {
                         if pool.feat.prize_mod {
                             let atk_ko = by_attack && q != cur && self.p[q].slots[i].atk_hit_turn == self.turn;
                             dest[q][i] = self.ko_dest(pool, q, i, atk_ko);
+                            if pool.feat.koto_opt {
+                                kopt[q][i] = self.ko_dest_opt(pool, q, i, atk_ko);
+                            }
                         }
                     }
                 }
@@ -8371,13 +8607,30 @@ impl Game {
                     for j in 0..sl.depth as usize {
                         self.ko_card_to(q, sl.stack[j], stack_to.unwrap_or(EDest::Discard));
                     }
+                    // ---- FINAL C ----
+                    let ko_opt = kopt[q][k];
+                    let g0 = self.koto_end.get(self.koto_ng.wrapping_sub(1) as usize).map_or(0, |&e| e as usize) * (self.koto_ng > 0) as usize;
+                    let mut gn = g0;
                     for &c in &sl.energy[..sl.n_energy as usize] {
                         let to = att_to.filter(|&(f, _)| self.cmatch_r(pool, f, c)).map_or(EDest::Discard, |(_, d)| d);
                         self.ko_card_to(q, c, to);
+                        // ---- FINAL C ---- may come back to the hand (Yes in `next_promote`)
+                        if !ko_opt.is_none() && to == EDest::Discard && gn < MAX_KOTO && (self.koto_ng as usize) < MAX_KOTO_G && self.cmatch_r(pool, ko_opt, c) {
+                            self.koto[gn] = c;
+                            gn += 1;
+                        }
                     }
-                    if sl.tool != NONE {
-                        let to = att_to.filter(|&(f, _)| self.cmatch_r(pool, f, sl.tool)).map_or(EDest::Discard, |(_, d)| d);
-                        self.ko_card_to(q, sl.tool, to);
+                    if gn > g0 {
+                        self.koto_end[self.koto_ng as usize] = gn as u8;
+                        self.koto_ng += 1;
+                        self.koto_p = q as u8;
+                    }
+                    // [FINAL C] both Tools
+                    for t in sl.tools() {
+                        if t != NONE {
+                            let to = att_to.filter(|&(f, _)| self.cmatch_r(pool, f, t)).map_or(EDest::Discard, |(_, d)| d);
+                            self.ko_card_to(q, t, to);
+                        }
                     }
                     if stack_to == Some(EDest::Deck) || att_to.map_or(false, |(_, d)| d == EDest::Deck) {
                         self.shuffle_deck(q);
@@ -8754,8 +9007,12 @@ impl Game {
                     }
                 }
             }
-            if sl.tool != NONE && !self.tools_off(pool) {
-                if let Some(r) = &pool.card(sl.tool).prize_reduce {
+            // [FINAL C] each working Tool (Multi Adapter)
+            for tool in self.tools_on(pool, q, &sl) {
+                if tool == NONE || self.tools_off(pool) {
+                    continue;
+                }
+                if let Some(r) = &pool.card(tool).prize_reduce {
                     if r.holder.as_ref().map_or(true, |f| self.pmatch(pool, f, q, i)) {
                         pz -= r.n as i32;
                     }
@@ -8845,9 +9102,10 @@ impl Game {
         for t in 0..self.p[q].n as usize {
             let Some(ab) = self.passive_on(pool, q, t) else { continue };
             for e in &ab.effects {
-                if let Effect::PassiveKoTo { dest, by_attack, cards, ko } = *e {
+                if let Effect::PassiveKoTo { dest, by_attack, cards, ko, optional } = *e {
                     let applies = if ko.is_none() { t == i } else { self.pmatch_r(pool, ko, q, i) };
-                    if !applies || (by_attack && !atk_ko) || (dest == EDest::Hand && blocked) {
+                    // [FINAL C] a "you may" one is `ko_dest_opt`
+                    if optional || !applies || (by_attack && !atk_ko) || (dest == EDest::Hand && blocked) {
                         continue;
                     }
                     if cards.is_none() {
@@ -8861,6 +9119,100 @@ impl Game {
         out
     }
 
+    // ---- FINAL C ----
+    /// Multi Adapter: a Pokémon with 2 Tools that may no longer have 2 loses one, its owner's choice
+    /// (`Purpose::ToolExcess`, PickOpt 0 / 1 = discard `tool` / `tool2`; two copies of the same card: no
+    /// choice). `promote`: called from `next_promote` (it continues there). Returns true if a choice opened.
+    fn check_tools(&mut self, pool: &Pool, promote: bool) -> bool {
+        let c = self.cur as usize;
+        for q in [c, 1 - c] {
+            for s in 0..self.p[q].n as usize {
+                let sl = self.p[q].slots[s];
+                if sl.tool2 == NONE || self.tool2_works(pool, q, &sl) {
+                    continue;
+                }
+                if sl.tool2 == sl.tool {
+                    self.p[q].slots[s].tool2 = NONE;
+                    self.p[q].discard.push(sl.tool2);
+                    continue;
+                }
+                self.choice = Choice { kind: ChoiceKind::PickOpt, purpose: Purpose::ToolExcess, who: q as u8, ctx_slot: s as u8, aux: promote as u8, n_opts: 2, ..Choice::EMPTY };
+                self.phase = Phase::Choose(q as u8);
+                return true;
+            }
+        }
+        false
+    }
+
+    /// [FINAL C] The answer to `Purpose::ToolExcess`.
+    fn tool_excess_answer(&mut self, pool: &Pool, k: u8) {
+        let (q, s) = (self.choice.who as usize, self.choice.ctx_slot as usize);
+        if s < self.p[q].n as usize {
+            let sl = self.p[q].slots[s];
+            let t = if k == 1 { sl.tool2 } else { sl.tool };
+            if self.p[q].slots[s].remove_tool(t) {
+                self.p[q].discard.push(t);
+            }
+        }
+        let promote = self.choice.aux == 1;
+        self.phase = Phase::Main;
+        if promote {
+            self.next_promote(pool);
+        } else {
+            self.check_tools(pool, false);
+        }
+    }
+
+    /// A "you may" `PassiveKoTo{cards, dest: Hand, optional}` (Huntail Diver's Catch) of q's for its KO'd slot i:
+    /// the filter of the attached cards that may go to the hand instead of the discard pile (NONE = none).
+    fn ko_dest_opt(&self, pool: &Pool, q: usize, i: usize, atk_ko: bool) -> FRef {
+        if self.no_return(pool, q) {
+            return FRef::NONE;
+        }
+        for t in 0..self.p[q].n as usize {
+            let Some(ab) = self.passive_on(pool, q, t) else { continue };
+            for e in &ab.effects {
+                if let Effect::PassiveKoTo { by_attack, cards, ko, optional: true, .. } = *e {
+                    let applies = if ko.is_none() { t == i } else { self.pmatch_r(pool, ko, q, i) };
+                    if applies && (!by_attack || atk_ko) {
+                        return cards;
+                    }
+                }
+            }
+        }
+        FRef::NONE
+    }
+
+    /// [FINAL C] Huntail's "you may" (`Game.koto`, first group): Yes = those cards go from the discard pile to
+    /// the owner's hand.
+    fn koto_answer(&mut self, pool: &Pool, yes: bool) {
+        let q = self.koto_p as usize;
+        let end = self.koto_end[0] as usize;
+        if yes {
+            for j in 0..end {
+                let c = self.koto[j];
+                let pl = &mut self.p[q];
+                if let Some(i) = pl.discard.as_slice().iter().rposition(|&x| x == c) {
+                    let n = pl.discard.len();
+                    pl.discard.c.copy_within(i + 1..n, i);
+                    pl.discard.len -= 1;
+                    pl.hand.push(c);
+                    self.reveal_in_hand(q, c);
+                }
+            }
+        }
+        // drop the group
+        let ng = self.koto_ng as usize;
+        let total = self.koto_end[ng - 1] as usize;
+        self.koto.copy_within(end..total, 0);
+        for g in 1..ng {
+            self.koto_end[g - 1] = self.koto_end[g] - end as u8;
+        }
+        self.koto_ng -= 1;
+        self.phase = Phase::Main;
+        self.next_promote(pool);
+    }
+
     /// The Energy and Tool attached to q's slot s go to the discard pile (F39 `discard_attached`).
     fn discard_attached(&mut self, pool: &Pool, q: usize, s: usize) {
         if s >= self.p[q].n as usize {
@@ -8871,11 +9223,14 @@ impl Game {
             let c = self.remove_energy(pool, q, s, k);
             self.p[q].discard.push(c);
         }
-        let t = self.p[q].slots[s].tool;
-        if t != NONE {
-            self.p[q].slots[s].tool = NONE;
-            self.p[q].discard.push(t);
+        // [FINAL C] both Tools
+        for t in self.p[q].slots[s].tools() {
+            if t != NONE {
+                self.p[q].discard.push(t);
+            }
         }
+        self.p[q].slots[s].tool = NONE;
+        self.p[q].slots[s].tool2 = NONE;
     }
 
     /// F39 `SelfToDeck{top}`: q's slot s and its attached cards go on top of the deck, the Pokémon card on top
@@ -8889,6 +9244,11 @@ impl Game {
         let mut k = 0u8;
         if sl.tool != NONE {
             pl.deck.push(sl.tool);
+            k += 1;
+        }
+        // [FINAL C]
+        if sl.tool2 != NONE {
+            pl.deck.push(sl.tool2);
             k += 1;
         }
         for &c in &sl.energy[..sl.n_energy as usize] {
@@ -8944,7 +9304,7 @@ impl Game {
         let pl = &self.p[q];
         let mut n = pl.deck.len() + pl.hand.len() + pl.discard.len() + pl.prizes.len();
         for s in pl.in_play() {
-            n += s.depth as usize + s.n_energy as usize + (s.tool != NONE) as usize;
+            n += s.depth as usize + s.n_energy as usize + s.n_tools(); // [FINAL C] both Tools
         }
         if self.stadium != NONE && self.stadium_owner as usize == q {
             n += 1;

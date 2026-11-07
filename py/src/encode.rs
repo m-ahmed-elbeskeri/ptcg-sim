@@ -352,6 +352,10 @@ pub fn encode_obs(pool: &Pool, g: &Game, me: usize, decklist: &[(u16, u8)], w: &
         for s in 0..pl.n as usize {
             let sl = &pl.slots[s];
             w.cards(zone::ATTACHED, rel, s as u8, &sl.energy[..sl.n_energy as usize]);
+            // ---- FINAL C ---- a second Pokémon Tool (Multi Adapter) is an attached card token too
+            if sl.tool2 != NONE {
+                w.cards(zone::ATTACHED, rel, s as u8, &[sl.tool2]);
+            }
         }
     }
     // stadium, Trainer being played, card waiting for its recipient

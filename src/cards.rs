@@ -2461,6 +2461,10 @@ pub enum Effect {
         cards: FRef,
         #[serde(default)]
         ko: FRef,
+        /// [FINAL C] "you may": the owner answers Yes / No after the Knock Out (the cards go to the discard
+        /// pile first and come back on Yes; Huntail Diver's Catch)
+        #[serde(default)]
+        optional: bool,
     },
     /// [P4] F40 passive: Prize modifier on a Knock Out. `side` Me: Pokémon of mine KO'd (`self_only`: this one;
     /// `ko`: matching) give `delta` (or `set`) Prizes to the taker; Opp: my opponent's Pokémon KO'd (`where`,
@@ -2548,6 +2552,14 @@ pub enum Effect {
     ToolStatusImmune {
         #[serde(default = "all_statuses", deserialize_with = "de_statuses")]
         statuses: u8,
+    },
+    // ---- FINAL C ----
+    /// [FINAL C] passive (Rotom ex Multi Adapter): each of my Pokémon matching `filter` may have up to 2
+    /// Pokémon Tools attached (copies don't add up). When it stops working, the owner discards Tools from
+    /// those Pokémon until only 1 remains on each (their choice).
+    PassiveToolSlots {
+        #[serde(default)]
+        filter: FRef,
     },
 }
 
@@ -2842,6 +2854,10 @@ pub enum Trigger {
     AllyMovedUp,
     // ---- R5 P4 ----
     // ---- R5 P5 ----
+    // ---- FINAL C ----
+    /// during the opponent's turn this card is discarded from my deck by an effect of their attack, Ability,
+    /// Item or Supporter (Ferrothorn Startling Drop; the card is in the discard pile, not in play)
+    MilledByOpp,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Default, Deserialize)]
@@ -3565,6 +3581,15 @@ pub struct Feat {
     pub fx_all_mine: bool,
     /// [P5] F48: the fossil twins are the cards with ids >= this (they are appended last; valid when `fossils`)
     pub first_twin: u16,
+    // ---- FINAL C ----
+    /// [FINAL C] PassiveToolSlots (Multi Adapter): a Pokémon may hold 2 Tools (`Slot.tool2`)
+    pub multi_tool: bool,
+    /// [FINAL C] an ability with the MilledByOpp trigger (Ferrothorn): deck mills by the turn player emit events
+    pub milled: bool,
+    /// [FINAL C] an OnCheckup ability (Snorlax Good Sleep)
+    pub on_checkup: bool,
+    /// [FINAL C] a PassiveKoTo with `optional` (Huntail)
+    pub koto_opt: bool,
 }
 
 impl Feat {
@@ -4283,6 +4308,22 @@ impl Pool {
         feat.hand_on_attach = cards.iter().any(|c| c.kind == Kind::Energy && !c.on_attach.is_empty())
             && any_eff(&|e| matches!(e, Effect::Attach { from: Src::Hand, .. } | Effect::AttachFromHand { .. }));
         feat.fx_all_mine = any_eff(&|e| matches!(e, Effect::PassivePreventEffects { all_mine: true, .. }));
+        // ---- FINAL C ----
+        feat.multi_tool = any_eff(&|e| matches!(e, Effect::PassiveToolSlots { .. }));
+        feat.milled = cards.iter().any(|c| c.ability.as_ref().map_or(false, |a| a.has_trigger(Trigger::MilledByOpp)));
+        feat.on_checkup = cards.iter().any(|c| c.ability.as_ref().map_or(false, |a| a.has_trigger(Trigger::OnCheckup)));
+        feat.koto_opt = any_eff(&|e| matches!(e, Effect::PassiveKoTo { optional: true, .. }));
+        // the drain point of the trigger queue (Startling Drop resolves there)
+        feat.triggers2 |= feat.milled;
+        feat.end_turn |= feat.milled;
+        // a Pokémon Tool's attacks: codes ATK_TOOL | j (first Tool, j < 4) / ATK_TOOL | 4 | j (second Tool)
+        if let Some(c) = cards.iter().find(|c| c.kind == Kind::Tool && c.attacks.len() > 4) {
+            return Err(format!("{}: a Pokémon Tool may have at most 4 attacks (Action::Attack codes)", c.name));
+        }
+        // a "you may" PassiveKoTo: attached cards (`cards`) to the hand only
+        if let Some(c) = cards.iter().find(|c| c.ability.as_ref().map_or(false, |a| a.effects.iter().any(|e| matches!(e, Effect::PassiveKoTo { optional: true, cards, dest, .. } if cards.is_none() || *dest != EDest::Hand)))) {
+            return Err(format!("{}: an optional PassiveKoTo needs `cards` and dest Hand", c.name));
+        }
         feat.fossils = !twins.is_empty();
         feat.first_twin = twins.first().map_or(u16::MAX, |&(_, t, _)| t as u16);
         for &(i, t, si) in &twins {

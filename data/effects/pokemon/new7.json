@@ -1210,9 +1210,23 @@
  },
  "me55-119": {
   "ability": {
-   "trigger": "Passive",
-   "effects": [],
-   "approx": "no ability trigger at Pokémon Checkup ('if this Pokémon remains Asleep, heal all its damage'); does nothing (weaker)"
+   "trigger": "OnCheckup",
+   "effects": [
+    {
+     "op": "Require",
+     "cond": {
+      "c": "SelfMatch",
+      "filter": {
+       "status": [
+        "Asleep"
+       ]
+      }
+     }
+    },
+    {
+     "op": "HealFull"
+    }
+   ]
   },
   "attacks": {
    "Collapse": {
