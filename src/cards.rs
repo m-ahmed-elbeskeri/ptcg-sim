@@ -1128,11 +1128,15 @@ pub enum ESlot {
     OppOther,
     /// [R5 P5] every Pokémon of mine the last `HealAll` healed (F45; all of them: Sel holds only 4)
     SelAll,
+    // ---- FINAL A ----
+    /// [Final A] the Attacking Pokémon (an `OnDamaged` trigger; found by uid, also after it left the Active
+    /// Spot during its attack: Turtonator Shell Spikes). It belongs to the opponent of the effect's player.
+    Attacker,
 }
 impl ESlot {
     #[inline]
     pub fn opp(self) -> bool {
-        matches!(self, ESlot::OppAny | ESlot::OppActive | ESlot::OppBench | ESlot::OppOther)
+        matches!(self, ESlot::OppAny | ESlot::OppActive | ESlot::OppBench | ESlot::OppOther | ESlot::Attacker)
     }
 }
 
@@ -1778,6 +1782,10 @@ pub enum Effect {
         all: bool,
         #[serde(default)]
         dest: EDest,
+        // ---- FINAL A ----
+        /// [Final A] n × X cards (Lugia ex Hyper Whirlpool after `CoinCount{until_tails}`)
+        #[serde(default)]
+        per_x: bool,
     },
     /// move energy between Pokémon: per unit the player picks the holder, the card, the recipient
     MoveEnergy {
@@ -2039,9 +2047,13 @@ pub enum Effect {
     },
     /// stadium: Pokémon matching `filter` have a Retreat Cost of `set`
     StadiumRetreat {
+        // ---- FINAL A ---- `set` is optional (NO_SET); `delta`: Colorless more / less (Paradise Resort: -1)
+        #[serde(default = "no_set")]
         set: u8,
         #[serde(default)]
         filter: FRef,
+        #[serde(default)]
+        delta: i8,
     },
     /// tool: while the holder is Active, both Active Pokémon's Retreat Cost is `delta` Colorless more
     ToolRetreatBoth { delta: u8 },
@@ -2093,7 +2105,12 @@ pub enum Effect {
     /// attack: multiply the damage counters on each of `targets` opponent's Pokémon (picked) by `factor`
     MultiplyCounters { targets: u8, factor: u8 },
     /// attack: shuffle `targets` of the opponent's Benched Pokémon (picked) and attached cards into their deck
-    ShuffleOppBench { targets: u8 },
+    ShuffleOppBench {
+        targets: u8,
+        // ---- FINAL A ---- the opponent's Active may be picked too (Shiftry Reversing Gust)
+        #[serde(default)]
+        active: bool,
+    },
     /// move damage counters from a picked Pokémon (`from`, matching `from_filter`) to a picked one (`to`):
     /// `all` of them, or 1 counter per pick pair until the player stops
     MoveCountersChoose {
@@ -2549,6 +2566,25 @@ pub enum Effect {
         #[serde(default = "all_statuses", deserialize_with = "de_statuses")]
         statuses: u8,
     },
+    // ---- FINAL A ----
+    /// [Final A] gust (abilities, attacks, Trainers): the player picks 1 of the opponent's Benched Pokémon
+    /// matching `filter` (Ledian Glittering Star Pattern `{"hp_left_le": 90}`); `optional`: "you may" (the
+    /// player may stop instead of picking)
+    GustFilter {
+        #[serde(default)]
+        filter: FRef,
+        #[serde(default)]
+        optional: bool,
+    },
+    /// [Final A] attack: put 1 of my Benched Pokémon (the attacker's pick) and all attached cards into my
+    /// hand (Swoobat Happy Return)
+    BenchToHand,
+    /// [Final A] attack: during my next turn, if the Defending Pokémon is Knocked Out (by anything), take `n`
+    /// more Prize cards (Ribombee Plentiful Pollen). Ends when it leaves the Active Spot / evolves.
+    DefenderKoPrizeNext { n: u8 },
+    /// [Final A] stadium: whenever a Pokémon (either player's) is healed, the amount healed is multiplied by
+    /// `factor` (Legendary Trench: 2)
+    HealMult { factor: u8 },
 }
 
 fn edest_hand() -> EDest {
@@ -2680,6 +2716,13 @@ fn one() -> u8 {
     1
 }
 
+// ---- FINAL A ----
+/// `StadiumRetreat.set` absent
+pub const NO_SET: u8 = u8::MAX;
+fn no_set() -> u8 {
+    NO_SET
+}
+
 // ---- R5 P2: helper types of the damage / counters / Checkup ops ----
 
 fn sides_opp() -> Sides {
@@ -2795,6 +2838,26 @@ impl Effect {
         }
         // ---- R5 P5 ----
         false
+    }
+    // ---- FINAL A ----
+    /// [Final A, F53 v2] an attack effect that may flip the attacking player's coins (Backtrack Badge offers a
+    /// re-flip after such a batch)
+    pub fn flips_coins(&self) -> bool {
+        matches!(
+            self,
+            Effect::Flip
+                | Effect::CoinDamage { .. }
+                | Effect::CoinOrFail
+                | Effect::CoinUntilTails { .. }
+                | Effect::CoinCount { who: Side::Me, .. }
+                | Effect::CoinStatus { .. }
+                | Effect::CoinGust
+                | Effect::CoinProtect
+                | Effect::CoinDraw { .. }
+                | Effect::Shield { coin: true, .. }
+                | Effect::OppEnergyDiscard { coin: true, .. }
+                | Effect::DamageEach { coin: true, .. }
+        )
     }
     pub fn is_search(&self) -> bool {
         matches!(
@@ -3565,6 +3628,13 @@ pub struct Feat {
     pub fx_all_mine: bool,
     /// [P5] F48: the fossil twins are the cards with ids >= this (they are appended last; valid when `fossils`)
     pub first_twin: u16,
+    // ---- FINAL A ----
+    /// [Final A] a Stadium HealMult (Legendary Trench)
+    pub heal_mult: bool,
+    /// [Final A] DefenderKoPrizeNext (Ribombee)
+    pub def_ko_prize: bool,
+    /// [Final A] `Status{Confused, counters}` (Lanturn: the Confusion self-damage amount)
+    pub conf_n: bool,
 }
 
 impl Feat {
@@ -4283,6 +4353,10 @@ impl Pool {
         feat.hand_on_attach = cards.iter().any(|c| c.kind == Kind::Energy && !c.on_attach.is_empty())
             && any_eff(&|e| matches!(e, Effect::Attach { from: Src::Hand, .. } | Effect::AttachFromHand { .. }));
         feat.fx_all_mine = any_eff(&|e| matches!(e, Effect::PassivePreventEffects { all_mine: true, .. }));
+        // ---- FINAL A ----
+        feat.heal_mult = any_eff(&|e| matches!(e, Effect::HealMult { .. }));
+        feat.def_ko_prize = any_eff(&|e| matches!(e, Effect::DefenderKoPrizeNext { .. }));
+        feat.conf_n = any_eff(&|e| matches!(e, Effect::Status { status: Status::Confused, counters: 1.. } | Effect::CoinStatus { status: Status::Confused, counters: 1.. }));
         feat.fossils = !twins.is_empty();
         feat.first_twin = twins.first().map_or(u16::MAX, |&(_, t, _)| t as u16);
         for &(i, t, si) in &twins {

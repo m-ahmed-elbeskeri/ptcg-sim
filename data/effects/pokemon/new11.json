@@ -1978,8 +1978,11 @@
  "rsv10pt5-37": {
   "attacks": {
    "Happy Return": {
-    "effects": [],
-    "approx": "ToHand is a Trainer-target op; no attack op puts a chosen Benched Pokémon and its attached cards into the hand; does nothing (weaker)"
+    "effects": [
+     {
+      "op": "BenchToHand"
+     }
+    ]
    }
   }
  },

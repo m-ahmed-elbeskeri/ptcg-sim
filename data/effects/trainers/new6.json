@@ -407,8 +407,7 @@
   ],
   "holder": {
    "type": "Colorless"
-  },
-  "approx": "weaker: only coins flipped before the damage (pass 0) can be flipped again, and only when every pass-0 effect is a scaler; coins flipped after the damage (CoinStatus, Shield coin, CoinProtect, CoinCount without a PerX) and attacks with a target pick before the damage get no re-flip"
+  }
  },
  "Blowtorch": {
   "effects": [],

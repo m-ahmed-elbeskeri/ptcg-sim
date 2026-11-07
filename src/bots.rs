@@ -182,7 +182,7 @@ pub fn attack_estimate(pool: &Pool, g: &Game, p: usize, card: u16, i: usize, dep
             Effect::Snipe { amount, .. } => extra += amount as f32 * 0.8,
             Effect::DamageMulti { targets, amount, .. } => extra += (targets as f32 - 1.0).max(0.0) * amount as f32 * 0.8 + amount as f32,
             Effect::MultiplyCounters { targets, factor } => extra += targets as f32 * factor as f32 * 10.0,
-            Effect::ShuffleOppBench { targets } => extra += targets as f32 * 40.0,
+            Effect::ShuffleOppBench { targets, .. } => extra += targets as f32 * 40.0,
             Effect::MoveCountersChoose { all: true, .. } => extra += 30.0,
             Effect::Shield { .. } | Effect::RetaliateNext { .. } => extra += 12.0,
             Effect::DefenderCostUp { .. } => extra += 10.0,
@@ -313,9 +313,11 @@ fn hint_choice_p2(pool: &Pool, g: &Game, legal: &[Action]) -> Option<Action> {
             Some(Action::PickOpt(k as u8))
         }
         (Some(Effect::ToolReflip { .. }), ChoiceKind::YesNo) => {
-            let base = pool.card(g.atk.card).attacks.get(g.atk.atk as usize).map_or(0, |a| a.damage as i32);
-            let again = g.atk.flags & af::FAIL != 0 || g.atk.dmg <= base;
-            Some(Action::PickOpt(again as u8))
+            // ---- FINAL A ---- F53 v2: the shown coins are in `atk.cb`; flip again when fewer than half are heads
+            let n = g.atk.cb_n.min(64) as u32;
+            let mask = if n >= 64 { u64::MAX } else { (1u64 << n) - 1 };
+            let heads = (g.atk.cb & mask).count_ones();
+            Some(Action::PickOpt((2 * heads < n) as u8))
         }
         _ => None,
     }
@@ -1415,6 +1417,18 @@ pub fn hint_choice(pool: &Pool, g: &Game, legal: &[Action]) -> Option<Action> {
                     }
                     (Effect::MultiplyCounters { .. }, 1) => (0..g.p[o].n as usize).filter(|&s| legal.contains(&opp_code(s))).max_by_key(|&s| g.p[o].slots[s].damage).map(opp_code),
                     (Effect::ShuffleOppBench { .. }, 1) => hint_best_legal(pool, g, o, 0, legal).map(opp_code),
+                    // ---- FINAL A ----
+                    (Effect::GustFilter { .. }, 0) => hint_best_legal(pool, g, o, 0, legal).map(opp_code).or(Some(Action::StopPick)).filter(|a| legal.contains(a)),
+                    (Effect::BenchToHand, 1) => {
+                        // the most damaged Benched Pokémon (it is healed by replaying it), else the least valuable
+                        (1..g.p[q].n as usize)
+                            .filter(|&s| legal_own(s))
+                            .max_by_key(|&s| {
+                                let sl = &g.p[q].slots[s];
+                                sl.damage as i32 - sl.etotal as i32 * 15 - pool.card(sl.top()).stage as i32 * 20
+                            })
+                            .map(own_code)
+                    }
                     (&Effect::MoveCountersChoose { all, .. }, 1) => {
                         if !all && legal.contains(&Action::StopPick) {
                             Some(Action::StopPick)

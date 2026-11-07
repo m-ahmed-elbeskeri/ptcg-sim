@@ -827,10 +827,10 @@
     "effects": [
      {
       "op": "Status",
-      "status": "Confused"
+      "status": "Confused",
+      "counters": 8
      }
-    ],
-    "approx": "the Confusion self-damage is a fixed 30 in do_attack (no per-Confusion counter amount); normal Confusion (weaker)"
+    ]
    },
    "Thunderous Bolt": {
     "effects": [

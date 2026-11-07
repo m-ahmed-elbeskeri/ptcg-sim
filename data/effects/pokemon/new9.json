@@ -1270,11 +1270,10 @@
    "effects": [
     {
      "op": "DiscardEnergy",
-     "who": "OppActive",
+     "who": "Attacker",
      "n": 1
     }
-   ],
-   "approx": "the Energy is discarded from the opponent's Active (the Attacking Pokémon unless it left the Active Spot during its attack)"
+   ]
   },
   "attacks": {
    "Heat Breath": {
@@ -2528,10 +2527,10 @@
      },
      {
       "op": "ShuffleOppBench",
-      "targets": 1
+      "targets": 1,
+      "active": true
      }
-    ],
-    "approx": "ShuffleOppBench can't pick the opponent's Active; only a Benched Pokémon can be shuffled in (weaker)"
+    ]
    },
    "Perplex": {
     "effects": [
