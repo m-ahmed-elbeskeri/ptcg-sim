@@ -199,7 +199,7 @@ pub fn attack_estimate(pool: &Pool, g: &Game, p: usize, card: u16, i: usize, dep
             Effect::DistributeCounters { n, .. } | Effect::PlaceCounters { n, .. } => extra += n as f32 * 9.0,
             Effect::OppItemLock => extra += 25.0,
             Effect::OppNoRetreat => extra += 8.0,
-            Effect::SelfToHand => extra -= 10.0,
+            Effect::SelfToHand { .. } => extra -= 10.0,
             // "for each card discarded": as if the most is discarded
             Effect::PerX { per } => dmg += per as f32 * max_x(pool, g, p, &atk.effects) as f32,
             Effect::Attach { n, .. } => extra += n.max(1) as f32 * 15.0,
@@ -944,6 +944,66 @@ pub fn hint_choice(pool: &Pool, g: &Game, legal: &[Action]) -> Option<Action> {
     // ---- R5 P2 ----
     // ---- R5 P3 ----
     // ---- R5 P4 ----
+    if let Some(a) = hint_r5_p4(pool, g, legal) {
+        return Some(a);
+    }
+    /// Round 5 P4 decisions: the opponent's Lt. Surge's answer, Bother-Bot, UseTrainer, KnockOut picks.
+    fn hint_r5_p4(pool: &Pool, g: &Game, legal: &[Action]) -> Option<Action> {
+        let Phase::Choose(q) = g.phase else { return None };
+        let q = q as usize;
+        let o = 1 - q;
+        let ch = &g.choice;
+        if ch.purpose != Purpose::Effect {
+            return None;
+        }
+        let e = Game::eff_at(pool, ch.eff)?;
+        let pick = |a: Action| legal.contains(&a).then_some(a);
+        let value = |t: usize, s: usize| {
+            let sl = &g.p[t].slots[s];
+            let d = pool.card(sl.top());
+            d.prizes as i32 * 100 + sl.etotal as i32 * 10 + d.stage as i32 * 5 + (s == 0) as i32
+        };
+        match (ch.kind, *e) {
+            (ChoiceKind::YesNo, Effect::Optional { who: Side::Opp, .. }) => {
+                // the opponent answers: "each player takes a Prize" helps whoever is ahead (or wins outright)
+                let next = Game::effect_list(pool, ch.eff.card, ch.eff.list).get(ch.eff.idx as usize + 1);
+                let yes = matches!(next, Some(Effect::TakePrizes { both: true, .. })) && g.p[q].prizes.len() <= g.p[o].prizes.len();
+                pick(Action::PickOpt(yes as u8))
+            }
+            (ChoiceKind::YesNo, Effect::PrizeHandSwap) => {
+                // switch when the revealed hand card is worth more to the opponent than the face-up Prize
+                let j = ch.aux as usize;
+                let pz = g.p[o].prizes.as_slice().get(j).copied();
+                let yes = pz.map_or(false, |pz| hint_search_score(pool, g, o, ch.cardx) > hint_search_score(pool, g, o, pz));
+                pick(Action::PickOpt(yes as u8))
+            }
+            (ChoiceKind::PickOpt, Effect::UseTrainer { .. }) => {
+                // a Trainer, not declining (the options are the candidates, then "no")
+                pick(Action::PickOpt(0))
+            }
+            (ChoiceKind::PickSlot, Effect::Gust | Effect::CoinGust | Effect::GustAndSwitch) if ch.step == 200 => {
+                // the target of a used Boss's Orders-style Trainer
+                hint_best_target(pool, g, o, 0, Where::Bench, false).map(|s| Action::PickSlot(1 << 4 | s as u8)).and_then(pick)
+            }
+            (ChoiceKind::PickSlot, Effect::Switch) if ch.step == 200 => hint_best_bench(pool, g, q, |_| true).map(|s| Action::PickSlot(s as u8)).and_then(pick),
+            (ChoiceKind::PickSlot, Effect::KnockOut { .. }) => {
+                // the opponent's most valuable Pokémon, else my least valuable one
+                legal
+                    .iter()
+                    .filter_map(|a| if let Action::PickSlot(c) = *a { Some(c) } else { None })
+                    .max_by_key(|&c| {
+                        let (t, s) = (if c >> 4 == 0 { q } else { o }, (c & 15) as usize);
+                        if t == o {
+                            value(t, s)
+                        } else {
+                            -value(t, s)
+                        }
+                    })
+                    .map(Action::PickSlot)
+            }
+            _ => None,
+        }
+    }
     // ---- R5 P5 ----
     let Phase::Choose(q) = g.phase else { return None };
     let q = q as usize;

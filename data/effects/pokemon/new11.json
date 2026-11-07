@@ -841,8 +841,11 @@
  "sv6pt5-16": {
   "attacks": {
    "Eerie Gaze": {
-    "effects": [],
-    "approx": "the opponent revealing their hand (information only) is not modeled"
+    "effects": [
+     {
+      "op": "RevealOppHand"
+     }
+    ]
    }
   }
  },
@@ -1492,8 +1495,19 @@
  "me2pt5-91": {
   "attacks": {
    "Cursed Words": {
-    "effects": [],
-    "approx": "needs-R5: the opponent chooses 3 cards from their hand and shuffles them into their deck; left out (weaker)"
+    "effects": [
+     {
+      "op": "ByOpp",
+      "n": 1
+     },
+     {
+      "op": "Search",
+      "from": "Hand",
+      "n": 3,
+      "min": 3,
+      "dest": "Deck"
+     }
+    ]
    }
   }
  },
@@ -1693,11 +1707,11 @@
      },
      {
       "op": "KnockOut",
-      "where": "OppActive"
+      "where": "Choose",
+      "side": "Opp"
      }
     ],
-    "damage": 0,
-    "approx": "only the opponent's Active can be Knocked Out (a Benched Pokémon can't be chosen) (weaker)"
+    "damage": 0
    },
    "Double-Edge": {
     "effects": [
@@ -1988,43 +2002,11 @@
       "flips": 3
      },
      {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "XGe",
-       "n": 1
-      },
-      "n": 1
-     },
-     {
-      "op": "OppDiscardFromHand",
-      "n": 1
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "XGe",
-       "n": 2
-      },
-      "n": 1
-     },
-     {
-      "op": "OppDiscardFromHand",
-      "n": 1
-     },
-     {
-      "op": "SkipUnless",
-      "cond": {
-       "c": "XGe",
-       "n": 3
-      },
-      "n": 1
-     },
-     {
-      "op": "OppDiscardFromHand",
-      "n": 1
+      "op": "OppHandRandom",
+      "per_x": true,
+      "dest": "Discard"
      }
-    ],
-    "approx": "needs-R5: random discard from the opponent's hand; the opponent chooses each card instead (weaker)"
+    ]
    }
   }
  }

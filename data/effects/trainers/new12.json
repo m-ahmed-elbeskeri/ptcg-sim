@@ -342,8 +342,16 @@
   ]
  },
  "Legendary Summit": {
-  "effects": [],
-  "approx": "needs-R5: Stadium Prize reduction when a Colorless Pokémon is Knocked Out by attack damage; does nothing"
+  "effects": [
+   {
+    "op": "StadiumPrize",
+    "delta": -1,
+    "ko": {
+     "type": "Colorless"
+    },
+    "by_attack": true
+   }
+  ]
  },
  "Legendary Trench": {
   "effects": [],

@@ -626,6 +626,68 @@ deck (Grimsley's Move). `rest: "Keep"` / `"Top"` are F49 (P4).
 
 ### P4: removal, Prizes, hands, zones, hidden info
 
+**Random cards of the opponent's hand (F33).** `{"op":"OppHandRandom","n":1,"dest":"Discard|Deck|Bottom","reveal":true}`;
+`"until":5` = until they have 5 cards (Hand Trim), `"per_x":true` = X cards (after `CoinCount`). Uniform at random (not a
+choice); `Deck` shuffles; `reveal` counts the card as seen (F29). X = cards moved. Not an effect on a Pokémon (no prevention).
+
+**Knock Out / removal (F39).** A KO by an effect is not damage (no survival, no on-damaged triggers) but it is an effect
+(a Mist Energy / Hide 'n' Sneak holder is skipped; Tera / damage-only shields don't stop it). Prizes as usual.
+- `KnockOut` (R1: `where: OppActive | BothActive`) gains `where: Choose` (the player picks 1 of `side`'s Pokémon),
+  `LeastHp` (the least remaining HP; a tie is a pick), `Each` (every matching one), `Attacker` (the Attacking Pokémon,
+  from an `OnDamaged` trigger: Fainting Spell); `side: Opp|Own|Both` (default Opp), `filter`, `bench_only`, `except_self`.
+- `{"op":"DiscardFromPlay","who":"OppActive|Self"}`: the Pokémon and its attached cards go to the discard pile (no Prizes).
+- `{"op":"SelfToDeck","top":true,"discard_attached":true}` (top: the Pokémon card ends on top, its owner knows it).
+- `SelfToHand{discard_attached}` (Assassin's Return: the attached cards are discarded).
+- passive `{"op":"PassiveKoTo","dest":"Hand","by_attack":true}`: when this Pokémon is KO'd its Pokémon cards go to `dest`
+  (attached cards: discard pile); with `"cards": filter` only the attached cards matching go there; with `"ko": filter`
+  it applies to my KO'd Pokémon matching (not only this one). Prizes are still taken.
+
+**Prizes (F40).** In `process_kos` every modifier is read while all KO'd Pokémon are still in play: printed (+ex / Mega),
+the attack's extra Prizes, Tool / Energy `prize_reduce`, then
+- passive `{"op":"PassivePrize","delta":-1|+1,"set":0,"side":"Me|Opp","ko":filter,"by":filter,"by_attack":true,
+  "self_only":true,"by_self":true,"where":"Active|Bench","coin":true}`. `side: Me` (default): my KO'd Pokémon (`self_only`:
+  this one) give the taker `delta`; `Opp`: my opponent's KO'd Pokémon give me `delta` more. `by`: the attacker matches;
+  `by_attack`: KO'd by damage from an attack; `by_self`: by this Pokémon's attack; `coin`: on heads. A `set` wins.
+  Ability field `"no_stack": true` = "the effect of X doesn't stack" (once per Knock Out per ability name; one coin).
+- stadium `{"op":"StadiumPrize","delta":-1,"ko":filter,"by":filter,"by_attack":true}` (Legendary Summit). Floor 0.
+- `{"op":"TakePrizes","n":1,"both":true}`: take Prizes like KO Prizes (the current player first); a player with no
+  Prize left wins, both = a draw. `{"op":"WinGame"}`: the effect's player wins.
+
+**Opponent-side actions and Search v3 (F46).**
+- `{"op":"ByOpp","n":2}`: the next n effects are done by the opponent (their zones, their choices), then the list goes
+  on (Meddling Memo `[ByOpp 2, HandToBottom, DrawX 1]`; in attacks too: Delibird, Banette).
+- `Optional{"who":"Opp"}`: the opponent answers the YesNo; `"else": m`: No skips the n effects and runs the next m, Yes
+  runs the n and skips the m (Lt. Surge's Bargain `[Optional{who Opp, n 1, else 1}, TakePrizes{n 1, both}, Draw 4]`).
+- Search / Attach `from: OppTop | OppDeck | OppDiscard` (and R1 `OppHand`): the opponent's zone; what goes onto a Bench
+  goes onto the zone owner's (their Bench size applies); the effect's player picks (Lure Out, Accompanying Flute).
+  Search to Bench adds the benched Pokémon to Sel.
+- Search `per_x: true` (n = X). Search `from: Bottom` honours `rest` (`Discard`: the bottom cards).
+- `{"op":"UseTrainer","from":"OppHand|MillTop","filter":{"kind":"Supporter"},"optional":true}`: the player picks 1
+  matching Trainer (its `Require`s met, no modes, no discard cost; a targeted one needs a target) and its effects run as
+  this effect: a targeted op (Gust, Switch, Heal …) first asks for its target (the Trainer's own target rules; an
+  opponent's Pokémon protected from the using attack's effects is not offered). The card stays where it is; it is not
+  "played" (no Supporter for the turn). `MillTop`: the top card of my deck is discarded first.
+
+**Hidden information (F49).** `Player.prize_up` (bit k = Prize k face up; both players know it; `public_cards` lists it).
+- `{"op":"RevealOppHand"}`: the opponent's whole hand becomes known (F29 `known_hand`).
+- `{"op":"PrizeFaceUp","optional":true}`: a random face-down Prize of mine turns face up for the rest of the game;
+  X = 1 if one did (Crescent Purge `[PrizeFaceUp{optional}, PerX 80]`).
+- `{"op":"PrizeHandSwap"}` (Bother-Bot): a random face-down Prize of the opponent turns face up, a random card of
+  their hand is revealed, the player may have them switched (the new Prize stays face up).
+- `{"op":"HandTopSwap"}` (Gumshoos): pick a hand card; it and the top card of the deck switch places.
+- Search `rest: "Keep"`: the looked-at cards not taken stay where they are (Snack Seek: you may discard the top card).
+- passive `{"op":"PassiveNoReturnToHand","side":"Opp"}` (Milotic): the opponent's Pokémon in play and attached cards
+  can't be put into their hand (ToHand, SelfToHand, energy / Devolve to hand, PassiveKoTo to hand do nothing).
+- `{"op":"OppShuffleDeck"}`.
+- card field `"no_recover": true` (GAP-B, Neutralization Zone): the card can't be picked from the discard pile into the
+  hand / deck.
+
+**determinize (F56) / update_info (F57b).** `determinize` / `determinize_with` keep the opponent's known hand cards,
+the opponent's deck window while the observer picks from it (and the whole deck for a full search), and face-up Prizes
+(`Game::fixed_hidden`). `update_info` skips a player whose public cards / known hand / hand fingerprint is unchanged.
+
+Not in P4 (yet): `PeekOppTop`, `LookPrize`, Search `all` / `any_stage` / `dest: Reveal`, `UseTrainer` of mode cards / cards with a discard cost.
+
 ### P5: attached cards, Trainers, fossils, small ops
 
 ## Not yet in the language

@@ -373,9 +373,9 @@ pub fn encode_obs(pool: &Pool, g: &Game, me: usize, decklist: &[(u16, u8)], w: &
     if choosing && ch.kind == ChoiceKind::PickCard {
         let who = ch.who as usize;
         let show = match ch.zone {
-            Src::Deck | Src::Top | Src::Bottom => true,
+            Src::Deck | Src::Top | Src::Bottom | Src::OppDeck | Src::OppTop => true,
             Src::Hand | Src::OppHand => who != me,
-            Src::Discard => false,
+            Src::Discard | Src::OppDiscard => false,
         };
         if show {
             if who != me && matches!(ch.zone, Src::Hand | Src::OppHand) {

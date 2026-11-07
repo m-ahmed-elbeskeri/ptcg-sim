@@ -162,6 +162,7 @@ impl DeckModel {
 /// the known hand cards. Sparse, sorted by card id.
 pub fn evidence(g: &Game, q: usize) -> Vec<(u16, u8)> {
     // ---- R5 P4 ----
+    // (face-up Prize cards, F49, are part of `public_cards`)
     let mut now: Vec<(u16, u8)> = Vec::new();
     let add = |c: u16, v: &mut Vec<(u16, u8)>| match v.iter_mut().find(|x| x.0 == c) {
         Some(x) => x.1 += 1,
@@ -219,6 +220,13 @@ impl Game {
         for &c in &kh {
             fixed[c as usize] += 1;
         }
+        // [R5 P4] the opponent's deck cards obs is looking at (F56 2) stay; face-up Prizes are in `public_cards`
+        let fx = self.fixed_hidden(obs, o);
+        for (i, &c) in self.p[o].deck.as_slice().iter().enumerate() {
+            if fx.deck & (1 << i) != 0 {
+                fixed[c as usize] += 1;
+            }
+        }
         // target list T = max(L, K), trimmed back to 60 copies that keep K
         let l = post.sample(&mut r);
         let mut t: Vec<u8> = (0..n).map(|c| model.count(l, c as u16)).collect();
@@ -257,7 +265,7 @@ impl Game {
         }
         let pl = &self.p[o];
         let hidden_hand = pl.hand.len() - kh.len();
-        let slots = hidden_hand + pl.deck.len() + pl.prizes.len();
+        let slots = hidden_hand + (pl.deck.len() - fx.deck.count_ones() as usize) + (pl.prizes.len() - fx.prizes.count_ones() as usize);
         if h.len() != slots || (0..n).any(|c| fixed[c] > t[c]) {
             debug_assert!(false, "determinize_with: {} hidden cards for {} slots", h.len(), slots);
             return g;
@@ -273,12 +281,16 @@ impl Game {
             k += 1;
         }
         for i in 0..gp.deck.len() {
-            gp.deck.c[i] = h[k];
-            k += 1;
+            if fx.deck & (1 << i) == 0 {
+                gp.deck.c[i] = h[k];
+                k += 1;
+            }
         }
         for i in 0..gp.prizes.len() {
-            gp.prizes.c[i] = h[k];
-            k += 1;
+            if fx.prizes & (1 << i) == 0 {
+                gp.prizes.c[i] = h[k];
+                k += 1;
+            }
         }
         g
     }

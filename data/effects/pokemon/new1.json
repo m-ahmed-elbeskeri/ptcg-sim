@@ -2,9 +2,19 @@
  "_doc": "new1 (data/effects/todo/new/batch1.json)",
  "sv6-138": {
   "ability": {
-   "trigger": "Passive",
-   "effects": [],
-   "approx": "choosing a random card from the opponent's hand and shuffling it into their deck is not in the language; does nothing"
+   "trigger": "OnEvolve",
+   "effects": [
+    {
+     "op": "CoinCount",
+     "flips": 2
+    },
+    {
+     "op": "OppHandRandom",
+     "per_x": true,
+     "dest": "Deck",
+     "reveal": true
+    }
+   ]
   }
  },
  "sv10-159": {
@@ -370,11 +380,11 @@
    "Hand Trim": {
     "effects": [
      {
-      "op": "OppDiscardTo",
-      "n": 5
+      "op": "OppHandRandom",
+      "until": 5,
+      "dest": "Discard"
      }
-    ],
-    "approx": "the opponent chooses the discardsed cards instead of a random one (weaker)"
+    ]
    }
   }
  },
@@ -1273,8 +1283,14 @@
  "me2pt5-161": {
   "attacks": {
    "Paw-cket Pilfer": {
-    "effects": [],
-    "approx": "choosing a random card from the opponent's hand and shuffling it into their deck is not in the language; does nothing"
+    "effects": [
+     {
+      "op": "OppHandRandom",
+      "n": 1,
+      "dest": "Deck",
+      "reveal": true
+     }
+    ]
    },
    "Fury Swipes": {
     "effects": [
@@ -1652,9 +1668,27 @@
  },
  "me1-110": {
   "ability": {
-   "trigger": "Passive",
-   "effects": [],
-   "approx": "swapping a hand card with the top card of the deck can't be expressed without seeing the top card first (stronger); left out"
+   "trigger": "Activated",
+   "effects": [
+    {
+     "op": "Require",
+     "cond": {
+      "c": "HandHas",
+      "n": 1,
+      "filter": {}
+     }
+    },
+    {
+     "op": "Require",
+     "cond": {
+      "c": "MyDeckGe",
+      "n": 1
+     }
+    },
+    {
+     "op": "HandTopSwap"
+    }
+   ]
   }
  },
  "me1-109": {
@@ -1844,9 +1878,12 @@
       "op": "DiscardEnergy",
       "who": "Self",
       "all": true
+     },
+     {
+      "op": "TakePrizes",
+      "n": 1
      }
-    ],
-    "approx": "'take a Prize card' is not in the language; only the energy discard is encoded (weaker)"
+    ]
    }
   }
  },
@@ -2013,8 +2050,13 @@
  "me3-50": {
   "ability": {
    "trigger": "Passive",
-   "effects": [],
-   "approx": "'put it into your hand instead of the discard pile' when Knocked Out is not in the language; does nothing"
+   "effects": [
+    {
+     "op": "PassiveKoTo",
+     "dest": "Hand",
+     "by_attack": true
+    }
+   ]
   },
   "attacks": {
    "Mind Jack": {
@@ -2042,11 +2084,10 @@
      "n": 1
     },
     {
-     "op": "DamageAttacker",
-     "amount": 990
+     "op": "KnockOut",
+     "where": "Attacker"
     }
    ],
-   "approx": "the Attacking Pokémon's Knock Out is done as 99 damage counters (no 'Knock Out the attacker' trigger op)",
    "active_only": false,
    "ko_only": true
   },
@@ -2088,8 +2129,20 @@
  "mep-73": {
   "ability": {
    "trigger": "Passive",
-   "effects": [],
-   "approx": "Ability-based Prize reduction for your Darkness Pokémon KO'd by a Pokémon ex is not in the language (prize_reduce exists only on Tools / Energy); does nothing"
+   "no_stack": true,
+   "effects": [
+    {
+     "op": "PassivePrize",
+     "delta": -1,
+     "ko": {
+      "type": "Darkness"
+     },
+     "by": {
+      "ex": true
+     },
+     "by_attack": true
+    }
+   ]
   },
   "attacks": {
    "Void Gale": {
@@ -2107,8 +2160,20 @@
  "me2pt5-125": {
   "ability": {
    "trigger": "Passive",
-   "effects": [],
-   "approx": "Ability-based Prize reduction for your Darkness Pokémon KO'd by a Pokémon ex is not in the language (prize_reduce exists only on Tools / Energy); does nothing"
+   "no_stack": true,
+   "effects": [
+    {
+     "op": "PassivePrize",
+     "delta": -1,
+     "ko": {
+      "type": "Darkness"
+     },
+     "by": {
+      "ex": true
+     },
+     "by_attack": true
+    }
+   ]
   },
   "attacks": {
    "Void Gale": {
@@ -2126,8 +2191,20 @@
  "me2-56": {
   "ability": {
    "trigger": "Passive",
-   "effects": [],
-   "approx": "Ability-based Prize reduction for your Darkness Pokémon KO'd by a Pokémon ex is not in the language (prize_reduce exists only on Tools / Energy); does nothing"
+   "no_stack": true,
+   "effects": [
+    {
+     "op": "PassivePrize",
+     "delta": -1,
+     "ko": {
+      "type": "Darkness"
+     },
+     "by": {
+      "ex": true
+     },
+     "by_attack": true
+    }
+   ]
   },
   "attacks": {
    "Void Gale": {
@@ -2441,8 +2518,24 @@
  "sv6pt5-37": {
   "ability": {
    "trigger": "Passive",
-   "effects": [],
-   "approx": "Ability-based Prize reduction (with Pecharunt ex in play) is not in the language; does nothing"
+   "effects": [
+    {
+     "op": "Require",
+     "cond": {
+      "c": "InPlayHas",
+      "n": 1,
+      "filter": {
+       "name": "Pecharunt ex"
+      }
+     }
+    },
+    {
+     "op": "PassivePrize",
+     "delta": -1,
+     "self_only": true,
+     "by_attack": true
+    }
+   ]
   },
   "attacks": {
    "Dirty Headbutt": {
@@ -2753,11 +2846,11 @@
    "Tyrannical Crush": {
     "effects": [
      {
-      "op": "OppDiscardFromHand",
-      "n": 1
+      "op": "OppHandRandom",
+      "n": 1,
+      "dest": "Discard"
      }
-    ],
-    "approx": "the opponent chooses the discarded card instead of a random one (weaker)"
+    ]
    }
   }
  },
@@ -2779,8 +2872,20 @@
  "dlr-60": {
   "attacks": {
    "Lure Out": {
-    "effects": [],
-    "approx": "searching the top 5 cards of the opponent's deck onto their Bench is not in the language; does nothing"
+    "effects": [
+     {
+      "op": "Search",
+      "from": "OppTop",
+      "look": 5,
+      "n": 5,
+      "filter": {
+       "kind": "Pokemon",
+       "stage": 0
+      },
+      "dest": "Bench",
+      "rest": "Shuffle"
+     }
+    ]
    },
    "Ominous Eyes": {
     "effects": [
@@ -2846,15 +2951,15 @@
    "Outlaw Leg": {
     "effects": [
      {
-      "op": "OppDiscardFromHand",
-      "n": 1
+      "op": "OppHandRandom",
+      "n": 1,
+      "dest": "Discard"
      },
      {
       "op": "MillOpp",
       "n": 1
      }
-    ],
-    "approx": "the opponent chooses the discarded card instead of a random one (weaker)"
+    ]
    }
   }
  }

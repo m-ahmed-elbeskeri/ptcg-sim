@@ -3,8 +3,14 @@
  "me2-78": {
   "attacks": {
    "Astonish": {
-    "effects": [],
-    "approx": "needs-R5: shuffling a random card of the opponent's hand into their deck is not in the language; left out (only the 20 damage)"
+    "effects": [
+     {
+      "op": "OppHandRandom",
+      "n": 1,
+      "dest": "Deck",
+      "reveal": true
+     }
+    ]
    }
   }
  },
@@ -1180,8 +1186,11 @@
  "zsv10pt5-71": {
   "attacks": {
    "Scout": {
-    "effects": [],
-    "approx": "needs-R5: revealing the opponent's hand (information only) is not in the language; does nothing"
+    "effects": [
+     {
+      "op": "RevealOppHand"
+     }
+    ]
    }
   }
  },
@@ -2243,11 +2252,11 @@
    "Knock Off": {
     "effects": [
      {
-      "op": "OppDiscardFromHand",
-      "n": 1
+      "op": "OppHandRandom",
+      "n": 1,
+      "dest": "Discard"
      }
-    ],
-    "approx": "the opponent picks the discarded card instead of a random one (weaker)"
+    ]
    }
   }
  },
@@ -2453,11 +2462,11 @@
    "Knock Off": {
     "effects": [
      {
-      "op": "OppDiscardFromHand",
-      "n": 1
+      "op": "OppHandRandom",
+      "n": 1,
+      "dest": "Discard"
      }
-    ],
-    "approx": "the opponent picks the discarded card instead of a random one (weaker)"
+    ]
    }
   }
  },

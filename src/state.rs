@@ -345,6 +345,8 @@ pub struct Player {
     // ---- R5 P2 ----
     // ---- R5 P3 ----
     // ---- R5 P4 ----
+    /// F49: bit k = Prize k (`prizes.c[k]`) is face up (both players know it)
+    pub prize_up: u8,
     // ---- R5 P5 ----
 }
 
@@ -420,6 +422,7 @@ impl Player {
             // ---- R5 P2 ----
             // ---- R5 P3 ----
             // ---- R5 P4 ----
+            prize_up: 0,
             // ---- R5 P5 ----
         }
     }
@@ -581,9 +584,11 @@ pub struct Resume {
     pub idx: u8,
     pub target: u8,
     pub player: u8,
+    /// [R5] the list ends before this index (0 = at its end): `ByOpp` (F46) / `Optional.else`
+    pub end: u8,
 }
 impl Resume {
-    pub const NONE: Resume = Resume { card: NONE, list: 0, idx: 0, target: 0, player: 0 };
+    pub const NONE: Resume = Resume { card: NONE, list: 0, idx: 0, target: 0, player: 0, end: 0 };
 }
 
 /// attack flags (AttackCtx.flags)
@@ -664,6 +669,17 @@ impl AttackCtx {
 }
 
 pub const MAX_HOLD: usize = 8;
+/// paused effect lists (a ByOpp / Optional-else block inside a paused list needs a third, R5 P4)
+pub const MAX_RESUME: usize = 3;
+
+/// [R5 P4] Positions of a player's hand / deck / Prizes an observer knows (bit i = position i): `determinize`
+/// and `determinize_with` keep them (`Game::fixed_hidden`, F56 / F49).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Fixed {
+    pub hand: u64,
+    pub deck: u64,
+    pub prizes: u8,
+}
 
 #[derive(Clone, Copy)]
 pub struct Game {
@@ -676,7 +692,7 @@ pub struct Game {
     pub rng: Rng,
     pub choice: Choice,
     /// effect lists paused by a choice (innermost last)
-    pub resume: [Resume; 2],
+    pub resume: [Resume; MAX_RESUME],
     pub n_resume: u8,
     pub atk: AttackCtx,
     /// registers (reset when a card / ability / attack starts resolving):
@@ -734,6 +750,9 @@ pub struct Game {
     // ---- R5 P2 ----
     // ---- R5 P3 ----
     // ---- R5 P4 ----
+    /// [P4] F57b: fingerprint of each player's `update_info` inputs (public cards, known hand, hand) at the last
+    /// update; `update_info` skips a player whose inputs are unchanged
+    pub info_fp: [u64; 2],
     // ---- R5 P5 ----
 }
 

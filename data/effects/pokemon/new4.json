@@ -1567,15 +1567,21 @@
    "trigger": "Activated",
    "effects": [
     {
+     "op": "Require",
+     "cond": {
+      "c": "MyDeckGe",
+      "n": 1
+     }
+    },
+    {
      "op": "Search",
      "n": 1,
      "from": "Top",
      "look": 1,
      "dest": "Discard",
-     "rest": "Shuffle"
+     "rest": "Keep"
     }
-   ],
-   "approx": "if the top card is not discarded the deck is shuffled (printed: it stays on top)"
+   ]
   },
   "attacks": {
    "Pick and Stick": {
@@ -2077,10 +2083,10 @@
    "Shattering Speed": {
     "effects": [
      {
-      "op": "KnockOutSelf"
+      "op": "DiscardFromPlay",
+      "who": "Self"
      }
-    ],
-    "approx": "'discard this Pokémon and all attached cards' encoded as Knocking it Out: the opponent takes Prizes for it (weaker)"
+    ]
    }
   }
  },

@@ -103,9 +103,15 @@
  "mep-2": {
   "attacks": {
    "Bring Down": {
-    "effects": [],
-    "damage": 0,
-    "approx": "Knocking Out a chosen least-HP Pokémon in play (either side) can't be expressed; does nothing (weaker)"
+    "effects": [
+     {
+      "op": "KnockOut",
+      "where": "LeastHp",
+      "side": "Both",
+      "except_self": true
+     }
+    ],
+    "damage": 0
    },
    "Water Shot": {
     "effects": [
@@ -121,9 +127,15 @@
  "me1-41": {
   "attacks": {
    "Bring Down": {
-    "effects": [],
-    "damage": 0,
-    "approx": "Knocking Out a chosen least-HP Pokémon in play (either side) can't be expressed; does nothing (weaker)"
+    "effects": [
+     {
+      "op": "KnockOut",
+      "where": "LeastHp",
+      "side": "Both",
+      "except_self": true
+     }
+    ],
+    "damage": 0
    },
    "Water Shot": {
     "effects": [
@@ -227,8 +239,12 @@
  "sv6-50": {
   "ability": {
    "trigger": "Passive",
-   "effects": [],
-   "approx": "'your opponent's Pokémon and attached cards can't be put into their hand' not expressible; ability does nothing (weaker)"
+   "effects": [
+    {
+     "op": "PassiveNoReturnToHand",
+     "side": "Opp"
+    }
+   ]
   }
  },
  "sv6-59": {
@@ -1093,8 +1109,14 @@
  "sv6-51": {
   "attacks": {
    "Astonish": {
-    "effects": [],
-    "approx": "shuffling a random card from the opponent's hand into their deck not expressible; only the 20 damage (weaker)"
+    "effects": [
+     {
+      "op": "OppHandRandom",
+      "n": 1,
+      "dest": "Deck",
+      "reveal": true
+     }
+    ]
    }
   }
  },

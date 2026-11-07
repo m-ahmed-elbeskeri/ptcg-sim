@@ -46,6 +46,8 @@ ATTACK_KEYS = ("free_if",)
 # ---- R5 P2 ----
 # ---- R5 P3 ----
 # ---- R5 P4 ----
+ENGINE_KEYS |= {"no_recover"}  # GAP-B: Neutralization Zone
+ABILITY_KEYS += ("no_stack",)  # F40: "The effect of <ability> doesn't stack"
 # ---- R5 P5 ----
 # override keys that are notes for the build, not engine fields
 META_KEYS = {"approx", "_doc"}

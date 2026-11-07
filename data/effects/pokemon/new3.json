@@ -1558,8 +1558,28 @@
     ]
    },
    "Evil Incineration": {
-    "effects": [],
-    "approx": "not encoded (needs: discard the opponent's Active Pokemon and all attached cards, which is not a Knock Out); does nothing, and no Team Rocket's Energy is discarded"
+    "effects": [
+     {
+      "op": "DiscardEnergy",
+      "who": "Self",
+      "n": 1,
+      "filter": {
+       "name": "Team Rocket's Energy"
+      }
+     },
+     {
+      "op": "SkipUnless",
+      "cond": {
+       "c": "XGe",
+       "n": 1
+      },
+      "n": 1
+     },
+     {
+      "op": "DiscardFromPlay",
+      "who": "OppActive"
+     }
+    ]
    }
   }
  },
