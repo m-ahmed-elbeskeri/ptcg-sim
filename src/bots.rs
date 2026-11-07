@@ -1233,6 +1233,59 @@ pub fn hint_choice(pool: &Pool, g: &Game, legal: &[Action]) -> Option<Action> {
         let k = if (t == q) == (b < a) { 1 } else { 0 };
         legal.contains(&Action::PickOpt(k)).then_some(Action::PickOpt(k))
     }
+    // ---- FINAL B ----
+    if let Some(a) = hint_final_b(pool, g, legal) {
+        return Some(a);
+    }
+    /// Final round B decisions: reordering the opponent's top cards, reveals from hand, Inkay's shuffle,
+    /// Energy attached to the opponent's Pokémon. Only what the chooser knows is read.
+    fn hint_final_b(pool: &Pool, g: &Game, legal: &[Action]) -> Option<Action> {
+        let Phase::Choose(q) = g.phase else { return None };
+        let q = q as usize;
+        let o = 1 - q;
+        let ch = &g.choice;
+        if ch.purpose != Purpose::Effect && ch.purpose != Purpose::AttachRecipient {
+            return None;
+        }
+        let e = Game::eff_at(pool, ch.eff)?;
+        let pick = |a: Action| legal.contains(&a).then_some(a);
+        match (ch.kind, e) {
+            (ChoiceKind::PickCard, Effect::Search { dest: Dst::Top, .. }) if ch.who as usize == o => {
+                // the opponent's top cards (first pick on top): the card worth least to them first
+                let (zone, lo, hi) = g.choice_region();
+                zone[lo..hi].iter().copied().filter(|&c| legal.contains(&Action::Pick(c))).min_by_key(|&c| hint_search_score(pool, g, o, c)).map(Action::Pick)
+            }
+            (ChoiceKind::PickCard, Effect::Search { dest: Dst::Reveal, .. }) => {
+                // every reveal adds damage: reveal while there is something to reveal
+                legal.iter().copied().find(|a| matches!(a, Action::Pick(_)))
+            }
+            (ChoiceKind::YesNo, Effect::Optional { .. }) => {
+                // "you may have your opponent shuffle their deck": when the top card I looked at is a good one for them
+                let next = Game::effect_list(pool, ch.eff.card, ch.eff.list).get(ch.eff.idx as usize + 1);
+                if !matches!(next, Some(Effect::OppShuffleDeck)) {
+                    return None;
+                }
+                let me = &g.p[q];
+                let len = g.p[o].deck.len();
+                let top = (me.peek_n > 0 && me.peek_lo as usize + me.peek_n as usize == len).then(|| me.peek_c[me.peek_n as usize - 1]);
+                pick(Action::PickOpt(top.map_or(false, |c| hint_search_score(pool, g, o, c) >= 35) as u8))
+            }
+            (ChoiceKind::PickSlot, Effect::Attach { .. }) if ch.purpose == Purpose::AttachRecipient && ch.sides == 2 => {
+                // an Energy for the opponent's Pokémon: the one that can use it least (Benched, fewest attacks it pays for)
+                legal
+                    .iter()
+                    .filter_map(|a| if let Action::PickSlot(c) = *a { Some(c) } else { None })
+                    .min_by_key(|&c| {
+                        let s = (c & 15) as usize;
+                        let sl = &g.p[o].slots[s];
+                        let d = pool.card(sl.top());
+                        (s == 0, d.attacks.iter().map(|a| a.damage).max().unwrap_or(0) as i32 - sl.etotal as i32 * 10)
+                    })
+                    .map(Action::PickSlot)
+            }
+            _ => None,
+        }
+    }
     let Phase::Choose(q) = g.phase else { return None };
     let q = q as usize;
     let o = 1 - q;

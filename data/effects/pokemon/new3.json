@@ -1575,9 +1575,24 @@
     ]
    },
    "Bug Out": {
-    "effects": [],
-    "damage": 0,
-    "approx": "not encoded: needs a count of only the Bug Out Pokémon among the bottom 7 while every revealed Pokémon is shuffled back (one Search can't count one set and return another; Search dest Bottom from Bottom re-offers the moved card); does nothing (weaker)"
+    "effects": [
+     {
+      "op": "RevealBottom",
+      "n": 7,
+      "count": {
+       "kind": "Pokemon",
+       "attack": "Bug Out"
+      },
+      "keep": {
+       "kind": "Pokemon"
+      }
+     },
+     {
+      "op": "PerX",
+      "per": 50
+     }
+    ],
+    "damage": 0
    }
   }
  },
@@ -1784,10 +1799,10 @@
       "from": "MillTop",
       "filter": {
        "kind": "Supporter"
-      }
+      },
+      "costs": true
      }
-    ],
-    "approx": "UseTrainer can't run a Supporter with modes or a discard cost (Kieran, Canari, Iris's Fighting Spirit, Morty's Conviction): if one of those is discarded, nothing happens (weaker)"
+    ]
    }
   }
  },
@@ -1870,9 +1885,24 @@
     ]
    },
    "Bug Out": {
-    "effects": [],
-    "damage": 0,
-    "approx": "not encoded: needs a count of only the Bug Out Pokémon among the bottom 7 while every revealed Pokémon is shuffled back (one Search can't count one set and return another; Search dest Bottom from Bottom re-offers the moved card); does nothing (weaker)"
+    "effects": [
+     {
+      "op": "RevealBottom",
+      "n": 7,
+      "count": {
+       "kind": "Pokemon",
+       "attack": "Bug Out"
+      },
+      "keep": {
+       "kind": "Pokemon"
+      }
+     },
+     {
+      "op": "PerX",
+      "per": 50
+     }
+    ],
+    "damage": 0
    }
   }
  },

@@ -469,7 +469,20 @@ pub struct Player {
     pub dkp_turn: [u16; 2],
     pub dkp_uid: [u8; 2],
     pub dkp_n: [u8; 2],
+    // ---- FINAL B ----
+    /// [Final B] what this player knows of the OPPONENT's hidden cards (PeekOppTop, a reorder of their top
+    /// cards, LookPrize): `peek_n` deck positions `peek_lo..peek_lo + peek_n` (from the bottom, the deck's
+    /// index order) hold `peek_c[..peek_n]`; Prize position k holds `pz_c[k]` if bit k of `pz_seen`. Read
+    /// by `Game::fixed_hidden` only while the ids still match (a change nobody tracked drops the knowledge).
+    pub peek_n: u8,
+    pub peek_lo: u8,
+    pub peek_c: [u16; MAX_PEEK],
+    pub pz_seen: u8,
+    pub pz_c: [u16; 6],
 }
+
+/// [Final B] most of the opponent's deck cards a player keeps track of (PeekOppTop)
+pub const MAX_PEEK: usize = 8;
 
 pub const MAX_SEEN: usize = 48;
 
@@ -564,6 +577,12 @@ impl Player {
             dkp_turn: [0; 2],
             dkp_uid: [0; 2],
             dkp_n: [0; 2],
+            // ---- FINAL B ----
+            peek_n: 0,
+            peek_lo: 0,
+            peek_c: [0; MAX_PEEK],
+            pz_seen: 0,
+            pz_c: [0; 6],
         }
     }
     /// Most copies of card `c` ever public at once (F29).
@@ -851,7 +870,8 @@ impl AttackCtx {
     };
 }
 
-pub const MAX_HOLD: usize = 8;
+/// [Final B] 12 (was 8): `Search{dest: Reveal}` holds the revealed hand cards (Weaponized Swords: up to 11)
+pub const MAX_HOLD: usize = 12;
 /// paused effect lists (a ByOpp / Optional-else block inside a paused list needs a third, R5 P4)
 pub const MAX_RESUME: usize = 3;
 

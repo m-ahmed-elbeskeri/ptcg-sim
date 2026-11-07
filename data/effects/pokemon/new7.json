@@ -483,9 +483,23 @@
  "dlr-83": {
   "attacks": {
    "Colorful Whip": {
-    "effects": [],
-    "damage": 0,
-    "approx": "no 'reveal any number of hand cards' op (Search from Hand to Hand re-offers the picked card) and no distinct-type count of hand cards; does nothing (weaker)"
+    "effects": [
+     {
+      "op": "Search",
+      "from": "Hand",
+      "dest": "Reveal",
+      "n": 99,
+      "filter": {
+       "kind": "Pokemon"
+      },
+      "distinct_types": true
+     },
+     {
+      "op": "PerX",
+      "per": 30
+     }
+    ],
+    "damage": 0
    }
   }
  },
@@ -1323,8 +1337,20 @@
  "sv8-158": {
   "attacks": {
    "Familial March": {
-    "effects": [],
-    "approx": "Search dest Bench only takes Basic Pokémon (and play_as Items); Maushold / Maushold ex can't be benched from the deck; does nothing (weaker)"
+    "effects": [
+     {
+      "op": "Search",
+      "n": 2,
+      "filter": {
+       "names": [
+        "Maushold",
+        "Maushold ex"
+       ]
+      },
+      "dest": "Bench",
+      "any_stage": true
+     }
+    ]
    },
    "Incessant Incisors": {
     "effects": [
@@ -1843,8 +1869,23 @@
  "sv6pt5-33": {
   "attacks": {
    "Mischievous Tentacles": {
-    "effects": [],
-    "approx": "no op to look at the opponent's top card (PeekOppTop not in the language); a blind 'you may shuffle' would not be an informed choice; does nothing"
+    "effects": [
+     {
+      "op": "BeforeDamage",
+      "n": 1
+     },
+     {
+      "op": "PeekOppTop",
+      "look": 1
+     },
+     {
+      "op": "Optional",
+      "n": 1
+     },
+     {
+      "op": "OppShuffleDeck"
+     }
+    ]
    }
   }
  },

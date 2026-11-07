@@ -40,8 +40,16 @@
  "sv8-121": {
   "attacks": {
    "Mischievous Painting": {
-    "effects": [],
-    "approx": "not encoded: attaching Energy from the opponent's discard pile to the opponent's Pokémon has no op; does nothing"
+    "effects": [
+     {
+      "op": "Attach",
+      "from": "OppDiscard",
+      "n": 3,
+      "filter": {
+       "kind": "Energy"
+      }
+     }
+    ]
    },
    "Energized Graffiti": {
     "effects": [
