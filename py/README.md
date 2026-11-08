@@ -401,6 +401,8 @@ format changes (a stale `.pyd` fails with `cards json: missing field ...`).
 | `warmstart.py` | Behaviour cloning. The teacher is `bc.teacher`. The default is `greedy:2`; it can also be any Rust bot kind, imitated through `teacher_actions()`, or `scripted` for `envutil.Teacher`, the old Python priority policy over action tokens (34% vs heuristic, 70% vs random; uniform play: 13% / 52%). Training uses teacher self-play plus teacher vs the `bc.bots`. The value and aux heads train too. |
 | `evaluate.py` | Win rate vs Rust bots, both seats (half the envs each), real decks, 95% Wilson intervals, the first `ceil(games / envs)` games of each env (no short-game bias). `--player teacher|uniform|bot:<kind>` for baselines. `--adjudicate-turn T` adjudicates games still running at turn T. |
 | `train.py` | CLI: YAML/JSON config merged over defaults, `--set a.b=v` overrides, BC stage then PPO, LR warm-up + cosine, entropy decay, periodic eval, `train.csv` / `eval.csv`, checkpoints `latest.pt` + `prev.pt` + `best.pt` (by heuristic win rate) only, auto-resume, Ctrl-C finishes the update and saves. |
+| `exploit.py` | Exploiter process (main exploiter vs a frozen main checkpoint, or league exploiter with PFSP); writes exploiter snapshots the main's league adopts. See "Exploiters". |
+| `diag.py` | Head-to-head match statistics (prizes, deck-outs, bench, verbs, decks, loss types) for exploiter-vs-main next to main-vs-main. |
 | `envutil.py` | Path set-up, env factory, obs → torch (cut to the batch's max `tok_len` / `n_actions`), teacher, hidden-card label extraction, Wilson interval. |
 
 The hidden-card labels come from `hidden_labels()`: the opponent's true current hand and its decklist
@@ -420,6 +422,62 @@ Configs: `smoke.yaml` (2.1M params, d = 128 × 3 layers, 512 envs × 32 steps, B
 `long.yaml` (4.2M params, d = 192 × 4 layers, 768 envs × 32, BC 20 min, 20k PPO updates, snapshot
 every 25, eval every 100 vs heuristic / random / greedy:1). Run outputs go to
 `python/train/runs/<name>/` (git-ignored; a checkpoint is ~25–60 MB, three are kept).
+
+### Exploiters (`exploit.py`, `diag.py`)
+
+AlphaStar-style exploiters run as a **separate process** next to the main run and talk to it only
+through files, so the main never has to stop for them:
+
+```
+main (train.py)  --writes-->  runs/long/latest.pt  --read by-->  exploit.py (frozen copy of the main)
+main's league    <--scans---  league.exploiters.dir/*.pt  <--writes--  exploit.py (one file per generation)
+```
+
+- **Main exploiter** (`mode: main`, default): same architecture as the main (read from the target
+  checkpoint's `cfg`), initialised from the main's current weights (`init: main`; `scratch` = random),
+  PPO **only** against a frozen copy of the main (both seats, sampled). A generation ends when the
+  win rate over the last `gen.window` games reaches `gen.win` (0.7), after `gen.max_updates`, or when
+  the main on disk is `gen.main_every` updates newer than the frozen copy. Then: a diagnostic match
+  report, the snapshot `<out_dir>/<name>_g<gen>.pt` (`{"model": fp16 state_dict, "meta": {gen, wr, lo,
+  hi, games, main_update, ...}}`, written atomically, only if `wr >= gen.save_min`), the main is
+  re-read from `target` and the exploiter reset.
+- **League exploiter** (`mode: league`): the same loop, but its opponents are the frozen main, the
+  main checkpoint's own league snapshots and every exploiter in `out_dir`, by PFSP
+  (`league: {main, snapshots, exploiters, pfsp_pow}` weights).
+- **Main side** (`league.exploiters` in the train config, off by default: `weight: 0`):
+  `{dir, weight, refresh, max, pfsp_pow}`. Every `refresh` updates `League.refresh_exploiters()`
+  loads new files from `dir` (relative to `py/python/train` or absolute; files with another
+  architecture are skipped). A new game picks the exploiter category with probability `weight`
+  (relative to `self` / `snapshots` / `bots`) and then an exploiter by PFSP (`(1 - p)^pfsp_pow + 0.02`
+  on the main's decayed win rate vs it), label `exp:<id>`, column `wr_exp` in `train.csv`. The
+  checkpoint stores only which file is which id; weights are re-read from `dir` on resume. With no
+  exploiter loaded the sampling is the old code path exactly (same RNG draws), so existing configs
+  behave identically.
+- **Diagnostics** (`diag.py`): `play_match(a, b)` plays two nets against each other and records per
+  game, from both seats' observations: turns, prizes taken, deck left at the end, mean hand size,
+  mean Pokémon in play, decisions per verb (attack, end_turn, retreat, trainer, ability, evolve,
+  attach, ...), who went first, both decks, and how the loser lost (deckout / prizes / no_pokemon /
+  turn_limit / other). `compare()` prints exploiter-vs-main next to main-vs-main (the baseline for
+  the same frozen main), plus the exploiter's win rate by its deck and by the main's deck. exploit.py
+  writes it at every generation end and at exit (`runs/<name>/diag_*.txt`, `diag.jsonl`), plus the
+  exploiter's win rate vs the `diag.bots`. Standalone:
+  `python -I py/python/train/diag.py --a runs/<exploiter>/latest.pt --b runs/long/latest.pt`.
+
+`exploit.csv` logs per update the games vs the frozen main and the win rate of the update and of the
+window with 95% Wilson intervals.
+
+```bash
+# exploiter process (any time, next to a running main; reads runs/long/latest.pt, writes runs/exploiters/long/)
+python -I py/python/train/exploit.py --config py/python/train/configs/exploit.yaml
+# league exploiter
+python -I py/python/train/exploit.py --config py/python/train/configs/exploit.yaml --set name=lexploit mode=league
+# main: enable adoption (needs a restart of train.py with this code; it resumes from latest.pt)
+python -I py/python/train/train.py --config py/python/train/configs/long.yaml --set league.exploiters.weight=0.15
+```
+
+A main started **before** this code has no `league.exploiters` support: exploiter files pile up in
+`dir` and are adopted once the main is restarted with this train.py / league.py (resume is safe: old
+checkpoints load, the new keys default off). After that, new exploiters are picked up live.
 
 ### Throughput (8 Nov 2026, RTX 3050 Ti Laptop)
 

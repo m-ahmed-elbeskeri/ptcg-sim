@@ -26,6 +26,9 @@ league:
   max_snapshots: 8
   pfsp_pow: 2.0
   snapshot_every: 25
+  # exploiter snapshots written by exploit.py (configs/exploit.yaml, separate process); off while weight = 0.
+  # Picked up from `dir` every `refresh` updates without a restart (needs this train.py; see README "Exploiters").
+  exploiters: {dir: runs/exploiters/long, weight: 0.0, refresh: 10, max: 8}
 ppo_updates: 20000
 ppo_minutes: 0
 eval: {every: 100, games: 512, envs: 256, opponents: [heuristic, random, "greedy:1"], at_start: true}

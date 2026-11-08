@@ -46,7 +46,9 @@ DEFAULTS = {
     "ppo": {"rollout_len": 32, "epochs": 2, "minibatch": 512, "lam": 0.95, "clip": 0.2, "vf_coef": 1.0,
             "aux_coef": 0.1, "deck_target": "list", "buffer": "gpu", "cuda_graphs": True, "sort_chunk": 8, "ent_start": 0.01, "ent_end": 0.002, "grad_clip": 1.0, "target_kl": 0.05},
     "league": {"self": 0.5, "snapshots": 0.3, "bots": {"heuristic": 0.15, "greedy:1": 0.03, "random": 0.02},
-               "max_snapshots": 8, "pfsp_pow": 2.0, "snapshot_every": 10},
+               "max_snapshots": 8, "pfsp_pow": 2.0, "snapshot_every": 10,
+               # exploiter snapshots from exploit.py (off: weight 0). dir: relative to py/python/train or absolute
+               "exploiters": {"dir": None, "weight": 0.0, "refresh": 10, "max": 8}},
     "ppo_updates": 1000,
     "ppo_minutes": 0,
     "ppo_stop_at": 0,  # >0: stop PPO after this many updates without changing the LR / entropy schedule
@@ -147,7 +149,12 @@ def main_with(cfg, resume=True):
     print(f"model: {n_params(model) / 1e6:.2f}M params  {cfg['model']}")
     o = cfg["optim"]
     opt = make_optimizer(model, o, dev)
-    league = League(dict(cfg["league"], seed=cfg["seed"]))
+    lc = dict(cfg["league"], seed=cfg["seed"])
+    ex = dict(lc.get("exploiters") or {})
+    if ex.get("dir") and not os.path.isabs(ex["dir"]):
+        ex["dir"] = os.path.join(HERE, ex["dir"])
+    lc["exploiters"] = ex
+    league = League(lc)
     st = {"phase": "bc", "bc_update": 0, "update": 0, "env_steps": 0, "best": -1.0, "wall": 0.0}
     latest = os.path.join(run, "latest.pt")
     if resume and os.path.exists(latest):
@@ -209,6 +216,9 @@ def main_with(cfg, resume=True):
             row["wr_" + lab[4:]] = float(np.mean(sc)) if sc else ""
         sn = [x for k, v in by.items() if k.startswith("snap:") for x in v]
         row["wr_snap"] = float(np.mean(sn)) if sn else ""
+        if league.exp_dir:
+            ex = [x for k, v in by.items() if k.startswith("exp:") for x in v]
+            row["wr_exp"] = float(np.mean(ex)) if ex else ""
         tlog.write(row)
         if u % cfg["log_every"] == 0:
             wr = " ".join(f"{k[3:]}={row[k]:.2f}" for k in row if k.startswith("wr_") and row[k] != "")
@@ -253,6 +263,8 @@ def main_with(cfg, resume=True):
     if st["phase"] == "ppo" and not stop["flag"] and want_ppo:
         if not league.snaps:
             league.add_snapshot(model, st["update"])
+        if league.exp_dir:
+            league.refresh_exploiters(model)
         runner = Runner(env, model, league, dev, cfg["ppo"])
         pc = cfg["ppo"]
         total = cfg["ppo_updates"]
@@ -285,6 +297,8 @@ def main_with(cfg, resume=True):
             if st["update"] % cfg["league"]["snapshot_every"] == 0:
                 league.add_snapshot(model, st["update"])
                 print(f"  [league] snapshot @ {st['update']}  {league.summary()}", flush=True)
+            if league.exp_dir and st["update"] % league.exp_refresh == 0 and league.refresh_exploiters(model):
+                print(f"  [league] exploiters: {len(league.exps)} live  {league.summary()}", flush=True)
             if st["update"] % cfg["ckpt_every"] == 0:
                 checkpoint()
             if cfg["eval"]["every"] and st["update"] - last_eval >= cfg["eval"]["every"]:
