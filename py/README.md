@@ -506,6 +506,23 @@ First result (8 Nov 2026, RTX 3050 Ti laptop, `runs/long/best.pt` at update 100,
 | raw net (sampled) | 57.0% [47.2, 66.3] | 0.9 |
 | search sims=32, dets=4 | 68.0% [58.3, 76.3] | 70.7 |
 
+`mode=is` vs `mode=det` (8 Nov 2026, same setup and env seed, machine otherwise idle, `batch=256`; games
+are deterministic given the seeds, so a rerun reproduces the same results):
+
+| Player | Win vs heuristic | ms / move (amortized) |
+|---|---|---|
+| det sims=32, dets=4 (128 sims) | 68.0% [58.3, 76.3] | 48.4 |
+| det sims=64, dets=4 (256 sims) | 72.5% [63.0, 80.3] | 96.2 |
+| is sims=48, leaves=4 | 64.0% [54.2, 72.7] | 82.5 |
+| is sims=128, leaves=4 | 75.0% [65.7, 82.5] | 87.1 |
+
+At about the same time per move (is sims=128 at 87 ms vs det 256 sims at 96 ms) the two are level within
+noise: 100 games cannot separate them (intervals overlap almost fully), so the real comparison needs the
+big eval. A `mode=is` simulation samples a world and replays its action path from the root (~4 `advance`
+steps per simulation, plus Python tree bookkeeping), yet its ms/move barely grew from 48 to 128 sims
+(82 → 87 ms): most of its cost here is per move, not per simulation (not profiled yet; likely
+`set_roots`' posterior over all lists, per-call overheads and the root forward), so more sims are cheap.
+
 ## RL trainer (`python/train/`)
 
 PPO self-play over a league with a deck-conditioned entity transformer, warm-started by behaviour
