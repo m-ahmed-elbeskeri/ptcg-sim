@@ -1,0 +1,37 @@
+# Rented 80 GB GPU box: H100 / H200 / A100-80GB (+ >= 48 vCPU, >= 64 GB RAM). See py/README.md "Running on vast.ai".
+# Same structure as long.yaml (4.17M-param net, same T / A), scaled up ~10x per update:
+#   n_envs 768 -> 8192: needs many cores to keep up (env.threads 0 = RAYON_NUM_THREADS, set by tools/vast/run.sh);
+#     8192 x 32 = 262k decisions per rollout, ~3.7 GB GPU buffer. With < 48 vCPU use n_envs 4096.
+#   minibatch 256 -> 4096 (16x): lr scaled by sqrt(16) = 4x (2.5e-4 -> 1.0e-3); target_kl guards it.
+#     Activations ~20 GB at 4096 rows.
+# Untuned starting point: measure (train.csv: sps, vram_mb), then adjust.
+# Resuming the local long run works (same model dims): put its latest.pt in runs/vast_h100/ (tools/vast/sync.sh push-ckpt).
+name: vast_h100
+seed: 7
+env: {n_envs: 8192, max_tokens: 112, max_actions: 64, threads: 0}
+model: {d: 192, layers: 4, heads: 6, ff: 512}            # 4.17M params (same as long.yaml: its checkpoints resume)
+# model: {d: 384, layers: 8, heads: 8, ff: 1024}         # ~20M params (check the "model: ...M params" line): a NEW run
+#                                                        # (--fresh or another name); minibatch 2048 + lr 7e-4
+optim: {lr: 1.0e-3, lr_min: 5.0e-5, warmup_updates: 20}
+bc:
+  minutes: 15            # fresh runs only
+  rollout_len: 32
+  epochs: 2
+  lr: 1.0e-3
+  teacher: heuristic
+  self: 0.5
+  bots: {heuristic: 0.5}
+ppo: {rollout_len: 32, epochs: 2, minibatch: 4096, lam: 0.95, clip: 0.2, vf_coef: 1.0, aux_coef: 0.1,
+      ent_start: 0.01, ent_end: 0.002, grad_clip: 1.0, target_kl: 0.05,
+      buffer: gpu, cuda_graphs: true, sort_chunk: 8, t_quantum: 8}
+league:
+  self: 0.5
+  snapshots: 0.3
+  bots: {heuristic: 0.12, "greedy:1": 0.05, random: 0.03}
+  max_snapshots: 16      # all on the GPU (~17 MB each)
+  pfsp_pow: 2.0
+  snapshot_every: 5      # each update is ~10x long.yaml's data
+ppo_updates: 3000        # LR / entropy schedule length: 3000 x 262k = 786M decisions
+ppo_minutes: 0           # > 0 caps wall-clock instead (set it to bound the bill)
+eval: {every: 25, games: 2048, envs: 1024, opponents: [heuristic, random, "greedy:1"], at_start: true}
+ckpt_every: 5
