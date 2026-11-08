@@ -1,0 +1,18 @@
+{
+  "name": "vast",
+  "budget_minutes": 360,
+  "arena": {"n_envs": 2048, "threads": 0, "max_batch": 2048, "adjudicate_turn": 0},
+  "islands": {"human": 4, "scratch": 4, "seeds_per_island": 3, "init_pop": 24, "migrate_every": 5, "scratch_seeded_frac": 0.6},
+  "batch": 32,
+  "oversample": 16,
+  "explore": 0.25,
+  "novelty": 0.02,
+  "race": {"rounds": 4, "units": 2, "keep": 4},
+  "archive": {"bins": 4, "rebin_every": 5},
+  "field": {"meta": 10, "elites": 6, "weighting": "nash", "prior_mix": 0.5, "refresh_every": 5, "nash_units": 8, "rescore_units": 8},
+  "surrogate": {"members": 6, "epochs": 2},
+  "final": {"top": 16, "units": 128},
+  "verify": {"top": 4, "units": 16, "pilot": "search:CKPT,mode=is,sims=64,leaves=8,batch=2048"},
+  "cotrain": {"enabled": false, "dir": "decks/built/cotrain", "top": 12, "novel_only": false, "keep": 64},
+  "log_every": 60
+}

@@ -19,3 +19,8 @@ __pycache__/
 
 # agent worktrees
 /.claude/
+
+# deck builder: checkpoints and the co-training pool (reports / lists may be committed)
+/decks/built/*/state.pkl
+/decks/built/*/state.pkl.tmp
+/decks/built/cotrain/

@@ -1,6 +1,7 @@
 //! `ptcg_py`: a vectorised Pokémon TCG environment for Python (PyO3 + numpy).
 //! See py/README.md for the API and token layouts.
 
+mod builder_api;
 mod encode;
 mod search;
 
@@ -41,6 +42,8 @@ struct Env {
     rec: Vec<BotRow>,
     rec_cap: usize,
     rec_dropped: u64,
+    /// scheduled match of the current game (builder_api), -1 = random decks
+    match_id: i64,
 }
 
 /// One recorded bot decision: the bot seat's own observation (only the used token / action rows) and the
@@ -66,6 +69,7 @@ struct Shared {
     track_info: bool,
     max_tokens: usize,
     max_actions: usize,
+    sched: builder_api::Sched,
 }
 
 fn kind_code(k: AgentKind) -> i8 {
@@ -79,9 +83,18 @@ fn kind_code(k: AgentKind) -> i8 {
 
 impl Env {
     fn new_game(&mut self, sh: &Shared) {
-        let nd = sh.decks.len() as u32;
-        self.decks = [self.rng.below(nd) as usize, self.rng.below(nd) as usize];
-        let seed = self.rng.next();
+        let seed = match sh.sched.pop() {
+            Some((m, d, s)) => {
+                (self.match_id, self.decks) = (m, d);
+                s
+            }
+            None => {
+                let nd = sh.decks.len() as u32;
+                self.decks = [self.rng.below(nd) as usize, self.rng.below(nd) as usize];
+                self.match_id = -1;
+                self.rng.next()
+            }
+        };
         self.g = Game::new(&sh.pool, &sh.decks[self.decks[0]], &sh.decks[self.decks[1]], seed);
         if sh.track_info {
             self.g.track_info = true;
@@ -404,7 +417,7 @@ impl VecEnv {
                 v
             })
             .collect();
-        let sh = Arc::new(Shared { pool, decks: dl, lists, track_info, max_tokens, max_actions });
+        let sh = Arc::new(Shared { pool, decks: dl, lists, track_info, max_tokens, max_actions, sched: Default::default() });
         let threads = if threads == 0 { ptcg::par::threads() } else { threads };
         let pool_threads = rayon::ThreadPoolBuilder::new().num_threads(threads).build().map_err(|e| PyValueError::new_err(e.to_string()))?;
         let envs = (0..n_envs)
@@ -426,6 +439,7 @@ impl VecEnv {
                 rec: Vec::new(),
                 rec_cap: 0,
                 rec_dropped: 0,
+                match_id: -1,
             })
             .collect();
         let me = VecEnv {
@@ -1223,5 +1237,6 @@ fn ptcg_py(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<VecEnv>()?;
     m.add_class::<search::SearchPool>()?;
     m.add_function(wrap_pyfunction!(layout, m)?)?;
+    builder_api::register(m)?;
     Ok(())
 }

@@ -46,6 +46,14 @@ def make_env(cfg_env, n_envs=None, seed=None):
     decks = default_decks(cfg_env.get("decks", "decks/real/**/*.txt"))
     if not decks:
         raise SystemExit("no decks found: run `python -I tools/build_pool.py` first")
+    # co-training with the deck builder (py/python/deckbuild): env.extra_decks = glob(s) of built decks
+    # (e.g. "decks/built/cotrain/*.txt"), each listed extra_repeat times so they are dealt that much more often.
+    # Off by default (key absent / empty).
+    extra = cfg_env.get("extra_decks") or []
+    for pat in [extra] if isinstance(extra, str) else extra:
+        found = default_decks(pat)
+        decks = decks + found * max(1, int(cfg_env.get("extra_repeat", 1)))
+        print(f"extra_decks {pat}: {len(found)} decks x{max(1, int(cfg_env.get('extra_repeat', 1)))}")
     env = ptcg_py.VecEnv(
         pool,
         decks,

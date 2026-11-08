@@ -782,3 +782,101 @@ Its `leak_check` also reports 2 on both platforms. That is a pre-existing engine
 `buffer: gpu`, bf16), and `cargo test --release` to completion; `setup.sh` builds the tests without fat LTO
 because with it one test binary took over 25 min to link on that box. On CPU the trainer runs without
 graphs or a GPU buffer, but even one 128 × 32 BC update takes over 10 min, so the CPU smoke test is shrunk.
+
+## Deck builder (`python/deckbuild/`)
+
+Constructs decks from the whole searchable pool (2,263 cards) with the trained network as the pilot of both
+seats. It does not only rank existing lists: children are made by the Rust builder's mutation / crossover /
+repair (`ptcg::deck`), so any searchable card can enter a deck.
+
+### Bindings (`py/src/builder_api.rs`, additive)
+
+```python
+ptcg_py.set_decks(env, decks, strict=True)   # replace a VecEnv's deck list with card-id lists (legal unless strict=False); restarts all envs
+ptcg_py.schedule(env, [(match_id, deck0, deck1, seed), ...], restart=True)  # global queue: each env that starts a game pops the next match
+ptcg_py.match_ids(env)                       # (N,) match id of each env's current game, -1 = not scheduled (read before step())
+ptcg_py.pending(env); ptcg_py.unschedule(env); ptcg_py.env_decks(env)
+ptcg_py.nash(matrix, iters=4000)             # equilibrium of the symmetric deck-choice game (ptcg::builder::nash)
+dt = ptcg_py.DeckTools(pool_path)
+dt.validate(deck) -> None | reason           # 60 cards, 4 per name across versions, ACE SPEC <= 1, >= 1 Basic
+dt.random_deck(seed); dt.seeded_deck(core_id, seed, support=1, trainers=None)   # whole searchable pool
+dt.mutate(deck, seed, values=None, temp=1.0); dt.crossover(a, b, seed); dt.repair(counts, seed); dt.counts(deck)
+dt.descriptors(deck)   # primary_type, energy, pokemon, trainers, supporters, items, basics, stage1/2, rule_box,
+                       # ace_spec, distinct, lines, max_hp, archetype ("Dragapult ex / Dusknoir"), key_cards
+dt.searchable(); dt.labels(); dt.card_info(id); dt.to_text(deck); dt.from_text(text); dt.load(path)
+sur = ptcg_py.Surrogate(n_cards, members=4, seed=1)   # ptcg::surrogate DeepFM matchup ensemble
+sur.add(deck_counts, [opp_counts], [rate], games); sur.train(epochs); sur.predict(decks, opps, w, lam) -> [(mean, std)]
+sur.predict_rates(deck, opps); sur.card_values(base, opps, w, lam); sur.trained; sur.n_data
+```
+
+With nothing scheduled, `new_game` takes the old path (same RNG draws), so `observe()` / `step()` are unchanged.
+Scheduled games use the match's seed for `Game::new`, so every candidate meets an opponent on the same deals.
+`set_decks` needs the env's deck list unshared: delete any `SearchPool` built on the env first (the arena does).
+
+### Search loop (`build.py`)
+
+- **Arena** (`arena.py`): one VecEnv, decks swapped per batch, matches queued in Rust; one batched bf16 forward
+  over all active envs per step (raw policy, Gumbel sampling) or the ISMCTS search player
+  (`pilot="search:CKPT,mode=is,..."`) for verification. Laptop (3050 Ti, 384 envs): ~40 games/s.
+- **Results book**: points per ordered (deck, opponent), both seats, paired seeds `mix(base, opponent, k)`;
+  cached and reused across racing rounds, field refreshes and generations.
+- **Islands**: `islands.human` islands seeded from tournament lists (decks/real: the most played archetypes,
+  round-robin) and `islands.scratch` islands seeded from scratch (random type-themed decks and
+  archetype-seeded decks around a random searchable attacker), alternating on a ring; every
+  `migrate_every` gens each island's best deck migrates to the next. Every deck records its parents, island,
+  migrations and `human_frac` (1 = all ancestry from tournament seeds, 0 = all scratch, mixed via crossover of
+  migrants), so the report says where the best decks came from.
+- **Quality-diversity**: one MAP-Elites archive per island, cell = primary attack type x energy-count bin x
+  Pokemon-count bin, bin edges slide to the quantiles of all decks seen. Racing survivors replace a cell's elite
+  if better; any evaluated child may open an empty cell.
+- **Surrogate screening**: `oversample` x `batch` children per island, ranked by UCB = surrogate mean +
+  `beta` x ensemble std (+ `novelty` if the child opens an empty cell); `explore` fraction picked at random.
+  Mutations are biased by the surrogate's per-card values for the island's best deck.
+- **Racing**: successive halving per island (`race.rounds`, `race.units` units = 2 games per opponent in the
+  first round, doubling).
+- **Objective**: weighted mean − `objective.lam` x weighted std of win rates over the field (robust to bad
+  matchups). **Field** = `field.meta` tournament archetypes (fixed, weight = archetype share) + `field.elites`
+  current best elites, re-weighted every `refresh_every` gens to `prior_mix` x prior + (1 − prior_mix) x Nash of
+  the field's own matrix (`weighting: pfsp` instead weights opponents by how hard they are for the current best).
+- **Final**: top decks + every island's best + all human seeds re-played vs the frozen field on fresh seeds
+  (`final.units`), win rates with 95% intervals, both vs the evolved field and vs the tournament meta only; the
+  best built deck vs its ancestor seeds and the best seed, same games; top `verify.top` (+ best seed) re-played
+  with the ISMCTS pilot. Output in `decks/built/<name>/`: `NN_<archetype>.txt` lists, `report.md`,
+  `report.json`, `log.txt`, `state.pkl` (checkpoint every generation; rerun the same command to resume,
+  `--fresh` to restart, `--final-only` to redo the final evaluation).
+
+```bash
+python -I py/python/deckbuild/build.py --config py/python/deckbuild/configs/smoke.json   # laptop, ~25 min
+python -I py/python/deckbuild/build.py --config py/python/deckbuild/configs/vast.json    # rented GPU, 6 h
+python -I py/python/deckbuild/build.py --config ... --set budget_minutes=60 arena.n_envs=1024 ckpt=path/to.pt
+```
+
+### Co-training with the trainer
+
+The network has only seen tournament decks; it may misplay (and so under-rate) a novel list. With
+`cotrain.enabled=true` the builder writes its best (or, `novel_only`, its mostly-scratch) decks to
+`cotrain.dir` (default `decks/built/cotrain/`, newest `keep` files kept). The trainer picks them up with the
+config key `env.extra_decks` (a glob or list of globs; absent = off, the default) and `env.extra_repeat`
+(copies of each in the dealing list). `cotrain.py` alternates the two:
+
+```bash
+python -I py/python/deckbuild/cotrain.py --build-config py/python/deckbuild/configs/vast.json \
+    --train-config py/python/train/configs/vast_4090.yaml --rounds 4 --build-minutes 90 --train-minutes 120
+```
+
+Each round builds with the run's newest `latest.pt`, exports, then resumes PPO for `--train-minutes` with the
+built decks in the self-play / league deal; the next build round re-judges everything with the improved pilot.
+
+### On vast.ai
+
+Same box set-up as above (`pack.sh`, `setup.sh`), then on the box, e.g. in tmux:
+
+```bash
+cd /workspace/PokemonTCG && source tools/vast/threads.sh
+python -I py/python/deckbuild/build.py --config py/python/deckbuild/configs/vast.json 2>&1 | tee -a decks/built/vast.log
+```
+
+and copy `decks/built/vast/` back (`scp -P PORT -r root@HOST:/workspace/PokemonTCG/decks/built/vast decks/built/`).
+`vast.json` is sized for a 4090-class card with >= 32 vCPU (2048 envs, 8 islands, batch 32, 10 meta + 6 elite
+opponents, final 128 units per opponent, ISMCTS verification with 64 simulations). The game rate there is
+not measured; expect it to be CPU-bound (engine steps) at roughly 8-15x the laptop's 40 games/s.
