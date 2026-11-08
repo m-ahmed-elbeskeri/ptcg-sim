@@ -3020,6 +3020,23 @@ fn f26_salvatore_grand_tree_and_ascension() {
     g.step(&pool, Action::StadiumAct);
     assert_eq!(g.phase, Phase::Main, "no legal target");
     assert_eq!(g.p[0].slots[0].top(), sprout);
+    // the options don't read the hidden deck, only what the decklist tells: an Evolution left in the deck
+    // or the face-down Prizes. Kirlia is prized: Ralts is offered (the search then finds nothing), the
+    // Wall (no Evolution left) is not, and the options are the same in every re-deal of the hidden cards
+    let mut g = duel4(&pool, "Sprout", "Wall");
+    g.stadium = id(&pool, "Grand Tree");
+    put(&mut g, 0, ralts);
+    put(&mut g, 0, id(&pool, "Wall"));
+    g.p[0].deck.push(bloom);
+    g.p[0].prizes.c[3] = kirlia;
+    g.step(&pool, Action::StadiumAct);
+    let opts = legal(&pool, &g);
+    assert!(opts.contains(&own(0)) && opts.contains(&own(1)) && !opts.contains(&own(2)), "{opts:?}");
+    for seed in 0..16 {
+        assert_eq!(legal(&pool, &g.determinize(0, seed)), opts);
+    }
+    g.step(&pool, own(1));
+    assert_eq!((g.phase, g.p[0].slots[1].top()), (Phase::Main, ralts), "no Kirlia in the deck: nothing happens");
     // Dwebble Ascension (attack)
     let mut g = duel4(&pool, "Dwebble", "Wall");
     let crustle = id(&pool, "Crustle");

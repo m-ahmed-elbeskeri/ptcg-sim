@@ -123,7 +123,7 @@ fi
 
 say "random play + leak_check"
 "$PYTHON" -I py/python/random_agent.py --games 3000 --envs 512 --leak-check | tee "$LOG_DIR/random_agent.log"
-grep -q "leak_check: 0 " "$LOG_DIR/random_agent.log" || echo "WARNING: leak_check > 0 (the Windows build gives the same count on this seed: 2 at 3000 games; a pre-existing engine issue, not a Linux one)"
+grep -q "leak_check: 0 " "$LOG_DIR/random_agent.log" || echo "WARNING: leak_check > 0 (rerun with PTCG_LEAK_DEBUG=1 for a report on stderr)"
 
 say "bot-league leak_check (heuristic seat)"
 "$PYTHON" -I py/python/random_agent.py --games 1000 --envs 256 --bot heuristic --leak-check | tee "$LOG_DIR/random_agent_bot.log"

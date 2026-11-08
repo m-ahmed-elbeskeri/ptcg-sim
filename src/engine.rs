@@ -3775,11 +3775,17 @@ impl Game {
         self.pmatch_r(pool, pokemon, q, s)
     }
 
-    /// Does q's deck (`from` Hand: hand) hold a card matching `filter` that evolves from slot s?
+    /// May q's deck (`from` Hand: hand) hold a card matching `filter` that evolves from slot s? The Pokémon
+    /// is picked before the search, so for the deck this asks what q knows from its decklist: is one left in
+    /// the deck or the face-down Prizes (where in them is hidden; a search that then finds nothing just
+    /// shuffles). Which of the two holds it must not decide the options (`determinize` re-deals them).
     fn deck_has_evolution(&self, pool: &Pool, q: usize, s: usize, filter: FRef, from: Src) -> bool {
-        let nid = pool.card(self.p[q].slots[s].top()).name_id;
-        let zone = if from == Src::Hand { self.p[q].hand.as_slice() } else { self.p[q].deck.as_slice() };
-        zone.iter().any(|&c| {
+        let pl = &self.p[q];
+        let nid = pool.card(pl.slots[s].top()).name_id;
+        let zone: &[u16] = if from == Src::Hand { pl.hand.as_slice() } else { pl.deck.as_slice() };
+        let prizes: &[u16] = if from == Src::Hand { &[] } else { pl.prizes.as_slice() };
+        let face_down = prizes.iter().enumerate().filter(|&(k, _)| pl.prize_up & (1 << k) == 0).map(|(_, c)| c);
+        zone.iter().chain(face_down).any(|&c| {
             let d = pool.card(c);
             d.is_pokemon() && d.stage > 0 && d.from == nid && self.cmatch_r(pool, filter, c)
         })
@@ -9711,7 +9717,11 @@ impl Game {
             Action::Attack(i) => format!(
                 "{} attacks with {} -> {}",
                 slot(p, 0),
-                pool.card(pl.slots[0].top()).attacks[i as usize].name,
+                // a copied / Tool / previous-Stage attack is coded (ATK_BENCH, ATK_TOOL, ATK_PREV)
+                {
+                    let (c, k) = self.attack_of(i);
+                    if c == NONE { "?" } else { pool.card(c).attacks.get(k).map_or("?", |a| a.name.as_str()) }
+                },
                 slot(1 - p, 0)
             ),
             Action::EndTurn => "ends turn".into(),
