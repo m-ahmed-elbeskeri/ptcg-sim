@@ -44,12 +44,12 @@ def play(env, a, b, games, seed=0, log_every=0):
         obs = env.observe()
         seat = obs["seat"]
         act = np.zeros(n, np.int64)
-        mine = np.nonzero(seat == a_seat)[0]
-        # envs whose quota is met still need moves (they keep running), but cheaply: the raw policy / bot
+        # envs whose quota is met keep running (results ignored) but play action 0 instead of the players
+        mine = np.nonzero((seat == a_seat) & (got < quota))[0]
         if len(mine):
             act[mine] = a.act(env, obs, mine)
         if not isinstance(b, str):
-            theirs = np.nonzero(seat != a_seat)[0]
+            theirs = np.nonzero((seat != a_seat) & (got < quota))[0]
             if len(theirs):
                 act[theirs] = b.act(env, obs, theirs)
         out = env.step(act)

@@ -455,6 +455,14 @@ python -I py/python/search/eval_search.py --player search:best.pt,sims=32 --vs n
 player's decisions divided by its moves (decisions of many envs are batched, so it is amortized; moves with
 one legal action are not searched).
 
+First result (8 Nov 2026, RTX 3050 Ti laptop, `runs/long/best.pt` at update 100, 100 games vs `heuristic`,
+50 envs, both seats, same env seed; 95% Wilson intervals):
+
+| Player | Win | ms / move (amortized) |
+|---|---|---|
+| raw net (sampled) | 57.0% [47.2, 66.3] | 0.9 |
+| search sims=32, dets=4 | 68.0% [58.3, 76.3] | 70.7 |
+
 ## RL trainer (`python/train/`)
 
 PPO self-play over a league with a deck-conditioned entity transformer, warm-started by behaviour
