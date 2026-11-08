@@ -42,7 +42,7 @@ DEFAULTS = {
     "model": {"d": 192, "layers": 4, "heads": 6, "ff": 512},
     "optim": {"lr": 3e-4, "lr_min": 3e-5, "warmup_updates": 20, "weight_decay": 0.01, "betas": [0.9, 0.99]},
     "bc": {"updates": 0, "minutes": 0, "epochs": 2, "rollout_len": 32, "self": 0.5, "bots": {"heuristic": 0.5},
-           "teacher": "greedy:2", "teacher_temp": 1.0, "lr": 5e-4},
+           "teacher": "heuristic", "teacher_temp": 1.0, "lr": 5e-4},
     "ppo": {"rollout_len": 32, "epochs": 2, "minibatch": 512, "lam": 0.95, "clip": 0.2, "vf_coef": 1.0,
             "aux_coef": 0.1, "deck_target": "list", "ent_start": 0.01, "ent_end": 0.002, "grad_clip": 1.0, "target_kl": 0.05},
     "league": {"self": 0.5, "snapshots": 0.3, "bots": {"heuristic": 0.15, "greedy:1": 0.03, "random": 0.02},
