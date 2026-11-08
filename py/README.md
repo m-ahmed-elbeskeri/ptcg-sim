@@ -46,7 +46,7 @@ out = env.step(actions)             # actions: (n_envs,) int, an index < obs["n_
 | `deck_ids()`, `deck_paths`, `deck_errors`, `n_decks` | Which decks each env is playing. |
 | `card_table()` | Static card features: `(ints (n_cards, 8), floats (n_cards, 24))`. |
 | `card_names()` | Card labels by id. |
-| `leak_check(samples=4)` | Re-deals the acting seat's hidden cards (`Game::determinize`) and re-encodes. Returns the number of envs whose observation or action tokens changed; it should be 0. |
+| `leak_check(samples=4)` | Re-deals the acting seat's hidden cards (`Game::determinize`) and re-encodes. Returns the number of envs whose observation or action tokens changed; it should be 0. With the environment variable `PTCG_LEAK_DEBUG=1` (read once, when the first game starts) every env also records its game, and each leak is printed to stderr: both states, the differing token rows / actions with card names, and the game trace (`py/src/leakdbg.rs`). |
 | `stats()` | `(tokens dropped, actions dropped, max legal-action count seen)`. |
 | `games_played()`, `n_envs`, `n_cards`, `max_tokens`, `max_actions` | Counters and sizes. |
 | `ptcg_py.layout()` | The layout constants: `N_SLOTS`, `NI`, `NF`, `NAI`, `NAF`, `kinds`, `zones`, `verbs`, … |
@@ -717,8 +717,10 @@ Windows), the `.so` build (5 min at `-j 4`), import, `extras_check.py` ALL OK, t
 digests, the leak checks, and setup reruns (idempotent: pool skipped, cargo no-op). Random play gives the
 same games as the Windows build: 1500 / 1503 wins over 3003 games.
 
-Its `leak_check` also reports 2 on both platforms. That is a pre-existing engine finding, not a Linux one, so
-`setup.sh` only warns about it. With a heuristic seat it reports 0. Not run: the CUDA path on Linux (CUDA graphs,
+Its `leak_check` also reported 2 on both platforms: an engine bug since fixed (Grand Tree / EvolveFromDeck
+offered only the Pokémon the hidden deck held an Evolution for; the options now ask whether one is left in
+the deck or the face-down Prizes, which the decklist tells). After the fix the same run gives 1500 / 1502
+wins over 3002 games and `leak_check: 0`. Not run: the CUDA path on Linux (CUDA graphs,
 `buffer: gpu`, bf16), and `cargo test --release` to completion; `setup.sh` builds the tests without fat LTO
 because with it one test binary took over 25 min to link on that box. On CPU the trainer runs without
 graphs or a GPU buffer, but even one 128 × 32 BC update takes over 10 min, so the CPU smoke test is shrunk.
