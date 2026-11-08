@@ -99,6 +99,42 @@ scenario and still matches the build without them). `py/tests/extras_check.py` t
   **all** envs. That dict also includes results still pending from `set_bot()`, and envs that did not
   end have `done = False` and zero reward. Rewards sum to 1.
 
+### Search copies (`SearchPool`)
+
+Determinized game copies for play-time search (network-guided pUCT in `python/search/`). Additive:
+`spawn` only reads a `VecEnv`; its games, RNGs and buffers are never touched, so `observe()` / `step()` stay
+byte-identical (`py/tests/equiv_check.py --probe --search-probe` against a build without search: IDENTICAL).
+
+```python
+sp = ptcg_py.SearchPool(env, model="env", threads=0, skip_forced=True)
+h = sp.spawn(env, env_ids, k, seed)      # int64 handles, len(env_ids) * k, env-major
+o = sp.observe(h)                        # observe() arrays (rows = handles) + terminal (M,) bool, winner (M,) int8
+h2 = sp.expand(h, actions)               # copies of h with action-token index actions[i] played; h unchanged
+sp.free(h); sp.clear(); len(sp)
+sp.describe_actions(handle); sp.zones(handle)             # debugging
+sp.leak_test(env, env_ids, k=4, seed=0, alt_seeds=4)      # -> (differing pairs, pairs)
+```
+
+- **spawn** makes `k` copies of each env's current position from its **acting seat's view**:
+  `Game::determinize_with` (the opponent's hidden hand / deck / Prizes sampled from the decklist posterior of
+  `model` given what the seat has seen; the seat's own unknown deck order and Prizes re-dealt; the game RNG
+  re-seeded, so future draws and coin flips are fresh samples), then every hidden position of both players is
+  re-dealt from its sorted multiset with an RNG seeded from `seed` only. A copy is therefore a function of
+  (the seat's view, `seed`). Copy `j` of env `i` uses `mix(seed, i, j)`.
+- `model`: `"env"` (default) = the env's own deck lists as the opponent prior (the distribution the env deals
+  from), a directory of lists, or `"oracle"` (`Game::determinize`: re-deals the opponent's TRUE remaining
+  cards, i.e. leaks its list; for comparison only).
+- A copy's opponent seat is encoded with the **sampled** list as its DECKLIST tokens (every card it owns in
+  the copy); the spawning seat keeps its real list.
+- **expand** steps `actions[i]` (an index `< n_actions`), then, with `skip_forced`, every decision that has
+  exactly one legal action. Terminal: the game is over (winner 0/1), no legal action, or 4000 decisions after
+  the spawn (draw, winner 2); terminal rows have `n_actions = 0`.
+- **leak_test** draws alternative real games the seat cannot tell apart from the real one (opponent's hidden
+  cards, i.e. its decklist, re-sampled; own unknown cards re-dealt) and checks that copies spawned from them
+  with the same seed are identical (both seats' hidden zones, sampled lists, game RNG, the acting seat's
+  tokens). `py/tests/search_check.py` runs it over 120 random-play steps × 128 envs: 0 / 3072 differ with
+  `model="env"` (the oracle model differs by design).
+
 ### `observe()` arrays
 
 `N` = n_envs, `T` = max_tokens, `A` = max_actions.
@@ -385,6 +421,39 @@ Measured on 7 Nov 2026 with 16 threads, the real pool (`data/real_cards.json`), 
 `observe()` dominates and is memory-bound: it writes 36 KB of buffers per env at T = A = 128.
 Only rows dirtied by the previous call are re-zeroed. A smaller `max_tokens` / `max_actions`
 helps. In random play the mean was about 57 tokens, no token was dropped, and the most legal actions seen was 48.
+
+## Play-time search (`python/search/`)
+
+AlphaZero-style pUCT with the trained net as prior and leaf evaluator, over determinized copies
+(`puct.py`, docstring has the details):
+
+- per real env, `dets` copies (`SearchPool.spawn`, see above), one tree per copy; root visit counts are
+  summed over the copies and the most visited action is played (ties: prior). `sims` = simulations **per
+  copy** (so `sims × dets` leaf evaluations per move);
+- nodes are states. A copy's RNG is part of its state, so draws / coin flips inside a tree are one fixed
+  sample of the chance outcomes; different copies sample different hidden cards and chance outcomes, and the
+  root aggregation averages over them (PIMC-style ensemble determinization, with the usual strategy-fusion
+  caveat);
+- every node is evaluated by the same net from the seat that acts there (opponent nodes from the opponent's
+  view of the copy, with its sampled hand and list): prior = softmax over its action tokens, value =
+  sigmoid(value logit) = P(that seat wins). Values are backed up per edge from the choosing seat's view
+  (`1 - v` across seats), so turn passing needs no special case. Terminals score 1 / 0 / 0.5;
+- selection `Q + c·P·sqrt(N+1)/(1+N)`, unvisited Q = node value − `fpu`; optional root Dirichlet noise
+  (`dir=alpha`), `leaves>1` = several descents per wave with virtual loss, `temp>0` samples by visits;
+- all trees of all envs advance in lockstep: one `expand` + one `observe` + one batched forward per wave.
+
+Players for evaluation (`player.py`): `net:<ckpt>[,greedy=1]`, `search:<ckpt>,sims=64,dets=4,c=1.25,fpu=0,dir=0,leaves=1,temp=0,model=env`,
+`bot:<kind>`.
+
+```bash
+python -I py/python/search/eval_search.py --player search:runs/long/best.pt,sims=32,dets=4 --opponents heuristic greedy:1 --games 200 --envs 64
+python -I py/python/search/eval_search.py --player search:best.pt,sims=32 --vs net:best.pt --games 200
+```
+
+`--pool` / `--decks` default to this checkout's `data/` and `decks/real` (or, inside a
+`.claude/worktrees/<name>` checkout without them, the main checkout's). `ms/move` is wall time of the
+player's decisions divided by its moves (decisions of many envs are batched, so it is amortized; moves with
+one legal action are not searched).
 
 ## RL trainer (`python/train/`)
 

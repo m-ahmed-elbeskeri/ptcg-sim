@@ -2,6 +2,7 @@
 //! See py/README.md for the API and token layouts.
 
 mod encode;
+mod search;
 
 use encode::*;
 use numpy::{PyArray1, PyArray2, PyArray3, PyArrayMethods};
@@ -1220,6 +1221,7 @@ fn layout<'py>(py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
 #[pymodule]
 fn ptcg_py(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<VecEnv>()?;
+    m.add_class::<search::SearchPool>()?;
     m.add_function(wrap_pyfunction!(layout, m)?)?;
     Ok(())
 }
