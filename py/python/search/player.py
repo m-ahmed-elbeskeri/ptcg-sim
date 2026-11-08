@@ -1,7 +1,11 @@
 """Players for evaluation, parsed from specs:
 
     net:<ckpt>[,greedy=1]                         the raw policy (samples by default, like evaluate.py)
-    search:<ckpt>[,sims=64,dets=4,c=1.25,fpu=0,dir=0,leaves=1,temp=0,model=env]
+    search:<ckpt>[,mode=det,sims=64,dets=4,c=1.25,fpu=0,dir=0,leaves=1,temp=0,model=env]
+        mode=det: one pUCT tree per determinized copy (puct.PUCT; sims per copy, dets copies)
+        mode=is : one open-loop ISMCTS tree per env, a fresh world per simulation (ismcts.ISPUCT; sims
+                  total per move, dets ignored, leaves = simulations per env per wave with virtual loss)
+        batch=512: max rows per net forward (lower it on a small / shared GPU)
     bot:<kind>                                    a Rust bot (VecEnv.teacher_actions)
 
 Every player implements act(env, obs, rows) -> int64 actions for the given env rows (their acting seats).
@@ -19,6 +23,7 @@ import numpy as np  # noqa: E402
 import torch  # noqa: E402
 from envutil import ptcg_py, sample_masked  # noqa: E402
 
+from ismcts import ISPUCT  # noqa: E402
 from puct import PUCT, NetEval  # noqa: E402
 
 _MODELS = {}
@@ -105,12 +110,19 @@ class NetPlayer:
 
 
 class SearchPlayer:
-    def __init__(self, path, env, device, sims=64, dets=4, c=1.25, fpu=0.0, dir=0.0, leaves=1, temp=0.0, model="env", max_batch=512, seed=0):
+    def __init__(self, path, env, device, mode="det", sims=64, dets=4, c=1.25, fpu=0.0, dir=0.0, leaves=1, temp=0.0, model="env", max_batch=512, seed=0):
         self.model, ck = load_model(path, env, device)
         self.net = NetEval(self.model, device, max_batch=max_batch)
         self.pool = ptcg_py.SearchPool(env, model=model)
-        self.search = PUCT(self.pool, self.net, sims=sims, dets=dets, c_puct=c, fpu=fpu, dirichlet=dir, leaves=leaves, temp=temp, seed=seed)
-        self.name = f"search(sims={sims},dets={dets},c={c},fpu={fpu}):{os.path.basename(path)}@{ck.get('update')}"
+        if mode == "det":
+            self.search = PUCT(self.pool, self.net, sims=sims, dets=dets, c_puct=c, fpu=fpu, dirichlet=dir, leaves=leaves, temp=temp, seed=seed)
+            desc = f"det,sims={sims},dets={dets}"
+        elif mode == "is":
+            self.search = ISPUCT(self.pool, self.net, sims=sims, c_puct=c, fpu=fpu, dirichlet=dir, leaves=leaves, temp=temp, seed=seed)
+            desc = f"is,sims={sims},leaves={leaves}"
+        else:
+            raise SystemExit(f"unknown search mode {mode} (det | is)")
+        self.name = f"search({desc},c={c},fpu={fpu}):{os.path.basename(path)}@{ck.get('update')}"
 
     @property
     def moves(self):
@@ -133,8 +145,9 @@ def make_player(spec, env, device):
         return NetPlayer(path, env, device, greedy=o.get("greedy", "0") not in ("0", "false"))
     if kind == "search":
         return SearchPlayer(
-            path, env, device,
+            path, env, device, mode=o.get("mode", "det"),
             sims=int(o.get("sims", 64)), dets=int(o.get("dets", 4)), c=float(o.get("c", 1.25)), fpu=float(o.get("fpu", 0.0)),
             dir=float(o.get("dir", 0.0)), leaves=int(o.get("leaves", 1)), temp=float(o.get("temp", 0.0)), model=o.get("model", "env"),
+            max_batch=int(o.get("batch", 512)),
         )
     raise SystemExit(f"unknown player spec {spec}")
