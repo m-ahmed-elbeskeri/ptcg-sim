@@ -44,7 +44,9 @@ class League:
         self.bots = dict(cfg.get("bots", {"heuristic": 0.15, "greedy:1": 0.03, "random": 0.02}))
         self.max_snapshots = cfg.get("max_snapshots", 8)
         self.pfsp_pow = cfg.get("pfsp_pow", 2.0)
-        self.max_gpu_nets = cfg.get("max_gpu_nets", 3)
+        # all snapshots stay on the GPU by default (~17 MB each): with fewer slots than snapshots the LRU
+        # re-built nets (deepcopy + load_state_dict) every rollout step
+        self.max_gpu_nets = cfg.get("max_gpu_nets", self.max_snapshots)
         self.rng = rng or np.random.default_rng(cfg.get("seed", 0))
         self.snaps = collections.OrderedDict()  # id -> {"state": cpu state_dict (fp16), "update": int}
         self.rec = collections.defaultdict(Record)  # "snap:k" / "bot:kind" -> Record
@@ -73,6 +75,7 @@ class League:
         net.eval()
         for p in net.parameters():
             p.requires_grad_(False)
+            p.grad = None  # deepcopy also copied the learner's grads
         self._gpu[k] = net
         while len(self._gpu) > self.max_gpu_nets:
             self._gpu.popitem(last=False)

@@ -55,6 +55,32 @@ def card_static_features(ci, cf):
     return feats, names
 
 
+def mha(attn, q, kv, keep):
+    """nn.MultiheadAttention `attn` (batch_first, same parameters / checkpoint keys) computed with
+    F.scaled_dot_product_attention and a boolean key mask `keep` (B, 1, 1, Tk), True = attend.
+    Identical results (bit-exact in fp32) to nn.MultiheadAttention / nn.TransformerEncoder with
+    key_padding_mask, without their per-call mask canonicalisation and eval fast-path branches, so the
+    same code path runs eager, in training and inside CUDA graphs (ppo.TrainGraphs / InferGraphs)."""
+    B, Tq, d = q.shape
+    Tk = kv.shape[1]
+    H = attn.num_heads
+    w, b = attn.in_proj_weight, attn.in_proj_bias
+    if q is kv:
+        qh, kh, vh = F.linear(q, w, b).view(B, Tq, 3, H, d // H).permute(2, 0, 3, 1, 4).unbind(0)
+    else:
+        qh = F.linear(q, w[:d], b[:d]).view(B, Tq, H, d // H).transpose(1, 2)
+        kh, vh = F.linear(kv, w[d:], b[d:]).view(B, Tk, 2, H, d // H).permute(2, 0, 3, 1, 4).unbind(0)
+    o = F.scaled_dot_product_attention(qh, kh, vh, attn_mask=keep)
+    return attn.out_proj(o.transpose(1, 2).reshape(B, Tq, d))
+
+
+def encoder_layer(layer, x, keep):
+    """Pre-LN nn.TransformerEncoderLayer (norm_first, gelu, no dropout) via mha()."""
+    xn = layer.norm1(x)
+    x = x + mha(layer.self_attn, xn, xn, keep)
+    return x + layer.linear2(F.gelu(layer.linear1(layer.norm2(x))))
+
+
 class Block(nn.Module):
     """Pre-LN cross-attention + MLP block (queries = actions, keys = state tokens)."""
 
@@ -66,10 +92,9 @@ class Block(nn.Module):
         self.ln2 = nn.LayerNorm(d)
         self.mlp = nn.Sequential(nn.Linear(d, ff), nn.GELU(), nn.Linear(ff, d))
 
-    def forward(self, q, kv, kv_pad):
-        kvn = self.ln_kv(kv)
-        a, _ = self.attn(self.ln_q(q), kvn, kvn, key_padding_mask=kv_pad, need_weights=False)
-        q = q + a
+    def forward(self, q, kv, keep):
+        """keep: (B, 1, 1, T) bool, True = real state token."""
+        q = q + mha(self.attn, self.ln_q(q), self.ln_kv(kv), keep)
         return q + self.mlp(self.ln2(q))
 
 
@@ -106,6 +131,9 @@ class PTCGNet(nn.Module):
         self.tok_cat = nn.Embedding(nk * self.NI * NCAT, d)
         nn.init.normal_(self.tok_cat.weight, std=0.02)
         self.card_field_idx = [f for f in range(self.NI) if bool(cmask[:, f].any())]
+        # as a device tensor: indexing with a Python list copies it host -> device every call (a sync,
+        # and not allowed inside a CUDA graph capture)
+        self.register_buffer("card_field_t", torch.tensor(self.card_field_idx, dtype=torch.long), persistent=False)
         self.tok_gate = nn.Parameter(torch.full((self.NI, d), 0.5))  # per-field scale of the card vector
         self.tok_num = nn.Sequential(nn.Linear(self.NF + nk, d), nn.GELU(), nn.Linear(d, d))
         self.tok_ln = nn.LayerNorm(d)
@@ -159,26 +187,28 @@ class PTCGNet(nn.Module):
         cat_idx = (kind.unsqueeze(-1) * self.NI + f) * NCAT + torch.where(is_card, 0, v.clamp(0, NCAT - 1))
         x = x + F.embedding_bag(cat_idx.reshape(-1, self.NI - 1), self.tok_cat.weight, mode="sum").view(B, T, -1)
         # card fields: the card vector scaled per field, as one stacked table
-        cf_ = self.card_field_idx
+        cf_ = self.card_field_t
         n1 = self.n_cards1
-        ext = (cv.unsqueeze(0) * self.tok_gate[cf_].unsqueeze(1)).reshape(len(cf_) * n1, -1)
-        cid = ti[..., cf_]  # (B, T, nf)
-        cid = torch.where(cm[..., cf_], cid.clamp(0, n1 - 1), 0) + torch.arange(len(cf_), device=ti.device) * n1
+        ext = (cv.unsqueeze(0) * self.tok_gate.index_select(0, cf_).unsqueeze(1)).reshape(len(cf_) * n1, -1)
+        cid = ti.index_select(-1, cf_)  # (B, T, nf)
+        cid = torch.where(cm.index_select(-1, cf_), cid.clamp(0, n1 - 1), 0) + torch.arange(len(cf_), device=ti.device) * n1
         x = x + F.embedding_bag(cid.reshape(-1, len(cf_)), ext, mode="sum").view(B, T, -1).to(x.dtype)
         x = self.tok_ln(x)
         pad = torch.arange(T, device=ti.device).unsqueeze(0) >= tlen.unsqueeze(1)
-        h = self.trunk(x, src_key_padding_mask=pad)
-        h = self.trunk_ln(h)
+        keep = (~pad)[:, None, None, :]
+        for layer in self.trunk.layers:  # same weights as nn.TransformerEncoder, fused SDPA attention
+            x = encoder_layer(layer, x, keep)
+        h = self.trunk_ln(x)
         h = h.masked_fill(pad.unsqueeze(-1), 0.0)
         n = tlen.clamp(min=1).to(h.dtype).unsqueeze(-1)
         pooled = self.pool_ln(torch.cat([h[:, 0], h.sum(1) / n], -1))
-        return h, pad, pooled
+        return h, keep, pooled
 
     def forward(self, ti, tf, tlen, ai, af, amask, aux=False):
         """ti (B,T,NI) long, tf (B,T,NF), tlen (B,), ai (B,A,NAI) long, af (B,A,NAF), amask (B,A) bool.
         Returns (logits (B,A) float32 with -inf at illegal, value_logit (B,), aux dict or None)."""
         cv = self.card_vectors()
-        h, pad, pooled = self.encode(ti, tf, tlen, cv)
+        h, keep, pooled = self.encode(ti, tf, tlen, cv)
         # action tokens
         B, A = ai.shape[:2]
         a = self.act_num(af)
@@ -193,7 +223,7 @@ class PTCGNet(nn.Module):
         ht = self.gather(h, ai[..., 9])
         hg = h[:, :1].expand(-1, a.shape[1], -1)
         a = self.act_in(torch.cat([a, hs, ht, hg], -1))
-        a = self.act_block(a, h, pad)
+        a = self.act_block(a, h, keep)
         logits = self.act_out(a).squeeze(-1).float()
         logits = logits.masked_fill(~amask, float("-inf"))
         value = self.value(pooled).squeeze(-1).float()

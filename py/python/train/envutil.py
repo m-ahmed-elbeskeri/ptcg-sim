@@ -62,7 +62,7 @@ def make_env(cfg_env, n_envs=None, seed=None):
 class ObsBatch:
     """Device tensors for one observe(): full (N, T, *) shapes plus the used lengths."""
 
-    __slots__ = ("ti", "tf", "tlen", "ai", "af", "am", "nact", "seat")
+    __slots__ = ("ti", "tf", "tlen", "ai", "af", "am", "nact", "seat", "tlen_np", "nact_np", "seat_np")
     # (T, A) are cut to the batch's max tok_len / n_actions before the host->device copy
 
     def __init__(self, obs, device):
@@ -76,6 +76,10 @@ class ObsBatch:
         self.am = torch.from_numpy(obs["act_mask"][:, :a]).to(device)
         self.nact = torch.from_numpy(obs["n_actions"]).to(device)
         self.seat = torch.from_numpy(obs["seat"]).to(device).long()
+        # host copies for planning (bucket shapes, row subsets) without device syncs
+        self.tlen_np = obs["tok_len"].astype(np.int64)
+        self.nact_np = obs["n_actions"].astype(np.int64)
+        self.seat_np = obs["seat"].astype(np.int64)
 
 
 def trimmed(ti, tf, tlen, ai, af, am, nact):

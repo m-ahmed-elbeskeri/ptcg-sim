@@ -396,8 +396,8 @@ format changes (a stale `.pyd` fails with `cards json: missing field ...`).
 | File | What it is |
 |---|---|
 | `model.py` | `PTCGNet`: token embeddings (kind-specific categorical tables summed with `embedding_bag`; card fields use a shared card vector = learned id + name embedding + MLP of the `card_table()` features), pre-LN transformer trunk over all tokens (the DECKLIST tokens make it deck-conditioned), action tokens embedded the same way + the trunk outputs at their source / target token indices (fields 8, 9) + the GAME token, one cross-attention block over the state, MLP score, masked softmax. Heads: value (logit of P(actor wins)), opponent's next action (verb + source card), opponent's hidden hand (card distribution), opponent's decklist (card distribution); card-valued heads are tied to the card vectors. |
-| `ppo.py` | `Runner`: vectorised rollouts (one acting row per env per step), snapshot-seat rows re-scored by the snapshot net, Rust bots inside `step()`. Zero-sum GAE with γ = 1 (values are from the acting seat's view, so `V_opp = 1 - V` and the TD error flips sign between seats). `update()`: clipped PPO (or BC) + entropy + value BCE + aux losses, bf16 autocast, grad clip, KL early stop. Big rollout arrays live in pinned host RAM (~14 KB per decision); only minibatches go to the GPU. |
-| `league.py` | Opponent per env, re-drawn when its game ends: self-play, past snapshots by PFSP (`(1 - p)^2` on a decayed win rate, so the ones it loses to come up most), Rust bots (`heuristic`, `greedy:1`, `random`) at low weight. Snapshot every N updates, at most `max_snapshots` kept (in the checkpoint, fp16). |
+| `ppo.py` | `Runner`: vectorised rollouts (one acting row per env per step), snapshot-seat rows re-scored by the snapshot net, Rust bots inside `step()`. Zero-sum GAE with γ = 1 (values are from the acting seat's view, so `V_opp = 1 - V` and the TD error flips sign between seats). `update()`: clipped PPO (or BC) + entropy + value BCE + aux losses, bf16 autocast, grad clip, KL early stop; length-sorted minibatches, the whole train step replayed as a CUDA graph (`TrainGraphs`), snapshot-seat forwards as graphs too (`InferGraphs`); see "Throughput" below. Big rollout arrays (~14 KB per decision) live on the GPU (`ppo.buffer: gpu`, 350 MB at 768 × 32) or in pinned host RAM (`buffer: host`). |
+| `league.py` | Opponent per env, re-drawn when its game ends: self-play, past snapshots by PFSP (`(1 - p)^2` on a decayed win rate, so the ones it loses to come up most), Rust bots (`heuristic`, `greedy:1`, `random`) at low weight. Snapshot every N updates, at most `max_snapshots` kept (in the checkpoint, fp16), all of them as nets on the GPU (`max_gpu_nets`, default `max_snapshots`, ~17 MB each). |
 | `warmstart.py` | Behaviour cloning. The teacher is `bc.teacher`. The default is `greedy:2`; it can also be any Rust bot kind, imitated through `teacher_actions()`, or `scripted` for `envutil.Teacher`, the old Python priority policy over action tokens (34% vs heuristic, 70% vs random; uniform play: 13% / 52%). Training uses teacher self-play plus teacher vs the `bc.bots`. The value and aux heads train too. |
 | `evaluate.py` | Win rate vs Rust bots, both seats (half the envs each), real decks, 95% Wilson intervals, the first `ceil(games / envs)` games of each env (no short-game bias). `--player teacher|uniform|bot:<kind>` for baselines. `--adjudicate-turn T` adjudicates games still running at turn T. |
 | `train.py` | CLI: YAML/JSON config merged over defaults, `--set a.b=v` overrides, BC stage then PPO, LR warm-up + cosine, entropy decay, periodic eval, `train.csv` / `eval.csv`, checkpoints `latest.pt` + `prev.pt` + `best.pt` (by heuristic win rate) only, auto-resume, Ctrl-C finishes the update and saves. |
@@ -420,6 +420,46 @@ Configs: `smoke.yaml` (2.1M params, d = 128 × 3 layers, 512 envs × 32 steps, B
 `long.yaml` (4.2M params, d = 192 × 4 layers, 768 envs × 32, BC 20 min, 20k PPO updates, snapshot
 every 25, eval every 100 vs heuristic / random / greedy:1). Run outputs go to
 `python/train/runs/<name>/` (git-ignored; a checkpoint is ~25–60 MB, three are kept).
+
+### Throughput (8 Nov 2026, RTX 3050 Ti Laptop)
+
+Profiling showed the PPO/BC update dominating (~25 of ~31 s per 768 × 32 round), at ~1000 small
+kernels per 256-row minibatch: launch-bound eager on Windows (~100 ms per minibatch with ~65 ms of
+GPU work), and worse when other jobs load the CPU. `torch.compile` is unavailable (no triton on
+Windows). What changed, all on by default (`ppo.*` keys):
+
+| Change | Knob | Effect (measured) |
+|---|---|---|
+| Whole train step (fwd, losses, bwd, clip, fused AdamW) as a CUDA graph per (T, A) bucket | `cuda_graphs: true` | train step 467–596 → 322 us/sample (unsorted minibatches) |
+| Minibatches sorted by token count within groups of 8 minibatches, T padded to a multiple of 8 | `sort_chunk: 8`, `t_quantum: 8` | with graphs 322 → 219 us/sample (mean `tok_len` is ~60% of a random minibatch's max) |
+| Rollout arrays on the GPU, minibatches gathered on the device, next minibatch gathered before the KL-stop sync | `buffer: gpu` | no host gather / pageable copies; +350 MB VRAM |
+| Snapshot-seat forwards (a few dozen rows per snapshot per step) as CUDA graphs on one scratch net | (with `cuda_graphs`) | 11.5 → 5.1 ms per call |
+| All league snapshots kept on the GPU (was an LRU of 3 with up to 8 snapshots: deepcopy + load every step) | `league.max_gpu_nets` | old code at 8 snapshots: collect 27–34 s per round instead of 5 s |
+| No host syncs in the rollout loop (snapshot rows planned in numpy, no `.item()` in trimming) | – | small |
+| 1 PPO epoch per rollout instead of 2 | `ppo.epochs: 1` | halves the update; learning per wall-clock below |
+
+The full-batch rollout forward (768 rows) stays eager: it is GPU-bound (65 ms) and a graph padded to
+a T bucket measured ~10% slower; splitting it by length did not help either. Larger minibatches do
+not fit: 512 rows peak at ~2.5 GB of activations and spill out of the 4 GB card (12 s per step), so
+`minibatch` stays 256 and the speed-up comes from graphs + less padding instead. The attention is
+now `F.scaled_dot_product_attention` on the same `nn.MultiheadAttention` / `TransformerEncoder`
+weights (bit-identical in fp32; checkpoints load unchanged), so one code path is graph-capturable.
+
+Sustained, the GPU runs at its thermal limit (85–88 °C, SM clock 1.2–1.8 GHz instead of 2.1), so a
+graphed minibatch takes ~55 ms in a short benchmark but ~100 ms over a full update. The measurements
+on this day were also taken next to other jobs (CPU at 80–97%, < 1 GB RAM free), which mainly slows
+the eager (old) code.
+
+Learning at equal wall-clock (same BC checkpoint: 21 BC updates, 46.1% vs heuristic / 35.4% vs
+greedy:1 over 2048 games each; then PPO with update budgets equal to ~15 min on a quiet machine:
+old trainer 29 updates at ~31.5 s, tuned with 1 epoch 78 updates; 1024 games per row, 95% Wilson):
+
+| PPO stage | vs heuristic | vs greedy:1 |
+|---|---|---|
+| tuned, epochs 1, 78 updates | 54.6% [51.5, 57.6] | 50.9% [47.8, 53.9] |
+| old trainer, epochs 2, 29 updates | OLD_H | OLD_G |
+
+`leak_check()` on the training config still reports 0 (bindings unchanged).
 
 ### Smoke run (8 Nov 2026, RTX 3050 Ti Laptop, shared with other GPU/CPU jobs)
 

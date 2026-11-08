@@ -44,11 +44,12 @@ DEFAULTS = {
     "bc": {"updates": 0, "minutes": 0, "epochs": 2, "rollout_len": 32, "self": 0.5, "bots": {"heuristic": 0.5},
            "teacher": "heuristic", "teacher_temp": 1.0, "lr": 5e-4},
     "ppo": {"rollout_len": 32, "epochs": 2, "minibatch": 512, "lam": 0.95, "clip": 0.2, "vf_coef": 1.0,
-            "aux_coef": 0.1, "deck_target": "list", "ent_start": 0.01, "ent_end": 0.002, "grad_clip": 1.0, "target_kl": 0.05},
+            "aux_coef": 0.1, "deck_target": "list", "buffer": "gpu", "cuda_graphs": True, "sort_chunk": 8, "ent_start": 0.01, "ent_end": 0.002, "grad_clip": 1.0, "target_kl": 0.05},
     "league": {"self": 0.5, "snapshots": 0.3, "bots": {"heuristic": 0.15, "greedy:1": 0.03, "random": 0.02},
                "max_snapshots": 8, "pfsp_pow": 2.0, "snapshot_every": 10},
     "ppo_updates": 1000,
     "ppo_minutes": 0,
+    "ppo_stop_at": 0,  # >0: stop PPO after this many updates without changing the LR / entropy schedule
     "eval": {"every": 25, "games": 256, "envs": 256, "opponents": ["heuristic", "random"], "at_start": True},
     "ckpt_every": 10,
     "log_every": 1,
@@ -108,6 +109,14 @@ def lr_at(cfg, u, total):
     return o["lr_min"] + 0.5 * (o["lr"] - o["lr_min"]) * (1 + math.cos(math.pi * p))
 
 
+def make_optimizer(model, o, dev):
+    """AdamW; on CUDA fused + capturable with a device-tensor lr, so ppo.TrainGraphs can capture it."""
+    if dev.type == "cuda":
+        return torch.optim.AdamW(model.parameters(), lr=torch.tensor(float(o["lr"]), device=dev), weight_decay=o["weight_decay"],
+                                 betas=tuple(o["betas"]), fused=True, capturable=True)
+    return torch.optim.AdamW(model.parameters(), lr=o["lr"], weight_decay=o["weight_decay"], betas=tuple(o["betas"]))
+
+
 def save(path, state):
     tmp = path + ".tmp"
     torch.save(state, tmp)
@@ -137,7 +146,7 @@ def main_with(cfg, resume=True):
     model = build_model(env, LAYOUT, cfg).to(dev)
     print(f"model: {n_params(model) / 1e6:.2f}M params  {cfg['model']}")
     o = cfg["optim"]
-    opt = torch.optim.AdamW(model.parameters(), lr=o["lr"], weight_decay=o["weight_decay"], betas=tuple(o["betas"]), fused=dev.type == "cuda")
+    opt = make_optimizer(model, o, dev)
     league = League(dict(cfg["league"], seed=cfg["seed"]))
     st = {"phase": "bc", "bc_update": 0, "update": 0, "env_steps": 0, "best": -1.0, "wall": 0.0}
     latest = os.path.join(run, "latest.pt")
@@ -251,6 +260,8 @@ def main_with(cfg, resume=True):
         last_eval = st["update"]
         while not stop["flag"]:
             if total and st["update"] >= total:
+                break
+            if cfg.get("ppo_stop_at") and st["update"] >= cfg["ppo_stop_at"]:  # stop early, schedule unchanged
                 break
             if cfg.get("ppo_minutes") and time.perf_counter() - t_ppo > 60 * cfg["ppo_minutes"]:
                 break

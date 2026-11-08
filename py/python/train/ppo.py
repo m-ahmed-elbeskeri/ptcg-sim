@@ -17,6 +17,7 @@ Hidden-card aux labels come from VecEnv.hidden_labels() (training-only ground tr
 hand and decklist, in every game including games against Rust bots). They are loss targets only and
 never reach the policy / value inputs.
 """
+import copy
 import time
 
 import numpy as np
@@ -54,20 +55,30 @@ class Runner:
         self.env.reset()
         self.reassign(np.arange(N))
         self._alloc()
+        use_graphs = cfg.get("cuda_graphs", False) and device.type == "cuda"
+        self.infer = InferGraphs(model, device, N, self.T, self.A, self.amp, tq=cfg.get("t_quantum", 8)) if use_graphs else None
+        self.train_graphs = None  # built by update()
 
     def _alloc(self):
         L, N, T, A, dev = self.cfg["rollout_len"], self.N, self.T, self.A, self.device
         lay = self.model.lay
         NI, NF, NAI, NAF = lay["NI"], lay["NF"], lay["NAI"], lay["NAF"]
-        # the big observation arrays live in pinned host memory (VRAM is scarce on a 4 GB card);
-        # minibatches are gathered on the host and copied over
-        pin = dev.type == "cuda"
+        # the big observation arrays (~14 KB per decision at T = 112, A = 64): on the GPU by default
+        # (buffer: gpu; 768 x 32 rows = 350 MB), else in pinned host RAM (buffer: host, for a shared
+        # or smaller card), with minibatches gathered on the host and copied over
+        where = self.cfg.get("buffer", "gpu") if dev.type == "cuda" else "host"
+        if where == "gpu":
+            mk = lambda *s, dtype: torch.zeros(*s, dtype=dtype, device=dev)  # noqa: E731
+        elif dev.type == "cuda":
+            mk = lambda *s, dtype: torch.zeros(*s, dtype=dtype).pin_memory()  # noqa: E731
+        else:
+            mk = lambda *s, dtype: torch.zeros(*s, dtype=dtype)  # noqa: E731
         self.big = {
-            "ti": torch.zeros(L, N, T, NI, dtype=torch.int16).pin_memory() if pin else torch.zeros(L, N, T, NI, dtype=torch.int16),
-            "tf": torch.zeros(L, N, T, NF, dtype=torch.float16).pin_memory() if pin else torch.zeros(L, N, T, NF, dtype=torch.float16),
-            "ai": torch.zeros(L, N, A, NAI, dtype=torch.int16).pin_memory() if pin else torch.zeros(L, N, A, NAI, dtype=torch.int16),
-            "af": torch.zeros(L, N, A, NAF, dtype=torch.float16).pin_memory() if pin else torch.zeros(L, N, A, NAF, dtype=torch.float16),
-            "am": torch.zeros(L, N, A, dtype=torch.bool).pin_memory() if pin else torch.zeros(L, N, A, dtype=torch.bool),
+            "ti": mk(L, N, T, NI, dtype=torch.int16),
+            "tf": mk(L, N, T, NF, dtype=torch.float16),
+            "ai": mk(L, N, A, NAI, dtype=torch.int16),
+            "af": mk(L, N, A, NAF, dtype=torch.float16),
+            "am": mk(L, N, A, dtype=torch.bool),
         }
         self.buf = {
             "tlen": torch.zeros(L, N, dtype=torch.int16, device=dev),
@@ -117,10 +128,19 @@ class Runner:
 
     # ------------------------------------------------------------------ forward helpers
     def _fwd(self, net, ob, rows=None):
+        """Policy logits (n, A') and value logits (n,) of `net` on all rows or on the numpy `rows`
+        (A' >= the rows' max n_actions; extra columns are -inf).
+        The full batch (768 rows, GPU-bound) runs eager on the batch's exact max T / A (a graph would
+        pad to a T bucket and is measured ~10% slower); row subsets (snapshot seats, a few dozen rows,
+        launch-bound eager) replay a CUDA graph when self.infer is set."""
+        if rows is not None and self.infer is not None:
+            return self.infer.forward(net, False, ob, rows)
         ti, tf, tl, ai, af, am, na = ob.ti, ob.tf, ob.tlen, ob.ai, ob.af, ob.am, ob.nact
-        if rows is not None:
-            ti, tf, tl, ai, af, am, na = ti[rows], tf[rows], tl[rows], ai[rows], af[rows], am[rows], na[rows]
-        x = trimmed(ti, tf, tl, ai, af, am, na)
+        if rows is None:  # ObsBatch is already cut to the batch max: no host sync needed
+            x = (ti.long(), tf.float(), tl.long(), ai.long(), af.float(), am.bool())
+        else:
+            r = torch.from_numpy(rows).to(self.device)
+            x = trimmed(ti[r], tf[r], tl[r], ai[r], af[r], am[r], na[r])
         with torch.autocast(self.device.type, dtype=self.amp, enabled=self.device.type == "cuda"):
             logits, v, _ = net(*x)
         return logits, v
@@ -145,11 +165,9 @@ class Runner:
             self._labels(t)
 
             logits, v = self._fwd(self.model, ob)
-            # which rows are played by a snapshot
-            ok = torch.from_numpy(self.opp["kind"]).to(dev)
-            os_ = torch.from_numpy(self.opp["seat"]).to(dev)
-            oa = torch.from_numpy(self.opp["arg"]).to(dev)
-            snap_rows = (ok == SNAP) & (os_ == seat)
+            # which rows are played by a snapshot (host-side: no device syncs)
+            snap_np = (self.opp["kind"] == SNAP) & (self.opp["seat"] == ob.seat_np)
+            snap_rows = torch.from_numpy(snap_np).to(dev)
             if mode == "bc" and isinstance(self.teacher, RustTeacher):
                 te = time.perf_counter()
                 self.teacher_seed += 1
@@ -159,20 +177,27 @@ class Runner:
                 act = self.teacher.act(ob.ti, ob.tf, ob.ai, ob.af, ob.am)
             else:
                 act = sample_masked(logits)
-            if snap_rows.any():
-                for k in torch.unique(oa[snap_rows]).tolist():
-                    rows = torch.nonzero(snap_rows & (oa == k)).squeeze(1)
+            if snap_np.any():
+                oa = self.opp["arg"]
+                for k in np.unique(oa[snap_np]).tolist():
+                    rows = np.nonzero(snap_np & (oa == k))[0]
                     net = self.league.snapshot_net(int(k), self.model, dev)
                     sl, _ = self._fwd(net, ob, rows)
-                    act[rows] = sample_masked(sl)
+                    act[torch.from_numpy(rows).to(dev)] = sample_masked(sl)
             logp = torch.log_softmax(logits, -1).gather(1, act[:, None]).squeeze(1)
             act_np = act.cpu().numpy()
             g = self.big
-            g["ti"][t].copy_(torch.from_numpy(obs["tok_int"]))
-            g["tf"][t].copy_(torch.from_numpy(obs["tok_float"]))
-            g["ai"][t].copy_(torch.from_numpy(obs["act_int"]))
-            g["af"][t].copy_(torch.from_numpy(obs["act_float"]))
-            g["am"][t].copy_(torch.from_numpy(obs["act_mask"]))
+            if g["ti"].is_cuda:  # from the (already trimmed) device copies; zero the padding
+                for k, src in (("ti", ob.ti), ("tf", ob.tf), ("ai", ob.ai), ("af", ob.af), ("am", ob.am)):
+                    n = src.shape[1]
+                    g[k][t, :, :n].copy_(src)
+                    g[k][t, :, n:].zero_()
+            else:
+                g["ti"][t].copy_(torch.from_numpy(obs["tok_int"]))
+                g["tf"][t].copy_(torch.from_numpy(obs["tok_float"]))
+                g["ai"][t].copy_(torch.from_numpy(obs["act_int"]))
+                g["af"][t].copy_(torch.from_numpy(obs["act_float"]))
+                g["am"][t].copy_(torch.from_numpy(obs["act_mask"]))
             te = time.perf_counter()
             out = self.env.step(act_np)
             t_env += time.perf_counter() - te
@@ -279,93 +304,334 @@ def masked_mean(x, m):
     return (x * m).sum() / m.sum().clamp(min=1.0)
 
 
+STAT_KEYS = ("loss", "pg", "v", "ent", "kl_or_acc", "clipfrac", "aux_verb", "aux_card", "aux_hand", "aux_deck", "gnorm")
+
+
+def train_step(model, opt, x, tg, mode, ent_coef, cfg, amp, params):
+    """One minibatch: forward, losses, backward, grad clip, optimizer step. Returns the STAT_KEYS
+    vector as a device tensor (no host sync), so the whole step can run inside a CUDA graph.
+    x = (ti, tf, tlen, ai, af, am) model inputs; tg = per-row targets (see update())."""
+    clip = cfg.get("clip", 0.2)
+    vf, auxw = cfg.get("vf_coef", 1.0), cfg.get("aux_coef", 0.1)
+    n_cards1 = model.n_cards1
+    with torch.autocast("cuda", dtype=amp, enabled=x[0].is_cuda):
+        logits, v, aux = model(*x, aux=True)
+    act, pm = tg["act"], tg["pol"]
+    logp_all = torch.log_softmax(logits, -1)
+    logp = logp_all.gather(1, act[:, None]).squeeze(1)
+    p = logp_all.exp()
+    ent = -(p * torch.where(x[5], logp_all, torch.zeros_like(logp_all))).sum(-1)
+    if mode == "ppo":
+        ratio = torch.exp(logp - tg["logp"])
+        a = tg["adv"]
+        pg = -torch.min(ratio * a, ratio.clamp(1 - clip, 1 + clip) * a)
+        pg_loss = masked_mean(pg, pm)
+        with torch.no_grad():
+            kl = masked_mean((ratio - 1) - torch.log(ratio), pm)
+            cf = masked_mean(((ratio - 1).abs() > clip).float(), pm)
+    else:
+        pg_loss = masked_mean(-logp, pm)
+        with torch.no_grad():
+            kl = masked_mean((logits.argmax(-1) == act).float(), pm)  # BC: accuracy
+            cf = torch.zeros((), device=logits.device)
+    ent_m = masked_mean(ent, pm)
+    v_loss = F.binary_cross_entropy_with_logits(v, tg["ret"])
+    # aux heads
+    nv, nc = tg["nv"], tg["nc"]
+    okv = nv >= 0
+    l_verb = masked_mean(F.cross_entropy(aux["opp_verb"], nv.clamp(min=0), reduction="none"), okv)
+    l_card = masked_mean(F.cross_entropy(aux["opp_card"], nc.clamp(0, n_cards1 - 1), reduction="none"), okv)
+    lh, okh = soft_ce(aux["opp_hand"], tg["h_ids"], tg["h_cnt"], n_cards1)
+    l_hand = masked_mean(lh, okh & tg["h_ok"])
+    ld, okd = soft_ce(aux["opp_deck"], tg["d_ids"], tg["d_cnt"], n_cards1)
+    l_deck = masked_mean(ld, okd & tg["h_ok"])
+    loss = pg_loss - ent_coef * ent_m + vf * v_loss + auxw * (l_verb + l_card + l_hand + l_deck)
+    loss.backward()
+    gn = torch.nn.utils.clip_grad_norm_(params, cfg.get("grad_clip", 1.0))
+    opt.step()
+    return torch.stack([t.detach().float() for t in (loss, pg_loss, v_loss, ent_m, kl, cf, l_verb, l_card, l_hand, l_deck, gn)])
+
+
+class TrainGraphs:
+    """CUDA graphs of the whole train step (train_step), one per (mode, T bucket, A bucket).
+
+    Eager, a minibatch is ~1000 small kernels and launch-bound on Windows (the GPU idles between
+    them); a graph replays them with one launch. All graphs share one memory pool and one set of
+    static input buffers (views of flat storage). That is safe because they never run concurrently
+    and nothing they leave in pool memory (grads, temporaries) is read after a replay: the stats are
+    copied to `out`, which lives outside the pool. The first minibatch of each new shape is a normal
+    eager step (on the capture stream, as warm-up) followed by the capture, so every minibatch still
+    makes exactly one real update. Needs an optimizer with capturable=True and a device-tensor lr
+    (train.make_optimizer); a float lr is converted (and the graphs re-captured) by update()."""
+
+    def __init__(self, model, opt, mb, T, A, device):
+        lay = model.lay
+        self.model, self.opt, self.mb, self.dev, self.lay = model, opt, mb, device, lay
+        self.params = [p for p in model.parameters() if p.requires_grad]
+
+        def z(n, dt):
+            return torch.zeros(n, dtype=dt, device=device)
+
+        self.flat = {"ti": z(mb * T * lay["NI"], torch.long), "tf": z(mb * T * lay["NF"], torch.float32),
+                     "ai": z(mb * A * lay["NAI"], torch.long), "af": z(mb * A * lay["NAF"], torch.float32),
+                     "am": z(mb * A, torch.bool)}
+        self.tlen = z(mb, torch.long)
+        self.tg = {"act": z(mb, torch.long), "logp": z(mb, torch.float32), "adv": z(mb, torch.float32),
+                   "ret": z(mb, torch.float32), "pol": z(mb, torch.bool), "nv": z(mb, torch.long), "nc": z(mb, torch.long),
+                   "h_ids": z((mb, KH), torch.int16), "h_cnt": z((mb, KH), torch.float16), "h_ok": z(mb, torch.bool),
+                   "d_ids": z((mb, KD), torch.int16), "d_cnt": z((mb, KD), torch.float16)}
+        self.ent = z((), torch.float32)
+        self.out = z(len(STAT_KEYS), torch.float32)
+        self.graphs = {}
+        self.pool = torch.cuda.graph_pool_handle()
+        self.stream = torch.cuda.Stream(device)
+
+    def clear(self):
+        self.graphs = {}
+        self.pool = torch.cuda.graph_pool_handle()
+
+    def views(self, Tb, Ab):
+        mb, lay, f = self.mb, self.lay, self.flat
+        return (f["ti"][:mb * Tb * lay["NI"]].view(mb, Tb, lay["NI"]), f["tf"][:mb * Tb * lay["NF"]].view(mb, Tb, lay["NF"]),
+                self.tlen, f["ai"][:mb * Ab * lay["NAI"]].view(mb, Ab, lay["NAI"]),
+                f["af"][:mb * Ab * lay["NAF"]].view(mb, Ab, lay["NAF"]), f["am"][:mb * Ab].view(mb, Ab))
+
+    def step(self, mode, x_src, tg_src, ent_coef, cfg, amp):
+        Tb, Ab = x_src[0].shape[1], x_src[3].shape[1]
+        x = self.views(Tb, Ab)
+        for d, s in zip(x, x_src):
+            d.copy_(s)
+        for k, d in self.tg.items():
+            d.copy_(tg_src[k])
+        self.ent.fill_(ent_coef)
+        key = (mode, Tb, Ab)
+        g = self.graphs.get(key)
+        if g is not None:
+            g.replay()
+            return self.out
+        # new shape: one real eager step on the capture stream (warm-up), then capture
+        self.stream.wait_stream(torch.cuda.current_stream())
+        with torch.cuda.stream(self.stream):
+            self.opt.zero_grad(set_to_none=True)
+            self.out.copy_(train_step(self.model, self.opt, x, self.tg, mode, self.ent, cfg, amp, self.params))
+        torch.cuda.current_stream().wait_stream(self.stream)
+        self.opt.zero_grad(set_to_none=True)
+        g = torch.cuda.CUDAGraph()
+        with torch.cuda.graph(g, pool=self.pool, stream=self.stream):
+            st = train_step(self.model, self.opt, x, self.tg, mode, self.ent, cfg, amp, self.params)
+            self.out.copy_(st)
+        self.graphs[key] = g
+        return self.out
+
+
+class InferGraphs:
+    """CUDA graphs of the rollout forward (policy + value logits, no aux heads) for row subsets: the
+    snapshot-seat rows, a few dozen per snapshot per step. Eager, such a forward is launch-bound
+    (~11 ms for 16 rows, measured); replayed it costs ~5 ms. All snapshots share one scratch net:
+    the snapshot's weights are copied into it (one foreach copy, ~17 MB) before the replay, so there
+    is one graph per (row bucket, T bucket, A bucket), not per snapshot. Rows are padded to a bucket
+    (powers of two from 64 up to the env count) with tlen = 1 dummy rows whose outputs are dropped;
+    outputs are cloned out of the shared pool right away. forward(net, True, ...) graphs `net`
+    itself (the learner) instead of the scratch copy."""
+
+    def __init__(self, model, device, N, T, A, amp, tq=8):
+        lay = model.lay
+        self.model, self.dev, self.N, self.T, self.A, self.amp, self.tq, self.lay = model, device, N, T, A, amp, tq, lay
+        self.scratch = copy.deepcopy(model).eval()
+        for p in self.scratch.parameters():
+            p.requires_grad_(False)
+            p.grad = None
+        self.scratch_params = list(self.scratch.parameters())
+
+        def z(n, dt):
+            return torch.zeros(n, dtype=dt, device=device)
+
+        self.flat = {"ti": z(N * T * lay["NI"], torch.long), "tf": z(N * T * lay["NF"], torch.float32),
+                     "ai": z(N * A * lay["NAI"], torch.long), "af": z(N * A * lay["NAF"], torch.float32),
+                     "am": z(N * A, torch.bool), "tlen": z(N, torch.long)}
+        self.graphs = {}
+        self.pool = torch.cuda.graph_pool_handle()
+        self.stream = torch.cuda.Stream(device)
+        b, self.row_buckets = 64, []
+        while b < N:
+            self.row_buckets.append(b)
+            b *= 2
+        self.row_buckets.append(N)
+
+    def views(self, R, Tb, Ab):
+        lay, f = self.lay, self.flat
+        return (f["ti"][:R * Tb * lay["NI"]].view(R, Tb, lay["NI"]), f["tf"][:R * Tb * lay["NF"]].view(R, Tb, lay["NF"]),
+                f["tlen"][:R], f["ai"][:R * Ab * lay["NAI"]].view(R, Ab, lay["NAI"]),
+                f["af"][:R * Ab * lay["NAF"]].view(R, Ab, lay["NAF"]), f["am"][:R * Ab].view(R, Ab))
+
+    def _run(self, net, x):
+        with torch.autocast("cuda", dtype=self.amp):
+            logits, v, _ = net(*x)
+        return logits, v
+
+    def forward(self, net, is_learner, ob, rows=None):
+        n = self.N if rows is None else len(rows)
+        tl_np = ob.tlen_np if rows is None else ob.tlen_np[rows]
+        na_np = ob.nact_np if rows is None else ob.nact_np[rows]
+        R = next(b for b in self.row_buckets if b >= n)
+        Tb = _bucket_t(max(int(tl_np.max()), 1), self.tq, self.T)
+        a = ob.am.shape[1]
+        Ab = _bucket_a(max(int(na_np.max()), 1), self.A)
+        x = self.views(R, Tb, Ab)
+        src = (ob.ti, ob.tf, ob.tlen, ob.ai, ob.af, ob.am)
+        if rows is not None:
+            r = torch.from_numpy(rows).to(self.dev, non_blocking=True)
+            src = tuple(s[r] for s in src)
+        tb_src, ab_src = src[0].shape[1], src[3].shape[1]
+        for i, (d, s) in enumerate(zip(x, src)):
+            if i == 2:
+                d[:n].copy_(s)
+                d[n:].fill_(1)  # dummy rows: one (zero) token, no NaN from an all-masked softmax
+            elif i < 2:
+                w = min(Tb, tb_src)
+                d[:n, :w].copy_(s[:, :w])
+                d[:n, w:].zero_()
+            else:
+                w = min(Ab, ab_src)
+                d[:n, :w].copy_(s[:, :w])
+                d[:n, w:].zero_()
+        if not is_learner:
+            torch._foreach_copy_(self.scratch_params, list(net.parameters()))
+            net = self.scratch
+        key = (is_learner, R, Tb, Ab)
+        g = self.graphs.get(key)
+        if g is None:
+            # captured under no_grad, not inference mode: a capture inside inference mode makes the CUDA
+            # RNG's graph state an inference tensor, and the next train-step capture then fails
+            with torch.inference_mode(False), torch.no_grad():
+                self.stream.wait_stream(torch.cuda.current_stream())
+                with torch.cuda.stream(self.stream):
+                    self._run(net, x)  # warm-up
+                torch.cuda.current_stream().wait_stream(self.stream)
+                g = torch.cuda.CUDAGraph()
+                with torch.cuda.graph(g, pool=self.pool, stream=self.stream):
+                    out = self._run(net, x)
+            self.graphs[key] = (g, out)
+        else:
+            g, out = g
+        g.replay()
+        logits, v = out
+        lo = logits[:n, :a]
+        if Ab < a:  # the batch is wider than this subset's bucket: pad with -inf (illegal)
+            lo = F.pad(lo, (0, a - Ab), value=float("-inf"))
+        return lo.clone(), v[:n].clone()
+
+
+def _bucket_t(t, q, cap):
+    return min(cap, max(q, -(-t // q) * q))
+
+
+def _bucket_a(a, cap):
+    b = 8
+    while b < a:
+        b *= 2
+    return min(b, cap)
+
+
+def minibatch_plan(tlen, nact, mb, sort_chunk, T, A, tq=8, rng=None):
+    """Shuffled minibatches of row indices (numpy) with their padded shape (Tb, Ab): Tb = max tok_len
+    rounded up to a multiple of tq, Ab = max n_actions rounded up to a power of two (>= 8), so only a
+    handful of shapes occur (one CUDA graph each).
+    sort_chunk > 1: after the shuffle, each group of `sort_chunk` consecutive minibatches is sorted
+    by tok_len and re-split, then the minibatch order is shuffled again. Each minibatch then holds
+    rows of similar length (much less padding: mean tok_len is ~60% of a random minibatch's max);
+    every row is still used once per epoch, but a minibatch is now a length stratum of a random
+    1/(rows / (mb * sort_chunk)) slice of the rollout instead of a uniform sample."""
+    rng = rng or np.random
+    M = len(tlen)
+    nmb = M // mb
+    perm = rng.permutation(M)[:nmb * mb].reshape(nmb, mb)
+    if sort_chunk > 1:
+        for g in range(0, nmb, sort_chunk):
+            rows = perm[g:g + sort_chunk].reshape(-1)
+            perm[g:g + sort_chunk] = rows[np.argsort(tlen[rows], kind="stable")].reshape(-1, mb)
+        perm = perm[rng.permutation(nmb)]
+    out = []
+    for rows in perm:
+        tb = _bucket_t(int(tlen[rows].max()), tq, T)
+        ab = _bucket_a(max(int(nact[rows].max()), 1), A)
+        out.append((rows, tb, ab))
+    return out
+
+
 def update(model, opt, runner, adv, ret, cfg, mode, ent_coef, lr):
     """PPO (mode 'ppo') or behaviour cloning (mode 'bc') epochs over the rollout buffer."""
     b = runner.buf
     L, N = b["seat"].shape
     M = L * N
+    dev = runner.device
     flat = {k: v.reshape(M, *v.shape[2:]) for k, v in b.items()}
     big = {k: v.reshape(M, *v.shape[2:]) for k, v in runner.big.items()}
-    dev = runner.device
-
-    def host(k, idx_cpu, ncols):
-        x = big[k][idx_cpu, :ncols]
-        return x.to(dev)
+    on_gpu = big["ti"].is_cuda
     adv_f = adv.reshape(M)
     ret_f = ret.reshape(M)
     pol = flat["pol"]
     if mode == "ppo":
         a_sel = adv_f[pol]
         adv_f = (adv_f - a_sel.mean()) / (a_sel.std() + 1e-6)
-    for g in opt.param_groups:
-        g["lr"] = lr
+    tgt_src = {"act": flat["act"], "logp": flat["logp"], "adv": adv_f, "ret": ret_f, "pol": pol, "nv": flat["nv"], "nc": flat["nc"],
+               "h_ids": flat["h_ids"], "h_cnt": flat["h_cnt"], "h_ok": flat["h_ok"], "d_ids": flat["d_ids"], "d_cnt": flat["d_cnt"]}
     mb = cfg["minibatch"]
+    T, A = big["ti"].shape[1], big["ai"].shape[1]
+    graphs = None
+    if cfg.get("cuda_graphs", False) and dev.type == "cuda":
+        graphs = getattr(runner, "train_graphs", None)
+        if graphs is None or graphs.mb != mb or graphs.model is not model or graphs.opt is not opt:
+            graphs = runner.train_graphs = TrainGraphs(model, opt, mb, T, A, dev)
+    for g in opt.param_groups:
+        if graphs is not None and not (torch.is_tensor(g["lr"]) and g["lr"].is_cuda):
+            g["lr"] = torch.tensor(float(lr), device=dev)  # graphs read the lr from this tensor
+            graphs.clear()
+        if torch.is_tensor(g["lr"]):
+            g["lr"].fill_(lr)
+        else:
+            g["lr"] = lr
     epochs = cfg["epochs"] if mode == "ppo" else cfg.get("bc_epochs", 2)
-    clip = cfg.get("clip", 0.2)
-    vf, auxw = cfg.get("vf_coef", 1.0), cfg.get("aux_coef", 0.1)
-    amp = runner.amp
-    n_cards1 = model.n_cards1
-    stats = {}
+    target_kl = cfg.get("target_kl", 0.05) * 1.5
+    params = [p for p in model.parameters() if p.requires_grad]
+    tl_np = flat["tlen"].cpu().numpy().astype(np.int64)  # one host sync for the whole plan
+    na_np = flat["nact"].cpu().numpy().astype(np.int64)
+    tq = cfg.get("t_quantum", 8)
+    plan = [p for _ in range(epochs) for p in minibatch_plan(tl_np, na_np, mb, cfg.get("sort_chunk", 0), T, A, tq=tq)]
+
+    def gather(rows, tb, ab):
+        if on_gpu:
+            idx = torch.from_numpy(rows).to(dev, non_blocking=True)
+            xs = (big["ti"][idx, :tb], big["tf"][idx, :tb], flat["tlen"][idx], big["ai"][idx, :ab], big["af"][idx, :ab], big["am"][idx, :ab])
+        else:  # rollout in pinned host RAM: gather on the host, copy the minibatch over
+            idx_c = torch.from_numpy(rows)
+            idx = idx_c.to(dev)
+            xs = tuple(big[k][idx_c, :n].to(dev) for k, n in (("ti", tb), ("tf", tb), ("ai", ab), ("af", ab), ("am", ab)))
+            xs = xs[:2] + (flat["tlen"][idx],) + xs[2:]
+        return xs, {k: v[idx] for k, v in tgt_src.items()}
+
+    acc = torch.zeros(len(STAT_KEYS), device=dev)
     cnt = 0
     model.train()
-    stop = False
-    for ep in range(epochs):
-        perm = torch.randperm(M, device=runner.device)
-        for s0 in range(0, M - mb + 1, mb):
-            idx = perm[s0:s0 + mb]
-            idx_c = idx.cpu()
-            tl, na = flat["tlen"][idx], flat["nact"][idx]
-            tmax, amax = int(tl.max()), max(int(na.max()), 1)
-            x = trimmed(host("ti", idx_c, tmax), host("tf", idx_c, tmax), tl, host("ai", idx_c, amax), host("af", idx_c, amax), host("am", idx_c, amax), na)
-            with torch.autocast(runner.device.type, dtype=amp, enabled=runner.device.type == "cuda"):
-                logits, v, aux = model(*x, aux=True)
-            act = flat["act"][idx]
-            pm = pol[idx]
-            logp_all = torch.log_softmax(logits, -1)
-            logp = logp_all.gather(1, act[:, None]).squeeze(1)
-            p = logp_all.exp()
-            ent = -(p * torch.where(x[5], logp_all, torch.zeros_like(logp_all))).sum(-1)
-            if mode == "ppo":
-                ratio = torch.exp(logp - flat["logp"][idx])
-                a = adv_f[idx]
-                pg = -torch.min(ratio * a, ratio.clamp(1 - clip, 1 + clip) * a)
-                pg_loss = masked_mean(pg, pm)
-                with torch.no_grad():
-                    kl = masked_mean((ratio - 1) - torch.log(ratio), pm)
-                    cf = masked_mean(((ratio - 1).abs() > clip).float(), pm)
-            else:
-                pg_loss = masked_mean(-logp, pm)
-                with torch.no_grad():
-                    kl = masked_mean((logits.argmax(-1) == act).float(), pm)  # BC: accuracy
-                    cf = torch.zeros(())
-            ent_m = masked_mean(ent, pm)
-            v_loss = F.binary_cross_entropy_with_logits(v, ret_f[idx])
-            # aux heads
-            nv, nc = flat["nv"][idx], flat["nc"][idx]
-            okv = nv >= 0
-            l_verb = masked_mean(F.cross_entropy(aux["opp_verb"], nv.clamp(min=0), reduction="none"), okv)
-            l_card = masked_mean(F.cross_entropy(aux["opp_card"], nc.clamp(0, n_cards1 - 1), reduction="none"), okv)
-            lh, okh = soft_ce(aux["opp_hand"], flat["h_ids"][idx], flat["h_cnt"][idx], n_cards1)
-            l_hand = masked_mean(lh, okh & flat["h_ok"][idx])
-            ld, okd = soft_ce(aux["opp_deck"], flat["d_ids"][idx], flat["d_cnt"][idx], n_cards1)
-            l_deck = masked_mean(ld, okd & flat["h_ok"][idx])
-            loss = pg_loss - ent_coef * ent_m + vf * v_loss + auxw * (l_verb + l_card + l_hand + l_deck)
+    nxt = gather(*plan[0]) if plan else None
+    for i in range(len(plan)):
+        xs, tg = nxt
+        if graphs is not None:
+            st = graphs.step(mode, xs, tg, ent_coef, cfg, runner.amp)
+        else:
+            x = (xs[0].long(), xs[1].float(), xs[2].long(), xs[3].long(), xs[4].float(), xs[5].bool())
             opt.zero_grad(set_to_none=True)
-            loss.backward()
-            gn = torch.nn.utils.clip_grad_norm_(model.parameters(), cfg.get("grad_clip", 1.0))
-            opt.step()
-            vals = {"loss": loss, "pg": pg_loss, "v": v_loss, "ent": ent_m, "kl_or_acc": kl, "clipfrac": cf,
-                    "aux_verb": l_verb, "aux_card": l_card, "aux_hand": l_hand, "aux_deck": l_deck, "gnorm": gn}
-            for k, val in vals.items():
-                stats[k] = stats.get(k, 0.0) + val.detach().float()
-            cnt += 1
-            if mode == "ppo" and float(kl) > cfg.get("target_kl", 0.05) * 1.5:
-                stop = True
-                break
-        if stop:
+            st = train_step(model, opt, x, tg, mode, ent_coef, cfg, runner.amp, params)
+        acc += st
+        cnt += 1
+        # queue the next minibatch's gathers before the KL sync, so their launches overlap this step
+        nxt = gather(*plan[i + 1]) if i + 1 < len(plan) else None
+        if mode == "ppo" and float(st[4]) > target_kl:  # KL early stop (host sync per minibatch)
             break
-    out = {k: float(v) / max(cnt, 1) for k, v in stats.items()}
+    out = {k: v / max(cnt, 1) for k, v in zip(STAT_KEYS, acc.tolist())}
     out["minibatches"] = cnt
     with torch.no_grad():
         out["ev"] = float(1 - torch.var(ret_f - flat["val"]) / torch.var(ret_f).clamp(min=1e-6))
     return out
+
+
