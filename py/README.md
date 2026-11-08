@@ -640,3 +640,85 @@ mcts:50 also costs ~0.7 s per step. A short BC run therefore copies the heuristi
 `smoke.yaml` uses `bc.teacher: heuristic`. The default (`train.py`) is `greedy:2`, for longer runs.
 Cloning the search bots better would take soft targets (several `teacher_actions` seeds averaged
 into a distribution) or more data.
+
+## Running on vast.ai
+
+Everything for a rented Linux GPU box is in `tools/vast/`; nothing there rents or logs in for you.
+The box needs only this repo: the card pool, the decks and the bindings are rebuilt there.
+
+| File | Runs on | What it does |
+|---|---|---|
+| `pack.sh` | your PC | Tarball of `HEAD` with LF line endings (there is no git remote, so this replaces `git clone`). **Commit first**: uncommitted edits are left out, with a warning. `PACK_DATA=1` also adds the generated `data/real_cards.json` + `decks/real/`. |
+| `setup.sh` | the box | Idempotent; safe to rerun after every upload. apt packages (build tools, tmux, rsync) if missing, rustup (minimal stable) if missing, torch only if the image lacks it, `requirements.txt` (numpy, pyyaml), `tools/build_pool.py` (only when its inputs are newer), the bindings (`cargo build --release` in `py/`, `libptcg_py.so` copied to `py/ptcg_py.abi3.so`, which `import ptcg_py` finds on Linux the way it finds `ptcg_py.pyd` on Windows), then self-tests: `cargo test --release` of the engine, random play + `leak_check` (self-play and vs heuristic), `py/tests/extras_check.py`, `py/tests/equiv_check.py --probe` digests (compared with `tools/vast/equiv_ref.json` if present), and a ~1.5 min smoke train (`runs/vast_selftest`). Logs go to `tools/vast/logs/`. Knobs: `SKIP_TESTS=1`, `SKIP_CARGO_TEST=1`, `SKIP_SMOKE=1`, `JOBS=N`, `PYTHON=...`, `TORCH_INDEX_URL=...`. |
+| `threads.sh` | (sourced) | Usable cores = min(`nproc`, cgroup CPU quota). Sets `RAYON_NUM_THREADS` to that (the env pool: `env.threads: 0`) and `OMP_NUM_THREADS` to cores / 8 (2–8) with a GPU, cores / 2 without one. |
+| `run.sh` | the box | `start [config] [train.py args]` in a tmux session `ptcg` (nohup if no tmux), appending to `runs/<name>/stdout.log`. The trainer resumes `runs/<name>/latest.pt` by itself, so after a reboot or a crash just `start` again. `status` (log tail, `eval.csv`, checkpoints, GPU), `attach`, `stop` (Ctrl-C: the update finishes, then `latest.pt` is saved). |
+| `sync.sh` | your PC | `pull HOST PORT [runs...]`: logs, CSVs, `config.json`, `latest.pt`, `best.pt` into `py/python/train/runs/<name>/` (rsync if present, else scp; Git Bash has no rsync). `push-ckpt HOST PORT file.pt RUN`: uploads a checkpoint as `runs/RUN/latest.pt`, refusing to overwrite one. |
+
+Configs: `vast_4090.yaml` (24–32 GB cards: 4096 envs, minibatch 2048, lr 7e-4) and `vast_h100.yaml` (80 GB:
+8192 envs, minibatch 4096, lr 1e-3). Both keep `long.yaml`'s 4.17M-parameter net and T / A, so a `long`
+checkpoint resumes in them. The learning rate is scaled by sqrt(minibatch / 256). Each file has a commented
+~20M-parameter model line; that one needs a fresh run. These are untuned starting points: look at `sps`
+and `vram_mb` in `train.csv` after the first few updates.
+
+### Picking an instance
+
+- **GPU**: RTX 4090, 5090, L40S or A6000 → `vast_4090.yaml`; H100 / A100-80GB → `vast_h100.yaml`. The 4.2M net
+  is small, so an H100 is mostly worth it only for the ~20M model or 8192 envs.
+- **CPU matters as much as the GPU**: every env step and every Rust bot move (`heuristic`, `greedy:1` in the
+  league, the BC teacher, eval) runs on the CPU pool. Take **≥ 32 vCPU** (≥ 48 for 8192 envs), and check the
+  offer's effective core count, not the host's. **RAM ≥ 32 GB**.
+- **Disk ≥ 30 GB** (image ~10–15 GB, Rust target dirs ~3 GB, checkpoints ~90 MB each, three kept per run).
+- Image: a PyTorch template (e.g. `pytorch/pytorch:*-cuda12.*` or vast's PyTorch image), launch mode **SSH**.
+  An interruptible instance is fine: the run checkpoints every `ckpt_every` updates and resumes.
+- Cost, rough estimates for late 2026 on-demand (check the live offers): 4090 ~$0.30–0.60/h, 5090
+  ~$0.50–0.90/h, L40S ~$0.50–1.00/h, H100 ~$1.50–2.50/h, plus disk while the instance exists. A day on a
+  4090 is about $8–15. Bound a run with `--set ppo_minutes=N` if needed.
+
+### Commands
+
+On your PC (Git Bash), in the main checkout. HOST and PORT come from the instance's "Connect" button
+(`ssh -p PORT root@HOST`); add your SSH public key in the vast account settings first.
+
+```bash
+git add -A && git commit -m "..."                     # pack.sh ships HEAD only
+bash tools/vast/pack.sh                                 # -> ../ptcg-vast.tar.gz
+scp -P PORT ../ptcg-vast.tar.gz root@HOST:/workspace/
+ssh -p PORT root@HOST 'cd /workspace && tar xzf ptcg-vast.tar.gz && bash PokemonTCG/tools/vast/setup.sh'
+# optional: continue the local long run (update 100) instead of starting with BC
+bash tools/vast/sync.sh push-ckpt HOST PORT py/python/train/runs/long/latest.pt vast_4090
+```
+
+On the box (`ssh -p PORT root@HOST`):
+
+```bash
+cd /workspace/PokemonTCG
+bash tools/vast/run.sh start py/python/train/configs/vast_4090.yaml
+bash tools/vast/run.sh status          # any time; or: tail -f py/python/train/runs/vast_4090/stdout.log
+bash tools/vast/run.sh stop            # saves latest.pt
+```
+
+Back on your PC, as often as you like (the box keeps running) and before destroying it:
+
+```bash
+bash tools/vast/sync.sh pull HOST PORT                  # -> py/python/train/runs/vast_4090/
+python -I py/python/train/evaluate.py --ckpt py/python/train/runs/vast_4090/best.pt --opponents heuristic greedy:2 --games 400
+```
+
+To update the code, commit, `pack.sh`, `scp` and run `setup.sh` again (unpacking over the old tree keeps `runs/`).
+Then `run.sh stop` and `run.sh start` with the same config: it resumes.
+
+**Stop billing.** Pull the runs first, then **destroy** the instance in the vast console (Instances → trash
+icon). *Stopping* it only pauses the GPU charge: its disk keeps billing until it is destroyed, and a stopped
+instance's GPU can be taken by someone else.
+
+**Tested (8 Nov 2026)** in an `ubuntu:22.04` Docker container (4 CPUs, 3.5 GB, CPU-only torch 2.14, no
+GPU). Covered: `pack.sh`, apt / pip / rustup set-up, `build_pool.py` (same 2263 cards / 1308 decks as on
+Windows), the `.so` build (5 min at `-j 4`), import, `extras_check.py` ALL OK, the `equiv_check.py`
+digests, the leak checks, and setup reruns (idempotent: pool skipped, cargo no-op). Random play gives the
+same games as the Windows build: 1500 / 1503 wins over 3003 games.
+
+Its `leak_check` also reports 2 on both platforms. That is a pre-existing engine finding, not a Linux one, so
+`setup.sh` only warns about it. With a heuristic seat it reports 0. Not run: the CUDA path on Linux (CUDA graphs,
+`buffer: gpu`, bf16), and `cargo test --release` to completion; `setup.sh` builds the tests without fat LTO
+because with it one test binary took over 25 min to link on that box. On CPU the trainer runs without
+graphs or a GPU buffer, but even one 128 × 32 BC update takes over 10 min, so the CPU smoke test is shrunk.
