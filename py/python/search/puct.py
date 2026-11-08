@@ -1,5 +1,8 @@
 """Network-guided pUCT over determinized copies (AlphaZero-style search for imperfect information).
 
+This is `mode=det` (one fixed determinization per tree). `ismcts.ISPUCT` (`mode=is`) re-determinizes per
+simulation over one open-loop tree per env; `NetEval` is shared by both.
+
 For each real env that must move, `ptcg_py.SearchPool.spawn` makes `dets` determinized copies of the position
 from the acting seat's view (opponent's hidden cards sampled from the decklist posterior, own unknown cards
 re-dealt, game RNG re-seeded). One pUCT tree is grown per copy; the root visit counts of all copies of an env

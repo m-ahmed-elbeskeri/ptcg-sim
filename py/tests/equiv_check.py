@@ -71,6 +71,19 @@ def search_probe(env, t):
         acts = (np.random.default_rng(t).random(len(live)) * o["n_actions"][live]).astype(np.int64)
         hs = sp.expand(hs[live], acts)
     sp.clear()
+    if hasattr(sp, "set_roots"):
+        # per-simulation determinization API (mode=is)
+        sp.set_roots(env, ids, None if t % 3 else t)
+        hs, ki = sp.sample(np.arange(len(ids), dtype=np.int64), [t * 31 + j for j in range(len(ids))])
+        for _ in range(3):
+            live = np.nonzero(~ki["terminal"])[0]
+            if not len(live):
+                break
+            acts = (np.random.default_rng(t).random(len(live)) * ki["n_actions"][live]).astype(np.int64)
+            ki = sp.advance(hs[live], acts)
+            hs = hs[live]
+        sp.observe(hs)
+        sp.clear()
     if t % 50 == 0:
         sp.leak_test(env, ids[:8], 2, t, 2)
 

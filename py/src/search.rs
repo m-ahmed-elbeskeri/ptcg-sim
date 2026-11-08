@@ -12,6 +12,12 @@
 //!      (`leak_test` checks exactly this).
 //! The opponent's decklist (its DECKLIST tokens when an opponent node is encoded from its own seat) is the
 //! multiset of every card it owns in the copy, i.e. the sampled list.
+//!
+//! Per-simulation determinization (ISMCTS, py/python/search/ismcts.py): `set_roots` stores each env's
+//! position + the acting seat's posterior once; `sample(root, seed)` makes one fresh copy per simulation
+//! (same `make_copy`, so a world is a function of the root seat's view and the seed, and every later draw /
+//! shuffle / coin flip comes from that world's re-dealt hidden zones and re-seeded RNG); `advance` steps
+//! copies in place; `keys` gives each legal action a world-independent identity (`action_key`).
 
 use crate::encode::*;
 use crate::{Shared, VecEnv, SendPtr, Scratch, SCRATCH};
@@ -148,6 +154,66 @@ fn make_copy(sh: &Shared, model: Option<&DeckModel>, post: Option<&Posterior>, g
     SNode { g: c, lists: Arc::new(lists), decisions: 0 }
 }
 
+
+/// The game a root (or a leak test's alternative world) starts from, and its acting seat. `alt`: an
+/// alternative true game the seat cannot tell apart from `g` (its opponent's hidden cards re-sampled from
+/// the model, its own unknown cards re-dealt).
+fn root_game(sh: &Shared, model: Option<&DeckModel>, g: &Game, alt: Option<u64>) -> (Game, usize) {
+    let me = g.actor();
+    let base = match alt {
+        None => *g,
+        Some(a) => match model {
+            Some(m) => g.determinize_with(&sh.pool, me, a, &m.posterior(g, 1 - me), m),
+            None => g.determinize(me, a),
+        },
+    };
+    (base, me)
+}
+
+/// Play action-token index `a` in `n` (then, with `skip`, every forced single-action decision).
+fn step_node(sh: &Shared, mut n: SNode, a: i64, am: usize, skip: bool) -> Result<SNode, String> {
+    let mut legal = ActList::new();
+    if n.result(sh, &mut legal).is_some() {
+        return Err("expand: the position is terminal".to_string());
+    }
+    if a < 0 || a >= legal.n as i64 || a >= am as i64 {
+        return Err(format!("expand: action {a} out of range ({} legal)", legal.n.min(am)));
+    }
+    n.g.step(&sh.pool, legal.a[a as usize]);
+    n.decisions += 1;
+    while skip && n.result(sh, &mut legal).is_none() && legal.n == 1 {
+        n.g.step(&sh.pool, legal.a[0]);
+        n.decisions += 1;
+    }
+    Ok(n)
+}
+
+/// A search root for per-simulation determinization (`set_roots` / `sample`): the position, the acting
+/// seat, its decklist and the opponent-list posterior given what it has seen (computed once per root).
+struct Root {
+    g: Game,
+    me: usize,
+    post: Option<Arc<Posterior>>,
+    my_list: Vec<(u16, u8)>,
+}
+
+/// A stable identity of action `a` of the actor of `g` across worlds the root seat cannot tell apart
+/// (ISMCTS trees are keyed by it): `Action::parts` with the hand index replaced by the card id at that
+/// index (hand order differs across sampled worlds once a hidden card is drawn; two copies of a card in
+/// hand give the same key, i.e. the same move). Layout: verb << 40 | source << 20 | target (source: a
+/// card id -- hand card or `Pick`'s card --, a slot, an option or an attack index; target: a slot / Trainer
+/// target code). Action indices are not stable: they depend on hand order and on the legal set.
+pub fn action_key(g: &Game, a: &Action) -> i64 {
+    let (v, s, t) = a.parts();
+    let pl = &g.p[g.actor()];
+    let card = |h: u16| -> u16 { if (h as usize) < pl.hand.len() { pl.hand.c[h as usize] } else { 0xffff } };
+    let s = match *a {
+        Action::SetupActive(_) | Action::SetupBench(_) | Action::PlayBasic(_) | Action::HandAbility(_) | Action::Evolve(..) | Action::Attach(..) | Action::Trainer(..) => card(s),
+        _ => s,
+    };
+    ((v as i64) << 40) | ((s as i64) << 20) | t as i64
+}
+
 /// Determinized search copies, stepped and encoded in batch (rows = handles).
 #[pyclass(module = "ptcg_py")]
 pub struct SearchPool {
@@ -155,6 +221,8 @@ pub struct SearchPool {
     model: Option<Arc<DeckModel>>,
     nodes: Vec<Option<SNode>>,
     free: Vec<usize>,
+    /// roots for per-simulation determinization (`set_roots` / `sample`)
+    roots: Vec<Root>,
     tp: rayon::ThreadPool,
     skip_forced: bool,
     max_tokens: usize,
@@ -180,6 +248,54 @@ impl SearchPool {
         }
         self.nodes[h as usize].as_ref().ok_or_else(|| PyIndexError::new_err(format!("handle {h} was freed")))
     }
+    /// keys / n_actions / seat / terminal / winner of copies (`keys`).
+    fn keys_dict<'py>(&self, py: Python<'py>, hs: &[i64]) -> PyResult<Bound<'py, PyDict>> {
+        let am = self.max_actions;
+        let m = hs.len();
+        let mut nodes: Vec<&SNode> = Vec::with_capacity(m);
+        for &h in hs {
+            nodes.push(self.get(h)?);
+        }
+        let sh = &self.sh;
+        let rows: Vec<(Vec<i64>, i32, i32, bool, i8)> = py.detach(|| {
+            self.tp.install(|| {
+                nodes
+                    .par_iter()
+                    .map(|n| {
+                        let mut legal = ActList::new();
+                        let seat = n.g.actor() as i32;
+                        let mut k = vec![-1i64; am];
+                        match n.result(sh, &mut legal) {
+                            Some(w) => (k, 0, seat, true, w as i8),
+                            None => {
+                                let na = legal.n.min(am);
+                                for (i, a) in legal.a[..na].iter().enumerate() {
+                                    k[i] = action_key(&n.g, a);
+                                }
+                                (k, na as i32, seat, false, -1)
+                            }
+                        }
+                    })
+                    .collect()
+            })
+        });
+        let mut keys = Vec::with_capacity(m * am);
+        let (mut na, mut seat, mut term, mut win) = (Vec::with_capacity(m), Vec::with_capacity(m), Vec::with_capacity(m), Vec::with_capacity(m));
+        for (k, n, s, t, w) in rows {
+            keys.extend_from_slice(&k);
+            na.push(n);
+            seat.push(s);
+            term.push(t);
+            win.push(w);
+        }
+        let d = PyDict::new(py);
+        d.set_item("keys", PyArray1::from_vec(py, keys).reshape([m, am])?)?;
+        d.set_item("n_actions", PyArray1::from_vec(py, na))?;
+        d.set_item("seat", PyArray1::from_vec(py, seat))?;
+        d.set_item("terminal", PyArray1::from_vec(py, term))?;
+        d.set_item("winner", PyArray1::from_vec(py, win))?;
+        Ok(d)
+    }
     fn spawn_nodes(&self, env: &VecEnv, ids: &[usize], k: usize, seed: u64, alt: Option<u64>) -> PyResult<Vec<SNode>> {
         for &i in ids {
             env.check_env(i)?;
@@ -190,15 +306,8 @@ impl SearchPool {
             ids.par_iter()
                 .map(|&i| {
                     let e = &env.envs[i];
-                    let me = e.g.actor();
                     // `alt`: spawn from another world the seat cannot tell apart from the real one (leak_test)
-                    let base = match alt {
-                        None => e.g,
-                        Some(a) => match model {
-                            Some(m) => e.g.determinize_with(&sh.pool, me, a, &m.posterior(&e.g, 1 - me), m),
-                            None => e.g.determinize(me, a),
-                        },
-                    };
+                    let (base, me) = root_game(sh, model, &e.g, alt);
                     let post = model.map(|m| m.posterior(&base, 1 - me));
                     let my_list = &sh.lists[e.decks[me]];
                     (0..k).map(|j| make_copy(sh, model, post.as_ref(), &base, me, my_list, mix(seed, i as u64, j as u64))).collect()
@@ -301,7 +410,7 @@ impl SearchPool {
         };
         let threads = if threads == 0 { ptcg::par::threads() } else { threads };
         let tp = rayon::ThreadPoolBuilder::new().num_threads(threads).build().map_err(|e| PyValueError::new_err(e.to_string()))?;
-        Ok(SearchPool { sh, model, nodes: Vec::new(), free: Vec::new(), tp, skip_forced, max_tokens: env.max_tokens, max_actions: env.max_actions })
+        Ok(SearchPool { sh, model, nodes: Vec::new(), free: Vec::new(), roots: Vec::new(), tp, skip_forced, max_tokens: env.max_tokens, max_actions: env.max_actions })
     }
 
     /// spawn(env, envs, k, seed) -> int64 handles (len(envs) * k, env-major): k determinized copies of each
@@ -324,28 +433,13 @@ impl SearchPool {
             src.push(self.get(h)?.clone());
         }
         let sh = &self.sh;
-        let am = self.max_actions as i64;
+        let am = self.max_actions;
         let skip = self.skip_forced;
         let res: Vec<Result<SNode, String>> = py.detach(|| {
             self.tp.install(|| {
                 src.into_par_iter()
                     .zip(actions.par_iter())
-                    .map(|(mut n, &a)| {
-                        let mut legal = ActList::new();
-                        if n.result(sh, &mut legal).is_some() {
-                            return Err("expand: the position is terminal".to_string());
-                        }
-                        if a < 0 || a >= legal.n as i64 || a >= am {
-                            return Err(format!("expand: action {a} out of range ({} legal)", legal.n.min(am as usize)));
-                        }
-                        n.g.step(&sh.pool, legal.a[a as usize]);
-                        n.decisions += 1;
-                        while skip && n.result(sh, &mut legal).is_none() && legal.n == 1 {
-                            n.g.step(&sh.pool, legal.a[0]);
-                            n.decisions += 1;
-                        }
-                        Ok(n)
-                    })
+                    .map(|(n, &a)| step_node(sh, n, a, am, skip))
                     .collect()
             })
         });
@@ -451,6 +545,103 @@ impl SearchPool {
         d.set_item("terminal", PyArray1::from_vec(py, term))?;
         d.set_item("winner", PyArray1::from_vec(py, win))?;
         Ok(d)
+    }
+
+    /// set_roots(env, envs, alt=None): store the current position of each listed env as search root r
+    /// (r = its index in `envs`; replaces earlier roots) with its acting seat, that seat's decklist and the
+    /// opponent-list posterior given what the seat has seen. Only `sample` reads roots. The env is only read.
+    /// alt: root each env at an alternative true game the seat cannot tell apart from the real one
+    /// (`Game::determinize_with` from the seat's view with seed mix(alt, i)): leak tests.
+    #[pyo3(signature = (env, envs, alt=None))]
+    fn set_roots(&mut self, py: Python<'_>, env: &VecEnv, envs: Vec<usize>, alt: Option<u64>) -> PyResult<()> {
+        for &i in &envs {
+            env.check_env(i)?;
+        }
+        let sh = &self.sh;
+        let model = self.model.as_deref();
+        let roots: Vec<Root> = py.detach(|| {
+            self.tp.install(|| {
+                envs.par_iter()
+                    .map(|&i| {
+                        let e = &env.envs[i];
+                        let (base, me) = root_game(sh, model, &e.g, alt.map(|a| mix(a, i as u64, 0x5a17)));
+                        let post = model.map(|m| Arc::new(m.posterior(&base, 1 - me)));
+                        Root { g: base, me, post, my_list: sh.lists[e.decks[me]].clone() }
+                    })
+                    .collect()
+            })
+        });
+        self.roots = roots;
+        Ok(())
+    }
+
+    /// sample(roots, seeds) -> (handles, keys dict): one fresh determinized world of root roots[i] per
+    /// seed (a function of the root seat's view and the seed only, like `spawn`: the opponent's hidden
+    /// cards from the posterior, the seat's own unknown deck order / Prizes, the game RNG). Every draw,
+    /// shuffle and coin flip after the root comes from that world, so it varies with the seed and is
+    /// identical when a seed is replayed. The dict is `keys(handles)`.
+    fn sample<'py>(&mut self, py: Python<'py>, roots: Vec<i64>, seeds: Vec<u64>) -> PyResult<(Bound<'py, PyArray1<i64>>, Bound<'py, PyDict>)> {
+        if roots.len() != seeds.len() {
+            return Err(PyValueError::new_err("roots and seeds must have the same length"));
+        }
+        for &r in &roots {
+            if r < 0 || r as usize >= self.roots.len() {
+                return Err(PyIndexError::new_err(format!("root {r} out of range ({} roots)", self.roots.len())));
+            }
+        }
+        let sh = &self.sh;
+        let model = self.model.as_deref();
+        let rs = &self.roots;
+        let nodes: Vec<SNode> = py.detach(|| {
+            self.tp.install(|| {
+                roots
+                    .par_iter()
+                    .zip(seeds.par_iter())
+                    .map(|(&r, &s)| {
+                        let ro = &rs[r as usize];
+                        make_copy(sh, model, ro.post.as_deref(), &ro.g, ro.me, &ro.my_list, s)
+                    })
+                    .collect()
+            })
+        });
+        let hs: Vec<i64> = nodes.into_iter().map(|n| self.alloc(n)).collect();
+        let d = self.keys_dict(py, &hs)?;
+        Ok((PyArray1::from_vec(py, hs), d))
+    }
+
+    /// advance(handles, actions) -> keys dict: play action-token index actions[i] in copy handles[i] IN
+    /// PLACE (then, with skip_forced, every forced single-action decision), like `expand` without copying.
+    fn advance<'py>(&mut self, py: Python<'py>, handles: Vec<i64>, actions: Vec<i64>) -> PyResult<Bound<'py, PyDict>> {
+        if handles.len() != actions.len() {
+            return Err(PyValueError::new_err("handles and actions must have the same length"));
+        }
+        let mut seen = std::collections::HashSet::with_capacity(handles.len());
+        let mut src: Vec<SNode> = Vec::with_capacity(handles.len());
+        for &h in &handles {
+            if !seen.insert(h) {
+                return Err(PyValueError::new_err(format!("advance: handle {h} listed twice")));
+            }
+            src.push(self.get(h)?.clone());
+        }
+        let sh = &self.sh;
+        let am = self.max_actions;
+        let skip = self.skip_forced;
+        let res: Vec<Result<SNode, String>> = py.detach(|| self.tp.install(|| src.into_par_iter().zip(actions.par_iter()).map(|(n, &a)| step_node(sh, n, a, am, skip)).collect()));
+        let mut out = Vec::with_capacity(res.len());
+        for r in res {
+            out.push(r.map_err(PyValueError::new_err)?);
+        }
+        for (&h, n) in handles.iter().zip(out) {
+            self.nodes[h as usize] = Some(n);
+        }
+        self.keys_dict(py, &handles)
+    }
+
+    /// keys(handles) -> dict: keys (M, A) int64 (`action_key` of each action-token index, -1 past
+    /// n_actions), n_actions (M,), seat (M,), terminal (M,) bool, winner (M,) int8 (as `observe`) without
+    /// encoding tokens. Identical keys within a row are the same move (e.g. two copies of a card in hand).
+    fn keys<'py>(&self, py: Python<'py>, handles: Vec<i64>) -> PyResult<Bound<'py, PyDict>> {
+        self.keys_dict(py, &handles)
     }
 
     /// free(handles): release copies (their handles may be reused by later spawn / expand).

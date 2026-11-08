@@ -113,6 +113,11 @@ h2 = sp.expand(h, actions)               # copies of h with action-token index a
 sp.free(h); sp.clear(); len(sp)
 sp.describe_actions(handle); sp.zones(handle)             # debugging
 sp.leak_test(env, env_ids, k=4, seed=0, alt_seeds=4)      # -> (differing pairs, pairs)
+# per-simulation determinization (mode=is)
+sp.set_roots(env, env_ids, alt=None)     # root r = env_ids[r]: position, acting seat, its decklist posterior
+h, k = sp.sample(roots, seeds)           # one fresh world per (root, seed); k = sp.keys(h)
+k = sp.advance(h, actions)               # play action-token indices IN PLACE (+ forced moves); -> keys dict
+k = sp.keys(h)                           # keys (M, A) int64 action identities (-1 pad), n_actions, seat, terminal, winner
 ```
 
 - **spawn** makes `k` copies of each env's current position from its **acting seat's view**:
@@ -134,6 +139,15 @@ sp.leak_test(env, env_ids, k=4, seed=0, alt_seeds=4)      # -> (differing pairs,
   with the same seed are identical (both seats' hidden zones, sampled lists, game RNG, the acting seat's
   tokens). `py/tests/search_check.py` runs it over 120 random-play steps × 128 envs: 0 / 3072 differ with
   `model="env"` (the oracle model differs by design).
+- **set_roots / sample** (ISMCTS): `sample` runs the same copy construction as `spawn` from a stored root,
+  one world per seed, so a world is a function of (the root seat's view, seed) and everything hidden from
+  the root seat -- the opponent's hand / deck / Prizes (posterior sample), the seat's own deck order and
+  Prizes, the game RNG -- is fresh per simulation: draws, shuffles and coin flips after the root differ across
+  seeds and repeat exactly for a replayed seed. `alt` roots at an alternative true game the seat cannot tell
+  apart (leak tests). `clear()` frees copies, not roots.
+- **keys**: `action_key` = `Action::parts` with hand indices replaced by the card id there:
+  `verb << 40 | source << 20 | target`. Stable across worlds (hand order changes when hidden cards are
+  drawn); two copies of a card in hand share a key (the same move).
 
 ### `observe()` arrays
 
@@ -442,8 +456,37 @@ AlphaZero-style pUCT with the trained net as prior and leaf evaluator, over dete
   (`dir=alpha`), `leaves>1` = several descents per wave with virtual loss, `temp>0` samples by visits;
 - all trees of all envs advance in lockstep: one `expand` + one `observe` + one batched forward per wave.
 
-Players for evaluation (`player.py`): `net:<ckpt>[,greedy=1]`, `search:<ckpt>,sims=64,dets=4,c=1.25,fpu=0,dir=0,leaves=1,temp=0,model=env`,
-`bot:<kind>`.
+That is `mode=det` (the default). `mode=is` (`ismcts.py`, docstring has the details) is open-loop
+Information Set MCTS that cannot plan around a fixed imagined future:
+
+- **a fresh world per simulation**, not per tree: `SearchPool.set_roots` once per move, then every
+  simulation `sample`s a new determinization from the root seat's information (opponent's hidden cards from
+  the decklist posterior, own unknown deck order / Prizes, fresh game RNG). Draws, shuffles and coin flips
+  inside a simulation come from its world, so they vary across simulations (no strategy fusion over chance;
+  draw-then-decide lines are valued by their average over draws);
+- **one tree per env keyed by action sequence**: a node is (parent, action key, acting seat), edge stats are
+  pooled over every world through it. Action keys (`SearchPool.keys`) are world-independent (card ids, not
+  hand indices); identical keys in one world are one move;
+- **availability counts**: legal sets differ across worlds, so each edge counts the node visits in which it
+  was legal and selection is `Q + c·P'·sqrt(avail)/(1+N)` (P' = prior renormalised over the actions legal in
+  this world; with an always-legal action set this is the usual pUCT). Unvisited Q = node's mean net value −
+  `fpu`;
+- a simulation stops at a node reached for the first time, or at a known node whose world has an action
+  without a prior yet; that world is encoded from its acting seat (opponent nodes: the opponent's view of the
+  sampled world) and evaluated: its priors fill the new keys, its value is backed up (terminals exact);
+- `sims` = simulations per move (total; `dets` is ignored), `leaves` = simulations per env per wave
+  (virtual loss: N counted at selection, W at backup). One `sample`, one `advance` per depth level, one
+  `observe` and one batched forward per wave over all envs.
+
+Players for evaluation (`player.py`): `net:<ckpt>[,greedy=1]`, `search:<ckpt>,mode=det,sims=64,dets=4,c=1.25,fpu=0,dir=0,leaves=1,temp=0,model=env,batch=512`,
+`search:<ckpt>,mode=is,sims=128,leaves=4`, `bot:<kind>`. `batch` = max rows per forward (keep ≤ ~256 on a
+4 GB card: bigger batches spill and get ~10× slower).
+
+Checks (`py/tests/search_check.py`): besides `leak_test`, the IS search's root visit counts with fixed seeds
+are identical when searched from alternative true games the root seat cannot tell apart (0 / 288 differ;
+the `oracle` model as negative control differs, 33 / 288), a same-seed search replays identically, and moves
+that draw cards for the root seat draw different cards across simulation seeds but identical ones for a
+replayed seed.
 
 ```bash
 python -I py/python/search/eval_search.py --player search:runs/long/best.pt,sims=32,dets=4 --opponents heuristic greedy:1 --games 200 --envs 64
