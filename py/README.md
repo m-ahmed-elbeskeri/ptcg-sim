@@ -457,7 +457,7 @@ old trainer 29 updates at ~31.5 s, tuned with 1 epoch 78 updates; 1024 games per
 | PPO stage | vs heuristic | vs greedy:1 |
 |---|---|---|
 | tuned, epochs 1, 78 updates | 54.6% [51.5, 57.6] | 50.9% [47.8, 53.9] |
-| old trainer, epochs 2, 29 updates | OLD_H | OLD_G |
+| old trainer, epochs 2, 29 updates | 48.7% [45.6, 51.7] | 43.1% [40.1, 46.2] |
 
 `leak_check()` on the training config still reports 0 (bindings unchanged).
 
