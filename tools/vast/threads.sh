@@ -3,7 +3,7 @@
 # have, so take the smaller of the two. Override with PTCG_CORES=N.
 _ptcg_cores() {
     local n q p
-    n="$(nproc 2>/dev/null || echo 4)"
+    n="$(env -u OMP_NUM_THREADS -u OMP_THREAD_LIMIT nproc 2>/dev/null || echo 4)"  # GNU nproc obeys OMP_NUM_THREADS
     if [ -r /sys/fs/cgroup/cpu.max ]; then                      # cgroup v2: "quota period" or "max period"
         read -r q p < /sys/fs/cgroup/cpu.max
     elif [ -r /sys/fs/cgroup/cpu/cpu.cfs_quota_us ]; then       # cgroup v1
@@ -27,4 +27,4 @@ else
 fi
 export OMP_NUM_THREADS="${OMP_NUM_THREADS:-$_t}" MKL_NUM_THREADS="${MKL_NUM_THREADS:-$_t}"
 unset _t
-echo "cores: $PTCG_CORES usable (nproc $(nproc 2>/dev/null)) -> RAYON_NUM_THREADS=$RAYON_NUM_THREADS OMP_NUM_THREADS=$OMP_NUM_THREADS"
+echo "cores: $PTCG_CORES usable (nproc $(env -u OMP_NUM_THREADS -u OMP_THREAD_LIMIT nproc 2>/dev/null)) -> RAYON_NUM_THREADS=$RAYON_NUM_THREADS OMP_NUM_THREADS=$OMP_NUM_THREADS"

@@ -52,7 +52,7 @@ start)
     echo "log: $rundir/stdout.log   (bash tools/vast/run.sh status)"
     ;;
 status)
-    latest="$(ls -td py/python/train/runs/*/ 2>/dev/null | grep -v vast_selftest | head -1 || true)"
+    latest="$(ls -td py/python/train/runs/*/ 2>/dev/null | head -1 || true)"  # most recently written run
     [ -n "$latest" ] || { echo "no runs yet"; exit 0; }
     echo "== $latest"; tail -n "${LINES_N:-15}" "$latest/stdout.log" 2>/dev/null || true
     [ -f "$latest/eval.csv" ] && { echo "== eval.csv (last 4)"; tail -4 "$latest/eval.csv"; }
