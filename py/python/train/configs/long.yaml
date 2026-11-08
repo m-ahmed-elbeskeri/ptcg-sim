@@ -1,0 +1,28 @@
+# Multi-day run tuned for an RTX 3050 Ti Laptop (4 GB VRAM, bf16) + 16 CPU threads.
+# ~4.2M params; rollout buffers live in pinned host RAM (~14 KB per decision: 768 x 32 = 350 MB), GPU peak ~1.3 GB.
+# Resume: rerun the same command (it picks up runs/long/latest.pt). Ctrl-C saves.
+name: long
+seed: 7
+env: {n_envs: 768, max_tokens: 112, max_actions: 64}
+model: {d: 192, layers: 4, heads: 6, ff: 512}
+optim: {lr: 2.5e-4, lr_min: 2.0e-5, warmup_updates: 20}
+bc:
+  minutes: 20
+  rollout_len: 32
+  epochs: 2
+  lr: 5.0e-4
+  self: 0.5
+  bots: {heuristic: 0.5}
+ppo: {rollout_len: 32, epochs: 2, minibatch: 256, lam: 0.95, clip: 0.2, vf_coef: 1.0, aux_coef: 0.1,
+      ent_start: 0.01, ent_end: 0.002, grad_clip: 1.0, target_kl: 0.05}
+league:
+  self: 0.5
+  snapshots: 0.3
+  bots: {heuristic: 0.12, "greedy:1": 0.05, random: 0.03}
+  max_snapshots: 8
+  pfsp_pow: 2.0
+  snapshot_every: 25
+ppo_updates: 20000
+ppo_minutes: 0
+eval: {every: 100, games: 512, envs: 256, opponents: [heuristic, random, "greedy:1"], at_start: true}
+ckpt_every: 20

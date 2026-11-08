@@ -337,3 +337,67 @@ Measured on 7 Nov 2026 with 16 threads, the real pool (`data/real_cards.json`), 
 `observe()` dominates and is memory-bound: it writes 36 KB of buffers per env at T = A = 128.
 Only rows dirtied by the previous call are re-zeroed. A smaller `max_tokens` / `max_actions`
 helps. In random play the mean was about 57 tokens, no token was dropped, and the most legal actions seen was 48.
+
+## RL trainer (`python/train/`)
+
+PPO self-play over a league with a deck-conditioned entity transformer, warm-started by behaviour
+cloning. Everything runs under `python -I` (the scripts add their own folder and the user
+site-packages to `sys.path`). Rebuild `ptcg_py.pyd` first whenever the engine or `data/real_cards.json`
+format changes (a stale `.pyd` fails with `cards json: missing field ...`).
+
+| File | What it is |
+|---|---|
+| `model.py` | `PTCGNet`: token embeddings (kind-specific categorical tables summed with `embedding_bag`; card fields use a shared card vector = learned id + name embedding + MLP of the `card_table()` features), pre-LN transformer trunk over all tokens (the DECKLIST tokens make it deck-conditioned), action tokens embedded the same way + the trunk outputs at their source / target token indices (fields 8, 9) + the GAME token, one cross-attention block over the state, MLP score, masked softmax. Heads: value (logit of P(actor wins)), opponent's next action (verb + source card), opponent's hidden hand (card distribution), opponent's decklist (card distribution); card-valued heads are tied to the card vectors. |
+| `ppo.py` | `Runner`: vectorised rollouts (one acting row per env per step), snapshot-seat rows re-scored by the snapshot net, Rust bots inside `step()`. Zero-sum GAE with γ = 1 (values are from the acting seat's view, so `V_opp = 1 - V` and the TD error flips sign between seats). `update()`: clipped PPO (or BC) + entropy + value BCE + aux losses, bf16 autocast, grad clip, KL early stop. Big rollout arrays live in pinned host RAM (~14 KB per decision); only minibatches go to the GPU. |
+| `league.py` | Opponent per env, re-drawn when its game ends: self-play, past snapshots by PFSP (`(1 - p)^2` on a decayed win rate, so the ones it loses to come up most), Rust bots (`heuristic`, `greedy:1`, `random`) at low weight. Snapshot every N updates, at most `max_snapshots` kept (in the checkpoint, fp16). |
+| `warmstart.py` | Behaviour cloning. VecEnv doesn't report the moves its bot seats play, so the Rust bots can't be cloned without a bindings change; the teacher is `envutil.Teacher`, a scripted priority policy over action tokens (34% vs heuristic, 70% vs random on the real decks; uniform play: 13% / 52%). Teacher self-play + teacher vs heuristic; value and aux heads train too. |
+| `evaluate.py` | Win rate vs Rust bots, both seats (half the envs each), real decks, 95% Wilson intervals, the first `ceil(games / envs)` games of each env (no short-game bias). `--player teacher|uniform` for baselines. |
+| `train.py` | CLI: YAML/JSON config merged over defaults, `--set a.b=v` overrides, BC stage then PPO, LR warm-up + cosine, entropy decay, periodic eval, `train.csv` / `eval.csv`, checkpoints `latest.pt` + `prev.pt` + `best.pt` (by heuristic win rate) only, auto-resume, Ctrl-C finishes the update and saves. |
+| `envutil.py` | Path set-up, env factory, obs → torch (cut to the batch's max `tok_len` / `n_actions`), teacher, hidden-card label extraction, Wilson interval. |
+
+Hidden-card labels without touching the bindings: in self-play and snapshot games both seats are
+observed, so the opponent's hand (CARD tokens, zone hand, from *its* last observation in the same
+game) and its decklist (its DECKLIST tokens) are known at training time; they are used only as loss
+targets. Against Rust bots those labels (and the next-action label) are masked out. `leak_check()`
+on the training config (T = 112, A = 64, half the envs vs heuristic) reported 0 changed observations.
+
+```bash
+python -I py/python/train/train.py --config py/python/train/configs/smoke.yaml --fresh   # ~30 min
+python -I py/python/train/train.py --config py/python/train/configs/long.yaml            # resumes runs/long
+python -I py/python/train/evaluate.py --ckpt py/python/train/runs/long/best.pt --opponents heuristic greedy:2 mcts:200 --games 400
+python -I py/python/train/evaluate.py --player teacher --opponents heuristic random
+```
+
+Configs: `smoke.yaml` (2.1M params, d = 128 × 3 layers, 512 envs × 32 steps, BC 6 min, PPO 20 min);
+`long.yaml` (4.2M params, d = 192 × 4 layers, 768 envs × 32, BC 20 min, 20k PPO updates, snapshot
+every 25, eval every 100 vs heuristic / random / greedy:1). Run outputs go to
+`python/train/runs/<name>/` (git-ignored; a checkpoint is ~25–60 MB, three are kept).
+
+### Smoke run (8 Nov 2026, RTX 3050 Ti Laptop, shared with other GPU/CPU jobs)
+
+`smoke.yaml`, 26.9 min wall, 434k env-steps (BC 28 updates / 229k steps, PPO 25 updates / 205k steps).
+Win rates over 256 games, both seats, real decks (95% Wilson):
+
+| | vs heuristic | vs random |
+|---|---|---|
+| random init | 13.7% [10.0, 18.4] | 46.1% [40.1, 52.2] |
+| after BC (6 min) | 32.0% [26.6, 38.0] | 69.9% [64.0, 75.2] |
+| after PPO (20 min) | 33.0% [27.5, 39.0] | 79.7% [74.3, 84.2] |
+
+Throughput: 900–1,000 env-steps/s in the BC stage and 150–470 in PPO. The machine was shared with
+another training run: VRAM was 3.6–3.9 GB used in total, the GPU sat at 100%, and CPU load was
+60–95%. The trainer's own peak was 0.71 GB allocated. `env.step` + `observe` took under 5% of
+the time. The update is bound by kernel launches (~900 launches per minibatch). On an idle GPU,
+collection measured ~7k env-steps/s at 512 envs (70 ms per step) and a 256-row train minibatch
+took ~45 ms of GPU time.
+
+The same final checkpoint scored 28.1% [21.1, 36.5] against `greedy:2` and 34.4% [26.7, 43.0]
+against `mcts:100` (128 games each). The scripted teacher alone scores 34% vs heuristic and 70% vs
+random, so PPO has already passed it against random but not yet against the bots. That needs the
+long run.
+
+Bindings wish-list: (1) report the moves bot seats play (or add `bot_action(i, kind)`), so the
+warm start can clone greedy / MCTS instead of the scripted teacher; (2) a `labels()` call with
+the true hidden opponent hand / prizes / deck order for training, which would make the
+hidden-card head exact and cover games against bots; (3) a way to end a game early from Python
+(resignation / adjudication), to cut long tails in evaluation.

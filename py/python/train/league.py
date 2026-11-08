@@ -1,0 +1,167 @@
+"""Opponent league: current policy (self-play), past snapshots picked by PFSP, and Rust bots.
+
+Each env gets an opponent when its game ends (assignments never change mid-game):
+  ("self", -1)        both seats are the learner
+  ("snap", k)         seat `opp_seat` is played by snapshot k (a frozen copy of an older learner)
+  ("bot", kind)       seat `opp_seat` is a Rust bot (VecEnv.set_bot)
+PFSP: snapshot k is drawn with weight f(p_k) = (1 - p_k)^pfsp_pow + 0.02, where p_k is the
+learner's (Beta(1,1)-smoothed, exponentially decayed) win rate against it, so the snapshots it
+loses to are played most.
+"""
+import collections
+import copy
+
+import numpy as np
+import torch
+
+SELF, SNAP, BOT = 0, 1, 2
+
+
+class Record:
+    """Decayed win/loss record: p = (w + 1) / (n + 2)."""
+
+    def __init__(self, decay=0.995):
+        self.w = 0.0
+        self.n = 0.0
+        self.decay = decay
+
+    def add(self, r):
+        self.w = self.w * self.decay + r
+        self.n = self.n * self.decay + 1.0
+
+    @property
+    def p(self):
+        return (self.w + 1.0) / (self.n + 2.0)
+
+    def state(self):
+        return (self.w, self.n)
+
+
+class League:
+    def __init__(self, cfg, rng=None):
+        self.p_self = cfg.get("self", 0.5)
+        self.p_snap = cfg.get("snapshots", 0.3)
+        self.bots = dict(cfg.get("bots", {"heuristic": 0.15, "greedy:1": 0.03, "random": 0.02}))
+        self.max_snapshots = cfg.get("max_snapshots", 8)
+        self.pfsp_pow = cfg.get("pfsp_pow", 2.0)
+        self.max_gpu_nets = cfg.get("max_gpu_nets", 3)
+        self.rng = rng or np.random.default_rng(cfg.get("seed", 0))
+        self.snaps = collections.OrderedDict()  # id -> {"state": cpu state_dict (fp16), "update": int}
+        self.rec = collections.defaultdict(Record)  # "snap:k" / "bot:kind" -> Record
+        self.next_id = 0
+        self._gpu = collections.OrderedDict()  # snapshot id -> net on device
+        self.lifetime = collections.Counter()  # games per opponent label
+
+    # ------------------------------------------------------------------ snapshots
+    def add_snapshot(self, model, update):
+        sd = {k: v.detach().to("cpu", copy=True).half() if v.is_floating_point() else v.detach().cpu().clone() for k, v in model.state_dict().items()}
+        k = self.next_id
+        self.next_id += 1
+        self.snaps[k] = {"state": sd, "update": update}
+        while len(self.snaps) > self.max_snapshots:
+            old, _ = self.snaps.popitem(last=False)
+            self._gpu.pop(old, None)
+        return k
+
+    def snapshot_net(self, k, template, device):
+        """A frozen net for snapshot k (LRU cache of max_gpu_nets on the device)."""
+        if k in self._gpu:
+            self._gpu.move_to_end(k)
+            return self._gpu[k]
+        net = copy.deepcopy(template).to(device)
+        net.load_state_dict({kk: v.float() if v.is_floating_point() else v for kk, v in self.snaps[k]["state"].items()})
+        net.eval()
+        for p in net.parameters():
+            p.requires_grad_(False)
+        self._gpu[k] = net
+        while len(self._gpu) > self.max_gpu_nets:
+            self._gpu.popitem(last=False)
+        return net
+
+    def pfsp_weights(self):
+        ids = list(self.snaps.keys())
+        w = np.array([(1.0 - self.rec[f"snap:{k}"].p) ** self.pfsp_pow + 0.02 for k in ids])
+        return ids, w / w.sum() if len(w) else w
+
+    # ------------------------------------------------------------------ sampling
+    def sample(self, n):
+        """n opponents: arrays kind (SELF/SNAP/BOT), arg (snapshot id or bot index), opp_seat."""
+        bot_names = list(self.bots.keys())
+        ws = [self.p_self, self.p_snap if self.snaps else 0.0] + [self.bots[b] for b in bot_names]
+        ws = np.array(ws, dtype=np.float64)
+        ws = ws / ws.sum()
+        c = self.rng.choice(len(ws), size=n, p=ws)
+        kind = np.where(c == 0, SELF, np.where(c == 1, SNAP, BOT))
+        arg = np.full(n, -1, dtype=np.int64)
+        bot = c >= 2
+        arg[bot] = c[bot] - 2
+        sn = kind == SNAP
+        if sn.any():
+            ids, w = self.pfsp_weights()
+            arg[sn] = np.array(ids)[self.rng.choice(len(ids), size=int(sn.sum()), p=w)]
+        seat = self.rng.integers(0, 2, size=n)
+        seat[kind == SELF] = -1
+        return kind, arg, seat, bot_names
+
+    def apply(self, env, ids, kind, arg, seat, bot_names, state):
+        """Assign opponents to envs `ids` (numpy array) and update `state` (dict of numpy arrays)."""
+        if len(ids) == 0:
+            return
+        il = [int(i) for i in ids]
+        # clear old bots first (an env can't have two bot seats)
+        old_bot = state["kind"][ids] == BOT
+        if old_bot.any():
+            ob = [int(i) for i in ids[old_bot]]
+            env.set_bot(0, None, ob)
+            env.set_bot(1, None, ob)
+        state["kind"][ids] = kind
+        state["arg"][ids] = arg
+        state["seat"][ids] = seat
+        b = kind == BOT
+        if b.any():
+            for bi, name in enumerate(bot_names):
+                for s in (0, 1):
+                    m = b & (arg == bi) & (seat == s)
+                    if m.any():
+                        env.set_bot(s, name, [int(i) for i in ids[m]])
+        del il
+
+    def label(self, kind, arg, bot_names):
+        if kind == SELF:
+            return "self"
+        if kind == SNAP:
+            return f"snap:{arg}"
+        return f"bot:{bot_names[arg]}"
+
+    def report(self, kind, arg, bot_names, learner_score):
+        """learner_score: 1 win, 0 loss, 0.5 draw."""
+        lab = self.label(kind, arg, bot_names)
+        self.lifetime[lab] += 1
+        if kind != SELF:
+            self.rec[lab].add(learner_score)
+
+    # ------------------------------------------------------------------ persistence
+    def state_dict(self):
+        return {
+            "snaps": list(self.snaps.items()),
+            "rec": {k: v.state() for k, v in self.rec.items()},
+            "next_id": self.next_id,
+            "lifetime": dict(self.lifetime),
+        }
+
+    def load_state_dict(self, sd):
+        self.snaps = collections.OrderedDict(sd["snaps"])
+        for k, (w, n) in sd["rec"].items():
+            r = self.rec[k]
+            r.w, r.n = w, n
+        self.next_id = sd["next_id"]
+        self.lifetime = collections.Counter(sd.get("lifetime", {}))
+        self._gpu.clear()
+
+    def summary(self):
+        parts = []
+        for k, r in sorted(self.rec.items()):
+            if k.startswith("snap:") and int(k[5:]) not in self.snaps:
+                continue
+            parts.append(f"{k}={r.p:.2f}({r.n:.0f})")
+        return " ".join(parts)
