@@ -9,6 +9,7 @@ bc:
   rollout_len: 32
   epochs: 2
   lr: 5.0e-4
+  teacher: heuristic     # Rust bot via teacher_actions (see README: best clone at a 6-min budget); or greedy:2 / mcts:N / scripted
   self: 0.5
   bots: {heuristic: 0.5}
 ppo: {rollout_len: 32, epochs: 2, minibatch: 256, lam: 0.95, clip: 0.2, vf_coef: 1.0, aux_coef: 0.1,

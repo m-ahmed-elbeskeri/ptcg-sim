@@ -3,6 +3,10 @@ on the real tournament decks, with 95% Wilson intervals (draws count half).
 
     python -I py/python/train/evaluate.py --ckpt runs/smoke/latest.pt --opponents heuristic greedy:2 mcts:200 --games 400
     python -I py/python/train/evaluate.py --player teacher --opponents heuristic random
+    python -I py/python/train/evaluate.py --player bot:greedy:2 --opponents heuristic
+
+--adjudicate-turn T ends games still running at turn T with VecEnv.adjudicate (static evaluation),
+which cuts the long tail of slow games (off by default).
 """
 import os, sys  # noqa: E401
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # python -I drops the script dir
@@ -19,8 +23,9 @@ from envutil import Teacher, make_env, sample_masked, trimmed, wilson
 
 
 @torch.no_grad()
-def evaluate(policy, cfg_env, opponent, games=400, n_envs=256, device=None, greedy=False, seed=12345, env=None):
-    """policy: a PTCGNet, "teacher", or "uniform". Returns dict with win rate, interval, per-seat rates."""
+def evaluate(policy, cfg_env, opponent, games=400, n_envs=256, device=None, greedy=False, seed=12345, env=None, adjudicate_turn=None):
+    """policy: a PTCGNet, "teacher" (scripted), "bot:<kind>" (a Rust bot via teacher_actions), or "uniform".
+    Returns dict with win rate, interval, per-seat rates."""
     device = device or torch.device("cuda" if torch.cuda.is_available() else "cpu")
     n_envs = max(2, min(n_envs, games))
     own_env = env is None
@@ -39,17 +44,29 @@ def evaluate(policy, cfg_env, opponent, games=400, n_envs=256, device=None, gree
     count = np.zeros(2)
     turns = []
     teacher = None
+    bot = policy[4:] if isinstance(policy, str) and policy.startswith("bot:") else None
+    adjudicated = 0
     if policy == "teacher":
         ci, cf = env.card_table()
         teacher = Teacher(ci, cf, device)
-    elif policy != "uniform":
+    elif policy != "uniform" and bot is None:
         policy.eval()
     t0 = time.perf_counter()
     steps = 0
     while (got < quota).any():
         obs = env.observe()
         n = obs["n_actions"]
-        if policy == "uniform":
+        outs = []
+        if adjudicate_turn:
+            late = np.nonzero(obs["tok_float"][:, 0, 0] * 50 >= adjudicate_turn - 0.5)[0]
+            if len(late):
+                outs.append(env.adjudicate([int(i) for i in late]))
+                adjudicated += len(late)
+                obs = env.observe()
+                n = obs["n_actions"]
+        if bot is not None:
+            act = env.teacher_actions(bot, seed=steps).astype(np.int64)
+        elif policy == "uniform":
             act = (np.random.default_rng(steps).random(n_envs) * n).astype(np.int64)
         else:
             x = [torch.from_numpy(obs[k]).to(device) for k in ("tok_int", "tok_float", "tok_len", "act_int", "act_float", "act_mask", "n_actions")]
@@ -61,10 +78,12 @@ def evaluate(policy, cfg_env, opponent, games=400, n_envs=256, device=None, gree
                     logits, _, _ = policy(*x)
                 a = sample_masked(logits, greedy=greedy)
             act = a.cpu().numpy()
-        out = env.step(act)
+        outs.append(env.step(act))
         steps += n_envs
-        d = out["done"]
-        if d.any():
+        for out in outs:
+            d = out["done"]
+            if not d.any():
+                continue
             for i in np.nonzero(d)[0]:
                 if got[i] >= quota:
                     continue
@@ -86,6 +105,7 @@ def evaluate(policy, cfg_env, opponent, games=400, n_envs=256, device=None, gree
         "opponent": opponent, "games": int(tot), "win": p, "lo": lo, "hi": hi,
         "win_seat0": score[0] / max(count[0], 1), "win_seat1": score[1] / max(count[1], 1),
         "mean_turns": float(np.mean(turns)) if turns else 0.0, "seconds": dt, "steps_per_s": steps / dt,
+        "adjudicated": adjudicated,
     }
 
 
@@ -99,7 +119,8 @@ def main():
 
     ap = argparse.ArgumentParser()
     ap.add_argument("--ckpt", default=None)
-    ap.add_argument("--player", default="ckpt", help="ckpt | teacher | uniform")
+    ap.add_argument("--player", default="ckpt", help="ckpt | teacher | uniform | bot:<kind>")
+    ap.add_argument("--adjudicate-turn", type=int, default=None)
     ap.add_argument("--opponents", nargs="+", default=["heuristic", "greedy:2", "mcts:200"])
     ap.add_argument("--games", type=int, default=400)
     ap.add_argument("--envs", type=int, default=256)
@@ -125,7 +146,7 @@ def main():
     for opp in a.opponents:
         n = a.games
         envs = a.envs if not opp.startswith("mcts") else min(a.envs, 128)
-        r = evaluate(policy, cfg_env, opp, games=n, n_envs=envs, device=dev, greedy=a.greedy)
+        r = evaluate(policy, cfg_env, opp, games=n, n_envs=envs, device=dev, greedy=a.greedy, adjudicate_turn=a.adjudicate_turn)
         print(fmt(r), flush=True)
 
 

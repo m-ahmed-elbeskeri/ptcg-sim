@@ -12,6 +12,10 @@ V_opp(s) = 1 - V_me(s) and the TD error flips sign between seats, so one backwar
     delta  = r_t + vnext - V[t]
     A[t]   = delta + lambda * (+1 same seat / -1 other seat) * A[t+1]      (cut at game end)
 Reward: +1 win / 0 loss / 0.5 draw for the actor of the final step, 0 otherwise.
+
+Hidden-card aux labels come from VecEnv.hidden_labels() (training-only ground truth of the opponent's
+hand and decklist, in every game including games against Rust bots). They are loss targets only and
+never reach the policy / value inputs.
 """
 import time
 
@@ -19,7 +23,7 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-from envutil import KD, KH, K, Z, ObsBatch, extract_cards, sample_masked, trimmed
+from envutil import KD, KH, ObsBatch, RustTeacher, sample_masked, trimmed
 from league import BOT, SELF, SNAP
 
 
@@ -38,12 +42,9 @@ class Runner:
         N, dev = self.N, device
         self.opp = {"kind": np.zeros(N, np.int64), "arg": np.full(N, -1, np.int64), "seat": np.full(N, -1, np.int64)}
         self.bot_names = list(league.bots.keys())
-        # last seen own hand / decklist per (env, seat), for the opponent-hidden-card labels
-        self.hand_ids = torch.zeros(N, 2, KH, dtype=torch.int16, device=dev)
-        self.hand_cnt = torch.zeros(N, 2, KH, dtype=torch.float16, device=dev)
-        self.deck_ids = torch.zeros(N, 2, KD, dtype=torch.int16, device=dev)
-        self.deck_cnt = torch.zeros(N, 2, KD, dtype=torch.float16, device=dev)
-        self.seen = torch.zeros(N, 2, dtype=torch.bool, device=dev)
+        # opponent-decklist label: "list" = its full decklist, "remaining" = its deck + Prizes now
+        self.deck_target = cfg.get("deck_target", "list")
+        self.teacher_seed = 0
         self.games = 0
         self.turns = []
         self.results = []  # (label, learner score) of finished non-self games since last pop
@@ -112,8 +113,6 @@ class Runner:
             score = 0.5 if wi == 2 else float(wi == ls)
             self.league.report(k, a, self.bot_names, score)
             self.results.append((self.league.label(k, a, self.bot_names), score))
-        dmask = torch.from_numpy(done).to(self.device)
-        self.seen[dmask] = False
         self.reassign(ids)
 
     # ------------------------------------------------------------------ forward helpers
@@ -142,20 +141,8 @@ class Runner:
             t_env += time.perf_counter() - te
             ob = ObsBatch(obs, dev)
             seat = ob.seat
-            # opponent-hidden labels: from the opponent's own last observation in this game
-            opp = 1 - seat
-            b["h_ids"][t] = self.hand_ids[ar, opp]
-            b["h_cnt"][t] = self.hand_cnt[ar, opp]
-            b["d_ids"][t] = self.deck_ids[ar, opp]
-            b["d_cnt"][t] = self.deck_cnt[ar, opp]
-            b["h_ok"][t] = self.seen[ar, opp]
-            hi, hc = extract_cards(ob.ti, ob.tf, K["card"], Z["hand"], KH)
-            di, dc = extract_cards(ob.ti, ob.tf, K["decklist"], Z["decklist"], KD)
-            self.hand_ids[ar, seat] = hi.to(torch.int16)
-            self.hand_cnt[ar, seat] = hc.half()
-            self.deck_ids[ar, seat] = di.to(torch.int16)
-            self.deck_cnt[ar, seat] = dc.half()
-            self.seen[ar, seat] = True
+            # opponent-hidden labels: the true hidden zones (training-only, loss targets only)
+            self._labels(t)
 
             logits, v = self._fwd(self.model, ob)
             # which rows are played by a snapshot
@@ -163,7 +150,12 @@ class Runner:
             os_ = torch.from_numpy(self.opp["seat"]).to(dev)
             oa = torch.from_numpy(self.opp["arg"]).to(dev)
             snap_rows = (ok == SNAP) & (os_ == seat)
-            if mode == "bc":
+            if mode == "bc" and isinstance(self.teacher, RustTeacher):
+                te = time.perf_counter()
+                self.teacher_seed += 1
+                act = torch.from_numpy(self.teacher.act_env(self.env, self.teacher_seed)).to(dev).long()
+                t_env += time.perf_counter() - te
+            elif mode == "bc":
                 act = self.teacher.act(ob.ti, ob.tf, ob.ai, ob.af, ob.am)
             else:
                 act = sample_masked(logits)
@@ -210,6 +202,23 @@ class Runner:
         self._next_action_labels()
         dt = time.perf_counter() - t0
         return {"t_collect": dt, "t_env": t_env}
+
+    def _labels(self, t):
+        lab = self.env.hidden_labels(KD)
+        b, dev = self.buf, self.device
+        b["h_ids"][t] = torch.from_numpy(lab["opp_hand_ids"][:, :KH]).to(dev, torch.int16)
+        b["h_cnt"][t] = torch.from_numpy(lab["opp_hand_cnt"][:, :KH]).to(dev, torch.float16)
+        b["h_ok"][t] = True  # rows with an empty hand drop out in soft_ce
+        if self.deck_target == "remaining":
+            # deck + Prizes merged (ids sorted per zone; scatter_add in soft_ce sums duplicates)
+            ids = np.concatenate([lab["opp_deck_ids"], lab["opp_prize_ids"][:, :6]], 1)
+            cnt = np.concatenate([lab["opp_deck_cnt"], lab["opp_prize_cnt"][:, :6]], 1)
+            order = np.argsort(ids == 0, axis=1, kind="stable")[:, :KD]
+            ids, cnt = np.take_along_axis(ids, order, 1), np.take_along_axis(cnt, order, 1)
+        else:
+            ids, cnt = lab["opp_list_ids"], lab["opp_list_cnt"]
+        b["d_ids"][t] = torch.from_numpy(np.ascontiguousarray(ids)).to(dev, torch.int16)
+        b["d_cnt"][t] = torch.from_numpy(np.ascontiguousarray(cnt)).to(dev, torch.float16)
 
     def _next_action_labels(self):
         b = self.buf

@@ -50,6 +50,54 @@ out = env.step(actions)             # actions: (n_envs,) int, an index < obs["n_
 | `stats()` | `(tokens dropped, actions dropped, max legal-action count seen)`. |
 | `games_played()`, `n_envs`, `n_cards`, `max_tokens`, `max_actions` | Counters and sizes. |
 | `ptcg_py.layout()` | The layout constants: `N_SLOTS`, `NI`, `NF`, `NAI`, `NAF`, `kinds`, `zones`, `verbs`, … |
+| `teacher_actions(kind, seed=0, envs=None)` | Bot moves for imitation, see below. |
+| `record_bot_moves(cap=4096)`, `bot_moves()` | Record the decisions of bot seats with their observations, see below. |
+| `hidden_labels(k=64)` | **Training-only** true hidden zones, see below. |
+| `resign(envs, seats=None)`, `adjudicate(envs, margin=0.0, soft=False)` | End games early from Python, see below. |
+
+### Training extras
+
+These calls were added without changing anything above: with or without them, `observe()` /
+`step()` return byte-identical arrays (`py/tests/equiv_check.py --probe` calls them all through every
+scenario and still matches the build without them). `py/tests/extras_check.py` tests them.
+
+- **`teacher_actions(kind, seed=0, envs=None) -> int32 (N,)`**: the move the Rust bot `kind`
+  (`"random"`, `"heuristic"`, `"greedy[:worlds]"`, `"mcts[:iters]"`) would play for each env's acting
+  seat, as an index into the current action tokens (always `< n_actions`). The bot plays from that
+  seat's view only (greedy / MCTS search `determinize`d copies), offered the first `max_actions` legal
+  actions, which are exactly the ones the learner can pick. Nothing is played and no env RNG is consumed.
+  The bot's RNG is `mix(seed, env, game/decision counter)`, so pass a new `seed` per call. Envs not in
+  `envs` get -1. It runs batched on the env thread pool with the GIL released. Cost per call at 256
+  envs on a loaded 16-thread machine (mean 5 legal actions): random / heuristic 0.14 ms, greedy:1 23 ms,
+  greedy:2 48 ms, mcts:50 0.67 s, mcts:200 2.7 s.
+- **`record_bot_moves(cap=4096)` / `bot_moves()`**: while `cap > 0`, every decision a bot seat makes
+  inside `step()` / `reset()` / `set_bot()` / `resign()` / `adjudicate()` is stored per env (at most
+  `cap` rows until drained), together with the observation that seat would get from `observe()`.
+  `bot_moves()` drains them as a dict of `M` rows: the observe() arrays (`tok_int`, `tok_float`,
+  `tok_len`, `act_int`, `act_float`, `act_mask`, `n_actions`, padded to T / A), plus `seat`, `env`,
+  `game` (the env's finished-game count when the move was made), `turn`, `action` (the chosen
+  action-token index) and `bot` (0 random, 1 heuristic, 2 greedy, 3 mcts). `dropped` counts
+  decisions over the cap or past `max_actions`. Games against bots then provide imitation data.
+  `cap=0` (the default) turns recording off.
+- **`hidden_labels(k=64)`**: **training only. Never feed it to the policy or value net**: it is the
+  ground truth the acting seat cannot see, and `leak_check()` does not cover it. Row `i` = env `i`,
+  relative to the acting seat (`seat`), in every game including games against bots. For each zone
+  `opp_hand`, `opp_deck` (the opponent's remaining deck), `opp_prize`, `my_prize`, `my_deck` and `opp_list`
+  (the opponent's full decklist) it returns `<zone>_ids (N, k) int32` (distinct card id + 1 sorted by
+  id, 0 = padding), `<zone>_cnt (N, k) int32` (copies) and `<zone>_n (N,) int32` (cards in the zone).
+  `truncated` counts distinct cards that did not fit; `k >= 60` never truncates.
+- **`resign(envs, seats=None)`**: the listed envs' `seats` (default: the acting seat) concede, and
+  the other seat wins.
+- **`adjudicate(envs, margin=0.0, soft=False)`**: scores the listed games with the engine's static
+  evaluation `ptcg::bots::evaluate` from seat 0. That evaluation uses public information only:
+  prizes taken, board HP / energy / stages, hand and deck sizes. Seat 0 wins if `v > margin`, seat 1
+  wins if `v < -margin`, and otherwise the game is a draw. `soft=True` instead pays
+  `reward = (p, 1 - p)` with `p = sigmoid(v / 150)`; `winner` stays the hard result.
+
+  Both calls end the games at once and reset them with new decks. Bot seats then play up to the next
+  learner decision. Each returns a `step()`-style dict (`reward (N, 2)`, `done`, `turns`, `winner`) for
+  **all** envs. That dict also includes results still pending from `set_bot()`, and envs that did not
+  end have `done = False` and zero reward. Rewards sum to 1.
 
 ### `observe()` arrays
 
@@ -350,15 +398,15 @@ format changes (a stale `.pyd` fails with `cards json: missing field ...`).
 | `model.py` | `PTCGNet`: token embeddings (kind-specific categorical tables summed with `embedding_bag`; card fields use a shared card vector = learned id + name embedding + MLP of the `card_table()` features), pre-LN transformer trunk over all tokens (the DECKLIST tokens make it deck-conditioned), action tokens embedded the same way + the trunk outputs at their source / target token indices (fields 8, 9) + the GAME token, one cross-attention block over the state, MLP score, masked softmax. Heads: value (logit of P(actor wins)), opponent's next action (verb + source card), opponent's hidden hand (card distribution), opponent's decklist (card distribution); card-valued heads are tied to the card vectors. |
 | `ppo.py` | `Runner`: vectorised rollouts (one acting row per env per step), snapshot-seat rows re-scored by the snapshot net, Rust bots inside `step()`. Zero-sum GAE with γ = 1 (values are from the acting seat's view, so `V_opp = 1 - V` and the TD error flips sign between seats). `update()`: clipped PPO (or BC) + entropy + value BCE + aux losses, bf16 autocast, grad clip, KL early stop. Big rollout arrays live in pinned host RAM (~14 KB per decision); only minibatches go to the GPU. |
 | `league.py` | Opponent per env, re-drawn when its game ends: self-play, past snapshots by PFSP (`(1 - p)^2` on a decayed win rate, so the ones it loses to come up most), Rust bots (`heuristic`, `greedy:1`, `random`) at low weight. Snapshot every N updates, at most `max_snapshots` kept (in the checkpoint, fp16). |
-| `warmstart.py` | Behaviour cloning. VecEnv doesn't report the moves its bot seats play, so the Rust bots can't be cloned without a bindings change; the teacher is `envutil.Teacher`, a scripted priority policy over action tokens (34% vs heuristic, 70% vs random on the real decks; uniform play: 13% / 52%). Teacher self-play + teacher vs heuristic; value and aux heads train too. |
-| `evaluate.py` | Win rate vs Rust bots, both seats (half the envs each), real decks, 95% Wilson intervals, the first `ceil(games / envs)` games of each env (no short-game bias). `--player teacher|uniform` for baselines. |
+| `warmstart.py` | Behaviour cloning. The teacher is `bc.teacher`. The default is `greedy:2`; it can also be any Rust bot kind, imitated through `teacher_actions()`, or `scripted` for `envutil.Teacher`, the old Python priority policy over action tokens (34% vs heuristic, 70% vs random; uniform play: 13% / 52%). Training uses teacher self-play plus teacher vs the `bc.bots`. The value and aux heads train too. |
+| `evaluate.py` | Win rate vs Rust bots, both seats (half the envs each), real decks, 95% Wilson intervals, the first `ceil(games / envs)` games of each env (no short-game bias). `--player teacher|uniform|bot:<kind>` for baselines. `--adjudicate-turn T` adjudicates games still running at turn T. |
 | `train.py` | CLI: YAML/JSON config merged over defaults, `--set a.b=v` overrides, BC stage then PPO, LR warm-up + cosine, entropy decay, periodic eval, `train.csv` / `eval.csv`, checkpoints `latest.pt` + `prev.pt` + `best.pt` (by heuristic win rate) only, auto-resume, Ctrl-C finishes the update and saves. |
 | `envutil.py` | Path set-up, env factory, obs → torch (cut to the batch's max `tok_len` / `n_actions`), teacher, hidden-card label extraction, Wilson interval. |
 
-Hidden-card labels without touching the bindings: in self-play and snapshot games both seats are
-observed, so the opponent's hand (CARD tokens, zone hand, from *its* last observation in the same
-game) and its decklist (its DECKLIST tokens) are known at training time; they are used only as loss
-targets. Against Rust bots those labels (and the next-action label) are masked out. `leak_check()`
+The hidden-card labels come from `hidden_labels()`: the opponent's true current hand and its decklist
+(`ppo.deck_target: remaining` predicts its deck + Prizes instead). They are used in every game,
+including games against bots, and only as loss targets. Against Rust bots, the next-action label is
+still masked out. `leak_check()`
 on the training config (T = 112, A = 64, half the envs vs heuristic) reported 0 changed observations.
 
 ```bash
@@ -396,8 +444,24 @@ against `mcts:100` (128 games each). The scripted teacher alone scores 34% vs he
 random, so PPO has already passed it against random but not yet against the bots. That needs the
 long run.
 
-Bindings wish-list: (1) report the moves bot seats play (or add `bot_action(i, kind)`), so the
-warm start can clone greedy / MCTS instead of the scripted teacher; (2) a `labels()` call with
-the true hidden opponent hand / prizes / deck order for training, which would make the
-hidden-card head exact and cover games against bots; (3) a way to end a game early from Python
-(resignation / adjudication), to cut long tails in evaluation.
+### BC teacher comparison (8 Nov 2026, `smoke.yaml`, 6 min of BC each, no PPO)
+
+Each run used 256 envs, half teacher self-play and half vs heuristic, from a fresh 2.1M-parameter net.
+Win rates are against the Rust heuristic, from 512 games of the BC net per row (both seats; two
+256-game evals pooled, 95% Wilson). Imitation accuracy is the BC argmax agreement with the teacher on
+training rows at the end of the run.
+
+| Teacher (`bc.teacher`) | Teacher alone vs heuristic | BC updates / env steps | Imitation acc. | BC net vs heuristic |
+|---|---|---|---|---|
+| `scripted` (old) | 34% | 40 / 328k | 0.75 | 26.4% [22.7, 30.3] |
+| `heuristic` | ~50% | 42 / 344k | 0.83 | **42.3% [38.1, 46.6]** |
+| `greedy:2` | 62.5% [56.4, 68.2] | 37 / 303k | 0.55 | 24.9% [21.4, 28.8] |
+| `mcts:50` | 46.1% [37.7, 54.7] (128 games) | 10 / 82k | 0.38 | 16.1% [13.1, 19.5] |
+
+The search teachers are strong but noisy. On rows with more than one legal action, two calls of
+`teacher_actions` with different seeds agree 89% of the time for heuristic, 61% for greedy:1, 58% for
+greedy:2 and 41% for mcts:50. Many of their choices are near-ties between equivalent orderings.
+mcts:50 also costs ~0.7 s per step. A short BC run therefore copies the heuristic best, and
+`smoke.yaml` uses `bc.teacher: heuristic`. The default (`train.py`) is `greedy:2`, for longer runs.
+Cloning the search bots better would take soft targets (several `teacher_actions` seeds averaged
+into a distribution) or more data.

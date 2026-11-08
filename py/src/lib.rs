@@ -36,6 +36,26 @@ struct Env {
     dirty: (usize, usize),
     /// per token row of this env's `tok_float` buffer: bit c set = 16-float chunk c is not all zero
     tf_nz: Vec<u8>,
+    /// recorded bot decisions (`record_bot_moves`): at most `rec_cap` kept until `bot_moves()` drains them
+    rec: Vec<BotRow>,
+    rec_cap: usize,
+    rec_dropped: u64,
+}
+
+/// One recorded bot decision: the bot seat's own observation (only the used token / action rows) and the
+/// index of the action it played in its legal-action list (the action-token order).
+struct BotRow {
+    ti: Vec<i32>,
+    tf: Vec<f32>,
+    ai: Vec<i32>,
+    af: Vec<f32>,
+    n: usize,
+    na: usize,
+    seat: u8,
+    action: i32,
+    kind: i8,
+    game: u64,
+    turn: u16,
 }
 
 struct Shared {
@@ -43,6 +63,17 @@ struct Shared {
     decks: Vec<Vec<u16>>,
     lists: Vec<Vec<(u16, u8)>>,
     track_info: bool,
+    max_tokens: usize,
+    max_actions: usize,
+}
+
+fn kind_code(k: AgentKind) -> i8 {
+    match k {
+        AgentKind::Random => 0,
+        AgentKind::Heuristic => 1,
+        AgentKind::Greedy(_) => 2,
+        AgentKind::Mcts(_) => 3,
+    }
 }
 
 impl Env {
@@ -100,12 +131,89 @@ impl Env {
                 Some(k) => {
                     let mut agent = k.make(self.rng.next());
                     let a = agent.act(&sh.pool, &self.g, self.legal.as_slice());
+                    if self.rec_cap > 0 {
+                        self.record_bot(sh, a, k);
+                    }
                     self.g.step(&sh.pool, a);
                     self.decisions += 1;
                 }
             }
         }
     }
+
+    /// End the current game now with `winner` (0/1, DRAW) and per-seat rewards `r` (summing to 1), as if it
+    /// had finished: the result is reported by the next step() / resign() / adjudicate() and a new game starts.
+    fn end_now(&mut self, sh: &Shared, winner: u8, r: [f32; 2]) {
+        self.pend_reward[0] += r[0];
+        self.pend_reward[1] += r[1];
+        self.pend_done = true;
+        self.pend_turns = self.g.turn;
+        self.pend_winner = if winner <= 1 { winner as i8 } else { 2 };
+        self.games += 1;
+        self.new_game(sh);
+        self.advance(sh);
+    }
+
+    /// Record the bot decision `a` (about to be played from `self.legal`) with the bot seat's own observation.
+    fn record_bot(&mut self, sh: &Shared, a: Action, k: AgentKind) {
+        let (t, am) = (sh.max_tokens, sh.max_actions);
+        let idx = self.legal.as_slice().iter().position(|&x| x == a);
+        let idx = match idx {
+            Some(i) if i < am && self.rec.len() < self.rec_cap => i,
+            _ => {
+                self.rec_dropped += 1;
+                return;
+            }
+        };
+        let row = SCRATCH.with(|sc| {
+            let sc = &mut *sc.borrow_mut();
+            sc.fit(t, am, sh.pool.len());
+            let r = encode_env(sh, self, t, am, &mut sc.ti, &mut sc.tf, &mut sc.ai, &mut sc.af, &mut sc.cnt);
+            let row = BotRow {
+                ti: sc.ti[..r.n * NI].to_vec(),
+                tf: sc.tf[..r.n * NF].to_vec(),
+                ai: sc.ai[..r.na * NAI].to_vec(),
+                af: sc.af[..r.na * NAF].to_vec(),
+                n: r.n,
+                na: r.na,
+                seat: self.g.actor() as u8,
+                action: idx as i32,
+                kind: kind_code(k),
+                game: self.games,
+                turn: self.g.turn,
+            };
+            sc.ti[..r.n * NI].fill(0);
+            sc.tf[..r.n * NF].fill(0.0);
+            sc.ai[..r.na * NAI].fill(0);
+            sc.af[..r.na * NAF].fill(0.0);
+            row
+        });
+        self.rec.push(row);
+    }
+}
+
+/// Distinct (card id + 1, copies) of `cards`, sorted by id, written into `ids` / `cnt` (length k, zero padded).
+/// Returns (total cards, distinct cards that did not fit).
+fn multiset(cards: &[u16], ids: &mut [i32], cnt: &mut [i32]) -> (i32, i32) {
+    let mut v: Vec<u16> = cards.to_vec();
+    v.sort_unstable();
+    let (mut k, mut over) = (0usize, 0i32);
+    let mut i = 0;
+    while i < v.len() {
+        let mut j = i;
+        while j < v.len() && v[j] == v[i] {
+            j += 1;
+        }
+        if k < ids.len() {
+            ids[k] = v[i] as i32 + 1;
+            cnt[k] = (j - i) as i32;
+            k += 1;
+        } else {
+            over += 1;
+        }
+        i = j;
+    }
+    (v.len() as i32, over)
 }
 
 struct SendPtr<T>(*mut T);
@@ -189,6 +297,52 @@ impl VecEnv {
         }
         Ok(())
     }
+
+    /// End the games with `plan[i] = Some(w)` (score them with `f(shared, game, w) -> (winner, rewards)`),
+    /// reset them, and return step()-style results for all envs (draining pending results).
+    fn end_games<'py, F>(&mut self, py: Python<'py>, plan: &[Option<u8>], f: F) -> PyResult<Bound<'py, PyDict>>
+    where
+        F: Fn(&Shared, &Game, u8) -> (u8, [f32; 2]) + Sync,
+    {
+        let n = self.envs.len();
+        let mut reward = vec![0f32; 2 * n];
+        let mut done = vec![false; n];
+        let mut turns = vec![0i32; n];
+        let mut winner = vec![-1i8; n];
+        let sh = self.sh.clone();
+        let envs = &mut self.envs;
+        let tp = &self.pool_threads;
+        let (pr, pd, pt, pw) = (SendPtr(reward.as_mut_ptr()), SendPtr(done.as_mut_ptr()), SendPtr(turns.as_mut_ptr()), SendPtr(winner.as_mut_ptr()));
+        py.detach(|| {
+            tp.install(|| {
+                envs.par_iter_mut().enumerate().with_min_len(8).for_each(|(i, e)| {
+                    let (pr, pd, pt, pw) = (pr, pd, pt, pw);
+                    if let Some(w0) = plan[i] {
+                        let (w, r) = f(&sh, &e.g, w0);
+                        e.end_now(&sh, w, r);
+                    }
+                    // SAFETY: each env writes only its own entries of the result vectors, which outlive the scope
+                    unsafe {
+                        let r = pr.slice(2 * i, 2);
+                        r[0] = e.pend_reward[0];
+                        r[1] = e.pend_reward[1];
+                        pd.slice(i, 1)[0] = e.pend_done;
+                        pt.slice(i, 1)[0] = if e.pend_done { e.pend_turns as i32 } else { 0 };
+                        pw.slice(i, 1)[0] = e.pend_winner;
+                    }
+                    e.pend_reward = [0.0; 2];
+                    e.pend_done = false;
+                    e.pend_winner = -1;
+                })
+            })
+        });
+        let d = PyDict::new(py);
+        d.set_item("reward", PyArray1::from_vec(py, reward).reshape([n, 2])?)?;
+        d.set_item("done", PyArray1::from_vec(py, done))?;
+        d.set_item("turns", PyArray1::from_vec(py, turns))?;
+        d.set_item("winner", PyArray1::from_vec(py, winner))?;
+        Ok(d)
+    }
 }
 
 #[pymethods]
@@ -249,7 +403,7 @@ impl VecEnv {
                 v
             })
             .collect();
-        let sh = Arc::new(Shared { pool, decks: dl, lists, track_info });
+        let sh = Arc::new(Shared { pool, decks: dl, lists, track_info, max_tokens, max_actions });
         let threads = if threads == 0 { ptcg::par::threads() } else { threads };
         let pool_threads = rayon::ThreadPoolBuilder::new().num_threads(threads).build().map_err(|e| PyValueError::new_err(e.to_string()))?;
         let envs = (0..n_envs)
@@ -268,6 +422,9 @@ impl VecEnv {
                 ents: Vec::with_capacity(max_tokens),
                 dirty: (max_tokens, max_actions),
                 tf_nz: vec![0; max_tokens],
+                rec: Vec::new(),
+                rec_cap: 0,
+                rec_dropped: 0,
             })
             .collect();
         let me = VecEnv {
@@ -580,6 +737,239 @@ impl VecEnv {
                     })
                     .sum()
             })
+        })
+    }
+
+    // ------------------------------------------------------------------ training extras (additive API)
+
+    /// teacher_actions(kind, seed=0, envs=None) -> int32 (N,)
+    /// The move a Rust bot (`kind`: "random" | "heuristic" | "greedy[:worlds]" | "mcts[:iters]") would play
+    /// for the acting seat of every env, as an index into the CURRENT legal-action list (the action-token
+    /// order of observe(); always < n_actions). The bot sees the game from the acting seat only (searching
+    /// bots look ahead on `determinize`d copies), and is offered the first `max_actions` legal actions, i.e.
+    /// exactly the actions the learner can pick. Nothing is played and no env state (game or env RNG)
+    /// changes, so calling it never alters later observe() / step() results. Envs not in `envs` get -1.
+    /// Bot RNG = mix(seed, env, game/decision counter): pass a different `seed` per call for fresh draws.
+    /// Runs on the env thread pool with the GIL released.
+    #[pyo3(signature = (kind, seed=0, envs=None))]
+    fn teacher_actions<'py>(&self, py: Python<'py>, kind: &str, seed: u64, envs: Option<Vec<usize>>) -> PyResult<Bound<'py, PyArray1<i32>>> {
+        let k = AgentKind::parse(kind).map_err(PyValueError::new_err)?;
+        let n = self.envs.len();
+        let mut want = vec![envs.is_none(); n];
+        if let Some(ids) = &envs {
+            for &i in ids {
+                self.check_env(i)?;
+                want[i] = true;
+            }
+        }
+        let sh = self.sh.clone();
+        let am = self.max_actions;
+        let envs = &self.envs;
+        let tp = &self.pool_threads;
+        let out: Vec<i32> = py.detach(|| {
+            tp.install(|| {
+                envs.par_iter()
+                    .enumerate()
+                    .with_min_len(1)
+                    .map(|(i, e)| {
+                        if !want[i] || e.legal.n == 0 {
+                            return -1;
+                        }
+                        let legal = &e.legal.as_slice()[..e.legal.n.min(am)];
+                        let mut agent = k.make(mix(seed, i as u64, (e.games << 24) ^ e.decisions as u64));
+                        let a = agent.act(&sh.pool, &e.g, legal);
+                        legal.iter().position(|&x| x == a).map_or(-1, |p| p as i32)
+                    })
+                    .collect()
+            })
+        });
+        Ok(PyArray1::from_vec(py, out))
+    }
+
+    /// record_bot_moves(cap=4096): while cap > 0, every decision a Rust bot seat makes inside step() /
+    /// reset() / set_bot() / resign() / adjudicate() is recorded with the bot seat's own observation (the same
+    /// encoding observe() would give that seat) and the index of the action it played. At most `cap` rows are
+    /// kept per env until bot_moves() drains them (extra decisions, and moves past max_actions, are counted
+    /// in bot_moves()["dropped"]). cap = 0 (the default) turns recording off; recorded rows are kept.
+    /// Recording does not change any game: observe() / step() results are identical with it on or off.
+    #[pyo3(signature = (cap=4096))]
+    fn record_bot_moves(&mut self, cap: usize) {
+        for e in &mut self.envs {
+            e.rec_cap = cap;
+        }
+    }
+
+    /// bot_moves() -> dict, draining the rows recorded since the last call (M rows, in env order, then in
+    /// play order). Arrays padded like observe(): tok_int (M, T, 8), tok_float (M, T, 48), tok_len (M,),
+    /// act_int (M, A, 10), act_float (M, A, 4), act_mask (M, A), n_actions (M,), plus seat (M,) int32 (the bot
+    /// seat = the observing seat), env (M,) int32, game (M,) int64 (games finished in that env before this
+    /// one: the game ends at the env's next done with that count), turn (M,) int32, action (M,) int32 (the
+    /// chosen action-token index), bot (M,) int8 (0 random, 1 heuristic, 2 greedy, 3 mcts), and dropped
+    /// (int, decisions not recorded since the last call).
+    fn bot_moves<'py>(&mut self, py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+        let (t, am) = (self.max_tokens, self.max_actions);
+        let m: usize = self.envs.iter().map(|e| e.rec.len()).sum();
+        let mut ti = vec![0i32; m * t * NI];
+        let mut tf = vec![0f32; m * t * NF];
+        let mut ai = vec![0i32; m * am * NAI];
+        let mut af = vec![0f32; m * am * NAF];
+        let mut mk = vec![false; m * am];
+        let mut tl = Vec::with_capacity(m);
+        let mut na = Vec::with_capacity(m);
+        let mut seat = Vec::with_capacity(m);
+        let mut env = Vec::with_capacity(m);
+        let mut game = Vec::with_capacity(m);
+        let mut turn = Vec::with_capacity(m);
+        let mut act = Vec::with_capacity(m);
+        let mut bot = Vec::with_capacity(m);
+        let mut dropped = 0u64;
+        let mut r = 0;
+        for (i, e) in self.envs.iter_mut().enumerate() {
+            dropped += e.rec_dropped;
+            e.rec_dropped = 0;
+            for row in e.rec.drain(..) {
+                ti[r * t * NI..r * t * NI + row.n * NI].copy_from_slice(&row.ti);
+                tf[r * t * NF..r * t * NF + row.n * NF].copy_from_slice(&row.tf);
+                ai[r * am * NAI..r * am * NAI + row.na * NAI].copy_from_slice(&row.ai);
+                af[r * am * NAF..r * am * NAF + row.na * NAF].copy_from_slice(&row.af);
+                mk[r * am..r * am + row.na].fill(true);
+                tl.push(row.n as i32);
+                na.push(row.na as i32);
+                seat.push(row.seat as i32);
+                env.push(i as i32);
+                game.push(row.game as i64);
+                turn.push(row.turn as i32);
+                act.push(row.action);
+                bot.push(row.kind);
+                r += 1;
+            }
+        }
+        let d = PyDict::new(py);
+        d.set_item("tok_int", PyArray1::from_vec(py, ti).reshape([m, t, NI])?)?;
+        d.set_item("tok_float", PyArray1::from_vec(py, tf).reshape([m, t, NF])?)?;
+        d.set_item("tok_len", PyArray1::from_vec(py, tl))?;
+        d.set_item("act_int", PyArray1::from_vec(py, ai).reshape([m, am, NAI])?)?;
+        d.set_item("act_float", PyArray1::from_vec(py, af).reshape([m, am, NAF])?)?;
+        d.set_item("act_mask", PyArray1::from_vec(py, mk).reshape([m, am])?)?;
+        d.set_item("n_actions", PyArray1::from_vec(py, na))?;
+        d.set_item("seat", PyArray1::from_vec(py, seat))?;
+        d.set_item("env", PyArray1::from_vec(py, env))?;
+        d.set_item("game", PyArray1::from_vec(py, game))?;
+        d.set_item("turn", PyArray1::from_vec(py, turn))?;
+        d.set_item("action", PyArray1::from_vec(py, act))?;
+        d.set_item("bot", PyArray1::from_vec(py, bot))?;
+        d.set_item("dropped", dropped)?;
+        Ok(d)
+    }
+
+    /// hidden_labels(k=64) -> dict.  TRAINING-ONLY ground truth: the hidden zones of the current game, per
+    /// env, relative to the acting seat of observe() (row i = env i; works with bot seats too). It reads
+    /// information the acting seat cannot see: use it only as loss targets / diagnostics, NEVER as policy or
+    /// value input (that would be a leak; leak_check() does not cover it).
+    /// For each of `opp_hand` (opponent's hand), `opp_deck` (opponent's remaining deck, any order),
+    /// `opp_prize` (opponent's Prizes), `my_prize` (the acting seat's own Prizes), `my_deck` (its remaining
+    /// deck) and `opp_list` (the opponent's full decklist):
+    ///   <name>_ids (N, k) int32 distinct card ids + 1 sorted by id (0 = padding),
+    ///   <name>_cnt (N, k) int32 copies of each, <name>_n (N,) int32 total cards in the zone.
+    /// Also seat (N,) int32 (the acting seat) and truncated (int, distinct cards that did not fit in k; a
+    /// 60-card deck has at most 60 distinct cards, so k >= 60 never truncates).
+    #[pyo3(signature = (k=64))]
+    fn hidden_labels<'py>(&self, py: Python<'py>, k: usize) -> PyResult<Bound<'py, PyDict>> {
+        const NAMES: [&str; 6] = ["opp_hand", "opp_deck", "opp_prize", "my_prize", "my_deck", "opp_list"];
+        let n = self.envs.len();
+        let mut ids: Vec<Vec<i32>> = (0..6).map(|_| vec![0i32; n * k]).collect();
+        let mut cnt: Vec<Vec<i32>> = (0..6).map(|_| vec![0i32; n * k]).collect();
+        let mut tot: Vec<Vec<i32>> = (0..6).map(|_| vec![0i32; n]).collect();
+        let mut seat = vec![0i32; n];
+        let mut over = 0i64;
+        let mut list = Vec::with_capacity(60);
+        for (i, e) in self.envs.iter().enumerate() {
+            let me = e.g.actor();
+            let op = 1 - me;
+            seat[i] = me as i32;
+            list.clear();
+            for &(c, m) in &self.sh.lists[e.decks[op]] {
+                list.extend(std::iter::repeat_n(c, m as usize));
+            }
+            let zones: [&[u16]; 6] =
+                [e.g.p[op].hand.as_slice(), e.g.p[op].deck.as_slice(), e.g.p[op].prizes.as_slice(), e.g.p[me].prizes.as_slice(), e.g.p[me].deck.as_slice(), &list];
+            for z in 0..6 {
+                let (t, o) = multiset(zones[z], &mut ids[z][i * k..(i + 1) * k], &mut cnt[z][i * k..(i + 1) * k]);
+                tot[z][i] = t;
+                over += o as i64;
+            }
+        }
+        let d = PyDict::new(py);
+        for (z, name) in NAMES.iter().enumerate() {
+            d.set_item(format!("{name}_ids"), PyArray1::from_vec(py, std::mem::take(&mut ids[z])).reshape([n, k])?)?;
+            d.set_item(format!("{name}_cnt"), PyArray1::from_vec(py, std::mem::take(&mut cnt[z])).reshape([n, k])?)?;
+            d.set_item(format!("{name}_n"), PyArray1::from_vec(py, std::mem::take(&mut tot[z])))?;
+        }
+        d.set_item("seat", PyArray1::from_vec(py, seat))?;
+        d.set_item("truncated", over)?;
+        Ok(d)
+    }
+
+    /// resign(envs, seats=None) -> dict like step(): the given seat (default: the acting seat of observe())
+    /// of each listed env concedes, so the other seat wins (+1 / 0). The game is reset at once with new
+    /// random decks (bot seats then play up to the next learner decision). Returns reward (N, 2), done (N,),
+    /// turns (N,), winner (N,) for ALL envs, including results still pending from set_bot(); envs that did
+    /// not finish have done = False and zero rewards.
+    #[pyo3(signature = (envs, seats=None))]
+    fn resign<'py>(&mut self, py: Python<'py>, envs: Vec<usize>, seats: Option<Vec<usize>>) -> PyResult<Bound<'py, PyDict>> {
+        if let Some(s) = &seats {
+            if s.len() != envs.len() {
+                return Err(PyValueError::new_err("seats must have one entry per env"));
+            }
+            if s.iter().any(|&x| x > 1) {
+                return Err(PyValueError::new_err("seats must be 0 or 1"));
+            }
+        }
+        let mut plan: Vec<Option<u8>> = vec![None; self.envs.len()];
+        for (j, &i) in envs.iter().enumerate() {
+            self.check_env(i)?;
+            let loser = match &seats {
+                Some(s) => s[j],
+                None => self.envs[i].g.actor(),
+            };
+            plan[i] = Some(1 - loser as u8);
+        }
+        self.end_games(py, &plan, |_, _, w| (w, if w == 0 { [1.0, 0.0] } else { [0.0, 1.0] }))
+    }
+
+    /// adjudicate(envs, margin=0.0, soft=False) -> dict like resign(): end the listed games now and score
+    /// them with the engine's static evaluation `ptcg::bots::evaluate` (prizes taken, board HP / energy /
+    /// stages, hand and deck size: public information only), v = evaluate(seat 0). Seat 0 wins if
+    /// v > margin, seat 1 if v < -margin, else a draw (0.5 / 0.5). soft=True instead pays
+    /// reward = (p, 1 - p) with p = sigmoid(v / 150) (the squashing the MCTS bot uses); winner is still
+    /// the hard result. Rewards sum to 1 either way.
+    #[pyo3(signature = (envs, margin=0.0, soft=false))]
+    fn adjudicate<'py>(&mut self, py: Python<'py>, envs: Vec<usize>, margin: f32, soft: bool) -> PyResult<Bound<'py, PyDict>> {
+        let mut plan: Vec<Option<u8>> = vec![None; self.envs.len()];
+        for &i in &envs {
+            self.check_env(i)?;
+            plan[i] = Some(0); // the winner is decided per env below
+        }
+        self.end_games(py, &plan, move |sh, g, _| {
+            let v = ptcg::bots::evaluate(&sh.pool, g, 0);
+            let w = if v > margin {
+                0
+            } else if v < -margin {
+                1
+            } else {
+                DRAW
+            };
+            let r = if soft {
+                let p = 1.0 / (1.0 + (-v / 150.0).exp());
+                [p, 1.0 - p]
+            } else {
+                match w {
+                    0 => [1.0, 0.0],
+                    1 => [0.0, 1.0],
+                    _ => [0.5, 0.5],
+                }
+            };
+            (w, r)
         })
     }
 

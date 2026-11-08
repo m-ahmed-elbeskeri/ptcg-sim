@@ -8,6 +8,10 @@ and card_table(). Run it once per build, then compare:
     python -I py/tests/equiv_check.py --module-dir <dir with old ptcg_py.pyd> --out old.json
     python -I py/tests/equiv_check.py --module-dir py --out new.json
     python -I py/tests/equiv_check.py --compare old.json new.json
+
+`--probe` (a build with the training extras) also calls teacher_actions(), hidden_labels() and
+record_bot_moves() / bot_moves() throughout every scenario without recording their results: the
+digests must still match a plain run of the old build, i.e. the extras never change the env.
 """
 import argparse
 import glob
@@ -44,10 +48,25 @@ SCENARIOS = [
 ]
 
 
+PROBE = False
+
+
+def probe(env, t):
+    """Exercise the additive API (results deliberately not recorded)."""
+    if not PROBE:
+        return
+    env.teacher_actions("heuristic" if t % 2 else "greedy:1", seed=t)
+    env.hidden_labels()
+    if t % 5 == 0:
+        env.bot_moves()
+
+
 def run(mod, name, kw, steps, extra, decks, pool):
     import numpy as np
     rec = []
     env = mod.VecEnv(pool, decks, **kw)
+    if PROBE:
+        env.record_bot_moves(64)
     n = kw["n_envs"]
     rec.append(("card_table", [digest(x) for x in env.card_table()]))
     env.reset()
@@ -66,6 +85,7 @@ def run(mod, name, kw, steps, extra, decks, pool):
         if t % 23 == 7:
             acts = [int(x) for x in acts]  # list input path
         out = env.step(acts)
+        probe(env, t)
         rec.append((f"step{t}", dict_digest(out)))
         if extra.get("bots") and t == steps // 2:
             env.set_bot(1, None, list(range(0, n, 6)))
@@ -98,7 +118,10 @@ def main():
     ap.add_argument("--out")
     ap.add_argument("--compare", nargs=2)
     ap.add_argument("--only", nargs="*")
+    ap.add_argument("--probe", action="store_true")
     a = ap.parse_args()
+    global PROBE
+    PROBE = a.probe
     if a.compare:
         x, y = (json.load(open(p)) for p in a.compare)
         bad = 0

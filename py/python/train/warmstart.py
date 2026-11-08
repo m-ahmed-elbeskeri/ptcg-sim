@@ -1,17 +1,15 @@
 """Behaviour-cloning warm start.
 
-What the API allows: VecEnv plays bot seats inside Rust and does not report the bots' chosen
-actions (no hook in step()/set_bot(), and the Python side cannot clone a game), so the Rust
-heuristic / greedy / MCTS moves cannot be recorded without changing py/src. Instead the learner
-imitates `envutil.Teacher`, a scripted priority policy over the action tokens (develop the board,
-attach, play Trainers, then attack with the biggest hit; ~34% vs the Rust heuristic and ~70% vs
-random on the real decks, against 13% / 52% for uniform play). Games are teacher self-play plus
-teacher vs the Rust heuristic, so the value head also learns to predict winners in both settings
-(TD(lambda) targets, the same GAE machinery as PPO). All aux heads train too.
+The teacher (`bc.teacher`) is a Rust bot by default: `greedy:2` (or `heuristic`, `greedy:N`,
+`mcts:N`). Every learner row's target is `VecEnv.teacher_actions(kind)`, the move that bot would play
+from the acting seat's own view, and the teacher's move is also what gets played. `scripted` selects
+`envutil.Teacher`, the old Python priority policy over action tokens (~34% vs the Rust heuristic).
+Games are teacher self-play plus teacher vs the Rust bots in `bc.bots`, so the value head also learns
+to predict winners in both settings (TD(lambda) targets, the same GAE machinery as PPO). All aux heads
+train too (hidden-card labels from `VecEnv.hidden_labels()`, in every game).
 
-Next step for the bindings: expose the bot's move (e.g. `step()` returning the actions bot seats
-played, or `bot_action(i, kind)` that returns the action index a bot would choose for env i's
-acting seat); then this module can clone greedy / MCTS directly (set `teacher: rust` once it exists).
+Teacher cost per step (256 envs, shared machine): heuristic ~0.1 ms, greedy:1 ~25 ms, greedy:2
+~50 ms, mcts:50 ~0.7 s; greedy:2 adds well under the BC update time per rollout.
 
     python -I py/python/train/warmstart.py --config py/python/train/configs/smoke.yaml --updates 30
 """
@@ -25,7 +23,7 @@ import time  # noqa: E402
 
 import torch  # noqa: E402
 
-from envutil import Teacher  # noqa: E402
+from envutil import make_teacher  # noqa: E402
 from league import League  # noqa: E402
 from ppo import Runner, update  # noqa: E402
 
@@ -33,8 +31,7 @@ from ppo import Runner, update  # noqa: E402
 def make_bc_runner(env, model, device, cfg):
     bc = cfg["bc"]
     league = League({"self": bc.get("self", 0.5), "snapshots": 0.0, "bots": bc.get("bots", {"heuristic": 0.5}), "seed": cfg.get("seed", 0)})
-    ci, cf = env.card_table()
-    teacher = Teacher(ci, cf, device, temp=bc.get("teacher_temp", 1.0))
+    teacher = make_teacher(bc.get("teacher", "greedy:2"), env, device, temp=bc.get("teacher_temp", 1.0))
     rcfg = dict(cfg["ppo"])
     rcfg["rollout_len"] = bc.get("rollout_len", rcfg["rollout_len"])
     return Runner(env, model, league, device, rcfg, teacher=teacher)

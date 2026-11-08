@@ -1,5 +1,6 @@
 """Shared plumbing for the trainer: sys.path set-up (python -I safe), env construction, observation ->
-torch conversion, a scripted teacher policy over action tokens, and hidden-card label extraction."""
+torch conversion, teachers for behaviour cloning (Rust bots via VecEnv.teacher_actions, or a scripted
+priority policy over action tokens), and the Wilson interval."""
 import os
 import site
 import sys
@@ -91,10 +92,31 @@ def sample_masked(logits, greedy=False):
     return (logits + g).argmax(-1)
 
 
-# ---------------------------------------------------------------------------- scripted teacher
+# ---------------------------------------------------------------------------- teachers
+class RustTeacher:
+    """A Rust bot ("heuristic", "greedy:N", "mcts:N", "random") as the BC teacher: VecEnv.teacher_actions
+    returns the move the bot would play for every env's acting seat, from that seat's own view (search
+    bots determinize), as an index into the current action tokens."""
+
+    def __init__(self, kind):
+        self.kind = kind
+
+    def act_env(self, env, seed):
+        return env.teacher_actions(self.kind, seed=seed).astype(np.int64)
+
+
+def make_teacher(kind, env, device, temp=1.0):
+    """'scripted' -> Teacher (Python priority policy), else a Rust bot kind -> RustTeacher."""
+    if kind == "scripted":
+        ci, cf = env.card_table()
+        return Teacher(ci, cf, device, temp=temp)
+    env.teacher_actions(kind, envs=[])  # validates the kind string
+    return RustTeacher(kind)
+
+
 class Teacher:
-    """Scripted priority policy over action tokens (a cheap Python stand-in for the Rust heuristic,
-    whose moves VecEnv does not expose). Play Pokémon / evolve / attach / Trainers / abilities
+    """Scripted priority policy over action tokens (a cheap Python stand-in for the Rust bots; kept
+    as the `bc.teacher: scripted` option). Play Pokémon / evolve / attach / Trainers / abilities
     first, then attack with the biggest hit, never retreat unless forced; KO-friendly targeting."""
 
     def __init__(self, card_ints, card_floats, device, temp=1.0):
@@ -140,10 +162,11 @@ class Teacher:
         return sample_masked(s)
 
 
-# ---------------------------------------------------------------------------- hidden-card labels
+# ---------------------------------------------------------------------------- token card lists
 @torch.no_grad()
 def extract_cards(ti, tf, kind, zone, k):
-    """Per row: up to k (card id + 1, copies) of my own tokens of `kind` in `zone` (owner 0).
+    """(No longer used for labels: those come from VecEnv.hidden_labels().)
+    Per row: up to k (card id + 1, copies) of my own tokens of `kind` in `zone` (owner 0).
     Returns ids (N, k) long (0 = empty) and counts (N, k) float."""
     m = (ti[..., 0] == kind) & (ti[..., 2] == zone) & (ti[..., 3] == 0)
     T = ti.shape[1]
