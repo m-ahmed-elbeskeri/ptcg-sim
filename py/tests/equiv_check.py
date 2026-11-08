@@ -49,10 +49,36 @@ SCENARIOS = [
 
 
 PROBE = False
+SEARCH = False
+_POOLS = {}
+
+
+def search_probe(env, t):
+    """Exercise SearchPool (spawn / expand / observe / free / leak_test) on the env: results not recorded."""
+    import numpy as np
+    mod = sys.modules[type(env).__module__]
+    sp = _POOLS.get(id(env))
+    if sp is None:
+        sp = _POOLS[id(env)] = mod.SearchPool(env, model="env" if t % 2 else "oracle")
+    n = env.n_envs
+    ids = list(range(t % 7, n, max(1, n // 24)))
+    hs = sp.spawn(env, ids, 2, t)
+    for _ in range(3):
+        o = sp.observe(hs)
+        live = np.nonzero(~o["terminal"] & (o["n_actions"] > 0))[0]
+        if not len(live):
+            break
+        acts = (np.random.default_rng(t).random(len(live)) * o["n_actions"][live]).astype(np.int64)
+        hs = sp.expand(hs[live], acts)
+    sp.clear()
+    if t % 50 == 0:
+        sp.leak_test(env, ids[:8], 2, t, 2)
 
 
 def probe(env, t):
     """Exercise the additive API (results deliberately not recorded)."""
+    if SEARCH:
+        search_probe(env, t)
     if not PROBE:
         return
     env.teacher_actions("heuristic" if t % 2 else "greedy:1", seed=t)
@@ -119,9 +145,12 @@ def main():
     ap.add_argument("--compare", nargs=2)
     ap.add_argument("--only", nargs="*")
     ap.add_argument("--probe", action="store_true")
+    ap.add_argument("--search-probe", action="store_true", help="also exercise SearchPool throughout (a build with search)")
+    ap.add_argument("--root", default=ROOT, help="where data/real_cards.json and decks/real live")
     a = ap.parse_args()
-    global PROBE
+    global PROBE, SEARCH
     PROBE = a.probe
+    SEARCH = a.search_probe
     if a.compare:
         x, y = (json.load(open(p)) for p in a.compare)
         bad = 0
@@ -148,8 +177,8 @@ def main():
     sys.path.insert(0, os.path.abspath(a.module_dir))
     mod = importlib.import_module("ptcg_py")
     print("module:", mod.__file__)
-    pool = os.path.join(ROOT, "data", "real_cards.json")
-    decks = sorted(glob.glob(os.path.join(ROOT, "decks/real/**/*.txt"), recursive=True))
+    pool = os.path.join(a.root, "data", "real_cards.json")
+    decks = sorted(glob.glob(os.path.join(a.root, "decks/real/**/*.txt"), recursive=True))
     res = {}
     for name, kw, steps, extra in SCENARIOS:
         if a.only and name not in a.only:
