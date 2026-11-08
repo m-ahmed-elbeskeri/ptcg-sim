@@ -1,0 +1,28 @@
+# Pokemon (21)
+1 Chandelure [sv6-38]
+4 Dragapult ex
+4 Drakloak
+4 Dreepy
+1 Dudunsparce
+1 Litleo [sv8pt5-15]
+2 Lugia
+1 Meowth ex
+2 Munkidori
+1 Pawmi [sv7-56]
+# Trainer (28)
+4 Buddy-Buddy Poffin
+3 Crispin
+3 Crushing Hammer [me3-71]
+4 Lillie's Determination
+1 Max Rod
+3 Night Stretcher
+4 Poké Pad
+2 Risky Ruins
+1 Special Red Card
+3 Ultra Ball
+# Energy (11)
+2 Basic Fire Energy
+1 Basic Psychic Energy [sv3pt5-207]
+3 Darkness Energy
+2 Fire Energy
+3 Psychic Energy

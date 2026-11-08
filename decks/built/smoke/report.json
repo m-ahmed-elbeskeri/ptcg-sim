@@ -1,0 +1,2008 @@
+{
+ "name": "smoke",
+ "ckpt": "C:\\Users\\A\\Downloads\\PokemonTCG\\.claude\\worktrees\\agent-a15c2f57846d66583\\py/python/train/runs/long/best.pt",
+ "ckpt_update": 100,
+ "gens": 15,
+ "games": 50096,
+ "search_minutes": 17.565115170000006,
+ "decks_evaluated": 398,
+ "archive_cells": {
+  "0": 14,
+  "1": 15,
+  "2": 10,
+  "3": 15
+ },
+ "field": [
+  {
+   "name": "Dragapult (606/03)",
+   "w": 0.2570468087950569,
+   "fixed": true
+  },
+  {
+   "name": "Dragapult_Dusknoir (606/05)",
+   "w": 0.053904567818264845,
+   "fixed": true
+  },
+  {
+   "name": "N_s_Zoroark (606/16)",
+   "w": 0.04508713692946058,
+   "fixed": true
+  },
+  {
+   "name": "Basic_Box (584/19)",
+   "w": 0.03678838174273859,
+   "fixed": true
+  },
+  {
+   "name": "Alakazam_Dudunsparce (584/09)",
+   "w": 0.03523238607170724,
+   "fixed": true
+  },
+  {
+   "name": "Dragapult_Blaziken (606/01)",
+   "w": 0.03367635347072952,
+   "fixed": true
+  },
+  {
+   "name": "Dragapult ex / Dusknoir",
+   "w": 0.06350004006552358,
+   "fixed": false
+  },
+  {
+   "name": "Dragapult ex / Dudunsparce",
+   "w": 0.4827643251065187,
+   "fixed": false
+  }
+ ],
+ "best_vs_seeds": [
+  {
+   "seed": "Dragapult_Dusknoir (606/12)",
+   "why": "ancestor seed",
+   "field": "evolved field",
+   "built_win": 0.576289929409674,
+   "seed_win": 0.4867880479676162,
+   "diff": 0.08950188144205784,
+   "ci95": 0.10880515667667233,
+   "significant": false
+  },
+  {
+   "seed": "Dragapult_Dusknoir (606/12)",
+   "why": "ancestor seed",
+   "field": "meta only",
+   "built_win": 0.5618533886583678,
+   "seed_win": 0.5553803596127247,
+   "diff": 0.006473029045643064,
+   "ci95": 0.10220493309275316,
+   "significant": false
+  },
+  {
+   "seed": "Dragapult_Blaziken (606/06)",
+   "why": "best seed overall",
+   "field": "evolved field",
+   "built_win": 0.576289929409674,
+   "seed_win": 0.544520529263183,
+   "diff": 0.0317694001464911,
+   "ci95": 0.1089036882827846,
+   "significant": false
+  },
+  {
+   "seed": "Dragapult_Blaziken (606/06)",
+   "why": "best seed overall",
+   "field": "meta only",
+   "built_win": 0.5618533886583678,
+   "seed_win": 0.5555739972337482,
+   "diff": 0.006279391424619529,
+   "ci95": 0.10206171001548314,
+   "significant": false
+  }
+ ],
+ "built_origin_counts": {
+  "human": 8
+ },
+ "ranked": [
+  {
+   "rank": 1,
+   "key": "c08626882e0c7df9",
+   "name": "Dragapult ex / Dusclops",
+   "archetype": "Dragapult ex / Dusclops",
+   "island": 0,
+   "island_kind": "human",
+   "origin": "human",
+   "human_frac": 1.0,
+   "gen": 8,
+   "score": 0.5172796235216092,
+   "win": 0.576289929409674,
+   "ci95": 0.07622590314235907,
+   "games": 384,
+   "win_meta": 0.5618533886583678,
+   "ci95_meta": 0.07200248730867277,
+   "per_opponent": [
+    [
+     "Dragapult (606/03)",
+     0.43,
+     48
+    ],
+    [
+     "Dragapult_Dusknoir (606/05)",
+     0.58,
+     48
+    ],
+    [
+     "N_s_Zoroark (606/16)",
+     0.96,
+     48
+    ],
+    [
+     "Basic_Box (584/19)",
+     0.66,
+     48
+    ],
+    [
+     "Alakazam_Dudunsparce (584/09)",
+     0.5,
+     48
+    ],
+    [
+     "Dragapult_Blaziken (606/01)",
+     0.66,
+     48
+    ],
+    [
+     "Dragapult ex / Dusknoir",
+     0.51,
+     48
+    ],
+    [
+     "Dragapult ex / Dudunsparce",
+     0.62,
+     48
+    ]
+   ],
+   "key_cards": [
+    "4 Dreepy",
+    "4 Drakloak",
+    "3 Dragapult ex",
+    "2 Duskull",
+    "2 Dusclops",
+    "1 Patrat [me4-70]",
+    "1 Moltres [me2-14]",
+    "1 Meowth ex"
+   ],
+   "descriptors": {
+    "type_name": "Psychic",
+    "energy": 9,
+    "pokemon": 21,
+    "trainers": 30,
+    "rule_box": 6,
+    "stage2": 4
+   },
+   "human_ancestors": [
+    "Dragapult_Dusknoir (606/12)"
+   ],
+   "migrations": [
+    [
+     12,
+     0,
+     1
+    ]
+   ],
+   "is_seed": false,
+   "verify": {
+    "win": 0.45173093111733703,
+    "ci95": 0.25911615330630117,
+    "games": 32,
+    "pilot": "search:CKPT,mode=is,sims=16,leaves=4,batch=384"
+   }
+  },
+  {
+   "rank": 2,
+   "key": "046c2324828333dc",
+   "name": "Dragapult ex / Dudunsparce",
+   "archetype": "Dragapult ex / Dudunsparce",
+   "island": 0,
+   "island_kind": "human",
+   "origin": "human",
+   "human_frac": 1.0,
+   "gen": 13,
+   "score": 0.49916714448643534,
+   "win": 0.5499042779804408,
+   "ci95": 0.07768598386222277,
+   "games": 384,
+   "win_meta": 0.5639004149377593,
+   "ci95_meta": 0.07267541663244972,
+   "per_opponent": [
+    [
+     "Dragapult (606/03)",
+     0.5,
+     48
+    ],
+    [
+     "Dragapult_Dusknoir (606/05)",
+     0.51,
+     48
+    ],
+    [
+     "N_s_Zoroark (606/16)",
+     0.98,
+     48
+    ],
+    [
+     "Basic_Box (584/19)",
+     0.62,
+     48
+    ],
+    [
+     "Alakazam_Dudunsparce (584/09)",
+     0.46,
+     48
+    ],
+    [
+     "Dragapult_Blaziken (606/01)",
+     0.48,
+     48
+    ],
+    [
+     "Dragapult ex / Dusknoir",
+     0.45,
+     48
+    ],
+    [
+     "Dragapult ex / Dudunsparce",
+     0.56,
+     48
+    ]
+   ],
+   "key_cards": [
+    "4 Drakloak",
+    "4 Dragapult ex",
+    "3 Dreepy",
+    "2 Munkidori",
+    "2 Jynx [sv6-46]",
+    "1 Rockruff [sv9-84]",
+    "1 Pawmi [sv7-56]",
+    "1 Meowth ex"
+   ],
+   "descriptors": {
+    "type_name": "Psychic",
+    "energy": 10,
+    "pokemon": 21,
+    "trainers": 29,
+    "rule_box": 5,
+    "stage2": 4
+   },
+   "human_ancestors": [
+    "Dragapult (606/11)"
+   ],
+   "migrations": [],
+   "is_seed": false
+  },
+  {
+   "rank": 3,
+   "key": "021faea7287c6779",
+   "name": "Dragapult_Blaziken (606/06)",
+   "archetype": "Dragapult ex / Blaziken ex",
+   "island": 2,
+   "island_kind": "human",
+   "origin": "human seed",
+   "human_frac": 1.0,
+   "gen": 0,
+   "score": 0.4915599508457125,
+   "win": 0.544520529263183,
+   "ci95": 0.07777933537724278,
+   "games": 384,
+   "win_meta": 0.5555739972337482,
+   "ci95_meta": 0.07233418605783153,
+   "per_opponent": [
+    [
+     "Dragapult (606/03)",
+     0.44,
+     48
+    ],
+    [
+     "Dragapult_Dusknoir (606/05)",
+     0.58,
+     48
+    ],
+    [
+     "N_s_Zoroark (606/16)",
+     0.96,
+     48
+    ],
+    [
+     "Basic_Box (584/19)",
+     0.56,
+     48
+    ],
+    [
+     "Alakazam_Dudunsparce (584/09)",
+     0.58,
+     48
+    ],
+    [
+     "Dragapult_Blaziken (606/01)",
+     0.56,
+     48
+    ],
+    [
+     "Dragapult ex / Dusknoir",
+     0.64,
+     48
+    ],
+    [
+     "Dragapult ex / Dudunsparce",
+     0.54,
+     48
+    ]
+   ],
+   "key_cards": [
+    "4 Dreepy",
+    "4 Drakloak",
+    "2 Torchic [sv10-40]",
+    "2 Munkidori",
+    "2 Dragapult ex",
+    "2 Blaziken ex",
+    "1 Meowth ex",
+    "1 Lillie's Clefairy ex"
+   ],
+   "descriptors": {
+    "type_name": "Psychic",
+    "energy": 8,
+    "pokemon": 21,
+    "trainers": 31,
+    "rule_box": 7,
+    "stage2": 4
+   },
+   "human_ancestors": [
+    "Dragapult_Blaziken (606/06)"
+   ],
+   "migrations": [],
+   "is_seed": true,
+   "verify": {
+    "win": 0.47031001231835523,
+    "ci95": 0.25837415401034497,
+    "games": 32,
+    "pilot": "search:CKPT,mode=is,sims=16,leaves=4,batch=384"
+   }
+  },
+  {
+   "rank": 4,
+   "key": "bafaf2093a7f241c",
+   "name": "Dragapult ex / Dusclops",
+   "archetype": "Dragapult ex / Dusclops",
+   "island": 3,
+   "island_kind": "scratch",
+   "origin": "human",
+   "human_frac": 1.0,
+   "gen": 14,
+   "score": 0.4884303139378898,
+   "win": 0.5461532409443521,
+   "ci95": 0.07757559198955644,
+   "games": 384,
+   "win_meta": 0.6236652835408021,
+   "ci95_meta": 0.0708399985217566,
+   "per_opponent": [
+    [
+     "Dragapult (606/03)",
+     0.62,
+     48
+    ],
+    [
+     "Dragapult_Dusknoir (606/05)",
+     0.44,
+     48
+    ],
+    [
+     "N_s_Zoroark (606/16)",
+     0.96,
+     48
+    ],
+    [
+     "Basic_Box (584/19)",
+     0.73,
+     48
+    ],
+    [
+     "Alakazam_Dudunsparce (584/09)",
+     0.5,
+     48
+    ],
+    [
+     "Dragapult_Blaziken (606/01)",
+     0.5,
+     48
+    ],
+    [
+     "Dragapult ex / Dusknoir",
+     0.49,
+     48
+    ],
+    [
+     "Dragapult ex / Dudunsparce",
+     0.48,
+     48
+    ]
+   ],
+   "key_cards": [
+    "4 Drakloak",
+    "3 Dreepy",
+    "3 Dragapult ex",
+    "2 Duskull",
+    "2 Dusclops",
+    "1 Patrat [me4-70]",
+    "1 Moltres [me2-14]",
+    "1 Meowth ex"
+   ],
+   "descriptors": {
+    "type_name": "Psychic",
+    "energy": 10,
+    "pokemon": 20,
+    "trainers": 30,
+    "rule_box": 6,
+    "stage2": 4
+   },
+   "human_ancestors": [
+    "Dragapult_Dusknoir (606/12)"
+   ],
+   "migrations": [],
+   "is_seed": false
+  },
+  {
+   "rank": 5,
+   "key": "7bc6e97fc827ee5b",
+   "name": "Alakazam_Dudunsparce (584/64)",
+   "archetype": "Alakazam / Dudunsparce",
+   "island": 0,
+   "island_kind": "human",
+   "origin": "human seed",
+   "human_frac": 1.0,
+   "gen": 0,
+   "score": 0.4731898568282399,
+   "win": 0.5137273375388218,
+   "ci95": 0.07819748496465126,
+   "games": 384,
+   "win_meta": 0.5401383125864453,
+   "ci95_meta": 0.07333354102313554,
+   "per_opponent": [
+    [
+     "Dragapult (606/03)",
+     0.48,
+     48
+    ],
+    [
+     "Dragapult_Dusknoir (606/05)",
+     0.52,
+     48
+    ],
+    [
+     "N_s_Zoroark (606/16)",
+     0.88,
+     48
+    ],
+    [
+     "Basic_Box (584/19)",
+     0.5,
+     48
+    ],
+    [
+     "Alakazam_Dudunsparce (584/09)",
+     0.56,
+     48
+    ],
+    [
+     "Dragapult_Blaziken (606/01)",
+     0.46,
+     48
+    ],
+    [
+     "Dragapult ex / Dusknoir",
+     0.5,
+     48
+    ],
+    [
+     "Dragapult ex / Dudunsparce",
+     0.5,
+     48
+    ]
+   ],
+   "key_cards": [
+    "4 Kadabra [me1-55]",
+    "3 Dunsparce [sv9-120]",
+    "3 Alakazam [mep-3]",
+    "3 Abra [me1-54]",
+    "2 Lillie's Clefairy ex",
+    "2 Dudunsparce",
+    "1 Genesect [sv6pt5-40]",
+    "1 Flutter Mane [sv8pt5-43]"
+   ],
+   "descriptors": {
+    "type_name": "Psychic",
+    "energy": 8,
+    "pokemon": 21,
+    "trainers": 31,
+    "rule_box": 3,
+    "stage2": 3
+   },
+   "human_ancestors": [
+    "Alakazam_Dudunsparce (584/64)"
+   ],
+   "migrations": [],
+   "is_seed": true
+  },
+  {
+   "rank": 6,
+   "key": "80898584aee11c77",
+   "name": "Dragapult ex / Dudunsparce",
+   "archetype": "Dragapult ex / Dudunsparce",
+   "island": 1,
+   "island_kind": "scratch",
+   "origin": "human",
+   "human_frac": 1.0,
+   "gen": 5,
+   "score": 0.4511038491088378,
+   "win": 0.5198013149795809,
+   "ci95": 0.076951944969199,
+   "games": 384,
+   "win_meta": 0.6123928077455049,
+   "ci95_meta": 0.07115813790966836,
+   "per_opponent": [
+    [
+     "Dragapult (606/03)",
+     0.6,
+     48
+    ],
+    [
+     "Dragapult_Dusknoir (606/05)",
+     0.38,
+     48
+    ],
+    [
+     "N_s_Zoroark (606/16)",
+     0.98,
+     48
+    ],
+    [
+     "Basic_Box (584/19)",
+     0.62,
+     48
+    ],
+    [
+     "Alakazam_Dudunsparce (584/09)",
+     0.68,
+     48
+    ],
+    [
+     "Dragapult_Blaziken (606/01)",
+     0.48,
+     48
+    ],
+    [
+     "Dragapult ex / Dusknoir",
+     0.62,
+     48
+    ],
+    [
+     "Dragapult ex / Dudunsparce",
+     0.42,
+     48
+    ]
+   ],
+   "key_cards": [
+    "4 Dreepy",
+    "4 Drakloak",
+    "4 Dragapult ex",
+    "2 Munkidori",
+    "1 Pawmi [sv7-56]",
+    "1 Meowth ex",
+    "1 Litleo [sv8pt5-15]",
+    "1 Dunsparce [sv9-120]"
+   ],
+   "descriptors": {
+    "type_name": "Psychic",
+    "energy": 13,
+    "pokemon": 19,
+    "trainers": 28,
+    "rule_box": 5,
+    "stage2": 4
+   },
+   "human_ancestors": [
+    "Dragapult (606/11)"
+   ],
+   "migrations": [
+    [
+     6,
+     1,
+     2
+    ],
+    [
+     9,
+     2,
+     3
+    ]
+   ],
+   "is_seed": false
+  },
+  {
+   "rank": 7,
+   "key": "2fae7994f3f2ac76",
+   "name": "Dragapult ex / Chandelure",
+   "archetype": "Dragapult ex / Chandelure",
+   "island": 1,
+   "island_kind": "scratch",
+   "origin": "human",
+   "human_frac": 1.0,
+   "gen": 10,
+   "score": 0.44679585282206247,
+   "win": 0.5082494268293591,
+   "ci95": 0.0771509681203587,
+   "games": 384,
+   "win_meta": 0.5961272475795297,
+   "ci95_meta": 0.07200738000965717,
+   "per_opponent": [
+    [
+     "Dragapult (606/03)",
+     0.58,
+     48
+    ],
+    [
+     "Dragapult_Dusknoir (606/05)",
+     0.44,
+     48
+    ],
+    [
+     "N_s_Zoroark (606/16)",
+     0.96,
+     48
+    ],
+    [
+     "Basic_Box (584/19)",
+     0.62,
+     48
+    ],
+    [
+     "Alakazam_Dudunsparce (584/09)",
+     0.48,
+     48
+    ],
+    [
+     "Dragapult_Blaziken (606/01)",
+     0.54,
+     48
+    ],
+    [
+     "Dragapult ex / Dusknoir",
+     0.56,
+     48
+    ],
+    [
+     "Dragapult ex / Dudunsparce",
+     0.42,
+     48
+    ]
+   ],
+   "key_cards": [
+    "4 Dreepy",
+    "4 Drakloak",
+    "4 Dragapult ex",
+    "2 Munkidori",
+    "1 Pawmi [sv7-56]",
+    "1 Litleo [sv8pt5-15]",
+    "1 Dunsparce [sv9-120]",
+    "1 Dudunsparce"
+   ],
+   "descriptors": {
+    "type_name": "Psychic",
+    "energy": 13,
+    "pokemon": 19,
+    "trainers": 28,
+    "rule_box": 4,
+    "stage2": 5
+   },
+   "human_ancestors": [
+    "Dragapult (606/11)"
+   ],
+   "migrations": [],
+   "is_seed": false
+  },
+  {
+   "rank": 8,
+   "key": "79fb9b573321797d",
+   "name": "Dragapult (606/11)",
+   "archetype": "Dragapult ex / Dudunsparce",
+   "island": 0,
+   "island_kind": "human",
+   "origin": "human seed",
+   "human_frac": 1.0,
+   "gen": 0,
+   "score": 0.43737557479585826,
+   "win": 0.49854301314812893,
+   "ci95": 0.07758127063085898,
+   "games": 384,
+   "win_meta": 0.586417704011065,
+   "ci95_meta": 0.07208631768990048,
+   "per_opponent": [
+    [
+     "Dragapult (606/03)",
+     0.46,
+     48
+    ],
+    [
+     "Dragapult_Dusknoir (606/05)",
+     0.72,
+     48
+    ],
+    [
+     "N_s_Zoroark (606/16)",
+     0.96,
+     48
+    ],
+    [
+     "Basic_Box (584/19)",
+     0.54,
+     48
+    ],
+    [
+     "Alakazam_Dudunsparce (584/09)",
+     0.62,
+     48
+    ],
+    [
+     "Dragapult_Blaziken (606/01)",
+     0.56,
+     48
+    ],
+    [
+     "Dragapult ex / Dusknoir",
+     0.46,
+     48
+    ],
+    [
+     "Dragapult ex / Dudunsparce",
+     0.44,
+     48
+    ]
+   ],
+   "key_cards": [
+    "4 Dreepy",
+    "4 Drakloak",
+    "3 Dragapult ex",
+    "2 Munkidori",
+    "2 Budew [me2pt5-16]",
+    "1 Meowth ex",
+    "1 Fezandipiti ex",
+    "1 Dunsparce [sv9-120]"
+   ],
+   "descriptors": {
+    "type_name": "Psychic",
+    "energy": 9,
+    "pokemon": 19,
+    "trainers": 32,
+    "rule_box": 5,
+    "stage2": 3
+   },
+   "human_ancestors": [
+    "Dragapult (606/11)"
+   ],
+   "migrations": [],
+   "is_seed": true
+  },
+  {
+   "rank": 9,
+   "key": "e9aaff360ef61c48",
+   "name": "Dragapult_Dusknoir (606/12)",
+   "archetype": "Dragapult ex / Dusknoir",
+   "island": 2,
+   "island_kind": "human",
+   "origin": "human seed",
+   "human_frac": 1.0,
+   "gen": 0,
+   "score": 0.43025956151372957,
+   "win": 0.4867880479676162,
+   "ci95": 0.07764131509426477,
+   "games": 384,
+   "win_meta": 0.5553803596127247,
+   "ci95_meta": 0.07253613009982383,
+   "per_opponent": [
+    [
+     "Dragapult (606/03)",
+     0.46,
+     48
+    ],
+    [
+     "Dragapult_Dusknoir (606/05)",
+     0.47,
+     48
+    ],
+    [
+     "N_s_Zoroark (606/16)",
+     0.96,
+     48
+    ],
+    [
+     "Basic_Box (584/19)",
+     0.62,
+     48
+    ],
+    [
+     "Alakazam_Dudunsparce (584/09)",
+     0.64,
+     48
+    ],
+    [
+     "Dragapult_Blaziken (606/01)",
+     0.5,
+     48
+    ],
+    [
+     "Dragapult ex / Dusknoir",
+     0.46,
+     48
+    ],
+    [
+     "Dragapult ex / Dudunsparce",
+     0.44,
+     48
+    ]
+   ],
+   "key_cards": [
+    "4 Dreepy",
+    "4 Drakloak",
+    "3 Dragapult ex",
+    "2 Duskull",
+    "2 Dusclops",
+    "2 Budew [me2pt5-16]",
+    "1 Patrat [me4-70]",
+    "1 Moltres [me2-14]"
+   ],
+   "descriptors": {
+    "type_name": "Psychic",
+    "energy": 8,
+    "pokemon": 22,
+    "trainers": 30,
+    "rule_box": 5,
+    "stage2": 4
+   },
+   "human_ancestors": [
+    "Dragapult_Dusknoir (606/12)"
+   ],
+   "migrations": [],
+   "is_seed": true
+  },
+  {
+   "rank": 10,
+   "key": "01a30a288ae0c042",
+   "name": "Dragapult ex / Chandelure",
+   "archetype": "Dragapult ex / Chandelure",
+   "island": 1,
+   "island_kind": "scratch",
+   "origin": "human",
+   "human_frac": 1.0,
+   "gen": 11,
+   "score": 0.4267480877779642,
+   "win": 0.48442809121635955,
+   "ci95": 0.07773562376502903,
+   "games": 384,
+   "win_meta": 0.5046196403872751,
+   "ci95_meta": 0.071472269149354,
+   "per_opponent": [
+    [
+     "Dragapult (606/03)",
+     0.4,
+     48
+    ],
+    [
+     "Dragapult_Dusknoir (606/05)",
+     0.54,
+     48
+    ],
+    [
+     "N_s_Zoroark (606/16)",
+     0.98,
+     48
+    ],
+    [
+     "Basic_Box (584/19)",
+     0.52,
+     48
+    ],
+    [
+     "Alakazam_Dudunsparce (584/09)",
+     0.4,
+     48
+    ],
+    [
+     "Dragapult_Blaziken (606/01)",
+     0.46,
+     48
+    ],
+    [
+     "Dragapult ex / Dusknoir",
+     0.5,
+     48
+    ],
+    [
+     "Dragapult ex / Dudunsparce",
+     0.48,
+     48
+    ]
+   ],
+   "key_cards": [
+    "4 Dreepy",
+    "4 Drakloak",
+    "4 Dragapult ex",
+    "2 Munkidori",
+    "2 Lugia",
+    "1 Pawmi [sv7-56]",
+    "1 Meowth ex",
+    "1 Litleo [sv8pt5-15]"
+   ],
+   "descriptors": {
+    "type_name": "Psychic",
+    "energy": 11,
+    "pokemon": 21,
+    "trainers": 28,
+    "rule_box": 5,
+    "stage2": 5
+   },
+   "human_ancestors": [
+    "Dragapult (606/11)"
+   ],
+   "migrations": [],
+   "is_seed": false
+  },
+  {
+   "rank": 11,
+   "key": "30b356a6a0e0014f",
+   "name": "Dragapult ex / Mega Charizard X ex",
+   "archetype": "Dragapult ex / Mega Charizard X ex",
+   "island": 3,
+   "island_kind": "scratch",
+   "origin": "human",
+   "human_frac": 1.0,
+   "gen": 13,
+   "score": 0.3928682144933331,
+   "win": 0.45619097939234676,
+   "ci95": 0.07659377339710303,
+   "games": 384,
+   "win_meta": 0.5211479944674965,
+   "ci95_meta": 0.07152743126801675,
+   "per_opponent": [
+    [
+     "Dragapult (606/03)",
+     0.4,
+     48
+    ],
+    [
+     "Dragapult_Dusknoir (606/05)",
+     0.6,
+     48
+    ],
+    [
+     "N_s_Zoroark (606/16)",
+     0.96,
+     48
+    ],
+    [
+     "Basic_Box (584/19)",
+     0.57,
+     48
+    ],
+    [
+     "Alakazam_Dudunsparce (584/09)",
+     0.5,
+     48
+    ],
+    [
+     "Dragapult_Blaziken (606/01)",
+     0.42,
+     48
+    ],
+    [
+     "Dragapult ex / Dusknoir",
+     0.56,
+     48
+    ],
+    [
+     "Dragapult ex / Dudunsparce",
+     0.4,
+     48
+    ]
+   ],
+   "key_cards": [
+    "4 Dreepy",
+    "4 Drakloak",
+    "3 Dragapult ex",
+    "2 Munkidori",
+    "2 Dusclops",
+    "1 Pawmi [sv7-56]",
+    "1 Meowth ex",
+    "1 Mega Charizard X ex [me2-13]"
+   ],
+   "descriptors": {
+    "type_name": "Psychic",
+    "energy": 10,
+    "pokemon": 22,
+    "trainers": 28,
+    "rule_box": 6,
+    "stage2": 5
+   },
+   "human_ancestors": [
+    "Dragapult (606/11)",
+    "Dragapult_Dusknoir (606/12)"
+   ],
+   "migrations": [],
+   "is_seed": false
+  },
+  {
+   "rank": 12,
+   "key": "8cd659aad0dc555d",
+   "name": "Dragapult ex / Dudunsparce",
+   "archetype": "Dragapult ex / Dudunsparce",
+   "island": 0,
+   "island_kind": "human",
+   "origin": "human",
+   "human_frac": 1.0,
+   "gen": 14,
+   "score": 0.3288111965876583,
+   "win": 0.4208818163696255,
+   "ci95": 0.07093371184265582,
+   "games": 384,
+   "win_meta": 0.5776210235131397,
+   "ci95_meta": 0.07229800628619698,
+   "per_opponent": [
+    [
+     "Dragapult (606/03)",
+     0.54,
+     48
+    ],
+    [
+     "Dragapult_Dusknoir (606/05)",
+     0.4,
+     48
+    ],
+    [
+     "N_s_Zoroark (606/16)",
+     0.98,
+     48
+    ],
+    [
+     "Basic_Box (584/19)",
+     0.64,
+     48
+    ],
+    [
+     "Alakazam_Dudunsparce (584/09)",
+     0.44,
+     48
+    ],
+    [
+     "Dragapult_Blaziken (606/01)",
+     0.6,
+     48
+    ],
+    [
+     "Dragapult ex / Dusknoir",
+     0.55,
+     48
+    ],
+    [
+     "Dragapult ex / Dudunsparce",
+     0.26,
+     48
+    ]
+   ],
+   "key_cards": [
+    "4 Dreepy",
+    "4 Drakloak",
+    "4 Dragapult ex",
+    "2 Munkidori",
+    "1 Meowth ex",
+    "1 Litleo [sv8pt5-15]",
+    "1 Dunsparce [sv9-120]",
+    "1 Dudunsparce"
+   ],
+   "descriptors": {
+    "type_name": "Psychic",
+    "energy": 12,
+    "pokemon": 18,
+    "trainers": 30,
+    "rule_box": 5,
+    "stage2": 4
+   },
+   "human_ancestors": [
+    "Dragapult (606/11)"
+   ],
+   "migrations": [
+    [
+     15,
+     0,
+     1
+    ]
+   ],
+   "is_seed": false
+  },
+  {
+   "rank": 13,
+   "key": "1418ec2a072e3302",
+   "name": "Basic_Box (584/35)",
+   "archetype": "Mega Kangaskhan ex / Meowth ex",
+   "island": 2,
+   "island_kind": "human",
+   "origin": "human seed",
+   "human_frac": 1.0,
+   "gen": 0,
+   "score": 0.3267981071302619,
+   "win": 0.3884454371900773,
+   "ci95": 0.07478932098877415,
+   "games": 384,
+   "win_meta": 0.4190041493775934,
+   "ci95_meta": 0.067157488580439,
+   "per_opponent": [
+    [
+     "Dragapult (606/03)",
+     0.28,
+     48
+    ],
+    [
+     "Dragapult_Dusknoir (606/05)",
+     0.39,
+     48
+    ],
+    [
+     "N_s_Zoroark (606/16)",
+     0.88,
+     48
+    ],
+    [
+     "Basic_Box (584/19)",
+     0.42,
+     48
+    ],
+    [
+     "Alakazam_Dudunsparce (584/09)",
+     0.58,
+     48
+    ],
+    [
+     "Dragapult_Blaziken (606/01)",
+     0.42,
+     48
+    ],
+    [
+     "Dragapult ex / Dusknoir",
+     0.4,
+     48
+    ],
+    [
+     "Dragapult ex / Dudunsparce",
+     0.38,
+     48
+    ]
+   ],
+   "key_cards": [
+    "4 Mega Kangaskhan ex [me1-104]",
+    "3 Meowth ex",
+    "2 Teal Mask Ogerpon ex",
+    "2 Lillie's Clefairy ex",
+    "2 Latias ex",
+    "1 Wellspring Mask Ogerpon ex",
+    "1 Raging Bolt ex",
+    "1 Koraidon ex [me2pt5-121]"
+   ],
+   "descriptors": {
+    "type_name": "Grass",
+    "energy": 14,
+    "pokemon": 20,
+    "trainers": 26,
+    "rule_box": 18,
+    "stage2": 0
+   },
+   "human_ancestors": [
+    "Basic_Box (584/35)"
+   ],
+   "migrations": [],
+   "is_seed": true
+  },
+  {
+   "rank": 14,
+   "key": "36ae6865503b69f0",
+   "name": "N_s_Zoroark (606/26)",
+   "archetype": "N's Zoroark ex / Dragapult ex",
+   "island": 0,
+   "island_kind": "human",
+   "origin": "human seed",
+   "human_frac": 1.0,
+   "gen": 0,
+   "score": 0.04276912856622567,
+   "win": 0.09331865218480957,
+   "ci95": 0.03683924620363058,
+   "games": 384,
+   "win_meta": 0.16047026279391421,
+   "ci95_meta": 0.04929596203541715,
+   "per_opponent": [
+    [
+     "Dragapult (606/03)",
+     0.12,
+     48
+    ],
+    [
+     "Dragapult_Dusknoir (606/05)",
+     0.06,
+     48
+    ],
+    [
+     "N_s_Zoroark (606/16)",
+     0.52,
+     48
+    ],
+    [
+     "Basic_Box (584/19)",
+     0.1,
+     48
+    ],
+    [
+     "Alakazam_Dudunsparce (584/09)",
+     0.2,
+     48
+    ],
+    [
+     "Dragapult_Blaziken (606/01)",
+     0.08,
+     48
+    ],
+    [
+     "Dragapult ex / Dusknoir",
+     0.06,
+     48
+    ],
+    [
+     "Dragapult ex / Dudunsparce",
+     0.04,
+     48
+    ]
+   ],
+   "key_cards": [
+    "3 N's Zorua",
+    "3 N's Zoroark ex",
+    "1 Yveltal [me1-88]",
+    "1 Pecharunt ex",
+    "1 N's Zekrom [me2pt5-155]",
+    "1 N's Reshiram",
+    "1 N's Darumaka",
+    "1 N's Darmanitan"
+   ],
+   "descriptors": {
+    "type_name": "Darkness",
+    "energy": 8,
+    "pokemon": 19,
+    "trainers": 33,
+    "rule_box": 7,
+    "stage2": 1
+   },
+   "human_ancestors": [
+    "N_s_Zoroark (606/26)"
+   ],
+   "migrations": [],
+   "is_seed": true
+  }
+ ],
+ "history": [
+  {
+   "gen": 0,
+   "islands": [
+    {
+     "island": 0,
+     "kind": "human",
+     "cells": 3,
+     "best": 0.4781680285614943,
+     "best_mean": 0.5340697561980908,
+     "best_key": "7820ce81fac3d9ba"
+    },
+    {
+     "island": 1,
+     "kind": "scratch",
+     "cells": 7,
+     "best": 0.09127379176982293,
+     "best_mean": 0.11429353583248336,
+     "best_key": "d40c07cfff278649"
+    },
+    {
+     "island": 2,
+     "kind": "human",
+     "cells": 2,
+     "best": 0.4386909056858576,
+     "best_mean": 0.4944809483394078,
+     "best_key": "1418ec2a072e3302"
+    },
+    {
+     "island": 3,
+     "kind": "scratch",
+     "cells": 8,
+     "best": 0.07959447000049741,
+     "best_mean": 0.12104152300550002,
+     "best_key": "3bca30336855b9c1"
+    }
+   ],
+   "surrogate_rank_corr": NaN,
+   "games": 2932,
+   "t": 76.90268030000061
+  },
+  {
+   "gen": 1,
+   "islands": [
+    {
+     "island": 0,
+     "kind": "human",
+     "cells": 7,
+     "best": 0.4781680285614943,
+     "best_mean": 0.5340697561980908,
+     "best_key": "7820ce81fac3d9ba"
+    },
+    {
+     "island": 1,
+     "kind": "scratch",
+     "cells": 9,
+     "best": 0.13626784883794513,
+     "best_mean": 0.20698554167874308,
+     "best_key": "5b88cb4f5fe01c5b"
+    },
+    {
+     "island": 2,
+     "kind": "human",
+     "cells": 5,
+     "best": 0.4386909056858576,
+     "best_mean": 0.4944809483394078,
+     "best_key": "1418ec2a072e3302"
+    },
+    {
+     "island": 3,
+     "kind": "scratch",
+     "cells": 9,
+     "best": 0.1275832167299948,
+     "best_mean": 0.1964862016729237,
+     "best_key": "e1562be25dd4e17e"
+    }
+   ],
+   "surrogate_rank_corr": NaN,
+   "games": 5492,
+   "t": 130.29224440000053
+  },
+  {
+   "gen": 2,
+   "islands": [
+    {
+     "island": 0,
+     "kind": "human",
+     "cells": 8,
+     "best": 0.5447399944701707,
+     "best_mean": 0.588704059704891,
+     "best_key": "1bcf2e3b78054019"
+    },
+    {
+     "island": 1,
+     "kind": "scratch",
+     "cells": 10,
+     "best": 0.13626784883794513,
+     "best_mean": 0.20698554167874308,
+     "best_key": "5b88cb4f5fe01c5b"
+    },
+    {
+     "island": 2,
+     "kind": "human",
+     "cells": 6,
+     "best": 0.4386909056858576,
+     "best_mean": 0.4944809483394078,
+     "best_key": "1418ec2a072e3302"
+    },
+    {
+     "island": 3,
+     "kind": "scratch",
+     "cells": 11,
+     "best": 0.14712494169833074,
+     "best_mean": 0.1815764341697952,
+     "best_key": "eb6a1b3bd6953355"
+    }
+   ],
+   "surrogate_rank_corr": 0.6756521739130433,
+   "games": 8052,
+   "t": 187.4300404000005
+  },
+  {
+   "gen": 3,
+   "islands": [
+    {
+     "island": 0,
+     "kind": "human",
+     "cells": 8,
+     "best": 0.5249302179587123,
+     "best_mean": 0.5750705039838888,
+     "best_key": "1bcf2e3b78054019"
+    },
+    {
+     "island": 1,
+     "kind": "scratch",
+     "cells": 10,
+     "best": 0.5249302179587123,
+     "best_mean": 0.5750705039838888,
+     "best_key": "1bcf2e3b78054019"
+    },
+    {
+     "island": 2,
+     "kind": "human",
+     "cells": 6,
+     "best": 0.4867622191807811,
+     "best_mean": 0.542058656228747,
+     "best_key": "25d83c8aeb27e422"
+    },
+    {
+     "island": 3,
+     "kind": "scratch",
+     "cells": 13,
+     "best": 0.4867622191807811,
+     "best_mean": 0.542058656228747,
+     "best_key": "25d83c8aeb27e422"
+    }
+   ],
+   "surrogate_rank_corr": 0.7530434782608695,
+   "games": 11428,
+   "t": 259.2673153000005
+  },
+  {
+   "gen": 4,
+   "islands": [
+    {
+     "island": 0,
+     "kind": "human",
+     "cells": 9,
+     "best": 0.5249302179587123,
+     "best_mean": 0.5750705039838888,
+     "best_key": "1bcf2e3b78054019"
+    },
+    {
+     "island": 1,
+     "kind": "scratch",
+     "cells": 11,
+     "best": 0.5249302179587123,
+     "best_mean": 0.5750705039838888,
+     "best_key": "1bcf2e3b78054019"
+    },
+    {
+     "island": 2,
+     "kind": "human",
+     "cells": 8,
+     "best": 0.49631017942315425,
+     "best_mean": 0.5516441747067096,
+     "best_key": "570e09683c2b3c31"
+    },
+    {
+     "island": 3,
+     "kind": "scratch",
+     "cells": 14,
+     "best": 0.5743688110702263,
+     "best_mean": 0.616389201822386,
+     "best_key": "533eadf98c4d834a"
+    }
+   ],
+   "surrogate_rank_corr": 0.25913043478260867,
+   "games": 13988,
+   "t": 323.51726770000005
+  },
+  {
+   "gen": 5,
+   "islands": [
+    {
+     "island": 0,
+     "kind": "human",
+     "cells": 11,
+     "best": 0.5268029830049501,
+     "best_mean": 0.5728895398289211,
+     "best_key": "d4be33d2570624a7"
+    },
+    {
+     "island": 1,
+     "kind": "scratch",
+     "cells": 11,
+     "best": 0.5648651421135195,
+     "best_mean": 0.6166487984744782,
+     "best_key": "80898584aee11c77"
+    },
+    {
+     "island": 2,
+     "kind": "human",
+     "cells": 8,
+     "best": 0.49631017942315425,
+     "best_mean": 0.5516441747067096,
+     "best_key": "570e09683c2b3c31"
+    },
+    {
+     "island": 3,
+     "kind": "scratch",
+     "cells": 14,
+     "best": 0.5743688110702263,
+     "best_mean": 0.616389201822386,
+     "best_key": "533eadf98c4d834a"
+    }
+   ],
+   "surrogate_rank_corr": 0.5478260869565217,
+   "games": 16548,
+   "t": 384.3781822000001
+  },
+  {
+   "gen": 6,
+   "islands": [
+    {
+     "island": 0,
+     "kind": "human",
+     "cells": 11,
+     "best": 0.5464537120326718,
+     "best_mean": 0.5921254895286858,
+     "best_key": "d4be33d2570624a7"
+    },
+    {
+     "island": 1,
+     "kind": "scratch",
+     "cells": 10,
+     "best": 0.5675343575293536,
+     "best_mean": 0.6047186022017038,
+     "best_key": "162c584418766af3"
+    },
+    {
+     "island": 2,
+     "kind": "human",
+     "cells": 9,
+     "best": 0.5346361553309248,
+     "best_mean": 0.5794195928926846,
+     "best_key": "80898584aee11c77"
+    },
+    {
+     "island": 3,
+     "kind": "scratch",
+     "cells": 13,
+     "best": 0.5002706486006643,
+     "best_mean": 0.5502304964555103,
+     "best_key": "533eadf98c4d834a"
+    }
+   ],
+   "surrogate_rank_corr": 0.40869565217391296,
+   "games": 19860,
+   "t": 460.09790450000037
+  },
+  {
+   "gen": 7,
+   "islands": [
+    {
+     "island": 0,
+     "kind": "human",
+     "cells": 11,
+     "best": 0.5464537120326718,
+     "best_mean": 0.5921254895286858,
+     "best_key": "d4be33d2570624a7"
+    },
+    {
+     "island": 1,
+     "kind": "scratch",
+     "cells": 11,
+     "best": 0.5675343575293536,
+     "best_mean": 0.6047186022017038,
+     "best_key": "162c584418766af3"
+    },
+    {
+     "island": 2,
+     "kind": "human",
+     "cells": 9,
+     "best": 0.5346361553309248,
+     "best_mean": 0.5794195928926846,
+     "best_key": "80898584aee11c77"
+    },
+    {
+     "island": 3,
+     "kind": "scratch",
+     "cells": 13,
+     "best": 0.5847034002206388,
+     "best_mean": 0.6198386299370914,
+     "best_key": "6736dd051155d841"
+    }
+   ],
+   "surrogate_rank_corr": 0.6078260869565217,
+   "games": 22420,
+   "t": 516.4757942000006
+  },
+  {
+   "gen": 8,
+   "islands": [
+    {
+     "island": 0,
+     "kind": "human",
+     "cells": 11,
+     "best": 0.5464537120326718,
+     "best_mean": 0.5921254895286858,
+     "best_key": "d4be33d2570624a7"
+    },
+    {
+     "island": 1,
+     "kind": "scratch",
+     "cells": 12,
+     "best": 0.5675343575293536,
+     "best_mean": 0.6047186022017038,
+     "best_key": "162c584418766af3"
+    },
+    {
+     "island": 2,
+     "kind": "human",
+     "cells": 9,
+     "best": 0.5346361553309248,
+     "best_mean": 0.5794195928926846,
+     "best_key": "80898584aee11c77"
+    },
+    {
+     "island": 3,
+     "kind": "scratch",
+     "cells": 14,
+     "best": 0.5864304063191619,
+     "best_mean": 0.6335832496284628,
+     "best_key": "335f5b6f136b0bf2"
+    }
+   ],
+   "surrogate_rank_corr": 0.2495652173913043,
+   "games": 24980,
+   "t": 573.1489099
+  },
+  {
+   "gen": 9,
+   "islands": [
+    {
+     "island": 0,
+     "kind": "human",
+     "cells": 10,
+     "best": 0.608889097732521,
+     "best_mean": 0.6577808303415773,
+     "best_key": "c08626882e0c7df9"
+    },
+    {
+     "island": 1,
+     "kind": "scratch",
+     "cells": 11,
+     "best": 0.49845317216879015,
+     "best_mean": 0.5449964622871251,
+     "best_key": "162c584418766af3"
+    },
+    {
+     "island": 2,
+     "kind": "human",
+     "cells": 7,
+     "best": 0.49845317216879015,
+     "best_mean": 0.5449964622871251,
+     "best_key": "162c584418766af3"
+    },
+    {
+     "island": 3,
+     "kind": "scratch",
+     "cells": 14,
+     "best": 0.5877802562767115,
+     "best_mean": 0.6373201715889718,
+     "best_key": "f5de0533c5500e51"
+    }
+   ],
+   "surrogate_rank_corr": 0.42869565217391303,
+   "games": 28236,
+   "t": 648.7718234000004
+  },
+  {
+   "gen": 10,
+   "islands": [
+    {
+     "island": 0,
+     "kind": "human",
+     "cells": 10,
+     "best": 0.608889097732521,
+     "best_mean": 0.6577808303415773,
+     "best_key": "c08626882e0c7df9"
+    },
+    {
+     "island": 1,
+     "kind": "scratch",
+     "cells": 12,
+     "best": 0.49845317216879015,
+     "best_mean": 0.5449964622871251,
+     "best_key": "162c584418766af3"
+    },
+    {
+     "island": 2,
+     "kind": "human",
+     "cells": 8,
+     "best": 0.49845317216879015,
+     "best_mean": 0.5449964622871251,
+     "best_key": "162c584418766af3"
+    },
+    {
+     "island": 3,
+     "kind": "scratch",
+     "cells": 15,
+     "best": 0.5877802562767115,
+     "best_mean": 0.6373201715889718,
+     "best_key": "f5de0533c5500e51"
+    }
+   ],
+   "surrogate_rank_corr": 0.3139130434782608,
+   "games": 30796,
+   "t": 706.6367104999999
+  },
+  {
+   "gen": 11,
+   "islands": [
+    {
+     "island": 0,
+     "kind": "human",
+     "cells": 11,
+     "best": 0.608889097732521,
+     "best_mean": 0.6577808303415773,
+     "best_key": "c08626882e0c7df9"
+    },
+    {
+     "island": 1,
+     "kind": "scratch",
+     "cells": 14,
+     "best": 0.49845317216879015,
+     "best_mean": 0.5449964622871251,
+     "best_key": "162c584418766af3"
+    },
+    {
+     "island": 2,
+     "kind": "human",
+     "cells": 9,
+     "best": 0.49845317216879015,
+     "best_mean": 0.5449964622871251,
+     "best_key": "162c584418766af3"
+    },
+    {
+     "island": 3,
+     "kind": "scratch",
+     "cells": 15,
+     "best": 0.5877802562767115,
+     "best_mean": 0.6373201715889718,
+     "best_key": "f5de0533c5500e51"
+    }
+   ],
+   "surrogate_rank_corr": 0.308695652173913,
+   "games": 33356,
+   "t": 766.5544308000008
+  },
+  {
+   "gen": 12,
+   "islands": [
+    {
+     "island": 0,
+     "kind": "human",
+     "cells": 12,
+     "best": 0.50005365907163,
+     "best_mean": 0.5519299717172209,
+     "best_key": "c08626882e0c7df9"
+    },
+    {
+     "island": 1,
+     "kind": "scratch",
+     "cells": 14,
+     "best": 0.50005365907163,
+     "best_mean": 0.5519299717172209,
+     "best_key": "c08626882e0c7df9"
+    },
+    {
+     "island": 2,
+     "kind": "human",
+     "cells": 10,
+     "best": 0.5563908090289679,
+     "best_mean": 0.6161348365357004,
+     "best_key": "25d83c8aeb27e422"
+    },
+    {
+     "island": 3,
+     "kind": "scratch",
+     "cells": 15,
+     "best": 0.4629947673676813,
+     "best_mean": 0.5271359948493876,
+     "best_key": "680c272a06940c50"
+    }
+   ],
+   "surrogate_rank_corr": 0.10173913043478258,
+   "games": 36432,
+   "t": 847.4679655
+  },
+  {
+   "gen": 13,
+   "islands": [
+    {
+     "island": 0,
+     "kind": "human",
+     "cells": 13,
+     "best": 0.50005365907163,
+     "best_mean": 0.5519299717172209,
+     "best_key": "c08626882e0c7df9"
+    },
+    {
+     "island": 1,
+     "kind": "scratch",
+     "cells": 14,
+     "best": 0.50005365907163,
+     "best_mean": 0.5519299717172209,
+     "best_key": "c08626882e0c7df9"
+    },
+    {
+     "island": 2,
+     "kind": "human",
+     "cells": 10,
+     "best": 0.5563908090289679,
+     "best_mean": 0.6161348365357004,
+     "best_key": "25d83c8aeb27e422"
+    },
+    {
+     "island": 3,
+     "kind": "scratch",
+     "cells": 15,
+     "best": 0.5320451592588824,
+     "best_mean": 0.5863430026224072,
+     "best_key": "1c53610a77af4022"
+    }
+   ],
+   "surrogate_rank_corr": 0.328695652173913,
+   "games": 38992,
+   "t": 910.6036874000001
+  },
+  {
+   "gen": 14,
+   "islands": [
+    {
+     "island": 0,
+     "kind": "human",
+     "cells": 14,
+     "best": 0.5111795271768625,
+     "best_mean": 0.5645369562332849,
+     "best_key": "8cd659aad0dc555d"
+    },
+    {
+     "island": 1,
+     "kind": "scratch",
+     "cells": 14,
+     "best": 0.5267633242171931,
+     "best_mean": 0.5995993882357145,
+     "best_key": "a080a6891ef09b4a"
+    },
+    {
+     "island": 2,
+     "kind": "human",
+     "cells": 10,
+     "best": 0.5563908090289679,
+     "best_mean": 0.6161348365357004,
+     "best_key": "25d83c8aeb27e422"
+    },
+    {
+     "island": 3,
+     "kind": "scratch",
+     "cells": 15,
+     "best": 0.5320451592588824,
+     "best_mean": 0.5863430026224072,
+     "best_key": "1c53610a77af4022"
+    }
+   ],
+   "surrogate_rank_corr": 0.3947826086956522,
+   "games": 41552,
+   "t": 974.0601737000006
+  },
+  {
+   "gen": 15,
+   "islands": [
+    {
+     "island": 0,
+     "kind": "human",
+     "cells": 14,
+     "best": 0.5549580334142771,
+     "best_mean": 0.5994603284230324,
+     "best_key": "046c2324828333dc"
+    },
+    {
+     "island": 1,
+     "kind": "scratch",
+     "cells": 15,
+     "best": 0.5419537793131655,
+     "best_mean": 0.6022741615673015,
+     "best_key": "2fae7994f3f2ac76"
+    },
+    {
+     "island": 2,
+     "kind": "human",
+     "cells": 10,
+     "best": 0.5680082942871779,
+     "best_mean": 0.6093476138760652,
+     "best_key": "80898584aee11c77"
+    },
+    {
+     "island": 3,
+     "kind": "scratch",
+     "cells": 15,
+     "best": 0.5943450261925067,
+     "best_mean": 0.6460332237776532,
+     "best_key": "30b356a6a0e0014f"
+    }
+   ],
+   "surrogate_rank_corr": 0.22347826086956518,
+   "games": 44720,
+   "t": 1053.9069102000003
+  }
+ ],
+ "objective": "weighted mean - 0.5 * weighted std over field matchups",
+ "config": {
+  "name": "smoke",
+  "pool": "data/real_cards.json",
+  "ckpt": "py/python/train/runs/long/best.pt",
+  "human_decks": "decks/real/**/*.txt",
+  "out": "decks/built/{name}",
+  "seed": 1,
+  "gens": 1000,
+  "budget_minutes": 17,
+  "arena": {
+   "n_envs": 384,
+   "threads": 0,
+   "max_batch": 384,
+   "adjudicate_turn": 0,
+   "greedy": false,
+   "temp": 1.0
+  },
+  "islands": {
+   "human": 2,
+   "scratch": 2,
+   "seeds_per_island": 3,
+   "init_pop": 8,
+   "migrate_every": 3,
+   "scratch_seeded_frac": 0.6
+  },
+  "batch": 8,
+  "oversample": 8,
+  "explore": 0.25,
+  "beta": 1.0,
+  "novelty": 0.0,
+  "crossover": 0.3,
+  "race": {
+   "rounds": 3,
+   "units": 2,
+   "keep": 2
+  },
+  "objective": {
+   "lam": 0.5
+  },
+  "archive": {
+   "bins": 3,
+   "rebin_every": 3
+  },
+  "field": {
+   "meta": 6,
+   "elites": 2,
+   "weighting": "nash",
+   "prior_mix": 0.5,
+   "refresh_every": 3,
+   "nash_units": 2,
+   "pfsp_pow": 1.0,
+   "rescore_units": 4
+  },
+  "surrogate": {
+   "members": 4,
+   "epochs": 2
+  },
+  "final": {
+   "top": 8,
+   "units": 24,
+   "seed_base": 777
+  },
+  "verify": {
+   "top": 1,
+   "units": 2,
+   "pilot": "search:CKPT,mode=is,sims=16,leaves=4,batch=384"
+  },
+  "cotrain": {
+   "enabled": false,
+   "dir": "decks/built/cotrain",
+   "top": 8,
+   "novel_only": false,
+   "keep": 64
+  },
+  "log_every": 30,
+  "batch_scratch": 4
+ }
+}

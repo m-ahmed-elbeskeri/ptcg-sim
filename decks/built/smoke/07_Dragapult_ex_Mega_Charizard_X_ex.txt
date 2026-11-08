@@ -1,0 +1,29 @@
+# Pokemon (22)
+1 Budew [me2pt5-16]
+1 Chandelure [sv6-38]
+1 Dondozo ex
+3 Dragapult ex
+4 Drakloak
+4 Dreepy
+2 Dusclops
+1 Litleo [sv8pt5-15]
+1 Mega Charizard X ex [me2-13]
+1 Meowth ex
+2 Munkidori
+1 Pawmi [sv7-56]
+# Trainer (28)
+3 Boss's Orders
+4 Buddy-Buddy Poffin
+3 Crispin
+1 Dawn
+1 Deluxe Bomb
+4 Lillie's Determination
+3 Night Stretcher
+4 Poké Pad
+1 Special Red Card
+4 Ultra Ball
+# Energy (10)
+3 Basic Fire Energy
+1 Basic Psychic Energy [sv3pt5-207]
+3 Fire Energy
+3 Psychic Energy

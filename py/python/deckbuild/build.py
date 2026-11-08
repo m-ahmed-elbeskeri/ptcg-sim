@@ -590,7 +590,8 @@ class Builder:
             t0 = time.perf_counter()
             groups, preds = [], []
             for isl in self.islands:
-                ks, pr = self.propose(isl, cfg["batch"])
+                n = cfg["batch"] if isl["kind"] == "human" else cfg.get("batch_scratch") or cfg["batch"]
+                ks, pr = self.propose(isl, n)
                 groups.append(ks)
                 preds.append(pr)
             surv = self.race(groups)
@@ -810,6 +811,9 @@ class Builder:
 
 
 def main():
+    # checkpoints pickle Book / Archive as build.Book / build.Archive (loadable from other scripts too)
+    sys.modules.setdefault("build", sys.modules[__name__])
+    Book.__module__ = Archive.__module__ = "build"
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", required=True)
     ap.add_argument("--fresh", action="store_true")

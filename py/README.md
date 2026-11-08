@@ -882,3 +882,20 @@ and copy `decks/built/vast/` back (`scp -P PORT -r root@HOST:/workspace/PokemonT
 `vast.json` is sized for a 4090-class card with >= 32 vCPU (2048 envs, 8 islands, batch 32, 10 meta + 6 elite
 opponents, final 128 units per opponent, ISMCTS verification with 64 simulations). The game rate there is
 not measured; expect it to be CPU-bound (engine steps) at roughly 8-15x the laptop's 40 games/s.
+
+### Smoke results (laptop, 8 Nov 2026, `runs/long/best.pt` update 100)
+
+Two ~22 min runs (`decks/built/smoke_v1/`: race units 1, field 6 meta + 3 elites; `decks/built/smoke/`: current
+`smoke.json`, race units 2, scratch batch 4). Both: all generated decks legal (`py/tests/builder_check.py`: 1,450
+mutants / crossovers / random / seeded decks), archives filled to 54-77 cells over 4 islands, racing spent most
+games on the survivors, 37-45k search games at ~45 games/s, surrogate rank correlation +0.2..+0.7.
+
+- `smoke`: the top deck (Dragapult ex / Dusclops, island 0, a mutant of the tournament list Dragapult_Dusknoir
+  606/12) ranked first: 57.6% ±7.6 vs the evolved field against 48.7% for its seed (+9.0 ±10.9) and 54.5% for the
+  best seed (+3.2); vs the tournament meta only it was level with its seeds (56.2 vs 55.5). **Not significant** at
+  384 games per deck. `smoke_v1`: the best seed list stayed on top; the best built deck was level with its seed.
+- Every built finalist descends from tournament seeds (some via migrants into scratch islands). The best pure
+  scratch decks climbed from ~15% to ~40% vs the field in 15-18 generations, still far below the meta.
+- At this budget the search mostly re-tunes tournament lists and selection noise (14-28 games per opponent in
+  racing) is of the same size as the gains; a significant result needs the vast.ai scale (final 128 units per
+  opponent gives about ±3%).

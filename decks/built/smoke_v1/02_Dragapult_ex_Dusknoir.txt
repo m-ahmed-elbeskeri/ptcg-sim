@@ -1,0 +1,32 @@
+# Pokemon (23)
+2 Budew [me2pt5-16]
+3 Dragapult ex
+4 Drakloak
+4 Dreepy
+2 Dusclops
+1 Dusknoir
+1 Duskull
+1 Fezandipiti ex
+1 Meowth ex
+1 Moltres [me2-14]
+1 Patrat [me4-70]
+1 Shedinja
+1 Victini [me55-13]
+# Trainer (28)
+1 Antique Skull Fossil
+3 Boss's Orders
+4 Buddy-Buddy Poffin
+1 Caretaker
+2 Crispin
+2 Judge
+2 Lillie's Determination
+3 Night Stretcher
+4 Poké Pad
+1 Rosa's Encouragement
+1 Special Red Card
+3 Ultra Ball
+1 Unfair Stamp
+# Energy (9)
+2 Basic Fire Energy
+3 Fire Energy
+4 Psychic Energy

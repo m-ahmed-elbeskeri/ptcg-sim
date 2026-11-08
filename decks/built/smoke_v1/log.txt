@@ -1,0 +1,65 @@
+[21:51:57] init: 6 meta field decks, islands ['human', 'scratch', 'human', 'scratch'], 32 initial decks, pool 2270 cards (2263 searchable)
+[21:51:57]   field  w=0.258  Dragapult (606/03)
+[21:51:57]   field  w=0.078  Dragapult_Dusknoir (606/05)
+[21:51:57]   field  w=0.065  N_s_Zoroark (606/16)
+[21:51:57]   field  w=0.053  Basic_Box (584/19)
+[21:51:57]   field  w=0.050  Alakazam_Dudunsparce (584/09)
+[21:51:57]   field  w=0.048  Dragapult_Blaziken (606/01)
+[21:51:57] config: {"name": "smoke", "pool": "data/real_cards.json", "ckpt": "py/python/train/runs/long/best.pt", "human_decks": "decks/real/**/*.txt", "out": "decks/built/{name}", "seed": 1, "gens": 1000, "budget_minutes": 16, "arena": {"n_envs": 384, "threads": 0, "max_batch": 384, "adjudicate_turn": 0, "greedy": false, "temp": 1.0}, "islands": {"human": 2, "scratch": 2, "seeds_per_island": 3, "init_pop": 8, "migrate_every": 3, "scratch_seeded_frac": 0.6}, "batch": 8, "oversample": 8, "explore": 0.25, "beta": 1.0, "novelty": 0.0, "crossover": 0.3, "race": {"rounds": 3, "units": 1, "keep": 2}, "objective": {"lam": 0.5}, "archive": {"bins": 3, "rebin_every": 3}, "field": {"meta": 6, "elites": 3, "weighting": "nash", "prior_mix": 0.5, "refresh_every": 3, "nash_units": 2, "pfsp_pow": 1.0, "rescore_units": 2}, "surrogate": {"members": 4, "epochs": 2}, "final": {"top": 4, "units": 24, "seed_base": 777}, "verify": {"top": 1, "units": 2, "pilot": "search:CKPT,mode=is,sims=16,leaves=4,batch=384"}, "cotrain": {"enabled": false, "dir": "decks/built/cotrain", "top": 8, "novel_only": false, "keep": 64}, "log_every": 30}
+[21:52:19]   island 0 (human): 4 initial elites
+[21:52:19]   island 1 (scratch): 8 initial elites
+[21:52:19]   island 2 (human): 2 initial elites
+[21:52:19]   island 3 (scratch): 8 initial elites
+[21:52:30] field: Dragapult (606/03)=0.36, Dragapult_Dusknoir (606/05)=0.05, N_s_Zoroark (606/16)=0.04, Basic_Box (584/19)=0.03, Alakazam_Dudunsparce (584/09=0.10, Dragapult_Blaziken (606/01)=0.03, Dragapult (606/11)=0.06, Dragapult_Dusknoir (606/12)=0.29, Basic_Box (584/35)=0.06
+[21:52:30] gen   0  h0: 2 cells best 0.464 (0.507) | s1: 7 cells best 0.157 (0.173) | h2: 2 cells best 0.466 (0.525) | s3: 8 cells best 0.181 (0.227)  surr rank-corr +nan (n=192)  games 1620  49 g/s  33s  [0.6 min]
+[21:53:01] gen   1  h0: 4 cells best 0.542 (0.590) | s1: 9 cells best 0.157 (0.173) | h2: 5 cells best 0.491 (0.544) | s3: 10 cells best 0.235 (0.294)  surr rank-corr +nan (n=480)  games 3348  52 g/s  32s  [1.1 min]
+[21:53:37] gen   2  h0: 5 cells best 0.551 (0.609) | s1: 10 cells best 0.221 (0.270) | h2: 5 cells best 0.515 (0.570) | s3: 13 cells best 0.236 (0.260)  surr rank-corr +0.72 (n=768)  games 5076  51 g/s  35s  [1.7 min]
+[21:54:12]   migrate Dragapult ex / Dudunsparce island 0 -> 1
+[21:54:12]   migrate Mega Dragalge ex / Team Rocket's Chingli island 1 -> 2
+[21:54:12]   migrate Dragapult ex / Dusknoir island 2 -> 3
+[21:54:12]   migrate Team Rocket's Houndoom / Blaziken ex island 3 -> 0
+[21:54:28] field: Dragapult (606/03)=0.30, Dragapult_Dusknoir (606/05)=0.05, N_s_Zoroark (606/16)=0.04, Basic_Box (584/19)=0.03, Alakazam_Dudunsparce (584/09=0.03, Dragapult_Blaziken (606/01)=0.03, Dragapult ex / Dudunsparce=0.06, Dragapult ex / Dudunsparce=0.27, Dragapult ex / Dusknoir=0.21
+[21:54:28] gen   3  h0: 7 cells best 0.509 (0.578) | s1: 14 cells best 0.509 (0.578) | h2: 7 cells best 0.501 (0.543) | s3: 15 cells best 0.501 (0.543)  surr rank-corr +0.67 (n=1056)  games 7512  50 g/s  52s  [2.5 min]
+[21:55:11] gen   4  h0: 8 cells best 0.509 (0.578) | s1: 15 cells best 0.509 (0.578) | h2: 9 cells best 0.501 (0.543) | s3: 15 cells best 0.555 (0.611)  surr rank-corr +0.21 (n=1344)  games 9240  48 g/s  43s  [3.2 min]
+[21:55:52] gen   5  h0: 8 cells best 0.509 (0.578) | s1: 16 cells best 0.509 (0.578) | h2: 10 cells best 0.544 (0.579) | s3: 20 cells best 0.555 (0.611)  surr rank-corr +0.56 (n=1632)  games 10968  48 g/s  41s  [3.9 min]
+[21:56:36]   migrate Dragapult ex / Dudunsparce island 1 -> 2
+[21:56:36]   migrate Dragapult ex / Dusknoir island 3 -> 0
+[21:56:49] field: Dragapult (606/03)=0.36, Dragapult_Dusknoir (606/05)=0.05, N_s_Zoroark (606/16)=0.04, Basic_Box (584/19)=0.03, Alakazam_Dudunsparce (584/09=0.03, Dragapult_Blaziken (606/01)=0.03, Dragapult ex / Dusknoir=0.14, Dragapult ex / Dusknoir=0.06, Dragapult ex / Dudunsparce=0.27
+[21:56:49] gen   6  h0: 9 cells best 0.482 (0.545) | s1: 11 cells best 0.482 (0.545) | h2: 9 cells best 0.482 (0.545) | s3: 17 cells best 0.457 (0.527)  surr rank-corr +0.45 (n=1920)  games 13190  46 g/s  57s  [4.9 min]
+[21:57:33] gen   7  h0: 11 cells best 0.482 (0.545) | s1: 13 cells best 0.482 (0.545) | h2: 11 cells best 0.482 (0.545) | s3: 18 cells best 0.519 (0.570)  surr rank-corr +0.40 (n=2208)  games 14918  45 g/s  44s  [5.6 min]
+[21:58:17] gen   8  h0: 11 cells best 0.506 (0.557) | s1: 14 cells best 0.567 (0.603) | h2: 13 cells best 0.482 (0.545) | s3: 20 cells best 0.519 (0.570)  surr rank-corr +0.23 (n=2496)  games 16646  45 g/s  43s  [6.3 min]
+[21:58:57]   migrate Dragapult ex / Dudunsparce island 0 -> 1
+[21:58:57]   migrate Dragapult ex / Dudunsparce island 1 -> 2
+[21:58:57]   migrate Dragapult ex / Dudunsparce island 2 -> 3
+[21:58:57]   migrate Dragapult ex / Dusknoir island 3 -> 0
+[21:59:15] field: Dragapult (606/03)=0.16, Dragapult_Dusknoir (606/05)=0.05, N_s_Zoroark (606/16)=0.04, Basic_Box (584/19)=0.03, Alakazam_Dudunsparce (584/09=0.03, Dragapult_Blaziken (606/01)=0.03, Dragapult ex / Dudunsparce=0.30, Dragapult ex / Dusknoir=0.06, Dragapult ex / Dusknoir=0.31
+[21:59:15] gen   9  h0: 15 cells best 0.521 (0.576) | s1: 13 cells best 0.494 (0.544) | h2: 11 cells best 0.494 (0.544) | s3: 20 cells best 0.502 (0.545)  surr rank-corr +0.11 (n=2784)  games 19214  45 g/s  58s  [7.3 min]
+[21:59:52] gen  10  h0: 16 cells best 0.521 (0.576) | s1: 13 cells best 0.557 (0.612) | h2: 11 cells best 0.494 (0.544) | s3: 21 cells best 0.502 (0.545)  surr rank-corr +0.41 (n=3072)  games 20942  45 g/s  37s  [7.9 min]
+[22:00:28] gen  11  h0: 18 cells best 0.521 (0.576) | s1: 15 cells best 0.557 (0.612) | h2: 11 cells best 0.497 (0.545) | s3: 22 cells best 0.502 (0.545)  surr rank-corr +0.54 (n=3360)  games 22670  46 g/s  36s  [8.5 min]
+[22:01:09]   migrate Dragapult ex / Dudunsparce island 1 -> 2
+[22:01:09]   migrate Dragapult ex / Budew island 2 -> 3
+[22:01:26] field: Dragapult (606/03)=0.25, Dragapult_Dusknoir (606/05)=0.05, N_s_Zoroark (606/16)=0.04, Basic_Box (584/19)=0.11, Alakazam_Dudunsparce (584/09=0.21, Dragapult_Blaziken (606/01)=0.03, Dragapult ex / Dudunsparce=0.09, Dragapult ex / Dudunsparce=0.17, Dragapult ex / Dusknoir=0.06
+[22:01:26] gen  12  h0: 18 cells best 0.443 (0.514) | s1: 15 cells best 0.506 (0.555) | h2: 11 cells best 0.506 (0.555) | s3: 22 cells best 0.515 (0.574)  surr rank-corr +0.43 (n=3648)  games 25322  46 g/s  57s  [9.5 min]
+[22:02:06] gen  13  h0: 20 cells best 0.510 (0.550) | s1: 17 cells best 0.506 (0.555) | h2: 11 cells best 0.506 (0.555) | s3: 23 cells best 0.515 (0.574)  surr rank-corr +0.54 (n=3936)  games 27050  46 g/s  40s  [10.2 min]
+[22:02:55] gen  14  h0: 20 cells best 0.510 (0.550) | s1: 18 cells best 0.506 (0.555) | h2: 14 cells best 0.506 (0.555) | s3: 23 cells best 0.515 (0.574)  surr rank-corr +0.41 (n=4224)  games 28778  45 g/s  49s  [11.0 min]
+[22:04:02]   migrate Dragapult ex / Dudunsparce island 0 -> 1
+[22:04:02]   migrate Dragapult ex / Budew island 3 -> 0
+[22:04:29] field: Dragapult (606/03)=0.16, Dragapult_Dusknoir (606/05)=0.05, N_s_Zoroark (606/16)=0.04, Basic_Box (584/19)=0.03, Alakazam_Dudunsparce (584/09=0.04, Dragapult_Blaziken (606/01)=0.03, Dragapult ex / Budew=0.19, Dragapult ex / Dudunsparce=0.23, Dragapult ex / Dudunsparce=0.24
+[22:04:29] gen  15  h0: 19 cells best 0.487 (0.541) | s1: 18 cells best 0.487 (0.541) | h2: 13 cells best 0.480 (0.547) | s3: 20 cells best 0.475 (0.534)  surr rank-corr +0.45 (n=4512)  games 31122  43 g/s  93s  [12.5 min]
+[22:05:36] gen  16  h0: 20 cells best 0.487 (0.541) | s1: 18 cells best 0.539 (0.587) | h2: 16 cells best 0.480 (0.547) | s3: 23 cells best 0.475 (0.534)  surr rank-corr +0.23 (n=4800)  games 32850  42 g/s  67s  [13.7 min]
+[22:06:48] gen  17  h0: 20 cells best 0.487 (0.541) | s1: 18 cells best 0.539 (0.587) | h2: 16 cells best 0.480 (0.547) | s3: 24 cells best 0.530 (0.587)  surr rank-corr +0.35 (n=5088)  games 34578  41 g/s  71s  [14.8 min]
+[22:08:22]   migrate Dragapult ex / Dusknoir island 0 -> 1
+[22:08:23]   migrate Dragapult ex / Dudunsparce island 1 -> 2
+[22:08:23]   migrate Dragapult ex / Dusknoir island 2 -> 3
+[22:08:23]   migrate Dragapult ex / Dusknoir island 3 -> 0
+[22:09:17] field: Dragapult (606/03)=0.26, Dragapult_Dusknoir (606/05)=0.05, N_s_Zoroark (606/16)=0.04, Basic_Box (584/19)=0.03, Alakazam_Dudunsparce (584/09=0.08, Dragapult_Blaziken (606/01)=0.03, Dragapult ex / Dudunsparce=0.17, Dragapult ex / Dusknoir=0.24, Dragapult ex / Dusknoir=0.10
+[22:09:18] gen  18  h0: 20 cells best 0.479 (0.529) | s1: 17 cells best 0.512 (0.555) | h2: 17 cells best 0.505 (0.553) | s3: 23 cells best 0.574 (0.617)  surr rank-corr +0.50 (n=5376)  games 37278  38 g/s  150s  [17.3 min]
+[22:09:18] search done: 18 gens, 37278 games, 614 decks, 17.3 min
+[22:09:18] final: 11 decks (5 built, 6 human seeds) vs 9 field decks, 24 units (x2 games) per opponent on fresh seeds
+[22:12:11] verify with search:CKPT,mode=is,sims=16,leaves=4,batch=384: 2 decks x 9 opponents x 2 units
+[22:13:45] verify done in 94s
+[22:13:45] report: C:\Users\A\Downloads\PokemonTCG\.claude\worktrees\agent-a15c2f57846d66583\decks/built/smoke\report.md
+[22:13:45]   best vs Dragapult (606/11) (ancestor seed, evolved field): 56.7% vs 56.9%  diff -0.2 +-8.3
+[22:13:45]   best vs Dragapult (606/11) (ancestor seed, meta only): 58.1% vs 59.1%  diff -1.1 +-10.2
+[22:13:45]   best vs Dragapult_Blaziken (606/06) (best seed overall, evolved field): 56.7% vs 62.1%  diff -5.4 +-8.0
+[22:13:45]   best vs Dragapult_Blaziken (606/06) (best seed overall, meta only): 58.1% vs 54.8%  diff +3.3 +-10.2

@@ -1,0 +1,29 @@
+# Pokemon (20)
+1 Budew [me2pt5-16]
+3 Dragapult ex
+4 Drakloak
+3 Dreepy
+2 Dusclops
+2 Duskull
+1 Fezandipiti ex
+1 Mega Charizard X ex [me2-13]
+1 Meowth ex
+1 Moltres [me2-14]
+1 Patrat [me4-70]
+# Trainer (30)
+3 Boss's Orders
+4 Buddy-Buddy Poffin
+2 Crispin
+1 Dawn
+1 Deluxe Bomb
+1 Judge
+4 Lillie's Determination
+4 Night Stretcher
+4 Poké Pad
+2 Team Rocket's Watchtower
+4 Ultra Ball
+# Energy (10)
+1 Basic Fire Energy
+3 Basic Psychic Energy [sv3pt5-207]
+3 Fire Energy
+3 Psychic Energy

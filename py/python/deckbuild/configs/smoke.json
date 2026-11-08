@@ -1,12 +1,13 @@
 {
   "name": "smoke",
-  "budget_minutes": 16,
+  "budget_minutes": 17,
   "arena": {"n_envs": 384, "threads": 0, "max_batch": 384},
   "islands": {"human": 2, "scratch": 2, "seeds_per_island": 3, "init_pop": 8, "migrate_every": 3},
   "batch": 8,
+  "batch_scratch": 4,
   "oversample": 8,
-  "race": {"rounds": 3, "units": 1, "keep": 2},
-  "field": {"meta": 6, "elites": 3, "refresh_every": 3, "nash_units": 2, "rescore_units": 2},
-  "final": {"top": 4, "units": 24},
+  "race": {"rounds": 3, "units": 2, "keep": 2},
+  "field": {"meta": 6, "elites": 2, "refresh_every": 3, "nash_units": 2, "rescore_units": 4},
+  "final": {"top": 8, "units": 24},
   "verify": {"top": 1, "units": 2, "pilot": "search:CKPT,mode=is,sims=16,leaves=4,batch=384"}
 }

@@ -1,0 +1,31 @@
+# Pokemon (22)
+4 Dragapult ex
+4 Drakloak
+4 Dreepy
+1 Dusclops
+1 Dusknoir
+1 Duskull
+1 Fezandipiti ex
+1 Meowth ex
+2 Moltres [me2-14]
+1 Patrat [me4-70]
+1 Shedinja
+1 Victini [me55-13]
+# Trainer (25)
+3 Boss's Orders
+3 Buddy-Buddy Poffin
+1 Caretaker
+2 Crispin
+1 Judge
+2 Lillie's Determination
+2 Night Stretcher
+4 Poké Pad
+1 Potion
+1 Special Red Card
+1 Strange Timepiece
+3 Ultra Ball
+1 Unfair Stamp
+# Energy (13)
+5 Basic Fire Energy
+4 Fire Energy
+4 Psychic Energy
