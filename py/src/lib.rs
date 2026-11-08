@@ -3,6 +3,7 @@
 
 mod builder_api;
 mod encode;
+mod leakdbg;
 mod search;
 
 use encode::*;
@@ -44,6 +45,8 @@ struct Env {
     rec_dropped: u64,
     /// scheduled match of the current game (builder_api), -1 = random decks
     match_id: i64,
+    /// `PTCG_LEAK_DEBUG`: the current game's start position and actions (leakdbg)
+    trace: Option<Box<leakdbg::Trace>>,
 }
 
 /// One recorded bot decision: the bot seat's own observation (only the used token / action rows) and the
@@ -101,6 +104,9 @@ impl Env {
             self.g.update_info();
         }
         self.decisions = 0;
+        if leakdbg::on() {
+            self.trace = Some(Box::new(leakdbg::Trace { g0: self.g, acts: Vec::new() }));
+        }
     }
 
     fn finish(&mut self, sh: &Shared) {
@@ -147,6 +153,9 @@ impl Env {
                     let a = agent.act(&sh.pool, &self.g, self.legal.as_slice());
                     if self.rec_cap > 0 {
                         self.record_bot(sh, a, k);
+                    }
+                    if let Some(t) = &mut self.trace {
+                        t.acts.push(a);
                     }
                     self.g.step(&sh.pool, a);
                     self.decisions += 1;
@@ -440,6 +449,7 @@ impl VecEnv {
                 rec_cap: 0,
                 rec_dropped: 0,
                 match_id: -1,
+                trace: None,
             })
             .collect();
         let me = VecEnv {
@@ -633,6 +643,9 @@ impl VecEnv {
                     let (pr, pd, pt, pw) = (pr, pd, pt, pw);
                     prefetch_next_game(base, i, n_envs);
                     let a = e.legal.a[acts[i] as usize];
+                    if let Some(t) = &mut e.trace {
+                        t.acts.push(a);
+                    }
                     e.g.step(&sh.pool, a);
                     e.decisions += 1;
                     e.advance(&sh);
@@ -728,7 +741,8 @@ impl VecEnv {
         py.detach(|| {
             tp.install(|| {
                 envs.par_iter_mut()
-                    .map(|e| {
+                    .enumerate()
+                    .map(|(ei, e)| {
                         SCRATCH.with(|sc| {
                             let sc = &mut *sc.borrow_mut();
                             sc.fit(0, 0, sh.pool.len());
@@ -742,6 +756,12 @@ impl VecEnv {
                                 e.g.legal(&sh.pool, &mut e.legal);
                                 let b2 = Bufs::encode(&sh, e, t, am, cnt);
                                 if b2.ti != buf.ti || b2.tf != buf.tf || b2.ai != buf.ai || b2.af != buf.af || b2.mk != buf.mk {
+                                    if leakdbg::on() && !bad {
+                                        let (ta, tb) = ((&buf.ti[..], &buf.tf[..], &buf.ai[..], &buf.af[..], &buf.mk[..]), (&b2.ti[..], &b2.tf[..], &b2.ai[..], &b2.af[..], &b2.mk[..]));
+                                        let mut la = ActList::new();
+                                        orig.legal(&sh.pool, &mut la);
+                                        eprintln!("{}", leakdbg::report(&sh.pool, ei, &orig, &e.g, me, ta, tb, la.as_slice(), e.legal.as_slice(), e.trace.as_deref()));
+                                    }
                                     bad = true;
                                 }
                             }
