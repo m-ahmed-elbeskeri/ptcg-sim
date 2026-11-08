@@ -34,6 +34,8 @@ struct Env {
     ents: Vec<Ent>,
     /// token / action rows written into the shared buffers by the last observe()
     dirty: (usize, usize),
+    /// per token row of this env's `tok_float` buffer: bit c set = 16-float chunk c is not all zero
+    tf_nz: Vec<u8>,
 }
 
 struct Shared {
@@ -106,8 +108,14 @@ impl Env {
     }
 }
 
-#[derive(Clone, Copy)]
 struct SendPtr<T>(*mut T);
+// (not derived: a derive would require T: Copy)
+impl<T> Clone for SendPtr<T> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+impl<T> Copy for SendPtr<T> {}
 unsafe impl<T> Send for SendPtr<T> {}
 unsafe impl<T> Sync for SendPtr<T> {}
 impl<T> SendPtr<T> {
@@ -115,6 +123,30 @@ impl<T> SendPtr<T> {
     unsafe fn slice(self, off: usize, len: usize) -> &'static mut [T] {
         std::slice::from_raw_parts_mut(self.0.add(off), len)
     }
+}
+
+/// Hint the CPU to pull env `i + 1`'s game state into cache while env `i` is being worked on (the next
+/// env of a rayon chunk is usually the next one this thread handles). Only an address is computed, the
+/// memory is not read, so another thread working on env `i + 1` is unaffected.
+#[inline]
+fn prefetch_next_game(base: SendPtr<Env>, i: usize, n: usize) {
+    if i + 1 >= n {
+        return;
+    }
+    #[cfg(target_arch = "x86_64")]
+    // SAFETY: `i + 1 < n` is in bounds of the envs allocation; `addr_of!` makes no reference and
+    // prefetching never faults or changes memory.
+    unsafe {
+        use std::arch::x86_64::{_mm_prefetch, _MM_HINT_T0};
+        let g = std::ptr::addr_of!((*base.0.add(i + 1)).g) as *const i8;
+        let mut o = 0;
+        while o < std::mem::size_of::<Game>() {
+            _mm_prefetch(g.add(o), _MM_HINT_T0);
+            o += 64;
+        }
+    }
+    #[cfg(not(target_arch = "x86_64"))]
+    let _ = (base, i);
 }
 
 /// Vectorised environment: `n_envs` games stepped together on Rust threads.
@@ -235,6 +267,7 @@ impl VecEnv {
                 games: 0,
                 ents: Vec::with_capacity(max_tokens),
                 dirty: (max_tokens, max_actions),
+                tf_nz: vec![0; max_tokens],
             })
             .collect();
         let me = VecEnv {
@@ -318,6 +351,7 @@ impl VecEnv {
         );
         let sh = self.sh.clone();
         let envs = &mut self.envs;
+        let (base, n_envs) = (SendPtr(envs.as_mut_ptr()), envs.len());
         let tp = &self.pool_threads;
         let (dt, da, ml) = py.detach(|| {
             tp.install(|| {
@@ -326,26 +360,45 @@ impl VecEnv {
                     .with_min_len(8)
                     .map(|(i, e)| {
                         let p = p;
+                        prefetch_next_game(base, i, n_envs);
                         // SAFETY: each env writes only its own row of buffers we own and keep alive.
                         let (ti, tf, tl, ai, af, mk, na, st) = unsafe {
                             (
                                 p.0.slice(i * t * NI, t * NI),
                                 p.1.slice(i * t * NF, t * NF),
-                                p.2.slice(i, 1),
+                                &mut p.2.slice(i, 1)[0],
                                 p.3.slice(i * am * NAI, am * NAI),
                                 p.4.slice(i * am * NAF, am * NAF),
                                 p.5.slice(i * am, am),
-                                p.6.slice(i, 1),
-                                p.7.slice(i, 1),
+                                &mut p.6.slice(i, 1)[0],
+                                &mut p.7.slice(i, 1)[0],
                             )
                         };
-                        let dirty = e.dirty;
-                        let (d, da) = encode_env(&sh, e, t, am, ti, tf, ai, af, mk, dirty);
-                        e.dirty = (d.0, e.legal.n.min(am));
-                        tl[0] = d.0 as i32;
-                        na[0] = e.legal.n.min(am) as i32;
-                        st[0] = e.g.actor() as i32;
-                        (d.1 as u64, da as u64, e.legal.n)
+                        SCRATCH.with(|sc| {
+                            let sc = &mut *sc.borrow_mut();
+                            sc.fit(t, am, sh.pool.len());
+                            let r = encode_env(&sh, e, t, am, &mut sc.ti, &mut sc.tf, &mut sc.ai, &mut sc.af, &mut sc.cnt);
+                            let (pn, pna) = e.dirty;
+                            let (pn, pna) = (pn.min(t), pna.min(am));
+                            // copy the scratch rows out (only the chunks that differ); zero what was used last time
+                            sync_rows::<NI, _, _>(ti, &sc.ti, r.n, pn);
+                            sync_tf(tf, &sc.tf, r.n, pn, &mut e.tf_nz);
+                            sync_rows::<NAI, _, _>(ai, &sc.ai, r.na, pna);
+                            sync_rows::<NAF, _, _>(af, &sc.af, r.na, pna);
+                            for (k, m) in mk[..r.na.max(pna)].iter_mut().enumerate() {
+                                set_if(m, k < r.na);
+                            }
+                            // leave the scratch zeroed for the next env
+                            sc.ti[..r.n * NI].fill(0);
+                            sc.tf[..r.n * NF].fill(0.0);
+                            sc.ai[..r.na * NAI].fill(0);
+                            sc.af[..r.na * NAF].fill(0.0);
+                            e.dirty = (r.n, r.na);
+                            set_if(tl, r.n as i32);
+                            set_if(na, r.na as i32);
+                            set_if(st, e.g.actor() as i32);
+                            (r.dropped as u64, r.dropped_actions as u64, e.legal.n)
+                        })
                     })
                     .reduce(|| (0, 0, 0), |a, b| (a.0 + b.0, a.1 + b.1, a.2.max(b.2)))
             })
@@ -374,7 +427,11 @@ impl VecEnv {
     fn step<'py>(&mut self, py: Python<'py>, actions: &Bound<'py, PyAny>) -> PyResult<Bound<'py, PyDict>> {
         let acts: Vec<i64> = match actions.extract::<numpy::PyReadonlyArray1<i64>>() {
             Ok(a) => a.as_slice()?.to_vec(),
-            Err(_) => actions.extract::<Vec<i64>>()?,
+            // int32 arrays: the same values the generic sequence path below reads, without a Python object per element
+            Err(_) => match actions.extract::<numpy::PyReadonlyArray1<i32>>() {
+                Ok(a) => a.as_array().iter().map(|&x| x as i64).collect(),
+                Err(_) => actions.extract::<Vec<i64>>()?,
+            },
         };
         let n = self.envs.len();
         if acts.len() != n {
@@ -397,10 +454,12 @@ impl VecEnv {
         let pd = SendPtr(done.as_mut_ptr());
         let pt = SendPtr(turns.as_mut_ptr());
         let pw = SendPtr(winner.as_mut_ptr());
+        let (base, n_envs) = (SendPtr(envs.as_mut_ptr()), envs.len());
         py.detach(|| {
             tp.install(|| {
                 envs.par_iter_mut().enumerate().with_min_len(8).for_each(|(i, e)| {
                     let (pr, pd, pt, pw) = (pr, pd, pt, pw);
+                    prefetch_next_game(base, i, n_envs);
                     let a = e.legal.a[acts[i] as usize];
                     e.g.step(&sh.pool, a);
                     e.decisions += 1;
@@ -498,23 +557,26 @@ impl VecEnv {
             tp.install(|| {
                 envs.par_iter_mut()
                     .map(|e| {
-                        let mut buf = Bufs::new(t, am);
-                        encode_env(&sh, e, t, am, &mut buf.ti, &mut buf.tf, &mut buf.ai, &mut buf.af, &mut buf.mk, (0, 0));
-                        let me = e.g.actor();
-                        let orig = e.g;
-                        let mut bad = false;
-                        for k in 0..samples {
-                            let mut b2 = Bufs::new(t, am);
-                            e.g = orig.determinize(me, e.rng.next() ^ k as u64);
-                            e.g.legal(&sh.pool, &mut e.legal);
-                            encode_env(&sh, e, t, am, &mut b2.ti, &mut b2.tf, &mut b2.ai, &mut b2.af, &mut b2.mk, (0, 0));
-                            if b2.ti != buf.ti || b2.tf != buf.tf || b2.ai != buf.ai || b2.af != buf.af || b2.mk != buf.mk {
-                                bad = true;
+                        SCRATCH.with(|sc| {
+                            let sc = &mut *sc.borrow_mut();
+                            sc.fit(0, 0, sh.pool.len());
+                            let cnt = &mut sc.cnt;
+                            let buf = Bufs::encode(&sh, e, t, am, cnt);
+                            let me = e.g.actor();
+                            let orig = e.g;
+                            let mut bad = false;
+                            for k in 0..samples {
+                                e.g = orig.determinize(me, e.rng.next() ^ k as u64);
+                                e.g.legal(&sh.pool, &mut e.legal);
+                                let b2 = Bufs::encode(&sh, e, t, am, cnt);
+                                if b2.ti != buf.ti || b2.tf != buf.tf || b2.ai != buf.ai || b2.af != buf.af || b2.mk != buf.mk {
+                                    bad = true;
+                                }
                             }
-                        }
-                        e.g = orig;
-                        e.g.legal(&sh.pool, &mut e.legal);
-                        bad as usize
+                            e.g = orig;
+                            e.g.legal(&sh.pool, &mut e.legal);
+                            bad as usize
+                        })
                     })
                     .sum()
             })
@@ -571,29 +633,153 @@ impl Bufs {
     fn new(t: usize, am: usize) -> Bufs {
         Bufs { ti: vec![0; t * NI], tf: vec![0.0; t * NF], ai: vec![0; am * NAI], af: vec![0.0; am * NAF], mk: vec![false; am] }
     }
+    /// A fresh encoding of env `e` (leak_check).
+    fn encode(sh: &Shared, e: &mut Env, t: usize, am: usize, cnt: &mut [u16]) -> Bufs {
+        let mut b = Bufs::new(t, am);
+        let r = encode_env(sh, e, t, am, &mut b.ti, &mut b.tf, &mut b.ai, &mut b.af, cnt);
+        b.mk[..r.na].fill(true);
+        b
+    }
 }
 
-/// Encode env `e`'s acting seat into one row of buffers. Returns ((tokens written, tokens dropped), actions dropped).
+/// Per-thread encoding scratch: one env's rows and the card-count table (one counter per card id), all
+/// zero between uses.
+struct Scratch {
+    t: usize,
+    am: usize,
+    ti: Vec<i32>,
+    tf: Vec<f32>,
+    ai: Vec<i32>,
+    af: Vec<f32>,
+    cnt: Vec<u16>,
+}
+impl Scratch {
+    fn fit(&mut self, t: usize, am: usize, n_cards: usize) {
+        if self.cnt.len() != n_cards {
+            self.cnt = vec![0; n_cards];
+        }
+        if self.t < t {
+            self.t = t;
+            self.ti = vec![0; t * NI];
+            self.tf = vec![0.0; t * NF];
+        }
+        if self.am < am {
+            self.am = am;
+            self.ai = vec![0; am * NAI];
+            self.af = vec![0.0; am * NAF];
+        }
+    }
+}
+thread_local! {
+    static SCRATCH: std::cell::RefCell<Scratch> = std::cell::RefCell::new(Scratch {
+        t: 0,
+        am: 0,
+        ti: Vec::new(),
+        tf: Vec::new(),
+        ai: Vec::new(),
+        af: Vec::new(),
+        cnt: Vec::new(),
+    });
+}
+
+#[inline]
+fn set_if<T: PartialEq + Copy>(d: &mut T, v: T) {
+    if *d != v {
+        *d = v;
+    }
+}
+
+/// i32 / f32: viewed as u32 so that floats compare by bit pattern (byte identity, not float equality).
+trait Bits32: Copy {}
+impl Bits32 for i32 {}
+impl Bits32 for f32 {}
+#[inline]
+fn bits<T: Bits32>(x: &[T]) -> &[u32] {
+    // SAFETY: i32 / f32 have the size and alignment of u32, and every bit pattern is valid for all three
+    unsafe { std::slice::from_raw_parts(x.as_ptr() as *const u32, x.len()) }
+}
+#[inline]
+fn bits_mut<T: Bits32>(x: &mut [T]) -> &mut [u32] {
+    // SAFETY: as in `bits`
+    unsafe { std::slice::from_raw_parts_mut(x.as_mut_ptr() as *mut u32, x.len()) }
+}
+
+/// Make rows `0..max(n, prev)` of `dst` (rows of W values) equal to `src` rows `0..n` followed by zero
+/// rows, writing only the 64-byte chunks that differ: unchanged memory is read but never dirtied.
+/// Rows from `max(n, prev)` on are zero already (nothing past `prev` was written last time).
+#[inline]
+fn sync_rows<const W: usize, D: Bits32, S: Bits32>(dst: &mut [D], src: &[S], n: usize, prev: usize) {
+    const C: usize = 16;
+    let (d, s) = (bits_mut(dst), bits(src));
+    let used = n * W;
+    for (dc, sc) in d[..used].chunks_mut(C).zip(s[..used].chunks(C)) {
+        if dc != sc {
+            dc.copy_from_slice(sc);
+        }
+    }
+    if prev > n {
+        for dc in d[used..prev * W].chunks_mut(C) {
+            if dc.iter().any(|&x| x != 0) {
+                dc.fill(0);
+            }
+        }
+    }
+}
+
+/// `sync_rows::<NF>` for `tok_float`, which is mostly zeros (CARD / HIDDEN / DECKLIST tokens use only
+/// the first chunk): `nz` records which 16-float chunks of each row hold non-zero data (the buffers are
+/// only ever written here), so a chunk that is zero before and after is not even read.
+#[inline]
+fn sync_tf(dst: &mut [f32], src: &[f32], n: usize, prev: usize, nz: &mut [u8]) {
+    const C: usize = 16;
+    const NCH: usize = NF.div_ceil(C);
+    const _: () = assert!(NCH <= 8);
+    let (d, s) = (bits_mut(dst), bits(src));
+    for r in 0..n.max(prev) {
+        let mut m = nz[r];
+        for c in 0..NCH {
+            let (lo, hi) = (r * NF + c * C, (r * NF + (c + 1) * C).min((r + 1) * NF));
+            let dc = &mut d[lo..hi];
+            let old = m & (1 << c) != 0;
+            if r < n && s[lo..hi].iter().any(|&x| x != 0) {
+                let sc = &s[lo..hi];
+                if !old || dc != sc {
+                    dc.copy_from_slice(sc);
+                }
+                m |= 1 << c;
+            } else if old {
+                dc.fill(0);
+                m &= !(1 << c);
+            }
+        }
+        nz[r] = m;
+    }
+}
+
+/// What `encode_env` wrote.
+struct Enc {
+    /// tokens written / dropped
+    n: usize,
+    dropped: usize,
+    /// action rows written / legal actions that did not fit
+    na: usize,
+    dropped_actions: usize,
+}
+
+/// Encode env `e`'s acting seat into one row of buffers, which must be all zero (`cnt` too: it is left zeroed).
 #[allow(clippy::too_many_arguments)]
-/// Only the first `dirty` (token rows, action rows) are cleared: the rest is still zero from before.
-fn encode_env(sh: &Shared, e: &mut Env, t: usize, am: usize, ti: &mut [i32], tf: &mut [f32], ai: &mut [i32], af: &mut [f32], mk: &mut [bool], dirty: (usize, usize)) -> ((usize, usize), usize) {
-    let (dt, da) = (dirty.0.min(t), dirty.1.min(am));
-    ti[..dt * NI].fill(0);
-    tf[..dt * NF].fill(0.0);
-    ai[..da * NAI].fill(0);
-    af[..da * NAF].fill(0.0);
-    mk[..da].fill(false);
+fn encode_env(sh: &Shared, e: &mut Env, t: usize, am: usize, ti: &mut [i32], tf: &mut [f32], ai: &mut [i32], af: &mut [f32], cnt: &mut [u16]) -> Enc {
     let me = e.g.actor();
     let list = &sh.lists[e.decks[me]];
-    let mut w = Writer { ti, tf, n: 0, max: t, dropped: 0, ents: &mut e.ents };
+    let mut w = Writer { ti, tf, n: 0, max: t, dropped: 0, ents: &mut e.ents, cnt, hand: (0, 0), poke: [-1; 2 * N_SLOTS] };
     encode_obs(&sh.pool, &e.g, me, list, &mut w);
-    let (n, dropped) = (w.n, w.dropped);
+    let (n, dropped, hand, poke) = (w.n, w.dropped, w.hand, w.poke);
+    let lk = Look { ents: &e.ents, hand, poke };
     let na = e.legal.n.min(am);
     for k in 0..na {
-        encode_action(&sh.pool, &e.g, me, &e.legal.a[k], &e.ents, &mut ai[k * NAI..(k + 1) * NAI], &mut af[k * NAF..(k + 1) * NAF]);
-        mk[k] = true;
+        encode_action(&sh.pool, &e.g, me, &e.legal.a[k], &lk, &mut ai[k * NAI..(k + 1) * NAI], &mut af[k * NAF..(k + 1) * NAF]);
     }
-    ((n, dropped), e.legal.n - na)
+    Enc { n, dropped, na, dropped_actions: e.legal.n - na }
 }
 
 /// Layout constants for Python code.

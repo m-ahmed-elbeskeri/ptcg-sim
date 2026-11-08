@@ -113,37 +113,48 @@ pub struct Ent {
     pub tok: u16,
 }
 
-/// Small multiset of card ids in first-appearance order.
-struct Agg {
-    ids: [u16; 64],
-    cnt: [u16; 64],
-    n: usize,
-}
-impl Agg {
-    fn new() -> Agg {
-        Agg { ids: [0; 64], cnt: [0; 64], n: 0 }
+/// Aggregate `cs` into distinct ids in first-appearance order (at most 64 distinct ids: later new ids are
+/// ignored), counting copies in `cnt` (indexed by card id, all zero on entry; the caller zeroes the
+/// returned ids' counters when done). Returns the number of distinct ids written to `ids`.
+/// Every id of `cs` must be `< cnt.len()` (see `fits`).
+#[inline]
+fn agg(cnt: &mut [u16], ids: &mut [u16; 64], mut n: usize, cs: &[u16]) -> usize {
+    for &c in cs {
+        let x = &mut cnt[c as usize];
+        if *x == 0 {
+            if n == 64 {
+                continue;
+            }
+            ids[n] = c;
+            n += 1;
+        }
+        *x += 1;
     }
-    #[inline]
-    fn add(&mut self, c: u16) {
-        for i in 0..self.n {
-            if self.ids[i] == c {
-                self.cnt[i] += 1;
-                return;
+    n
+}
+
+/// All ids of `cs` index the count table (always true for zones of pool cards).
+#[inline]
+fn fits(cnt: &[u16], cs: &[u16]) -> bool {
+    cs.iter().all(|&c| (c as usize) < cnt.len())
+}
+
+/// `agg` without the table (linear search; any ids): copies per id in `cnts`.
+fn agg_slow(ids: &mut [u16; 64], cnts: &mut [u16; 64], mut n: usize, cs: &[u16]) -> usize {
+    'outer: for &c in cs {
+        for i in 0..n {
+            if ids[i] == c {
+                cnts[i] += 1;
+                continue 'outer;
             }
         }
-        if self.n < 64 {
-            self.ids[self.n] = c;
-            self.cnt[self.n] = 1;
-            self.n += 1;
+        if n < 64 {
+            ids[n] = c;
+            cnts[n] = 1;
+            n += 1;
         }
     }
-    fn of(cs: &[u16]) -> Agg {
-        let mut a = Agg::new();
-        for &c in cs {
-            a.add(c);
-        }
-        a
-    }
+    n
 }
 
 pub struct Writer<'a> {
@@ -154,6 +165,12 @@ pub struct Writer<'a> {
     /// tokens that did not fit
     pub dropped: usize,
     pub ents: &'a mut Vec<Ent>,
+    /// card-count scratch table, one counter per pool card id (all zero; left zeroed)
+    pub cnt: &'a mut [u16],
+    /// `ents[hand.0..hand.1]` are the HAND tokens (filled by `encode_obs`)
+    pub hand: (usize, usize),
+    /// Pokémon token per (owner * N_SLOTS + slot), -1 none (filled by `encode_obs`)
+    pub poke: [i32; 2 * N_SLOTS],
 }
 impl<'a> Writer<'a> {
     /// Start a token; None if full.
@@ -172,14 +189,33 @@ impl<'a> Writer<'a> {
     fn f(&mut self, k: usize) -> &mut [f32] {
         &mut self.tf[k * NF..(k + 1) * NF]
     }
+    /// One aggregated CARD token per distinct card of `cs` (first-appearance order, at most 64).
     fn cards(&mut self, z: i32, owner: u8, slot: u8, cs: &[u16]) {
-        let a = Agg::of(cs);
-        for i in 0..a.n {
-            let s1 = if z == zone::ATTACHED { slot as i32 + 1 } else { 0 };
-            if let Some(k) = self.tok([kind::CARD, a.ids[i] as i32 + 1, z, owner as i32, s1, 0, 0, 0]) {
-                self.f(k)[0] = a.cnt[i] as f32 / 4.0;
-                self.ents.push(Ent { zone: z, owner, slot, card: a.ids[i], tok: k as u16 });
+        let s1 = if z == zone::ATTACHED { slot as i32 + 1 } else { 0 };
+        if cs.len() == 1 {
+            self.card_tok(z, owner, slot, s1, cs[0], 1);
+            return;
+        }
+        let mut ids = [0u16; 64];
+        if fits(self.cnt, cs) {
+            let n = agg(self.cnt, &mut ids, 0, cs);
+            for &c in &ids[..n] {
+                let cnt = std::mem::take(&mut self.cnt[c as usize]);
+                self.card_tok(z, owner, slot, s1, c, cnt);
             }
+        } else {
+            let mut cnts = [0u16; 64];
+            let n = agg_slow(&mut ids, &mut cnts, 0, cs);
+            for i in 0..n {
+                self.card_tok(z, owner, slot, s1, ids[i], cnts[i]);
+            }
+        }
+    }
+    #[inline]
+    fn card_tok(&mut self, z: i32, owner: u8, slot: u8, s1: i32, c: u16, cnt: u16) {
+        if let Some(k) = self.tok([kind::CARD, c as i32 + 1, z, owner as i32, s1, 0, 0, 0]) {
+            self.f(k)[0] = cnt as f32 / 4.0;
+            self.ents.push(Ent { zone: z, owner, slot, card: c, tok: k as u16 });
         }
     }
     fn hidden(&mut self, z: i32, owner: u8, n: usize) {
@@ -202,6 +238,7 @@ pub fn encode_obs(pool: &Pool, g: &Game, me: usize, decklist: &[(u16, u8)], w: &
     let choosing = g.phase == Phase::Choose(me as u8);
     let ch = &g.choice;
     w.ents.clear();
+    w.poke = [-1; 2 * N_SLOTS];
 
     // ---- game token
     {
@@ -295,6 +332,7 @@ pub fn encode_obs(pool: &Pool, g: &Game, me: usize, decklist: &[(u16, u8)], w: &
             let z = if active { zone::ACTIVE } else { zone::BENCH };
             let Some(k) = w.tok([kind::POKEMON, top as i32 + 1, z, rel as i32, s as i32 + 1, c1(sl.tool), under1, under2]) else { continue };
             w.ents.push(Ent { zone: z, owner: rel, slot: s as u8, card: top, tok: k as u16 });
+            w.poke[rel as usize * N_SLOTS + s] = k as i32;
             let cd = pool.card(top);
             let hp = g.hp(pool, q, s);
             let rc = g.retreat_cost_of(pool, q, sl);
@@ -370,7 +408,9 @@ pub fn encode_obs(pool: &Pool, g: &Game, me: usize, decklist: &[(u16, u8)], w: &
         w.cards(zone::PENDING, (ch.who as usize != me) as u8, 0, &[ch.pending]);
     }
     // my hand
+    let h0 = w.ents.len();
     w.cards(zone::HAND, 0, 0, g.p[me].hand.as_slice());
+    w.hand = (h0, w.ents.len());
     // what my current decision lets me look at (my deck while searching it, a revealed hand, …)
     let mut opp_hand_revealed = false;
     if choosing && ch.kind == ChoiceKind::PickCard {
@@ -429,17 +469,34 @@ pub fn encode_obs(pool: &Pool, g: &Game, me: usize, decklist: &[(u16, u8)], w: &
     // ---- my decklist: copies total / still in deck or prizes
     {
         let pl = &g.p[me];
-        let mut rest = Agg::of(pl.deck.as_slice());
-        for &c in pl.prizes.as_slice() {
-            rest.add(c);
-        }
+        let (deck, prizes) = (pl.deck.as_slice(), pl.prizes.as_slice());
+        let mut ids = [0u16; 64];
+        let mut cnts = [0u16; 64];
+        let table = fits(w.cnt, deck) && fits(w.cnt, prizes);
+        let nr = if table {
+            let nr = agg(w.cnt, &mut ids, 0, deck);
+            agg(w.cnt, &mut ids, nr, prizes)
+        } else {
+            let nr = agg_slow(&mut ids, &mut cnts, 0, deck);
+            agg_slow(&mut ids, &mut cnts, nr, prizes)
+        };
         for &(c, n) in decklist {
-            let left = rest.ids[..rest.n].iter().position(|&x| x == c).map_or(0, |i| rest.cnt[i]);
+            let left = if table {
+                // an id outside the table is in neither zone
+                w.cnt.get(c as usize).copied().unwrap_or(0)
+            } else {
+                ids[..nr].iter().position(|&x| x == c).map_or(0, |i| cnts[i])
+            };
             if let Some(k) = w.tok([kind::DECKLIST, c as i32 + 1, zone::DECKLIST, 0, 0, 0, 0, 0]) {
                 let f = w.f(k);
                 f[0] = n as f32 / 4.0;
                 f[1] = left as f32 / 4.0;
                 w.ents.push(Ent { zone: zone::DECKLIST, owner: 0, slot: 0, card: c, tok: k as u16 });
+            }
+        }
+        if table {
+            for &c in &ids[..nr] {
+                w.cnt[c as usize] = 0;
             }
         }
     }
@@ -454,12 +511,34 @@ fn find(ents: &[Ent], z: i32, owner: u8, slot: Option<u8>, card: Option<u16>) ->
         .map_or(-1, |e| e.tok as i32)
 }
 
-fn poke_tok(ents: &[Ent], owner: u8, slot: u8) -> i32 {
-    ents.iter().find(|e| (e.zone == zone::ACTIVE || e.zone == zone::BENCH) && e.owner == owner && e.slot == slot).map_or(-1, |e| e.tok as i32)
+/// Token lookups for action pointers, built by `encode_obs` (same answers as scanning `ents`).
+pub struct Look<'a> {
+    pub ents: &'a [Ent],
+    /// `ents[hand.0..hand.1]`: the HAND tokens (the only HAND entries in `ents`)
+    pub hand: (usize, usize),
+    /// Pokémon token per owner * N_SLOTS + slot (-1 none)
+    pub poke: [i32; 2 * N_SLOTS],
+}
+impl Look<'_> {
+    /// = find(ents, zone::HAND, 0, None, Some(c))
+    #[inline]
+    fn hand_tok(&self, c: u16) -> i32 {
+        self.ents[self.hand.0..self.hand.1].iter().find(|e| e.card == c).map_or(-1, |e| e.tok as i32)
+    }
+    /// The Pokémon token of (owner, slot), -1 none.
+    #[inline]
+    fn poke_tok(&self, owner: u8, slot: u8) -> i32 {
+        if (slot as usize) < N_SLOTS && owner < 2 {
+            self.poke[owner as usize * N_SLOTS + slot as usize]
+        } else {
+            -1
+        }
+    }
 }
 
 /// Encode legal action `a` for seat `me` (the actor) into one action token.
-pub fn encode_action(pool: &Pool, g: &Game, me: usize, a: &Action, ents: &[Ent], ai: &mut [i32], af: &mut [f32]) {
+pub fn encode_action(pool: &Pool, g: &Game, me: usize, a: &Action, lk: &Look, ai: &mut [i32], af: &mut [f32]) {
+    let ents = lk.ents;
     let pl = &g.p[me];
     let op = 1 - me;
     let choosing = matches!(g.phase, Phase::Choose(_));
@@ -473,7 +552,8 @@ pub fn encode_action(pool: &Pool, g: &Game, me: usize, a: &Action, ents: &[Ent],
             NONE
         }
     };
-    let hand_tok = |c: u16| find(ents, zone::HAND, 0, None, Some(c));
+    let hand_tok = |c: u16| lk.hand_tok(c);
+    let poke_tok = |_: &[Ent], owner: u8, slot: u8| lk.poke_tok(owner, slot);
     // (src card, src tok, tgt side 0/1/2, tgt slot, option index+1)
     let mut src = NONE;
     let mut stok = -1;
