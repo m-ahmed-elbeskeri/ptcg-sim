@@ -4,7 +4,7 @@ full games against several bot kinds run to the end with random human actions, w
     python -I py/python/play/server.py --port 8766 &      # then
     python -I py/tests/play_check.py --url http://127.0.0.1:8766 [--games 6] [--bots net,heuristic,search]
 
-Also checks per response: the opponent's hand is never listed, the action indices are 0..n-1, the bot win
+Also checks per response: the opponent's hand is never listed (also in the playback `steps`), the action indices are 0..n-1, the bot win
 estimate is in [0, 1], and the game ends with a result and reason.
 """
 import argparse
@@ -26,9 +26,23 @@ def post(url, body):
         return json.loads(r.read())
 
 
-def check_state(st):
+def check_state(st, acted=False):
     v = st["view"]
     assert v["opp"]["hand"] is None, "opponent hand leaked"
+    # playback steps: one per move of the request (the human's first), each with the human's view
+    steps = st.get("steps")
+    assert isinstance(steps, list), "no steps"
+    if acted:
+        assert steps and steps[0]["log"]["who"] == "you", steps[:1]
+    for s in steps:
+        assert s["log"]["who"] in ("you", "bot", "sys") and s["log"]["text"]
+        sv = s["view"]
+        assert sv["opp"]["hand"] is None, "opponent hand leaked in a step"
+        assert sv["seat"] == v["seat"]
+        if not sv["over"] and sv["phase"] == "setup":
+            assert all(p.get("face_down") for p in sv["opp"]["pokemon"]), "setup Pokémon not face down"
+    if steps and not st["over"]:
+        assert steps[-1]["view"]["turn"] == v["turn"]
     assert [a["i"] for a in v["actions"]] == list(range(len(v["actions"])))
     if st["bot_win"] is not None:
         assert 0.0 <= st["bot_win"] <= 1.0
@@ -81,7 +95,7 @@ def main():
             pref = [x["i"] for x in acts if x["verb"] in ("attack",)]
             i = rng.choice(pref) if pref and rng.random() < 0.7 else rng.randrange(len(acts))
             st = post(u + "/api/act", {"game": gid, "action": i})
-            check_state(st)
+            check_state(st, acted=True)
             logn = st["log_len"]
             moves += 1
             if moves > 3000:

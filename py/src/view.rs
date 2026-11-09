@@ -16,7 +16,7 @@
 
 use crate::encode::{verb, VERB_NAMES};
 use crate::VecEnv;
-use ptcg::cards::{Kind, Pool, Src, ALL_TYPES, N_TYPES};
+use ptcg::cards::{Kind, Pool, Src, Target, ALL_TYPES, N_TYPES};
 use ptcg::state::*;
 use pyo3::exceptions::{PyIndexError, PyValueError};
 use pyo3::prelude::*;
@@ -299,6 +299,55 @@ fn player_view(pool: &Pool, g: &Game, me: usize, q: usize, legal: Option<&[Actio
     })
 }
 
+/// Structured fields of one legal action of the acting seat `me` (for direct manipulation in the UI):
+/// `hand` (index in `me`'s hand) + `card` (its id), the target Pokémon as `side` ("you" / "opp") + `slot`,
+/// `attack` (index into the attacker's attacks) + `attacker` (card id), Trainer `mode`, `opt` / `amount` of a
+/// PickOpt, and `card` of a Pick. Only names what `describe()` already names (no hidden information).
+fn act_fields(pool: &Pool, g: &Game, me: usize, a: Action) -> Value {
+    let pl = &g.p[me];
+    let hc = |h: u8| pl.hand.c.get(h as usize).copied().unwrap_or(NONE);
+    let hand = |h: u8| json!({"hand": h, "card": hc(h)});
+    let own = |s: u8| json!({"side": "you", "slot": s});
+    let both = |h: u8, side: &str, s: u8| json!({"hand": h, "card": hc(h), "side": side, "slot": s});
+    match a {
+        Action::SetupActive(h) | Action::SetupBench(h) | Action::PlayBasic(h) | Action::HandAbility(h) => hand(h),
+        Action::Evolve(h, s) | Action::Attach(h, s) => both(h, "you", s),
+        Action::Trainer(h, tm) => {
+            let c = hc(h);
+            if c == NONE {
+                return hand(h);
+            }
+            let d = pool.card(c);
+            let (t, m) = (tm & 31, (tm >> 5) as usize);
+            let target = if d.modes.is_empty() { d.target } else { d.mode_targets[m.min(d.modes.len() - 1)] };
+            let mut v = match target {
+                Target::None => hand(h),
+                Target::OppBench | Target::OppWithEnergy | Target::OppToolOrSpecial => both(h, "opp", t),
+                _ => both(h, "you", t),
+            };
+            if !d.modes.is_empty() {
+                v["mode"] = json!(m);
+            }
+            v
+        }
+        Action::Ability(s) | Action::Retreat(s) | Action::Promote(s) | Action::DiscardFossil(s) => own(s),
+        Action::Attack(i) => {
+            let (c, k) = g.attack_of(i);
+            json!({"attack": k, "attacker": if c == NONE { Value::Null } else { json!(c) }})
+        }
+        Action::Pick(c) => json!({"card": c}),
+        Action::PickSlot(code) => json!({"side": if code >> 4 == 0 { "you" } else { "opp" }, "slot": code & 15}),
+        Action::PickOpt(k) => {
+            let mut v = json!({"opt": k});
+            if g.choice.kind == ChoiceKind::PickAmount {
+                v["amount"] = json!(g.choice.lo as u16 + k as u16);
+            }
+            v
+        }
+        _ => json!({}),
+    }
+}
+
 /// The view of seat `me` (see the module doc). `legal`: the legal actions when `me` acts (`max_actions`
 /// first ones are offered), else empty.
 pub fn view(pool: &Pool, g: &Game, me: usize, legal: &[Action], max_actions: usize) -> Value {
@@ -340,7 +389,18 @@ pub fn view(pool: &Pool, g: &Game, me: usize, legal: &[Action], max_actions: usi
         }
     }
     let actions: Vec<Value> = if acting {
-        legal.iter().take(max_actions).enumerate().map(|(i, &a)| json!({"i": i, "text": g.describe(pool, a), "verb": VERB_NAMES[verb(&a) as usize]})).collect()
+        legal
+            .iter()
+            .take(max_actions)
+            .enumerate()
+            .map(|(i, &a)| {
+                let mut v = json!({"i": i, "text": g.describe(pool, a), "verb": VERB_NAMES[verb(&a) as usize]});
+                if let (Value::Object(m), Value::Object(x)) = (&mut v, act_fields(pool, g, me, a)) {
+                    m.extend(x);
+                }
+                v
+            })
+            .collect()
     } else {
         vec![]
     };

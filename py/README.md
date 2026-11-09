@@ -110,8 +110,10 @@ with or without them (`equiv_check.py --probe --search-probe --view-probe` vs th
   usable, turn flags), own hand, opponent hand count + the cards the seat has seen, deck counts + known positions,
   Prizes left + face-up / looked-at Prizes, discard piles, Stadium, in-flight / pending card, the cards the current
   pick looks at, held cards, turn / phase / whose turn / Supporter / Energy / retreat flags, a prompt describing the
-  pending decision, and (when the seat acts) the first `max_actions` legal actions with `describe()` text and verb.
-  `final_=True` returns the last finished game (see `keep_final`) with `end_reason`.
+  pending decision, and (when the seat acts) the first `max_actions` legal actions with `describe()` text and verb,
+  plus structured fields for the UI's direct manipulation: `hand` + `card` (the hand card it plays), `side`
+  ("you" / "opp") + `slot` (the target Pokémon), `attack` + `attacker`, Trainer `mode`, `opt` / `amount` (PickOpt),
+  `card` (Pick). They only name what `describe()` already names. `final_=True` returns the last finished game (see `keep_final`) with `end_reason`.
 - **`keep_final(env, on)`**: each env keeps a copy of its last finished game (off by default).
 - **`cards_json(env) -> str`**: static metadata of every pool card (id, key = printing id, name, kind, HP, attacks…).
 - **`view_leak_check(env, samples=4, seat=None, seed=0) -> int`**: envs whose view changes when the seat's hidden

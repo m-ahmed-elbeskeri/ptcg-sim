@@ -8,31 +8,70 @@
 </head>
 <body>
 <header id="top">
-  <div class="brand">PTCG <span>vs bot</span></div>
-  <div id="status" class="status">No game</div>
-  <div id="meter" class="meter hidden" title="Network value head on your observation: the bot's estimated chance to win">
-    <span class="lbl">Bot win</span><div class="bar"><div id="meterFill"></div></div><span id="meterTxt">-</span>
+  <div class="brand"><span class="logo"></span>PTCG <span>vs bot</span></div>
+  <div id="matchup" class="matchup">Connecting…</div>
+  <div id="turnPill" class="turnPill hidden"></div>
+  <div class="spacer"></div>
+  <div id="meter" class="meter hidden" title="The network's estimate of each side's chance to win (value head, from your observation)">
+    <span class="mLbl you">You <b id="meterYou">-</b></span>
+    <div class="bar"><div id="meterFill"></div></div>
+    <span class="mLbl bot"><b id="meterBot">-</b> Bot</span>
+    <svg id="spark" class="spark" viewBox="0 0 80 20" preserveAspectRatio="none"></svg>
   </div>
-  <button id="btnNew">New game</button>
+  <div class="seg" id="speedSeg" title="Bot move playback speed">
+    <button data-speed="0">Instant</button><button data-speed="1">Normal</button><button data-speed="2">Slow</button>
+  </div>
+  <button id="btnTheme" class="icon ghost" title="Light / dark theme">◐</button>
+  <button id="btnHelp" class="icon ghost" title="Keyboard shortcuts (?)">?</button>
   <button id="btnResign" class="ghost" disabled>Resign</button>
+  <button id="btnNew">New game</button>
 </header>
 
 <main id="main">
-  <section id="board">
-    <div class="side opp" id="oppSide"></div>
-    <div class="mid" id="midRow"></div>
-    <div class="side you" id="youSide"></div>
-    <div class="handRow"><div class="lbl">Your hand <span id="handCount"></span></div><div id="hand" class="hand"></div></div>
+  <section id="board" class="board">
+    <div class="row benchRow opp" id="oppBench"></div>
+    <div class="row activeRow opp" id="oppActive"></div>
+    <div class="midline" id="midline"></div>
+    <div class="row activeRow you" id="youActive"></div>
+    <div class="row benchRow you" id="youBench"></div>
+    <div class="handRow" id="handRow">
+      <div id="hand" class="hand"></div>
+      <div class="primary" id="primary"></div>
+    </div>
+    <div id="stadium" class="stadiumSpot"></div>
+    <div id="caption" class="caption hidden"></div>
+    <div id="banner" class="banner hidden"></div>
+    <div id="fx" class="fx"></div>
   </section>
 
   <aside id="panel">
-    <div id="prompt" class="prompt">Start a new game.</div>
-    <div id="looking" class="looking hidden"></div>
-    <div id="actions" class="actions"></div>
-    <div id="detail" class="detail"><div class="muted">Click any card to see its full text.</div></div>
-    <div class="logWrap"><div class="lbl">Game log</div><div id="log" class="log"></div></div>
+    <div id="promptBox" class="promptBox">
+      <div id="prompt" class="prompt">Start a new game.</div>
+      <div id="hint" class="hint"></div>
+      <button id="btnAll" class="linkish" title="Every legal action as a list">All actions</button>
+    </div>
+    <div id="allActs" class="allActs hidden"></div>
+    <div id="detail" class="detail"><div class="muted small">Hover a card to zoom; click a card for its full text.</div></div>
+    <div class="logWrap">
+      <div class="lbl">Game log</div>
+      <div id="log" class="log"></div>
+    </div>
   </aside>
 </main>
+
+<div id="menu" class="menu hidden"></div>
+<div id="zoom" class="zoom hidden"></div>
+<div id="toasts" class="toasts"></div>
+
+<div id="choiceDlg" class="modal hidden">
+  <div class="dlg choice">
+    <div class="choiceHead"><h2 id="choiceTitle"></h2><button id="btnPeek" class="ghost small" title="Hide this dialog to look at the board">Look at board</button></div>
+    <div id="choiceSub" class="sub"></div>
+    <div id="choiceBody"></div>
+    <div id="choiceBtns" class="btnrow end"></div>
+  </div>
+</div>
+<button id="btnUnpeek" class="unpeek hidden">Back to the choice</button>
 
 <div id="newDlg" class="modal hidden">
   <div class="dlg">
@@ -53,34 +92,70 @@
       <legend>Bot</legend>
       <label>Strength <select id="botKind"></select></label>
       <label id="simsLbl">Simulations / move <input id="sims" type="number" min="8" max="2000" value="128"></label>
-      <label><input id="showValue" type="checkbox" checked> Show win estimate</label>
+      <label class="chk"><input id="showValue" type="checkbox" checked> Show win estimate</label>
     </fieldset>
     <fieldset>
       <legend>Game</legend>
       <label>Who goes first <select id="first"><option value="random">Coin flip</option><option value="you">You</option><option value="bot">Bot</option></select></label>
       <label>Seed <input id="seed" type="text" placeholder="random"></label>
-      <label><input id="useImages" type="checkbox" checked> Card images (images.pokemontcg.io)</label>
+      <label class="chk"><input id="useImages" type="checkbox" checked> Card images (images.pokemontcg.io)</label>
     </fieldset>
     <div id="netInfo" class="muted small"></div>
-    <div class="row end">
+    <div class="btnrow end">
       <button id="btnCancel" class="ghost">Cancel</button>
-      <button id="btnStart">Start</button>
+      <button id="btnStart">Start game</button>
+    </div>
+  </div>
+</div>
+
+<div id="confirmDlg" class="modal hidden">
+  <div class="dlg center small">
+    <h2 id="confirmTitle"></h2>
+    <p id="confirmText"></p>
+    <div class="btnrow center">
+      <button id="confirmNo" class="ghost">Cancel</button>
+      <button id="confirmYes">OK</button>
     </div>
   </div>
 </div>
 
 <div id="overDlg" class="modal hidden">
-  <div class="dlg center">
+  <div class="dlg center small over">
+    <div id="overBadge" class="overBadge"></div>
     <h2 id="overTitle"></h2>
     <p id="overReason"></p>
-    <div class="row center">
-      <button id="btnAgain">Play again</button>
+    <div id="overStats" class="muted small"></div>
+    <div class="btnrow center">
       <button id="btnClose" class="ghost">Look at the board</button>
+      <button id="btnAgain">Play again</button>
     </div>
   </div>
 </div>
 
-<div id="busy" class="busy hidden"><div class="spinner"></div><span>Bot is thinking…</span></div>
+<div id="helpDlg" class="modal hidden">
+  <div class="dlg small">
+    <h2>How to play</h2>
+    <ul class="help">
+      <li><b>Click a card in your hand</b> to see what it can do. Valid targets on the board glow; click one (or drag the card onto it).</li>
+      <li><b>Attack</b> with the buttons next to your Active Pokémon. Greyed-out attacks say why they can't be used.</li>
+      <li><b>Retreat</b>: click a Benched Pokémon (or the Retreat button) to switch it in.</li>
+      <li><b>Abilities</b>: click the Pokémon with a glowing Ability tag.</li>
+      <li>Every legal move is also under <b>All actions</b> in the side panel.</li>
+    </ul>
+    <table class="keys">
+      <tr><td><kbd>E</kbd></td><td>End turn (asks first if you can still attack)</td></tr>
+      <tr><td><kbd>1</kbd>–<kbd>4</kbd></td><td>Use your Active Pokémon's attack</td></tr>
+      <tr><td><kbd>Space</kbd></td><td>Skip the bot's move playback</td></tr>
+      <tr><td><kbd>Esc</kbd></td><td>Cancel selection / close dialogs</td></tr>
+      <tr><td><kbd>A</kbd></td><td>Toggle the full action list</td></tr>
+      <tr><td><kbd>?</kbd></td><td>This help</td></tr>
+    </table>
+    <div class="btnrow end"><button id="helpClose">Got it</button></div>
+  </div>
+</div>
+
+<div id="loading" class="loading hidden"><div class="spinner big"></div><div id="loadingTxt">Loading…</div></div>
+<div id="busy" class="busy hidden"><div class="spinner"></div><span id="busyTxt">Bot is thinking…</span></div>
 <script src="app.js"></script>
 </body>
 </html>

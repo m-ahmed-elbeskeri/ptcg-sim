@@ -54,6 +54,17 @@ def main():
             assert len(v["you"]["hand"]) == v["you"]["hand_count"]
             descs = env.describe_actions(i)[: int(obs["n_actions"][i])]
             assert [x["text"] for x in v["actions"]] == descs, (i, v["actions"], descs)
+            # structured action fields (UI direct manipulation): consistent with the hand / board
+            for x in v["actions"]:
+                if "hand" in x:
+                    assert v["you"]["hand"][x["hand"]]["id"] == x["card"], x
+                if "slot" in x and x["verb"] != "trainer":
+                    side = v["you"] if x["side"] == "you" else v["opp"]
+                    assert x["slot"] < max(1, len(side["pokemon"])), (x, len(side["pokemon"]))
+                if x["verb"] == "attack":
+                    assert "attack" in x and "attacker" in x, x
+                if x["verb"] in ("evolve", "attach"):
+                    assert x["side"] == "you" and "card" in x, x
             w = json.loads(ptcg_py.view_json(env, i, 1 - v["seat"]))
             assert not w["you_act"] and w["actions"] == []
             assert w["opp"]["hand"] is None

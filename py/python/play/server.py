@@ -13,7 +13,9 @@ The human seat only ever gets `ptcg_py.view_json` (py/src/view.rs): its own view
 (py/tests/view_check.py). One game = a 1-env VecEnv with the two chosen decks and a scheduled seed.
 
 API (JSON): GET /api/info, /api/decks, /api/cards; POST /api/new {...}, /api/act {game, action}, /api/resign {game};
-GET /api/state?game=ID.
+GET /api/state?game=ID. POST responses carry `steps`: one entry per move played during the request (the human's
+move, then each bot move) with the redacted log entry and the human's view right after it, so the UI can replay
+the bot's turn one move at a time.
 """
 import argparse
 import glob
@@ -219,6 +221,7 @@ class Game:
         self.player = b.make(self.bot_kind, self.env, self.sims, self.seed)
         self.evaluator = b.evaluator(self.env) if (b.has_net and self.show_value) else None
         self.log = []
+        self.steps = []  # moves played during the current request (see _add_step)
         self.over = False
         self.final = None
         self.value = None
@@ -230,8 +233,26 @@ class Game:
         self.run_bot()
 
     # -------------------------------------------------------------- helpers
-    def add_log(self, who, text, turn=None):
-        self.log.append({"n": len(self.log), "who": who, "text": text, "turn": turn})
+    def add_log(self, who, text, turn=None, verb=None):
+        e = {"n": len(self.log), "who": who, "text": text, "turn": turn}
+        if verb:
+            e["verb"] = verb
+        self.log.append(e)
+        return e
+
+    def _redact(self, v):
+        """The opponent's setup Pokémon are face down until both players are ready."""
+        if v and not v.get("over") and v.get("phase") == "setup":
+            for p in v["opp"]["pokemon"]:
+                slot, active = p.get("slot"), p.get("active")  # where a card lies is public, not which card
+                p.clear()
+                p.update({"face_down": True, "slot": slot, "active": active})
+        return v
+
+    def _add_step(self, entry, after):
+        """One move for UI playback: its log entry and the human's (redacted) view right after it."""
+        v = self.final if after is None else after
+        self.steps.append({"log": entry, "view": self._redact(json.loads(json.dumps(v))) if v is not None else None})
 
     def view(self, seat=None):
         return json.loads(ptcg_py.view_json(self.env, 0, self.human if seat is None else seat))
@@ -305,7 +326,12 @@ class Game:
             turn = bv["turn"]
             done = self._step(a)
             after = None if done else self.view()
-            self.add_log("bot", self._bot_text(bv, after, text, verb), turn)
+            e = self.add_log("bot", self._bot_text(bv, after, text, verb), turn, verb)
+            # the Pokémon the move targets (public: in play), from the human's side of the table
+            f = bv["actions"][a] if a < len(bv["actions"]) else {}
+            if "slot" in f and verb not in ("setup_active", "setup_bench"):
+                e["target"] = {"side": "opp" if f["side"] == "you" else "you", "slot": f["slot"]}
+            self._add_step(e, after)
         if not self.over:
             self._value()
 
@@ -333,8 +359,13 @@ class Game:
         if not 0 <= a < n:
             raise ValueError(f"action {a} out of range ({n} legal)")
         v = self.view()
-        self.add_log("you", v["actions"][a]["text"], v["turn"])
-        if not self._step(a):
+        f = v["actions"][a]
+        e = self.add_log("you", f["text"], v["turn"], f["verb"])
+        if "slot" in f:
+            e["target"] = {"side": f["side"], "slot": f["slot"]}
+        done = self._step(a)
+        self._add_step(e, None if done else self.view())
+        if not done:
             self.run_bot()
 
     def resign(self):
@@ -342,14 +373,9 @@ class Game:
             self.add_log("you", "resigns")
             self._finish("resign")
 
-    def state(self, since=0):
-        v = self.final if self.over else self.view()
-        if not self.over and v["phase"] == "setup":
-            # opponent's setup Pokémon are face down until both players are ready
-            for p in v["opp"]["pokemon"]:
-                p.clear()
-                p.update({"face_down": True})
-        return {
+    def state(self, since=0, steps=False):
+        v = self.final if self.over else self._redact(self.view())
+        out = {
             "game": self.id,
             "view": v,
             "log": self.log[since:],
@@ -363,6 +389,10 @@ class Game:
                 "sims": self.sims, "seed": self.seed, "seat": self.human, "bot_seconds": round(self.bot_seconds, 2),
             },
         }
+        if steps:
+            out["steps"] = self.steps
+            self.steps = []
+        return out
 
 
 def pick_deck(cat, deck_id, arch, rng):
@@ -515,7 +545,12 @@ def make_handler(srv):
                 if u.path.startswith("/img/") and u.path.endswith(".png"):
                     data = srv.images.get(int(u.path[5:-4]))
                     if data is None:
-                        return self._send(404, {"error": "no image"})
+                        # 204, not 404: the page falls back to its text frame without a console error
+                        self.send_response(204)
+                        self.send_header("Cache-Control", "max-age=3600")
+                        self.send_header("Content-Length", "0")
+                        self.end_headers()
+                        return
                     self.send_response(200)
                     self.send_header("Content-Type", "image/png")
                     self.send_header("Content-Length", str(len(data)))
@@ -546,19 +581,21 @@ def make_handler(srv):
                     g = srv.new_game(body)
                     log(f"game {g.id}: {g.human_deck['id']} vs {g.bot_deck['id']} bot={g.bot_kind} seed={g.seed}")
                     with g.lock:
-                        return self._send(200, g.state())
+                        return self._send(200, g.state(0, True))
                 if u.path == "/api/act":
                     g = self._game(body.get("game"))
                     with g.lock:
                         since = len(g.log)
+                        g.steps = []
                         g.act(int(body["action"]))
-                        return self._send(200, g.state(since))
+                        return self._send(200, g.state(since, True))
                 if u.path == "/api/resign":
                     g = self._game(body.get("game"))
                     with g.lock:
                         since = len(g.log)
+                        g.steps = []
                         g.resign()
-                        return self._send(200, g.state(since))
+                        return self._send(200, g.state(since, True))
                 return self._send(404, {"error": "not found"})
             except KeyError as e:
                 return self._send(404, {"error": str(e)})
