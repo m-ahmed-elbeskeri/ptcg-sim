@@ -78,6 +78,7 @@ class League:
         self.exps = collections.OrderedDict()  # exploiter id -> {"state", "file", "meta"}
         self.exp_files = {}  # file basename -> id (-1: skipped)
         self.next_exp = EXP_BASE
+        self.retired = collections.OrderedDict()  # evicted opponents still seated in running games
 
     # ------------------------------------------------------------------ snapshots
     def add_snapshot(self, model, update):
@@ -86,12 +87,26 @@ class League:
         self.next_id += 1
         self.snaps[k] = {"state": sd, "update": update}
         while len(self.snaps) > self.max_snapshots:
-            old, _ = self.snaps.popitem(last=False)
-            self._gpu.pop(old, None)
+            old, v = self.snaps.popitem(last=False)
+            self._retire(old, v["state"])
         return k
 
+    def _retire(self, k, state):
+        # an evicted opponent can still be seated in games already running: keep its weights (CPU, fp16)
+        # until those games end; new games no longer sample it. Bounded: games outlive a few evictions at most.
+        if not hasattr(self, "retired"):
+            self.retired = collections.OrderedDict()
+        self.retired[k] = state
+        while len(self.retired) > 64:
+            old, _ = self.retired.popitem(last=False)
+            self._gpu.pop(old, None)
+
     def _state(self, k):
-        return self.exps[k]["state"] if k >= EXP_BASE else self.snaps[k]["state"]
+        if k >= EXP_BASE and k in self.exps:
+            return self.exps[k]["state"]
+        if k < EXP_BASE and k in self.snaps:
+            return self.snaps[k]["state"]
+        return self.retired[k]
 
     def snapshot_net(self, k, template, device):
         """A frozen net for snapshot (or exploiter) k (LRU cache of max_gpu_nets on the device)."""
@@ -126,8 +141,8 @@ class League:
         self.exps[k] = {"state": _half(sd), "file": name, "meta": meta or {}}
         self.exp_files[name] = k
         while len(self.exps) > self.exp_max:
-            old, _ = self.exps.popitem(last=False)
-            self._gpu.pop(old, None)
+            old, v = self.exps.popitem(last=False)
+            self._retire(old, v["state"])
         return k
 
     def refresh_exploiters(self, template=None, log=lambda s: print(s, flush=True)):
