@@ -77,7 +77,7 @@ def deck_catalog():
         place, _, arch = stem.partition("_")
         if not arch:
             place, arch = "", stem
-        out.append({"id": rel, "event": os.path.basename(os.path.dirname(p)), "place": place, "archetype": arch.replace("_", " ")})
+        out.append({"id": rel, "event": os.path.basename(os.path.dirname(p)), "place": place, "archetype": arch.replace("_s_", "'s ").replace("_", " ")})
     return out
 
 
