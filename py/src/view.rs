@@ -293,7 +293,7 @@ fn player_view(pool: &Pool, g: &Game, me: usize, q: usize, legal: Option<&[Actio
         "energy_attached": pl.attached,
         "retreated": pl.retreated,
         "stadium_played": pl.stadium_played,
-        "item_locked": pl.item_lock_turn == turn,
+        "item_locked": turn > 0 && pl.item_lock_turn == turn,
         "ko_last_turn": pl.ko_last_turn,
         "mulligans_pending": g.mull_pend[q],
     })
