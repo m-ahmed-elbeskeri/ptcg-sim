@@ -616,6 +616,66 @@ A main started **before** this code has no `league.exploiters` support: exploite
 `dir` and are adopted once the main is restarted with this train.py / league.py (resume is safe: old
 checkpoints load, the new keys default off). After that, new exploiters are picked up live.
 
+### Targeted training: focus decks, adaptive bots, archetype exploiters, behaviour metrics
+
+Added for `configs/vast_next.yaml` after the pilot audit (`decks/meta_check/pilot_audit.md`). Every key is off
+when absent, so older configs and checkpoints behave and load exactly as before.
+
+- **Focus decks** (`env.deck_weights: {pattern: weight}`, `envutil.apply_deck_weights`): a deck whose repo-relative
+  path or basename matches an fnmatch pattern (`"*Crustle*"`, `"decks/real/jp*/*"`; a pattern without wildcards
+  matches as a basename substring) is listed `round(weight)` times in the dealing list (highest matching weight;
+  0 drops a deck). Both seats draw from that list, so both seats see it more often. The bot evals in `eval.csv`
+  ignore the weights (`eval.deck_weights: true` to apply them), so they stay comparable across runs.
+- **Adaptive bot shares** (`league.adaptive_bots: {pow: 2, floor: 0.02, ref: 0.5, to_self: null}`): each bot's
+  weight is scaled by `min(1, ((1 - p) / (1 - ref))^pow)`, where p is the learner's decayed win rate against it.
+  A bot keeps its full weight while the learner wins at most `ref` of the games against it, and is never pushed
+  below `floor` (an absolute share of new games, capped at the bot's own base share). The freed weight goes to
+  self-play and snapshots in proportion to their weights (`to_self` fixes the self-play fraction). `train.csv`
+  then also has `wr_<bot>` for every league bot and the live shares (`share_self`, `share_snap`, `share_exp`,
+  `share_<bot>`).
+- **Archetype exploiters** (`exploit.py`, `decks: {seat, include, tag}`): `ppo.Dealer` plans each game's opponent
+  **and** decks ahead through the env's match queue (`ptcg_py.schedule`; `deck_ids` / `match_ids` say who got what).
+  - `seat: exploiter`: the exploiter's seat always gets a deck matching `include`, and the frozen main plays from
+    the whole pool. Example: `exploit_next_crustle.yaml` makes the exploiter learn to wall the main with Crustle.
+  - `seat: main`: the frozen main's seat is restricted instead. Example: `exploit_next_pilot.yaml` makes the main
+    pilot Slowking, Honchkrow or Mewtwo, and the exploiter learns to punish that.
+  - Each snapshot carries the rule in `meta.deck_rule`. A main with `league.deck_rules: true` deals its games
+    against that exploiter the same way: the Crustle exploiter is on Crustle, and the main pilots the engine decks
+    against the pilot exploiter. `league.deck_rule_tags` adds `wr_exp_<tag>` columns.
+  - `gen.min_updates` stops a generation from ending before that many updates. Without it, a Crustle exploiter
+    that starts at ~80% would end at once.
+  - Without a dealer (the default) games keep the old random deal. A game that starts while the queue is empty
+    falls back to that deal (`Dealer.fallback` counts these; it was 0 in the checks).
+- **Behaviour metrics** (`eval.behaviour: {games, envs, every, matchups}`, `behaviour.py`): at each eval the
+  learner plays both seats of a few fixed matchups. `watch_games.play_logged` logs the games and
+  `watch_games.pilot_metrics` counts the pilot-audit indicators. Results go to `runs/<name>/behaviour.csv`:
+  - `crustle_ex_attacks_wasted`: ex attacks into an Active Crustle as a share of the opponent's ex attacks.
+    The audit measured 62 / 108.
+  - `crustle_boss_on_crustle`: share of Boss's Orders that targeted Crustle.
+  - `slowking_seek_per_game`: Seek Inspiration uses per game, plus how often it was offered.
+  - `slowking_engine_discards_per_game`: Slowking and Slowpoke discarded per game.
+  - `honchkrow_rf_*`: Rocket Feathers sizing (discards per use into ex and non-ex targets, short swings into an
+    ex, overkill on small targets).
+  - `honchkrow_mimicry_rate`: Gemstone Mimicry used / offered. The audit measured 3 / 29.
+  - `*_win` for each matchup.
+
+  The same numbers come from a saved log with
+  `python -I py/python/deckbuild/watch_games.py --metrics crustle --from-log FILE.jsonl.gz`.
+
+Checks: `python -I py/tests/next_run_check.py` (adaptive shares with fake records, deal counts under the weights,
+Dealer rules for both seats and for main-side exploiters; ~15 s, no GPU).
+
+Several exploiters on one GPU are just several `exploit.py` processes with distinct `name`s and the same
+`out_dir`. Each needs ~3-4 GB at 384 envs and minibatch 512. Give each its own `RAYON_NUM_THREADS`, because by
+default every process sizes its env pool to all cores. `tools/vast/start_next.sh` does this. By hand:
+
+```bash
+for c in main crustle pilot; do
+  RAYON_NUM_THREADS=4 OMP_NUM_THREADS=2 nohup python -I py/python/train/exploit.py \
+    --config py/python/train/configs/exploit_next_$c.yaml >> py/python/train/runs/nx_$c.log 2>&1 &
+done
+```
+
 ### Throughput (8 Nov 2026, RTX 3050 Ti Laptop)
 
 Profiling showed the PPO/BC update dominating (~25 of ~31 s per 768 × 32 round), at ~1000 small
@@ -770,6 +830,60 @@ Then `run.sh stop` and `run.sh start` with the same config: it resumes.
 **Stop billing.** Pull the runs first, then **destroy** the instance in the vast console (Instances → trash
 icon). *Stopping* it only pauses the GPU charge: its disk keeps billing until it is destroyed, and a stopped
 instance's GPU can be taken by someone else.
+
+### Next run (`vast_next`)
+
+`configs/vast_next.yaml` continues the vast_4090 run. It uses the same net, optimiser state and LR schedule
+(`ppo_updates: 5000`), with three changes:
+
+- **Focus decks:** Crustle, Rocket's Honchkrow and Rocket's Mewtwo are dealt about 3.3x as often, Slowking 2.6x and
+  the Japanese lists 1.8x (about 17% of deals).
+- **Adaptive bot shares.**
+- **Exploiters:** the main exploiter plus the Crustle and pilot exploiters, run with `league.deck_rules`, and
+  behaviour metrics at every eval.
+
+The target box is 1x RTX 5090 (32 GB) with 16–32 vCPU, at least 32 GB RAM and at least 40 GB disk. The work is
+GPU-bound: the last run used about 10 of 64 cores.
+
+**On your PC:**
+
+```bash
+git add -A && git commit -m "..."
+PACK_DATA=1 bash tools/vast/pack.sh                      # ships data/real_cards.json + decks/real (1515 lists incl. jp*)
+scp -P PORT ../ptcg-vast.tar.gz root@HOST:/workspace/
+ssh -p PORT root@HOST 'cd /workspace && tar xzf ptcg-vast.tar.gz && SKIP_SMOKE=1 bash PokemonTCG/tools/vast/setup.sh'
+bash tools/vast/sync.sh push-ckpt HOST PORT py/python/train/runs/vast_4090/latest.pt vast_next   # the resume point
+```
+
+**On the box:**
+
+```bash
+cd /workspace/PokemonTCG
+bash tools/vast/start_next.sh 23.5     # trainer + 3 exploiters + watchdog + autostop (stops the instance after 23.5 h)
+bash tools/vast/start_next.sh status   # or: tail -f py/python/train/runs/vast_next/stdout.log
+```
+
+If you reuse the box that ran vast_4090, `start_next.sh` copies `runs/vast_4090/latest.pt` itself when
+`runs/vast_next/latest.pt` is missing. Set `RESUME_FROM=path.pt` to resume from another file. To keep the old
+exploiters in the league, copy `runs/exploiters/vast_4090/*.pt` into `runs/exploiters/vast_next/` before the
+start. The checkpoint still lists them, so they reload under their old ids.
+
+**What to watch:**
+
+| File | Columns |
+|---|---|
+| `train.csv` | `share_*` (the bots fall toward 2% each as the learner beats them); `wr_exp_main`, `wr_exp_crustle`, `wr_exp_pilot` |
+| `behaviour.csv` | `crustle_ex_attacks_wasted` (should fall from ~0.6), `slowking_seek_per_game` (should rise from 0), `honchkrow_mimicry_rate`, `honchkrow_rf_ex_short` |
+| exploiter logs | `runs/nx_*/exploit.csv` |
+| exploiter snapshots | `runs/exploiters/vast_next/` |
+
+**If something goes wrong:**
+
+- **Out of GPU memory:** the main alone peaked at 10.6 GB. Expect about 25 GB in total. If the card runs out, run
+  the exploiters with `ppo.minibatch: 256`, or start with `NO_EXPLOITERS=1` and add exploiters one at a time with
+  `start_next.sh exploiter CFG`.
+- **`torch.compile`:** not tried, because it cannot be tested on the Windows laptop. The rollout already replays
+  CUDA graphs, so the PPO update is the only candidate. Try it on a short separate run before relying on it.
 
 **Tested (8 Nov 2026)** in an `ubuntu:22.04` Docker container (4 CPUs, 3.5 GB, CPU-only torch 2.14, no
 GPU). Covered: `pack.sh`, apt / pip / rustup set-up, `build_pool.py` (same 2263 cards / 1308 decks as on

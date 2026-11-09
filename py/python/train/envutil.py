@@ -54,6 +54,13 @@ def make_env(cfg_env, n_envs=None, seed=None):
         found = default_decks(pat)
         decks = decks + found * max(1, int(cfg_env.get("extra_repeat", 1)))
         print(f"extra_decks {pat}: {len(found)} decks x{max(1, int(cfg_env.get('extra_repeat', 1)))}")
+    # per-archetype dealing weights: env.deck_weights = {pattern: weight}. A deck whose path (relative to the repo,
+    # "/" separators) matches a pattern (fnmatch, e.g. "*_Crustle.txt", "decks/real/jp*/*") is listed
+    # round(weight) times (the highest matching weight; unmatched decks once), so both seats are dealt it that
+    # much more often. Off by default (key absent / empty): the deck list is unchanged.
+    dw = cfg_env.get("deck_weights") or {}
+    if dw:
+        decks = apply_deck_weights(decks, dw)
     env = ptcg_py.VecEnv(
         pool,
         decks,
@@ -65,6 +72,59 @@ def make_env(cfg_env, n_envs=None, seed=None):
         track_info=True,
     )
     return env
+
+
+def rel_path(p):
+    """A deck path relative to the repo root with "/" separators (what deck patterns are matched against)."""
+    p = os.path.abspath(p)
+    try:
+        p = os.path.relpath(p, ROOT)
+    except ValueError:  # another drive on Windows
+        pass
+    return p.replace(os.sep, "/")
+
+
+def match_decks(paths, patterns):
+    """Indices of `paths` whose repo-relative path or basename matches any fnmatch pattern (a pattern with no
+    wildcard matches as a substring of the basename, e.g. "Crustle")."""
+    import fnmatch
+
+    pats = [patterns] if isinstance(patterns, str) else list(patterns)
+    out = []
+    for i, p in enumerate(paths):
+        r = rel_path(p)
+        b = r.rsplit("/", 1)[-1]
+        for pat in pats:
+            if any(c in pat for c in "*?[") and (fnmatch.fnmatchcase(r, pat) or fnmatch.fnmatchcase(b, pat)):
+                break
+            if not any(c in pat for c in "*?[") and pat in b:
+                break
+        else:
+            continue
+        out.append(i)
+    return out
+
+
+def deck_repeats(paths, weights):
+    """Copies of each deck in the dealing list under env.deck_weights ({pattern: weight}): the highest
+    matching weight, rounded (min 0 = drop the deck), 1 when nothing matches."""
+    rep = [None] * len(paths)
+    for pat, w in weights.items():
+        for i in match_decks(paths, [pat]):
+            rep[i] = max(rep[i], float(w)) if rep[i] is not None else float(w)
+    return [1 if r is None else max(0, int(round(r))) for r in rep]
+
+
+def apply_deck_weights(decks, weights, log=print):
+    rep = deck_repeats(decks, weights)
+    out = [d for d, r in zip(decks, rep) for _ in range(r)]
+    for pat, w in weights.items():
+        n = len(match_decks(decks, [pat]))
+        log(f"deck_weights {pat}: {n} decks x{w}")
+    log(f"deck_weights: {len(decks)} decks -> {len(out)} dealing slots")
+    if not out:
+        raise SystemExit("deck_weights dropped every deck")
+    return out
 
 
 class ObsBatch:

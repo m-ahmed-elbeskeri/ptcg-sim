@@ -20,6 +20,7 @@ echo "$(date) deadline: stopping training"
 touch /workspace/autostop.fired   # tells watchdog.sh not to restart the trainer
 bash tools/vast/run.sh stop || true
 tmux send-keys -t exp C-c 2>/dev/null || true
+for s in $(tmux ls -F '#S' 2>/dev/null | grep '^x_' || true); do tmux send-keys -t "$s" C-c; done  # start_next.sh exploiters
 for _ in $(seq 1 60); do   # up to 10 min for the final save
     pgrep -f "train/(train|exploit).py" >/dev/null || break
     sleep 10

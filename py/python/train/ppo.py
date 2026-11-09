@@ -28,9 +28,118 @@ from envutil import KD, KH, ObsBatch, RustTeacher, sample_masked, trimmed
 from league import BOT, SELF, SNAP
 
 
-class Runner:
-    def __init__(self, env, model, league, device, cfg, teacher=None):
+class Dealer:
+    """Plans each game's opponent AND decks ahead, through the env's match queue (ptcg_py.schedule), so a seat can
+    be restricted to a deck subset: e.g. an archetype exploiter always plays Crustle, or the learner always plays
+    Slowking against it. Off unless a Runner is given one (default: random decks, the old path).
+
+    rule_fn(kind, arg) -> None | {"seat": "exploiter"|"opponent"|"main"|"learner", "include": [patterns]}:
+    "exploiter"/"opponent" restricts the opponent's seat, "main"/"learner" the learner's seat (in a self-play
+    game the learner holds both seats; a rule then restricts seat 0 or 1 at random). The other seat draws
+    uniformly from the whole dealing list (deck_weights included), as the env would.
+    `fixed`: one rule for every game (exploit.py's own runs), applied before rule_fn.
+    The queue is kept `ahead` games long; a game that starts while it is empty (more games ended in one step
+    than were queued) gets random decks and a freshly sampled opponent, like the old path."""
+
+    def __init__(self, env, league, rule_fn=None, fixed=None, ahead=None, seed=0):
+        from envutil import match_decks
+
         self.env = env
+        self.league = league
+        self.rule_fn = rule_fn
+        self.fixed = fixed
+        self.paths = list(env.deck_paths)
+        self.nd = len(self.paths)
+        self.ahead = int(ahead or max(64, env.n_envs // 8))
+        self.rng = np.random.default_rng(seed + 4242)
+        self.plans = {}  # match id -> (kind, arg, seat)
+        self.next_mid = 0
+        self._cache = {}
+        self._match = match_decks
+        self.restricted = 0  # games dealt under a rule
+        self.dealt = 0
+        self.fallback = 0
+        if fixed is not None and not len(self.subset(fixed["include"])):
+            raise SystemExit(f"deck rule {fixed}: no deck in the env's list matches")
+
+    def subset(self, include):
+        key = tuple([include] if isinstance(include, str) else include)
+        if key not in self._cache:
+            self._cache[key] = np.array(self._match(self.paths, list(key)), dtype=np.int64)
+        return self._cache[key]
+
+    def _plan(self, n):
+        kind, arg, seat, names = self.league.sample(n)
+        out = []
+        d = self.rng.integers(0, self.nd, size=(n, 2))
+        for i in range(n):
+            k, a, s = int(kind[i]), int(arg[i]), int(seat[i])
+            rule = self.fixed or (self.rule_fn(k, a) if self.rule_fn else None)
+            if rule:
+                sub = self.subset(rule["include"])
+                if len(sub):
+                    if s < 0:  # self-play: the learner holds both seats
+                        rs = int(self.rng.integers(0, 2))
+                    else:
+                        rs = s if rule.get("seat", "exploiter") in ("exploiter", "opponent") else 1 - s
+                    d[i, rs] = sub[self.rng.integers(0, len(sub))]
+                    self.restricted += 1
+            m = self.next_mid
+            self.next_mid += 1
+            self.plans[m] = (k, a, s)
+            out.append((m, int(d[i, 0]), int(d[i, 1]), int(self.rng.integers(0, 2**62))))
+        self.dealt += n
+        return out
+
+    def start(self):
+        """Queue `ahead` + n_envs games and restart every env (each pops its first planned game)."""
+        from envutil import ptcg_py
+
+        ptcg_py.unschedule(self.env)
+        self.plans.clear()
+        ptcg_py.schedule(self.env, self._plan(self.env.n_envs + self.ahead), restart=True)
+
+    def topup(self):
+        from envutil import ptcg_py
+
+        k = self.ahead - ptcg_py.pending(self.env)
+        if k > 0:
+            ptcg_py.schedule(self.env, self._plan(k), restart=False)
+
+    def assign(self, ids):
+        """The planned opponent of each env in `ids` (their current games): arrays kind, arg, seat; rows whose game
+        was not planned (empty queue) are sampled now (decks random)."""
+        from envutil import ptcg_py
+
+        mids = np.asarray(ptcg_py.match_ids(self.env))[ids]
+        n = len(ids)
+        kind = np.zeros(n, np.int64)
+        arg = np.full(n, -1, np.int64)
+        seat = np.full(n, -1, np.int64)
+        miss = []
+        for j, m in enumerate(mids.tolist()):
+            p = self.plans.pop(m, None) if m >= 0 else None
+            if p is None:
+                miss.append(j)
+            else:
+                kind[j], arg[j], seat[j] = p
+        if miss:
+            self.fallback += len(miss)
+            k2, a2, s2, _ = self.league.sample(len(miss))
+            kind[miss], arg[miss], seat[miss] = k2, a2, s2
+        return kind, arg, seat
+
+    def stop(self):
+        from envutil import ptcg_py
+
+        ptcg_py.unschedule(self.env)
+        self.plans.clear()
+
+
+class Runner:
+    def __init__(self, env, model, league, device, cfg, teacher=None, dealer=None):
+        self.env = env
+        self.dealer = dealer
         self.model = model
         self.league = league
         self.device = device
@@ -52,7 +161,10 @@ class Runner:
         self.env_steps = 0
         self.env.set_bot(0, None)  # drop bots left over from a previous runner on this env
         self.env.set_bot(1, None)
-        self.env.reset()
+        if dealer is not None:
+            dealer.start()  # restarts every env on a planned game
+        else:
+            self.env.reset()
         self.reassign(np.arange(N))
         self._alloc()
         use_graphs = cfg.get("cuda_graphs", False) and device.type == "cuda"
@@ -104,6 +216,10 @@ class Runner:
 
     # ------------------------------------------------------------------ league plumbing
     def reassign(self, ids):
+        if self.dealer is not None:
+            kind, arg, seat = self.dealer.assign(ids)
+            self.league.apply(self.env, ids, kind, arg, seat, self.bot_names, self.opp)
+            return
         kind, arg, seat, names = self.league.sample(len(ids))
         self.league.apply(self.env, ids, kind, arg, seat, names, self.opp)
 
@@ -199,6 +315,8 @@ class Runner:
                 g["af"][t].copy_(torch.from_numpy(obs["act_float"]))
                 g["am"][t].copy_(torch.from_numpy(obs["act_mask"]))
             te = time.perf_counter()
+            if self.dealer is not None:
+                self.dealer.topup()
             out = self.env.step(act_np)
             t_env += time.perf_counter() - te
             # store

@@ -26,9 +26,9 @@ import torch  # noqa: E402
 
 from envutil import LAYOUT, make_env  # noqa: E402
 from evaluate import evaluate, fmt  # noqa: E402
-from league import League  # noqa: E402
+from league import SNAP, League  # noqa: E402
 from model import build_model, n_params  # noqa: E402
-from ppo import Runner, update  # noqa: E402
+from ppo import Dealer, Runner, update  # noqa: E402
 from warmstart import bc_step, make_bc_runner  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -180,19 +180,47 @@ def main_with(cfg, resume=True):
     signal.signal(signal.SIGINT, on_sigint)
     tlog = CSVLog(os.path.join(run, "train.csv"))
     elog = CSVLog(os.path.join(run, "eval.csv"))
+    # bot evals ignore env.deck_weights (unless eval.deck_weights: true; extra_decks still apply as before), so eval.csv
+    # stays comparable across runs whose training deal differs
+    eval_env = cfg["env"] if cfg["eval"].get("deck_weights") else {k: v for k, v in cfg["env"].items() if k != "deck_weights"}
 
     def run_eval(tag):
         ec = cfg["eval"]
         res = {}
         for opp in ec["opponents"]:
-            r = evaluate(model, cfg["env"], opp, games=ec["games"], n_envs=ec["envs"], device=dev, seed=10_000 + st["update"])
+            r = evaluate(model, eval_env, opp, games=ec["games"], n_envs=ec["envs"], device=dev, seed=10_000 + st["update"])
             print(f"  [eval {tag}] {fmt(r)}", flush=True)
             elog.write({"tag": tag, "phase": st["phase"], "update": st["update"], "bc_update": st["bc_update"],
                         "env_steps": st["env_steps"], "opponent": opp, "win": r["win"], "lo": r["lo"], "hi": r["hi"],
                         "games": r["games"], "seat0": r["win_seat0"], "seat1": r["win_seat1"], "turns": r["mean_turns"]})
             res[opp] = r["win"]
+        run_behaviour(tag)
         model.train()
         return res
+
+    bh = {"ev": None, "last": None}
+    blog = CSVLog(os.path.join(run, "behaviour.csv"))
+
+    def run_behaviour(tag):
+        """Pilot-audit indicators (behaviour.py) at an eval, if eval.behaviour is configured (off by default)."""
+        bc_ = cfg["eval"].get("behaviour") or {}
+        if not bc_ or not bc_.get("games", 24) or bc_.get("enabled", True) is False:
+            return
+        every = int(bc_.get("every", 0) or 0)
+        if every and bh["last"] is not None and st["update"] - bh["last"] < every and tag != "final":
+            return
+        bh["last"] = st["update"]
+        try:
+            from behaviour import BehaviourEval, summary
+
+            if bh["ev"] is None:
+                bh["ev"] = BehaviourEval(bc_, cfg["env"], dev, seed=cfg["seed"] + 77)
+            row = bh["ev"].run(model, seed=st["update"])
+        except Exception as e:  # noqa: BLE001  (metrics must never kill a paid run)
+            print(f"  [behaviour {tag}] failed: {type(e).__name__}: {e}", flush=True)
+            return
+        blog.write({"tag": tag, "update": st["update"], "env_steps": st["env_steps"], **row})
+        print(f"  [behaviour {tag}] {summary(row)} ({row['behaviour_s']:.0f}s)", flush=True)
 
     if cfg["eval"].get("at_start") and st["phase"] == "bc" and st["bc_update"] == 0:
         run_eval("init")
@@ -211,14 +239,32 @@ def main_with(cfg, resume=True):
                "vram_mb": torch.cuda.max_memory_allocated() / 2**20 if dev.type == "cuda" else 0.0}
         for k in ("loss", "pg", "v", "ent", "kl_or_acc", "clipfrac", "aux_verb", "aux_card", "aux_hand", "aux_deck", "gnorm", "ev", "lr", "minibatches"):
             row[k] = s.get(k, 0.0)
-        for lab in ("bot:heuristic", "bot:random", "bot:greedy:1"):
+        bot_labs = ["bot:heuristic", "bot:random", "bot:greedy:1"]
+        if league.adaptive is not None:  # new runs: every league bot's win rate + the live category shares
+            bot_labs += [f"bot:{b}" for b in league.bots if f"bot:{b}" not in bot_labs]
+        for lab in bot_labs:
             sc = by.get(lab, [])
             row["wr_" + lab[4:]] = float(np.mean(sc)) if sc else ""
+        if league.adaptive is not None:
+            for k, v in league.shares().items():
+                row["share_" + k.replace("bot:", "")] = v
         sn = [x for k, v in by.items() if k.startswith("snap:") for x in v]
         row["wr_snap"] = float(np.mean(sn)) if sn else ""
         if league.exp_dir:
             ex = [x for k, v in by.items() if k.startswith("exp:") for x in v]
             row["wr_exp"] = float(np.mean(ex)) if ex else ""
+            # learner's win rate vs the exploiters of each deck-rule tag (league.deck_rule_tags: fixed csv columns)
+            tags = cfg["league"].get("deck_rule_tags") or []
+            if tags:
+                per = {t: [] for t in tags}
+                for k, v in by.items():
+                    if k.startswith("exp:"):
+                        r = league.deck_rule(SNAP, int(k[4:]))
+                        t = (r or {}).get("tag", "main")
+                        if t in per:
+                            per[t].extend(v)
+                for t, v in per.items():
+                    row["wr_exp_" + t] = float(np.mean(v)) if v else ""
         tlog.write(row)
         if u % cfg["log_every"] == 0:
             wr = " ".join(f"{k[3:]}={row[k]:.2f}" for k in row if k.startswith("wr_") and row[k] != "")
@@ -265,7 +311,10 @@ def main_with(cfg, resume=True):
             league.add_snapshot(model, st["update"])
         if league.exp_dir:
             league.refresh_exploiters(model)
-        runner = Runner(env, model, league, dev, cfg["ppo"])
+        dealer = None
+        if cfg["league"].get("deck_rules"):  # honour exploiters' deck rules (off by default: random decks)
+            dealer = Dealer(env, league, rule_fn=league.deck_rule, seed=cfg["seed"] + st["update"])
+        runner = Runner(env, model, league, dev, cfg["ppo"], dealer=dealer)
         pc = cfg["ppo"]
         total = cfg["ppo_updates"]
         t_ppo = time.perf_counter()

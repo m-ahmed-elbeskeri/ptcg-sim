@@ -16,6 +16,17 @@ game draws the exploiter category with probability `weight` (relative to self / 
 then PFSP among the exploiters, so the ones that still beat the learner are played most. At most
 `max` are kept (oldest dropped). A file whose tensor shapes differ from the learner's is skipped.
 With no exploiter loaded, sampling is exactly the old layout (same RNG draws).
+
+Adaptive bot shares (league.adaptive_bots, off by default): {pow, floor, ref, to_self}. Each bot's weight
+w_b is scaled by f_b = min(1, ((1 - p_b) / (1 - ref))^pow), p_b = the learner's decayed win rate vs that bot
+(Record, Beta(1,1)-smoothed: 0.5 before any game), so a bot keeps its full weight while the learner wins
+<= ref of its games against it and fades as the learner beats it; it never drops below `floor` (an absolute
+share of all games, so every bot stays a sanity check) nor rises above w_b. The freed weight goes to
+self-play (fraction `to_self`; default: in proportion to self / snapshots) and to the snapshots.
+Absent / null: the old weights exactly.
+
+Deck rules (ppo.Dealer): an exploiter whose meta has deck_rule {seat: exploiter|main, include: [patterns]}
+plays its games with that seat's deck drawn from the matching decks (League.deck_rule()).
 """
 import collections
 import copy
@@ -79,6 +90,14 @@ class League:
         self.exp_files = {}  # file basename -> id (-1: skipped)
         self.next_exp = EXP_BASE
         self.retired = collections.OrderedDict()  # evicted opponents still seated in running games
+        ab = cfg.get("adaptive_bots")
+        if ab is True:
+            ab = {}
+        if not isinstance(ab, dict) or ab.get("enabled", True) is False:
+            self.adaptive = None
+        else:
+            self.adaptive = {"pow": float(ab.get("pow", 2.0)), "floor": float(ab.get("floor", 0.02)),
+                             "ref": float(ab.get("ref", 0.5)), "to_self": ab.get("to_self")}
 
     # ------------------------------------------------------------------ snapshots
     def add_snapshot(self, model, update):
@@ -174,14 +193,61 @@ class League:
         return [k for k in new if k in self.exps]
 
     # ------------------------------------------------------------------ sampling
+    def category_weights(self):
+        """(p_self, p_snap, p_exp, {bot: weight}) as sample() uses them (normalised there). With adaptive_bots
+        the bots' weights shrink with the learner's win rate vs them; the freed weight goes to self / snapshots."""
+        p_self, p_snap = self.p_self, (self.p_snap if self.snaps else 0.0)
+        p_exp = self.p_exp if self.exps else 0.0
+        bots = {b: float(w) for b, w in self.bots.items()}
+        a = self.adaptive
+        if a is None or not bots:
+            return p_self, p_snap, p_exp, bots
+        total = p_self + p_snap + p_exp + sum(bots.values())
+        freed = 0.0
+        for b, w in bots.items():
+            lab = f"bot:{b}"
+            p = self.rec[lab].p if lab in self.rec else 0.5
+            f = min(1.0, ((1.0 - p) / max(1e-6, 1.0 - a["ref"])) ** a["pow"])
+            nw = max(w * f, min(w, a["floor"] * total))
+            freed += w - nw
+            bots[b] = nw
+        if freed > 0:
+            ts = a["to_self"]
+            if ts is None:
+                ts = p_self / (p_self + p_snap) if p_self + p_snap > 0 else 1.0
+            if p_snap <= 0:
+                ts = 1.0
+            p_self += freed * float(ts)
+            p_snap += freed * (1.0 - float(ts))
+        return p_self, p_snap, p_exp, bots
+
+    def shares(self):
+        """Normalised category shares {"self", "snap", "exp", "bot:<kind>"} of new games (for logging)."""
+        ps, pn, pe, bots = self.category_weights()
+        t = ps + pn + pe + sum(bots.values())
+        out = {"self": ps / t, "snap": pn / t, "exp": pe / t}
+        out.update({f"bot:{b}": w / t for b, w in bots.items()})
+        return out
+
+    def deck_rule(self, kind, arg):
+        """Deck restriction of an opponent: None or {"seat": "exploiter"|"main", "include": [patterns]}, from an
+        exploiter snapshot's meta ("exploiter" = the opponent's own seat, "main" = the learner's seat)."""
+        if kind == SNAP and arg >= EXP_BASE and arg in self.exps:
+            return self.exps[arg]["meta"].get("deck_rule")
+        return None
+
     def sample(self, n):
         """n opponents: arrays kind (SELF/SNAP/BOT), arg (snapshot / exploiter id or bot index), opp_seat."""
         bot_names = list(self.bots.keys())
+        if self.adaptive is not None:
+            ps, pn, pe, bw = self.category_weights()
+        else:  # the old weights exactly
+            ps, pn, pe, bw = self.p_self, (self.p_snap if self.snaps else 0.0), self.p_exp, self.bots
         if self.exps:  # category 2 = exploiters, bots from 3; without exploiters the old layout exactly
-            ws = [self.p_self, self.p_snap if self.snaps else 0.0, self.p_exp] + [self.bots[b] for b in bot_names]
+            ws = [ps, pn, pe] + [bw[b] for b in bot_names]
             b0 = 3
         else:
-            ws = [self.p_self, self.p_snap if self.snaps else 0.0] + [self.bots[b] for b in bot_names]
+            ws = [ps, pn] + [bw[b] for b in bot_names]
             b0 = 2
         ws = np.array(ws, dtype=np.float64)
         ws = ws / ws.sum()

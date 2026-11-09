@@ -1,0 +1,75 @@
+# Next rented run: 1x RTX 5090 (32 GB) + 16-32 vCPU. Continues the vast_4090 run (same 4.17M net, same T / A) and
+# targets the pilot weaknesses of decks/meta_check/pilot_audit.md (Crustle walls, Slowking / Rocket's Honchkrow
+# engines). One command starts everything: bash tools/vast/start_next.sh 23.5   (see py/README.md "Next run").
+#
+# Resume: copy a vast_4090 checkpoint in as this run's latest.pt BEFORE the first start (start_next.sh does it if
+# runs/vast_next/latest.pt is missing and RESUME_FROM, default runs/vast_4090/latest.pt, exists):
+#     mkdir -p py/python/train/runs/vast_next && cp py/python/train/runs/vast_4090/latest.pt py/python/train/runs/vast_next/
+# The LR / entropy schedule then continues from that update (same ppo_updates / optim as vast_4090).
+#
+# What is new compared with vast_cpubots.yaml / the live vast_4090 config:
+#   env.deck_weights        Crustle / Rocket's Honchkrow / Rocket's Mewtwo lists dealt ~3.3x as often, Slowking ~2.6x,
+#                           Japanese lists (Mega Kangaskhan ex / Talonflame ex, decks/real/jp*) ~1.8x -> ~17% of deals
+#                           (they are ~19% of JP top-8s). Both seats. Dragapult falls from 37% to 25% of deals.
+#   league.adaptive_bots    a bot's share fades as the learner beats it ((1-p)/(1-ref))^pow, floor 2% of games each;
+#                           the freed share goes to self-play / snapshots (train.csv: share_* columns).
+#   league.deck_rules       games vs an archetype exploiter use its deck rule (Crustle exploiter always on Crustle;
+#                           pilot exploiter: the main pilots Slowking / Honchkrow / Mewtwo against it).
+#   league.exploiters       main + 2 archetype exploiters (configs/exploit_next_*.yaml), weight 0.2 of new games.
+#   eval.behaviour          pilot-audit indicators every eval -> runs/vast_next/behaviour.csv.
+name: vast_next
+seed: 8
+env:
+  n_envs: 4096
+  max_tokens: 112
+  max_actions: 64
+  threads: 0             # = RAYON_NUM_THREADS (start_next.sh gives the trainer half the cores)
+  decks: "decks/real/**/*.txt"   # 1515 lists incl. 147 Japanese (decks/real/jp*): rebuild with tools/build_pool.py
+  deck_weights:          # {pattern: copies in the dealing list}; highest match wins; matched on the repo path / basename
+    "*Crustle*": 5
+    "*Rocket_s_Honchkrow*": 5
+    "*Rocket_s_Mewtwo*": 5
+    "*Slowking*": 4
+    "*Talonflame*": 3
+    "decks/real/jp*/*": 2
+model: {d: 192, layers: 4, heads: 6, ff: 512}            # 4.17M params: vast_4090 checkpoints resume
+optim: {lr: 7.0e-4, lr_min: 5.0e-5, warmup_updates: 20}
+bc:
+  minutes: 15            # only for a fresh run (a resumed checkpoint is past BC)
+  rollout_len: 32
+  epochs: 2
+  lr: 1.0e-3
+  teacher: heuristic
+  self: 0.5
+  bots: {heuristic: 0.5}
+# minibatch 2048 kept (the 5090 is shared with three exploiter processes; the main alone peaked at 10.6 GB)
+ppo: {rollout_len: 32, epochs: 2, minibatch: 2048, lam: 0.95, clip: 0.2, vf_coef: 1.0, aux_coef: 0.1,
+      ent_start: 0.01, ent_end: 0.002, grad_clip: 1.0, target_kl: 0.05,
+      buffer: gpu, cuda_graphs: true, sort_chunk: 8, t_quantum: 8}
+league:
+  self: 0.40
+  snapshots: 0.20
+  bots: {heuristic: 0.06, "greedy:1": 0.05, "greedy:2": 0.10, random: 0.02}
+  adaptive_bots: {pow: 2.0, floor: 0.02, ref: 0.5}   # null / absent = fixed bot weights (old behaviour)
+  deck_rules: true       # plan games through the env's match queue so exploiters' deck rules hold
+  deck_rule_tags: [main, crustle, pilot]             # train.csv columns wr_exp_<tag>
+  max_snapshots: 12
+  pfsp_pow: 2.0
+  snapshot_every: 10
+  exploiters: {dir: runs/exploiters/vast_next, weight: 0.20, refresh: 10, max: 9}
+ppo_updates: 5000        # same schedule length as vast_4090 (resumes mid-schedule); raise to train longer
+ppo_minutes: 0
+eval:
+  every: 50
+  games: 1024
+  envs: 512
+  opponents: [heuristic, random, "greedy:1"]
+  at_start: true
+  behaviour:             # pilot-audit indicators (py/python/train/behaviour.py); ~1 min per eval on the box
+    games: 32            # per matchup, both seats
+    envs: 32
+    matchups:
+      - {kind: crustle, a: decks/real/559/02_Crustle.txt, b: decks/real/583/01_Dragapult.txt}
+      - {kind: slowking, a: decks/real/584/01_Slowking.txt, b: decks/real/583/01_Dragapult.txt}
+      - {kind: honchkrow, a: decks/real/584/02_Rocket_s_Honchkrow.txt, b: decks/real/583/01_Dragapult.txt}
+ckpt_every: 10
