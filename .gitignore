@@ -24,3 +24,7 @@ __pycache__/
 /decks/built/*/state.pkl
 /decks/built/*/state.pkl.tmp
 /decks/built/cotrain/
+
+# play UI: local checkpoint copy and card-image cache
+/py/python/play/ckpt/
+/py/python/play/cache/

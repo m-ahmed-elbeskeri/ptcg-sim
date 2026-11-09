@@ -5,6 +5,7 @@ mod builder_api;
 mod encode;
 mod leakdbg;
 mod search;
+mod view;
 
 use encode::*;
 use numpy::{PyArray1, PyArray2, PyArray3, PyArrayMethods};
@@ -47,6 +48,9 @@ struct Env {
     match_id: i64,
     /// `PTCG_LEAK_DEBUG`: the current game's start position and actions (leakdbg)
     trace: Option<Box<leakdbg::Trace>>,
+    /// `view::keep_final`: keep a copy of the last finished game in `last` (off by default)
+    keep_last: bool,
+    last: Option<Box<Game>>,
 }
 
 /// One recorded bot decision: the bot seat's own observation (only the used token / action rows) and the
@@ -122,6 +126,9 @@ impl Env {
         self.pend_turns = self.g.turn;
         self.pend_winner = if w <= 1 { w as i8 } else { 2 };
         self.games += 1;
+        if self.keep_last {
+            self.last = Some(Box::new(self.g));
+        }
         self.new_game(sh);
     }
 
@@ -173,6 +180,9 @@ impl Env {
         self.pend_turns = self.g.turn;
         self.pend_winner = if winner <= 1 { winner as i8 } else { 2 };
         self.games += 1;
+        if self.keep_last {
+            self.last = Some(Box::new(self.g));
+        }
         self.new_game(sh);
         self.advance(sh);
     }
@@ -450,6 +460,8 @@ impl VecEnv {
                 rec_dropped: 0,
                 match_id: -1,
                 trace: None,
+                keep_last: false,
+                last: None,
             })
             .collect();
         let me = VecEnv {
@@ -1258,5 +1270,6 @@ fn ptcg_py(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<search::SearchPool>()?;
     m.add_function(wrap_pyfunction!(layout, m)?)?;
     builder_api::register(m)?;
+    view::register(m)?;
     Ok(())
 }

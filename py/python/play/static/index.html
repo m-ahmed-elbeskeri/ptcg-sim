@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PTCG vs Bot</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top">
+  <div class="brand">PTCG <span>vs bot</span></div>
+  <div id="status" class="status">No game</div>
+  <div id="meter" class="meter hidden" title="Network value head on your observation: the bot's estimated chance to win">
+    <span class="lbl">Bot win</span><div class="bar"><div id="meterFill"></div></div><span id="meterTxt">-</span>
+  </div>
+  <button id="btnNew">New game</button>
+  <button id="btnResign" class="ghost" disabled>Resign</button>
+</header>
+
+<main id="main">
+  <section id="board">
+    <div class="side opp" id="oppSide"></div>
+    <div class="mid" id="midRow"></div>
+    <div class="side you" id="youSide"></div>
+    <div class="handRow"><div class="lbl">Your hand <span id="handCount"></span></div><div id="hand" class="hand"></div></div>
+  </section>
+
+  <aside id="panel">
+    <div id="prompt" class="prompt">Start a new game.</div>
+    <div id="looking" class="looking hidden"></div>
+    <div id="actions" class="actions"></div>
+    <div id="detail" class="detail"><div class="muted">Click any card to see its full text.</div></div>
+    <div class="logWrap"><div class="lbl">Game log</div><div id="log" class="log"></div></div>
+  </aside>
+</main>
+
+<div id="newDlg" class="modal hidden">
+  <div class="dlg">
+    <h2>New game</h2>
+    <div class="grid2">
+      <fieldset>
+        <legend>Your deck</legend>
+        <label>Archetype <select id="youArch"></select></label>
+        <label>List <select id="youDeck"></select></label>
+      </fieldset>
+      <fieldset>
+        <legend>Bot deck</legend>
+        <label>Archetype <select id="botArch"></select></label>
+        <label>List <select id="botDeck"></select></label>
+      </fieldset>
+    </div>
+    <fieldset>
+      <legend>Bot</legend>
+      <label>Strength <select id="botKind"></select></label>
+      <label id="simsLbl">Simulations / move <input id="sims" type="number" min="8" max="2000" value="128"></label>
+      <label><input id="showValue" type="checkbox" checked> Show win estimate</label>
+    </fieldset>
+    <fieldset>
+      <legend>Game</legend>
+      <label>Who goes first <select id="first"><option value="random">Coin flip</option><option value="you">You</option><option value="bot">Bot</option></select></label>
+      <label>Seed <input id="seed" type="text" placeholder="random"></label>
+      <label><input id="useImages" type="checkbox" checked> Card images (images.pokemontcg.io)</label>
+    </fieldset>
+    <div id="netInfo" class="muted small"></div>
+    <div class="row end">
+      <button id="btnCancel" class="ghost">Cancel</button>
+      <button id="btnStart">Start</button>
+    </div>
+  </div>
+</div>
+
+<div id="overDlg" class="modal hidden">
+  <div class="dlg center">
+    <h2 id="overTitle"></h2>
+    <p id="overReason"></p>
+    <div class="row center">
+      <button id="btnAgain">Play again</button>
+      <button id="btnClose" class="ghost">Look at the board</button>
+    </div>
+  </div>
+</div>
+
+<div id="busy" class="busy hidden"><div class="spinner"></div><span>Bot is thinking…</span></div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -177,6 +177,7 @@ dependencies = [
  "ptcg",
  "pyo3",
  "rayon",
+ "serde_json",
 ]
 
 [[package]]

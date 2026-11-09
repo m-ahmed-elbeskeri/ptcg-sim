@@ -50,6 +50,7 @@ SCENARIOS = [
 
 PROBE = False
 SEARCH = False
+VIEW = False
 _POOLS = {}
 
 
@@ -92,6 +93,16 @@ def probe(env, t):
     """Exercise the additive API (results deliberately not recorded)."""
     if SEARCH:
         search_probe(env, t)
+    if VIEW:
+        mod = sys.modules[type(env).__module__]
+        if t == 0:
+            mod.keep_final(env, True)
+            mod.cards_json(env)
+        for i in range(0, env.n_envs, max(1, env.n_envs // 8)):
+            mod.view_json(env, i)
+            mod.view_json(env, i, 1, True)
+        if t % 9 == 0:
+            mod.view_leak_check(env, 1, None, t)
     if not PROBE:
         return
     env.teacher_actions("heuristic" if t % 2 else "greedy:1", seed=t)
@@ -159,11 +170,13 @@ def main():
     ap.add_argument("--only", nargs="*")
     ap.add_argument("--probe", action="store_true")
     ap.add_argument("--search-probe", action="store_true", help="also exercise SearchPool throughout (a build with search)")
+    ap.add_argument("--view-probe", action="store_true", help="also call the human-play view API (view_json, keep_final, view_leak_check) throughout")
     ap.add_argument("--root", default=ROOT, help="where data/real_cards.json and decks/real live")
     a = ap.parse_args()
-    global PROBE, SEARCH
+    global PROBE, SEARCH, VIEW
     PROBE = a.probe
     SEARCH = a.search_probe
+    VIEW = a.view_probe
     if a.compare:
         x, y = (json.load(open(p)) for p in a.compare)
         bad = 0
