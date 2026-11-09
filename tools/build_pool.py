@@ -13,6 +13,7 @@ Inputs
   data/effects/pokemon.json        {"key or name": {"attacks": {"Atk": {"effects": [...]}}, "ability": {...}}}
   data/effects/pokemon/*.json      more Pokémon overrides (same)
   decks/limitless/*/*.json         tournament lists (tools/fetch_limitless.py)
+  decks/limitless_jp/*/*.json      Japanese City League lists (tools/fetch_limitless_jp.py) -> decks/real/jp<id>/
 
 Every override may carry "approx": "why" — it is played as written but reported
 as an approximation. Cards/attacks/abilities without an override are marked
@@ -277,17 +278,23 @@ def main():
     played = collections.Counter()
     n_ok = n_bad = 0
     deck_status = collections.Counter()
-    for f in sorted(glob.glob(os.path.join(ROOT, "decks", "limitless", "*", "[0-9]*.json"))):
+    # international lists (fetch_limitless.py) and Japanese City League lists (fetch_limitless_jp.py -> decks/real/jp<id>/)
+    jp = sorted(glob.glob(os.path.join(ROOT, "decks", "limitless_jp", "*", "[0-9]*.json")))
+    for f in sorted(glob.glob(os.path.join(ROOT, "decks", "limitless", "*", "[0-9]*.json"))) + jp:
         d = json.load(open(f, encoding="utf-8"))
-        tid = os.path.basename(os.path.dirname(f))
-        lines, ok = [], True
+        tid = ("jp" if f in jp else "") + os.path.basename(os.path.dirname(f))
+        merged, ok = {}, True  # key -> [count, name]: two printings of one card (DLR 94 / 95) make one line
         for card in d["cards"]:
             k = keys_by_index.get(card["pool_index"])
             if k is None or k not in kept:
                 ok = False
                 break
-            lines.append(f"{card['count']} {card['name']} [{k}]")
-            played[k] += 1
+            if k in merged:
+                merged[k][0] += card["count"]
+            else:
+                merged[k] = [card["count"], card["name"]]
+                played[k] += 1
+        lines = [f"{n} {nm} [{k}]" for k, (n, nm) in merged.items()]
         if not ok or sum(c["count"] for c in d["cards"]) != 60:
             n_bad += 1
             continue

@@ -1,0 +1,865 @@
+{
+ "since": "2026-10-26",
+ "events": [
+  {
+   "id": 5247,
+   "event": "City League Tokushima 11/08",
+   "date": "2026-11-08"
+  },
+  {
+   "id": 5246,
+   "event": "City League Hiroshima 11/08",
+   "date": "2026-11-08"
+  },
+  {
+   "id": 5245,
+   "event": "City League Hiroshima 11/08",
+   "date": "2026-11-08"
+  },
+  {
+   "id": 5244,
+   "event": "City League Nara 11/08",
+   "date": "2026-11-08"
+  },
+  {
+   "id": 5243,
+   "event": "City League Kagoshima 11/08",
+   "date": "2026-11-08"
+  },
+  {
+   "id": 5242,
+   "event": "City League Kyōto 11/08",
+   "date": "2026-11-08"
+  },
+  {
+   "id": 5241,
+   "event": "City League Ōsaka 11/08",
+   "date": "2026-11-08"
+  },
+  {
+   "id": 5240,
+   "event": "City League Okinawa 11/08",
+   "date": "2026-11-08"
+  },
+  {
+   "id": 5239,
+   "event": "City League Aichi 11/08",
+   "date": "2026-11-08"
+  },
+  {
+   "id": 5238,
+   "event": "City League Aichi 11/08",
+   "date": "2026-11-08"
+  },
+  {
+   "id": 5237,
+   "event": "City League Niigata 11/08",
+   "date": "2026-11-08"
+  },
+  {
+   "id": 5236,
+   "event": "City League Fukui 11/08",
+   "date": "2026-11-08"
+  },
+  {
+   "id": 5235,
+   "event": "City League Hokkaido 11/08",
+   "date": "2026-11-08"
+  },
+  {
+   "id": 5234,
+   "event": "City League Chiba 11/08",
+   "date": "2026-11-08"
+  },
+  {
+   "id": 5233,
+   "event": "City League Hokkaido 11/08",
+   "date": "2026-11-08"
+  },
+  {
+   "id": 5232,
+   "event": "City League Tōkyō 11/08",
+   "date": "2026-11-08"
+  },
+  {
+   "id": 5231,
+   "event": "City League Tōkyō 11/08",
+   "date": "2026-11-08"
+  },
+  {
+   "id": 5230,
+   "event": "City League Tōkyō 11/08",
+   "date": "2026-11-08"
+  },
+  {
+   "id": 5229,
+   "event": "City League Tochigi 11/08",
+   "date": "2026-11-08"
+  },
+  {
+   "id": 5228,
+   "event": "City League Ōsaka 11/08",
+   "date": "2026-11-08"
+  },
+  {
+   "id": 5227,
+   "event": "City League Ōsaka 11/08",
+   "date": "2026-11-08"
+  },
+  {
+   "id": 5226,
+   "event": "City League Hokkaido 11/08",
+   "date": "2026-11-08"
+  },
+  {
+   "id": 5225,
+   "event": "City League Hokkaido 11/08",
+   "date": "2026-11-08"
+  },
+  {
+   "id": 5224,
+   "event": "City League Kanagawa 11/08",
+   "date": "2026-11-08"
+  },
+  {
+   "id": 5223,
+   "event": "City League Chiba 11/08",
+   "date": "2026-11-08"
+  },
+  {
+   "id": 5222,
+   "event": "City League Kanagawa 11/08",
+   "date": "2026-11-08"
+  },
+  {
+   "id": 5221,
+   "event": "City League Aichi 11/08",
+   "date": "2026-11-08"
+  },
+  {
+   "id": 5220,
+   "event": "City League Kanagawa 11/08",
+   "date": "2026-11-08"
+  },
+  {
+   "id": 5219,
+   "event": "City League Shizuoka 11/08",
+   "date": "2026-11-08"
+  },
+  {
+   "id": 5218,
+   "event": "City League Yamagata 11/08",
+   "date": "2026-11-08"
+  },
+  {
+   "id": 5217,
+   "event": "City League Ibaraki 11/08",
+   "date": "2026-11-08"
+  },
+  {
+   "id": 5216,
+   "event": "City League Fukuoka 11/06",
+   "date": "2026-11-06"
+  },
+  {
+   "id": 5215,
+   "event": "City League Niigata 11/07",
+   "date": "2026-11-07"
+  },
+  {
+   "id": 5214,
+   "event": "City League Ishikawa 11/07",
+   "date": "2026-11-07"
+  },
+  {
+   "id": 5213,
+   "event": "City League Gifu 11/07",
+   "date": "2026-11-07"
+  },
+  {
+   "id": 5212,
+   "event": "City League Ibaraki 11/07",
+   "date": "2026-11-07"
+  },
+  {
+   "id": 5211,
+   "event": "City League Fukushima 11/07",
+   "date": "2026-11-07"
+  },
+  {
+   "id": 5210,
+   "event": "City League Mie 11/07",
+   "date": "2026-11-07"
+  },
+  {
+   "id": 5209,
+   "event": "City League Fukuoka 11/07",
+   "date": "2026-11-07"
+  },
+  {
+   "id": 5208,
+   "event": "City League Ōsaka 11/07",
+   "date": "2026-11-07"
+  },
+  {
+   "id": 5207,
+   "event": "City League Mie 11/07",
+   "date": "2026-11-07"
+  },
+  {
+   "id": 5206,
+   "event": "City League Kumamoto 11/07",
+   "date": "2026-11-07"
+  },
+  {
+   "id": 5205,
+   "event": "City League Aichi 11/07",
+   "date": "2026-11-07"
+  },
+  {
+   "id": 5204,
+   "event": "City League Hyōgo 11/07",
+   "date": "2026-11-07"
+  },
+  {
+   "id": 5203,
+   "event": "City League Kyōto 11/07",
+   "date": "2026-11-07"
+  },
+  {
+   "id": 5202,
+   "event": "City League Tōkyō 11/07",
+   "date": "2026-11-07"
+  },
+  {
+   "id": 5201,
+   "event": "City League Hokkaido 11/07",
+   "date": "2026-11-07"
+  },
+  {
+   "id": 5200,
+   "event": "City League Saitama 11/07",
+   "date": "2026-11-07"
+  },
+  {
+   "id": 5199,
+   "event": "City League Yamanashi 11/07",
+   "date": "2026-11-07"
+  },
+  {
+   "id": 5198,
+   "event": "City League Nagano 11/07",
+   "date": "2026-11-07"
+  },
+  {
+   "id": 5197,
+   "event": "City League Gunma 11/07",
+   "date": "2026-11-07"
+  },
+  {
+   "id": 5196,
+   "event": "City League Saitama 11/07",
+   "date": "2026-11-07"
+  },
+  {
+   "id": 5195,
+   "event": "City League Chiba 11/07",
+   "date": "2026-11-07"
+  },
+  {
+   "id": 5194,
+   "event": "City League Akita 11/07",
+   "date": "2026-11-07"
+  },
+  {
+   "id": 5193,
+   "event": "City League Tōkyō 11/07",
+   "date": "2026-11-07"
+  },
+  {
+   "id": 5189,
+   "event": "City League Tōkyō 11/06",
+   "date": "2026-11-06"
+  },
+  {
+   "id": 5188,
+   "event": "City League Ōsaka 11/05",
+   "date": "2026-11-05"
+  },
+  {
+   "id": 5187,
+   "event": "City League Tōkyō 11/05",
+   "date": "2026-11-05"
+  },
+  {
+   "id": 5186,
+   "event": "City League Tōkyō 11/05",
+   "date": "2026-11-05"
+  },
+  {
+   "id": 5185,
+   "event": "City League Ōsaka 11/04",
+   "date": "2026-11-04"
+  },
+  {
+   "id": 5184,
+   "event": "City League Gifu 11/03",
+   "date": "2026-11-03"
+  },
+  {
+   "id": 5183,
+   "event": "City League Aichi 11/03",
+   "date": "2026-11-03"
+  },
+  {
+   "id": 5182,
+   "event": "City League Hiroshima 11/03",
+   "date": "2026-11-03"
+  },
+  {
+   "id": 5181,
+   "event": "City League Kanagawa 11/03",
+   "date": "2026-11-03"
+  },
+  {
+   "id": 5180,
+   "event": "City League Niigata 11/03",
+   "date": "2026-11-03"
+  },
+  {
+   "id": 5179,
+   "event": "City League Ishikawa 11/03",
+   "date": "2026-11-03"
+  },
+  {
+   "id": 5178,
+   "event": "City League Fukui 11/03",
+   "date": "2026-11-03"
+  },
+  {
+   "id": 5177,
+   "event": "City League Chiba 11/03",
+   "date": "2026-11-03"
+  },
+  {
+   "id": 5176,
+   "event": "City League Miyagi 11/03",
+   "date": "2026-11-03"
+  },
+  {
+   "id": 5175,
+   "event": "City League Kyōto 11/03",
+   "date": "2026-11-03"
+  },
+  {
+   "id": 5174,
+   "event": "City League Kōchi 11/03",
+   "date": "2026-11-03"
+  },
+  {
+   "id": 5173,
+   "event": "City League Fukuoka 11/03",
+   "date": "2026-11-03"
+  },
+  {
+   "id": 5172,
+   "event": "City League Saga 11/03",
+   "date": "2026-11-03"
+  },
+  {
+   "id": 5171,
+   "event": "City League Okayama 11/03",
+   "date": "2026-11-03"
+  },
+  {
+   "id": 5170,
+   "event": "City League Aichi 11/03",
+   "date": "2026-11-03"
+  },
+  {
+   "id": 5169,
+   "event": "City League Ehime 11/03",
+   "date": "2026-11-03"
+  },
+  {
+   "id": 5168,
+   "event": "City League Okinawa 11/03",
+   "date": "2026-11-03"
+  },
+  {
+   "id": 5167,
+   "event": "City League Ōita 11/03",
+   "date": "2026-11-03"
+  },
+  {
+   "id": 5166,
+   "event": "City League Fukuoka 11/03",
+   "date": "2026-11-03"
+  },
+  {
+   "id": 5165,
+   "event": "City League Hyōgo 11/03",
+   "date": "2026-11-03"
+  },
+  {
+   "id": 5164,
+   "event": "City League Tōkyō 11/03",
+   "date": "2026-11-03"
+  },
+  {
+   "id": 5163,
+   "event": "City League Chiba 11/03",
+   "date": "2026-11-03"
+  },
+  {
+   "id": 5162,
+   "event": "City League Tōkyō 11/03",
+   "date": "2026-11-03"
+  },
+  {
+   "id": 5161,
+   "event": "City League Ibaraki 11/03",
+   "date": "2026-11-03"
+  },
+  {
+   "id": 5160,
+   "event": "City League Tōkyō 11/03",
+   "date": "2026-11-03"
+  },
+  {
+   "id": 5159,
+   "event": "City League Saitama 11/03",
+   "date": "2026-11-03"
+  },
+  {
+   "id": 5158,
+   "event": "City League Chiba 11/03",
+   "date": "2026-11-03"
+  },
+  {
+   "id": 5157,
+   "event": "City League Fukuoka 11/03",
+   "date": "2026-11-03"
+  },
+  {
+   "id": 5156,
+   "event": "City League Tōkyō 11/02",
+   "date": "2026-11-02"
+  },
+  {
+   "id": 5155,
+   "event": "City League Saitama 10/29",
+   "date": "2026-10-29"
+  },
+  {
+   "id": 5154,
+   "event": "City League Aichi 10/28",
+   "date": "2026-10-28"
+  },
+  {
+   "id": 5153,
+   "event": "City League Ōsaka 10/28",
+   "date": "2026-10-28"
+  },
+  {
+   "id": 5152,
+   "event": "City League Kyōto 10/28",
+   "date": "2026-10-28"
+  },
+  {
+   "id": 5151,
+   "event": "City League Saitama 10/28",
+   "date": "2026-10-28"
+  },
+  {
+   "id": 5150,
+   "event": "City League Kanagawa 10/27",
+   "date": "2026-10-27"
+  },
+  {
+   "id": 5149,
+   "event": "City League Ōsaka 10/27",
+   "date": "2026-10-27"
+  },
+  {
+   "id": 5148,
+   "event": "City League Tōkyō 10/26",
+   "date": "2026-10-26"
+  }
+ ],
+ "share_top": 8,
+ "placings": 776,
+ "shares": {
+  "Dragapult": 126,
+  "Dragapult Dudunsparce": 54,
+  "Dragapult Blaziken": 47,
+  "Alakazam Dudunsparce": 39,
+  "Metagross Mega Excadrill": 29,
+  "Dragapult Dusknoir": 29,
+  "N's Zoroark": 29,
+  "Mega Kangaskhan Ogerpon": 28,
+  "Ogerpon Hydrapple": 24,
+  "Garchomp Roserade": 23,
+  "Mega Kangaskhan Mega Rayquaza": 21,
+  "Ogerpon Arboliva": 19,
+  "Ogerpon Mega Kangaskhan": 18,
+  "Mega Kangaskhan Crustle": 17,
+  "Mega Lucario Hariyama": 17,
+  "Slowking Mega Kangaskhan": 15,
+  "N's Zoroark Pecharunt": 13,
+  "Mega Kangaskhan Meowth": 12,
+  "Mega Lucario Dudunsparce": 12,
+  "Banette Dudunsparce": 12,
+  "Mega Lucario Solrock": 10,
+  "Mega Sharpedo Pecharunt": 10,
+  "Mega Kangaskhan Slowking": 9,
+  "Mega Kangaskhan Talonflame": 9,
+  "Dipplin Thwackey": 9,
+  "Metagross Genesect": 8,
+  "Thwackey Seaking": 7,
+  "Alakazam Dusknoir": 5,
+  "Dudunsparce Mega Lopunny": 5,
+  "Hydrapple Ogerpon": 5,
+  "Mega Sharpedo Toxtricity": 5,
+  "Banette Sinistcha": 5,
+  "Mega Meganium Ogerpon": 4,
+  "Beedrill Dudunsparce": 4,
+  "Mega Rayquaza Mega Kangaskhan": 3,
+  "Ceruledge": 3,
+  "Thwackey Dipplin": 3,
+  "Alakazam Toucannon": 3,
+  "Grimmsnarl Dudunsparce": 3,
+  "Mega Greninja Mega Kangaskhan": 3,
+  "Dudunsparce Banette": 3,
+  "Grimmsnarl Munkidori": 3,
+  "Ogerpon Meowth": 2,
+  "Toxtricity Munkidori": 2,
+  "Mega Greninja Dudunsparce": 2,
+  "Dusknoir Mega Kangaskhan": 2,
+  "Grimmsnarl Froslass": 2,
+  "Ogerpon Meganium": 2,
+  "Greninja Dusknoir": 2,
+  "Mega Kangaskhan Mega Greninja": 2,
+  "Dragapult Slowking": 2,
+  "Honchkrow Porygon2": 2,
+  "Greninja Dudunsparce": 1,
+  "Jellicent": 1,
+  "Trevenant": 1,
+  "N's Zoroark Darmanitan": 1,
+  "Noctowl Raging Bolt": 1,
+  "Dusknoir Mega Lopunny": 1,
+  "Toxtricity Mega Darkrai": 1,
+  "Charizard Mega Y Mega Kangaskhan": 1,
+  "Typhlosion": 1,
+  "Ogerpon Noctowl": 1,
+  "Typhlosion Dudunsparce": 1,
+  "Ceruledge Meowth": 1,
+  "Mega Kangaskhan Clefairy": 1,
+  "Trevenant Zacian Crowned": 1,
+  "Typhlosion Dragapult": 1,
+  "Mega Rayquaza Talonflame": 1,
+  "Mega Gengar Toxtricity": 1,
+  "N's Zoroark Dudunsparce": 1,
+  "Dudunsparce Mega Starmie": 1,
+  "Metagross Empoleon": 1,
+  "Mew Mega Kangaskhan": 1,
+  "Greninja Mega Froslass": 1,
+  "Yanmega Dudunsparce": 1,
+  "Mega Gardevoir Mega Kangaskhan": 1,
+  "Ogerpon Clefairy": 1,
+  "Mega Kangaskhan Latias": 1,
+  "Mega Venusaur Mega Kangaskhan": 1,
+  "Archaludon Dudunsparce": 1,
+  "Ogerpon Mega Venusaur": 1,
+  "Mega Kangaskhan Mew": 1,
+  "Froslass Munkidori": 1,
+  "Greninja Meowth": 1,
+  "Mega Kangaskhan Hydreigon": 1,
+  "Dragapult Meowth": 1,
+  "Hydreigon Dudunsparce": 1,
+  "Mega Greninja Dragapult": 1,
+  "Alakazam Banette": 1,
+  "Mega Gengar Dudunsparce": 1,
+  "Sinistcha Banette": 1,
+  "Alakazam Dragapult": 1,
+  "Barbaracle Okidogi": 1,
+  "Mega Lopunny Dudunsparce": 1,
+  "Mega Lucario": 1,
+  "Mega Greninja Blaziken": 1,
+  "Slowking Mega Slowbro": 1,
+  "Ogerpon Toucannon": 1,
+  "Toucannon Dudunsparce": 1,
+  "Toucannon Ogerpon": 1,
+  "Mega Gardevoir Latias": 1,
+  "Mega Chandelure": 1,
+  "Mega Starmie Mega Froslass": 1,
+  "Palafin Mega Starmie": 1,
+  "Raging Bolt Ogerpon": 1
+ },
+ "by_pokemon": {
+  "Dragapult": 262,
+  "Mega Kangaskhan": 147,
+  "Dudunsparce": 144,
+  "Ogerpon": 108,
+  "Alakazam": 49,
+  "Blaziken": 48,
+  "N's Zoroark": 44,
+  "Mega Lucario": 40,
+  "Dusknoir": 39,
+  "Metagross": 38,
+  "Hydrapple": 29,
+  "Mega Excadrill": 29,
+  "Slowking": 27,
+  "Mega Rayquaza": 25,
+  "Roserade": 23,
+  "Garchomp": 23,
+  "Pecharunt": 23,
+  "Banette": 22,
+  "Thwackey": 19,
+  "Arboliva": 19,
+  "Meowth": 17,
+  "Crustle": 17,
+  "Hariyama": 17,
+  "Mega Sharpedo": 15,
+  "Dipplin": 12,
+  "Solrock": 10,
+  "Talonflame": 10,
+  "Toxtricity": 9,
+  "Mega Greninja": 9,
+  "Genesect": 8,
+  "Grimmsnarl": 8,
+  "Mega Lopunny": 7,
+  "Seaking": 7,
+  "Munkidori": 6,
+  "Toucannon": 6,
+  "Sinistcha": 6,
+  "Greninja": 5,
+  "Mega Meganium": 4,
+  "Ceruledge": 4,
+  "Beedrill": 4,
+  "Typhlosion": 3,
+  "Froslass": 3,
+  "Mega Starmie": 3,
+  "Trevenant": 2,
+  "Raging Bolt": 2,
+  "Noctowl": 2,
+  "Clefairy": 2,
+  "Mega Gengar": 2,
+  "Meganium": 2,
+  "Mew": 2,
+  "Mega Froslass": 2,
+  "Mega Gardevoir": 2,
+  "Latias": 2,
+  "Mega Venusaur": 2,
+  "Hydreigon": 2,
+  "Porygon2": 2,
+  "Honchkrow": 2,
+  "Jellicent": 1,
+  "Darmanitan": 1,
+  "Mega Darkrai": 1,
+  "Charizard Mega Y": 1,
+  "Zacian Crowned": 1,
+  "Empoleon": 1,
+  "Yanmega": 1,
+  "Archaludon": 1,
+  "Barbaracle": 1,
+  "Okidogi": 1,
+  "Mega Slowbro": 1,
+  "Mega Chandelure": 1,
+  "Palafin": 1
+ },
+ "top8": {
+  "Dragapult": 126,
+  "Dragapult Dudunsparce": 54,
+  "Dragapult Blaziken": 47,
+  "Alakazam Dudunsparce": 39,
+  "Metagross Mega Excadrill": 29,
+  "Dragapult Dusknoir": 29,
+  "N's Zoroark": 29,
+  "Mega Kangaskhan Ogerpon": 28,
+  "Ogerpon Hydrapple": 24,
+  "Garchomp Roserade": 23,
+  "Mega Kangaskhan Mega Rayquaza": 21,
+  "Ogerpon Arboliva": 19,
+  "Ogerpon Mega Kangaskhan": 18,
+  "Mega Kangaskhan Crustle": 17,
+  "Mega Lucario Hariyama": 17,
+  "Slowking Mega Kangaskhan": 15,
+  "N's Zoroark Pecharunt": 13,
+  "Mega Kangaskhan Meowth": 12,
+  "Mega Lucario Dudunsparce": 12,
+  "Banette Dudunsparce": 12,
+  "Mega Lucario Solrock": 10,
+  "Mega Sharpedo Pecharunt": 10,
+  "Mega Kangaskhan Slowking": 9,
+  "Mega Kangaskhan Talonflame": 9,
+  "Dipplin Thwackey": 9,
+  "Metagross Genesect": 8,
+  "Thwackey Seaking": 7,
+  "Alakazam Dusknoir": 5,
+  "Dudunsparce Mega Lopunny": 5,
+  "Hydrapple Ogerpon": 5,
+  "Mega Sharpedo Toxtricity": 5,
+  "Banette Sinistcha": 5,
+  "Mega Meganium Ogerpon": 4,
+  "Beedrill Dudunsparce": 4,
+  "Mega Rayquaza Mega Kangaskhan": 3,
+  "Ceruledge": 3,
+  "Thwackey Dipplin": 3,
+  "Alakazam Toucannon": 3,
+  "Grimmsnarl Dudunsparce": 3,
+  "Mega Greninja Mega Kangaskhan": 3,
+  "Dudunsparce Banette": 3,
+  "Grimmsnarl Munkidori": 3,
+  "Ogerpon Meowth": 2,
+  "Toxtricity Munkidori": 2,
+  "Mega Greninja Dudunsparce": 2,
+  "Dusknoir Mega Kangaskhan": 2,
+  "Grimmsnarl Froslass": 2,
+  "Ogerpon Meganium": 2,
+  "Greninja Dusknoir": 2,
+  "Mega Kangaskhan Mega Greninja": 2,
+  "Dragapult Slowking": 2,
+  "Honchkrow Porygon2": 2,
+  "Greninja Dudunsparce": 1,
+  "Jellicent": 1,
+  "Trevenant": 1,
+  "N's Zoroark Darmanitan": 1,
+  "Noctowl Raging Bolt": 1,
+  "Dusknoir Mega Lopunny": 1,
+  "Toxtricity Mega Darkrai": 1,
+  "Charizard Mega Y Mega Kangaskhan": 1,
+  "Typhlosion": 1,
+  "Ogerpon Noctowl": 1,
+  "Typhlosion Dudunsparce": 1,
+  "Ceruledge Meowth": 1,
+  "Mega Kangaskhan Clefairy": 1,
+  "Trevenant Zacian Crowned": 1,
+  "Typhlosion Dragapult": 1,
+  "Mega Rayquaza Talonflame": 1,
+  "Mega Gengar Toxtricity": 1,
+  "N's Zoroark Dudunsparce": 1,
+  "Dudunsparce Mega Starmie": 1,
+  "Metagross Empoleon": 1,
+  "Mew Mega Kangaskhan": 1,
+  "Greninja Mega Froslass": 1,
+  "Yanmega Dudunsparce": 1,
+  "Mega Gardevoir Mega Kangaskhan": 1,
+  "Ogerpon Clefairy": 1,
+  "Mega Kangaskhan Latias": 1,
+  "Mega Venusaur Mega Kangaskhan": 1,
+  "Archaludon Dudunsparce": 1,
+  "Ogerpon Mega Venusaur": 1,
+  "Mega Kangaskhan Mew": 1,
+  "Froslass Munkidori": 1,
+  "Greninja Meowth": 1,
+  "Mega Kangaskhan Hydreigon": 1,
+  "Dragapult Meowth": 1,
+  "Hydreigon Dudunsparce": 1,
+  "Mega Greninja Dragapult": 1,
+  "Alakazam Banette": 1,
+  "Mega Gengar Dudunsparce": 1,
+  "Sinistcha Banette": 1,
+  "Alakazam Dragapult": 1,
+  "Barbaracle Okidogi": 1,
+  "Mega Lopunny Dudunsparce": 1,
+  "Mega Lucario": 1,
+  "Mega Greninja Blaziken": 1,
+  "Slowking Mega Slowbro": 1,
+  "Ogerpon Toucannon": 1,
+  "Toucannon Dudunsparce": 1,
+  "Toucannon Ogerpon": 1,
+  "Mega Gardevoir Latias": 1,
+  "Mega Chandelure": 1,
+  "Mega Starmie Mega Froslass": 1,
+  "Palafin Mega Starmie": 1,
+  "Raging Bolt Ogerpon": 1
+ },
+ "wins": {
+  "Dragapult": 23,
+  "Dragapult Dudunsparce": 9,
+  "Alakazam Dudunsparce": 8,
+  "Dragapult Blaziken": 7,
+  "Ogerpon Hydrapple": 4,
+  "Ogerpon Arboliva": 4,
+  "Mega Kangaskhan Ogerpon": 3,
+  "Dragapult Dusknoir": 3,
+  "N's Zoroark": 3,
+  "Mega Kangaskhan Crustle": 3,
+  "Beedrill Dudunsparce": 3,
+  "Mega Kangaskhan Meowth": 2,
+  "Mega Lucario Dudunsparce": 2,
+  "Metagross Mega Excadrill": 2,
+  "Mega Sharpedo Pecharunt": 2,
+  "Mega Lucario Hariyama": 2,
+  "Ogerpon Mega Kangaskhan": 2,
+  "N's Zoroark Pecharunt": 2,
+  "Slowking Mega Kangaskhan": 2,
+  "Mega Kangaskhan Talonflame": 2,
+  "Garchomp Roserade": 1,
+  "Dusknoir Mega Lopunny": 1,
+  "Toxtricity Mega Darkrai": 1,
+  "Typhlosion": 1,
+  "Mega Lucario Solrock": 1,
+  "Banette Dudunsparce": 1,
+  "Ogerpon Meowth": 1,
+  "Dipplin Thwackey": 1,
+  "Honchkrow Porygon2": 1
+ },
+ "lists_filter": [
+  "kangaskhan-mega",
+  "talonflame"
+ ],
+ "lists_saved": {
+  "Mega Kangaskhan Ogerpon": 28,
+  "Mega Kangaskhan Mega Rayquaza": 21,
+  "Ogerpon Mega Kangaskhan": 18,
+  "Mega Kangaskhan Crustle": 17,
+  "Slowking Mega Kangaskhan": 15,
+  "Mega Kangaskhan Meowth": 12,
+  "Mega Kangaskhan Slowking": 9,
+  "Mega Kangaskhan Talonflame": 9,
+  "Mega Rayquaza Mega Kangaskhan": 3,
+  "Mega Greninja Mega Kangaskhan": 3,
+  "Dusknoir Mega Kangaskhan": 2,
+  "Mega Kangaskhan Mega Greninja": 2,
+  "Charizard Mega Y Mega Kangaskhan": 1,
+  "Mega Kangaskhan Clefairy": 1,
+  "Mega Rayquaza Talonflame": 1,
+  "Mew Mega Kangaskhan": 1,
+  "Mega Gardevoir Mega Kangaskhan": 1,
+  "Mega Kangaskhan Latias": 1,
+  "Mega Venusaur Mega Kangaskhan": 1,
+  "Mega Kangaskhan Mew": 1,
+  "Mega Kangaskhan Hydreigon": 1
+ },
+ "lists_in_pool": {
+  "Ogerpon Mega Kangaskhan": 18,
+  "Mega Kangaskhan Meowth": 12,
+  "Mega Rayquaza Mega Kangaskhan": 3,
+  "Mega Kangaskhan Mega Rayquaza": 21,
+  "Mega Kangaskhan Ogerpon": 28,
+  "Mega Kangaskhan Slowking": 9,
+  "Charizard Mega Y Mega Kangaskhan": 1,
+  "Mega Kangaskhan Crustle": 16,
+  "Dusknoir Mega Kangaskhan": 2,
+  "Mega Kangaskhan Clefairy": 1,
+  "Slowking Mega Kangaskhan": 15,
+  "Mega Kangaskhan Talonflame": 9,
+  "Mega Rayquaza Talonflame": 1,
+  "Mega Greninja Mega Kangaskhan": 3,
+  "Mew Mega Kangaskhan": 1,
+  "Mega Gardevoir Mega Kangaskhan": 1,
+  "Mega Kangaskhan Latias": 1,
+  "Mega Venusaur Mega Kangaskhan": 1,
+  "Mega Kangaskhan Mew": 1,
+  "Mega Kangaskhan Hydreigon": 1,
+  "Mega Kangaskhan Mega Greninja": 2
+ },
+ "outside_pool": {
+  "Lebanne (MP 171)": {
+   "lists": 1,
+   "jp_only": true
+  }
+ }
+}

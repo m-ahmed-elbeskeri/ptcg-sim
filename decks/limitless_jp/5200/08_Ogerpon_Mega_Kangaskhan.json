@@ -1,0 +1,149 @@
+{
+ "placing": 8,
+ "archetype": "Ogerpon Mega Kangaskhan",
+ "list_id": "jp/77417",
+ "event": "City League Saitama 11/07",
+ "date": "2026-11-07",
+ "cards": [
+  {
+   "count": 4,
+   "name": "Teal Mask Ogerpon ex",
+   "set": "TWM",
+   "number": "25",
+   "pool_index": 1727
+  },
+  {
+   "count": 3,
+   "name": "Mega Kangaskhan ex",
+   "set": "MEG",
+   "number": "104",
+   "pool_index": 1083
+  },
+  {
+   "count": 3,
+   "name": "Lillie's Clefairy ex",
+   "set": "JTG",
+   "number": "56",
+   "pool_index": 927
+  },
+  {
+   "count": 2,
+   "name": "Latias ex",
+   "set": "SSP",
+   "number": "76",
+   "pool_index": 912
+  },
+  {
+   "count": 2,
+   "name": "Meowth ex",
+   "set": "POR",
+   "number": "62",
+   "pool_index": 1125
+  },
+  {
+   "count": 1,
+   "name": "Fezandipiti ex",
+   "set": "ASC",
+   "number": "142",
+   "pool_index": 547
+  },
+  {
+   "count": 1,
+   "name": "Iron Leaves ex",
+   "set": "TEF",
+   "number": "25",
+   "pool_index": 811
+  },
+  {
+   "count": 1,
+   "name": "Chien-Pao",
+   "set": "SSP",
+   "number": "56",
+   "pool_index": 268
+  },
+  {
+   "count": 4,
+   "name": "Judge",
+   "set": "POR",
+   "number": "76",
+   "pool_index": 2138
+  },
+  {
+   "count": 3,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 2,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 1,
+   "name": "Briar",
+   "set": "SCR",
+   "number": "132",
+   "pool_index": 2043
+  },
+  {
+   "count": 4,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 4,
+   "name": "Bug Catching Set",
+   "set": "TWM",
+   "number": "143",
+   "pool_index": 2047
+  },
+  {
+   "count": 4,
+   "name": "Energy Switch",
+   "set": "MEG",
+   "number": "115",
+   "pool_index": 2092
+  },
+  {
+   "count": 1,
+   "name": "Prime Catcher",
+   "set": "TEF",
+   "number": "157",
+   "pool_index": 2201
+  },
+  {
+   "count": 2,
+   "name": "Lillie's Pearl",
+   "set": "JTG",
+   "number": "151",
+   "pool_index": 2152
+  },
+  {
+   "count": 3,
+   "name": "Area Zero Underdepths",
+   "set": "SCR",
+   "number": "131",
+   "pool_index": 2028
+  },
+  {
+   "count": 11,
+   "name": "Grass Energy",
+   "set": "MEE",
+   "number": "9",
+   "pool_index": 19
+  },
+  {
+   "count": 4,
+   "name": "Telepathic Psychic Energy",
+   "set": "POR",
+   "number": "88",
+   "pool_index": 39
+  }
+ ]
+}

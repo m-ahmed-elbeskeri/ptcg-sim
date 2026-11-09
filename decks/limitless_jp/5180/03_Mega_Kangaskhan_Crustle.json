@@ -1,0 +1,177 @@
+{
+ "placing": 3,
+ "archetype": "Mega Kangaskhan Crustle",
+ "list_id": "jp/77166",
+ "event": "City League Niigata 11/03",
+ "date": "2026-11-03",
+ "cards": [
+  {
+   "count": 4,
+   "name": "Mega Kangaskhan ex",
+   "set": "MEG",
+   "number": "104",
+   "pool_index": 1083
+  },
+  {
+   "count": 3,
+   "name": "Dwebble",
+   "set": "DRI",
+   "number": "11",
+   "pool_index": 455
+  },
+  {
+   "count": 3,
+   "name": "Crustle",
+   "set": "DRI",
+   "number": "12",
+   "pool_index": 334
+  },
+  {
+   "count": 1,
+   "name": "Cornerstone Mask Ogerpon ex",
+   "set": "TWM",
+   "number": "112",
+   "pool_index": 307
+  },
+  {
+   "count": 4,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 4,
+   "name": "Team Rocket's Petrel",
+   "set": "DRI",
+   "number": "176",
+   "pool_index": 2244
+  },
+  {
+   "count": 4,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 3,
+   "name": "Hilda",
+   "set": "WHT",
+   "number": "84",
+   "pool_index": 2124
+  },
+  {
+   "count": 1,
+   "name": "Xerosic's Machinations",
+   "set": "SFA",
+   "number": "64",
+   "pool_index": 2264
+  },
+  {
+   "count": 1,
+   "name": "Eri",
+   "set": "TEF",
+   "number": "146",
+   "pool_index": 2094
+  },
+  {
+   "count": 4,
+   "name": "Tasty Rice Ball",
+   "set": "DLR",
+   "number": "101",
+   "pool_index": 2235
+  },
+  {
+   "count": 4,
+   "name": "Jumbo Ice Cream",
+   "set": "PFL",
+   "number": "91",
+   "pool_index": 2140
+  },
+  {
+   "count": 3,
+   "name": "Pokégear 3.0",
+   "set": "SVI",
+   "number": "186",
+   "pool_index": 2192
+  },
+  {
+   "count": 2,
+   "name": "Buddy-Buddy Poffin",
+   "set": "TEF",
+   "number": "144",
+   "pool_index": 2046
+  },
+  {
+   "count": 1,
+   "name": "Switch",
+   "set": "MEG",
+   "number": "130",
+   "pool_index": 2232
+  },
+  {
+   "count": 1,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 1,
+   "name": "Hero's Cape",
+   "set": "TEF",
+   "number": "152",
+   "pool_index": 2123
+  },
+  {
+   "count": 1,
+   "name": "Handheld Fan",
+   "set": "TWM",
+   "number": "150",
+   "pool_index": 2119
+  },
+  {
+   "count": 1,
+   "name": "Air Balloon",
+   "set": "ASC",
+   "number": "181",
+   "pool_index": 2014
+  },
+  {
+   "count": 2,
+   "name": "Lumiose City",
+   "set": "POR",
+   "number": "77",
+   "pool_index": 2159
+  },
+  {
+   "count": 4,
+   "name": "Growing Grass Energy",
+   "set": "POR",
+   "number": "86",
+   "pool_index": 21
+  },
+  {
+   "count": 4,
+   "name": "Mist Energy",
+   "set": "TEF",
+   "number": "161",
+   "pool_index": 29
+  },
+  {
+   "count": 3,
+   "name": "Spiky Energy",
+   "set": "JTG",
+   "number": "159",
+   "pool_index": 37
+  },
+  {
+   "count": 1,
+   "name": "Rocky Fighting Energy",
+   "set": "POR",
+   "number": "87",
+   "pool_index": 35
+  }
+ ]
+}

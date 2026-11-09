@@ -1,0 +1,233 @@
+{
+ "placing": 8,
+ "archetype": "Mega Kangaskhan Mega Greninja",
+ "list_id": "jp/77012",
+ "event": "City League Okinawa 11/03",
+ "date": "2026-11-03",
+ "cards": [
+  {
+   "count": 4,
+   "name": "Mega Kangaskhan ex",
+   "set": "MEG",
+   "number": "104",
+   "pool_index": 1083
+  },
+  {
+   "count": 3,
+   "name": "Froakie",
+   "set": "CRI",
+   "number": "20",
+   "pool_index": 588
+  },
+  {
+   "count": 1,
+   "name": "Frogadier",
+   "set": "CRI",
+   "number": "21",
+   "pool_index": 591
+  },
+  {
+   "count": 2,
+   "name": "Mega Greninja ex",
+   "set": "CRI",
+   "number": "22",
+   "pool_index": 1079
+  },
+  {
+   "count": 1,
+   "name": "Greninja ex",
+   "set": "30C",
+   "number": "21",
+   "pool_index": 681
+  },
+  {
+   "count": 1,
+   "name": "Greninja ex",
+   "set": "TWM",
+   "number": "106",
+   "pool_index": 683
+  },
+  {
+   "count": 2,
+   "name": "Talonflame ex",
+   "set": "DLR",
+   "number": "88",
+   "pool_index": 1708
+  },
+  {
+   "count": 2,
+   "name": "Latias ex",
+   "set": "SSP",
+   "number": "76",
+   "pool_index": 912
+  },
+  {
+   "count": 1,
+   "name": "Staryu",
+   "set": "POR",
+   "number": "20",
+   "pool_index": 1662
+  },
+  {
+   "count": 1,
+   "name": "Mega Starmie ex",
+   "set": "POR",
+   "number": "21",
+   "pool_index": 1101
+  },
+  {
+   "count": 1,
+   "name": "Meowth ex",
+   "set": "POR",
+   "number": "62",
+   "pool_index": 1125
+  },
+  {
+   "count": 1,
+   "name": "Mew ex",
+   "set": "30C",
+   "number": "66",
+   "pool_index": 1135
+  },
+  {
+   "count": 1,
+   "name": "Fezandipiti ex",
+   "set": "ASC",
+   "number": "142",
+   "pool_index": 547
+  },
+  {
+   "count": 3,
+   "name": "Hilda",
+   "set": "WHT",
+   "number": "84",
+   "pool_index": 2124
+  },
+  {
+   "count": 2,
+   "name": "Dawn",
+   "set": "PFL",
+   "number": "87",
+   "pool_index": 2073
+  },
+  {
+   "count": 2,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 1,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 1,
+   "name": "Ciphermaniac's Codebreaking",
+   "set": "TEF",
+   "number": "145",
+   "pool_index": 2056
+  },
+  {
+   "count": 1,
+   "name": "Zinnia's Trust",
+   "set": "DLR",
+   "number": "103",
+   "pool_index": 2265
+  },
+  {
+   "count": 1,
+   "name": "Judge",
+   "set": "POR",
+   "number": "76",
+   "pool_index": 2138
+  },
+  {
+   "count": 4,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 3,
+   "name": "Mega Signal",
+   "set": "MEG",
+   "number": "121",
+   "pool_index": 2166
+  },
+  {
+   "count": 3,
+   "name": "Switch",
+   "set": "MEG",
+   "number": "130",
+   "pool_index": 2232
+  },
+  {
+   "count": 2,
+   "name": "Rare Candy",
+   "set": "MEG",
+   "number": "125",
+   "pool_index": 2205
+  },
+  {
+   "count": 1,
+   "name": "Buddy-Buddy Poffin",
+   "set": "TEF",
+   "number": "144",
+   "pool_index": 2046
+  },
+  {
+   "count": 1,
+   "name": "Night Stretcher",
+   "set": "ASC",
+   "number": "196",
+   "pool_index": 2177
+  },
+  {
+   "count": 1,
+   "name": "Special Red Card",
+   "set": "CRI",
+   "number": "82",
+   "pool_index": 2224
+  },
+  {
+   "count": 1,
+   "name": "Surfing Beach",
+   "set": "MEG",
+   "number": "129",
+   "pool_index": 2230
+  },
+  {
+   "count": 1,
+   "name": "Area Zero Underdepths",
+   "set": "SCR",
+   "number": "131",
+   "pool_index": 2028
+  },
+  {
+   "count": 7,
+   "name": "Water Energy",
+   "set": "MEE",
+   "number": "11",
+   "pool_index": 41
+  },
+  {
+   "count": 3,
+   "name": "Ignition Energy",
+   "set": "WHT",
+   "number": "86",
+   "pool_index": 22
+  },
+  {
+   "count": 1,
+   "name": "Neo Upper Energy",
+   "set": "TEF",
+   "number": "162",
+   "pool_index": 30
+  }
+ ]
+}

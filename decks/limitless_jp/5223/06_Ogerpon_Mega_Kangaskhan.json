@@ -1,0 +1,184 @@
+{
+ "placing": 6,
+ "archetype": "Ogerpon Mega Kangaskhan",
+ "list_id": "jp/77691",
+ "event": "City League Chiba 11/08",
+ "date": "2026-11-08",
+ "cards": [
+  {
+   "count": 4,
+   "name": "Teal Mask Ogerpon ex",
+   "set": "TWM",
+   "number": "25",
+   "pool_index": 1727
+  },
+  {
+   "count": 2,
+   "name": "Mega Kangaskhan ex",
+   "set": "MEG",
+   "number": "104",
+   "pool_index": 1083
+  },
+  {
+   "count": 2,
+   "name": "Lillie's Clefairy ex",
+   "set": "JTG",
+   "number": "56",
+   "pool_index": 927
+  },
+  {
+   "count": 2,
+   "name": "Latias ex",
+   "set": "SSP",
+   "number": "76",
+   "pool_index": 912
+  },
+  {
+   "count": 2,
+   "name": "Meowth ex",
+   "set": "POR",
+   "number": "62",
+   "pool_index": 1125
+  },
+  {
+   "count": 2,
+   "name": "Pecharunt",
+   "set": "SVP",
+   "number": "149",
+   "pool_index": 1316
+  },
+  {
+   "count": 1,
+   "name": "Wellspring Mask Ogerpon ex",
+   "set": "TWM",
+   "number": "64",
+   "pool_index": 1936
+  },
+  {
+   "count": 1,
+   "name": "Fezandipiti ex",
+   "set": "ASC",
+   "number": "142",
+   "pool_index": 547
+  },
+  {
+   "count": 1,
+   "name": "Chi-Yu",
+   "set": "TWM",
+   "number": "39",
+   "pool_index": 266
+  },
+  {
+   "count": 3,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 2,
+   "name": "Cyrano",
+   "set": "SSP",
+   "number": "170",
+   "pool_index": 2070
+  },
+  {
+   "count": 2,
+   "name": "Ciphermaniac's Codebreaking",
+   "set": "TEF",
+   "number": "145",
+   "pool_index": 2056
+  },
+  {
+   "count": 1,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 1,
+   "name": "Crispin",
+   "set": "SCR",
+   "number": "133",
+   "pool_index": 2065
+  },
+  {
+   "count": 1,
+   "name": "N's Plan",
+   "set": "BLK",
+   "number": "83",
+   "pool_index": 2174
+  },
+  {
+   "count": 4,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 4,
+   "name": "Bug Catching Set",
+   "set": "TWM",
+   "number": "143",
+   "pool_index": 2047
+  },
+  {
+   "count": 4,
+   "name": "Energy Switch",
+   "set": "MEG",
+   "number": "115",
+   "pool_index": 2092
+  },
+  {
+   "count": 1,
+   "name": "Night Stretcher",
+   "set": "ASC",
+   "number": "196",
+   "pool_index": 2177
+  },
+  {
+   "count": 1,
+   "name": "Unfair Stamp",
+   "set": "TWM",
+   "number": "165",
+   "pool_index": 2259
+  },
+  {
+   "count": 3,
+   "name": "Area Zero Underdepths",
+   "set": "SCR",
+   "number": "131",
+   "pool_index": 2028
+  },
+  {
+   "count": 10,
+   "name": "Grass Energy",
+   "set": "MEE",
+   "number": "9",
+   "pool_index": 19
+  },
+  {
+   "count": 4,
+   "name": "Prism Energy",
+   "set": "ASC",
+   "number": "216",
+   "pool_index": 33
+  },
+  {
+   "count": 1,
+   "name": "Psychic Energy",
+   "set": "MEE",
+   "number": "13",
+   "pool_index": 34
+  },
+  {
+   "count": 1,
+   "name": "Darkness Energy",
+   "set": "MEE",
+   "number": "15",
+   "pool_index": 14
+  }
+ ]
+}

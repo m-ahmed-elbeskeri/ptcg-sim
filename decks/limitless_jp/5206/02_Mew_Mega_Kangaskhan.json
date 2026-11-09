@@ -1,0 +1,177 @@
+{
+ "placing": 2,
+ "archetype": "Mew Mega Kangaskhan",
+ "list_id": "jp/77483",
+ "event": "City League Kumamoto 11/07",
+ "date": "2026-11-07",
+ "cards": [
+  {
+   "count": 4,
+   "name": "Mew ex",
+   "set": "30C",
+   "number": "66",
+   "pool_index": 1135
+  },
+  {
+   "count": 4,
+   "name": "Mega Kangaskhan ex",
+   "set": "MEG",
+   "number": "104",
+   "pool_index": 1083
+  },
+  {
+   "count": 2,
+   "name": "Mega Diancie ex",
+   "set": "PFL",
+   "number": "41",
+   "pool_index": 1057
+  },
+  {
+   "count": 2,
+   "name": "Lillie's Clefairy ex",
+   "set": "JTG",
+   "number": "56",
+   "pool_index": 927
+  },
+  {
+   "count": 2,
+   "name": "Latias ex",
+   "set": "SSP",
+   "number": "76",
+   "pool_index": 912
+  },
+  {
+   "count": 1,
+   "name": "Iron Crown ex",
+   "set": "TEF",
+   "number": "81",
+   "pool_index": 807
+  },
+  {
+   "count": 1,
+   "name": "Unown",
+   "set": "30C",
+   "number": "72",
+   "pool_index": 1870
+  },
+  {
+   "count": 1,
+   "name": "Giratina",
+   "set": "DLR",
+   "number": "45",
+   "pool_index": 635
+  },
+  {
+   "count": 1,
+   "name": "Fezandipiti ex",
+   "set": "ASC",
+   "number": "142",
+   "pool_index": 547
+  },
+  {
+   "count": 1,
+   "name": "Meowth ex",
+   "set": "POR",
+   "number": "62",
+   "pool_index": 1125
+  },
+  {
+   "count": 4,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 3,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 2,
+   "name": "Judge",
+   "set": "POR",
+   "number": "76",
+   "pool_index": 2138
+  },
+  {
+   "count": 2,
+   "name": "Black Belt's Training",
+   "set": "JTG",
+   "number": "143",
+   "pool_index": 2037
+  },
+  {
+   "count": 1,
+   "name": "Ciphermaniac's Codebreaking",
+   "set": "TEF",
+   "number": "145",
+   "pool_index": 2056
+  },
+  {
+   "count": 4,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 4,
+   "name": "Wondrous Patch",
+   "set": "PFL",
+   "number": "94",
+   "pool_index": 2263
+  },
+  {
+   "count": 1,
+   "name": "Night Stretcher",
+   "set": "ASC",
+   "number": "196",
+   "pool_index": 2177
+  },
+  {
+   "count": 1,
+   "name": "Special Red Card",
+   "set": "CRI",
+   "number": "82",
+   "pool_index": 2224
+  },
+  {
+   "count": 1,
+   "name": "Prime Catcher",
+   "set": "TEF",
+   "number": "157",
+   "pool_index": 2201
+  },
+  {
+   "count": 2,
+   "name": "Powerglass",
+   "set": "SFA",
+   "number": "63",
+   "pool_index": 2198
+  },
+  {
+   "count": 4,
+   "name": "Mystery Garden",
+   "set": "MEG",
+   "number": "122",
+   "pool_index": 2171
+  },
+  {
+   "count": 8,
+   "name": "Psychic Energy",
+   "set": "MEE",
+   "number": "13",
+   "pool_index": 34
+  },
+  {
+   "count": 4,
+   "name": "Telepathic Psychic Energy",
+   "set": "POR",
+   "number": "88",
+   "pool_index": 39
+  }
+ ]
+}

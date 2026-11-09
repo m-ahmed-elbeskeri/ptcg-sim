@@ -66,6 +66,18 @@ On the test pool, this builder's deck beats the plain GA's deck (same number of 
   python -I tools/fetch_limitless.py 584 --top 32
   ```
 
+  Tournaments of another card pool (pre-April-2026-rotation Standard with G-mark cards, Expanded) are detected by
+  their lists (fewer than half fit the pool) and written to `decks/limitless_offformat/` instead.
+- `decks/limitless_jp/<id>/`: Japanese City League top-8 lists (Japan plays the next set first), e.g. the
+  Mega Kangaskhan ex / Talonflame ex decks; `decks/limitless_jp/meta.json` has the archetype shares and the cards
+  with no English printing yet (lists with one are kept but not converted):
+
+  ```bash
+  python -I tools/fetch_limitless_jp.py --days 14 --top 8 --lists kangaskhan-mega,talonflame
+  ```
+
+  `tools/build_pool.py` converts both to `decks/real/<id>/` and `decks/real/jp<id>/`.
+
 ## Layout
 
 - `src/engine.rs`: rules

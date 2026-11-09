@@ -1,0 +1,184 @@
+{
+ "placing": 5,
+ "archetype": "Mega Rayquaza Talonflame",
+ "list_id": "jp/77603",
+ "event": "City League Fukuoka 11/06",
+ "date": "2026-11-06",
+ "cards": [
+  {
+   "count": 2,
+   "name": "Mega Rayquaza ex",
+   "set": "DLR",
+   "number": "84",
+   "pool_index": 1096
+  },
+  {
+   "count": 2,
+   "name": "Talonflame ex",
+   "set": "DLR",
+   "number": "88",
+   "pool_index": 1708
+  },
+  {
+   "count": 2,
+   "name": "Mega Kangaskhan ex",
+   "set": "MEG",
+   "number": "104",
+   "pool_index": 1083
+  },
+  {
+   "count": 2,
+   "name": "Meowth ex",
+   "set": "POR",
+   "number": "62",
+   "pool_index": 1125
+  },
+  {
+   "count": 2,
+   "name": "Ethan's Ho-Oh ex",
+   "set": "DRI",
+   "number": "39",
+   "pool_index": 510
+  },
+  {
+   "count": 2,
+   "name": "Latias ex",
+   "set": "SSP",
+   "number": "76",
+   "pool_index": 912
+  },
+  {
+   "count": 1,
+   "name": "Bloodmoon Ursaluna ex",
+   "set": "TWM",
+   "number": "141",
+   "pool_index": 165
+  },
+  {
+   "count": 1,
+   "name": "Fezandipiti ex",
+   "set": "ASC",
+   "number": "142",
+   "pool_index": 547
+  },
+  {
+   "count": 1,
+   "name": "Moltres",
+   "set": "PFL",
+   "number": "14",
+   "pool_index": 1180
+  },
+  {
+   "count": 3,
+   "name": "Cyrano",
+   "set": "SSP",
+   "number": "170",
+   "pool_index": 2070
+  },
+  {
+   "count": 3,
+   "name": "Crispin",
+   "set": "SCR",
+   "number": "133",
+   "pool_index": 2065
+  },
+  {
+   "count": 2,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 2,
+   "name": "Judge",
+   "set": "POR",
+   "number": "76",
+   "pool_index": 2138
+  },
+  {
+   "count": 2,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 4,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 4,
+   "name": "Energy Switch",
+   "set": "MEG",
+   "number": "115",
+   "pool_index": 2092
+  },
+  {
+   "count": 2,
+   "name": "Adventure Lantern",
+   "set": "DLR",
+   "number": "90",
+   "pool_index": 2012
+  },
+  {
+   "count": 2,
+   "name": "Switch",
+   "set": "MEG",
+   "number": "130",
+   "pool_index": 2232
+  },
+  {
+   "count": 1,
+   "name": "Night Stretcher",
+   "set": "ASC",
+   "number": "196",
+   "pool_index": 2177
+  },
+  {
+   "count": 1,
+   "name": "Unfair Stamp",
+   "set": "TWM",
+   "number": "165",
+   "pool_index": 2259
+  },
+  {
+   "count": 2,
+   "name": "Legendary Pyroduct",
+   "set": "DLR",
+   "number": "94",
+   "pool_index": 2146
+  },
+  {
+   "count": 2,
+   "name": "Legendary Pyroduct",
+   "set": "DLR",
+   "number": "95",
+   "pool_index": 2146
+  },
+  {
+   "count": 1,
+   "name": "Lively Stadium",
+   "set": "SSP",
+   "number": "180",
+   "pool_index": 2154
+  },
+  {
+   "count": 9,
+   "name": "Fire Energy",
+   "set": "MEE",
+   "number": "10",
+   "pool_index": 18
+  },
+  {
+   "count": 5,
+   "name": "Lightning Energy",
+   "set": "MEE",
+   "number": "12",
+   "pool_index": 25
+  }
+ ]
+}
