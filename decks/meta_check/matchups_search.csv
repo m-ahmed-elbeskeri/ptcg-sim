@@ -1,0 +1,7 @@
+row_vs_col_winrate,Dragapult,Dragapult_Dusknoir,Basic_Box,N_s_Zoroark,Alakazam_Dudunsparce,Dragapult_Blaziken,games_per_cell
+Dragapult,0.500,0.646,0.507,0.743,0.639,0.660,0
+Dragapult_Dusknoir,0.354,0.500,0.490,0.688,0.510,0.583,0
+Basic_Box,0.493,0.510,0.500,0.542,0.292,0.535,0
+N_s_Zoroark,0.257,0.312,0.458,0.500,0.299,0.333,0
+Alakazam_Dudunsparce,0.361,0.490,0.708,0.701,0.500,0.493,0
+Dragapult_Blaziken,0.340,0.417,0.465,0.667,0.507,0.500,0
