@@ -17,6 +17,7 @@ echo "$(date) autostop armed: stop in $HOURS h ($secs s)"
 command -v vastai >/dev/null || "$PYTHON" -m pip install -q vastai
 sleep "$secs"
 echo "$(date) deadline: stopping training"
+touch /workspace/autostop.fired   # tells watchdog.sh not to restart the trainer
 bash tools/vast/run.sh stop || true
 tmux send-keys -t exp C-c 2>/dev/null || true
 for _ in $(seq 1 60); do   # up to 10 min for the final save
