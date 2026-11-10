@@ -856,8 +856,26 @@ instance's GPU can be taken by someone else.
 `configs/vast_next.yaml` continues the vast_4090 run. It uses the same net, optimiser state and LR schedule
 (`ppo_updates: 5000`), with three changes:
 
-- **Focus decks:** Crustle, Rocket's Honchkrow and Rocket's Mewtwo are dealt about 3.3x as often, Slowking 2.6x and
-  the Japanese lists 1.8x (about 17% of deals).
+- **Meta-weighted deal:** `env.deck_weights` points at `configs/meta_weights.json`, written by
+  `python -I tools/meta_weights.py` (rerun it after every fetch + `build_pool.py`). Each archetype is dealt in
+  proportion to its current share, mixed from three sources:
+  - 40% Limitless online entry shares (`decks/limitless_online/meta.json`, full fields, from
+    `tools/fetch_limitless_online.py`);
+  - 40% Japanese City League top-8 shares (`decks/limitless_jp/meta.json`);
+  - 20% the published cuts of the 8 newest international events.
+
+  Crustle-type decks (Crustle and Mega Kangaskhan Crustle) get x2 because the bot misplays against them, Slowking
+  x1.3, and Honchkrow / Mewtwo stay at their small meta share. Every list keeps one slot, which is 15% of the deal,
+  so the bot still sees everything. One list gets at most 40 copies, so Mega Rayquaza, which has only 2 lists in
+  the pool, is under-dealt rather than over-fitted. Archetypes with no list in `decks/real` are listed and
+  dropped. With the 10 Nov 2026 data the deal is:
+  - Dragapult 18%;
+  - Basic Box, Alakazam Dudunsparce and Slowking about 5% each;
+  - N's Zoroark and the Dragapult Blaziken / Dudunsparce / Dusknoir variants about 4% each;
+  - all Crustle-type 5.5%;
+  - Honchkrow 1.4% and Mewtwo 0.5%.
+
+  The exploiter configs use the same file. `day.sh` refetches both and rebuilds the file at the start of a day.
 - **Adaptive bot shares.**
 - **Exploiters:** the main exploiter plus the Crustle and pilot exploiters, run with `league.deck_rules`, and
   behaviour metrics at every eval.
@@ -918,6 +936,55 @@ wins over 3002 games and `leak_check: 0`. Not run: the CUDA path on Linux (CUDA 
 `buffer: gpu`, bf16), and `cargo test --release` to completion; `setup.sh` builds the tests without fat LTO
 because with it one test binary took over 25 min to link on that box. On CPU the trainer runs without
 graphs or a GPU buffer, but even one 128 × 32 BC update takes over 10 min, so the CPU smoke test is shrunk.
+
+### One unattended day (`day.sh`)
+
+`tools/vast/day.sh` runs a whole rented day by itself and then **stops** the instance (never destroys it). Every
+phase gets an absolute wall-clock end, fixed at the first start and kept in `/workspace/day.state`, so a slow phase
+cannot push the next one past the stop. With `T = TOTAL_HOURS` (default 23.5):
+
+| Phase | Default time box (23.5 h) | What runs | Output |
+|---|---|---|---|
+| A | 58% (13.6 h) | `vast_next` trainer + main / Crustle / pilot exploiters (the `start_next.sh` set-up), resumed from `runs/vast_next/latest.pt` or `RESUME_FROM` (default `runs/vast_4090/latest.pt`). Dead children are restarted (up to `MAX_TRIES`=3). `STOP_GRACE_MIN` (10) before the end every child gets a clean stop: a `runs/<name>/STOP` file (`train.py` / `exploit.py` check it each update) plus SIGINT. | `runs/vast_next/*`, `runs/nx_*` |
+| B | 7.5% (1.8 h) | `meta_check.py` on a frozen copy of the newest checkpoint (`day_snapshot.pt`, tag `vast_next_u<update>`): net round robin of the 16 most-played international archetypes + the 4 most-played JP `*Mega_Kangaskhan*` archetypes (`--jp`), 3 lists each, 48 units (50% of B); ISMCTS on the top 6 + Crustle, Slowking, Rocket's Honchkrow (35%); `report` + `verdict` | `decks/meta_check/<tag>/report.md`, `verdict.json` with `META_CHECK PASS/FAIL` against the pass bar (section 5 of `decks/meta_check/report.md`) |
+| C | rest minus 20 min (7.8 h) | `cotrain.py --deadline`: 2 rounds of (build with the newest ckpt, export, PPO on the built decks), then a final build with the most-trained pilot (35% of C). If B did not pass, the archetypes the verdict flags are excluded from the builder's seeds and meta field (`build.py` `exclude`), and the report says the results may be biased. | `decks/built/<tag>/report.md`, `decks/built/<tag>/<tag>_final/` |
+| Final | | `tools/vast/day_summary.py` | `/workspace/day_summary.md`, then `vastai stop instance $CONTAINER_ID` |
+
+Before phase A, `day.sh` refetches the Limitless online fields (`tools/fetch_limitless_online.py`, the 50 newest
+Standard events with at least 32 players) and rewrites `configs/meta_weights.json` (`NO_FETCH=1` skips both). If
+the network fails, the shipped files are kept.
+
+**Pass bar with online data.** When `decks/limitless_online/meta.json` covers at least 6 field archetypes,
+`meta_check.py verdict` replaces the top-8 criterion with two others:
+- Spearman between the net's strength (weighted by the real online entry shares) and the real match win rate is
+  at least 0.5;
+- no archetype is more than 15 pp from its real match win rate.
+
+The top-8 criterion is still reported. Run against the 9 Nov check (vast_4090 update 1120), this gives
+rho +0.05 [-0.41, +0.50] over 13 archetypes. The largest gaps are Honchkrow -30 pp, Slowking -26 pp,
+Crustle +24 pp and N's Zoroark -17 pp.
+
+Each phase step retries up to `MAX_TRIES` times, resuming its own outputs. The play steps resume saved units, the
+builds resume `state.pkl`, and the trainer resumes `latest.pt`. With `CONTAINER_ID` set, `autostop.sh` is also armed
+for `T + 10 min` as a backstop in case `day.sh` itself dies. Without `CONTAINER_ID` (or with `NO_STOP=1`) the stop is
+only logged. If `day.sh` is restarted, it resumes the same plan and skips finished phases; `FRESH_DAY=1` starts a new
+day instead. Everything is logged to `/workspace/day.log`, with `=====` phase markers. Phase logs go to `day_B.log`
+and `day_C.log`, and the trainer log to `runs/vast_next/stdout.log`.
+
+```bash
+# PC
+git add -A && git commit -m "..."
+PACK_DATA=1 bash tools/vast/pack.sh
+scp -P PORT ../ptcg-vast.tar.gz root@HOST:/workspace/
+ssh -p PORT root@HOST 'cd /workspace && tar xzf ptcg-vast.tar.gz && SKIP_SMOKE=1 bash PokemonTCG/tools/vast/setup.sh'
+bash tools/vast/sync.sh push-ckpt HOST PORT py/python/train/runs/vast_4090/latest.pt vast_next
+ssh -p PORT root@HOST 'cd /workspace/PokemonTCG && bash tools/vast/day.sh start 23.5'
+ssh -p PORT root@HOST 'cd /workspace/PokemonTCG && bash tools/vast/day.sh status'     # any time
+bash tools/vast/sync.sh pull HOST PORT     # runs + day.log, day_summary.md (-> runs_day/), decks/meta_check/<tag>, decks/built/<tag>
+```
+
+A stopped instance can be started again from the vast console for the pull (its disk is kept). Destroy it after
+the pull.
 
 ## Deck builder (`python/deckbuild/`)
 

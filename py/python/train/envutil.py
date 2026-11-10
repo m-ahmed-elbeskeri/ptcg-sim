@@ -58,7 +58,9 @@ def make_env(cfg_env, n_envs=None, seed=None):
     # "/" separators) matches a pattern (fnmatch, e.g. "*_Crustle.txt", "decks/real/jp*/*") is listed
     # round(weight) times (the highest matching weight; unmatched decks once), so both seats are dealt it that
     # much more often. Off by default (key absent / empty): the deck list is unchanged.
-    dw = cfg_env.get("deck_weights") or {}
+    # A string is a JSON file of the same {pattern: weight} map (keys starting with "_" are metadata), e.g. the
+    # meta-weighted deal written by tools/meta_weights.py.
+    dw = load_deck_weights(cfg_env.get("deck_weights"))
     if dw:
         decks = apply_deck_weights(decks, dw)
     env = ptcg_py.VecEnv(
@@ -115,12 +117,26 @@ def deck_repeats(paths, weights):
     return [1 if r is None else max(0, int(round(r))) for r in rep]
 
 
+def load_deck_weights(dw):
+    """env.deck_weights: a {pattern: weight} map, or the path of a JSON file holding one ("_"-keys skipped)."""
+    if not dw:
+        return {}
+    if isinstance(dw, str):
+        import json
+
+        with open(resolve(dw), encoding="utf-8") as f:
+            dw = json.load(f)
+    return {k: v for k, v in dw.items() if not k.startswith("_")}
+
+
 def apply_deck_weights(decks, weights, log=print):
     rep = deck_repeats(decks, weights)
     out = [d for d, r in zip(decks, rep) for _ in range(r)]
-    for pat, w in weights.items():
+    for pat, w in list(weights.items())[:12]:
         n = len(match_decks(decks, [pat]))
         log(f"deck_weights {pat}: {n} decks x{w}")
+    if len(weights) > 12:
+        log(f"deck_weights: ... {len(weights) - 12} more patterns")
     log(f"deck_weights: {len(decks)} decks -> {len(out)} dealing slots")
     if not out:
         raise SystemExit("deck_weights dropped every deck")

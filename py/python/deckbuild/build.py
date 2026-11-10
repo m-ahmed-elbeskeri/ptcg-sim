@@ -72,6 +72,7 @@ DEFAULT = {
     "pool": "data/real_cards.json",
     "ckpt": "py/python/train/runs/long/best.pt",
     "human_decks": "decks/real/**/*.txt",
+    "exclude": [],  # archetypes (fnmatch on the file stem after "NN_") left out of the seeds and the meta field
     "out": "decks/built/{name}",
     "seed": 1,
     "gens": 1000,
@@ -237,6 +238,15 @@ class Builder:
         self.searchable = self.dt.searchable()
         self.n_cards = self.dt.n_cards
         self.human_paths = sorted(glob.glob(resolve(cfg["human_decks"]), recursive=True))
+        if cfg.get("exclude"):  # e.g. archetypes the meta check found the pilot misjudges
+            import fnmatch
+
+            def _arch(p):
+                m = re.match(r"\d+_(.*)\.txt$", os.path.basename(p))
+                return m.group(1) if m else os.path.basename(p)
+            n0 = len(self.human_paths)
+            self.human_paths = [p for p in self.human_paths if not any(fnmatch.fnmatchcase(_arch(p), x) for x in cfg["exclude"])]
+            print(f"exclude {cfg['exclude']}: {n0 - len(self.human_paths)} of {n0} tournament decks left out", flush=True)
         if not self.human_paths:
             raise SystemExit(f"no tournament decks under {cfg['human_decks']}")
         ac = cfg["arena"]

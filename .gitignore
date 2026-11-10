@@ -28,3 +28,6 @@ __pycache__/
 # play UI: local checkpoint copy and card-image cache
 /py/python/play/ckpt/
 /py/python/play/cache/
+
+# tools/vast/sync.sh pull: day.sh logs from the box
+/runs_day/

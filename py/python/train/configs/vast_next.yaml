@@ -8,9 +8,11 @@
 # The LR / entropy schedule then continues from that update (same ppo_updates / optim as vast_4090).
 #
 # What is new compared with vast_cpubots.yaml / the live vast_4090 config:
-#   env.deck_weights        Crustle / Rocket's Honchkrow / Rocket's Mewtwo lists dealt ~3.3x as often, Slowking ~2.6x,
-#                           Japanese lists (Mega Kangaskhan ex / Talonflame ex, decks/real/jp*) ~1.8x -> ~17% of deals
-#                           (they are ~19% of JP top-8s). Both seats. Dragapult falls from 37% to 25% of deals.
+#   env.deck_weights        META-WEIGHTED deal (configs/meta_weights.json, tools/meta_weights.py): archetypes dealt in
+#                           proportion to their current top-cut share (half JP City League top-8s since the last
+#                           fetch, half the 8 newest international cuts), Crustle-type decks (incl. Mega Kangaskhan
+#                           Crustle) x2, Slowking x1.3, Honchkrow / Mewtwo at their (small) meta share; every list
+#                           keeps a 15% floor share. Both seats. Refresh after each fetch + build_pool.
 #   league.adaptive_bots    a bot's share fades as the learner beats it ((1-p)/(1-ref))^pow, floor 2% of games each;
 #                           the freed share goes to self-play / snapshots (train.csv: share_* columns).
 #   league.deck_rules       games vs an archetype exploiter use its deck rule (Crustle exploiter always on Crustle;
@@ -25,13 +27,7 @@ env:
   max_actions: 64
   threads: 0             # = RAYON_NUM_THREADS (start_next.sh gives the trainer half the cores)
   decks: "decks/real/**/*.txt"   # 1515 lists incl. 147 Japanese (decks/real/jp*): rebuild with tools/build_pool.py
-  deck_weights:          # {pattern: copies in the dealing list}; highest match wins; matched on the repo path / basename
-    "*Crustle*": 5
-    "*Rocket_s_Honchkrow*": 5
-    "*Rocket_s_Mewtwo*": 5
-    "*Slowking*": 4
-    "*Talonflame*": 3
-    "decks/real/jp*/*": 2
+  deck_weights: py/python/train/configs/meta_weights.json   # meta-weighted deal: python -I tools/meta_weights.py
 model: {d: 192, layers: 4, heads: 6, ff: 512}            # 4.17M params: vast_4090 checkpoints resume
 optim: {lr: 7.0e-4, lr_min: 5.0e-5, warmup_updates: 20}
 bc:

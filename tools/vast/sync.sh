@@ -8,10 +8,12 @@
 # /workspace/PokemonTCG), DEST (default: this repo's py/python/train/runs), FILES (default: logs, csvs,
 # config, latest.pt + best.pt; FILES=all also takes prev.pt).
 # Pulled into DEST/<run_name>/ -- vast run names (vast_4090, vast_h100) never clash with local ones (long).
+# pull also fetches tools/vast/day.sh outputs: /workspace/{day.log, day_summary.md, day.state, day_B.log, day_C.log}
+# into DAY_DEST (default runs_day/ in this repo) and decks/meta_check/<tag>/ + decks/built/<tag>/ (no state.pkl).
 set -euo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cmd="${1:-}"; HOST="${2:-}"; PORT="${3:-}"
-[ -n "$cmd" ] && [ -n "$HOST" ] && [ -n "$PORT" ] || { sed -n '2,10p' "$0"; exit 1; }
+[ -n "$cmd" ] && [ -n "$HOST" ] && [ -n "$PORT" ] || { sed -n '2,12p' "$0"; exit 1; }
 shift 3
 REMOTE_REPO="${REMOTE_REPO:-/workspace/PokemonTCG}"
 RRUNS="$REMOTE_REPO/py/python/train/runs"
@@ -41,6 +43,29 @@ pull)
             done
         fi
     done
+    # tools/vast/day.sh outputs: day.log, day_summary.md (+ phase logs, state), decks/meta_check/<tag>, decks/built/<tag>
+    LOGD="${REMOTE_LOGDIR:-/workspace}"
+    tag="$("${SSH[@]}" "sed -n 's/^TAG=//p' '$LOGD/day.state' 2>/dev/null | tail -1" | tr -d '\r' || true)"
+    DAYD="${DAY_DEST:-$REPO/runs_day}"
+    if [ -n "$tag" ] || "${SSH[@]}" "test -f '$LOGD/day.log'"; then
+        mkdir -p "$DAYD"
+        echo "== day.sh logs -> $DAYD/ (tag ${tag:-none yet})"
+        for f in day.log day_summary.md day.state day_meta.log day_B.log day_C.log; do
+            "${SSH[@]}" "test -f '$LOGD/$f'" && scp -P "$PORT" "root@$HOST:$LOGD/$f" "$DAYD/$f" && echo "  $f"
+        done
+        if [ -n "$tag" ]; then
+            for d in "decks/meta_check/$tag" "decks/built/$tag"; do
+                "${SSH[@]}" "test -d '$REMOTE_REPO/$d'" || continue
+                mkdir -p "$REPO/$d"
+                echo "== $d"
+                if command -v rsync >/dev/null; then
+                    rsync -av --partial -e "ssh -p $PORT" --exclude='state.pkl*' "root@$HOST:$REMOTE_REPO/$d/" "$REPO/$d/"
+                else  # Git Bash: tar over ssh (skips the builder's state.pkl checkpoints)
+                    "${SSH[@]}" "cd '$REMOTE_REPO' && tar czf - --exclude='state.pkl*' '$d'" | tar xzf - -C "$REPO"
+                fi
+            done
+        fi
+    fi
     ;;
 push-ckpt)
     src="${1:?local checkpoint .pt}"; name="${2:?run name on the box, e.g. vast_4090}"

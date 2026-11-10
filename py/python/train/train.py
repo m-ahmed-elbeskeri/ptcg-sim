@@ -21,6 +21,8 @@ import math  # noqa: E402
 import signal  # noqa: E402
 import time  # noqa: E402
 
+_T_START = time.time() - 2  # process start: a runs/<name>/STOP file older than this is stale (ignored)
+
 import numpy as np  # noqa: E402
 import torch  # noqa: E402
 
@@ -178,6 +180,15 @@ def main_with(cfg, resume=True):
         stop["flag"] = True
 
     signal.signal(signal.SIGINT, on_sigint)
+    # a file runs/<name>/STOP acts like Ctrl-C (checked once per update): tools/vast/day.sh's portable clean stop
+    stop_file = os.path.join(run, "STOP")
+    t_proc = _T_START
+
+    def stop_requested():
+        try:
+            return os.path.getmtime(stop_file) >= t_proc
+        except OSError:
+            return False
     tlog = CSVLog(os.path.join(run, "train.csv"))
     elog = CSVLog(os.path.join(run, "eval.csv"))
     # bot evals ignore env.deck_weights (unless eval.deck_weights: true; extra_decks still apply as before), so eval.csv
@@ -320,6 +331,10 @@ def main_with(cfg, resume=True):
         t_ppo = time.perf_counter()
         last_eval = st["update"]
         while not stop["flag"]:
+            if stop_requested():
+                print(f"[stop file] {stop_file}: saving and exiting", flush=True)
+                stop["flag"] = True
+                break
             if total and st["update"] >= total:
                 break
             if cfg.get("ppo_stop_at") and st["update"] >= cfg["ppo_stop_at"]:  # stop early, schedule unchanged
