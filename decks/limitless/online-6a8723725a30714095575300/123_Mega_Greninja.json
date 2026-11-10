@@ -1,0 +1,197 @@
+{
+ "placing": 123,
+ "archetype": "Mega Greninja",
+ "list_id": "online/6a8723725a30714095575300/jonananas512",
+ "event": "CHAMPIONSHIP OF DOOM! TEN!",
+ "cards": [
+  {
+   "count": 4,
+   "name": "Froakie",
+   "set": "CRI",
+   "number": "20",
+   "pool_index": 588
+  },
+  {
+   "count": 2,
+   "name": "Frogadier",
+   "set": "CRI",
+   "number": "21",
+   "pool_index": 591
+  },
+  {
+   "count": 3,
+   "name": "Mega Greninja ex",
+   "set": "CRI",
+   "number": "22",
+   "pool_index": 1079
+  },
+  {
+   "count": 1,
+   "name": "Greninja ex",
+   "set": "TWM",
+   "number": "106",
+   "pool_index": 683
+  },
+  {
+   "count": 4,
+   "name": "Mega Kangaskhan ex",
+   "set": "MEG",
+   "number": "104",
+   "pool_index": 1083
+  },
+  {
+   "count": 2,
+   "name": "Talonflame ex",
+   "set": "DLR",
+   "number": "88",
+   "pool_index": 1708
+  },
+  {
+   "count": 1,
+   "name": "Meowth ex",
+   "set": "POR",
+   "number": "62",
+   "pool_index": 1125
+  },
+  {
+   "count": 1,
+   "name": "Latias ex",
+   "set": "SSP",
+   "number": "76",
+   "pool_index": 912
+  },
+  {
+   "count": 1,
+   "name": "Fezandipiti ex",
+   "set": "ASC",
+   "number": "142",
+   "pool_index": 547
+  },
+  {
+   "count": 3,
+   "name": "Hilda",
+   "set": "WHT",
+   "number": "84",
+   "pool_index": 2124
+  },
+  {
+   "count": 2,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 2,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 1,
+   "name": "Cyrano",
+   "set": "SSP",
+   "number": "170",
+   "pool_index": 2070
+  },
+  {
+   "count": 1,
+   "name": "Zinnia's Trust",
+   "set": "DLR",
+   "number": "103",
+   "pool_index": 2265
+  },
+  {
+   "count": 3,
+   "name": "Buddy-Buddy Poffin",
+   "set": "TEF",
+   "number": "144",
+   "pool_index": 2046
+  },
+  {
+   "count": 3,
+   "name": "Rare Candy",
+   "set": "MEG",
+   "number": "125",
+   "pool_index": 2205
+  },
+  {
+   "count": 3,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 2,
+   "name": "Switch",
+   "set": "MEG",
+   "number": "130",
+   "pool_index": 2232
+  },
+  {
+   "count": 2,
+   "name": "Poké Pad",
+   "set": "POR",
+   "number": "81",
+   "pool_index": 2190
+  },
+  {
+   "count": 1,
+   "name": "Energy Retrieval",
+   "set": "SVI",
+   "number": "171",
+   "pool_index": 2086
+  },
+  {
+   "count": 1,
+   "name": "Special Red Card",
+   "set": "CRI",
+   "number": "82",
+   "pool_index": 2224
+  },
+  {
+   "count": 1,
+   "name": "Great Haul Net",
+   "set": "CRI",
+   "number": "78",
+   "pool_index": 2113
+  },
+  {
+   "count": 2,
+   "name": "Air Balloon",
+   "set": "ASC",
+   "number": "181",
+   "pool_index": 2014
+  },
+  {
+   "count": 2,
+   "name": "Surfing Beach",
+   "set": "MEG",
+   "number": "129",
+   "pool_index": 2230
+  },
+  {
+   "count": 7,
+   "name": "Water Energy",
+   "set": "MEE",
+   "number": "11",
+   "pool_index": 41
+  },
+  {
+   "count": 4,
+   "name": "Ignition Energy",
+   "set": "WHT",
+   "number": "86",
+   "pool_index": 22
+  },
+  {
+   "count": 1,
+   "name": "Neo Upper Energy",
+   "set": "TEF",
+   "number": "162",
+   "pool_index": 30
+  }
+ ]
+}

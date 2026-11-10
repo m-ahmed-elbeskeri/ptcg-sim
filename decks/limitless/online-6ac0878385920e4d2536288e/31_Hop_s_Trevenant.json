@@ -1,0 +1,190 @@
+{
+ "placing": 31,
+ "archetype": "Hop's Trevenant",
+ "list_id": "online/6ac0878385920e4d2536288e/omrieven",
+ "event": "DELTA REIGN LEGAL - Oceania Open! | S4 Wk5",
+ "cards": [
+  {
+   "count": 4,
+   "name": "Hop's Phantump",
+   "set": "ASC",
+   "number": "95",
+   "pool_index": 759
+  },
+  {
+   "count": 3,
+   "name": "Hop's Trevenant",
+   "set": "ASC",
+   "number": "96",
+   "pool_index": 765
+  },
+  {
+   "count": 2,
+   "name": "Hop's Snorlax",
+   "set": "JTG",
+   "number": "117",
+   "pool_index": 764
+  },
+  {
+   "count": 1,
+   "name": "Hop's Wooloo",
+   "set": "JTG",
+   "number": "135",
+   "pool_index": 766
+  },
+  {
+   "count": 1,
+   "name": "Hop's Dubwool",
+   "set": "JTG",
+   "number": "136",
+   "pool_index": 758
+  },
+  {
+   "count": 1,
+   "name": "Hop's Zacian ex",
+   "set": "JTG",
+   "number": "111",
+   "pool_index": 767
+  },
+  {
+   "count": 1,
+   "name": "Lillie's Clefairy ex",
+   "set": "JTG",
+   "number": "56",
+   "pool_index": 927
+  },
+  {
+   "count": 1,
+   "name": "Latias ex",
+   "set": "SSP",
+   "number": "76",
+   "pool_index": 912
+  },
+  {
+   "count": 1,
+   "name": "Hop's Cramorant",
+   "set": "JTG",
+   "number": "138",
+   "pool_index": 757
+  },
+  {
+   "count": 1,
+   "name": "Shaymin",
+   "set": "DRI",
+   "number": "10",
+   "pool_index": 1549
+  },
+  {
+   "count": 4,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 4,
+   "name": "Team Rocket's Petrel",
+   "set": "DRI",
+   "number": "176",
+   "pool_index": 2244
+  },
+  {
+   "count": 3,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 1,
+   "name": "Hassel",
+   "set": "TWM",
+   "number": "151",
+   "pool_index": 2121
+  },
+  {
+   "count": 4,
+   "name": "Poké Pad",
+   "set": "POR",
+   "number": "81",
+   "pool_index": 2190
+  },
+  {
+   "count": 4,
+   "name": "Pokégear 3.0",
+   "set": "SVI",
+   "number": "186",
+   "pool_index": 2192
+  },
+  {
+   "count": 3,
+   "name": "Night Stretcher",
+   "set": "ASC",
+   "number": "196",
+   "pool_index": 2177
+  },
+  {
+   "count": 2,
+   "name": "Hop's Bag",
+   "set": "JTG",
+   "number": "147",
+   "pool_index": 2126
+  },
+  {
+   "count": 2,
+   "name": "Switch",
+   "set": "MEG",
+   "number": "130",
+   "pool_index": 2232
+  },
+  {
+   "count": 1,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 1,
+   "name": "Special Red Card",
+   "set": "CRI",
+   "number": "82",
+   "pool_index": 2224
+  },
+  {
+   "count": 1,
+   "name": "Secret Box",
+   "set": "TWM",
+   "number": "163",
+   "pool_index": 2222
+  },
+  {
+   "count": 4,
+   "name": "Hop's Choice Band",
+   "set": "JTG",
+   "number": "148",
+   "pool_index": 2127
+  },
+  {
+   "count": 3,
+   "name": "Postwick",
+   "set": "JTG",
+   "number": "154",
+   "pool_index": 2196
+  },
+  {
+   "count": 4,
+   "name": "Telepathic Psychic Energy",
+   "set": "POR",
+   "number": "88",
+   "pool_index": 39
+  },
+  {
+   "count": 3,
+   "name": "Mist Energy",
+   "set": "TEF",
+   "number": "161",
+   "pool_index": 29
+  }
+ ]
+}

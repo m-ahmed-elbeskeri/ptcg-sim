@@ -1,0 +1,148 @@
+{
+ "placing": 4,
+ "archetype": "Archaludon",
+ "list_id": "online/6aea2850e94eae0f947467c5/iraqinrainbow",
+ "event": "🏆Moujii's Dojo🏆 (Late Registration Available!)",
+ "cards": [
+  {
+   "count": 4,
+   "name": "Beldum",
+   "set": "TEF",
+   "number": "113",
+   "pool_index": 148
+  },
+  {
+   "count": 4,
+   "name": "Metang",
+   "set": "TEF",
+   "number": "114",
+   "pool_index": 1132
+  },
+  {
+   "count": 2,
+   "name": "Metagross",
+   "set": "CRI",
+   "number": "61",
+   "pool_index": 1127
+  },
+  {
+   "count": 2,
+   "name": "Duraludon",
+   "set": "SCR",
+   "number": "106",
+   "pool_index": 445
+  },
+  {
+   "count": 2,
+   "name": "Archaludon ex",
+   "set": "SSP",
+   "number": "130",
+   "pool_index": 95
+  },
+  {
+   "count": 2,
+   "name": "Genesect ex",
+   "set": "BLK",
+   "number": "67",
+   "pool_index": 622
+  },
+  {
+   "count": 1,
+   "name": "Meowth ex",
+   "set": "POR",
+   "number": "62",
+   "pool_index": 1125
+  },
+  {
+   "count": 1,
+   "name": "Mega Skarmory ex",
+   "set": "POR",
+   "number": "55",
+   "pool_index": 1099
+  },
+  {
+   "count": 4,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 3,
+   "name": "Team Rocket's Petrel",
+   "set": "DRI",
+   "number": "176",
+   "pool_index": 2244
+  },
+  {
+   "count": 2,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 2,
+   "name": "Acerola's Mischief",
+   "set": "MEG",
+   "number": "113",
+   "pool_index": 2011
+  },
+  {
+   "count": 2,
+   "name": "Philippe",
+   "set": "CRI",
+   "number": "79",
+   "pool_index": 2187
+  },
+  {
+   "count": 3,
+   "name": "Poké Pad",
+   "set": "POR",
+   "number": "81",
+   "pool_index": 2190
+  },
+  {
+   "count": 2,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 1,
+   "name": "Special Red Card",
+   "set": "CRI",
+   "number": "82",
+   "pool_index": 2224
+  },
+  {
+   "count": 1,
+   "name": "Precious Trolley",
+   "set": "SSP",
+   "number": "185",
+   "pool_index": 2199
+  },
+  {
+   "count": 3,
+   "name": "Battle Cage",
+   "set": "PFL",
+   "number": "85",
+   "pool_index": 2033
+  },
+  {
+   "count": 16,
+   "name": "Metal Energy",
+   "set": "MEE",
+   "number": "16",
+   "pool_index": 28
+  },
+  {
+   "count": 3,
+   "name": "Magnetic Metal Energy",
+   "set": "CRI",
+   "number": "85",
+   "pool_index": 27
+  }
+ ]
+}

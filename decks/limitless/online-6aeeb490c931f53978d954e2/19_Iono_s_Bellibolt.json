@@ -1,0 +1,155 @@
+{
+ "placing": 19,
+ "archetype": "Iono's Bellibolt",
+ "list_id": "online/6aeeb490c931f53978d954e2/fabian2206",
+ "event": "SEASAC League Challenge #24 (SEASON 6) [50 CODES]",
+ "cards": [
+  {
+   "count": 3,
+   "name": "Iono's Wattrel",
+   "set": "JTG",
+   "number": "54",
+   "pool_index": 801
+  },
+  {
+   "count": 3,
+   "name": "Iono's Kilowattrel",
+   "set": "JTG",
+   "number": "55",
+   "pool_index": 798
+  },
+  {
+   "count": 3,
+   "name": "Iono's Tadbulb",
+   "set": "JTG",
+   "number": "52",
+   "pool_index": 799
+  },
+  {
+   "count": 3,
+   "name": "Iono's Bellibolt ex",
+   "set": "JTG",
+   "number": "53",
+   "pool_index": 796
+  },
+  {
+   "count": 2,
+   "name": "Iono's Voltorb",
+   "set": "JTG",
+   "number": "47",
+   "pool_index": 800
+  },
+  {
+   "count": 2,
+   "name": "Mega Rayquaza ex",
+   "set": "DLR",
+   "number": "84",
+   "pool_index": 1096
+  },
+  {
+   "count": 1,
+   "name": "Meowth ex",
+   "set": "POR",
+   "number": "62",
+   "pool_index": 1125
+  },
+  {
+   "count": 3,
+   "name": "Canari",
+   "set": "ASC",
+   "number": "185",
+   "pool_index": 2049
+  },
+  {
+   "count": 3,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 3,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 1,
+   "name": "Judge",
+   "set": "POR",
+   "number": "76",
+   "pool_index": 2138
+  },
+  {
+   "count": 4,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 3,
+   "name": "Buddy-Buddy Poffin",
+   "set": "TEF",
+   "number": "144",
+   "pool_index": 2046
+  },
+  {
+   "count": 3,
+   "name": "Energy Switch",
+   "set": "MEG",
+   "number": "115",
+   "pool_index": 2092
+  },
+  {
+   "count": 1,
+   "name": "Night Stretcher",
+   "set": "ASC",
+   "number": "196",
+   "pool_index": 2177
+  },
+  {
+   "count": 1,
+   "name": "Energy Retrieval",
+   "set": "SVI",
+   "number": "171",
+   "pool_index": 2086
+  },
+  {
+   "count": 1,
+   "name": "Air Balloon",
+   "set": "ASC",
+   "number": "181",
+   "pool_index": 2014
+  },
+  {
+   "count": 4,
+   "name": "Levincia",
+   "set": "JTG",
+   "number": "150",
+   "pool_index": 2149
+  },
+  {
+   "count": 12,
+   "name": "Lightning Energy",
+   "set": "MEE",
+   "number": "12",
+   "pool_index": 25
+  },
+  {
+   "count": 3,
+   "name": "Fire Energy",
+   "set": "MEE",
+   "number": "10",
+   "pool_index": 18
+  },
+  {
+   "count": 1,
+   "name": "Legacy Energy",
+   "set": "TWM",
+   "number": "167",
+   "pool_index": 24
+  }
+ ]
+}

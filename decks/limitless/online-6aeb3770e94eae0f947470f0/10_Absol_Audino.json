@@ -1,0 +1,190 @@
+{
+ "placing": 10,
+ "archetype": "Absol Audino",
+ "list_id": "online/6aeb3770e94eae0f947470f0/nielsvp",
+ "event": "ASRcristiano # 201 - 60 codes - Road to Stuttgart!",
+ "cards": [
+  {
+   "count": 4,
+   "name": "Munkidori",
+   "set": "TWM",
+   "number": "95",
+   "pool_index": 1198
+  },
+  {
+   "count": 2,
+   "name": "Mega Audino ex",
+   "set": "ASC",
+   "number": "172",
+   "pool_index": 1043
+  },
+  {
+   "count": 2,
+   "name": "Mega Absol ex",
+   "set": "MEG",
+   "number": "86",
+   "pool_index": 1042
+  },
+  {
+   "count": 1,
+   "name": "Psyduck",
+   "set": "ASC",
+   "number": "39",
+   "pool_index": 1400
+  },
+  {
+   "count": 1,
+   "name": "Cornerstone Mask Ogerpon ex",
+   "set": "TWM",
+   "number": "112",
+   "pool_index": 307
+  },
+  {
+   "count": 1,
+   "name": "Pecharunt ex",
+   "set": "SFA",
+   "number": "39",
+   "pool_index": 1317
+  },
+  {
+   "count": 1,
+   "name": "Yveltal",
+   "set": "MEG",
+   "number": "88",
+   "pool_index": 1967
+  },
+  {
+   "count": 1,
+   "name": "Latias ex",
+   "set": "SSP",
+   "number": "76",
+   "pool_index": 912
+  },
+  {
+   "count": 4,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 4,
+   "name": "Team Rocket's Petrel",
+   "set": "DRI",
+   "number": "176",
+   "pool_index": 2244
+  },
+  {
+   "count": 3,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 1,
+   "name": "Cyrano",
+   "set": "SSP",
+   "number": "170",
+   "pool_index": 2070
+  },
+  {
+   "count": 1,
+   "name": "Lisia's Appeal",
+   "set": "SSP",
+   "number": "179",
+   "pool_index": 2153
+  },
+  {
+   "count": 1,
+   "name": "Xerosic's Machinations",
+   "set": "SFA",
+   "number": "64",
+   "pool_index": 2264
+  },
+  {
+   "count": 4,
+   "name": "Team Rocket's Transceiver",
+   "set": "DRI",
+   "number": "178",
+   "pool_index": 2246
+  },
+  {
+   "count": 4,
+   "name": "Pokégear 3.0",
+   "set": "SVI",
+   "number": "186",
+   "pool_index": 2192
+  },
+  {
+   "count": 3,
+   "name": "Special Red Card",
+   "set": "CRI",
+   "number": "82",
+   "pool_index": 2224
+  },
+  {
+   "count": 3,
+   "name": "Energy Switch",
+   "set": "MEG",
+   "number": "115",
+   "pool_index": 2092
+  },
+  {
+   "count": 2,
+   "name": "Jumbo Ice Cream",
+   "set": "PFL",
+   "number": "91",
+   "pool_index": 2140
+  },
+  {
+   "count": 2,
+   "name": "Night Stretcher",
+   "set": "ASC",
+   "number": "196",
+   "pool_index": 2177
+  },
+  {
+   "count": 1,
+   "name": "Precious Trolley",
+   "set": "SSP",
+   "number": "185",
+   "pool_index": 2199
+  },
+  {
+   "count": 1,
+   "name": "Energy Search",
+   "set": "POR",
+   "number": "72",
+   "pool_index": 2088
+  },
+  {
+   "count": 2,
+   "name": "Team Rocket's Watchtower",
+   "set": "DRI",
+   "number": "180",
+   "pool_index": 2248
+  },
+  {
+   "count": 8,
+   "name": "Darkness Energy",
+   "set": "MEE",
+   "number": "15",
+   "pool_index": 14
+  },
+  {
+   "count": 2,
+   "name": "Psychic Energy",
+   "set": "MEE",
+   "number": "13",
+   "pool_index": 34
+  },
+  {
+   "count": 1,
+   "name": "Fighting Energy",
+   "set": "MEE",
+   "number": "14",
+   "pool_index": 17
+  }
+ ]
+}

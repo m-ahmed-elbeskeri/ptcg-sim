@@ -1,0 +1,169 @@
+{
+ "placing": 0,
+ "archetype": "Froslass Munkidori",
+ "list_id": "online/6aea2850e94eae0f947467c5/pyrodachef",
+ "event": "🏆Moujii's Dojo🏆 (Late Registration Available!)",
+ "cards": [
+  {
+   "count": 4,
+   "name": "Snorunt",
+   "set": "ASC",
+   "number": "46",
+   "pool_index": 1631
+  },
+  {
+   "count": 3,
+   "name": "Froslass",
+   "set": "TWM",
+   "number": "53",
+   "pool_index": 594
+  },
+  {
+   "count": 2,
+   "name": "Mega Froslass ex",
+   "set": "ASC",
+   "number": "47",
+   "pool_index": 1068
+  },
+  {
+   "count": 4,
+   "name": "Munkidori",
+   "set": "TWM",
+   "number": "95",
+   "pool_index": 1198
+  },
+  {
+   "count": 3,
+   "name": "Budew",
+   "set": "ASC",
+   "number": "16",
+   "pool_index": 197
+  },
+  {
+   "count": 1,
+   "name": "Yveltal",
+   "set": "MEG",
+   "number": "88",
+   "pool_index": 1967
+  },
+  {
+   "count": 1,
+   "name": "Shaymin",
+   "set": "DRI",
+   "number": "10",
+   "pool_index": 1549
+  },
+  {
+   "count": 4,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 3,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 3,
+   "name": "Team Rocket's Petrel",
+   "set": "DRI",
+   "number": "176",
+   "pool_index": 2244
+  },
+  {
+   "count": 3,
+   "name": "Gwynn",
+   "set": "PBL",
+   "number": "78",
+   "pool_index": 2116
+  },
+  {
+   "count": 2,
+   "name": "Hilda",
+   "set": "WHT",
+   "number": "84",
+   "pool_index": 2124
+  },
+  {
+   "count": 4,
+   "name": "Poké Pad",
+   "set": "POR",
+   "number": "81",
+   "pool_index": 2190
+  },
+  {
+   "count": 4,
+   "name": "Night Stretcher",
+   "set": "ASC",
+   "number": "196",
+   "pool_index": 2177
+  },
+  {
+   "count": 3,
+   "name": "Buddy-Buddy Poffin",
+   "set": "TEF",
+   "number": "144",
+   "pool_index": 2046
+  },
+  {
+   "count": 2,
+   "name": "Team Rocket's Transceiver",
+   "set": "DRI",
+   "number": "178",
+   "pool_index": 2246
+  },
+  {
+   "count": 1,
+   "name": "Secret Box",
+   "set": "TWM",
+   "number": "163",
+   "pool_index": 2222
+  },
+  {
+   "count": 1,
+   "name": "Special Red Card",
+   "set": "CRI",
+   "number": "82",
+   "pool_index": 2224
+  },
+  {
+   "count": 1,
+   "name": "Air Balloon",
+   "set": "ASC",
+   "number": "181",
+   "pool_index": 2014
+  },
+  {
+   "count": 3,
+   "name": "Team Rocket's Factory",
+   "set": "DRI",
+   "number": "173",
+   "pool_index": 2240
+  },
+  {
+   "count": 5,
+   "name": "Darkness Energy",
+   "set": "MEE",
+   "number": "15",
+   "pool_index": 14
+  },
+  {
+   "count": 2,
+   "name": "Water Energy",
+   "set": "MEE",
+   "number": "11",
+   "pool_index": 41
+  },
+  {
+   "count": 1,
+   "name": "Prism Energy",
+   "set": "ASC",
+   "number": "216",
+   "pool_index": 33
+  }
+ ]
+}

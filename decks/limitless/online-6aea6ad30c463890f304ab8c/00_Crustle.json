@@ -1,0 +1,176 @@
+{
+ "placing": 0,
+ "archetype": "Crustle",
+ "list_id": "online/6aea6ad30c463890f304ab8c/rodrigopiffer",
+ "event": "🪎Vault Of Games #10🪙|REGIONAL FORMAT🏆|WEEKLY📅",
+ "cards": [
+  {
+   "count": 4,
+   "name": "Dwebble",
+   "set": "DRI",
+   "number": "11",
+   "pool_index": 455
+  },
+  {
+   "count": 4,
+   "name": "Crustle",
+   "set": "DRI",
+   "number": "12",
+   "pool_index": 334
+  },
+  {
+   "count": 1,
+   "name": "Rellor",
+   "set": "DRI",
+   "number": "24",
+   "pool_index": 1444
+  },
+  {
+   "count": 1,
+   "name": "Rabsca",
+   "set": "TEF",
+   "number": "24",
+   "pool_index": 1419
+  },
+  {
+   "count": 1,
+   "name": "Munkidori",
+   "set": "TWM",
+   "number": "95",
+   "pool_index": 1198
+  },
+  {
+   "count": 1,
+   "name": "Budew",
+   "set": "ASC",
+   "number": "16",
+   "pool_index": 197
+  },
+  {
+   "count": 4,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 4,
+   "name": "Team Rocket's Petrel",
+   "set": "DRI",
+   "number": "176",
+   "pool_index": 2244
+  },
+  {
+   "count": 4,
+   "name": "Hilda",
+   "set": "WHT",
+   "number": "84",
+   "pool_index": 2124
+  },
+  {
+   "count": 3,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 1,
+   "name": "Crispin",
+   "set": "SCR",
+   "number": "133",
+   "pool_index": 2065
+  },
+  {
+   "count": 4,
+   "name": "Poké Pad",
+   "set": "POR",
+   "number": "81",
+   "pool_index": 2190
+  },
+  {
+   "count": 3,
+   "name": "Jumbo Ice Cream",
+   "set": "PFL",
+   "number": "91",
+   "pool_index": 2140
+  },
+  {
+   "count": 3,
+   "name": "Night Stretcher",
+   "set": "ASC",
+   "number": "196",
+   "pool_index": 2177
+  },
+  {
+   "count": 2,
+   "name": "Buddy-Buddy Poffin",
+   "set": "TEF",
+   "number": "144",
+   "pool_index": 2046
+  },
+  {
+   "count": 2,
+   "name": "Crushing Hammer",
+   "set": "POR",
+   "number": "71",
+   "pool_index": 2067
+  },
+  {
+   "count": 2,
+   "name": "Switch",
+   "set": "MEG",
+   "number": "130",
+   "pool_index": 2232
+  },
+  {
+   "count": 2,
+   "name": "Energy Retrieval",
+   "set": "SVI",
+   "number": "171",
+   "pool_index": 2086
+  },
+  {
+   "count": 1,
+   "name": "Hero's Cape",
+   "set": "TEF",
+   "number": "152",
+   "pool_index": 2123
+  },
+  {
+   "count": 2,
+   "name": "Battle Cage",
+   "set": "PFL",
+   "number": "85",
+   "pool_index": 2033
+  },
+  {
+   "count": 4,
+   "name": "Growing Grass Energy",
+   "set": "POR",
+   "number": "86",
+   "pool_index": 21
+  },
+  {
+   "count": 4,
+   "name": "Grass Energy",
+   "set": "MEE",
+   "number": "9",
+   "pool_index": 19
+  },
+  {
+   "count": 2,
+   "name": "Spiky Energy",
+   "set": "JTG",
+   "number": "159",
+   "pool_index": 37
+  },
+  {
+   "count": 1,
+   "name": "Darkness Energy",
+   "set": "MEE",
+   "number": "15",
+   "pool_index": 14
+  }
+ ]
+}

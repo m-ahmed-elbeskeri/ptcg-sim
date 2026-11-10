@@ -1,0 +1,204 @@
+{
+ "placing": 3,
+ "archetype": "Dragapult",
+ "list_id": "online/6ae7fe3a0d00101b48bf460a/demonslayer",
+ "event": "Elite Four Fridays (Delta Reign)",
+ "cards": [
+  {
+   "count": 4,
+   "name": "Mega Kangaskhan ex",
+   "set": "MEG",
+   "number": "104",
+   "pool_index": 1083
+  },
+  {
+   "count": 3,
+   "name": "Dreepy",
+   "set": "TWM",
+   "number": "128",
+   "pool_index": 419
+  },
+  {
+   "count": 3,
+   "name": "Drakloak",
+   "set": "TWM",
+   "number": "129",
+   "pool_index": 412
+  },
+  {
+   "count": 2,
+   "name": "Dragapult ex",
+   "set": "TWM",
+   "number": "130",
+   "pool_index": 410
+  },
+  {
+   "count": 3,
+   "name": "Talonflame ex",
+   "set": "DLR",
+   "number": "88",
+   "pool_index": 1708
+  },
+  {
+   "count": 1,
+   "name": "Dunsparce",
+   "set": "TEF",
+   "number": "128",
+   "pool_index": 441
+  },
+  {
+   "count": 1,
+   "name": "Dunsparce",
+   "set": "JTG",
+   "number": "120",
+   "pool_index": 440
+  },
+  {
+   "count": 1,
+   "name": "Dudunsparce",
+   "set": "TEF",
+   "number": "129",
+   "pool_index": 438
+  },
+  {
+   "count": 1,
+   "name": "Dudunsparce ex",
+   "set": "JTG",
+   "number": "121",
+   "pool_index": 439
+  },
+  {
+   "count": 2,
+   "name": "Latias ex",
+   "set": "SSP",
+   "number": "76",
+   "pool_index": 912
+  },
+  {
+   "count": 1,
+   "name": "Fezandipiti ex",
+   "set": "ASC",
+   "number": "142",
+   "pool_index": 547
+  },
+  {
+   "count": 1,
+   "name": "Meowth ex",
+   "set": "POR",
+   "number": "62",
+   "pool_index": 1125
+  },
+  {
+   "count": 4,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 3,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 3,
+   "name": "Hilda",
+   "set": "WHT",
+   "number": "84",
+   "pool_index": 2124
+  },
+  {
+   "count": 2,
+   "name": "Crispin",
+   "set": "SCR",
+   "number": "133",
+   "pool_index": 2065
+  },
+  {
+   "count": 1,
+   "name": "Rosa's Encouragement",
+   "set": "POR",
+   "number": "84",
+   "pool_index": 2212
+  },
+  {
+   "count": 1,
+   "name": "Eri",
+   "set": "TEF",
+   "number": "146",
+   "pool_index": 2094
+  },
+  {
+   "count": 4,
+   "name": "Dusk Ball",
+   "set": "SSP",
+   "number": "175",
+   "pool_index": 2080
+  },
+  {
+   "count": 3,
+   "name": "Buddy-Buddy Poffin",
+   "set": "TEF",
+   "number": "144",
+   "pool_index": 2046
+  },
+  {
+   "count": 3,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 2,
+   "name": "Night Stretcher",
+   "set": "ASC",
+   "number": "196",
+   "pool_index": 2177
+  },
+  {
+   "count": 1,
+   "name": "Switch",
+   "set": "MEG",
+   "number": "130",
+   "pool_index": 2232
+  },
+  {
+   "count": 1,
+   "name": "Special Red Card",
+   "set": "CRI",
+   "number": "82",
+   "pool_index": 2224
+  },
+  {
+   "count": 2,
+   "name": "Jamming Tower",
+   "set": "TWM",
+   "number": "153",
+   "pool_index": 2134
+  },
+  {
+   "count": 3,
+   "name": "Psychic Energy",
+   "set": "MEE",
+   "number": "13",
+   "pool_index": 34
+  },
+  {
+   "count": 3,
+   "name": "Fire Energy",
+   "set": "MEE",
+   "number": "10",
+   "pool_index": 18
+  },
+  {
+   "count": 1,
+   "name": "Neo Upper Energy",
+   "set": "TEF",
+   "number": "162",
+   "pool_index": 30
+  }
+ ]
+}

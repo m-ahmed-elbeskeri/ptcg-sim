@@ -1,0 +1,197 @@
+{
+ "placing": 21,
+ "archetype": "Mega Golisopod",
+ "list_id": "online/6ae9d7610c463890f304a4e0/gztgzt",
+ "event": "OTS Pokemon TCG Live Arena #3",
+ "cards": [
+  {
+   "count": 3,
+   "name": "Wimpod",
+   "set": "DLR",
+   "number": "10",
+   "pool_index": 1944
+  },
+  {
+   "count": 2,
+   "name": "Mega Golisopod ex",
+   "set": "DLR",
+   "number": "11",
+   "pool_index": 1076
+  },
+  {
+   "count": 3,
+   "name": "Teal Mask Ogerpon ex",
+   "set": "TWM",
+   "number": "25",
+   "pool_index": 1727
+  },
+  {
+   "count": 2,
+   "name": "Smoliv",
+   "set": "DLR",
+   "number": "15",
+   "pool_index": 1613
+  },
+  {
+   "count": 2,
+   "name": "Dolliv",
+   "set": "DLR",
+   "number": "16",
+   "pool_index": 404
+  },
+  {
+   "count": 2,
+   "name": "Arboliva ex",
+   "set": "DRI",
+   "number": "23",
+   "pool_index": 90
+  },
+  {
+   "count": 1,
+   "name": "Hoothoot",
+   "set": "SCR",
+   "number": "114",
+   "pool_index": 753
+  },
+  {
+   "count": 1,
+   "name": "Noctowl",
+   "set": "SCR",
+   "number": "115",
+   "pool_index": 1237
+  },
+  {
+   "count": 1,
+   "name": "Meowth ex",
+   "set": "POR",
+   "number": "62",
+   "pool_index": 1125
+  },
+  {
+   "count": 1,
+   "name": "Celebi",
+   "set": "MEG",
+   "number": "12",
+   "pool_index": 224
+  },
+  {
+   "count": 4,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 3,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 2,
+   "name": "Dawn",
+   "set": "PFL",
+   "number": "87",
+   "pool_index": 2073
+  },
+  {
+   "count": 1,
+   "name": "Judge",
+   "set": "POR",
+   "number": "76",
+   "pool_index": 2138
+  },
+  {
+   "count": 4,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 4,
+   "name": "Bug Catching Set",
+   "set": "TWM",
+   "number": "143",
+   "pool_index": 2047
+  },
+  {
+   "count": 4,
+   "name": "Poké Pad",
+   "set": "POR",
+   "number": "81",
+   "pool_index": 2190
+  },
+  {
+   "count": 2,
+   "name": "Night Stretcher",
+   "set": "ASC",
+   "number": "196",
+   "pool_index": 2177
+  },
+  {
+   "count": 1,
+   "name": "Special Red Card",
+   "set": "CRI",
+   "number": "82",
+   "pool_index": 2224
+  },
+  {
+   "count": 1,
+   "name": "Switch",
+   "set": "MEG",
+   "number": "130",
+   "pool_index": 2232
+  },
+  {
+   "count": 1,
+   "name": "Secret Box",
+   "set": "TWM",
+   "number": "163",
+   "pool_index": 2222
+  },
+  {
+   "count": 1,
+   "name": "Air Balloon",
+   "set": "ASC",
+   "number": "181",
+   "pool_index": 2014
+  },
+  {
+   "count": 1,
+   "name": "Lucky Helmet",
+   "set": "TWM",
+   "number": "158",
+   "pool_index": 2158
+  },
+  {
+   "count": 4,
+   "name": "Forest of Vitality",
+   "set": "MEG",
+   "number": "117",
+   "pool_index": 2102
+  },
+  {
+   "count": 6,
+   "name": "Grass Energy",
+   "set": "MEE",
+   "number": "9",
+   "pool_index": 19
+  },
+  {
+   "count": 2,
+   "name": "Ignition Energy",
+   "set": "WHT",
+   "number": "86",
+   "pool_index": 22
+  },
+  {
+   "count": 1,
+   "name": "Growing Grass Energy",
+   "set": "POR",
+   "number": "86",
+   "pool_index": 21
+  }
+ ]
+}

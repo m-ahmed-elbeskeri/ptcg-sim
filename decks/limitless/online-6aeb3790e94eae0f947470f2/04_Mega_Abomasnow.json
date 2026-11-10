@@ -1,0 +1,106 @@
+{
+ "placing": 4,
+ "archetype": "Mega Abomasnow",
+ "list_id": "online/6aeb3790e94eae0f947470f2/jaxoontcg",
+ "event": "ASRcristiano # 202 - 60 codes - Road to Stuttgart!",
+ "cards": [
+  {
+   "count": 4,
+   "name": "Cinderace",
+   "set": "MEG",
+   "number": "28",
+   "pool_index": 281
+  },
+  {
+   "count": 2,
+   "name": "Snover",
+   "set": "MEG",
+   "number": "35",
+   "pool_index": 1633
+  },
+  {
+   "count": 4,
+   "name": "Mega Abomasnow ex",
+   "set": "MEG",
+   "number": "36",
+   "pool_index": 1041
+  },
+  {
+   "count": 1,
+   "name": "Walking Wake ex",
+   "set": "TEF",
+   "number": "50",
+   "pool_index": 1923
+  },
+  {
+   "count": 4,
+   "name": "Larry's Skill",
+   "set": "PRE",
+   "number": "115",
+   "pool_index": 2145
+  },
+  {
+   "count": 2,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 2,
+   "name": "Kieran",
+   "set": "TWM",
+   "number": "154",
+   "pool_index": 2141
+  },
+  {
+   "count": 2,
+   "name": "Dawn",
+   "set": "PFL",
+   "number": "87",
+   "pool_index": 2073
+  },
+  {
+   "count": 2,
+   "name": "Team Rocket's Petrel",
+   "set": "DRI",
+   "number": "176",
+   "pool_index": 2244
+  },
+  {
+   "count": 1,
+   "name": "Xerosic's Machinations",
+   "set": "SFA",
+   "number": "64",
+   "pool_index": 2264
+  },
+  {
+   "count": 4,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 4,
+   "name": "Great Haul Net",
+   "set": "CRI",
+   "number": "78",
+   "pool_index": 2113
+  },
+  {
+   "count": 1,
+   "name": "Redeemable Ticket",
+   "set": "JTG",
+   "number": "156",
+   "pool_index": 2207
+  },
+  {
+   "count": 27,
+   "name": "Water Energy",
+   "set": "MEE",
+   "number": "11",
+   "pool_index": 41
+  }
+ ]
+}

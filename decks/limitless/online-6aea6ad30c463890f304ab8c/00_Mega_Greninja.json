@@ -1,0 +1,211 @@
+{
+ "placing": 0,
+ "archetype": "Mega Greninja",
+ "list_id": "online/6aea6ad30c463890f304ab8c/geolopez",
+ "event": "🪎Vault Of Games #10🪙|REGIONAL FORMAT🏆|WEEKLY📅",
+ "cards": [
+  {
+   "count": 4,
+   "name": "Froakie",
+   "set": "CRI",
+   "number": "20",
+   "pool_index": 588
+  },
+  {
+   "count": 2,
+   "name": "Frogadier",
+   "set": "CRI",
+   "number": "21",
+   "pool_index": 591
+  },
+  {
+   "count": 2,
+   "name": "Mega Greninja ex",
+   "set": "CRI",
+   "number": "22",
+   "pool_index": 1079
+  },
+  {
+   "count": 1,
+   "name": "Greninja ex",
+   "set": "TWM",
+   "number": "106",
+   "pool_index": 683
+  },
+  {
+   "count": 1,
+   "name": "Greninja ex",
+   "set": "30C",
+   "number": "21",
+   "pool_index": 681
+  },
+  {
+   "count": 2,
+   "name": "N's Zorua",
+   "set": "JTG",
+   "number": "97",
+   "pool_index": 1219
+  },
+  {
+   "count": 2,
+   "name": "N's Zoroark ex",
+   "set": "JTG",
+   "number": "98",
+   "pool_index": 1218
+  },
+  {
+   "count": 1,
+   "name": "Fezandipiti ex",
+   "set": "ASC",
+   "number": "142",
+   "pool_index": 547
+  },
+  {
+   "count": 1,
+   "name": "Meowth ex",
+   "set": "POR",
+   "number": "62",
+   "pool_index": 1125
+  },
+  {
+   "count": 4,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 3,
+   "name": "Hilda",
+   "set": "WHT",
+   "number": "84",
+   "pool_index": 2124
+  },
+  {
+   "count": 2,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 2,
+   "name": "Wally's Compassion",
+   "set": "MEG",
+   "number": "132",
+   "pool_index": 2262
+  },
+  {
+   "count": 1,
+   "name": "Rosa's Encouragement",
+   "set": "POR",
+   "number": "84",
+   "pool_index": 2212
+  },
+  {
+   "count": 1,
+   "name": "Judge",
+   "set": "POR",
+   "number": "76",
+   "pool_index": 2138
+  },
+  {
+   "count": 4,
+   "name": "Buddy-Buddy Poffin",
+   "set": "TEF",
+   "number": "144",
+   "pool_index": 2046
+  },
+  {
+   "count": 4,
+   "name": "Poké Pad",
+   "set": "POR",
+   "number": "81",
+   "pool_index": 2190
+  },
+  {
+   "count": 3,
+   "name": "Rare Candy",
+   "set": "MEG",
+   "number": "125",
+   "pool_index": 2205
+  },
+  {
+   "count": 2,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 1,
+   "name": "Great Haul Net",
+   "set": "CRI",
+   "number": "78",
+   "pool_index": 2113
+  },
+  {
+   "count": 1,
+   "name": "Switch",
+   "set": "MEG",
+   "number": "130",
+   "pool_index": 2232
+  },
+  {
+   "count": 1,
+   "name": "Night Stretcher",
+   "set": "ASC",
+   "number": "196",
+   "pool_index": 2177
+  },
+  {
+   "count": 1,
+   "name": "Special Red Card",
+   "set": "CRI",
+   "number": "82",
+   "pool_index": 2224
+  },
+  {
+   "count": 1,
+   "name": "Energy Retrieval",
+   "set": "SVI",
+   "number": "171",
+   "pool_index": 2086
+  },
+  {
+   "count": 2,
+   "name": "Air Balloon",
+   "set": "ASC",
+   "number": "181",
+   "pool_index": 2014
+  },
+  {
+   "count": 2,
+   "name": "Surfing Beach",
+   "set": "MEG",
+   "number": "129",
+   "pool_index": 2230
+  },
+  {
+   "count": 7,
+   "name": "Water Energy",
+   "set": "MEE",
+   "number": "11",
+   "pool_index": 41
+  },
+  {
+   "count": 1,
+   "name": "Ignition Energy",
+   "set": "WHT",
+   "number": "86",
+   "pool_index": 22
+  },
+  {
+   "count": 1,
+   "name": "Neo Upper Energy",
+   "set": "TEF",
+   "number": "162",
+   "pool_index": 30
+  }
+ ]
+}

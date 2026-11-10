@@ -1,0 +1,169 @@
+{
+ "placing": 0,
+ "archetype": "Mega Manectric",
+ "list_id": "online/6aea6ad30c463890f304ab8c/katou91",
+ "event": "🪎Vault Of Games #10🪙|REGIONAL FORMAT🏆|WEEKLY📅",
+ "cards": [
+  {
+   "count": 4,
+   "name": "Mega Kangaskhan ex",
+   "set": "MEG",
+   "number": "104",
+   "pool_index": 1083
+  },
+  {
+   "count": 3,
+   "name": "Electrike",
+   "set": "MEG",
+   "number": "49",
+   "pool_index": 478
+  },
+  {
+   "count": 3,
+   "name": "Mega Manectric ex",
+   "set": "MEG",
+   "number": "50",
+   "pool_index": 1091
+  },
+  {
+   "count": 3,
+   "name": "Mega Rayquaza ex",
+   "set": "DLR",
+   "number": "84",
+   "pool_index": 1096
+  },
+  {
+   "count": 2,
+   "name": "Meowth ex",
+   "set": "POR",
+   "number": "62",
+   "pool_index": 1125
+  },
+  {
+   "count": 2,
+   "name": "Latias ex",
+   "set": "SSP",
+   "number": "76",
+   "pool_index": 912
+  },
+  {
+   "count": 2,
+   "name": "Talonflame ex",
+   "set": "DLR",
+   "number": "88",
+   "pool_index": 1708
+  },
+  {
+   "count": 1,
+   "name": "Moltres",
+   "set": "PFL",
+   "number": "14",
+   "pool_index": 1180
+  },
+  {
+   "count": 4,
+   "name": "Crispin",
+   "set": "SCR",
+   "number": "133",
+   "pool_index": 2065
+  },
+  {
+   "count": 3,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 2,
+   "name": "Cyrano",
+   "set": "SSP",
+   "number": "170",
+   "pool_index": 2070
+  },
+  {
+   "count": 2,
+   "name": "Hilda",
+   "set": "WHT",
+   "number": "84",
+   "pool_index": 2124
+  },
+  {
+   "count": 1,
+   "name": "Judge",
+   "set": "POR",
+   "number": "76",
+   "pool_index": 2138
+  },
+  {
+   "count": 1,
+   "name": "Ciphermaniac's Codebreaking",
+   "set": "TEF",
+   "number": "145",
+   "pool_index": 2056
+  },
+  {
+   "count": 1,
+   "name": "Team Rocket's Petrel",
+   "set": "DRI",
+   "number": "176",
+   "pool_index": 2244
+  },
+  {
+   "count": 4,
+   "name": "Energy Switch",
+   "set": "MEG",
+   "number": "115",
+   "pool_index": 2092
+  },
+  {
+   "count": 2,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 2,
+   "name": "Adventure Lantern",
+   "set": "DLR",
+   "number": "90",
+   "pool_index": 2012
+  },
+  {
+   "count": 1,
+   "name": "Special Red Card",
+   "set": "CRI",
+   "number": "82",
+   "pool_index": 2224
+  },
+  {
+   "count": 1,
+   "name": "Hero's Cape",
+   "set": "TEF",
+   "number": "152",
+   "pool_index": 2123
+  },
+  {
+   "count": 2,
+   "name": "Team Rocket's Watchtower",
+   "set": "DRI",
+   "number": "180",
+   "pool_index": 2248
+  },
+  {
+   "count": 10,
+   "name": "Lightning Energy",
+   "set": "MEE",
+   "number": "12",
+   "pool_index": 25
+  },
+  {
+   "count": 4,
+   "name": "Fire Energy",
+   "set": "MEE",
+   "number": "10",
+   "pool_index": 18
+  }
+ ]
+}

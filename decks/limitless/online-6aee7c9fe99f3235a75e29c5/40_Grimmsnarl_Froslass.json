@@ -1,0 +1,204 @@
+{
+ "placing": 40,
+ "archetype": "Grimmsnarl Froslass",
+ "list_id": "online/6aee7c9fe99f3235a75e29c5/lintech",
+ "event": "Rare Candy Club Showdown #51 DELTA REIGN LEGAL",
+ "cards": [
+  {
+   "count": 4,
+   "name": "Marnie's Impidimp",
+   "set": "DRI",
+   "number": "134",
+   "pool_index": 1014
+  },
+  {
+   "count": 2,
+   "name": "Marnie's Morgrem",
+   "set": "DRI",
+   "number": "135",
+   "pool_index": 1016
+  },
+  {
+   "count": 3,
+   "name": "Marnie's Grimmsnarl ex",
+   "set": "DRI",
+   "number": "136",
+   "pool_index": 1013
+  },
+  {
+   "count": 4,
+   "name": "Munkidori",
+   "set": "TWM",
+   "number": "95",
+   "pool_index": 1198
+  },
+  {
+   "count": 2,
+   "name": "Snorunt",
+   "set": "ASC",
+   "number": "46",
+   "pool_index": 1631
+  },
+  {
+   "count": 2,
+   "name": "Froslass",
+   "set": "TWM",
+   "number": "53",
+   "pool_index": 594
+  },
+  {
+   "count": 1,
+   "name": "Shaymin",
+   "set": "DRI",
+   "number": "10",
+   "pool_index": 1549
+  },
+  {
+   "count": 1,
+   "name": "Yveltal",
+   "set": "MEG",
+   "number": "88",
+   "pool_index": 1967
+  },
+  {
+   "count": 1,
+   "name": "Budew",
+   "set": "ASC",
+   "number": "16",
+   "pool_index": 197
+  },
+  {
+   "count": 1,
+   "name": "Psyduck",
+   "set": "ASC",
+   "number": "39",
+   "pool_index": 1400
+  },
+  {
+   "count": 3,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 2,
+   "name": "Team Rocket's Petrel",
+   "set": "DRI",
+   "number": "176",
+   "pool_index": 2244
+  },
+  {
+   "count": 2,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 2,
+   "name": "Gwynn",
+   "set": "PBL",
+   "number": "78",
+   "pool_index": 2116
+  },
+  {
+   "count": 1,
+   "name": "Janine's Secret Art",
+   "set": "PRE",
+   "number": "112",
+   "pool_index": 2135
+  },
+  {
+   "count": 3,
+   "name": "Buddy-Buddy Poffin",
+   "set": "TEF",
+   "number": "144",
+   "pool_index": 2046
+  },
+  {
+   "count": 3,
+   "name": "Poké Pad",
+   "set": "POR",
+   "number": "81",
+   "pool_index": 2190
+  },
+  {
+   "count": 2,
+   "name": "Night Stretcher",
+   "set": "ASC",
+   "number": "196",
+   "pool_index": 2177
+  },
+  {
+   "count": 2,
+   "name": "Rare Candy",
+   "set": "MEG",
+   "number": "125",
+   "pool_index": 2205
+  },
+  {
+   "count": 1,
+   "name": "Special Red Card",
+   "set": "CRI",
+   "number": "82",
+   "pool_index": 2224
+  },
+  {
+   "count": 1,
+   "name": "Energy Switch",
+   "set": "MEG",
+   "number": "115",
+   "pool_index": 2092
+  },
+  {
+   "count": 1,
+   "name": "Switch",
+   "set": "MEG",
+   "number": "130",
+   "pool_index": 2232
+  },
+  {
+   "count": 1,
+   "name": "Secret Box",
+   "set": "TWM",
+   "number": "163",
+   "pool_index": 2222
+  },
+  {
+   "count": 1,
+   "name": "Energy Recycler",
+   "set": "DRI",
+   "number": "164",
+   "pool_index": 2085
+  },
+  {
+   "count": 1,
+   "name": "Air Balloon",
+   "set": "ASC",
+   "number": "181",
+   "pool_index": 2014
+  },
+  {
+   "count": 1,
+   "name": "Handheld Fan",
+   "set": "TWM",
+   "number": "150",
+   "pool_index": 2119
+  },
+  {
+   "count": 3,
+   "name": "Spikemuth Gym",
+   "set": "DRI",
+   "number": "169",
+   "pool_index": 2225
+  },
+  {
+   "count": 9,
+   "name": "Darkness Energy",
+   "set": "MEE",
+   "number": "15",
+   "pool_index": 14
+  }
+ ]
+}

@@ -1,0 +1,162 @@
+{
+ "placing": 13,
+ "archetype": "Crustle",
+ "list_id": "online/6ae9d7610c463890f304a4e0/lockylocky10077",
+ "event": "OTS Pokemon TCG Live Arena #3",
+ "cards": [
+  {
+   "count": 3,
+   "name": "Dwebble",
+   "set": "DRI",
+   "number": "11",
+   "pool_index": 455
+  },
+  {
+   "count": 3,
+   "name": "Crustle",
+   "set": "DRI",
+   "number": "12",
+   "pool_index": 334
+  },
+  {
+   "count": 3,
+   "name": "Mega Kangaskhan ex",
+   "set": "MEG",
+   "number": "104",
+   "pool_index": 1083
+  },
+  {
+   "count": 1,
+   "name": "Azurill",
+   "set": "DLR",
+   "number": "80",
+   "pool_index": 129
+  },
+  {
+   "count": 4,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 4,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 4,
+   "name": "Team Rocket's Petrel",
+   "set": "DRI",
+   "number": "176",
+   "pool_index": 2244
+  },
+  {
+   "count": 3,
+   "name": "Hilda",
+   "set": "WHT",
+   "number": "84",
+   "pool_index": 2124
+  },
+  {
+   "count": 2,
+   "name": "Eri",
+   "set": "TEF",
+   "number": "146",
+   "pool_index": 2094
+  },
+  {
+   "count": 4,
+   "name": "Tasty Rice Ball",
+   "set": "DLR",
+   "number": "101",
+   "pool_index": 2235
+  },
+  {
+   "count": 4,
+   "name": "Jumbo Ice Cream",
+   "set": "PFL",
+   "number": "91",
+   "pool_index": 2140
+  },
+  {
+   "count": 2,
+   "name": "Switch",
+   "set": "MEG",
+   "number": "130",
+   "pool_index": 2232
+  },
+  {
+   "count": 2,
+   "name": "Buddy-Buddy Poffin",
+   "set": "TEF",
+   "number": "144",
+   "pool_index": 2046
+  },
+  {
+   "count": 2,
+   "name": "Pokégear 3.0",
+   "set": "SVI",
+   "number": "186",
+   "pool_index": 2192
+  },
+  {
+   "count": 1,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 1,
+   "name": "Handheld Fan",
+   "set": "TWM",
+   "number": "150",
+   "pool_index": 2119
+  },
+  {
+   "count": 1,
+   "name": "Hero's Cape",
+   "set": "TEF",
+   "number": "152",
+   "pool_index": 2123
+  },
+  {
+   "count": 2,
+   "name": "Legendary Trench",
+   "set": "DLR",
+   "number": "98",
+   "pool_index": 2148
+  },
+  {
+   "count": 2,
+   "name": "Legendary Trench",
+   "set": "DLR",
+   "number": "99",
+   "pool_index": 2148
+  },
+  {
+   "count": 4,
+   "name": "Mist Energy",
+   "set": "TEF",
+   "number": "161",
+   "pool_index": 29
+  },
+  {
+   "count": 4,
+   "name": "Growing Grass Energy",
+   "set": "POR",
+   "number": "86",
+   "pool_index": 21
+  },
+  {
+   "count": 4,
+   "name": "Spiky Energy",
+   "set": "JTG",
+   "number": "159",
+   "pool_index": 37
+  }
+ ]
+}

@@ -1,0 +1,190 @@
+{
+ "placing": 44,
+ "archetype": "Starmie Dusknoir",
+ "list_id": "online/6a8723725a30714095575300/spitefuhl",
+ "event": "CHAMPIONSHIP OF DOOM! TEN!",
+ "cards": [
+  {
+   "count": 3,
+   "name": "Duskull",
+   "set": "PRE",
+   "number": "35",
+   "pool_index": 452
+  },
+  {
+   "count": 3,
+   "name": "Dusclops",
+   "set": "PRE",
+   "number": "36",
+   "pool_index": 450
+  },
+  {
+   "count": 2,
+   "name": "Dusknoir",
+   "set": "PRE",
+   "number": "37",
+   "pool_index": 451
+  },
+  {
+   "count": 2,
+   "name": "Staryu",
+   "set": "POR",
+   "number": "20",
+   "pool_index": 1662
+  },
+  {
+   "count": 2,
+   "name": "Mega Starmie ex",
+   "set": "POR",
+   "number": "21",
+   "pool_index": 1101
+  },
+  {
+   "count": 2,
+   "name": "Snorunt",
+   "set": "ASC",
+   "number": "46",
+   "pool_index": 1631
+  },
+  {
+   "count": 2,
+   "name": "Mega Froslass ex",
+   "set": "ASC",
+   "number": "47",
+   "pool_index": 1068
+  },
+  {
+   "count": 2,
+   "name": "Budew",
+   "set": "ASC",
+   "number": "16",
+   "pool_index": 197
+  },
+  {
+   "count": 2,
+   "name": "Meowth ex",
+   "set": "POR",
+   "number": "62",
+   "pool_index": 1125
+  },
+  {
+   "count": 2,
+   "name": "Munkidori",
+   "set": "TWM",
+   "number": "95",
+   "pool_index": 1198
+  },
+  {
+   "count": 4,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 3,
+   "name": "Hilda",
+   "set": "WHT",
+   "number": "84",
+   "pool_index": 2124
+  },
+  {
+   "count": 2,
+   "name": "Lucian",
+   "set": "TWM",
+   "number": "157",
+   "pool_index": 2157
+  },
+  {
+   "count": 1,
+   "name": "Salvatore",
+   "set": "TEF",
+   "number": "160",
+   "pool_index": 2219
+  },
+  {
+   "count": 1,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 4,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 4,
+   "name": "Poké Pad",
+   "set": "POR",
+   "number": "81",
+   "pool_index": 2190
+  },
+  {
+   "count": 4,
+   "name": "Buddy-Buddy Poffin",
+   "set": "TEF",
+   "number": "144",
+   "pool_index": 2046
+  },
+  {
+   "count": 1,
+   "name": "Switch",
+   "set": "MEG",
+   "number": "130",
+   "pool_index": 2232
+  },
+  {
+   "count": 3,
+   "name": "Air Balloon",
+   "set": "ASC",
+   "number": "181",
+   "pool_index": 2014
+  },
+  {
+   "count": 3,
+   "name": "Risky Ruins",
+   "set": "MEG",
+   "number": "127",
+   "pool_index": 2211
+  },
+  {
+   "count": 2,
+   "name": "Water Energy",
+   "set": "MEE",
+   "number": "11",
+   "pool_index": 41
+  },
+  {
+   "count": 2,
+   "name": "Bubbly Water Energy",
+   "set": "CRI",
+   "number": "84",
+   "pool_index": 13
+  },
+  {
+   "count": 2,
+   "name": "Prism Energy",
+   "set": "ASC",
+   "number": "216",
+   "pool_index": 33
+  },
+  {
+   "count": 1,
+   "name": "Ignition Energy",
+   "set": "WHT",
+   "number": "86",
+   "pool_index": 22
+  },
+  {
+   "count": 1,
+   "name": "Legacy Energy",
+   "set": "TWM",
+   "number": "167",
+   "pool_index": 24
+  }
+ ]
+}

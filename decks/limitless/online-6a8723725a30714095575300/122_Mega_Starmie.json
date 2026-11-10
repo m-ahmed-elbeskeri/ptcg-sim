@@ -1,0 +1,127 @@
+{
+ "placing": 122,
+ "archetype": "Mega Starmie",
+ "list_id": "online/6a8723725a30714095575300/pawnarttcg",
+ "event": "CHAMPIONSHIP OF DOOM! TEN!",
+ "cards": [
+  {
+   "count": 4,
+   "name": "Staryu",
+   "set": "POR",
+   "number": "20",
+   "pool_index": 1662
+  },
+  {
+   "count": 4,
+   "name": "Mega Starmie ex",
+   "set": "POR",
+   "number": "21",
+   "pool_index": 1101
+  },
+  {
+   "count": 4,
+   "name": "Salvatore",
+   "set": "TEF",
+   "number": "160",
+   "pool_index": 2219
+  },
+  {
+   "count": 4,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 4,
+   "name": "Wally's Compassion",
+   "set": "MEG",
+   "number": "132",
+   "pool_index": 2262
+  },
+  {
+   "count": 4,
+   "name": "Hilda",
+   "set": "WHT",
+   "number": "84",
+   "pool_index": 2124
+  },
+  {
+   "count": 3,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 1,
+   "name": "Aarune",
+   "set": "DLR",
+   "number": "89",
+   "pool_index": 2008
+  },
+  {
+   "count": 4,
+   "name": "Energy Search",
+   "set": "POR",
+   "number": "72",
+   "pool_index": 2088
+  },
+  {
+   "count": 4,
+   "name": "Call Bell",
+   "set": "SSP",
+   "number": "165",
+   "pool_index": 2048
+  },
+  {
+   "count": 4,
+   "name": "Buddy-Buddy Poffin",
+   "set": "TEF",
+   "number": "144",
+   "pool_index": 2046
+  },
+  {
+   "count": 4,
+   "name": "Pokégear 3.0",
+   "set": "SVI",
+   "number": "186",
+   "pool_index": 2192
+  },
+  {
+   "count": 4,
+   "name": "Risky Ruins",
+   "set": "MEG",
+   "number": "127",
+   "pool_index": 2211
+  },
+  {
+   "count": 4,
+   "name": "Ignition Energy",
+   "set": "WHT",
+   "number": "86",
+   "pool_index": 22
+  },
+  {
+   "count": 4,
+   "name": "Bubbly Water Energy",
+   "set": "CRI",
+   "number": "84",
+   "pool_index": 13
+  },
+  {
+   "count": 3,
+   "name": "Water Energy",
+   "set": "MEE",
+   "number": "11",
+   "pool_index": 41
+  },
+  {
+   "count": 1,
+   "name": "Legacy Energy",
+   "set": "TWM",
+   "number": "167",
+   "pool_index": 24
+  }
+ ]
+}

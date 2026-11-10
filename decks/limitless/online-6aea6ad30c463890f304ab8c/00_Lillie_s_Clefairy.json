@@ -1,0 +1,197 @@
+{
+ "placing": 0,
+ "archetype": "Lillie's Clefairy",
+ "list_id": "online/6aea6ad30c463890f304ab8c/jasonbrocato",
+ "event": "🪎Vault Of Games #10🪙|REGIONAL FORMAT🏆|WEEKLY📅",
+ "cards": [
+  {
+   "count": 4,
+   "name": "Lillie's Clefairy ex",
+   "set": "JTG",
+   "number": "56",
+   "pool_index": 927
+  },
+  {
+   "count": 2,
+   "name": "Latias ex",
+   "set": "SSP",
+   "number": "76",
+   "pool_index": 912
+  },
+  {
+   "count": 2,
+   "name": "Mega Kangaskhan ex",
+   "set": "MEG",
+   "number": "104",
+   "pool_index": 1083
+  },
+  {
+   "count": 2,
+   "name": "Fezandipiti ex",
+   "set": "ASC",
+   "number": "142",
+   "pool_index": 547
+  },
+  {
+   "count": 2,
+   "name": "Meowth ex",
+   "set": "POR",
+   "number": "62",
+   "pool_index": 1125
+  },
+  {
+   "count": 2,
+   "name": "Cornerstone Mask Ogerpon ex",
+   "set": "TWM",
+   "number": "112",
+   "pool_index": 307
+  },
+  {
+   "count": 1,
+   "name": "Chien-Pao",
+   "set": "SSP",
+   "number": "56",
+   "pool_index": 268
+  },
+  {
+   "count": 1,
+   "name": "Okidogi",
+   "set": "TWM",
+   "number": "111",
+   "pool_index": 1260
+  },
+  {
+   "count": 1,
+   "name": "Heatran",
+   "set": "PBL",
+   "number": "7",
+   "pool_index": 721
+  },
+  {
+   "count": 1,
+   "name": "Zeraora",
+   "set": "SCR",
+   "number": "55",
+   "pool_index": 1991
+  },
+  {
+   "count": 3,
+   "name": "Cyrano",
+   "set": "SSP",
+   "number": "170",
+   "pool_index": 2070
+  },
+  {
+   "count": 3,
+   "name": "Judge",
+   "set": "POR",
+   "number": "76",
+   "pool_index": 2138
+  },
+  {
+   "count": 3,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 3,
+   "name": "Crispin",
+   "set": "SCR",
+   "number": "133",
+   "pool_index": 2065
+  },
+  {
+   "count": 2,
+   "name": "Ciphermaniac's Codebreaking",
+   "set": "TEF",
+   "number": "145",
+   "pool_index": 2056
+  },
+  {
+   "count": 3,
+   "name": "Night Stretcher",
+   "set": "ASC",
+   "number": "196",
+   "pool_index": 2177
+  },
+  {
+   "count": 3,
+   "name": "Wondrous Patch",
+   "set": "PFL",
+   "number": "94",
+   "pool_index": 2263
+  },
+  {
+   "count": 2,
+   "name": "Dusk Ball",
+   "set": "SSP",
+   "number": "175",
+   "pool_index": 2080
+  },
+  {
+   "count": 3,
+   "name": "Lillie's Pearl",
+   "set": "JTG",
+   "number": "151",
+   "pool_index": 2152
+  },
+  {
+   "count": 3,
+   "name": "Area Zero Underdepths",
+   "set": "SCR",
+   "number": "131",
+   "pool_index": 2028
+  },
+  {
+   "count": 4,
+   "name": "Psychic Energy",
+   "set": "MEE",
+   "number": "13",
+   "pool_index": 34
+  },
+  {
+   "count": 2,
+   "name": "Telepathic Psychic Energy",
+   "set": "POR",
+   "number": "88",
+   "pool_index": 39
+  },
+  {
+   "count": 2,
+   "name": "Fighting Energy",
+   "set": "MEE",
+   "number": "14",
+   "pool_index": 17
+  },
+  {
+   "count": 2,
+   "name": "Water Energy",
+   "set": "MEE",
+   "number": "11",
+   "pool_index": 41
+  },
+  {
+   "count": 2,
+   "name": "Fire Energy",
+   "set": "MEE",
+   "number": "10",
+   "pool_index": 18
+  },
+  {
+   "count": 1,
+   "name": "Lightning Energy",
+   "set": "MEE",
+   "number": "12",
+   "pool_index": 25
+  },
+  {
+   "count": 1,
+   "name": "Voltaic Lightning Energy",
+   "set": "PBL",
+   "number": "84",
+   "pool_index": 40
+  }
+ ]
+}

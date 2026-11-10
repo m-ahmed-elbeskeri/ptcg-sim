@@ -1,0 +1,239 @@
+{
+ "placing": 9,
+ "archetype": "Steven's Metagross",
+ "list_id": "online/6ae9d7610c463890f304a4e0/hn3000",
+ "event": "OTS Pokemon TCG Live Arena #3",
+ "cards": [
+  {
+   "count": 3,
+   "name": "Steven's Beldum",
+   "set": "DRI",
+   "number": "143",
+   "pool_index": 1666
+  },
+  {
+   "count": 2,
+   "name": "Steven's Metang",
+   "set": "DRI",
+   "number": "144",
+   "pool_index": 1670
+  },
+  {
+   "count": 3,
+   "name": "Steven's Metagross ex",
+   "set": "DRI",
+   "number": "145",
+   "pool_index": 1669
+  },
+  {
+   "count": 2,
+   "name": "Genesect ex",
+   "set": "BLK",
+   "number": "67",
+   "pool_index": 622
+  },
+  {
+   "count": 1,
+   "name": "Drilbur",
+   "set": "PBL",
+   "number": "46",
+   "pool_index": 425
+  },
+  {
+   "count": 1,
+   "name": "Mega Excadrill ex",
+   "set": "PBL",
+   "number": "65",
+   "pool_index": 1064
+  },
+  {
+   "count": 1,
+   "name": "Piplup",
+   "set": "PFL",
+   "number": "27",
+   "pool_index": 1377
+  },
+  {
+   "count": 1,
+   "name": "Empoleon ex",
+   "set": "PFL",
+   "number": "70",
+   "pool_index": 486
+  },
+  {
+   "count": 1,
+   "name": "Budew",
+   "set": "ASC",
+   "number": "16",
+   "pool_index": 197
+  },
+  {
+   "count": 1,
+   "name": "Deoxys",
+   "set": "CRI",
+   "number": "33",
+   "pool_index": 384
+  },
+  {
+   "count": 1,
+   "name": "Flutter Mane",
+   "set": "TEF",
+   "number": "78",
+   "pool_index": 572
+  },
+  {
+   "count": 1,
+   "name": "Latias ex",
+   "set": "SSP",
+   "number": "76",
+   "pool_index": 912
+  },
+  {
+   "count": 1,
+   "name": "Lillie's Clefairy ex",
+   "set": "JTG",
+   "number": "56",
+   "pool_index": 927
+  },
+  {
+   "count": 1,
+   "name": "Mega Mawile ex",
+   "set": "MEG",
+   "number": "94",
+   "pool_index": 1092
+  },
+  {
+   "count": 1,
+   "name": "Mega Skarmory ex",
+   "set": "POR",
+   "number": "55",
+   "pool_index": 1099
+  },
+  {
+   "count": 1,
+   "name": "Meowth ex",
+   "set": "POR",
+   "number": "62",
+   "pool_index": 1125
+  },
+  {
+   "count": 4,
+   "name": "Team Rocket's Petrel",
+   "set": "DRI",
+   "number": "176",
+   "pool_index": 2244
+  },
+  {
+   "count": 2,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 2,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 3,
+   "name": "Rare Candy",
+   "set": "MEG",
+   "number": "125",
+   "pool_index": 2205
+  },
+  {
+   "count": 3,
+   "name": "Team Rocket's Transceiver",
+   "set": "DRI",
+   "number": "178",
+   "pool_index": 2246
+  },
+  {
+   "count": 2,
+   "name": "Energy Recycler",
+   "set": "DRI",
+   "number": "164",
+   "pool_index": 2085
+  },
+  {
+   "count": 2,
+   "name": "Night Stretcher",
+   "set": "ASC",
+   "number": "196",
+   "pool_index": 2177
+  },
+  {
+   "count": 2,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 1,
+   "name": "Buddy-Buddy Poffin",
+   "set": "TEF",
+   "number": "144",
+   "pool_index": 2046
+  },
+  {
+   "count": 1,
+   "name": "Pokégear 3.0",
+   "set": "SVI",
+   "number": "186",
+   "pool_index": 2192
+  },
+  {
+   "count": 1,
+   "name": "Precious Trolley",
+   "set": "SSP",
+   "number": "185",
+   "pool_index": 2199
+  },
+  {
+   "count": 1,
+   "name": "Special Red Card",
+   "set": "CRI",
+   "number": "82",
+   "pool_index": 2224
+  },
+  {
+   "count": 1,
+   "name": "Switch",
+   "set": "MEG",
+   "number": "130",
+   "pool_index": 2232
+  },
+  {
+   "count": 1,
+   "name": "Full Metal Lab",
+   "set": "TEF",
+   "number": "148",
+   "pool_index": 2105
+  },
+  {
+   "count": 1,
+   "name": "Jamming Tower",
+   "set": "TWM",
+   "number": "153",
+   "pool_index": 2134
+  },
+  {
+   "count": 6,
+   "name": "Metal Energy",
+   "set": "MEE",
+   "number": "16",
+   "pool_index": 28
+  },
+  {
+   "count": 5,
+   "name": "Psychic Energy",
+   "set": "MEE",
+   "number": "13",
+   "pool_index": 34
+  }
+ ]
+}

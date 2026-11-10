@@ -1,0 +1,190 @@
+{
+ "placing": 27,
+ "archetype": "Palafin",
+ "list_id": "online/6af06b63c931f53978d9656c/giorgioo",
+ "event": "Pumpkaweekly",
+ "cards": [
+  {
+   "count": 3,
+   "name": "Finizen",
+   "set": "TWM",
+   "number": "59",
+   "pool_index": 550
+  },
+  {
+   "count": 3,
+   "name": "Palafin ex",
+   "set": "TWM",
+   "number": "61",
+   "pool_index": 1278
+  },
+  {
+   "count": 2,
+   "name": "Palafin",
+   "set": "TWM",
+   "number": "60",
+   "pool_index": 1276
+  },
+  {
+   "count": 2,
+   "name": "Dunsparce",
+   "set": "JTG",
+   "number": "120",
+   "pool_index": 440
+  },
+  {
+   "count": 2,
+   "name": "Dudunsparce",
+   "set": "TEF",
+   "number": "129",
+   "pool_index": 438
+  },
+  {
+   "count": 2,
+   "name": "Staryu",
+   "set": "POR",
+   "number": "20",
+   "pool_index": 1662
+  },
+  {
+   "count": 2,
+   "name": "Mega Starmie ex",
+   "set": "POR",
+   "number": "21",
+   "pool_index": 1101
+  },
+  {
+   "count": 2,
+   "name": "Meowth ex",
+   "set": "POR",
+   "number": "62",
+   "pool_index": 1125
+  },
+  {
+   "count": 1,
+   "name": "Mew ex",
+   "set": "30C",
+   "number": "66",
+   "pool_index": 1135
+  },
+  {
+   "count": 1,
+   "name": "Lillie's Clefairy ex",
+   "set": "JTG",
+   "number": "56",
+   "pool_index": 927
+  },
+  {
+   "count": 4,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 2,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 2,
+   "name": "Hilda",
+   "set": "WHT",
+   "number": "84",
+   "pool_index": 2124
+  },
+  {
+   "count": 1,
+   "name": "Black Belt's Training",
+   "set": "JTG",
+   "number": "143",
+   "pool_index": 2037
+  },
+  {
+   "count": 1,
+   "name": "AZ's Tranquility",
+   "set": "CRI",
+   "number": "76",
+   "pool_index": 2007
+  },
+  {
+   "count": 1,
+   "name": "Colress's Tenacity",
+   "set": "SFA",
+   "number": "57",
+   "pool_index": 2059
+  },
+  {
+   "count": 1,
+   "name": "Bianca's Devotion",
+   "set": "TEF",
+   "number": "142",
+   "pool_index": 2034
+  },
+  {
+   "count": 4,
+   "name": "Buddy-Buddy Poffin",
+   "set": "TEF",
+   "number": "144",
+   "pool_index": 2046
+  },
+  {
+   "count": 4,
+   "name": "Poké Pad",
+   "set": "POR",
+   "number": "81",
+   "pool_index": 2190
+  },
+  {
+   "count": 4,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 1,
+   "name": "Night Stretcher",
+   "set": "ASC",
+   "number": "196",
+   "pool_index": 2177
+  },
+  {
+   "count": 1,
+   "name": "Unfair Stamp",
+   "set": "TWM",
+   "number": "165",
+   "pool_index": 2259
+  },
+  {
+   "count": 4,
+   "name": "Air Balloon",
+   "set": "ASC",
+   "number": "181",
+   "pool_index": 2014
+  },
+  {
+   "count": 4,
+   "name": "Surfing Beach",
+   "set": "MEG",
+   "number": "129",
+   "pool_index": 2230
+  },
+  {
+   "count": 5,
+   "name": "Water Energy",
+   "set": "MEE",
+   "number": "11",
+   "pool_index": 41
+  },
+  {
+   "count": 1,
+   "name": "Bubbly Water Energy",
+   "set": "CRI",
+   "number": "84",
+   "pool_index": 13
+  }
+ ]
+}

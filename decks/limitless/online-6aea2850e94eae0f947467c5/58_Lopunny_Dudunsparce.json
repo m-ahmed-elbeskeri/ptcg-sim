@@ -1,0 +1,155 @@
+{
+ "placing": 58,
+ "archetype": "Lopunny Dudunsparce",
+ "list_id": "online/6aea2850e94eae0f947467c5/gabrielekarra",
+ "event": "🏆Moujii's Dojo🏆 (Late Registration Available!)",
+ "cards": [
+  {
+   "count": 4,
+   "name": "Dunsparce",
+   "set": "TEF",
+   "number": "128",
+   "pool_index": 441
+  },
+  {
+   "count": 3,
+   "name": "Dudunsparce",
+   "set": "TEF",
+   "number": "129",
+   "pool_index": 438
+  },
+  {
+   "count": 3,
+   "name": "Mew ex",
+   "set": "30C",
+   "number": "66",
+   "pool_index": 1135
+  },
+  {
+   "count": 2,
+   "name": "Buneary",
+   "set": "PFL",
+   "number": "83",
+   "pool_index": 202
+  },
+  {
+   "count": 2,
+   "name": "Mega Lopunny ex",
+   "set": "PFL",
+   "number": "84",
+   "pool_index": 1086
+  },
+  {
+   "count": 2,
+   "name": "Giratina",
+   "set": "DLR",
+   "number": "45",
+   "pool_index": 635
+  },
+  {
+   "count": 1,
+   "name": "Lillie's Clefairy ex",
+   "set": "JTG",
+   "number": "56",
+   "pool_index": 927
+  },
+  {
+   "count": 4,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 3,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 1,
+   "name": "Judge",
+   "set": "POR",
+   "number": "76",
+   "pool_index": 2138
+  },
+  {
+   "count": 4,
+   "name": "Wondrous Patch",
+   "set": "PFL",
+   "number": "94",
+   "pool_index": 2263
+  },
+  {
+   "count": 4,
+   "name": "Poké Pad",
+   "set": "POR",
+   "number": "81",
+   "pool_index": 2190
+  },
+  {
+   "count": 4,
+   "name": "Buddy-Buddy Poffin",
+   "set": "TEF",
+   "number": "144",
+   "pool_index": 2046
+  },
+  {
+   "count": 4,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 2,
+   "name": "Night Stretcher",
+   "set": "ASC",
+   "number": "196",
+   "pool_index": 2177
+  },
+  {
+   "count": 2,
+   "name": "Switch",
+   "set": "MEG",
+   "number": "130",
+   "pool_index": 2232
+  },
+  {
+   "count": 1,
+   "name": "Special Red Card",
+   "set": "CRI",
+   "number": "82",
+   "pool_index": 2224
+  },
+  {
+   "count": 1,
+   "name": "Unfair Stamp",
+   "set": "TWM",
+   "number": "165",
+   "pool_index": 2259
+  },
+  {
+   "count": 1,
+   "name": "Air Balloon",
+   "set": "ASC",
+   "number": "181",
+   "pool_index": 2014
+  },
+  {
+   "count": 2,
+   "name": "Prism Tower",
+   "set": "CRI",
+   "number": "80",
+   "pool_index": 2202
+  },
+  {
+   "count": 10,
+   "name": "Psychic Energy",
+   "set": "MEE",
+   "number": "13",
+   "pool_index": 34
+  }
+ ]
+}

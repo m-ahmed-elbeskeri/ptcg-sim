@@ -1,0 +1,162 @@
+{
+ "placing": 50,
+ "archetype": "Dhelmise",
+ "list_id": "online/6aee7c9fe99f3235a75e29c5/gsapoperro",
+ "event": "Rare Candy Club Showdown #51 DELTA REIGN LEGAL",
+ "cards": [
+  {
+   "count": 4,
+   "name": "Shuppet",
+   "set": "PBL",
+   "number": "33",
+   "pool_index": 1568
+  },
+  {
+   "count": 4,
+   "name": "Banette",
+   "set": "PBL",
+   "number": "34",
+   "pool_index": 132
+  },
+  {
+   "count": 4,
+   "name": "Poltchageist",
+   "set": "PBL",
+   "number": "5",
+   "pool_index": 1381
+  },
+  {
+   "count": 4,
+   "name": "Sinistcha",
+   "set": "PBL",
+   "number": "6",
+   "pool_index": 1578
+  },
+  {
+   "count": 4,
+   "name": "Dhelmise",
+   "set": "PBL",
+   "number": "39",
+   "pool_index": 389
+  },
+  {
+   "count": 2,
+   "name": "Lillie's Clefairy ex",
+   "set": "JTG",
+   "number": "56",
+   "pool_index": 927
+  },
+  {
+   "count": 1,
+   "name": "Latias ex",
+   "set": "SSP",
+   "number": "76",
+   "pool_index": 912
+  },
+  {
+   "count": 1,
+   "name": "Bloodmoon Ursaluna ex",
+   "set": "TWM",
+   "number": "141",
+   "pool_index": 165
+  },
+  {
+   "count": 1,
+   "name": "Spiritomb",
+   "set": "PBL",
+   "number": "35",
+   "pool_index": 1650
+  },
+  {
+   "count": 3,
+   "name": "Gwynn",
+   "set": "PBL",
+   "number": "78",
+   "pool_index": 2116
+  },
+  {
+   "count": 3,
+   "name": "Explorer's Guidance",
+   "set": "TEF",
+   "number": "147",
+   "pool_index": 2096
+  },
+  {
+   "count": 3,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 3,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 4,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 3,
+   "name": "Poké Pad",
+   "set": "POR",
+   "number": "81",
+   "pool_index": 2190
+  },
+  {
+   "count": 3,
+   "name": "Night Stretcher",
+   "set": "ASC",
+   "number": "196",
+   "pool_index": 2177
+  },
+  {
+   "count": 2,
+   "name": "Pokégear 3.0",
+   "set": "SVI",
+   "number": "186",
+   "pool_index": 2192
+  },
+  {
+   "count": 1,
+   "name": "Special Red Card",
+   "set": "CRI",
+   "number": "82",
+   "pool_index": 2224
+  },
+  {
+   "count": 3,
+   "name": "Prism Tower",
+   "set": "CRI",
+   "number": "80",
+   "pool_index": 2202
+  },
+  {
+   "count": 4,
+   "name": "Telepathic Psychic Energy",
+   "set": "POR",
+   "number": "88",
+   "pool_index": 39
+  },
+  {
+   "count": 2,
+   "name": "Psychic Energy",
+   "set": "MEE",
+   "number": "13",
+   "pool_index": 34
+  },
+  {
+   "count": 1,
+   "name": "Legacy Energy",
+   "set": "TWM",
+   "number": "167",
+   "pool_index": 24
+  }
+ ]
+}

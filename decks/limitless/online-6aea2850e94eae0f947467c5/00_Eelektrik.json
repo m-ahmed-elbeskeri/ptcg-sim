@@ -1,0 +1,197 @@
+{
+ "placing": 0,
+ "archetype": "Eelektrik",
+ "list_id": "online/6aea2850e94eae0f947467c5/jealjase99",
+ "event": "🏆Moujii's Dojo🏆 (Late Registration Available!)",
+ "cards": [
+  {
+   "count": 3,
+   "name": "Tynamo",
+   "set": "ASC",
+   "number": "59",
+   "pool_index": 1856
+  },
+  {
+   "count": 3,
+   "name": "Eelektrik",
+   "set": "ASC",
+   "number": "60",
+   "pool_index": 456
+  },
+  {
+   "count": 2,
+   "name": "Joltik",
+   "set": "SCR",
+   "number": "50",
+   "pool_index": 829
+  },
+  {
+   "count": 1,
+   "name": "Galvantula",
+   "set": "SFA",
+   "number": "2",
+   "pool_index": 611
+  },
+  {
+   "count": 2,
+   "name": "Mega Zeraora ex",
+   "set": "PBL",
+   "number": "27",
+   "pool_index": 1105
+  },
+  {
+   "count": 2,
+   "name": "Mega Heracross ex",
+   "set": "PFL",
+   "number": "4",
+   "pool_index": 1081
+  },
+  {
+   "count": 1,
+   "name": "Flutter Mane",
+   "set": "TEF",
+   "number": "78",
+   "pool_index": 572
+  },
+  {
+   "count": 1,
+   "name": "Fezandipiti ex",
+   "set": "ASC",
+   "number": "142",
+   "pool_index": 547
+  },
+  {
+   "count": 4,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 3,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 2,
+   "name": "Canari",
+   "set": "ASC",
+   "number": "185",
+   "pool_index": 2049
+  },
+  {
+   "count": 2,
+   "name": "Surfer",
+   "set": "SSP",
+   "number": "187",
+   "pool_index": 2228
+  },
+  {
+   "count": 1,
+   "name": "Team Rocket's Petrel",
+   "set": "DRI",
+   "number": "176",
+   "pool_index": 2244
+  },
+  {
+   "count": 4,
+   "name": "Buddy-Buddy Poffin",
+   "set": "TEF",
+   "number": "144",
+   "pool_index": 2046
+  },
+  {
+   "count": 3,
+   "name": "Poké Pad",
+   "set": "POR",
+   "number": "81",
+   "pool_index": 2190
+  },
+  {
+   "count": 2,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 1,
+   "name": "Mega Signal",
+   "set": "MEG",
+   "number": "121",
+   "pool_index": 2166
+  },
+  {
+   "count": 1,
+   "name": "Night Stretcher",
+   "set": "ASC",
+   "number": "196",
+   "pool_index": 2177
+  },
+  {
+   "count": 1,
+   "name": "Switch",
+   "set": "MEG",
+   "number": "130",
+   "pool_index": 2232
+  },
+  {
+   "count": 1,
+   "name": "Special Red Card",
+   "set": "CRI",
+   "number": "82",
+   "pool_index": 2224
+  },
+  {
+   "count": 1,
+   "name": "Jumbo Ice Cream",
+   "set": "PFL",
+   "number": "91",
+   "pool_index": 2140
+  },
+  {
+   "count": 2,
+   "name": "Air Balloon",
+   "set": "ASC",
+   "number": "181",
+   "pool_index": 2014
+  },
+  {
+   "count": 1,
+   "name": "Hero's Cape",
+   "set": "TEF",
+   "number": "152",
+   "pool_index": 2123
+  },
+  {
+   "count": 2,
+   "name": "Prism Tower",
+   "set": "CRI",
+   "number": "80",
+   "pool_index": 2202
+  },
+  {
+   "count": 7,
+   "name": "Lightning Energy",
+   "set": "MEE",
+   "number": "12",
+   "pool_index": 25
+  },
+  {
+   "count": 4,
+   "name": "Voltaic Lightning Energy",
+   "set": "PBL",
+   "number": "84",
+   "pool_index": 40
+  },
+  {
+   "count": 3,
+   "name": "Grass Energy",
+   "set": "MEE",
+   "number": "9",
+   "pool_index": 19
+  }
+ ]
+}

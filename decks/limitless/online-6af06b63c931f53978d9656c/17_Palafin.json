@@ -1,0 +1,225 @@
+{
+ "placing": 17,
+ "archetype": "Palafin",
+ "list_id": "online/6af06b63c931f53978d9656c/minit",
+ "event": "Pumpkaweekly",
+ "cards": [
+  {
+   "count": 4,
+   "name": "Finizen",
+   "set": "TWM",
+   "number": "59",
+   "pool_index": 550
+  },
+  {
+   "count": 3,
+   "name": "Palafin ex",
+   "set": "TWM",
+   "number": "61",
+   "pool_index": 1278
+  },
+  {
+   "count": 2,
+   "name": "Palafin",
+   "set": "TWM",
+   "number": "60",
+   "pool_index": 1276
+  },
+  {
+   "count": 2,
+   "name": "Dunsparce",
+   "set": "TEF",
+   "number": "128",
+   "pool_index": 441
+  },
+  {
+   "count": 2,
+   "name": "Dudunsparce",
+   "set": "TEF",
+   "number": "129",
+   "pool_index": 438
+  },
+  {
+   "count": 2,
+   "name": "Duskull",
+   "set": "PRE",
+   "number": "35",
+   "pool_index": 452
+  },
+  {
+   "count": 2,
+   "name": "Dusclops",
+   "set": "PRE",
+   "number": "36",
+   "pool_index": 450
+  },
+  {
+   "count": 1,
+   "name": "Dusknoir",
+   "set": "PRE",
+   "number": "37",
+   "pool_index": 451
+  },
+  {
+   "count": 1,
+   "name": "Meowth ex",
+   "set": "POR",
+   "number": "62",
+   "pool_index": 1125
+  },
+  {
+   "count": 1,
+   "name": "Fezandipiti ex",
+   "set": "ASC",
+   "number": "142",
+   "pool_index": 547
+  },
+  {
+   "count": 1,
+   "name": "Budew",
+   "set": "ASC",
+   "number": "16",
+   "pool_index": 197
+  },
+  {
+   "count": 4,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 2,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 1,
+   "name": "Lana's Aid",
+   "set": "TWM",
+   "number": "155",
+   "pool_index": 2144
+  },
+  {
+   "count": 1,
+   "name": "Colress's Tenacity",
+   "set": "SFA",
+   "number": "57",
+   "pool_index": 2059
+  },
+  {
+   "count": 1,
+   "name": "Surfer",
+   "set": "SSP",
+   "number": "187",
+   "pool_index": 2228
+  },
+  {
+   "count": 1,
+   "name": "Hilda",
+   "set": "WHT",
+   "number": "84",
+   "pool_index": 2124
+  },
+  {
+   "count": 4,
+   "name": "Buddy-Buddy Poffin",
+   "set": "TEF",
+   "number": "144",
+   "pool_index": 2046
+  },
+  {
+   "count": 3,
+   "name": "Poké Pad",
+   "set": "POR",
+   "number": "81",
+   "pool_index": 2190
+  },
+  {
+   "count": 2,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 2,
+   "name": "Switch",
+   "set": "MEG",
+   "number": "130",
+   "pool_index": 2232
+  },
+  {
+   "count": 2,
+   "name": "Night Stretcher",
+   "set": "ASC",
+   "number": "196",
+   "pool_index": 2177
+  },
+  {
+   "count": 1,
+   "name": "Special Red Card",
+   "set": "CRI",
+   "number": "82",
+   "pool_index": 2224
+  },
+  {
+   "count": 1,
+   "name": "Prime Catcher",
+   "set": "TEF",
+   "number": "157",
+   "pool_index": 2201
+  },
+  {
+   "count": 1,
+   "name": "Rare Candy",
+   "set": "MEG",
+   "number": "125",
+   "pool_index": 2205
+  },
+  {
+   "count": 1,
+   "name": "Great Haul Net",
+   "set": "CRI",
+   "number": "78",
+   "pool_index": 2113
+  },
+  {
+   "count": 1,
+   "name": "Tool Scrapper",
+   "set": "ASC",
+   "number": "212",
+   "pool_index": 2253
+  },
+  {
+   "count": 2,
+   "name": "Air Balloon",
+   "set": "ASC",
+   "number": "181",
+   "pool_index": 2014
+  },
+  {
+   "count": 3,
+   "name": "Surfing Beach",
+   "set": "MEG",
+   "number": "129",
+   "pool_index": 2230
+  },
+  {
+   "count": 5,
+   "name": "Water Energy",
+   "set": "MEE",
+   "number": "11",
+   "pool_index": 41
+  },
+  {
+   "count": 1,
+   "name": "Bubbly Water Energy",
+   "set": "CRI",
+   "number": "84",
+   "pool_index": 13
+  }
+ ]
+}

@@ -1,0 +1,204 @@
+{
+ "placing": 175,
+ "archetype": "Ogerpon Meganium Hydrapple",
+ "list_id": "online/6a8723725a30714095575300/jorgeguti45",
+ "event": "CHAMPIONSHIP OF DOOM! TEN!",
+ "cards": [
+  {
+   "count": 4,
+   "name": "Teal Mask Ogerpon ex",
+   "set": "TWM",
+   "number": "25",
+   "pool_index": 1727
+  },
+  {
+   "count": 1,
+   "name": "Chikorita",
+   "set": "MEG",
+   "number": "8",
+   "pool_index": 272
+  },
+  {
+   "count": 1,
+   "name": "Chikorita",
+   "set": "ASC",
+   "number": "8",
+   "pool_index": 271
+  },
+  {
+   "count": 2,
+   "name": "Bayleef",
+   "set": "ASC",
+   "number": "9",
+   "pool_index": 139
+  },
+  {
+   "count": 2,
+   "name": "Meganium",
+   "set": "MEG",
+   "number": "10",
+   "pool_index": 1109
+  },
+  {
+   "count": 1,
+   "name": "Applin",
+   "set": "SCR",
+   "number": "12",
+   "pool_index": 84
+  },
+  {
+   "count": 1,
+   "name": "Applin",
+   "set": "TWM",
+   "number": "17",
+   "pool_index": 86
+  },
+  {
+   "count": 2,
+   "name": "Dipplin",
+   "set": "TWM",
+   "number": "18",
+   "pool_index": 400
+  },
+  {
+   "count": 2,
+   "name": "Hydrapple ex",
+   "set": "SCR",
+   "number": "14",
+   "pool_index": 777
+  },
+  {
+   "count": 1,
+   "name": "Hoothoot",
+   "set": "SCR",
+   "number": "114",
+   "pool_index": 753
+  },
+  {
+   "count": 1,
+   "name": "Noctowl",
+   "set": "SCR",
+   "number": "115",
+   "pool_index": 1237
+  },
+  {
+   "count": 1,
+   "name": "Meowth ex",
+   "set": "POR",
+   "number": "62",
+   "pool_index": 1125
+  },
+  {
+   "count": 1,
+   "name": "Fezandipiti ex",
+   "set": "ASC",
+   "number": "142",
+   "pool_index": 547
+  },
+  {
+   "count": 1,
+   "name": "Tapu Bulu",
+   "set": "SFA",
+   "number": "6",
+   "pool_index": 1714
+  },
+  {
+   "count": 1,
+   "name": "Celebi",
+   "set": "MEG",
+   "number": "12",
+   "pool_index": 224
+  },
+  {
+   "count": 4,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 2,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 1,
+   "name": "Judge",
+   "set": "POR",
+   "number": "76",
+   "pool_index": 2138
+  },
+  {
+   "count": 1,
+   "name": "Dawn",
+   "set": "PFL",
+   "number": "87",
+   "pool_index": 2073
+  },
+  {
+   "count": 1,
+   "name": "Briar",
+   "set": "SCR",
+   "number": "132",
+   "pool_index": 2043
+  },
+  {
+   "count": 1,
+   "name": "Lana's Aid",
+   "set": "TWM",
+   "number": "155",
+   "pool_index": 2144
+  },
+  {
+   "count": 4,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 4,
+   "name": "Bug Catching Set",
+   "set": "TWM",
+   "number": "143",
+   "pool_index": 2047
+  },
+  {
+   "count": 2,
+   "name": "Poké Pad",
+   "set": "POR",
+   "number": "81",
+   "pool_index": 2190
+  },
+  {
+   "count": 1,
+   "name": "Night Stretcher",
+   "set": "ASC",
+   "number": "196",
+   "pool_index": 2177
+  },
+  {
+   "count": 1,
+   "name": "Unfair Stamp",
+   "set": "TWM",
+   "number": "165",
+   "pool_index": 2259
+  },
+  {
+   "count": 3,
+   "name": "Forest of Vitality",
+   "set": "MEG",
+   "number": "117",
+   "pool_index": 2102
+  },
+  {
+   "count": 13,
+   "name": "Grass Energy",
+   "set": "MEE",
+   "number": "9",
+   "pool_index": 19
+  }
+ ]
+}

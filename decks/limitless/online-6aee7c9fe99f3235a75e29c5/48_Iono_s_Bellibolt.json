@@ -1,0 +1,169 @@
+{
+ "placing": 48,
+ "archetype": "Iono's Bellibolt",
+ "list_id": "online/6aee7c9fe99f3235a75e29c5/blockeio_criativ",
+ "event": "Rare Candy Club Showdown #51 DELTA REIGN LEGAL",
+ "cards": [
+  {
+   "count": 3,
+   "name": "Iono's Tadbulb",
+   "set": "JTG",
+   "number": "52",
+   "pool_index": 799
+  },
+  {
+   "count": 3,
+   "name": "Iono's Bellibolt ex",
+   "set": "JTG",
+   "number": "53",
+   "pool_index": 796
+  },
+  {
+   "count": 3,
+   "name": "Iono's Wattrel",
+   "set": "JTG",
+   "number": "54",
+   "pool_index": 801
+  },
+  {
+   "count": 3,
+   "name": "Iono's Kilowattrel",
+   "set": "JTG",
+   "number": "55",
+   "pool_index": 798
+  },
+  {
+   "count": 2,
+   "name": "Mega Rayquaza ex",
+   "set": "DLR",
+   "number": "84",
+   "pool_index": 1096
+  },
+  {
+   "count": 2,
+   "name": "Iono's Voltorb",
+   "set": "JTG",
+   "number": "47",
+   "pool_index": 800
+  },
+  {
+   "count": 1,
+   "name": "Shaymin",
+   "set": "DRI",
+   "number": "10",
+   "pool_index": 1549
+  },
+  {
+   "count": 3,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 2,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 2,
+   "name": "Canari",
+   "set": "ASC",
+   "number": "185",
+   "pool_index": 2049
+  },
+  {
+   "count": 1,
+   "name": "Judge",
+   "set": "POR",
+   "number": "76",
+   "pool_index": 2138
+  },
+  {
+   "count": 1,
+   "name": "Zinnia's Trust",
+   "set": "DLR",
+   "number": "103",
+   "pool_index": 2265
+  },
+  {
+   "count": 3,
+   "name": "Buddy-Buddy Poffin",
+   "set": "TEF",
+   "number": "144",
+   "pool_index": 2046
+  },
+  {
+   "count": 3,
+   "name": "Poké Pad",
+   "set": "POR",
+   "number": "81",
+   "pool_index": 2190
+  },
+  {
+   "count": 3,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 3,
+   "name": "Energy Switch",
+   "set": "MEG",
+   "number": "115",
+   "pool_index": 2092
+  },
+  {
+   "count": 2,
+   "name": "Adventure Lantern",
+   "set": "DLR",
+   "number": "90",
+   "pool_index": 2012
+  },
+  {
+   "count": 1,
+   "name": "Max Rod",
+   "set": "PRE",
+   "number": "116",
+   "pool_index": 2162
+  },
+  {
+   "count": 1,
+   "name": "Special Red Card",
+   "set": "CRI",
+   "number": "82",
+   "pool_index": 2224
+  },
+  {
+   "count": 1,
+   "name": "Air Balloon",
+   "set": "ASC",
+   "number": "181",
+   "pool_index": 2014
+  },
+  {
+   "count": 2,
+   "name": "Levincia",
+   "set": "JTG",
+   "number": "150",
+   "pool_index": 2149
+  },
+  {
+   "count": 12,
+   "name": "Lightning Energy",
+   "set": "MEE",
+   "number": "12",
+   "pool_index": 25
+  },
+  {
+   "count": 3,
+   "name": "Fire Energy",
+   "set": "MEE",
+   "number": "10",
+   "pool_index": 18
+  }
+ ]
+}

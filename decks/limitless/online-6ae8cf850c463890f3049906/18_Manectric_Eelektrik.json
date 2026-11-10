@@ -1,0 +1,204 @@
+{
+ "placing": 18,
+ "archetype": "Manectric Eelektrik",
+ "list_id": "online/6ae8cf850c463890f3049906/shezashura",
+ "event": "Rare Candy Club Blitz #8 (DELTA REIGN LEGAL)",
+ "cards": [
+  {
+   "count": 3,
+   "name": "Electrike",
+   "set": "MEG",
+   "number": "49",
+   "pool_index": 478
+  },
+  {
+   "count": 2,
+   "name": "Mega Manectric ex",
+   "set": "MEG",
+   "number": "50",
+   "pool_index": 1091
+  },
+  {
+   "count": 1,
+   "name": "Manectric",
+   "set": "PBL",
+   "number": "24",
+   "pool_index": 996
+  },
+  {
+   "count": 3,
+   "name": "Tynamo",
+   "set": "ASC",
+   "number": "59",
+   "pool_index": 1856
+  },
+  {
+   "count": 3,
+   "name": "Eelektrik",
+   "set": "ASC",
+   "number": "60",
+   "pool_index": 456
+  },
+  {
+   "count": 1,
+   "name": "Mega Eelektross ex",
+   "set": "ASC",
+   "number": "61",
+   "pool_index": 1061
+  },
+  {
+   "count": 1,
+   "name": "Iono's Wattrel",
+   "set": "JTG",
+   "number": "54",
+   "pool_index": 801
+  },
+  {
+   "count": 1,
+   "name": "Iono's Kilowattrel",
+   "set": "JTG",
+   "number": "55",
+   "pool_index": 798
+  },
+  {
+   "count": 1,
+   "name": "Zekrom ex",
+   "set": "BLK",
+   "number": "34",
+   "pool_index": 1988
+  },
+  {
+   "count": 1,
+   "name": "Meowth ex",
+   "set": "POR",
+   "number": "62",
+   "pool_index": 1125
+  },
+  {
+   "count": 1,
+   "name": "Iron Thorns ex",
+   "set": "TWM",
+   "number": "77",
+   "pool_index": 814
+  },
+  {
+   "count": 1,
+   "name": "Zeraora",
+   "set": "DRI",
+   "number": "78",
+   "pool_index": 1990
+  },
+  {
+   "count": 1,
+   "name": "Shaymin",
+   "set": "DRI",
+   "number": "10",
+   "pool_index": 1549
+  },
+  {
+   "count": 1,
+   "name": "Tatsugiri",
+   "set": "TWM",
+   "number": "131",
+   "pool_index": 1719
+  },
+  {
+   "count": 4,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 3,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 2,
+   "name": "Judge",
+   "set": "POR",
+   "number": "76",
+   "pool_index": 2138
+  },
+  {
+   "count": 2,
+   "name": "Canari",
+   "set": "ASC",
+   "number": "185",
+   "pool_index": 2049
+  },
+  {
+   "count": 1,
+   "name": "Wally's Compassion",
+   "set": "MEG",
+   "number": "132",
+   "pool_index": 2262
+  },
+  {
+   "count": 4,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 3,
+   "name": "Buddy-Buddy Poffin",
+   "set": "TEF",
+   "number": "144",
+   "pool_index": 2046
+  },
+  {
+   "count": 3,
+   "name": "Poké Pad",
+   "set": "POR",
+   "number": "81",
+   "pool_index": 2190
+  },
+  {
+   "count": 3,
+   "name": "Switch",
+   "set": "MEG",
+   "number": "130",
+   "pool_index": 2232
+  },
+  {
+   "count": 2,
+   "name": "Night Stretcher",
+   "set": "ASC",
+   "number": "196",
+   "pool_index": 2177
+  },
+  {
+   "count": 1,
+   "name": "Unfair Stamp",
+   "set": "TWM",
+   "number": "165",
+   "pool_index": 2259
+  },
+  {
+   "count": 1,
+   "name": "Air Balloon",
+   "set": "ASC",
+   "number": "181",
+   "pool_index": 2014
+  },
+  {
+   "count": 1,
+   "name": "Battle Cage",
+   "set": "PFL",
+   "number": "85",
+   "pool_index": 2033
+  },
+  {
+   "count": 9,
+   "name": "Lightning Energy",
+   "set": "MEE",
+   "number": "12",
+   "pool_index": 25
+  }
+ ]
+}

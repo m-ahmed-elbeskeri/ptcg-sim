@@ -1,0 +1,190 @@
+{
+ "placing": 25,
+ "archetype": "Slowking",
+ "list_id": "online/6aee7c9fe99f3235a75e29c5/jb72",
+ "event": "Rare Candy Club Showdown #51 DELTA REIGN LEGAL",
+ "cards": [
+  {
+   "count": 4,
+   "name": "Slowpoke",
+   "set": "SCR",
+   "number": "57",
+   "pool_index": 1607
+  },
+  {
+   "count": 3,
+   "name": "Slowking",
+   "set": "SCR",
+   "number": "58",
+   "pool_index": 1602
+  },
+  {
+   "count": 3,
+   "name": "Mega Kangaskhan ex",
+   "set": "MEG",
+   "number": "104",
+   "pool_index": 1083
+  },
+  {
+   "count": 2,
+   "name": "Latias ex",
+   "set": "SSP",
+   "number": "76",
+   "pool_index": 912
+  },
+  {
+   "count": 2,
+   "name": "Kyurem",
+   "set": "SFA",
+   "number": "47",
+   "pool_index": 883
+  },
+  {
+   "count": 2,
+   "name": "Metagross",
+   "set": "CRI",
+   "number": "61",
+   "pool_index": 1127
+  },
+  {
+   "count": 1,
+   "name": "Meowth ex",
+   "set": "POR",
+   "number": "62",
+   "pool_index": 1125
+  },
+  {
+   "count": 1,
+   "name": "Fezandipiti ex",
+   "set": "ASC",
+   "number": "142",
+   "pool_index": 547
+  },
+  {
+   "count": 1,
+   "name": "Seismitoad",
+   "set": "30C",
+   "number": "84",
+   "pool_index": 1535
+  },
+  {
+   "count": 1,
+   "name": "Lillie's Clefairy ex",
+   "set": "JTG",
+   "number": "56",
+   "pool_index": 927
+  },
+  {
+   "count": 1,
+   "name": "Annihilape",
+   "set": "SSP",
+   "number": "100",
+   "pool_index": 81
+  },
+  {
+   "count": 4,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 3,
+   "name": "Ciphermaniac's Codebreaking",
+   "set": "TEF",
+   "number": "145",
+   "pool_index": 2056
+  },
+  {
+   "count": 1,
+   "name": "Lana's Aid",
+   "set": "TWM",
+   "number": "155",
+   "pool_index": 2144
+  },
+  {
+   "count": 4,
+   "name": "Poké Pad",
+   "set": "POR",
+   "number": "81",
+   "pool_index": 2190
+  },
+  {
+   "count": 4,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 4,
+   "name": "Wondrous Patch",
+   "set": "PFL",
+   "number": "94",
+   "pool_index": 2263
+  },
+  {
+   "count": 2,
+   "name": "Night Stretcher",
+   "set": "ASC",
+   "number": "196",
+   "pool_index": 2177
+  },
+  {
+   "count": 1,
+   "name": "Secret Box",
+   "set": "TWM",
+   "number": "163",
+   "pool_index": 2222
+  },
+  {
+   "count": 1,
+   "name": "Switch",
+   "set": "MEG",
+   "number": "130",
+   "pool_index": 2232
+  },
+  {
+   "count": 1,
+   "name": "Powerglass",
+   "set": "SFA",
+   "number": "63",
+   "pool_index": 2198
+  },
+  {
+   "count": 1,
+   "name": "Brave Bangle",
+   "set": "WHT",
+   "number": "80",
+   "pool_index": 2042
+  },
+  {
+   "count": 4,
+   "name": "Academy at Night",
+   "set": "SFA",
+   "number": "54",
+   "pool_index": 2009
+  },
+  {
+   "count": 4,
+   "name": "Telepathic Psychic Energy",
+   "set": "POR",
+   "number": "88",
+   "pool_index": 39
+  },
+  {
+   "count": 4,
+   "name": "Psychic Energy",
+   "set": "MEE",
+   "number": "13",
+   "pool_index": 34
+  },
+  {
+   "count": 1,
+   "name": "Boomerang Energy",
+   "set": "TWM",
+   "number": "166",
+   "pool_index": 11
+  }
+ ]
+}

@@ -1,0 +1,190 @@
+{
+ "placing": 32,
+ "archetype": "Okidogi Barbaracle",
+ "list_id": "online/6aee7c9fe99f3235a75e29c5/cachilupi",
+ "event": "Rare Candy Club Showdown #51 DELTA REIGN LEGAL",
+ "cards": [
+  {
+   "count": 3,
+   "name": "Okidogi",
+   "set": "TWM",
+   "number": "111",
+   "pool_index": 1260
+  },
+  {
+   "count": 3,
+   "name": "Solrock",
+   "set": "MEG",
+   "number": "75",
+   "pool_index": 1641
+  },
+  {
+   "count": 2,
+   "name": "Binacle",
+   "set": "POR",
+   "number": "42",
+   "pool_index": 154
+  },
+  {
+   "count": 2,
+   "name": "Barbaracle",
+   "set": "POR",
+   "number": "43",
+   "pool_index": 135
+  },
+  {
+   "count": 2,
+   "name": "Lunatone",
+   "set": "MEG",
+   "number": "74",
+   "pool_index": 963
+  },
+  {
+   "count": 1,
+   "name": "Moltres",
+   "set": "PFL",
+   "number": "14",
+   "pool_index": 1180
+  },
+  {
+   "count": 1,
+   "name": "Patrat",
+   "set": "CRI",
+   "number": "70",
+   "pool_index": 1303
+  },
+  {
+   "count": 1,
+   "name": "Bloodmoon Ursaluna",
+   "set": "PRE",
+   "number": "54",
+   "pool_index": 164
+  },
+  {
+   "count": 1,
+   "name": "Shaymin",
+   "set": "DRI",
+   "number": "10",
+   "pool_index": 1549
+  },
+  {
+   "count": 4,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 3,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 2,
+   "name": "Tarragon",
+   "set": "POR",
+   "number": "85",
+   "pool_index": 2234
+  },
+  {
+   "count": 1,
+   "name": "Hassel",
+   "set": "TWM",
+   "number": "151",
+   "pool_index": 2121
+  },
+  {
+   "count": 1,
+   "name": "Morty's Conviction",
+   "set": "TEF",
+   "number": "155",
+   "pool_index": 2170
+  },
+  {
+   "count": 1,
+   "name": "Gwynn",
+   "set": "PBL",
+   "number": "78",
+   "pool_index": 2116
+  },
+  {
+   "count": 4,
+   "name": "Fighting Gong",
+   "set": "MEG",
+   "number": "116",
+   "pool_index": 2100
+  },
+  {
+   "count": 4,
+   "name": "Poké Pad",
+   "set": "POR",
+   "number": "81",
+   "pool_index": 2190
+  },
+  {
+   "count": 2,
+   "name": "Pokégear 3.0",
+   "set": "SVI",
+   "number": "186",
+   "pool_index": 2192
+  },
+  {
+   "count": 2,
+   "name": "Night Stretcher",
+   "set": "ASC",
+   "number": "196",
+   "pool_index": 2177
+  },
+  {
+   "count": 1,
+   "name": "Energy Retrieval",
+   "set": "SVI",
+   "number": "171",
+   "pool_index": 2086
+  },
+  {
+   "count": 1,
+   "name": "Premium Power Pro",
+   "set": "MEG",
+   "number": "124",
+   "pool_index": 2200
+  },
+  {
+   "count": 2,
+   "name": "Air Balloon",
+   "set": "ASC",
+   "number": "181",
+   "pool_index": 2014
+  },
+  {
+   "count": 3,
+   "name": "Battle Cage",
+   "set": "PFL",
+   "number": "85",
+   "pool_index": 2033
+  },
+  {
+   "count": 8,
+   "name": "Fighting Energy",
+   "set": "MEE",
+   "number": "14",
+   "pool_index": 17
+  },
+  {
+   "count": 4,
+   "name": "Prism Energy",
+   "set": "ASC",
+   "number": "216",
+   "pool_index": 33
+  },
+  {
+   "count": 1,
+   "name": "Legacy Energy",
+   "set": "TWM",
+   "number": "167",
+   "pool_index": 24
+  }
+ ]
+}

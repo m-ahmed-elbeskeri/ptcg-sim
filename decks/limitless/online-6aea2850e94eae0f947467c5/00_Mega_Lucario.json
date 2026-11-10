@@ -1,0 +1,183 @@
+{
+ "placing": 0,
+ "archetype": "Mega Lucario",
+ "list_id": "online/6aea2850e94eae0f947467c5/odysseus0211",
+ "event": "🏆Moujii's Dojo🏆 (Late Registration Available!)",
+ "cards": [
+  {
+   "count": 3,
+   "name": "Riolu",
+   "set": "PRE",
+   "number": "50",
+   "pool_index": 1465
+  },
+  {
+   "count": 3,
+   "name": "Mega Lucario ex",
+   "set": "MEG",
+   "number": "77",
+   "pool_index": 1089
+  },
+  {
+   "count": 2,
+   "name": "Dunsparce",
+   "set": "JTG",
+   "number": "120",
+   "pool_index": 440
+  },
+  {
+   "count": 2,
+   "name": "Dudunsparce",
+   "set": "TEF",
+   "number": "129",
+   "pool_index": 438
+  },
+  {
+   "count": 1,
+   "name": "Dudunsparce ex",
+   "set": "JTG",
+   "number": "121",
+   "pool_index": 439
+  },
+  {
+   "count": 2,
+   "name": "Solrock",
+   "set": "MEG",
+   "number": "75",
+   "pool_index": 1641
+  },
+  {
+   "count": 2,
+   "name": "Lunatone",
+   "set": "MEG",
+   "number": "74",
+   "pool_index": 963
+  },
+  {
+   "count": 1,
+   "name": "Meowth ex",
+   "set": "POR",
+   "number": "62",
+   "pool_index": 1125
+  },
+  {
+   "count": 1,
+   "name": "Mew ex",
+   "set": "30C",
+   "number": "66",
+   "pool_index": 1135
+  },
+  {
+   "count": 4,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 3,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 2,
+   "name": "Judge",
+   "set": "POR",
+   "number": "76",
+   "pool_index": 2138
+  },
+  {
+   "count": 1,
+   "name": "Wally's Compassion",
+   "set": "MEG",
+   "number": "132",
+   "pool_index": 2262
+  },
+  {
+   "count": 4,
+   "name": "Fighting Gong",
+   "set": "MEG",
+   "number": "116",
+   "pool_index": 2100
+  },
+  {
+   "count": 4,
+   "name": "Premium Power Pro",
+   "set": "MEG",
+   "number": "124",
+   "pool_index": 2200
+  },
+  {
+   "count": 4,
+   "name": "Poké Pad",
+   "set": "POR",
+   "number": "81",
+   "pool_index": 2190
+  },
+  {
+   "count": 3,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 2,
+   "name": "Buddy-Buddy Poffin",
+   "set": "TEF",
+   "number": "144",
+   "pool_index": 2046
+  },
+  {
+   "count": 1,
+   "name": "Switch",
+   "set": "MEG",
+   "number": "130",
+   "pool_index": 2232
+  },
+  {
+   "count": 1,
+   "name": "Night Stretcher",
+   "set": "ASC",
+   "number": "196",
+   "pool_index": 2177
+  },
+  {
+   "count": 1,
+   "name": "Special Red Card",
+   "set": "CRI",
+   "number": "82",
+   "pool_index": 2224
+  },
+  {
+   "count": 1,
+   "name": "Hero's Cape",
+   "set": "TEF",
+   "number": "152",
+   "pool_index": 2123
+  },
+  {
+   "count": 2,
+   "name": "Gravity Mountain",
+   "set": "SSP",
+   "number": "177",
+   "pool_index": 2112
+  },
+  {
+   "count": 8,
+   "name": "Fighting Energy",
+   "set": "MEE",
+   "number": "14",
+   "pool_index": 17
+  },
+  {
+   "count": 2,
+   "name": "Rocky Fighting Energy",
+   "set": "POR",
+   "number": "87",
+   "pool_index": 35
+  }
+ ]
+}

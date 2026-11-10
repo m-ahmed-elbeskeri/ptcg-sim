@@ -1,0 +1,197 @@
+{
+ "placing": 33,
+ "archetype": "Alakazam Dudunsparce",
+ "list_id": "online/6aea6ad30c463890f304ab8c/anthony_almeida",
+ "event": "🪎Vault Of Games #10🪙|REGIONAL FORMAT🏆|WEEKLY📅",
+ "cards": [
+  {
+   "count": 4,
+   "name": "Abra",
+   "set": "MEG",
+   "number": "54",
+   "pool_index": 43
+  },
+  {
+   "count": 4,
+   "name": "Kadabra",
+   "set": "MEG",
+   "number": "55",
+   "pool_index": 834
+  },
+  {
+   "count": 3,
+   "name": "Alakazam",
+   "set": "MEG",
+   "number": "56",
+   "pool_index": 53
+  },
+  {
+   "count": 3,
+   "name": "Dunsparce",
+   "set": "TEF",
+   "number": "128",
+   "pool_index": 441
+  },
+  {
+   "count": 2,
+   "name": "Dudunsparce",
+   "set": "TEF",
+   "number": "129",
+   "pool_index": 438
+  },
+  {
+   "count": 1,
+   "name": "Elgyem",
+   "set": "BLK",
+   "number": "40",
+   "pool_index": 480
+  },
+  {
+   "count": 1,
+   "name": "Jynx",
+   "set": "PBL",
+   "number": "32",
+   "pool_index": 831
+  },
+  {
+   "count": 1,
+   "name": "Fezandipiti ex",
+   "set": "ASC",
+   "number": "142",
+   "pool_index": 547
+  },
+  {
+   "count": 1,
+   "name": "Lillie's Clefairy ex",
+   "set": "JTG",
+   "number": "56",
+   "pool_index": 927
+  },
+  {
+   "count": 4,
+   "name": "Dawn",
+   "set": "PFL",
+   "number": "87",
+   "pool_index": 2073
+  },
+  {
+   "count": 3,
+   "name": "Hilda",
+   "set": "WHT",
+   "number": "84",
+   "pool_index": 2124
+  },
+  {
+   "count": 2,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 4,
+   "name": "Rare Candy",
+   "set": "MEG",
+   "number": "125",
+   "pool_index": 2205
+  },
+  {
+   "count": 4,
+   "name": "Poké Pad",
+   "set": "POR",
+   "number": "81",
+   "pool_index": 2190
+  },
+  {
+   "count": 3,
+   "name": "Buddy-Buddy Poffin",
+   "set": "TEF",
+   "number": "144",
+   "pool_index": 2046
+  },
+  {
+   "count": 2,
+   "name": "Night Stretcher",
+   "set": "ASC",
+   "number": "196",
+   "pool_index": 2177
+  },
+  {
+   "count": 2,
+   "name": "Wondrous Patch",
+   "set": "PFL",
+   "number": "94",
+   "pool_index": 2263
+  },
+  {
+   "count": 2,
+   "name": "Strange Timepiece",
+   "set": "MEG",
+   "number": "128",
+   "pool_index": 2226
+  },
+  {
+   "count": 1,
+   "name": "Special Red Card",
+   "set": "CRI",
+   "number": "82",
+   "pool_index": 2224
+  },
+  {
+   "count": 1,
+   "name": "Haban Berry",
+   "set": "PRE",
+   "number": "111",
+   "pool_index": 2117
+  },
+  {
+   "count": 1,
+   "name": "Lillie's Pearl",
+   "set": "JTG",
+   "number": "151",
+   "pool_index": 2152
+  },
+  {
+   "count": 1,
+   "name": "Lucky Helmet",
+   "set": "TWM",
+   "number": "158",
+   "pool_index": 2158
+  },
+  {
+   "count": 1,
+   "name": "Battle Cage",
+   "set": "PFL",
+   "number": "85",
+   "pool_index": 2033
+  },
+  {
+   "count": 1,
+   "name": "Nighttime Mine",
+   "set": "ASC",
+   "number": "197",
+   "pool_index": 2178
+  },
+  {
+   "count": 4,
+   "name": "Telepathic Psychic Energy",
+   "set": "POR",
+   "number": "88",
+   "pool_index": 39
+  },
+  {
+   "count": 3,
+   "name": "Psychic Energy",
+   "set": "MEE",
+   "number": "13",
+   "pool_index": 34
+  },
+  {
+   "count": 1,
+   "name": "Mist Energy",
+   "set": "TEF",
+   "number": "161",
+   "pool_index": 29
+  }
+ ]
+}

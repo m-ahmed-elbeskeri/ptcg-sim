@@ -1,0 +1,190 @@
+{
+ "placing": 11,
+ "archetype": "Mega Chandelure",
+ "list_id": "online/6aee7c9fe99f3235a75e29c5/detectiveplum1",
+ "event": "Rare Candy Club Showdown #51 DELTA REIGN LEGAL",
+ "cards": [
+  {
+   "count": 4,
+   "name": "Litwick",
+   "set": "PBL",
+   "number": "36",
+   "pool_index": 940
+  },
+  {
+   "count": 4,
+   "name": "Lampent",
+   "set": "PBL",
+   "number": "37",
+   "pool_index": 886
+  },
+  {
+   "count": 4,
+   "name": "Chandelure",
+   "set": "TWM",
+   "number": "38",
+   "pool_index": 240
+  },
+  {
+   "count": 2,
+   "name": "Mega Chandelure ex",
+   "set": "PBL",
+   "number": "38",
+   "pool_index": 1045
+  },
+  {
+   "count": 2,
+   "name": "Comfey",
+   "set": "SCR",
+   "number": "63",
+   "pool_index": 301
+  },
+  {
+   "count": 1,
+   "name": "Maractus",
+   "set": "JTG",
+   "number": "8",
+   "pool_index": 1005
+  },
+  {
+   "count": 1,
+   "name": "Elgyem",
+   "set": "BLK",
+   "number": "40",
+   "pool_index": 480
+  },
+  {
+   "count": 1,
+   "name": "Psyduck",
+   "set": "ASC",
+   "number": "39",
+   "pool_index": 1400
+  },
+  {
+   "count": 1,
+   "name": "Shaymin",
+   "set": "DRI",
+   "number": "10",
+   "pool_index": 1549
+  },
+  {
+   "count": 4,
+   "name": "Hilda",
+   "set": "WHT",
+   "number": "84",
+   "pool_index": 2124
+  },
+  {
+   "count": 4,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 3,
+   "name": "Xerosic's Machinations",
+   "set": "SFA",
+   "number": "64",
+   "pool_index": 2264
+  },
+  {
+   "count": 2,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 1,
+   "name": "Lana's Aid",
+   "set": "TWM",
+   "number": "155",
+   "pool_index": 2144
+  },
+  {
+   "count": 4,
+   "name": "Poké Pad",
+   "set": "POR",
+   "number": "81",
+   "pool_index": 2190
+  },
+  {
+   "count": 2,
+   "name": "Accompanying Flute",
+   "set": "TWM",
+   "number": "142",
+   "pool_index": 2010
+  },
+  {
+   "count": 2,
+   "name": "Pokégear 3.0",
+   "set": "SVI",
+   "number": "186",
+   "pool_index": 2192
+  },
+  {
+   "count": 2,
+   "name": "Rare Candy",
+   "set": "MEG",
+   "number": "125",
+   "pool_index": 2205
+  },
+  {
+   "count": 2,
+   "name": "Night Stretcher",
+   "set": "ASC",
+   "number": "196",
+   "pool_index": 2177
+  },
+  {
+   "count": 2,
+   "name": "Buddy-Buddy Poffin",
+   "set": "TEF",
+   "number": "144",
+   "pool_index": 2046
+  },
+  {
+   "count": 1,
+   "name": "Prime Catcher",
+   "set": "TEF",
+   "number": "157",
+   "pool_index": 2201
+  },
+  {
+   "count": 1,
+   "name": "Sacred Ash",
+   "set": "DRI",
+   "number": "168",
+   "pool_index": 2217
+  },
+  {
+   "count": 2,
+   "name": "Air Balloon",
+   "set": "ASC",
+   "number": "181",
+   "pool_index": 2014
+  },
+  {
+   "count": 4,
+   "name": "Telepathic Psychic Energy",
+   "set": "POR",
+   "number": "88",
+   "pool_index": 39
+  },
+  {
+   "count": 2,
+   "name": "Fire Energy",
+   "set": "MEE",
+   "number": "10",
+   "pool_index": 18
+  },
+  {
+   "count": 2,
+   "name": "Psychic Energy",
+   "set": "MEE",
+   "number": "13",
+   "pool_index": 34
+  }
+ ]
+}
