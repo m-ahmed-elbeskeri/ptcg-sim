@@ -89,7 +89,7 @@ use_tmux() { have tmux && [ -z "${DAY_NO_TMUX:-}" ]; }
 launch() {
     local name="$1" logf="$2" pidf="$3"; shift 3
     local line
-    line="cd $(printf '%q' "$REPO") && echo \$\$ > $(printf '%q' "$pidf") && export PYTHONUNBUFFERED=1 RAYON_NUM_THREADS=${RAYON_NUM_THREADS:-0} OMP_NUM_THREADS=${OMP_NUM_THREADS:-2} MKL_NUM_THREADS=${MKL_NUM_THREADS:-2} && "
+    line="cd $(printf '%q' "$REPO") && echo \$\$ > $(printf '%q' "$pidf") && export PYTHONUNBUFFERED=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True RAYON_NUM_THREADS=${RAYON_NUM_THREADS:-0} OMP_NUM_THREADS=${OMP_NUM_THREADS:-2} MKL_NUM_THREADS=${MKL_NUM_THREADS:-2} && "
     line+="$(printf '%q ' "$@")>> $(printf '%q' "$logf") 2>&1; echo \"[exit \$?] \$(date)\" >> $(printf '%q' "$logf")"
     echo "==== start $(date) (day.sh) : $* ====" >> "$logf"
     rm -f "$pidf"

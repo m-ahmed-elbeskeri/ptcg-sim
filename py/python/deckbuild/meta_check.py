@@ -91,6 +91,10 @@ def load_real(min_conv=0.5):
     rows, used, skipped = [], [], []
     for t in sorted(glob.glob(os.path.join(ROOT, "decks", "limitless", "*", ""))):
         tid = os.path.basename(os.path.dirname(t))
+        if tid.startswith("online-"):
+            # per-archetype samples from online events (tools/fetch_online_lists.py), not a top cut: their field
+            # shares / win rates come from decks/limitless_online/meta.json instead
+            continue
         fs = sorted(glob.glob(os.path.join(t, "[0-9]*.json")))
         if not fs:
             continue
@@ -159,6 +163,12 @@ def top8_pvalue(k, mu):
 
 
 # ------------------------------------------------------------------------------------------- selection
+def _tourn_num(t):
+    """Numeric tournament id for tie-breaks ("jp5183" -> 5183); non-numeric ids (e.g. "online-...") -> 0."""
+    s = t.lstrip("jp")
+    return int(s) if s.isdigit() else 0
+
+
 def select(rows, top, lists, min_lists, dt):
     """Most-played archetypes (>= min_lists lists) and `lists` representative lists each: best placing percentile
     first (ties: newer tournament), distinct card multisets, at most one per tournament where possible."""
@@ -167,7 +177,7 @@ def select(rows, top, lists, min_lists, dt):
     sel = []
     for a in archs:
         cand = [r for r in rows if r["arch"] == a and r["txt"]]
-        cand.sort(key=lambda r: ((r["rank"] - 0.5) / r["n"], -int(r["tourn"].lstrip("jp"))))
+        cand.sort(key=lambda r: ((r["rank"] - 0.5) / r["n"], -_tourn_num(r["tourn"])))
         picked, seen, tseen = [], set(), set()
         for pass_ in (0, 1):
             for r in cand:
