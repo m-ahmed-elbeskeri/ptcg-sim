@@ -569,9 +569,10 @@ fn real_cards_load_exact() {
     assert!(pool.feat.reflip && pool.feat.heal_mult && pool.feat.def_ko_prize && pool.feat.conf_n);
     // none of them is listed as approximate any more
     if let Ok(cov) = std::fs::read_to_string("data/coverage.json") {
+        // coverage.json maps each printing to its status ("exact" / "approx" / "todo")
+        let squash: String = cov.chars().filter(|c| !c.is_whitespace()).collect();
         for k in ["me5-74", "sv8pt5-82", "sv7-49", "me3-17", "sv7-3", "me1-15", "rsv10pt5-37", "sv5-76", "dlr-98", "mep-92", "svp-150"] {
-            let approx = cov.split("\"approx\"").nth(1).unwrap_or("");
-            assert!(!approx.contains(&format!("\"{k}\"")), "{k} still approx");
+            assert!(!squash.contains(&format!("\"{k}\":\"approx\"")), "{k} still approx");
         }
     }
 }
