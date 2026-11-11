@@ -131,6 +131,7 @@ class ISPUCT:
         roots = [Node(s) for s in obs["seat"]]
         root_kmap = []
         nact = obs["n_actions"]
+        root_keys = [np.asarray(ki["keys"][e][: int(nact[e])]).copy() for e in range(E)]
         for e in range(E):
             n = int(nact[e])
             self._eval_into(roots[e], ki["keys"][e], n, probs[e], value[e])
@@ -208,6 +209,14 @@ class ISPUCT:
         # play the most visited root action (ties: prior)
         acts = np.zeros(E, np.int64)
         visits = []
+        # search value of each root (P(root seat wins) = visit-weighted mean of its edges' Q; the net value when
+        # nothing was searched) and the root key rows (identical keys = the same move: distill_worker spreads a
+        # key's visits over its copies)
+        sval = np.zeros(E, np.float32)
+        for e in range(E):
+            ed = roots[e].edges
+            n_tot = sum(v[1] for v in ed.values())
+            sval[e] = sum(v[2] for v in ed.values()) / n_tot if n_tot > 0 else roots[e].vsum / max(roots[e].vcnt, 1)
         for e in range(E):
             km = root_kmap[e]
             n = int(nact[e])
@@ -235,4 +244,5 @@ class ISPUCT:
         st["depth"] += depth_tot
         st["sims"] += n_sims
         pool.clear()
-        return acts, {"visits": visits, "root_value": np.array([r.vsum / max(r.vcnt, 1) for r in roots], np.float32), "seconds": dt}
+        return acts, {"visits": visits, "root_value": np.array([r.vsum / max(r.vcnt, 1) for r in roots], np.float32), "seconds": dt,
+                      "search_value": sval, "root_keys": root_keys, "root_seat": np.asarray(obs["seat"]).copy()}

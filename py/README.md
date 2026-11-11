@@ -543,6 +543,91 @@ steps per simulation, plus Python tree bookkeeping), yet its ms/move barely grew
 (82 → 87 ms): most of its cost here is per move, not per simulation (not profiled yet; likely
 `set_roots`' posterior over all lists, per-call overheads and the root forward), so more sims are cheap.
 
+### Search distillation (`search/distill_worker.py`, `train/distill.py`)
+
+AlphaZero-style expert iteration: a worker process plays games with the ISMCTS search (`mode=is`) and writes the
+search's decisions as training targets; the trainer adds a distillation loss on them after every PPO update. The
+aim is the multi-turn engine lines PPO's one-step credit assignment rarely finds (Slowking's Seek Inspiration
+set-up, Rocket Feathers sizing, `decks/meta_check/pilot_audit.md`).
+
+**Worker** (interface used by `tools/vast/day.sh`; keep these entry points / keys):
+
+```bash
+python -I py/python/search/distill_worker.py --ckpt PATH --decks FILE.json --out DIR [--minutes M] [--sims 64] \
+    [--leaves 4] [--envs 64] [--gpu-duty 0.3] [--refresh-ckpt-every 600]
+```
+
+- `--decks`: `{"decks": [{"pattern": "...", "weight": w}, ...]}` (written by the pilot-gap scorer). Patterns match
+  the repo-relative deck paths like `env.deck_weights` (fnmatch, or a file-name substring without wildcards). Each
+  game picks an entry by weight, then one of its lists uniformly, in a random seat; the opponent deck comes from the
+  meta-weighted deal (`--deck-weights`, default `py/python/train/configs/meta_weights.json`). Games are planned
+  through the env's match queue (`ptcg_py.schedule`). The file is re-read when it changes.
+- **Who is searched** (`--search-seats`): `both` (default): both seats search, so a game gives twice the samples at
+  the same cost per sample, the target deck faces a search-strength opponent (more realistic outcomes), and the
+  meta decks' decisions are distilled too. `deck`: only the `--decks` seat searches; the opponent is the raw
+  current net (Gumbel sampling) — more target-deck games per hour.
+- **Recorded per searched decision** (positions with one distinct legal move are not searched): the acting seat's
+  `observe()` arrays (exactly what the learner sees), legal mask, root visit distribution over legal actions
+  (temperature 1; a key's visits split evenly over the action indices sharing it, e.g. two copies of a card), the
+  search's root value (visit-weighted Q), the net's root value, seat, whether it is the `--decks` seat, deck entry,
+  checkpoint update, and at game end the outcome for that seat (1 / 0 / 0.5). Moves played: most visited
+  (`--play-temp 0`, default) with root Dirichlet noise (`--dir 0.3 --dir-eps 0.25`).
+- **Shards** `DIR/shard_<time>_<seed>_<n>.npz` (format in `train/distill.py`'s docstring; token / action axes
+  trimmed to the shard's max, zero padded), written atomically (tmp + rename) every `--shard-rows` (4096)
+  decisions of finished games or `--shard-secs` (300 s); oldest deleted beyond `--max-shards` (400) / `--max-gb`
+  (4). ~0.7 MB per 1000 decisions (compressed).
+- **Checkpoint refresh**: `--ckpt` is re-read every `--refresh-ckpt-every` s when its mtime changed (read into
+  memory first, retried). **GPU sharing**: `--gpu-duty d` sleeps after each step so that net-forward time / wall
+  ≈ d (forward time = `NetEval` wall time incl. transfers; measured duty logged). **Stop**: `DIR/STOP` (newer
+  than the process start) or `--minutes`; the pending shard is written.
+- **`DIR/worker.csv`** every `--log-every` s: games / hour, `decisions` (searched in the window),
+  `decisions_total` (recorded, finished games), `visit_entropy` / `prior_entropy` (mean, nats), `agree_argmax`
+  (search's top move = net's top move), `gpu_duty`, `ckpt_update`, `target_win`; per key action
+  (`--key-actions`, default Seek Inspiration, Rocket Feathers, Gemstone Mimicry) on the `--decks` seat:
+  `*_offered` (decisions where it was legal), `*_search` (played), `*_net_argmax` (the net's top move at the same
+  decisions), `*_prior_mass`, `*_visit_mass`; and the pilot-audit indicators (`watch_games.pilot_metrics`) of
+  the window's finished games for Slowking / Honchkrow / Crustle decks (`slowking_seek_per_game`, ...).
+  `--log-games FILE` appends those games' decision logs (watch_games format). `--sims 0` is a baseline: the raw
+  net plays both seats, only the counters are logged (no shards).
+
+**Trainer** (`train.py`, additive; absent block = off, old behaviour identical):
+
+```yaml
+distill: {dir: runs/distill/vast_next, weight: 0.5, value_weight: 0.25, batch: 1024, max_age_min: 180, every: 1}
+# optional: steps: 1 (distill steps per time), max_rows: 200000 (newest rows in RAM), q_mix: 0.0 (value target
+# = (1-q_mix)·outcome + q_mix·search value), target_only: false (only the --decks seat's rows)
+```
+
+Every `every` PPO updates, after the PPO epochs, `steps` minibatches of `batch` rows are drawn uniformly from the
+newest shards no older than `max_age_min` (file mtime), padded to the batch's max tok_len / n_actions, and one
+eager optimizer step each is taken on `weight · CE(policy, visits) + value_weight · BCE(value, outcome)` (same
+optimizer, current lr, grad clip `ppo.grad_clip`). It is a separate step, never part of `ppo.TrainGraphs` (CUDA
+graphs) or a compiled PPO step, so those are untouched. train.csv gets `distill_ce`, `distill_kl` (CE minus the
+targets' entropy), `distill_value`, `distill_samples` (rows in the buffer), `distill_age` (mean age of sampled
+rows, min), `distill_shards`, `distill_s`; a resumed run's train.csv is rewritten once with the wider header.
+
+Checks: `python -I py/tests/distill_check.py` (shard write / read / padding round trip on real observations,
+visit splitting, pruning, ageing, and the distill CE / value loss falling when a tiny model trains on a fixed
+shard). Laptop smoke: `configs/smoke_distill.yaml` (its header has the commands).
+
+Laptop smoke (11 Nov 2026, RTX 3050 Ti shared with other GPU jobs, `vast_4090` checkpoint at update 2291,
+`--decks` = the 57 international `decks/real/5*/*_Slowking.txt` lists, worker `sims 16 leaves 4 envs 24
+--gpu-duty 0.5`, both seats searched, trainer `smoke_distill.yaml` for 10 min concurrently):
+
+- worker: 220 games, 28.8k decisions recorded (0.7 MB per shard of ~1-4k rows); 3000 games/h alone, 350-1700
+  games/h once the trainer shared the GPU; measured GPU duty 0.46-0.50 (target 0.5). Visit entropy 1.24 vs
+  prior entropy 1.09 nats, search's top move = net's top move in 79% of decisions;
+- trainer: 22 PPO updates (GPU contention: the card was at 3.9 / 4 GB with the other jobs), `distill_ce`
+  1.93 → 1.60-1.70, `distill_kl` 0.78 → 0.41-0.47 while new shards kept arriving (buffer 4k → 25k rows);
+- **Seek Inspiration** (Slowking seat): the search does **not** find the Slowking line at these budgets. Raw net
+  (`--sims 0`, 512 games): Slowking evolved in 30% of games, Seek Inspiration legal 0.18 / game, used 0.086 /
+  game. Search sims 16 (220 games): evolved 14%, legal 0.023 / game, used 0.009 / game (2 of 5 offers, the net's
+  argmax picked it at the same 2). Sims 64 (`--search-seats deck`, only 15 games on the contended GPU): 1
+  evolution, 0 offers. The search follows the value net, which does not credit the multi-turn set-up, so at
+  16-64 simulations it plays the Mega Kangaskhan / Clefairy lines even harder than the sampled net. Distillation
+  sharpens the policy toward what the search prefers; it does not by itself teach the engine — that needs
+  a value net that sees the payoff (longer-horizon training, more simulations, or targeted exploration).
+
 ## RL trainer (`python/train/`)
 
 PPO self-play over a league with a deck-conditioned entity transformer, warm-started by behaviour
