@@ -14,7 +14,7 @@
   "sanity": {"canon_energy": true, "dead_penalty": 0.015, "dead_cap": 10},
   "surrogate": {"members": 6, "epochs": 2},
   "final": {"top": 16, "units": 24, "meta_shortlist": 8},
-  "verify": {"top": 8, "best_meta": 3, "lists": 3, "pilots": ["CKPT"], "net_games": 2048, "search_games": 512, "wave_games": 128,
+  "verify": {"top": 6, "best_meta": 3, "lists": 3, "pilots": ["CKPT"], "net_games": 2048, "search_games": 512, "wave_games": 128,
              "min_search_games": 128, "seats": "cand", "search": "search:CKPT,mode=is,sims=128,leaves=8,batch=2048", "margin_s": 120},
   "cotrain": {"enabled": false, "dir": "decks/built/cotrain", "top": 12, "novel_only": false, "keep": 64},
   "log_every": 60
