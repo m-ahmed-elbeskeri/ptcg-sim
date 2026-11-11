@@ -1,0 +1,32 @@
+deck_weights [0-9][0-9]_Dragapult.txt: 406 decks x6
+deck_weights [0-9][0-9]_Mega_Rayquaza.txt: 43 decks x16
+deck_weights [0-9][0-9]_Alakazam_Dudunsparce.txt: 103 decks x7
+deck_weights [0-9][0-9]_Slowking.txt: 83 decks x8
+deck_weights [0-9][0-9]_Basic_Box.txt: 127 decks x5
+deck_weights [0-9][0-9]_N_s_Zoroark.txt: 113 decks x6
+deck_weights [0-9][0-9]_Dragapult_Dudunsparce.txt: 90 decks x7
+deck_weights [0-9][0-9]_Dragapult_Blaziken.txt: 89 decks x6
+deck_weights [0-9][0-9]_Crustle.txt: 60 decks x8
+deck_weights [0-9][0-9]_Dragapult_Dusknoir.txt: 116 decks x4
+deck_weights [0-9][0-9]_Dhelmise.txt: 37 decks x8
+deck_weights [0-9][0-9]_Festival_Lead.txt: 69 decks x4
+deck_weights: ... 112 more patterns
+deck_weights: 2194 decks -> 14578 dealing slots
+  .. 2641 games, 36.0%  (120s)
+u2254 vs u3651 net:best.pt@2254  vs net:best.pt@3651  36.3% [34.6, 38.0]  n=3072  seat0 36% seat1 36%  turns 14.4  0.4 ms/move (217955 moves)  (177s)  opp 0.4 ms/move
+  .. 2835 games, 33.8%  (120s)
+u2254 vs u3754 net:best.pt@2254  vs net:latest.pt@3754  33.7% [32.1, 35.4]  n=3072  seat0 35% seat1 32%  turns 14.5  0.3 ms/move (218605 moves)  (147s)  opp 0.3 ms/move
+  .. 2962 games, 35.8%  (120s)
+u2291 vs u3651 net:latest.pt@2291  vs net:best.pt@3651  35.8% [34.1, 37.5]  n=3072  seat0 35% seat1 36%  turns 14.3  0.3 ms/move (217372 moves)  (145s)  opp 0.3 ms/move
+  .. 2582 games, 34.8%  (120s)
+u2291 vs u3754 net:latest.pt@2291  vs net:latest.pt@3754  35.0% [33.3, 36.7]  n=3072  seat0 35% seat1 35%  turns 14.7  0.4 ms/move (220376 moves)  (162s)  opp 0.3 ms/move
+  .. 2669 games, 49.1%  (120s)
+u3651 vs u3754 net:best.pt@3651  vs net:latest.pt@3754  49.0% [47.3, 50.8]  n=3072  seat0 48% seat1 50%  turns 14.3  0.4 ms/move (235059 moves)  (194s)  opp 0.4 ms/move
+u2254 vs bot:heuristic net:best.pt@2254  vs heuristic    88.8% [86.7, 90.6]  n=1024  seat0 91% seat1 87%  turns 15.2  0.2 ms/move (69457 moves)  (18s)
+u2254 vs bot:greedy:2 net:best.pt@2254  vs greedy:2     81.4% [78.9, 83.7]  n=1024  seat0 81% seat1 82%  turns 18.8  0.5 ms/move (74809 moves)  (90s)
+u2291 vs bot:heuristic net:latest.pt@2291  vs heuristic    85.3% [83.0, 87.3]  n=1024  seat0 85% seat1 85%  turns 15.5  0.2 ms/move (68799 moves)  (15s)
+u2291 vs bot:greedy:2 net:latest.pt@2291  vs greedy:2     82.3% [79.9, 84.5]  n=1024  seat0 81% seat1 83%  turns 18.6  0.3 ms/move (75741 moves)  (48s)
+u3651 vs bot:heuristic net:best.pt@3651  vs heuristic    92.8% [91.0, 94.2]  n=1024  seat0 94% seat1 92%  turns 13.4  0.2 ms/move (70311 moves)  (16s)
+u3651 vs bot:greedy:2 net:best.pt@3651  vs greedy:2     91.7% [89.8, 93.2]  n=1024  seat0 90% seat1 94%  turns 15.0  0.2 ms/move (72072 moves)  (41s)
+u3754 vs bot:heuristic net:latest.pt@3754  vs heuristic    93.0% [91.2, 94.4]  n=1024  seat0 94% seat1 92%  turns 14.1  0.2 ms/move (73849 moves)  (18s)
+u3754 vs bot:greedy:2 net:latest.pt@3754  vs greedy:2     91.2% [89.3, 92.8]  n=1024  seat0 91% seat1 92%  turns 16.1  0.4 ms/move (76347 moves)  (79s)

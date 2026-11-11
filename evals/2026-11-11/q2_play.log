@@ -1,0 +1,26 @@
+JP archetypes added: ['Mega_Kangaskhan_Ogerpon', 'Mega_Kangaskhan_Mega_Rayquaza', 'Ogerpon_Mega_Kangaskhan', 'Mega_Kangaskhan_Crustle']
+20 archetypes, 60 lists, 1830 list pairs, 12 units -> 43920 games; ckpt update 3754; pilot net
+    unit 0 3656/3660 games  30.5 games/s
+unit 1/12: 3660 games in 123s (29.9 games/s), total 123s
+    unit 1 3486/3660 games  29.0 games/s
+unit 2/12: 3660 games in 134s (27.3 games/s), total 257s
+    unit 2 3653/3660 games  30.4 games/s
+unit 3/12: 3660 games in 131s (27.9 games/s), total 388s
+    unit 3 3450/3660 games  28.7 games/s
+unit 4/12: 3660 games in 137s (26.7 games/s), total 525s
+    unit 4 3483/3660 games  29.0 games/s
+unit 5/12: 3660 games in 131s (27.9 games/s), total 656s
+    unit 5 3654/3660 games  30.4 games/s
+unit 6/12: 3660 games in 128s (28.6 games/s), total 784s
+    unit 6 3409/3660 games  28.4 games/s
+unit 7/12: 3660 games in 135s (27.1 games/s), total 920s
+    unit 7 3659/3660 games  30.5 games/s
+unit 8/12: 3660 games in 124s (29.6 games/s), total 1043s
+unit 9/12: 3660 games in 88s (41.8 games/s), total 1131s
+    unit 9 3437/3660 games  28.6 games/s
+unit 10/12: 3660 games in 135s (27.2 games/s), total 1266s
+    unit 10 3022/3660 games  25.2 games/s
+unit 11/12: 3660 games in 155s (23.6 games/s), total 1421s
+    unit 11 2806/3660 games  23.4 games/s
+unit 12/12: 3660 games in 158s (23.2 games/s), total 1579s
+Q2 PLAY EXIT 0

@@ -1,0 +1,27 @@
+# Q5 laptop A/B (evals/2026-11-11): continue vast_next u3754 (copied in as runs/<name>/latest.pt) for a fixed number of
+# updates on the RTX 3050 Ti. Same as vast_next.yaml's learner (lam 0.95, ppo_updates 5000 -> same LR/entropy schedule),
+# minus everything the laptop cannot afford: no exploiters, no deck rules, no evals, small envs / minibatch.
+# Arms (--set): base | restarts.prob=0.15 | ppo.lam=0.98. 64 envs: at 256 envs the trainer needed >7 GB of commit and
+# thrashed on this shared 8 GB laptop (4 updates in 6 min); at 64 envs ~12 s per update.
+name: ab_base
+seed: 8
+env: {n_envs: 64, max_tokens: 112, max_actions: 64, threads: 8, decks: "decks/real/**/*.txt",
+      deck_weights: py/python/train/configs/meta_weights.json}
+model: {d: 192, layers: 4, heads: 6, ff: 512}
+optim: {lr: 7.0e-4, lr_min: 5.0e-5, warmup_updates: 20}
+bc: {minutes: 0, updates: 0, rollout_len: 32, epochs: 2, lr: 1.0e-3, teacher: heuristic, self: 0.5, bots: {heuristic: 0.5}}
+ppo: {rollout_len: 32, epochs: 2, minibatch: 256, lam: 0.95, clip: 0.2, vf_coef: 1.0, aux_coef: 0.1,
+      ent_start: 0.01, ent_end: 0.002, grad_clip: 1.0, target_kl: 0.05, buffer: gpu, cuda_graphs: false}
+league:
+  self: 0.5
+  snapshots: 0.3
+  bots: {heuristic: 0.06, "greedy:1": 0.05, "greedy:2": 0.07, random: 0.02}
+  max_snapshots: 12
+  pfsp_pow: 2.0
+  snapshot_every: 10
+restarts: {prob: 0.0}
+ppo_updates: 5000
+ppo_minutes: 25          # safety cap; arms run a fixed update count via --set ppo_stop_at (see run_q5c.sh)
+eval: {every: 0, games: 64, envs: 64, opponents: [heuristic], at_start: false}
+ckpt_every: 10
+log_every: 5

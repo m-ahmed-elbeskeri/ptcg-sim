@@ -1,0 +1,5 @@
+11 Nov 2026 15:53:27
+ab_base 60 updates sps 209 v 0.411 ev 0.896 kl 0.0121 ent 0.498 games/upd 14.5 turns 14.2 wall 619 s
+ab_rs 60 updates sps 200 v 0.418 ev 0.896 kl 0.0155 ent 0.455 games/upd 15.1 turns 14.6 wall 640 s
+ab_lam 60 updates sps 192 v 0.406 ev 0.863 kl 0.0125 ent 0.451 games/upd 13.8 turns 14.4 wall 680 s
+

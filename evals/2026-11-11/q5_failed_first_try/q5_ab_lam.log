@@ -1,0 +1,18 @@
+deck_weights [0-9][0-9]_Dragapult.txt: 406 decks x6
+deck_weights [0-9][0-9]_Mega_Rayquaza.txt: 43 decks x16
+deck_weights [0-9][0-9]_Alakazam_Dudunsparce.txt: 103 decks x7
+deck_weights [0-9][0-9]_Slowking.txt: 83 decks x8
+deck_weights [0-9][0-9]_Basic_Box.txt: 127 decks x5
+deck_weights [0-9][0-9]_N_s_Zoroark.txt: 113 decks x6
+deck_weights [0-9][0-9]_Dragapult_Dudunsparce.txt: 90 decks x7
+deck_weights [0-9][0-9]_Dragapult_Blaziken.txt: 89 decks x6
+deck_weights [0-9][0-9]_Crustle.txt: 60 decks x8
+deck_weights [0-9][0-9]_Dragapult_Dusknoir.txt: 116 decks x4
+deck_weights [0-9][0-9]_Dhelmise.txt: 37 decks x8
+deck_weights [0-9][0-9]_Festival_Lead.txt: 69 decks x4
+deck_weights: ... 112 more patterns
+deck_weights: 2194 decks -> 14578 dealing slots
+env: 64 envs, 14578 decks (0 skipped), 2270 cards, T=112 A=64
+model: 4.17M params  {'d': 192, 'layers': 4, 'heads': 6, 'ff': 512}
+resumed C:\Users\A\Downloads\PokemonTCG\py\python\train\runs\ab_lam\latest.pt: phase ppo bc_update 38 update 3754 env_steps 482,328,576
+[ppo 3755] steps  482.33M     146 sps  coll 10.3s (env 0.1s) train 3.6s  loss 1.503 pg -0.009 v 0.531 ent 0.27 kl 0.008 ev 0.74 aux 0.82/2.22/3.23/3.54  vram 1065MB  games 0 turns 0.0  

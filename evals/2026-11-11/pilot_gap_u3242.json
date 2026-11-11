@@ -1,0 +1,461 @@
+{
+ "mc": "decks/meta_check/vast_next_u3242",
+ "update": 3242,
+ "ckpt": "py/python/train/runs/vast_next/day_snapshot.pt",
+ "net_pilot": "net",
+ "search": {
+  "ckpt": "py/python/train/runs/vast_next/day_snapshot.pt",
+  "update": 3242,
+  "pilot": "search:py/python/train/runs/vast_next/day_snapshot.pt,mode=is,sims=32,leaves=4,batch=1024",
+  "units": 64,
+  "seed": 20261109
+ },
+ "online": "decks/limitless_online/meta.json",
+ "online_window": "2026-11-05..2026-11-09",
+ "online_players": 1588,
+ "online_min_matches": 60,
+ "boot": 2000,
+ "net_games": 175680,
+ "decks": [
+  {
+   "pattern": "[0-9][0-9]_Slowking.txt",
+   "archetype": "Slowking",
+   "weight": 0.4,
+   "search_gain": -0.0020221242877492968,
+   "reality_gap": 0.3205885160777274,
+   "why": "real WR 46.0% vs bot 14.0% (+32.1 pts [+27.4, +37.0])"
+  },
+  {
+   "pattern": "[0-9][0-9]_Alakazam_Dusknoir.txt",
+   "archetype": "Alakazam_Dusknoir",
+   "weight": 0.3191,
+   "search_gain": null,
+   "reality_gap": 0.14323790627362065,
+   "why": "real WR 54.5% vs bot 40.2% (+14.3 pts [+4.6, +24.5])"
+  },
+  {
+   "pattern": "[0-9][0-9]_N_s_Zoroark.txt",
+   "archetype": "N_s_Zoroark",
+   "weight": 0.2809,
+   "search_gain": 0.027977874835958094,
+   "reality_gap": 0.12612841853913287,
+   "why": "real WR 53.4% vs bot 40.8% (+12.6 pts [+5.9, +19.1])"
+  }
+ ],
+ "exploiter_targets": [
+  {
+   "pattern": "[0-9][0-9]_Crustle.txt",
+   "archetype": "Crustle",
+   "reality_gap": -0.23594798162320474,
+   "why": "overrated: bot 76.4% vs real WR 52.8% (-23.6 pts [-29.7, -17.1])"
+  }
+ ],
+ "archetypes": [
+  {
+   "archetype": "Dragapult",
+   "share": 0.07556675062972293,
+   "real_wr": 0.5095087163232963,
+   "real_se": 0.01990108599931851,
+   "bot_wr": 0.5934281698790627,
+   "reality_gap": -0.08391945355576635,
+   "reality_gap_ci": [
+    -0.12428098779713737,
+    -0.04281697537637949
+   ],
+   "net_wr_s": 0.6225714631782946,
+   "search_wr": 0.6289534883720931,
+   "search_gain": 0.006382025193798491,
+   "search_gain_ci": [
+    -0.02210907127898424,
+    0.033535148535926776
+   ],
+   "search_games": 1920
+  },
+  {
+   "archetype": "Dragapult_Dusknoir",
+   "share": 0.011335012594458438,
+   "real_wr": 0.51010101010101,
+   "real_se": 0.050241635274943006,
+   "bot_wr": 0.5268263121220709,
+   "reality_gap": -0.016725302021060817,
+   "reality_gap_ci": [
+    -0.11534273224329633,
+    0.08367539149045514
+   ],
+   "net_wr_s": 0.5426114113408521,
+   "search_wr": 0.5447994987468672,
+   "search_gain": 0.00218808740601506,
+   "search_gain_ci": [
+    -0.02645144307884075,
+    0.0306625031545901
+   ],
+   "search_games": 1920
+  },
+  {
+   "archetype": "Basic_Box",
+   "share": 0.06863979848866499,
+   "real_wr": 0.521594684385382,
+   "real_se": 0.020359463569089666,
+   "bot_wr": 0.47331467309145875,
+   "reality_gap": 0.048280011293923286,
+   "reality_gap_ci": [
+    0.007025007180048594,
+    0.09073894938519858
+   ],
+   "net_wr_s": 0.47643258692365836,
+   "search_wr": 0.4642479213907786,
+   "search_gain": -0.01218466553287978,
+   "search_gain_ci": [
+    -0.04026696677528201,
+    0.01626087860017092
+   ],
+   "search_games": 1920
+  },
+  {
+   "archetype": "N_s_Zoroark",
+   "share": 0.02644836272040302,
+   "real_wr": 0.5340909090909091,
+   "real_se": 0.033631547008274795,
+   "bot_wr": 0.4079624905517762,
+   "reality_gap": 0.12612841853913287,
+   "reality_gap_ci": [
+    0.058923930945012505,
+    0.19124118225594822
+   ],
+   "net_wr_s": 0.4634878403871391,
+   "search_wr": 0.4914657152230972,
+   "search_gain": 0.027977874835958094,
+   "search_gain_ci": [
+    -0.0012522724607512358,
+    0.057218864056538705
+   ],
+   "search_games": 1920
+  },
+  {
+   "archetype": "Alakazam_Dudunsparce",
+   "share": 0.04534005037783375,
+   "real_wr": 0.48412698412698413,
+   "real_se": 0.025704262681873796,
+   "bot_wr": 0.523065476190476,
+   "reality_gap": -0.038938492063491925,
+   "reality_gap_ci": [
+    -0.08949879766730216,
+    0.010940929346286663
+   ],
+   "net_wr_s": 0.5914999564156207,
+   "search_wr": 0.5989626917712694,
+   "search_gain": 0.007462735355648675,
+   "search_gain_ci": [
+    -0.019766241416012582,
+    0.03610211638119814
+   ],
+   "search_games": 1920
+  },
+  {
+   "archetype": "Dragapult_Blaziken",
+   "share": 0.01952141057934509,
+   "real_wr": 0.5176470588235295,
+   "real_se": 0.0383243572767471,
+   "bot_wr": 0.5482937098450491,
+   "reality_gap": -0.030646651021519644,
+   "reality_gap_ci": [
+    -0.10405034674816674,
+    0.044936198199073525
+   ],
+   "net_wr_s": 0.5653500321130379,
+   "search_wr": 0.576180154142582,
+   "search_gain": 0.010830122029544031,
+   "search_gain_ci": [
+    -0.01807513005627436,
+    0.03961109739253415
+   ],
+   "search_games": 1920
+  },
+  {
+   "archetype": "Dragapult_Dudunsparce",
+   "share": 0.02707808564231738,
+   "real_wr": 0.5251046025104602,
+   "real_se": 0.03230151873657809,
+   "bot_wr": 0.5779537509448223,
+   "reality_gap": -0.05284914843436206,
+   "reality_gap_ci": [
+    -0.12059719166794566,
+    0.010012164389073612
+   ],
+   "net_wr_s": null,
+   "search_wr": null,
+   "search_gain": null,
+   "search_gain_ci": [
+    null,
+    null
+   ],
+   "search_games": 0
+  },
+  {
+   "archetype": "Slowking",
+   "share": 0.05163727959697733,
+   "real_wr": 0.4604938271604938,
+   "real_se": 0.02476752465028862,
+   "bot_wr": 0.1399053110827664,
+   "reality_gap": 0.3205885160777274,
+   "reality_gap_ci": [
+    0.273877785260349,
+    0.3696464094073887
+   ],
+   "net_wr_s": 0.07997796474358976,
+   "search_wr": 0.07795584045584046,
+   "search_gain": -0.0020221242877492968,
+   "search_gain_ci": [
+    -0.018498972288930174,
+    0.014127259008761264
+   ],
+   "search_games": 1920
+  },
+  {
+   "archetype": "Raging_Bolt_Ogerpon",
+   "share": 0.007556675062972292,
+   "real_wr": null,
+   "real_se": null,
+   "bot_wr": 0.44744425547996963,
+   "reality_gap": null,
+   "reality_gap_ci": [
+    null,
+    null
+   ],
+   "net_wr_s": null,
+   "search_wr": null,
+   "search_gain": null,
+   "search_gain_ci": [
+    null,
+    null
+   ],
+   "search_games": 0
+  },
+  {
+   "archetype": "Festival_Lead",
+   "share": 0.01952141057934509,
+   "real_wr": 0.5174418604651163,
+   "real_se": 0.03810143907917599,
+   "bot_wr": 0.47646211262282684,
+   "reality_gap": 0.04097974784228947,
+   "reality_gap_ci": [
+    -0.034053334046579606,
+    0.11541052376651428
+   ],
+   "net_wr_s": null,
+   "search_wr": null,
+   "search_gain": null,
+   "search_gain_ci": [
+    null,
+    null
+   ],
+   "search_games": 0
+  },
+  {
+   "archetype": "Hydrapple",
+   "share": null,
+   "real_wr": null,
+   "real_se": null,
+   "bot_wr": 0.6388313137755101,
+   "reality_gap": null,
+   "reality_gap_ci": [
+    null,
+    null
+   ],
+   "net_wr_s": null,
+   "search_wr": null,
+   "search_gain": null,
+   "search_gain_ci": [
+    null,
+    null
+   ],
+   "search_games": 0
+  },
+  {
+   "archetype": "Crustle",
+   "share": 0.028967254408060455,
+   "real_wr": 0.5277777777777778,
+   "real_se": 0.03263554214924133,
+   "bot_wr": 0.7637257594009825,
+   "reality_gap": -0.23594798162320474,
+   "reality_gap_ci": [
+    -0.2966582258710393,
+    -0.1709467140467067
+   ],
+   "net_wr_s": 0.8312872023809526,
+   "search_wr": 0.8047288359788359,
+   "search_gain": -0.026558366402116618,
+   "search_gain_ci": [
+    -0.048583805081540574,
+    -0.004858609843601209
+   ],
+   "search_games": 1920
+  },
+  {
+   "archetype": "Rocket_s_Honchkrow",
+   "share": 0.018891687657430732,
+   "real_wr": 0.5064102564102564,
+   "real_se": 0.040028748372083874,
+   "bot_wr": 0.43638097600151166,
+   "reality_gap": 0.07002928040874473,
+   "reality_gap_ci": [
+    -0.010152300468462053,
+    0.14758576137646823
+   ],
+   "net_wr_s": 0.4626201923076923,
+   "search_wr": 0.45625801282051287,
+   "search_gain": -0.006362179487179431,
+   "search_gain_ci": [
+    -0.034130606150149956,
+    0.02040925945921
+   ],
+   "search_games": 1920
+  },
+  {
+   "archetype": "Rocket_s_Mewtwo",
+   "share": 0.006297229219143577,
+   "real_wr": null,
+   "real_se": null,
+   "bot_wr": 0.42294825916477696,
+   "reality_gap": null,
+   "reality_gap_ci": [
+    null,
+    null
+   ],
+   "net_wr_s": null,
+   "search_wr": null,
+   "search_gain": null,
+   "search_gain_ci": [
+    null,
+    null
+   ],
+   "search_games": 0
+  },
+  {
+   "archetype": "Dhelmise",
+   "share": 0.036523929471032744,
+   "real_wr": 0.4752650176678445,
+   "real_se": 0.029685523750046693,
+   "bot_wr": 0.5527919501133784,
+   "reality_gap": -0.07752693244553394,
+   "reality_gap_ci": [
+    -0.13651320018875673,
+    -0.01497937841070603
+   ],
+   "net_wr_s": null,
+   "search_wr": null,
+   "search_gain": null,
+   "search_gain_ci": [
+    null,
+    null
+   ],
+   "search_games": 0
+  },
+  {
+   "archetype": "Alakazam_Dusknoir",
+   "share": 0.012594458438287154,
+   "real_wr": 0.545,
+   "real_se": 0.04979708826829135,
+   "bot_wr": 0.4017620937263794,
+   "reality_gap": 0.14323790627362065,
+   "reality_gap_ci": [
+    0.04602714020232726,
+    0.2453404307831853
+   ],
+   "net_wr_s": null,
+   "search_wr": null,
+   "search_gain": null,
+   "search_gain_ci": [
+    null,
+    null
+   ],
+   "search_games": 0
+  },
+  {
+   "archetype": "Mega_Kangaskhan_Ogerpon",
+   "share": null,
+   "real_wr": null,
+   "real_se": null,
+   "bot_wr": 0.5842811082766439,
+   "reality_gap": null,
+   "reality_gap_ci": [
+    null,
+    null
+   ],
+   "net_wr_s": null,
+   "search_wr": null,
+   "search_gain": null,
+   "search_gain_ci": [
+    null,
+    null
+   ],
+   "search_games": 0
+  },
+  {
+   "archetype": "Mega_Kangaskhan_Mega_Rayquaza",
+   "share": null,
+   "real_wr": null,
+   "real_se": null,
+   "bot_wr": 0.7157870960884353,
+   "reality_gap": null,
+   "reality_gap_ci": [
+    null,
+    null
+   ],
+   "net_wr_s": null,
+   "search_wr": null,
+   "search_gain": null,
+   "search_gain_ci": [
+    null,
+    null
+   ],
+   "search_games": 0
+  },
+  {
+   "archetype": "Ogerpon_Mega_Kangaskhan",
+   "share": null,
+   "real_wr": null,
+   "real_se": null,
+   "bot_wr": 0.5261597694633409,
+   "reality_gap": null,
+   "reality_gap_ci": [
+    null,
+    null
+   ],
+   "net_wr_s": null,
+   "search_wr": null,
+   "search_gain": null,
+   "search_gain_ci": [
+    null,
+    null
+   ],
+   "search_games": 0
+  },
+  {
+   "archetype": "Mega_Kangaskhan_Crustle",
+   "share": null,
+   "real_wr": null,
+   "real_se": null,
+   "bot_wr": 0.7773430118575206,
+   "reality_gap": null,
+   "reality_gap_ci": [
+    null,
+    null
+   ],
+   "net_wr_s": null,
+   "search_wr": null,
+   "search_gain": null,
+   "search_gain_ci": [
+    null,
+    null
+   ],
+   "search_games": 0
+  }
+ ],
+ "thresholds": {
+  "min_gain": 0.08,
+  "min_real": 0.1,
+  "floor": 0.05,
+  "cap": 0.4
+ }
+}

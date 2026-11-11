@@ -1,0 +1,71 @@
+real: 1368 lists from 26 tournaments (skipped 0)
+real-metric split-half reliability (Spearman, half / Spearman-Brown full): {'conversion': (0.04, 0.09), 'conversion16': (-0.01, -0.02), 'pct': (-0.1, -0.23), 'share': (0.77, 0.87), 'top8_share': (0.6, 0.75)}
+
+== net: update 3754, 43920 games, seat0 0.495, draws 0.003, self-mirror seat0 0.481 (1440)
+archetype                      botW   botU  share  conv  cv16   pct wins
+Mega_Kangaskhan_Crustle       0.727  0.667  0.000  0.00  0.00 0.000    0
+Crustle                       0.721  0.671  0.032  1.50  0.83 0.498    0
+Mega_Kangaskhan_Mega_Rayquaza  0.684  0.732  0.000  0.00  0.00 0.000    0
+Hydrapple                     0.603  0.629  0.037  0.66  1.12 0.449    1
+Dragapult                     0.545  0.557  0.247  0.98  0.97 0.475    7
+Dragapult_Dudunsparce         0.543  0.568  0.045  0.96  0.96 0.486    2
+Dragapult_Blaziken            0.539  0.569  0.047  1.45  1.14 0.476    1
+Mega_Kangaskhan_Ogerpon       0.536  0.562  0.000  0.00  0.00 0.000    0
+Alakazam_Dudunsparce          0.517  0.488  0.048  0.90  0.95 0.490    2
+Dhelmise                      0.499  0.492  0.015  1.32  0.83 0.512    0
+Dragapult_Dusknoir            0.492  0.527  0.075  1.17  1.04 0.496    1
+Ogerpon_Mega_Kangaskhan       0.488  0.506  0.000  0.00  0.00 0.000    0
+Festival_Lead                 0.429  0.482  0.039  0.24  0.49 0.570    0
+Basic_Box                     0.426  0.424  0.068  0.78  1.07 0.489    3
+Raging_Bolt_Ogerpon           0.395  0.398  0.041  1.18  1.00 0.496    0
+Alakazam_Dusknoir             0.395  0.383  0.014  1.04  0.87 0.430    1
+Rocket_s_Honchkrow            0.387  0.449  0.018  1.10  1.24 0.535    0
+N_s_Zoroark                   0.362  0.393  0.064  0.23  0.79 0.595    0
+Rocket_s_Mewtwo               0.326  0.374  0.018  1.10  1.38 0.493    0
+Slowking                      0.113  0.126  0.044  1.43  1.32 0.498    1
+spearman vs conversion: weighted +0.04 [-0.24  0.46]  unweighted +0.12 [-0.25  0.48]
+spearman vs conversion16: weighted -0.29 [-0.49  0.2 ]  unweighted -0.19 [-0.45  0.18]
+spearman vs pct       : weighted +0.38 [-0.15  0.66]  unweighted +0.24 [-0.21  0.58]
+spearman vs share     : weighted +0.19 [0.04 0.37]  unweighted +0.17 [0.02 0.38]
+spearman vs top8_share: weighted +0.34 [0.08 0.55]  unweighted +0.34 [0.05 0.52]
+META_CHECK FAIL: FAIL not checked (no search run); FAIL 31.6% of 190 cells outside 25-75%; FAIL rho +0.04 [-0.37, +0.51] over 13 archetypes; FAIL max |bot - real| = 31.1 pp (Slowking); spearman(top8_share) +0.34
+# Pilot gap: evals/2026-11-11/mc_u3754
+
+- net round robin: update 3754, 43,920 games; search: none
+- real side: decks/limitless_online/meta.json (2026-11-05..2026-11-09, 1588 players, >= 60 matches); 2000 bootstrap samples, 95% intervals
+- distill flag: search gain lower bound >= 0 and >= 8 pts, or reality gap >= 10 pts with lower bound > 0. Overrated (reality gap <= -10 pts, upper bound < 0) -> exploiter targets
+
+| archetype | online share | real WR | bot WR | reality gap [95%] | net WR (search pairs) | search WR | search gain [95%] | flag |
+|---|---|---|---|---|---|---|---|---|
+| Dragapult | 7.6% | 51.0 | 56.8 | -5.9 [-9.9, -1.7] |  |  |   |  |
+| Basic_Box | 6.9% | 52.2 | 45.6 | +6.6 [+2.6, +10.5] |  |  |   |  |
+| Slowking | 5.2% | 46.0 | 14.9 | +31.1 [+26.0, +36.2] |  |  |   | **distill** |
+| Alakazam_Dudunsparce | 4.5% | 48.4 | 54.7 | -6.3 [-11.8, -1.1] |  |  |   |  |
+| Dhelmise | 3.7% | 47.5 | 54.7 | -7.1 [-13.2, -1.3] |  |  |   |  |
+| Crustle | 2.9% | 52.8 | 73.0 | -20.2 [-26.8, -13.8] |  |  |   | exploiter target |
+| Dragapult_Dudunsparce | 2.7% | 52.5 | 58.2 | -5.7 [-12.2, +0.8] |  |  |   |  |
+| N_s_Zoroark | 2.6% | 53.4 | 43.8 | +9.6 [+2.4, +16.3] |  |  |   |  |
+| Dragapult_Blaziken | 2.0% | 51.8 | 58.3 | -6.5 [-14.4, +1.0] |  |  |   |  |
+| Festival_Lead | 2.0% | 51.7 | 49.4 | +2.3 [-5.2, +9.8] |  |  |   |  |
+| Rocket_s_Honchkrow | 1.9% | 50.6 | 46.5 | +4.2 [-3.7, +12.6] |  |  |   |  |
+| Alakazam_Dusknoir | 1.3% | 54.5 | 44.0 | +10.5 [+0.6, +20.1] |  |  |   | **distill** |
+| Dragapult_Dusknoir | 1.1% | 51.0 | 51.8 | -0.8 [-10.6, +9.5] |  |  |   |  |
+| Raging_Bolt_Ogerpon | 0.8% |  | 44.3 |   |  |  |   |  |
+| Rocket_s_Mewtwo | 0.6% |  | 40.4 |   |  |  |   |  |
+| Hydrapple | - |  | 63.2 |   |  |  |   |  |
+| Mega_Kangaskhan_Ogerpon | - |  | 60.1 |   |  |  |   |  |
+| Mega_Kangaskhan_Mega_Rayquaza | - |  | 73.9 |   |  |  |   |  |
+| Ogerpon_Mega_Kangaskhan | - |  | 53.2 |   |  |  |   |  |
+| Mega_Kangaskhan_Crustle | - |  | 75.1 |   |  |  |   |  |
+
+## Distillation decks (distill_worker --decks)
+
+- `[0-9][0-9]_Slowking.txt` weight 0.500: real WR 46.0% vs bot 14.9% (+31.1 pts [+26.0, +36.2])
+- `[0-9][0-9]_Alakazam_Dusknoir.txt` weight 0.500: real WR 54.5% vs bot 44.0% (+10.5 pts [+0.6, +20.1])
+
+## Exploiter targets (overrated by the net)
+
+- `[0-9][0-9]_Crustle.txt`: overrated: bot 73.0% vs real WR 52.8% (-20.2 pts [-26.8, -13.8])
+
+PILOT_GAP 2 distill decks (Slowking=0.50, Alakazam_Dusknoir=0.50); 1 exploiter targets (Crustle) -> evals\2026-11-11\pilot_gap_u3754.json
+Q2 DONE

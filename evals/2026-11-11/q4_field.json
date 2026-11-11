@@ -1,0 +1,32 @@
+{
+ "paths": [
+  "decks/real/583/01_Dragapult.txt",
+  "decks/real/549/01_Dragapult_Dusknoir.txt",
+  "decks/real/582/01_Basic_Box.txt",
+  "decks/real/580/04_N_s_Zoroark.txt",
+  "decks/real/559/01_Alakazam_Dudunsparce.txt",
+  "decks/real/606/01_Dragapult_Blaziken.txt",
+  "decks/real/539/01_Dragapult_Dudunsparce.txt",
+  "decks/real/584/01_Slowking.txt",
+  "decks/real/579/03_Festival_Lead.txt",
+  "decks/real/559/02_Crustle.txt",
+  "decks/real/584/02_Rocket_s_Honchkrow.txt",
+  "decks/real/582/02_Dhelmise.txt",
+  "decks/real/579/01_Alakazam_Dusknoir.txt"
+ ],
+ "weights": {
+  "01_Dragapult.txt": 0.07556675062972293,
+  "01_Dragapult_Dusknoir.txt": 0.011335012594458438,
+  "01_Basic_Box.txt": 0.06863979848866499,
+  "04_N_s_Zoroark.txt": 0.02644836272040302,
+  "01_Alakazam_Dudunsparce.txt": 0.04534005037783375,
+  "01_Dragapult_Blaziken.txt": 0.01952141057934509,
+  "01_Dragapult_Dudunsparce.txt": 0.02707808564231738,
+  "01_Slowking.txt": 0.05163727959697733,
+  "03_Festival_Lead.txt": 0.01952141057934509,
+  "02_Crustle.txt": 0.028967254408060455,
+  "02_Rocket_s_Honchkrow.txt": 0.018891687657430732,
+  "02_Dhelmise.txt": 0.036523929471032744,
+  "01_Alakazam_Dusknoir.txt": 0.012594458438287154
+ }
+}

@@ -1,0 +1,49 @@
+deck_weights [0-9][0-9]_Dragapult.txt: 406 decks x6
+deck_weights [0-9][0-9]_Mega_Rayquaza.txt: 43 decks x16
+deck_weights [0-9][0-9]_Alakazam_Dudunsparce.txt: 103 decks x7
+deck_weights [0-9][0-9]_Slowking.txt: 83 decks x8
+deck_weights [0-9][0-9]_Basic_Box.txt: 127 decks x5
+deck_weights [0-9][0-9]_N_s_Zoroark.txt: 113 decks x6
+deck_weights [0-9][0-9]_Dragapult_Dudunsparce.txt: 90 decks x7
+deck_weights [0-9][0-9]_Dragapult_Blaziken.txt: 89 decks x6
+deck_weights [0-9][0-9]_Crustle.txt: 60 decks x8
+deck_weights [0-9][0-9]_Dragapult_Dusknoir.txt: 116 decks x4
+deck_weights [0-9][0-9]_Dhelmise.txt: 37 decks x8
+deck_weights [0-9][0-9]_Festival_Lead.txt: 69 decks x4
+deck_weights: ... 112 more patterns
+deck_weights: 2194 decks -> 14578 dealing slots
+env: 64 envs, 14578 decks (0 skipped), 2270 cards, T=112 A=64
+model: 4.17M params  {'d': 192, 'layers': 4, 'heads': 6, 'ff': 512}
+resumed C:\Users\A\Downloads\PokemonTCG\py\python\train\runs\ab_rs\latest.pt: phase ppo bc_update 38 update 3754 env_steps 482,328,576
+[ppo 3755] steps  482.33M      91 sps  coll 10.0s (env 0.1s) train 12.2s  loss 1.505 pg -0.009 v 0.532 ent 0.27 kl 0.008 ev 0.79 aux 0.83/2.22/3.23/3.54  vram 1065MB  games 0 turns 0.0  
+  [restarts] frac 0.000 archive 0 cells 0 (seen 1189) surprise 0.000
+[ppo 3760] steps  482.34M     189 sps  coll 8.6s (env 0.2s) train 2.2s  loss 1.309 pg -0.013 v 0.408 ent 0.49 kl 0.007 ev 0.90 aux 0.91/1.93/3.06/3.26  vram 1327MB  games 26 turns 13.7  heuristic=1.00 snap=0.62
+  [restarts] frac 0.154 archive 250 cells 239 (seen 5006) surprise 0.197
+  [league] snapshot @ 3760  bot:greedy:1=0.93(200) bot:greedy:2=0.93(200) bot:heuristic=0.93(200) bot:mcts:50=0.84(170) bot:random=0.99(200) snap:359=0.51(200) snap:360=0.51(200) snap:361=0.48(200) snap:362=0.53(200) snap:363=0.50(198) snap:364=0.52(197) snap:365=0.54(183) snap:366=0.55(186) snap:367=0.48(177) snap:368=0.49(110) snap:369=0.75(6)
+[ppo 3765] steps  482.35M     174 sps  coll 8.8s (env 0.0s) train 2.9s  loss 1.227 pg -0.006 v 0.363 ent 0.51 kl 0.015 ev 0.95 aux 0.92/1.69/2.90/3.22  vram 1345MB  games 19 turns 23.1  heuristic=0.50 greedy:1=1.00 snap=0.40
+  [restarts] frac 0.158 archive 538 cells 501 (seen 8834) surprise 0.130
+[ppo 3770] steps  482.36M     165 sps  coll 9.7s (env 0.2s) train 2.6s  loss 1.271 pg -0.011 v 0.423 ent 0.53 kl 0.017 ev 0.91 aux 0.88/1.57/2.92/3.24  vram 1346MB  games 16 turns 15.8  heuristic=1.00 snap=0.60
+  [restarts] frac 0.250 archive 818 cells 747 (seen 12658) surprise 0.195
+  [league] snapshot @ 3770  bot:greedy:1=0.92(200) bot:greedy:2=0.92(200) bot:heuristic=0.93(200) bot:mcts:50=0.84(170) bot:random=0.99(200) snap:360=0.52(200) snap:361=0.48(200) snap:362=0.52(200) snap:363=0.51(198) snap:364=0.52(197) snap:365=0.54(183) snap:366=0.54(187) snap:367=0.49(177) snap:368=0.50(112) snap:369=0.75(6) snap:370=0.67(1)
+[ppo 3775] steps  482.37M     189 sps  coll 8.4s (env 0.0s) train 2.4s  loss 1.289 pg -0.009 v 0.428 ent 0.51 kl 0.013 ev 0.92 aux 0.88/1.58/3.02/3.25  vram 1346MB  games 15 turns 14.4  random=1.00 snap=0.50
+  [restarts] frac 0.000 archive 1097 cells 1001 (seen 16294) surprise 0.120
+[ppo 3780] steps  482.38M     217 sps  coll 7.1s (env 0.1s) train 2.3s  loss 1.267 pg -0.016 v 0.439 ent 0.43 kl 0.014 ev 0.91 aux 0.78/1.51/2.97/3.20  vram 1346MB  games 8 turns 16.0  heuristic=1.00 greedy:1=1.00 snap=1.00
+  [restarts] frac 0.125 archive 1357 cells 1236 (seen 19964) surprise 0.133
+  [league] snapshot @ 3780  bot:greedy:1=0.92(200) bot:greedy:2=0.92(200) bot:heuristic=0.93(200) bot:mcts:50=0.84(170) bot:random=0.99(200) snap:361=0.48(200) snap:362=0.52(200) snap:363=0.51(198) snap:364=0.52(198) snap:365=0.54(183) snap:366=0.53(187) snap:367=0.49(178) snap:368=0.49(113) snap:369=0.75(6) snap:370=0.80(3) snap:371=0.20(3)
+[ppo 3785] steps  482.39M     163 sps  coll 10.4s (env 0.2s) train 2.1s  loss 1.285 pg 0.001 v 0.432 ent 0.48 kl 0.014 ev 0.90 aux 0.74/1.52/3.03/3.25  vram 1346MB  games 20 turns 17.1  heuristic=1.00 greedy:1=0.50 snap=0.67
+  [restarts] frac 0.150 archive 1660 cells 1509 (seen 23712) surprise 0.136
+[ppo 3790] steps  482.40M     248 sps  coll 5.9s (env 0.0s) train 2.3s  loss 1.262 pg -0.008 v 0.410 ent 0.48 kl 0.012 ev 0.92 aux 0.89/1.51/2.96/3.26  vram 1346MB  games 11 turns 12.9  snap=0.20
+  [restarts] frac 0.091 archive 1916 cells 1749 (seen 27335) surprise 0.114
+  [league] snapshot @ 3790  bot:greedy:1=0.90(200) bot:greedy:2=0.92(200) bot:heuristic=0.94(200) bot:mcts:50=0.84(170) bot:random=0.99(200) snap:362=0.51(200) snap:363=0.52(198) snap:364=0.53(198) snap:365=0.54(183) snap:366=0.53(187) snap:367=0.50(178) snap:368=0.48(115) snap:369=0.53(13) snap:370=0.71(5) snap:371=0.50(10) snap:372=0.40(3)
+[ppo 3795] steps  482.41M     206 sps  coll 8.1s (env 0.1s) train 1.8s  loss 1.287 pg -0.011 v 0.401 ent 0.38 kl 0.021 ev 0.93 aux 0.89/1.73/3.05/3.30  vram 1349MB  games 22 turns 18.6  snap=0.83
+  [restarts] frac 0.136 archive 2236 cells 2034 (seen 30913) surprise 0.134
+[ppo 3800] steps  482.42M     228 sps  coll 7.1s (env 0.2s) train 1.8s  loss 1.296 pg 0.015 v 0.409 ent 0.42 kl 0.015 ev 0.91 aux 0.88/1.72/2.91/3.22  vram 1349MB  games 16 turns 13.1  greedy:1=1.00 snap=0.80
+  [restarts] frac 0.375 archive 2553 cells 2321 (seen 34553) surprise 0.147
+  [league] snapshot @ 3800  bot:greedy:1=0.91(200) bot:greedy:2=0.91(200) bot:heuristic=0.94(200) bot:mcts:50=0.84(170) bot:random=0.99(200) snap:363=0.51(198) snap:364=0.53(198) snap:365=0.53(184) snap:366=0.52(188) snap:367=0.51(179) snap:368=0.49(119) snap:369=0.65(17) snap:370=0.75(6) snap:371=0.50(14) snap:372=0.46(11) snap:373=0.33(1)
+[ppo 3805] steps  482.43M     228 sps  coll 6.7s (env 0.2s) train 2.2s  loss 1.169 pg -0.005 v 0.326 ent 0.48 kl 0.014 ev 0.91 aux 0.89/1.44/2.99/3.19  vram 1349MB  games 15 turns 12.7  heuristic=1.00 random=1.00
+  [restarts] frac 0.000 archive 2846 cells 2584 (seen 38077) surprise 0.191
+[ppo 3810] steps  482.44M     224 sps  coll 6.7s (env 0.1s) train 2.4s  loss 1.185 pg -0.004 v 0.343 ent 0.51 kl 0.014 ev 0.91 aux 0.81/1.55/2.93/3.20  vram 1349MB  games 15 turns 13.9  random=1.00 greedy:1=1.00 snap=0.67
+  [restarts] frac 0.133 archive 3159 cells 2860 (seen 41734) surprise 0.106
+  [league] snapshot @ 3810  bot:greedy:1=0.90(200) bot:greedy:2=0.90(200) bot:heuristic=0.94(200) bot:mcts:50=0.84(170) bot:random=0.99(200) snap:364=0.53(198) snap:365=0.53(184) snap:366=0.51(188) snap:367=0.51(179) snap:368=0.50(120) snap:369=0.67(18) snap:370=0.75(10) snap:371=0.56(15) snap:372=0.44(14) snap:373=0.64(9) snap:374=0.50(2)
+  [eval final] vs heuristic    95.3% [87.1, 98.4]  n=64  seat0 97% seat1 94%  turns 13.1  (4s)
+saved C:\Users\A\Downloads\PokemonTCG\py\python\train\runs\ab_rs\latest.pt  (wall 2433.6 min, env steps 482,451,456)
