@@ -91,12 +91,30 @@ class CSVLog:
                 self.keys = next(r, None)
 
     def write(self, row):
+        if self.keys is not None and any(k not in self.keys for k in row):
+            self._extend([k for k in row if k not in self.keys])
         if self.keys is None:
             self.keys = list(row.keys())
             with open(self.path, "w", newline="") as f:
                 csv.writer(f).writerow(self.keys)
         with open(self.path, "a", newline="") as f:
             csv.writer(f).writerow([_fmtv(row.get(k, "")) for k in self.keys])
+
+    def _extend(self, new):
+        """New columns (e.g. distill_* on a resumed run): rewrite the file once with the wider header."""
+        try:
+            with open(self.path, newline="") as f:
+                rows = list(csv.reader(f))
+        except OSError:
+            rows = []
+        self.keys = self.keys + new
+        tmp = self.path + ".tmp"
+        with open(tmp, "w", newline="") as f:
+            w = csv.writer(f)
+            w.writerow(self.keys)
+            for r in rows[1:]:
+                w.writerow(r + [""] * (len(self.keys) - len(r)))
+        os.replace(tmp, self.path)
 
 
 def _fmtv(v):
@@ -276,6 +294,9 @@ def main_with(cfg, resume=True):
                             per[t].extend(v)
                 for t, v in per.items():
                     row["wr_exp_" + t] = float(np.mean(v)) if v else ""
+        for k, v in s.items():  # search distillation (distill.py), when on
+            if k.startswith("distill_"):
+                row[k] = v
         tlog.write(row)
         if u % cfg["log_every"] == 0:
             wr = " ".join(f"{k[3:]}={row[k]:.2f}" for k in row if k.startswith("wr_") and row[k] != "")
@@ -326,6 +347,10 @@ def main_with(cfg, resume=True):
         if cfg["league"].get("deck_rules"):  # honour exploiters' deck rules (off by default: random decks)
             dealer = Dealer(env, league, rule_fn=league.deck_rule, seed=cfg["seed"] + st["update"])
         runner = Runner(env, model, league, dev, cfg["ppo"], dealer=dealer)
+        # ---- search distillation (distill.py): off unless the config has a `distill` block with a dir
+        from distill import make_distiller
+
+        distiller = make_distiller(cfg, HERE, dev)
         pc = cfg["ppo"]
         total = cfg["ppo_updates"]
         t_ppo = time.perf_counter()
@@ -352,6 +377,8 @@ def main_with(cfg, resume=True):
             s = update(model, opt, runner, adv, ret, pc, "ppo", ent, lr)
             s.update(c)
             s["t_train"] = time.perf_counter() - t1
+            if distiller is not None:  # one extra eager optimizer step on search targets (distill.py)
+                s.update(distiller.step(model, opt, pc, runner.amp, st["update"]))
             s["lr"] = lr
             s["sps"] = runner.N * pc["rollout_len"] / (time.perf_counter() - t0)
             st["env_steps"] += runner.N * pc["rollout_len"]

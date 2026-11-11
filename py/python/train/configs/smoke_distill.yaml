@@ -1,0 +1,24 @@
+# Laptop smoke of search distillation (RTX 3050 Ti, 4 GB), next to py/python/search/distill_worker.py:
+#   mkdir -p py/python/train/runs/smoke_distill && cp <a vast_4090 / vast_next latest.pt> py/python/train/runs/smoke_distill/latest.pt
+#   python -I py/python/search/distill_worker.py --ckpt py/python/train/runs/smoke_distill/latest.pt \
+#       --decks slowking.json --out py/python/train/runs/distill/smoke --sims 16 --envs 16 --minutes 10 &
+#   python -I py/python/train/train.py --config py/python/train/configs/smoke_distill.yaml
+# Same net / bots as vast_4090 (its checkpoint resumes: league bot records must match), small rollouts.
+name: smoke_distill
+seed: 3
+env: {n_envs: 128, max_tokens: 112, max_actions: 64, deck_weights: py/python/train/configs/meta_weights.json}
+model: {d: 192, layers: 4, heads: 6, ff: 512}
+optim: {lr: 1.0e-4, lr_min: 5.0e-5, warmup_updates: 0}
+ppo: {rollout_len: 32, epochs: 2, minibatch: 256, lam: 0.95, clip: 0.2, vf_coef: 1.0, aux_coef: 0.1,
+      ent_start: 0.003, ent_end: 0.002, grad_clip: 1.0, target_kl: 0.05, buffer: host, cuda_graphs: true}
+league:
+  self: 0.5
+  snapshots: 0.2
+  bots: {heuristic: 0.08, "greedy:1": 0.05, "greedy:2": 0.17, random: 0.02}
+  max_snapshots: 12
+  snapshot_every: 10
+ppo_updates: 100000
+ppo_minutes: 10
+eval: {every: 0, games: 64, envs: 64, opponents: [heuristic], at_start: false}
+ckpt_every: 2
+distill: {dir: runs/distill/smoke, weight: 0.5, value_weight: 0.25, batch: 256, max_age_min: 180, every: 1}
