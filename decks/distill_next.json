@@ -1,0 +1,9 @@
+{
+ "note": "Search-distillation decks for the vast_next2 day (2026-11-11 eval, evals/2026-11-11/q3_tables.md): s128 search gain Honchkrow +16.7 [+2.1,+31.2], Dragapult +6.2, Hydrapple +6.2 (both wide CIs); Slowking left out (search never sets up Seek Inspiration at any depth); Alakazam Dusknoir from the reality gap. Opponents come from the meta-weighted deal.",
+ "decks": [
+  {"pattern": "[0-9][0-9]_Rocket_s_Honchkrow.txt", "weight": 0.40, "why": "search gain s128 +16.7"},
+  {"pattern": "[0-9][0-9]_Dragapult.txt", "weight": 0.25, "why": "top meta deck, s128 +6.2"},
+  {"pattern": "[0-9][0-9]_Hydrapple.txt", "weight": 0.15, "why": "s128 +6.2, overrated by the bot"},
+  {"pattern": "[0-9][0-9]_Alakazam_Dusknoir.txt", "weight": 0.20, "why": "reality gap -14 pp"}
+ ]
+}

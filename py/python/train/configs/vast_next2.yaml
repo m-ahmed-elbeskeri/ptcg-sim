@@ -35,7 +35,8 @@ bc:
 # lam 0.98 (was 0.95): a longer GAE horizon, so credit for a multi-turn set-up (e.g. bench + evolve now, the payoff
 # attack two turns later) reaches the set-up moves instead of being cut by the 0.95^k decay (0.95^20 = 0.36,
 # 0.98^20 = 0.67). Costs advantage variance; ppo.lam_schedule {start, end, updates, from} can ramp it instead.
-ppo: {rollout_len: 32, epochs: 2, minibatch: 2048, lam: 0.98, clip: 0.2, vf_coef: 1.0, aux_coef: 0.1,
+# 2026-11-11 eval: lam 0.98 showed no measurable effect in a tiny laptop A/B -> ramp 0.95 -> 0.98 (lower risk).
+ppo: {rollout_len: 32, epochs: 2, minibatch: 2048, lam: 0.95, lam_schedule: {start: 0.95, end: 0.98, updates: 800, from: 3754}, clip: 0.2, vf_coef: 1.0, aux_coef: 0.1,
       ent_start: 0.01, ent_end: 0.002, grad_clip: 1.0, target_kl: 0.05,
       buffer: gpu, cuda_graphs: true, sort_chunk: 8, t_quantum: 8, compile: auto}
 league:
@@ -53,6 +54,9 @@ league:
 # end phase A early. Longer cosine = the LR / entropy at the resume update rise (e.g. u3800: lr 1.4e-4 -> 3.7e-4,
 # ent 0.0039 -> 0.0059); target_kl 0.05 bounds each update. Keep 5000 to continue the old schedule exactly.
 ppo_updates: 7500
+# Go-Explore restarts (2026-11-11 eval: works, effect unmeasured at laptop scale): 10% of new games start from
+# archived rare / surprising positions; judged at the end of the day by the h2h vs the starting checkpoint.
+restarts: {prob: 0.10, archive: 20000, min_turn: 2, descriptor: generic, weight_rare: 1.0, weight_surprise: 1.0}
 ppo_minutes: 0
 eval:
   every: 50

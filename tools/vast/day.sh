@@ -451,7 +451,23 @@ phase_b() {
 }
 
 # ------------------------------------------------------------------ phase C: deck builder co-training
+h2h_progress() {
+    # progress metric that the saturated fixed bots can't give: the newest checkpoint vs the one the day resumed from
+    [ -n "${NO_H2H:-}" ] && return 0
+    local new="$RUNS/$NAME/latest.pt" base="${RESUME_FROM:-}"
+    [ -f "$new" ] && [ -f "$base" ] || { log "  h2h: skipped (no $new or $base)"; return 0; }
+    cp -f "$base" "$RUNS/$NAME/day_base.pt" 2>/dev/null
+    log "===== H2H: $new vs the day's starting checkpoint (${H2H_GAMES:-1536} games) ====="
+    timeout -s INT "${H2H_MAX_S:-5400}" "$PYTHON" -I evals/2026-11-11/h2h.py --players --extra "base=$RUNS/$NAME/day_base.pt" "new=$new" \
+        --only-vs new --games "${H2H_GAMES:-1536}" --bot-games "${H2H_BOT_GAMES:-256}" --out "$LOGDIR/day_h2h.jsonl" \
+        >> "$LOGDIR/day_h2h.log" 2>&1 && log "  h2h: $(tail -n 3 "$LOGDIR/day_h2h.log" | tr '\n' ' ')" || log "  ERROR h2h failed (see $LOGDIR/day_h2h.log)"
+}
+
 phase_c() {
+    if [ -n "${NO_BUILD:-}" ]; then
+        log "===== PHASE C: deck builder skipped (NO_BUILD=1) ====="
+        st_set C_DONE "$(now)"; return 0
+    fi
     local C_END; C_END="$(st_get C_END)"
     local TAG; TAG="$(st_get TAG)"; local snap; snap="$(st_get SNAP)"
     [ -n "$TAG" ] || { TAG="${NAME}_u$(ckpt_update "$RUNS/$NAME/latest.pt")"; st_set TAG "$TAG"; snap="$RUNS/$NAME/latest.pt"; st_set SNAP "$snap"; }
@@ -577,6 +593,7 @@ run)
     [ -n "$(st_get META_DONE)" ] || refresh_meta
     [ -n "$(st_get A_DONE)" ] || phase_a
     [ -n "$(st_get B_DONE)" ] || phase_b
+    [ -n "$(st_get H2H_DONE)" ] || { h2h_progress; st_set H2H_DONE "$(now)"; }
     [ -n "$(st_get C_DONE)" ] || phase_c
     log "===== FINAL: summary ====="
     "$PYTHON" -I tools/vast/day_summary.py summary --state "$STATE" --log "$LOG" --out "$LOGDIR/day_summary.md" --run "$RUNS/$NAME" \
