@@ -107,6 +107,73 @@ def builtreport(a):
     print(f"wrote {os.path.join(base, 'report.md')}")
 
 
+def pilot_gap_table(path, title):
+    """Markdown lines for a tools/pilot_gap.py JSON (distill decks, exploiter targets, the per-archetype gaps)."""
+    p = path if os.path.isabs(path) else os.path.join(ROOT, path)
+    if not path or not os.path.exists(p):
+        return [f"### {title}", "", f"no pilot gap ({path or 'not run'})", ""]
+    d = json.load(open(p, encoding="utf-8"))
+
+    def pt(x):
+        return "" if x is None else f"{100 * x:+.1f}"
+
+    def ci(c):
+        return "" if not c or c[0] is None else f" [{100 * c[0]:+.1f}, {100 * c[1]:+.1f}]"
+    L = [f"### {title}", "", f"`{os.path.relpath(p, ROOT).replace(os.sep, '/')}`: meta check `{d.get('mc')}` (update {d.get('update')}), "
+         f"online {d.get('online_window')}", "",
+         "| archetype | reality gap (real - bot WR) | search gain (search - net WR) | distill weight | |", "|---|---|---|---|---|"]
+    dw = {x["archetype"]: x["weight"] for x in d.get("decks", [])}
+    ex = {x["archetype"] for x in d.get("exploiter_targets", [])}
+    rows = sorted(d.get("archetypes", []), key=lambda r: -max(abs(r.get("reality_gap") or 0), abs(r.get("search_gain") or 0)))
+    for r in rows[:14]:
+        a = r["archetype"]
+        L.append(f"| {a} | {pt(r.get('reality_gap'))}{ci(r.get('reality_gap_ci'))} | {pt(r.get('search_gain'))}{ci(r.get('search_gain_ci'))} | "
+                 f"{dw.get(a, '')} | {'**distill**' if a in dw else ('exploiter target' if a in ex else '')} |")
+    return L + [""]
+
+
+def next_day_sections(a, st, run):
+    """vast_next2 day additions: pilot gaps (pre-day + after the meta check), distill worker, exploiter rotation, compile."""
+    L = ["", "## Pilot gap (tools/pilot_gap.py; gaps in points, 95% intervals)", ""]
+    L += pilot_gap_table(st.get("PILOT_PRE", ""), "Before the day (drove the distill worker's decks)")
+    L += pilot_gap_table(st.get("PILOT_B", ""), "After this day's meta check")
+    L += ["## Search distillation worker", ""]
+    if st.get("DISTILL_ON") != "1":
+        L.append("off (DISTILL=0, no worker file, or no flagged decks)")
+    else:
+        dd = a.distill_dir if os.path.isabs(a.distill_dir) else os.path.join(ROOT, a.distill_dir)
+        files = [f for f in glob.glob(os.path.join(dd, "**", "*"), recursive=True) if os.path.isfile(f) and not f.endswith(".log")]
+        size = sum(os.path.getsize(f) for f in files)
+        L.append(f"output `{a.distill_dir}`: {len(files)} files, {size / 2**20:.1f} MB")
+        for name in ("stats.json", "distill_stats.json"):
+            sp = os.path.join(dd, name)
+            if os.path.exists(sp):
+                L += ["", "```", open(sp, encoding="utf-8").read()[:1500].rstrip(), "```"]
+        lg = os.path.join(dd, "stdout.log")
+        if os.path.exists(lg):
+            tail = [ln.rstrip() for ln in open(lg, encoding="utf-8", errors="replace")][-6:]
+            L += ["", "last worker log lines:", ""] + [f"    {x[:200]}" for x in tail]
+        tr = read_csv(os.path.join(run, "train.csv"))
+        dcols = [k for k in (tr[-1] if tr else {}) if k.startswith("distill")]
+        if dcols:
+            L += ["", "trainer distill columns (last update): " + ", ".join(f"{k} {tr[-1][k]}" for k in dcols)]
+    L += ["", "## Exploiter rotation (one exploiter at a time)", ""]
+    if a.rotation and os.path.exists(a.rotation):
+        rl = [ln.rstrip() for ln in open(a.rotation, encoding="utf-8", errors="replace")]
+        ev = [x for x in rl if "] sps trainer" not in x]
+        L += [f"    {x[:220]}" for x in ev[-30:]]
+        sp = [x for x in rl if "] sps trainer" in x]
+        if sp:
+            L += ["", f"trainer sps samples ({len(sp)}; first / last):", f"    {sp[0][:220]}", f"    {sp[-1][:220]}"]
+    else:
+        L.append("no rotation log")
+    lg = os.path.join(run, "stdout.log")
+    if os.path.exists(lg):
+        cl = [ln.strip() for ln in open(lg, encoding="utf-8", errors="replace") if "[compile]" in ln]
+        L += ["", "## torch.compile (ppo.compile)", ""] + ([f"    {x[:220]}" for x in cl[-6:]] or ["no [compile] lines (ppo.compile off)"])
+    return L
+
+
 def summary(a):
     st = read_state(a.state)
     run = os.path.join(ROOT, a.run) if not os.path.isabs(a.run) else a.run
@@ -184,6 +251,7 @@ def summary(a):
         L += ["", f"Report: `decks/built/{tag}/report.md`"]
     else:
         L.append("no build report")
+    L += next_day_sections(a, st, run)
     # ---- errors
     errs = [ln.rstrip() for ln in open(a.log, encoding="utf-8", errors="replace")] if os.path.exists(a.log) else []
     errs = [ln for ln in errs if "ERROR" in ln or "WARN" in ln]
@@ -203,6 +271,8 @@ def main():
     ap.add_argument("--log", default="")
     ap.add_argument("--out", default="day_summary.md")
     ap.add_argument("--run", default="py/python/train/runs/vast_next")
+    ap.add_argument("--rotation", default="", help="day.sh's day_rotation.log")
+    ap.add_argument("--distill-dir", default="")
     a = ap.parse_args()
     builtreport(a) if a.what == "builtreport" else summary(a)
 

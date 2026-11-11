@@ -60,6 +60,10 @@ DEFAULTS = {
 }
 
 
+# ppo.compile: auto | true | false -- torch.compile of the rollout forward / train step (ppo.Compiler); off = the old paths
+DEFAULTS["ppo"].setdefault("compile", False)
+
+
 def deep_merge(a, b):
     out = copy.deepcopy(a)
     for k, v in b.items():

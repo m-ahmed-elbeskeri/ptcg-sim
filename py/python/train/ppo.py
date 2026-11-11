@@ -170,6 +170,7 @@ class Runner:
         use_graphs = cfg.get("cuda_graphs", False) and device.type == "cuda"
         self.infer = InferGraphs(model, device, N, self.T, self.A, self.amp, tq=cfg.get("t_quantum", 8)) if use_graphs else None
         self.train_graphs = None  # built by update()
+        self.comp = Compiler(model, cfg, device) if compile_mode(cfg) != "off" else None  # ppo.compile (default off)
 
     def _alloc(self):
         L, N, T, A, dev = self.cfg["rollout_len"], self.N, self.T, self.A, self.device
@@ -258,7 +259,10 @@ class Runner:
             r = torch.from_numpy(rows).to(self.device)
             x = trimmed(ti[r], tf[r], tl[r], ai[r], af[r], am[r], na[r])
         with torch.autocast(self.device.type, dtype=self.amp, enabled=self.device.type == "cuda"):
-            logits, v, _ = net(*x)
+            if rows is None and self.comp is not None and net is self.model:
+                logits, v, _ = self.comp.forward(net, x)  # ppo.compile: compiled or eager, same math
+            else:
+                logits, v, _ = net(*x)
         return logits, v
 
     @torch.inference_mode()
@@ -732,10 +736,27 @@ def update(model, opt, runner, adv, ret, cfg, mode, ent_coef, lr):
     cnt = 0
     model.train()
     nxt = gather(*plan[0]) if plan else None
+    comp = getattr(runner, "comp", None)  # ppo.compile: benchmark once, then the compiled eager step or the configured one
+    if comp is not None and not comp.train_decided and nxt is not None:
+        comp.decide_train(model, opt, nxt, graphs, mode, ent_coef, cfg, runner.amp)
+    step_net = comp.train_net if comp is not None and comp.train_net is not None else None
+    if step_net is not None:
+        graphs = None
     for i in range(len(plan)):
         xs, tg = nxt
         if graphs is not None:
             st = graphs.step(mode, xs, tg, ent_coef, cfg, runner.amp)
+        elif step_net is not None:
+            x = (xs[0].long(), xs[1].float(), xs[2].long(), xs[3].long(), xs[4].float(), xs[5].bool())
+            opt.zero_grad(set_to_none=True)
+            try:
+                st = train_step(step_net, opt, x, tg, mode, ent_coef, cfg, runner.amp, params)
+            except Exception as e:  # noqa: BLE001  (a failed recompile: eager from now on, this minibatch redone)
+                comp.log(f"train step: compiled call failed ({type(e).__name__}: {str(e)[:200]}) -> eager from now on")
+                comp.train_net = step_net = None
+                comp.info["train"] = "configured"
+                opt.zero_grad(set_to_none=True)
+                st = train_step(model, opt, x, tg, mode, ent_coef, cfg, runner.amp, params)
         else:
             x = (xs[0].long(), xs[1].float(), xs[2].long(), xs[3].long(), xs[4].float(), xs[5].bool())
             opt.zero_grad(set_to_none=True)
@@ -751,5 +772,202 @@ def update(model, opt, runner, adv, ret, cfg, mode, ent_coef, lr):
     with torch.no_grad():
         out["ev"] = float(1 - torch.var(ret_f - flat["val"]) / torch.var(ret_f).clamp(min=1e-6))
     return out
+
+
+# ------------------------------------------------------------------ torch.compile (ppo.compile: auto | true | false)
+def compile_mode(cfg):
+    """ppo.compile -> "off" | "auto" | "on". Absent / false: off (the old paths exactly)."""
+    v = cfg.get("compile", False)
+    if isinstance(v, str):
+        v = v.strip().lower()
+        return "auto" if v == "auto" else ("on" if v in ("true", "on", "1", "yes") else "off")
+    return "on" if v else "off"
+
+
+class Compiler:
+    """Optional torch.compile of the learner's full-batch rollout forward (Runner._fwd) and of the PPO train step
+    (update()), decided once per process. Pure speed: same model, same parameters, same math (the train step's
+    candidates are benchmarked on a deep copy of the model + optimizer, so the benchmark never touches the real
+    weights or optimizer state).
+
+    ppo.compile: auto  benchmark at the first use (a few iterations each way, compile warm-up excluded) and keep the
+                       faster path (> 2% faster); the train step compares the configured path (CUDA graphs when
+                       ppo.cuda_graphs, else eager) with the compiled eager step. Off without CUDA, on Windows, or
+                       without triton (inductor backend).
+                 true  compiled forward + compiled train step (CUDA graphs off for the train step), no benchmark.
+                 false (default) never.
+    Any error (compile, a recompile on a new shape, a numerical mismatch with eager) falls back to eager / the
+    configured path for the rest of the run; every decision is printed as a "[compile]" line with the speedup.
+    ppo.compile_backend: inductor (default); aot_eager / eager test the plumbing without triton (no speedup).
+    ppo.compile_bench: timed iterations per candidate (default 5)."""
+
+    def __init__(self, model, cfg, device):
+        self.mode = compile_mode(cfg)
+        self.backend = cfg.get("compile_backend", "inductor")
+        self.iters = int(cfg.get("compile_bench", 5))
+        self.dev = device
+        self.fwd = None  # compiled module for the rollout forward (None: eager)
+        self.train_net = None  # compiled module of the real model for the train step (None: configured path)
+        self.fwd_decided = self.train_decided = self.mode == "off"
+        self.info = {"mode": self.mode, "forward": "eager", "train": "configured", "fwd_speedup": None, "train_speedup": None}
+        why = self.unavailable()
+        if why and self.mode != "off":
+            self.log(f"off ({why}): eager / configured paths")
+            self.fwd_decided = self.train_decided = True
+
+    def unavailable(self):
+        import importlib.util
+        import os
+
+        if self.mode == "auto" and self.dev.type != "cuda":
+            return "no CUDA"
+        if self.backend != "inductor":
+            return None
+        if os.name == "nt":
+            return "Windows"
+        if importlib.util.find_spec("triton") is None:
+            return "no triton"
+        return None
+
+    def log(self, msg):
+        print(f"  [compile] {msg}", flush=True)
+
+    def _sync(self):
+        if self.dev.type == "cuda":
+            torch.cuda.synchronize(self.dev)
+
+    def _time(self, fn, n):
+        self._sync()
+        t = time.perf_counter()
+        for _ in range(n):
+            fn()
+        self._sync()
+        return (time.perf_counter() - t) / max(n, 1)
+
+    def _ab(self, fa, fb, n):
+        """Alternating timings a, b, a, b -> (min a, min b): warm-up / clock drift hit both sides alike."""
+        ta, tb = [], []
+        for _ in range(2):
+            ta.append(self._time(fa, n))
+            tb.append(self._time(fb, n))
+        return min(ta), min(tb)
+
+    @staticmethod
+    def _close(a, b, tol=0.05):
+        """Outputs agree: same finite pattern, finite entries within tol (relative to the max; bf16 autocast noise)."""
+        for x, y in zip(a, b):
+            if not torch.is_tensor(x):
+                continue
+            x, y = x.float(), y.float()
+            fx, fy = torch.isfinite(x), torch.isfinite(y)
+            if not torch.equal(fx, fy):
+                return False
+            if fx.any() and float((x[fx] - y[fx]).abs().max()) > tol * max(1.0, float(y[fx].abs().max())):
+                return False
+        return True
+
+    def _compile(self, net):
+        return torch.compile(net, backend=self.backend)
+
+    # ---------------------------------------------------------------- rollout forward
+    def forward(self, net, x):
+        """net(*x) for the learner's full batch (called inside Runner._fwd's autocast / inference mode)."""
+        if not self.fwd_decided:
+            self.fwd_decided = True
+            try:
+                cn = self._compile(net)
+                t0 = time.perf_counter()
+                out = cn(*x)
+                self._sync()
+                tc = time.perf_counter() - t0
+                if not self._close(net(*x)[:2], out[:2]):
+                    raise RuntimeError("compiled forward differs from eager")
+                n = 2 if self.mode == "on" else self.iters
+                te, tcmp = self._ab(lambda: net(*x), lambda: cn(*x), n)
+                sp = te / max(tcmp, 1e-9)
+                self.info["fwd_speedup"] = sp
+                keep = self.mode == "on" or sp > 1.02
+                self.fwd = cn if keep else None
+                self.info["forward"] = "compiled" if keep else "eager"
+                self.log(f"rollout forward ({x[0].shape[0]} rows): eager {1e3 * te:.1f} ms, compiled {1e3 * tcmp:.1f} ms "
+                         f"({sp:.2f}x; first call incl. compile {tc:.0f}s) -> {self.info['forward']}")
+            except Exception as e:  # noqa: BLE001  (speed only: never kill a run)
+                self.fwd = None
+                self.info["forward"] = "eager"
+                self.log(f"rollout forward: compile failed ({type(e).__name__}: {str(e)[:200]}) -> eager")
+        if self.fwd is not None:
+            try:
+                return self.fwd(*x)
+            except Exception as e:  # noqa: BLE001
+                self.fwd = None
+                self.info["forward"] = "eager"
+                self.log(f"rollout forward: compiled call failed ({type(e).__name__}: {str(e)[:200]}) -> eager from now on")
+        return net(*x)
+
+    # ---------------------------------------------------------------- train step
+    def decide_train(self, model, opt, batch, graphs, mode, ent_coef, cfg, amp):
+        """Benchmark the configured train step (`graphs` or eager) vs the compiled eager step on a deep copy of
+        (model, opt) with one real minibatch (auto), then set self.train_net = compiled REAL model, or None."""
+        self.train_decided = True
+        xs, tg = batch
+        x = (xs[0].long(), xs[1].float(), xs[2].long(), xs[3].long(), xs[4].float(), xs[5].bool())
+        try:
+            if self.mode == "auto":
+                m2, o2 = copy.deepcopy((model, opt))
+                p2 = [p for p in m2.parameters() if p.requires_grad]
+                g2 = None
+                if graphs is not None:
+                    T = graphs.flat["ti"].numel() // (graphs.mb * graphs.lay["NI"])
+                    A = graphs.flat["am"].numel() // graphs.mb
+                    g2 = TrainGraphs(m2, o2, graphs.mb, T, A, self.dev)
+                    label = "CUDA graphs"
+
+                    def base():
+                        g2.step(mode, xs, tg, ent_coef, cfg, amp)
+                else:
+                    label = "eager"
+
+                    def base():
+                        o2.zero_grad(set_to_none=True)
+                        train_step(m2, o2, x, tg, mode, ent_coef, cfg, amp, p2)
+                base()
+                base()  # warm-up (and the graph capture)
+                tb = self._time(base, self.iters)
+                base2 = base
+                cm2 = self._compile(m2)
+                with torch.no_grad(), torch.autocast(self.dev.type, dtype=amp, enabled=self.dev.type == "cuda"):
+                    if not self._close(m2(*x, aux=True)[:2], cm2(*x, aux=True)[:2]):
+                        raise RuntimeError("compiled train forward differs from eager")
+
+                def comp():
+                    o2.zero_grad(set_to_none=True)
+                    train_step(cm2, o2, x, tg, mode, ent_coef, cfg, amp, p2)
+                t0 = time.perf_counter()
+                comp()
+                self._sync()
+                tc0 = time.perf_counter() - t0
+                comp()
+                tb2, tc = self._ab(base2, comp, self.iters)
+                tb = min(tb, tb2)
+                sp = tb / max(tc, 1e-9)
+                self.info["train_speedup"] = sp
+                del comp, cm2, m2, o2, p2, base, base2, g2
+                if self.dev.type == "cuda":
+                    torch.cuda.empty_cache()
+                keep = sp > 1.02
+                self.log(f"train step (minibatch {x[0].shape[0]}): {label} {1e3 * tb:.1f} ms, compiled {1e3 * tc:.1f} ms "
+                         f"({sp:.2f}x; first call incl. compile {tc0:.0f}s) -> {'compiled' if keep else label}")
+                if not keep:
+                    return
+            self.train_net = self._compile(model)
+            self.info["train"] = "compiled"
+            if self.mode == "on":
+                self.log("train step: compiled (ppo.compile: true; CUDA graphs off for the train step)")
+        except Exception as e:  # noqa: BLE001
+            self.train_net = None
+            self.info["train"] = "configured"
+            self.log(f"train step: compile benchmark failed ({type(e).__name__}: {str(e)[:200]}) -> configured path")
+            if self.dev.type == "cuda":
+                torch.cuda.empty_cache()
 
 

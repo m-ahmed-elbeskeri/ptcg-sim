@@ -1,0 +1,68 @@
+# Second rented day (tools/vast/day.sh, defaults CFG=this file): continues vast_next (same 4.17M net, same T / A).
+# Resume: day.sh copies RESUME_FROM (default runs/vast_next/latest.pt, pulled from the first day) in as
+# runs/vast_next2/latest.pt when that is missing; the LR / entropy schedule continues from its update.
+#
+# Changes vs vast_next.yaml (lessons of the first day: fixed bots saturated at ~90% wins, three exploiters starved
+# the trainer to ~16% of the GPU):
+#   league.bots          fixed bots down to 2% of new games in total (0.5% each), adaptive_bots kept with floor
+#                        0.005 each (so they stay a sanity check and never fade below that); self / snapshots take
+#                        the freed share.
+#   league.exploiters    snapshots from ONE rotating exploiter (exploit_next2_{main,crustle,pilot}.yaml, day.sh
+#                        EXP_ROTATION) in runs/exploiters/vast_next2 (seeded with the newest vast_next exploiters).
+#   ppo.compile: auto    torch.compile of the rollout forward / train step, benchmarked at start, faster path kept.
+#   distill.dir          search-distillation targets from py/python/search/distill_worker.py; day.sh sets it with
+#                        --set distill.dir=... only when it runs the worker (null here: off).
+name: vast_next2
+seed: 8
+env:
+  n_envs: 4096
+  max_tokens: 112
+  max_actions: 64
+  threads: 0             # = RAYON_NUM_THREADS (start_next.sh gives the trainer half the cores)
+  decks: "decks/real/**/*.txt"   # 1515 lists incl. 147 Japanese (decks/real/jp*): rebuild with tools/build_pool.py
+  deck_weights: py/python/train/configs/meta_weights.json   # meta-weighted deal: python -I tools/meta_weights.py
+model: {d: 192, layers: 4, heads: 6, ff: 512}            # 4.17M params: vast_4090 checkpoints resume
+optim: {lr: 7.0e-4, lr_min: 5.0e-5, warmup_updates: 20}
+bc:
+  minutes: 15            # only for a fresh run (a resumed checkpoint is past BC)
+  rollout_len: 32
+  epochs: 2
+  lr: 1.0e-3
+  teacher: heuristic
+  self: 0.5
+  bots: {heuristic: 0.5}
+# minibatch 2048 kept (the 5090 is shared with one exploiter + the distill worker; the main alone peaked at 10.6 GB)
+ppo: {rollout_len: 32, epochs: 2, minibatch: 2048, lam: 0.95, clip: 0.2, vf_coef: 1.0, aux_coef: 0.1,
+      ent_start: 0.01, ent_end: 0.002, grad_clip: 1.0, target_kl: 0.05,
+      buffer: gpu, cuda_graphs: true, sort_chunk: 8, t_quantum: 8, compile: auto}
+league:
+  self: 0.50
+  snapshots: 0.28
+  bots: {heuristic: 0.005, "greedy:1": 0.005, "greedy:2": 0.005, random: 0.005}   # 2% in total
+  adaptive_bots: {pow: 2.0, floor: 0.005, ref: 0.5}
+  deck_rules: true       # plan games through the env's match queue so exploiters' deck rules hold
+  deck_rule_tags: [main, crustle, pilot]             # train.csv columns wr_exp_<tag>
+  max_snapshots: 12
+  pfsp_pow: 2.0
+  snapshot_every: 10
+  exploiters: {dir: runs/exploiters/vast_next2, weight: 0.20, refresh: 10, max: 9}
+# 7500 (was 5000): vast_next ends its first day around update 3.5-4k and a second day adds ~2.5k, so 5000 would
+# end phase A early. Longer cosine = the LR / entropy at the resume update rise (e.g. u3800: lr 1.4e-4 -> 3.7e-4,
+# ent 0.0039 -> 0.0059); target_kl 0.05 bounds each update. Keep 5000 to continue the old schedule exactly.
+ppo_updates: 7500
+ppo_minutes: 0
+eval:
+  every: 50
+  games: 1024
+  envs: 512
+  opponents: [heuristic, random, "greedy:1"]
+  at_start: true
+  behaviour:             # pilot-audit indicators (py/python/train/behaviour.py); ~1 min per eval on the box
+    games: 32            # per matchup, both seats
+    envs: 32
+    matchups:
+      - {kind: crustle, a: decks/real/559/02_Crustle.txt, b: decks/real/583/01_Dragapult.txt}
+      - {kind: slowking, a: decks/real/584/01_Slowking.txt, b: decks/real/583/01_Dragapult.txt}
+      - {kind: honchkrow, a: decks/real/584/02_Rocket_s_Honchkrow.txt, b: decks/real/583/01_Dragapult.txt}
+ckpt_every: 10
+distill: {dir: null}      # set by day.sh (--set distill.dir=...) when the distill worker runs
