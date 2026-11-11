@@ -51,7 +51,7 @@
 # EXP_ROTATION_MIN (120), EXP_STOP_WAIT (240 s), EXP_START_DELAY (300 s), EXP_GRAPHS (auto) / EXP_GRAPHS_MIN_FREE_MB
 # (8000), EXP_DIR / EXP_SEED_FROM / EXP_SEED_N (6), DISTILL (1; 0 = off), DISTILL_WORKER, DISTILL_DECKS
 # (decks/pilot_gap.json), DISTILL_DUTY (0.25), DISTILL_DIR (runs/distill/<name>), DISTILL_ARGS (default
-# "--ckpt @CKPT@ --out @OUT@"; @CKPT@ = the trainer's latest.pt, @OUT@ = DISTILL_DIR), TRAIN_CORES / EXP_CORES /
+# "--ckpt @CKPT@ --out @OUT@ --sims $DISTILL_SIMS", DISTILL_SIMS 128; @CKPT@ = the trainer's latest.pt, @OUT@ = DISTILL_DIR), TRAIN_CORES / EXP_CORES /
 # DISTILL_CORES, TRAIN_SET / EXP_SET (extra --set overrides), MC_* / BUILD_* / COTRAIN_* (see below), SMOKE=1 (tiny
 # sizes for a laptop test).
 set -uo pipefail
@@ -71,7 +71,8 @@ EXP_GRAPHS="${EXP_GRAPHS:-auto}"; EXP_GRAPHS_MIN_FREE_MB="${EXP_GRAPHS_MIN_FREE_
 EXP_SEED_FROM="${EXP_SEED_FROM:-$RUNS/exploiters/vast_next}"; EXP_SEED_N="${EXP_SEED_N:-6}"
 DISTILL="${DISTILL:-1}"; DISTILL_WORKER="${DISTILL_WORKER:-py/python/search/distill_worker.py}"
 DISTILL_DECKS="${DISTILL_DECKS:-decks/pilot_gap.json}"; DISTILL_DUTY="${DISTILL_DUTY:-0.25}"
-DISTILL_ARGS="${DISTILL_ARGS:---ckpt @CKPT@ --out @OUT@}"
+DISTILL_SIMS="${DISTILL_SIMS:-128}"   # 16-64 sims do not find Slowking's Seek Inspiration (distill-branch smoke)
+DISTILL_ARGS="${DISTILL_ARGS:---ckpt @CKPT@ --out @OUT@ --sims $DISTILL_SIMS}"
 A_FRAC="${A_FRAC:-0.58}"; B_FRAC="${B_FRAC:-0.075}"
 SAFETY_MIN="${SAFETY_MIN:-20}"; STOP_GRACE_MIN="${STOP_GRACE_MIN:-10}"
 MAX_TRIES="${MAX_TRIES:-3}"; POLL="${POLL:-60}"
@@ -94,7 +95,7 @@ if [ -n "${SMOKE:-}" ]; then  # laptop smoke test: tiny everything (4 GB GPU / 8
     TRAIN_SET="${TRAIN_SET:-} env.n_envs=32 ppo.minibatch=256 ppo.cuda_graphs=false eval.every=4 eval.games=16 eval.envs=16 eval.behaviour.games=2 eval.behaviour.envs=2 ckpt_every=2 league.exploiters.refresh=2"
     EXP_SET="${EXP_SET:-} env.n_envs=16 ppo.minibatch=128 ckpt_every=2 diag.games=0 gen.min_games=40 gen.window=40 gen.max_updates=6 gen.min_updates=0 gen.save_min=0.0"
     EXP_GRAPHS_MIN_FREE_MB="${EXP_GRAPHS_MIN_FREE_MB_SMOKE:-1200}"; EXP_START_DELAY="${EXP_START_DELAY_SMOKE:-20}"; EXP_STOP_WAIT=120
-    DISTILL_DUTY="${DISTILL_DUTY_SMOKE:-0.25}"
+    DISTILL_SIMS="${DISTILL_SIMS_SMOKE:-8}"; DISTILL_ARGS="${DISTILL_ARGS_SMOKE:---ckpt @CKPT@ --out @OUT@ --sims $DISTILL_SIMS --envs 8 --batch 64}"
     MC_TOP=3; MC_LISTS=2; MC_UNITS=2; MC_ENVS=64; MC_JP_TOP=1
     MC_S_TOP=2; MC_S_LISTS=2; MC_S_UNITS=1; MC_S_ENVS=16; MC_S_INCLUDE="Crustle"
     MC_S_PILOT="search:CKPT,mode=is,sims=4,leaves=2,batch=64"; MC_BOOT=50

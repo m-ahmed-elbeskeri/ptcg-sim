@@ -145,10 +145,13 @@ def next_day_sections(a, st, run):
         files = [f for f in glob.glob(os.path.join(dd, "**", "*"), recursive=True) if os.path.isfile(f) and not f.endswith(".log")]
         size = sum(os.path.getsize(f) for f in files)
         L.append(f"output `{a.distill_dir}`: {len(files)} files, {size / 2**20:.1f} MB")
-        for name in ("stats.json", "distill_stats.json"):
-            sp = os.path.join(dd, name)
-            if os.path.exists(sp):
-                L += ["", "```", open(sp, encoding="utf-8").read()[:1500].rstrip(), "```"]
+        wc = read_csv(os.path.join(dd, "worker.csv"))  # distill_worker.py's periodic log
+        if wc:
+            keys = [k for k in wc[-1] if wc[-1][k] not in ("", None)][:24]
+            L += ["", f"worker.csv: {len(wc)} rows; last: " + ", ".join(f"{k} {wc[-1][k]}" for k in keys)]
+        L += ["", "> Caveat (distill-branch smoke): at 16-64 sims the search does NOT find Slowking's Seek Inspiration (it "
+              "follows the value net into other lines); the worker runs at --sims 128 and the trainer's distill weight is low. "
+              "Check the Seek Inspiration counters in worker.csv before raising it."]
         lg = os.path.join(dd, "stdout.log")
         if os.path.exists(lg):
             tail = [ln.rstrip() for ln in open(lg, encoding="utf-8", errors="replace")][-6:]

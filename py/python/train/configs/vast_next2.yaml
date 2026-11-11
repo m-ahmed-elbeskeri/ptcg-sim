@@ -65,4 +65,7 @@ eval:
       - {kind: slowking, a: decks/real/584/01_Slowking.txt, b: decks/real/583/01_Dragapult.txt}
       - {kind: honchkrow, a: decks/real/584/02_Rocket_s_Honchkrow.txt, b: decks/real/583/01_Dragapult.txt}
 ckpt_every: 10
-distill: {dir: null}      # set by day.sh (--set distill.dir=...) when the distill worker runs
+# search distillation (train/distill.py): dir set by day.sh (--set distill.dir=...) only when it runs the worker.
+# LOW weight: the distill-branch smoke found ISMCTS at 16-64 sims does NOT find Slowking's Seek Inspiration (it follows
+# the value net into other lines), so the targets are of uncertain quality; day.sh runs the worker at --sims 128.
+distill: {dir: null, weight: 0.1, value_weight: 0.05, batch: 1024, every: 2, max_age_min: 240}
