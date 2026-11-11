@@ -137,9 +137,10 @@ class Dealer:
 
 
 class Runner:
-    def __init__(self, env, model, league, device, cfg, teacher=None, dealer=None):
+    def __init__(self, env, model, league, device, cfg, teacher=None, dealer=None, restarts=None):
         self.env = env
         self.dealer = dealer
+        self.restarts = restarts  # restarts.RestartArchive (Go-Explore restarts) or None (off: the old paths exactly)
         self.model = model
         self.league = league
         self.device = device
@@ -230,6 +231,8 @@ class Runner:
             return
         ids = np.nonzero(done)[0]
         w = out["winner"][ids]
+        if self.restarts is not None:
+            self.restarts.on_done(ids, w)
         self.games += len(ids)
         self.turns.extend(out["turns"][ids].tolist())
         for i, wi in zip(ids, w):
@@ -241,7 +244,36 @@ class Runner:
             score = 0.5 if wi == 2 else float(wi == ls)
             self.league.report(k, a, self.bot_names, score)
             self.results.append((self.league.label(k, a, self.bot_names), score))
-        self.reassign(ids)
+        if self.restarts is None:
+            self.reassign(ids)
+        else:
+            self._reassign_restart(ids)
+
+    def _reassign_restart(self, ids):
+        """reassign() for envs whose games just ended, then a fraction of them restart from the archive
+        (restarts.py): the learner takes the snapshot owner's seat, the sampled opponent the other seat (self-play
+        stays self-play); opponents with a deck rule are never restarted, so deck rules hold."""
+        R = self.restarts
+        m = R.plan(len(ids))
+        pos = np.nonzero(m)[0]
+        picks = R.choose(len(pos))
+        pos = pos[:len(picks)]
+        if self.dealer is not None:
+            kind, arg, seat = self.dealer.assign(ids)
+            names = self.bot_names
+        else:
+            kind, arg, seat, names = self.league.sample(len(ids))
+        keep_pos, keep_picks = [], []
+        for j, pk in zip(pos.tolist(), picks):
+            if self.dealer is not None and (self.dealer.fixed or (self.dealer.rule_fn and self.dealer.rule_fn(int(kind[j]), int(arg[j])))):
+                continue
+            if kind[j] != SELF:
+                seat[j] = 1 - pk[1]
+            keep_pos.append(j)
+            keep_picks.append(pk)
+        self.league.apply(self.env, ids, kind, arg, seat, names, self.opp)
+        if keep_pos:
+            R.restore(self.env, ids[np.array(keep_pos)], keep_picks)
 
     # ------------------------------------------------------------------ forward helpers
     def _fwd(self, net, ob, rows=None):
@@ -305,6 +337,8 @@ class Runner:
                     sl, _ = self._fwd(net, ob, rows)
                     act[torch.from_numpy(rows).to(dev)] = sample_masked(sl)
             logp = torch.log_softmax(logits, -1).gather(1, act[:, None]).squeeze(1)
+            if self.restarts is not None:  # Go-Explore archive: visit counts + snapshots of learner positions
+                self.restarts.on_step(self.env, ~snap_np, lambda rows: torch.sigmoid(v[torch.from_numpy(rows).to(dev)].float()).cpu().numpy())
             act_np = act.cpu().numpy()
             g = self.big
             if g["ti"].is_cuda:  # from the (already trimmed) device copies; zero the padding
@@ -348,7 +382,10 @@ class Runner:
         self.last_seat = ob.seat
         self._next_action_labels()
         dt = time.perf_counter() - t0
-        return {"t_collect": dt, "t_env": t_env}
+        res = {"t_collect": dt, "t_env": t_env}
+        if self.restarts is not None:
+            res.update(self.restarts.pop_stats())
+        return res
 
     def _labels(self, t):
         lab = self.env.hidden_labels(KD)

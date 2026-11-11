@@ -106,6 +106,9 @@ def probe(env, t):
     if not PROBE:
         return
     env.teacher_actions("heuristic" if t % 2 else "greedy:1", seed=t)
+    if hasattr(env, "snapshot"):  # restarts API (read-only parts): never changes the env
+        env.snapshot(list(range(0, env.n_envs, max(1, env.n_envs // 8))))
+        env.cell_features()
     env.hidden_labels()
     if t % 5 == 0:
         env.bot_moves()

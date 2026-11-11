@@ -781,6 +781,120 @@ for c in main crustle pilot; do
 done
 ```
 
+### Restarts (Go-Explore) and lambda
+
+Two general aids for multi-turn plans (a set-up whose payoff comes turns later). Neither is deck-specific and
+neither changes the reward. Both are off by default, so existing configs and checkpoints behave exactly as before
+(`equiv_check.py --probe` IDENTICAL against the build without them).
+
+**Bindings** (`py/src/restart.rs`, additive):
+
+```python
+snaps = env.snapshot(envs)                       # list[bytes]: full game (both seats' hidden cards) + deck ids
+ok = env.restore(envs, snaps, seed=0, redeal=True)   # list[bool]: start a NEW game in each env from a snapshot
+f = env.cell_features(envs=None)                 # int32 (n, 18): generic features from the acting seat's view
+```
+
+- `snapshot` is read-only. The bytes hold a header (magic, version, `size_of::<Game>()`, deck ids, a fingerprint
+  of each decklist, an FNV checksum) and the raw `Game` (a fixed-size Copy struct, ~4.3 KB). They are valid only
+  for the same build. Size, version and checksum are checked, and anything else raises ValueError. Keep them
+  in-process. Do not ship them between builds.
+- `restore` treats the snapshot as a fresh game. The env's current game is discarded with no result (no done or
+  reward is ever reported for it). Results pending since the last `step()` are dropped, as are recorded bot moves
+  of the discarded game. The decision counter resets, and the match id becomes -1, so a Dealer plan is never
+  matched to it. The decks are the snapshot's. Bot seats then play up to the next learner decision, and `step()`
+  reports the game's end like any other. Call it right after a `step()` that reported done for that env, before
+  the next `observe()`. The Runner does this.
+  - `redeal=True` handles the cards hidden from both seats. For each player, it permutes the deck and Prize
+    positions that NEITHER seat knows (the complement of `fixed_hidden(q, q) | fixed_hidden(1-q, q)`) among
+    themselves with `mix(seed, env)`, and it re-seeds the game RNG. The continuation is therefore not a replay.
+  - Hands, known deck tops and bottoms, peeked or looked-at cards, face-up Prizes and all public zones stay
+    exact. Cards never change owner or leave hand, deck or Prizes, so counts are conserved. Both seats'
+    observations are unchanged, because this is a subset of what `leak_check`'s `determinize` permutes.
+  - The return value is False (and the env is left untouched) when the deck ids no longer name the same lists
+    (after `set_decks`).
+- `cell_features` columns:
+  - 0 own deck id, 1 opponent deck id, 2 turn.
+  - 3 / 4 Prizes left (own / opponent).
+  - 5 / 6 / 7 own Basic / Stage 1 / Stage 2 in play, 8 own attached Energy cards.
+  - 9 / 10 / 11 own hand / deck / discard.
+  - 12 opponent in play, 13 of them evolved, 14 Energy on them, 15 opponent hand size.
+  - 16 acting seat, 17 phase.
+
+`py/tests/restart_check.py` checks the following (all OK, ~20 s):
+- The round trip is exact: observe, hidden_labels, legal actions and cell features are all identical.
+- A re-dealt restore into other envs leaves the acting seat's observation and legal actions identical. Cards are
+  conserved, and Prizes are re-dealt.
+- The same seed gives the same deal.
+- `leak_check` is 0 after restores and during 1500 steps of play with 804 restores mixed in. All restored games
+  finished.
+- Corrupt bytes, repeated envs and a changed deck list are rejected.
+
+**Archive and Runner** (`train/restarts.py`). Enable it with a top-level config block (or `--set restarts.prob=0.15`):
+
+```yaml
+restarts: {prob: 0.15, archive: 20000, min_turn: 2, descriptor: generic, weight_rare: 1.0, weight_surprise: 1.0}
+# optional: capture: 8 (snapshots per rollout step), count_sample: 512 (envs whose cells are counted per step),
+#           per_cell: 4, min_size: 64, refresh: 8, max_visits: 1000000
+```
+
+- **Visits.** Every rollout step, the positions of `count_sample` random envs (all envs when there are fewer)
+  are mapped to cells, and each cell's visit count n_c goes up. `descriptor: generic` builds the cell from:
+  - the own deck (a canonical list index: `deck_weights` repeats are merged)
+  - the own turn number (capped at 12)
+  - the Prize difference (clipped to ±3)
+  - own Basic / Stage 1 / Stage 2 in play (each capped at 3)
+  - an attached-Energy bucket and a hand-size bucket
+  - the opponent's evolved Pokémon (capped at 2)
+
+  `descriptor: nodeck` drops the deck.
+- **Captures.** Per step, `capture` learner rows at turn >= `min_turn` are snapshotted (zlib, ~1 KB). They are
+  drawn with probability ∝ 1/sqrt(n_c), along with the learner's value v at that point.
+- **Archiving.** When a capture's game ends, its surprise |z - v| is computed (z = the owner's outcome), and the
+  capture enters the archive. Each cell holds at most `per_cell` entries, and the archive at most `archive`
+  entries in total. Over the cap, the least surprising entry of the most crowded cell goes.
+- **Restarts.**
+  - Each finished learner game restarts with probability `prob` once the archive holds `min_size` entries.
+  - A cell is drawn with weight `weight_rare * r/mean(r) + weight_surprise * s/mean(s) + 0.05`, where r = 1/sqrt(n_c)
+    and s is the mean surprise of the cell's entries. An entry of that cell is then drawn ∝ 0.1 + surprise.
+  - The learner takes the snapshot owner's seat (the seat that was acting). The league opponent takes the other
+    seat, and self-play stays self-play.
+  - Opponents with a deck rule (exploiters through the Dealer) are never restarted.
+  - PPO treats a restored game like any other episode, with GAE from its first decision.
+- **Logging.** `train.csv` gains `restart_frac` (restored / finished games), `archive_size`, `cells` (cells with
+  entries), `cells_seen` and `mean_surprise`.
+- **Not persisted.** The archive is not saved in checkpoints; it refills within minutes after a resume.
+
+**Lambda.** `ppo.lam` is the GAE lambda. gamma is fixed at 1: the value is P(actor wins) in a zero-sum game, so
+there is no separate discount. `ppo.lam_schedule: {start, end, updates, from: 0}` ramps lambda linearly from
+`start` at update `from` to `end` at update `from + updates`. When set, train.csv has a `lam` column.
+`vast_next2.yaml` uses `lam: 0.98` (was 0.95). The weight of a TD error k decisions later grows from 0.95^k to
+0.98^k (k = 20: 0.36 -> 0.67), so set-up moves get credit for a payoff a turn or two later. Advantages are still
+cut at the rollout end (32 decisions per env), where the value bootstraps.
+
+**Laptop smoke** (11 Nov 2026, RTX 3050 Ti; `configs/smoke_restarts.yaml` with `bc.minutes=0 ppo_minutes=4`,
+prob 0.3, lam 0.95 -> 0.985 over 40 updates, 256 envs). 37 updates ran with no crash.
+
+| | update 10 | update 20 | update 37 |
+|---|---|---|---|
+| archive entries / cells with entries | 1288 / 1232 | 2982 / 2846 | 6044 / 5753 |
+| cells seen | 32k | 60k | 108k |
+| restart_frac (per update: 0.19-0.41) | | | |
+| mean_surprise | 0.475 | 0.447 | 0.391 |
+| value loss / explained variance | 0.683 / 0.17 | 0.651 / 0.42 | 0.579 / 0.66 |
+| lam | 0.958 | 0.967 | 0.982 |
+
+- Value loss fell steadily through the ramp to lam 0.98 (no spikes; kl 0.002-0.013).
+- Restored games finish like the others (`restart_check.py`: 804 / 804). Their results feed the league records
+  as usual.
+- Speed: ~1850-2100 sps uncontended (updates 2-20), the same range as without restarts.
+  - The archive's CPU cost is ~2 ms per rollout step at 256 envs (visit counting + 8 snapshots + restores,
+    measured standalone with up to 7k entries / 127k cells), about 4-5% of collect time.
+  - At 4096 envs the hooks measured ~6-7 ms per step, against 5.5-6 ms for `env.step` with random actions,
+    on the loaded laptop. Visit counting looks at `count_sample` (512) random envs per step. Before this sampling
+    it cost 17.5 ms per step.
+  - The later sps figures and the A/B baseline were disturbed by another job on the same GPU and RAM.
+
 ### Throughput (8 Nov 2026, RTX 3050 Ti Laptop)
 
 Profiling showed the PPO/BC update dominating (~25 of ~31 s per 768 × 32 round), at ~1000 small

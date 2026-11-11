@@ -62,6 +62,8 @@ DEFAULTS = {
 
 # ppo.compile: auto | true | false -- torch.compile of the rollout forward / train step (ppo.Compiler); off = the old paths
 DEFAULTS["ppo"].setdefault("compile", False)
+# Go-Explore restarts (restarts.py): prob 0 = off (the old paths exactly); present so `--set restarts.prob=0.15` works
+DEFAULTS["restarts"] = {"prob": 0.0}
 
 
 def deep_merge(a, b):
@@ -301,6 +303,9 @@ def main_with(cfg, resume=True):
         for k, v in s.items():  # search distillation (distill.py), when on
             if k.startswith("distill_"):
                 row[k] = v
+        for k in ("lam", "restart_frac", "archive_size", "cells", "cells_seen", "mean_surprise"):  # when on
+            if k in s:
+                row[k] = s[k]
         tlog.write(row)
         if u % cfg["log_every"] == 0:
             wr = " ".join(f"{k[3:]}={row[k]:.2f}" for k in row if k.startswith("wr_") and row[k] != "")
@@ -309,6 +314,9 @@ def main_with(cfg, resume=True):
                   f"ent {s['ent']:.2f} {'acc' if phase == 'bc' else 'kl'} {s['kl_or_acc']:.3f} ev {s['ev']:.2f} "
                   f"aux {s['aux_verb']:.2f}/{s['aux_card']:.2f}/{s['aux_hand']:.2f}/{s['aux_deck']:.2f}  "
                   f"vram {row['vram_mb']:.0f}MB  games {row['games']} turns {row['turns']:.1f}  {wr}", flush=True)
+            if "archive_size" in row:
+                print(f"  [restarts] frac {row['restart_frac']:.3f} archive {row['archive_size']} cells {row['cells']} "
+                      f"(seen {row['cells_seen']}) surprise {row['mean_surprise']:.3f}" + (f" lam {row['lam']:.4f}" if "lam" in row else ""), flush=True)
 
     # ------------------------------------------------------------------ BC warm start
     bc = cfg["bc"]
@@ -350,7 +358,11 @@ def main_with(cfg, resume=True):
         dealer = None
         if cfg["league"].get("deck_rules"):  # honour exploiters' deck rules (off by default: random decks)
             dealer = Dealer(env, league, rule_fn=league.deck_rule, seed=cfg["seed"] + st["update"])
-        runner = Runner(env, model, league, dev, cfg["ppo"], dealer=dealer)
+        # Go-Explore restarts (restarts.py): off unless the config has a `restarts` block with prob > 0
+        from restarts import lam_at, make_restarts
+
+        restarts = make_restarts(cfg.get("restarts"), env, seed=cfg["seed"] + st["update"])
+        runner = Runner(env, model, league, dev, cfg["ppo"], dealer=dealer, restarts=restarts)
         # ---- search distillation (distill.py): off unless the config has a `distill` block with a dir
         from distill import make_distiller
 
@@ -376,7 +388,8 @@ def main_with(cfg, resume=True):
             lr = lr_at(cfg, u, total)
             t0 = time.perf_counter()
             c = runner.collect("ppo")
-            adv, ret = runner.gae(pc["lam"])
+            lam = lam_at(pc, u)  # ppo.lam, or ppo.lam_schedule (restarts.lam_at)
+            adv, ret = runner.gae(lam)
             t1 = time.perf_counter()
             s = update(model, opt, runner, adv, ret, pc, "ppo", ent, lr)
             s.update(c)
@@ -384,6 +397,8 @@ def main_with(cfg, resume=True):
             if distiller is not None:  # one extra eager optimizer step on search targets (distill.py)
                 s.update(distiller.step(model, opt, pc, runner.amp, st["update"]))
             s["lr"] = lr
+            if pc.get("lam_schedule"):
+                s["lam"] = lam
             s["sps"] = runner.N * pc["rollout_len"] / (time.perf_counter() - t0)
             st["env_steps"] += runner.N * pc["rollout_len"]
             st["update"] += 1

@@ -4,6 +4,7 @@
 mod builder_api;
 mod encode;
 mod leakdbg;
+mod restart;
 mod search;
 mod view;
 
@@ -15,7 +16,7 @@ use ptcg::rng::{mix, Rng};
 use ptcg::state::*;
 use pyo3::exceptions::{PyIndexError, PyValueError};
 use pyo3::prelude::*;
-use pyo3::types::PyDict;
+use pyo3::types::{PyBytes, PyDict};
 use rayon::prelude::*;
 use std::sync::Arc;
 
@@ -184,6 +185,34 @@ impl Env {
             self.last = Some(Box::new(self.g));
         }
         self.new_game(sh);
+        self.advance(sh);
+    }
+
+    /// Start a new game from the snapshot position `g` (restart.rs): the current game is discarded without a
+    /// result, results still pending since the last step() are dropped, and bot seats play up to the next
+    /// learner decision. `redeal`: permute the cards hidden from both seats with `seed` (restart.rs).
+    fn restore_game(&mut self, sh: &Shared, mut g: Game, decks: [usize; 2], seed: u64, redeal: bool) {
+        if redeal {
+            restart::redeal_unknown(&mut g, seed);
+        }
+        let had = g.track_info;
+        g.track_info = sh.track_info;
+        if sh.track_info && !had {
+            g.update_info();
+        }
+        self.g = g;
+        self.decks = decks;
+        self.match_id = -1;
+        self.decisions = 0;
+        let cur = self.games;
+        self.rec.retain(|r| r.game != cur); // bot moves of the discarded game
+        self.pend_reward = [0.0; 2];
+        self.pend_done = false;
+        self.pend_winner = -1;
+        self.pend_turns = 0;
+        if leakdbg::on() {
+            self.trace = Some(Box::new(leakdbg::Trace { g0: self.g, acts: Vec::new() }));
+        }
         self.advance(sh);
     }
 
@@ -1018,6 +1047,82 @@ impl VecEnv {
             };
             (w, r)
         })
+    }
+
+    // ------------------------------------------------------------------ restarts (Go-Explore, additive API)
+
+    /// snapshot(envs) -> list[bytes]: the full current game of each listed env (both seats' hidden cards
+    /// included) plus its deck ids, for restore(). Format and validity rules: py/src/restart.rs (same build only).
+    /// Read-only: never changes any env.
+    fn snapshot<'py>(&self, py: Python<'py>, envs: Vec<usize>) -> PyResult<Vec<Bound<'py, PyBytes>>> {
+        let mut out = Vec::with_capacity(envs.len());
+        for &i in &envs {
+            self.check_env(i)?;
+            let e = &self.envs[i];
+            let fps = [restart::deck_fp(&self.sh.decks[e.decks[0]]), restart::deck_fp(&self.sh.decks[e.decks[1]])];
+            out.push(PyBytes::new(py, &restart::encode(&e.g, e.decks, fps)));
+        }
+        Ok(out)
+    }
+
+    /// restore(envs, snaps, seed=0, redeal=True) -> list[bool]: start a NEW game in env envs[j] from snapshot
+    /// snaps[j]. The env's current game is discarded with no result (no done / reward is ever reported for
+    /// it) and results pending since the last step() are dropped, so call it right after a step() that
+    /// reported done for that env (before the next observe()). The restored game counts as a fresh game: decision
+    /// counter 0, match id -1 (not a scheduled match), same decks as the snapshot; bot seats (set_bot) then play
+    /// up to the next learner decision; its end is reported by step() like any game. redeal=True permutes the
+    /// deck / Prize positions hidden from BOTH seats with mix(seed, env) and re-seeds the game RNG (restart.rs),
+    /// so the continuation is not a replay; hands, public zones and anything either seat knows stay exact.
+    /// Returns ok per entry: False (env left untouched) when the snapshot's deck ids no longer name the same
+    /// decklists (set_decks since). Malformed bytes, finished games or repeated envs raise ValueError.
+    #[pyo3(signature = (envs, snaps, seed=0, redeal=true))]
+    fn restore(&mut self, envs: Vec<usize>, snaps: Vec<Vec<u8>>, seed: u64, redeal: bool) -> PyResult<Vec<bool>> {
+        if envs.len() != snaps.len() {
+            return Err(PyValueError::new_err("restore: envs and snaps differ in length"));
+        }
+        let mut seen = vec![false; self.envs.len()];
+        let mut dec = Vec::with_capacity(envs.len());
+        for (&i, b) in envs.iter().zip(&snaps) {
+            self.check_env(i)?;
+            if std::mem::replace(&mut seen[i], true) {
+                return Err(PyValueError::new_err(format!("restore: env {i} listed twice")));
+            }
+            let d = restart::decode(b).map_err(|m| PyValueError::new_err(format!("restore env {i}: {m}")))?;
+            if d.g.is_over() {
+                return Err(PyValueError::new_err(format!("restore env {i}: the snapshot's game is over")));
+            }
+            dec.push(d);
+        }
+        let sh = self.sh.clone();
+        let nd = sh.decks.len();
+        let mut ok = Vec::with_capacity(envs.len());
+        for (&i, d) in envs.iter().zip(dec) {
+            let valid = d.decks.iter().zip(d.fps).all(|(&k, fp)| k < nd && restart::deck_fp(&sh.decks[k]) == fp);
+            if valid {
+                self.envs[i].restore_game(&sh, d.g, d.decks, mix(seed, i as u64, 0x4e57), redeal);
+            }
+            ok.push(valid);
+        }
+        Ok(ok)
+    }
+
+    /// cell_features(envs=None) -> int32 (n, 18): generic position features of each env from its ACTING
+    /// seat's view (public information + that seat's own hand / deck sizes; nothing deck-specific), for
+    /// archive cells: 0 own deck id, 1 opponent deck id, 2 turn, 3 own Prizes left, 4 opponent Prizes left,
+    /// 5/6/7 own Pokemon in play that are Basic / Stage 1 / Stage 2, 8 Energy cards attached to own Pokemon,
+    /// 9 own hand, 10 own deck, 11 own discard, 12 opponent Pokemon in play, 13 of them evolved, 14 Energy on
+    /// them, 15 opponent hand size, 16 acting seat, 17 phase (0 main, 1 choice, 2 promote, 3 setup, 4 over).
+    #[pyo3(signature = (envs=None))]
+    fn cell_features<'py>(&self, py: Python<'py>, envs: Option<Vec<usize>>) -> PyResult<Bound<'py, PyArray2<i32>>> {
+        let ids: Vec<usize> = envs.unwrap_or_else(|| (0..self.envs.len()).collect());
+        let k = restart::NCELL;
+        let mut out = vec![0i32; ids.len() * k];
+        for (j, &i) in ids.iter().enumerate() {
+            self.check_env(i)?;
+            let e = &self.envs[i];
+            restart::cell_features(&self.sh.pool, &e.g, e.g.actor(), e.decks, &mut out[j * k..(j + 1) * k]);
+        }
+        PyArray1::from_vec(py, out).reshape([ids.len(), k])
     }
 
     /// Static per-card features: (ints (n_cards, 8), floats (n_cards, 24)). Card id c is row c

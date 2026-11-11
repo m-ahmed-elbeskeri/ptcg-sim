@@ -32,7 +32,10 @@ bc:
   self: 0.5
   bots: {heuristic: 0.5}
 # minibatch 2048 kept (the 5090 is shared with one exploiter + the distill worker; the main alone peaked at 10.6 GB)
-ppo: {rollout_len: 32, epochs: 2, minibatch: 2048, lam: 0.95, clip: 0.2, vf_coef: 1.0, aux_coef: 0.1,
+# lam 0.98 (was 0.95): a longer GAE horizon, so credit for a multi-turn set-up (e.g. bench + evolve now, the payoff
+# attack two turns later) reaches the set-up moves instead of being cut by the 0.95^k decay (0.95^20 = 0.36,
+# 0.98^20 = 0.67). Costs advantage variance; ppo.lam_schedule {start, end, updates, from} can ramp it instead.
+ppo: {rollout_len: 32, epochs: 2, minibatch: 2048, lam: 0.98, clip: 0.2, vf_coef: 1.0, aux_coef: 0.1,
       ent_start: 0.01, ent_end: 0.002, grad_clip: 1.0, target_kl: 0.05,
       buffer: gpu, cuda_graphs: true, sort_chunk: 8, t_quantum: 8, compile: auto}
 league:

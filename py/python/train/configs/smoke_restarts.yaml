@@ -1,0 +1,24 @@
+# Laptop smoke of Go-Explore restarts + a lambda ramp (~12 min on an RTX 3050 Ti 4 GB): 1 min of BC, then PPO
+# with 30% of finished games restarted from the archive. Compare sps / v loss with `--set restarts.prob=0
+# ppo.lam_schedule=null` (the same run without both).
+name: smoke_restarts
+seed: 1
+env: {n_envs: 256, max_tokens: 112, max_actions: 64}
+model: {d: 128, layers: 3, heads: 4, ff: 384}
+optim: {lr: 3.0e-4, lr_min: 5.0e-5, warmup_updates: 5}
+bc: {minutes: 1, rollout_len: 32, epochs: 2, lr: 5.0e-4, teacher: heuristic, self: 0.5, bots: {heuristic: 0.5}}
+ppo: {rollout_len: 32, epochs: 2, minibatch: 256, lam: 0.95, clip: 0.2, vf_coef: 1.0, aux_coef: 0.1,
+      ent_start: 0.01, ent_end: 0.003, grad_clip: 1.0, target_kl: 0.05,
+      lam_schedule: {start: 0.95, end: 0.985, updates: 40}}
+league:
+  self: 0.4
+  snapshots: 0.25
+  bots: {heuristic: 0.3, random: 0.05}
+  max_snapshots: 6
+  snapshot_every: 10
+restarts: {prob: 0.3, archive: 20000, min_turn: 2, descriptor: generic, weight_rare: 1.0, weight_surprise: 1.0,
+           capture: 8, per_cell: 4, min_size: 64}
+ppo_updates: 60
+ppo_minutes: 10
+eval: {every: 0, games: 64, envs: 64, opponents: [heuristic], at_start: false}
+ckpt_every: 20
