@@ -6,8 +6,9 @@
   "batch": 8,
   "batch_scratch": 4,
   "oversample": 8,
-  "race": {"rounds": 3, "units": 2, "keep": 2},
-  "field": {"meta": 6, "elites": 2, "refresh_every": 3, "nash_units": 2, "rescore_units": 4},
-  "final": {"top": 8, "units": 24},
-  "verify": {"top": 1, "units": 2, "pilot": "search:CKPT,mode=is,sims=16,leaves=4,batch=384"}
+  "race": {"rounds": 3, "units": 1, "keep": 2},
+  "field": {"min_share": 0.015, "max_archetypes": 20, "lists": 1, "elites": 2, "refresh_every": 3, "nash_units": 2, "rescore_units": 2},
+  "final": {"top": 8, "units": 8, "meta_shortlist": 4},
+  "verify": {"top": 2, "best_meta": 2, "lists": 2, "pilots": ["CKPT"], "net_games": 128, "search_games": 16, "wave_games": 8,
+             "min_search_games": 8, "search": "search:CKPT,mode=is,sims=16,leaves=4,batch=384"}
 }

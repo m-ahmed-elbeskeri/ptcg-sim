@@ -21,6 +21,9 @@ the headline result, judged by the most-trained pilot. `--round-build-set` overr
 left (the final build's share is reserved first), and every child gets a hard timeout -- train.py gets SIGINT (it
 finishes the update and saves latest.pt) and `--grace` seconds before a kill, build.py is killed (it saved state.pkl
 after its last generation). Steps that no longer fit are skipped. A failed or killed round build is not fatal.
+Every build also gets `deadline=<epoch>` + `final.reserve_minutes`: its search stops early when a generation would eat
+into the final reserve, and the final build's verification (two pilots, ISMCTS) is time-boxed to the deadline
+(`--final-overhead`: verification minutes per search minute of the final build).
 
 The trainer side is only the config key `env.extra_decks` (glob or list of globs, default absent = off) and
 `env.extra_repeat` (default 1) in py/python/train/envutil.make_env.
@@ -91,6 +94,10 @@ def main():
     ap.add_argument("--deadline", type=float, default=0, help="unix time by which everything must have exited")
     ap.add_argument("--build-overhead", type=float, default=0.6,
                     help="final evaluation + verification of a build as a fraction of its search minutes (for the deadline)")
+    ap.add_argument("--final-overhead", type=float, default=None,
+                    help="the same for the final build (default --build-overhead): its verification with two pilots and "
+                         "ISMCTS gets final_minutes x this; with --deadline the final build gets deadline=<end> and "
+                         "time-boxes its verification to it")
     ap.add_argument("--train-tail", type=float, default=420, help="seconds a train round needs after ppo_minutes (eval, saves)")
     ap.add_argument("--grace", type=float, default=600, help="seconds train.py gets after SIGINT")
     a = ap.parse_args()
@@ -108,16 +115,19 @@ def main():
     latest = os.path.join(ROOT, "py", "python", "train", "runs", tname, "latest.pt")
     py = sys.executable
     ovh = 1 + a.build_overhead
-    final_reserve = a.final_minutes * 60 * ovh
+    fovh = 1 + (a.final_overhead if a.final_overhead is not None else a.build_overhead)
+    final_reserve = a.final_minutes * 60 * fovh
 
     def left(reserve=0.0):
         return (a.deadline - time.time() - reserve) if a.deadline else float("inf")
 
-    def build(name, minutes, extra, ckpt, cotrain):
+    def build(name, minutes, extra, ckpt, cotrain, deadline=0.0, reserve_min=0.0):
         cmd = [py, "-I", os.path.join(HERE, "build.py"), "--config", a.build_config, "--set"] + a.build_set + \
               [f"name={name}", f"budget_minutes={minutes:.2f}", f"cotrain.enabled={'true' if cotrain else 'false'}"] + extra
         if ckpt:
             cmd.append(f"ckpt={ckpt}")
+        if deadline:  # build.py stops its search before final.reserve_minutes and time-boxes its verification to this
+            cmd += [f"deadline={deadline:.0f}", f"final.reserve_minutes={reserve_min:.1f}"]
         return cmd
 
     status = {}
@@ -129,7 +139,9 @@ def main():
             log(f"round {r}: {rem / 60:.1f} min left before the final build's reserve: stopping the rounds")
             break
         log(f"== build round {r} ({bmin:.1f} search min)")
-        rc = run(build(f"{base}_r{r}", bmin, a.round_build_set, ckpt, True), timeout=max(60, left(final_reserve)) if a.deadline else None)
+        rdl = min(time.time() + bmin * 60 * ovh, a.deadline - final_reserve) if a.deadline else 0.0
+        rc = run(build(f"{base}_r{r}", bmin, a.round_build_set, ckpt, True, rdl, bmin * (ovh - 1)),
+                 timeout=max(60, left(final_reserve)) if a.deadline else None)
         status[f"build_r{r}"] = rc
         if rc not in (0,):
             log(f"build round {r} exit {rc} (continuing)")
@@ -150,11 +162,14 @@ def main():
             log(f"train round {r} exit {rc}")
     if a.final_minutes > 0:
         rem = left()
-        fmin = min(a.final_minutes, rem / 60 / ovh) if a.deadline else a.final_minutes
+        fmin = min(a.final_minutes, rem / 60 / fovh) if a.deadline else a.final_minutes
         if fmin >= 0.5:
             ckpt = latest if os.path.exists(latest) else a.ckpt
-            log(f"== final build ({fmin:.1f} search min, ckpt {ckpt})")
-            status["final"] = run(build(f"{base}_final", fmin, [], ckpt, False), timeout=max(60, left()) if a.deadline else None)
+            fres = (rem / 60 - fmin) if a.deadline else 0.0
+            log(f"== final build ({fmin:.1f} search min, then final evaluation + verification "
+                + (f"in the remaining {fres:.0f} min" if a.deadline else "") + f", ckpt {ckpt})")
+            status["final"] = run(build(f"{base}_final", fmin, [], ckpt, False, (a.deadline - 30) if a.deadline else 0.0, fres),
+                                  timeout=max(60, left()) if a.deadline else None)
         else:
             log(f"no time left for the final build ({rem / 60:.1f} min)")
             status["final"] = "skipped"

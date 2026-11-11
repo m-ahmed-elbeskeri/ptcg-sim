@@ -9,7 +9,10 @@ game seed (paired seeds: every candidate meets an opponent on the same deals, bo
     winners = arena.run(decks, [(deck_i, deck_j, seed), ...])  # winner seat per match: 0 / 1 / 2 (draw)
 
 `pilot="net"` samples from the raw policy (screening); `pilot="search:<opts>"` uses play-time ISMCTS from
-py/python/search (final verification; slow).
+py/python/search (final verification; slow). With `cand_seat` (per match: the seat of the candidate deck) only the
+candidate's decisions use the search pilot, the field side plays the raw policy of the same net.
+`arena.with_ckpt(other)` -> an Arena for another pilot checkpoint that shares this one's VecEnv when the observation
+sizes match (else a new VecEnv).
 """
 import os
 import sys
@@ -37,6 +40,9 @@ def load_net(ckpt, env, device):
     return m, ck
 
 
+_ENV_DECKS = {}  # id(VecEnv) -> deck list key currently set (shared by every Arena on that env)
+
+
 def ckpt_sizes(ckpt):
     ck = torch.load(ckpt, map_location="cpu", weights_only=False)
     e = ck["cfg"]["env"]
@@ -50,6 +56,7 @@ class Arena:
         T, A = ckpt_sizes(ckpt)
         self.env = ptcg_py.VecEnv(pool, [any_deck], n_envs=n_envs, seed=seed, threads=threads, max_tokens=T,
                                   max_actions=A, track_info=True, strict=True)
+        self._pool, self._any_deck, self._threads, self._seed = pool, any_deck, threads, seed
         self.n = n_envs
         self.ckpt = ckpt
         self.model, ck = load_net(ckpt, self.env, self.device)
@@ -97,12 +104,31 @@ class Arena:
     def set_decks(self, decks):
         """decks: list of card-id lists. Skipped when unchanged."""
         key = [tuple(d) for d in decks]
-        if key != self.decks:
+        if key != _ENV_DECKS.get(id(self.env)):
             ptcg_py.set_decks(self.env, [list(d) for d in decks])
-            self.decks = key
+            _ENV_DECKS[id(self.env)] = key
+        self.decks = key
 
-    def run(self, decks, matches, pilot="net", log_every=0, label=""):
+    def with_ckpt(self, ckpt):
+        """Arena piloted by another checkpoint (same envs / settings)."""
+        if os.path.abspath(ckpt) == os.path.abspath(self.ckpt):
+            return self
+        if ckpt_sizes(ckpt) != ckpt_sizes(self.ckpt):
+            return Arena(self._pool, ckpt, self._any_deck, n_envs=self.n, threads=self._threads, seed=self._seed + 7,
+                         device=self.device, max_batch=self.max_batch, greedy=self.greedy, adjudicate_turn=self.adjudicate_turn, temp=self.temp)
+        a = Arena.__new__(Arena)
+        a.__dict__.update(self.__dict__)
+        a.ckpt = ckpt
+        a.model, ck = load_net(ckpt, self.env, self.device)
+        a.ckpt_update = ck.get("update")
+        a.games, a.decisions, a.seconds = 0, 0, 0.0
+        a._gen = torch.Generator(device=self.device)
+        a._gen.manual_seed(self._seed + 11)
+        return a
+
+    def run(self, decks, matches, pilot="net", log_every=0, label="", cand_seat=None):
         """Play `matches` [(i, j, seed)] (deck i in seat 0 vs deck j in seat 1, indices into `decks`).
+        cand_seat: optional per-match seat (0/1) that `pilot` plays; the other seat plays the raw net (None: both seats).
         Returns winner per match: int8 array (0, 1, 2 = draw)."""
         res = np.full(len(matches), -1, np.int8)
         if not matches:
@@ -114,6 +140,7 @@ class Arena:
             import player as P
 
             player = P.make_player(pilot.replace("CKPT", self.ckpt), env, self.device)
+        cs = np.asarray(cand_seat, np.int64) if (cand_seat is not None and player is not None) else None
         ptcg_py.schedule(env, [(k, int(i), int(j), int(s)) for k, (i, j, s) in enumerate(matches)], restart=True)
         t0 = time.perf_counter()
         last = t0
@@ -131,7 +158,17 @@ class Arena:
             act = np.zeros(self.n, np.int64)
             rows = np.nonzero(mids >= 0)[0]
             if len(rows):
-                act[rows] = self._net_act(obs, rows) if player is None else player.act(env, obs, rows)
+                if player is None:
+                    act[rows] = self._net_act(obs, rows)
+                elif cs is None:
+                    act[rows] = player.act(env, obs, rows)
+                else:
+                    is_c = np.asarray(obs["seat"])[rows] == cs[mids[rows]]
+                    rc, rf = rows[is_c], rows[~is_c]
+                    if len(rc):
+                        act[rc] = player.act(env, obs, rc)
+                    if len(rf):
+                        act[rf] = self._net_act(obs, rf)
                 self.decisions += len(rows)
             outs.append((mids, env.step(act)))
             for m, out in outs:

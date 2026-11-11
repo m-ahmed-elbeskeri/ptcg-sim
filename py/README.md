@@ -1261,15 +1261,38 @@ Scheduled games use the match's seed for `Game::new`, so every candidate meets a
 - **Racing**: successive halving per island (`race.rounds`, `race.units` units = 2 games per opponent in the
   first round, doubling).
 - **Objective**: weighted mean − `objective.lam` x weighted std of win rates over the field (robust to bad
-  matchups). **Field** = `field.meta` tournament archetypes (fixed, weight = archetype share) + `field.elites`
-  current best elites, re-weighted every `refresh_every` gens to `prior_mix` x prior + (1 − prior_mix) x Nash of
-  the field's own matrix (`weighting: pfsp` instead weights opponents by how hard they are for the current best).
-- **Final**: top decks + every island's best + all human seeds re-played vs the frozen field on fresh seeds
-  (`final.units`), win rates with 95% intervals, both vs the evolved field and vs the tournament meta only; the
-  best built deck vs its ancestor seeds and the best seed, same games; top `verify.top` (+ best seed) re-played
-  with the ISMCTS pilot. Output in `decks/built/<name>/`: `NN_<archetype>.txt` lists, `report.md`,
-  `report.json`, `log.txt`, `state.pkl` (checkpoint every generation; rerun the same command to resume,
-  `--fresh` to restart, `--final-only` to redo the final evaluation).
+  matchups) − `sanity.dead_penalty` x dead copies (below).
+- **Field = the real meta** (since 2026-11-11 Q4, where a builder "+5.7 pp" deck was −6.1 pp vs its seed on the real
+  field): `field.source: online` takes every archetype of `decks/limitless_online/meta.json` with entry share >=
+  `field.min_share` (up to `max_archetypes`) that has lists in decks/real -- Crustle, Slowking, Honchkrow, Basic Box
+  included, **nothing excluded** -- weighted by its online entry share, `field.lists` representative lists each (best
+  placing in the online events of the meta window and the `recent_events` newest top cuts first, distinct lists, one
+  per event where possible). The builder's own elites (`field.elites`, <= `elites_per_arch` per archetype) share at most
+  `field.elite_frac` (25%) of the weight: uniform mixed with the Nash equilibrium of the elites' own matrix (or PFSP).
+  `exclude` now only removes archetypes from the island seeds; `flagged` (set by day.sh when the meta check fails) is a
+  report banner + per-archetype columns, never an exclusion.
+- **List sanity** (`sanity.py`, `test_sanity.py`): identical basic Energy under several pool ids (e.g. "Basic Grass
+  Energy" sv2-278 / "Grass Energy" swsh12pt5-152) is canonicalised to one id on every deck entering the registry
+  (mutation, crossover, repair, seeds, output). An evolution card is **dead** only if the list has no way to put it into
+  play: no pre-evolution, no Rare Candy line (Stage 2 with its line's Basic), no own ability (Talonflame ex's Excited
+  Dive with a Colorless Mega ex, Cinderace), no alias (Eevee ex), not a Seek Inspiration attack source -> soft penalty
+  + report flag, no ban. Thin lines (1 pre-evolution for >= 2 evolutions) are flagged only. On the 2,890 lists in
+  decks/real it flags 2 dead cards (conversion artefacts) and 3 thin lines.
+- **Final**: (1) shortlist = top `final.top` + island bests + human seeds + the best list of the `meta_shortlist`
+  most played archetypes, raw net vs the *verification field* (same archetypes, `verify.lists` lists each, elites
+  <= 25%) on fresh seeds; (2) the top `verify.top` built decks, their seeds (closest human ancestor) and the
+  `verify.best_meta` best meta lists are re-played with every pilot of `verify.pilots` (`CKPT` = the build's
+  checkpoint, plus e.g. the previous day's) -- raw net (`net_games`) and ISMCTS `verify.search` (candidate seat
+  searched, field = raw net of that pilot) to `search_games` per deck and pilot, in waves so all decks stay at the
+  same n, time-boxed by `deadline` (or `verify.minutes`); opponents are scheduled proportionally to their weight
+  (smooth round robin), seeds paired per (mode, opponent, unit). Ranking = conservative score: min over pilots and
+  modes of the 95% lower bound (a search mode counts from `min_search_games`) − dead-card penalty. Built − seed paired
+  differences per pilot; verdict **IMPROVEMENT** only if every pilot's primary difference (search, else net) has a
+  positive lower bound. Output in `decks/built/<name>/`: `NN_<archetype>.txt` lists (finalists by conservative score
+  first), `report.md` (field composition, verification, built-minus-seed, sanity), `report.json`, `log.txt`,
+  `state.pkl` (rerun to resume, `--fresh` to restart, `--final-only` to redo the final evaluation).
+- **Wall clock**: `deadline` (unix s, cotrain.py passes it) + `final.reserve_minutes`: the search stops when the next
+  generation would eat into the reserve; the verification stops before a wave that would overrun the deadline.
 
 ```bash
 python -I py/python/deckbuild/build.py --config py/python/deckbuild/configs/smoke.json   # laptop, ~25 min

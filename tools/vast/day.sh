@@ -33,9 +33,14 @@
 #                                     match WR from the online fields when present, else top-8 share) ->
 #                                     decks/meta_check/<tag>/report.md with a PASS/FAIL line against the pass bar.
 #   Phase C  [B_end, T - SAFETY_MIN)  cotrain.py: COTRAIN_ROUNDS x (build with the newest ckpt, export, PPO with the
-#                                     built decks) then a final build -> decks/built/<tag>/ (+ report.md). If B failed,
-#                                     the flagged archetypes are excluded from the builder's seeds / meta field and the
-#                                     report says the results may be biased.
+#                                     built decks) then a final build -> decks/built/<tag>/ (+ report.md). The field is
+#                                     the real online meta (decks/limitless_online/meta.json shares, nothing excluded,
+#                                     builder elites <= 25%); the final build verifies its top decks + seeds + the best
+#                                     meta lists with the newest ckpt AND $VERIFY_PILOT2 (default $RESUME_FROM), raw net
+#                                     and ISMCTS, time-boxed to C's end. If B failed, the flagged archetypes are only
+#                                     flagged in the reports (no longer excluded: exclusion inflated the results).
+#                                     Split of C: FINAL_FRAC (0.35) for the final build, of which 1/(1+FINAL_OVH) search
+#                                     and the rest final evaluation + verification; the rest = the co-training rounds.
 #   Final    write $LOGDIR/day_summary.md, then stop the instance (vastai stop instance $CONTAINER_ID with
 #            $CONTAINER_API_KEY -- never destroy). Without CONTAINER_ID (or NO_STOP=1) the stop is only logged.
 #   Backstop with CONTAINER_ID set, autostop.sh is armed for T + 10 min, in case day.sh itself dies.
@@ -89,6 +94,10 @@ BUILD_SET="${BUILD_SET:-}"
 COTRAIN_ROUNDS="${COTRAIN_ROUNDS:-2}"
 COTRAIN_ROUND_SET="${COTRAIN_ROUND_SET:-final.units=32 verify.top=0}"
 COTRAIN_TAIL="${COTRAIN_TAIL:-420}"   # seconds a train round needs after its PPO minutes (final eval, behaviour, saves)
+FINAL_FRAC="${FINAL_FRAC:-0.35}"      # share of phase C for the final build (search + final evaluation + verification)
+BUILD_OVH="${BUILD_OVH:-0.6}"         # round builds: final evaluation minutes per search minute
+FINAL_OVH="${FINAL_OVH:-0.6}"         # final build: final evaluation + two-pilot / ISMCTS verification minutes per search minute
+VERIFY_PILOT2="${VERIFY_PILOT2:-${RESUME_FROM:-}}"  # second verification pilot (older checkpoint); empty = newest only
 TRAIN_SET="${TRAIN_SET:-}"; EXP_SET="${EXP_SET:-}"
 if [ -n "${SMOKE:-}" ]; then  # laptop smoke test: tiny everything (4 GB GPU / 8 GB RAM)
     POLL="${POLL_SMOKE:-5}"
@@ -100,7 +109,7 @@ if [ -n "${SMOKE:-}" ]; then  # laptop smoke test: tiny everything (4 GB GPU / 8
     MC_S_TOP=2; MC_S_LISTS=2; MC_S_UNITS=1; MC_S_ENVS=16; MC_S_INCLUDE="Crustle"
     MC_S_PILOT="search:CKPT,mode=is,sims=4,leaves=2,batch=64"; MC_BOOT=50
     BUILD_CFG=py/python/deckbuild/configs/smoke.json
-    BUILD_SET="arena.n_envs=64 arena.max_batch=64 islands.human=1 islands.scratch=1 islands.init_pop=3 batch=2 batch_scratch=2 race.rounds=1 race.units=1 field.meta=3 field.elites=1 field.nash_units=1 field.rescore_units=1 final.top=2 final.units=2 verify.top=1 verify.units=1 verify.pilot=search:CKPT,mode=is,sims=4,leaves=2,batch=64 log_every=10"
+    BUILD_SET="arena.n_envs=64 arena.max_batch=64 islands.human=1 islands.scratch=1 islands.init_pop=3 batch=2 batch_scratch=2 race.rounds=1 race.units=1 field.lists=1 field.max_archetypes=8 field.elites=1 field.nash_units=1 field.rescore_units=1 final.top=2 final.units=1 verify.top=1 verify.lists=1 verify.net_games=16 verify.search_games=4 verify.wave_games=4 verify.min_search_games=4 verify.search=search:CKPT,mode=is,sims=4,leaves=2,batch=64 log_every=10"
     COTRAIN_ROUNDS=1; COTRAIN_ROUND_SET="final.units=1 verify.top=0"; COTRAIN_TAIL=60
 fi
 NAME="$(sed -n 's/^name:[[:space:]]*\([^[:space:]#]*\).*/\1/p' "$CFG" | head -1)"
@@ -480,19 +489,25 @@ phase_c() {
         local vj="decks/meta_check/$TAG/verdict.json"
         excl="$("$PYTHON" -I -c "import json, sys; v = json.load(open(sys.argv[1])); print(json.dumps(sorted(v.get('flagged', {}))).replace(' ', ''))" "$vj" 2>/dev/null)"
         [ -n "$excl" ] && [ "$excl" != "[]" ] || excl='["Crustle","Slowking","Rocket_s_Honchkrow"]'
-        log "  meta check did not pass: excluding $excl from the builder's seeds / meta field; results flagged as possibly biased"
+        log "  meta check did not pass: $excl FLAGGED in the build reports (still in the field at their real online share; not excluded)"
     fi
     st_set C_EXCLUDE "$excl"
     local span=$(( C_END - $(now) ))
-    # minutes: final build 35% of the box (search part = /1.6), the rest split over the rounds: build 40% (/1.6), train 60%
-    local plan; plan="$(awk -v s="$span" -v r="$COTRAIN_ROUNDS" -v tail="$(( COTRAIN_TAIL + STOP_GRACE_MIN * 60 ))" 'BEGIN{
-        f = s * 0.35 / 1.6 / 60; rest = s * 0.65; if (r < 1) { f = s / 1.6 / 60; print 0, 0, f; exit }
-        b = rest / r * 0.4 / 1.6 / 60; t = (rest / r * 0.6 - tail) / 60; if (t < 1) t = 1; print b, t, f }')"
+    # minutes: final build FINAL_FRAC of the box (search part = /(1+FINAL_OVH)), the rest split over the rounds:
+    # build 40% (search part /(1+BUILD_OVH)), train 60%
+    local plan; plan="$(awk -v s="$span" -v r="$COTRAIN_ROUNDS" -v ff="$FINAL_FRAC" -v bo="$BUILD_OVH" -v fo="$FINAL_OVH" -v tail="$(( COTRAIN_TAIL + STOP_GRACE_MIN * 60 ))" 'BEGIN{
+        if (r < 1) { f = s / (1 + fo) / 60; print 0, 0, f; exit }
+        f = s * ff / (1 + fo) / 60; rest = s * (1 - ff);
+        b = rest / r * 0.4 / (1 + bo) / 60; t = (rest / r * 0.6 - tail) / 60; if (t < 1) t = 1; print b, t, f }')"
     local bmin tmin fmin; read -r bmin tmin fmin <<< "$plan"
-    log "  plan: $COTRAIN_ROUNDS rounds x (build $bmin search min + train $tmin PPO min), final build $fmin search min; hard end $(date -d "@$C_END" '+%H:%M' 2>/dev/null || echo "$C_END")"
+    log "  plan: $COTRAIN_ROUNDS rounds x (build $bmin search min + train $tmin PPO min), final build $fmin search min + verification to the end; hard end $(date -d "@$C_END" '+%H:%M' 2>/dev/null || echo "$C_END")"
     local -a bset rset tset
     read -ra bset <<< "$BUILD_SET"; read -ra rset <<< "$COTRAIN_ROUND_SET"; read -ra tset <<< "$TRAIN_SET"
-    bset=("out=decks/built/$TAG/{name}" "cotrain.dir=decks/built/$TAG/cotrain" "name=$TAG" "exclude=$excl" "${bset[@]}")
+    local pilots='["CKPT"]'
+    if [ -n "$VERIFY_PILOT2" ] && [ -f "$VERIFY_PILOT2" ]; then pilots="[\"CKPT\",\"$VERIFY_PILOT2\"]"
+    elif [ -n "$VERIFY_PILOT2" ]; then log "  WARN second verification pilot $VERIFY_PILOT2 missing: verifying with the newest checkpoint only"; fi
+    log "  verification pilots: $pilots (CKPT = the final build's checkpoint)"
+    bset=("out=decks/built/$TAG/{name}" "cotrain.dir=decks/built/$TAG/cotrain" "name=$TAG" "flagged=$excl" "verify.pilots=$pilots" "${bset[@]}")
     local k=0 rc=1 rounds="$COTRAIN_ROUNDS" start=0
     while [ $k -lt "$MAX_TRIES" ] && [ "$(now)" -lt $(( C_END - 60 )) ]; do
         k=$((k + 1))
@@ -500,7 +515,7 @@ phase_c() {
         run_until $(( C_END + 120 )) "$clog" "$PYTHON" -I py/python/deckbuild/cotrain.py --build-config "$BUILD_CFG" --train-config "$CFG" \
             --ckpt "$snap" --rounds "$rounds" --start-round "$start" --build-minutes "$bmin" --train-minutes "$tmin" --final-minutes "$fmin" \
             --deadline "$C_END" --build-set "${bset[@]}" --round-build-set "${rset[@]}" ${TRAIN_SET:+--train-set "${tset[@]}"} \
-            --grace $(( STOP_GRACE_MIN * 60 )) --train-tail "$COTRAIN_TAIL"
+            --grace $(( STOP_GRACE_MIN * 60 )) --train-tail "$COTRAIN_TAIL" --build-overhead "$BUILD_OVH" --final-overhead "$FINAL_OVH"
         rc=$?
         [ -f "$out/${TAG}_final/report.md" ] && break
         log "  ERROR cotrain exit $rc without a final report (try $k/$MAX_TRIES): retrying the final build only"; tail -n 5 "$clog" >> "$LOG"

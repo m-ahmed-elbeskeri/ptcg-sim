@@ -58,7 +58,7 @@ def load_report(d):
 
 
 def deck_rows(rep, n=8):
-    rows = [r for r in rep["ranked"] if not r.get("is_seed")][:n]
+    rows = [r for r in rep["ranked"] if not r.get("is_seed") and not r.get("is_meta")][:n]
     seeds = [r for r in rep["ranked"] if r.get("is_seed")]
     out = ["| # | deck | origin | island | win vs field | 95% CI | win vs meta only | search-verified |", "|---|---|---|---|---|---|---|---|"]
     for r in rows:
@@ -77,15 +77,53 @@ def bias_note(verdict, exclude):
         return []
     return ["", f"> **Results may be biased.** The meta check of this checkpoint did not pass ({verdict}): the net pilot "
             f"misjudges some archetypes, so the builder may favour decks the net plays well (or cannot play against) rather "
-            f"than strong decks. Left out of the builder's seeds and meta field: {', '.join(json.loads(exclude or '[]')) or 'none'}. "
-            "Treat the ranking as a shortlist for search-pilot / human testing.", ""]
+            f"than strong decks. Flagged (kept in the field at their real online share, not excluded): "
+            f"{', '.join(json.loads(exclude or '[]')) or 'none'}. Trust only decks that beat their seed under every pilot below.", ""]
+
+
+def verification_rows(rep):
+    """Per-pilot built-minus-seed table + the conservative verification ranking of a build report (build.py)."""
+    v = rep.get("verification") if rep else None
+    if not v:
+        return ["(no two-pilot verification in this build)"]
+    pil = v["pilots"]
+    L = ["Verification pilots: " + ", ".join(f"P{i} u{p['update']} ({os.path.basename(os.path.dirname(p['ckpt']))}/{os.path.basename(p['ckpt'])})"
+                                             for i, p in enumerate(pil))
+         + f"; raw net {v['net_games']} games + `{v['search']}` (seats {v['seats']}, target {v['search_games_target']}) per deck and pilot; "
+           f"{v['minutes']:.0f} min.", "",
+         "| built deck | seed | " + " | ".join(f"P{i} net | P{i} search" for i in range(len(pil))) + " | verdict |",
+         "|" + "---|" * (3 + 2 * len(pil))]
+    for d in v["built_vs_seed"]:
+        cells = []
+        for i in range(len(pil)):
+            for mode in ("net", "search"):
+                e = d["diffs"].get(f"{i}:{mode}")
+                cells.append(f"{100 * e['mean']:+.1f} [{100 * (e['mean'] - 1.96 * e['se']):+.1f}, {100 * (e['mean'] + 1.96 * e['se']):+.1f}]"
+                             + (f" n={e['games']}" if mode == "search" else "") if e and e.get("games") else "-")
+        L.append(f"| {d['name'][:40]} | {(d['seed'] or 'none (scratch)')[:32]} | " + " | ".join(cells) + f" | **{d['verdict']}** |")
+    L += ["", "| # | deck | role | conservative | " + " | ".join(f"P{i} search (n)" for i in range(len(pil))) + " | flags |",
+          "|" + "---|" * (5 + len(pil))]
+    for i, r in enumerate(v["rows"]):
+        c = r.get("conservative")
+        cells = []
+        for pi in range(len(pil)):
+            e = r["evals"].get(f"{pi}:search")
+            cells.append(f"{100 * e['mean']:.1f}% ±{196 * e['se']:.1f} (n={e['games']})" if e and e.get("games") else "-")
+        L.append(f"| {i + 1} | {r['name'][:44]} | {r['role']} | {f'{100 * c:.1f}%' if c is not None and c == c else '-'} | "
+                 + " | ".join(cells) + f" | {r.get('flags') or ''} |")
+    fc = rep.get("field_composition")
+    if fc:
+        L += ["", f"Field: {len({d['arch'] for d in fc['decks'] if d['kind'] == 'meta'})} real-meta archetypes "
+              f"({100 * fc['info'].get('coverage', float('nan')):.0f}% of online entries, {fc['info'].get('source')}), builder elites "
+              f"{100 * fc['elite_weight']:.1f}% (cap {100 * fc['elite_cap']:.0f}%)."]
+    return L
 
 
 def builtreport(a):
     base, rounds, final = build_dirs(a.tag)
     os.makedirs(base, exist_ok=True)
     L = [f"# Deck builder co-training: {a.tag}", "", f"- meta check verdict: **{a.verdict}** (`decks/meta_check/{a.tag}/report.md`)",
-         f"- excluded archetypes: {', '.join(json.loads(a.exclude or '[]')) or 'none'}"]
+         f"- flagged archetypes (NOT excluded; in the field at their real share): {', '.join(json.loads(a.exclude or '[]')) or 'none'}"]
     L += bias_note(a.verdict, a.exclude)
     L += ["", "## Rounds", "", "| build | pilot update | gens | games | decks | search min | best built deck | win vs field |", "|---|---|---|---|---|---|---|---|"]
     for d in rounds + ([final] if final else []):
@@ -93,12 +131,13 @@ def builtreport(a):
         if not rep:
             L.append(f"| {os.path.basename(d)} | (no report) | | | | | | |")
             continue
-        best = next((r for r in rep["ranked"] if not r.get("is_seed")), None)
+        best = next((r for r in rep["ranked"] if not r.get("is_seed") and not r.get("is_meta")), None)
         L.append(f"| {rep['name']} | {rep.get('ckpt_update')} | {rep['gens']} | {rep['games']:,} | {rep['decks_evaluated']} | {rep['search_minutes']:.0f} | "
                  + (f"{best['name'][:40]} | {100 * best['win']:.1f}% ±{100 * best['ci95']:.1f} |" if best else "- | - |"))
     rep = load_report(final) or (load_report(rounds[-1]) if rounds else None)
     if rep:
-        L += ["", f"## Top built decks ({rep['name']}, final evaluation on fresh seeds)", ""] + deck_rows(rep, 10)
+        L += ["", f"## Verification of {rep['name']}: built minus seed per pilot (paired)", ""] + verification_rows(rep)
+        L += ["", f"## Top built decks ({rep['name']}, final raw-net evaluation on fresh seeds)", ""] + deck_rows(rep, 10)
         L += ["", f"Deck lists and per-opponent numbers: `{os.path.relpath(os.path.join(base, rep['name']), ROOT).replace(os.sep, '/')}/report.md`."]
     else:
         L += ["", "No build produced a report."]
@@ -250,7 +289,8 @@ def summary(a):
     if rep:
         L += bias_note(st.get("B_VERDICT", "NONE"), st.get("C_EXCLUDE", "[]"))
         L += [f"{rep['name']}: pilot update {rep.get('ckpt_update')}, {rep['gens']} generations, {rep['games']:,} games, "
-              f"{rep['decks_evaluated']} decks; rounds: {', '.join(os.path.basename(d) for d in rounds) or 'none'}", ""] + deck_rows(rep, 8)
+              f"{rep['decks_evaluated']} decks; rounds: {', '.join(os.path.basename(d) for d in rounds) or 'none'}", ""]
+        L += verification_rows(rep) + ["", "Final raw-net ranking:", ""] + deck_rows(rep, 8)
         L += ["", f"Report: `decks/built/{tag}/report.md`"]
     else:
         L.append("no build report")
