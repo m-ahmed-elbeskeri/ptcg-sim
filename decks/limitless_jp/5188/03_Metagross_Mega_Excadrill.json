@@ -1,0 +1,198 @@
+{
+ "placing": 3,
+ "archetype": "Metagross Mega Excadrill",
+ "list_id": "jp/77277",
+ "event": "City League Ōsaka 11/05",
+ "date": "2026-11-05",
+ "cards": [
+  {
+   "count": 4,
+   "name": "Beldum",
+   "set": "TEF",
+   "number": "113",
+   "pool_index": 148
+  },
+  {
+   "count": 4,
+   "name": "Metang",
+   "set": "TEF",
+   "number": "114",
+   "pool_index": 1132
+  },
+  {
+   "count": 2,
+   "name": "Metagross",
+   "set": "CRI",
+   "number": "61",
+   "pool_index": 1127
+  },
+  {
+   "count": 3,
+   "name": "Drilbur",
+   "set": "PBL",
+   "number": "46",
+   "pool_index": 425
+  },
+  {
+   "count": 2,
+   "name": "Mega Excadrill ex",
+   "set": "PBL",
+   "number": "65",
+   "pool_index": 1064
+  },
+  {
+   "count": 2,
+   "name": "Genesect ex",
+   "set": "BLK",
+   "number": "67",
+   "pool_index": 622
+  },
+  {
+   "count": 1,
+   "name": "Mega Skarmory ex",
+   "set": "POR",
+   "number": "55",
+   "pool_index": 1099
+  },
+  {
+   "count": 1,
+   "name": "Fezandipiti ex",
+   "set": "ASC",
+   "number": "142",
+   "pool_index": 547
+  },
+  {
+   "count": 1,
+   "name": "Shaymin",
+   "set": "DRI",
+   "number": "10",
+   "pool_index": 1549
+  },
+  {
+   "count": 4,
+   "name": "Team Rocket's Petrel",
+   "set": "DRI",
+   "number": "176",
+   "pool_index": 2244
+  },
+  {
+   "count": 2,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 1,
+   "name": "Brock's Scouting",
+   "set": "JTG",
+   "number": "146",
+   "pool_index": 2045
+  },
+  {
+   "count": 1,
+   "name": "Judge",
+   "set": "POR",
+   "number": "76",
+   "pool_index": 2138
+  },
+  {
+   "count": 1,
+   "name": "Kieran",
+   "set": "TWM",
+   "number": "154",
+   "pool_index": 2141
+  },
+  {
+   "count": 4,
+   "name": "Team Rocket's Transceiver",
+   "set": "DRI",
+   "number": "178",
+   "pool_index": 2246
+  },
+  {
+   "count": 2,
+   "name": "Pokégear 3.0",
+   "set": "SVI",
+   "number": "186",
+   "pool_index": 2192
+  },
+  {
+   "count": 1,
+   "name": "Buddy-Buddy Poffin",
+   "set": "TEF",
+   "number": "144",
+   "pool_index": 2046
+  },
+  {
+   "count": 1,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 1,
+   "name": "Energy Recycler",
+   "set": "DRI",
+   "number": "164",
+   "pool_index": 2085
+  },
+  {
+   "count": 1,
+   "name": "Jumbo Ice Cream",
+   "set": "PFL",
+   "number": "91",
+   "pool_index": 2140
+  },
+  {
+   "count": 1,
+   "name": "Special Red Card",
+   "set": "CRI",
+   "number": "82",
+   "pool_index": 2224
+  },
+  {
+   "count": 1,
+   "name": "Iron Defender",
+   "set": "MEG",
+   "number": "118",
+   "pool_index": 2131
+  },
+  {
+   "count": 1,
+   "name": "Switch",
+   "set": "MEG",
+   "number": "130",
+   "pool_index": 2232
+  },
+  {
+   "count": 1,
+   "name": "Precious Trolley",
+   "set": "SSP",
+   "number": "185",
+   "pool_index": 2199
+  },
+  {
+   "count": 1,
+   "name": "Jamming Tower",
+   "set": "TWM",
+   "number": "153",
+   "pool_index": 2134
+  },
+  {
+   "count": 1,
+   "name": "Gravity Mountain",
+   "set": "SSP",
+   "number": "177",
+   "pool_index": 2112
+  },
+  {
+   "count": 15,
+   "name": "Metal Energy",
+   "set": "MEE",
+   "number": "16",
+   "pool_index": 28
+  }
+ ]
+}

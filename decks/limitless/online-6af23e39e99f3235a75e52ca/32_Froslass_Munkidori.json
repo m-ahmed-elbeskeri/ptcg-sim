@@ -1,0 +1,204 @@
+{
+ "placing": 32,
+ "archetype": "Froslass Munkidori",
+ "list_id": "online/6af23e39e99f3235a75e52ca/maiku",
+ "event": "Pudding Weekly #21 | an IQ too high?",
+ "cards": [
+  {
+   "count": 4,
+   "name": "Snorunt",
+   "set": "ASC",
+   "number": "46",
+   "pool_index": 1631
+  },
+  {
+   "count": 3,
+   "name": "Froslass",
+   "set": "TWM",
+   "number": "53",
+   "pool_index": 594
+  },
+  {
+   "count": 1,
+   "name": "Mega Froslass ex",
+   "set": "ASC",
+   "number": "47",
+   "pool_index": 1068
+  },
+  {
+   "count": 1,
+   "name": "Glalie",
+   "set": "TWM",
+   "number": "52",
+   "pool_index": 638
+  },
+  {
+   "count": 4,
+   "name": "Munkidori",
+   "set": "TWM",
+   "number": "95",
+   "pool_index": 1198
+  },
+  {
+   "count": 2,
+   "name": "Budew",
+   "set": "ASC",
+   "number": "16",
+   "pool_index": 197
+  },
+  {
+   "count": 1,
+   "name": "Maractus",
+   "set": "JTG",
+   "number": "8",
+   "pool_index": 1005
+  },
+  {
+   "count": 1,
+   "name": "Wellspring Mask Ogerpon ex",
+   "set": "TWM",
+   "number": "64",
+   "pool_index": 1936
+  },
+  {
+   "count": 1,
+   "name": "Fezandipiti ex",
+   "set": "ASC",
+   "number": "142",
+   "pool_index": 547
+  },
+  {
+   "count": 1,
+   "name": "Meowth ex",
+   "set": "POR",
+   "number": "62",
+   "pool_index": 1125
+  },
+  {
+   "count": 1,
+   "name": "Shaymin",
+   "set": "DRI",
+   "number": "10",
+   "pool_index": 1549
+  },
+  {
+   "count": 4,
+   "name": "Team Rocket's Petrel",
+   "set": "DRI",
+   "number": "176",
+   "pool_index": 2244
+  },
+  {
+   "count": 4,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 4,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 2,
+   "name": "Crispin",
+   "set": "SCR",
+   "number": "133",
+   "pool_index": 2065
+  },
+  {
+   "count": 1,
+   "name": "Lucian",
+   "set": "TWM",
+   "number": "157",
+   "pool_index": 2157
+  },
+  {
+   "count": 3,
+   "name": "Poké Pad",
+   "set": "POR",
+   "number": "81",
+   "pool_index": 2190
+  },
+  {
+   "count": 3,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 2,
+   "name": "Night Stretcher",
+   "set": "ASC",
+   "number": "196",
+   "pool_index": 2177
+  },
+  {
+   "count": 2,
+   "name": "Buddy-Buddy Poffin",
+   "set": "TEF",
+   "number": "144",
+   "pool_index": 2046
+  },
+  {
+   "count": 1,
+   "name": "Secret Box",
+   "set": "TWM",
+   "number": "163",
+   "pool_index": 2222
+  },
+  {
+   "count": 1,
+   "name": "Special Red Card",
+   "set": "CRI",
+   "number": "82",
+   "pool_index": 2224
+  },
+  {
+   "count": 1,
+   "name": "Energy Search",
+   "set": "POR",
+   "number": "72",
+   "pool_index": 2088
+  },
+  {
+   "count": 2,
+   "name": "Air Balloon",
+   "set": "ASC",
+   "number": "181",
+   "pool_index": 2014
+  },
+  {
+   "count": 1,
+   "name": "Team Rocket's Watchtower",
+   "set": "DRI",
+   "number": "180",
+   "pool_index": 2248
+  },
+  {
+   "count": 1,
+   "name": "Team Rocket's Factory",
+   "set": "DRI",
+   "number": "173",
+   "pool_index": 2240
+  },
+  {
+   "count": 5,
+   "name": "Darkness Energy",
+   "set": "MEE",
+   "number": "15",
+   "pool_index": 14
+  },
+  {
+   "count": 3,
+   "name": "Water Energy",
+   "set": "MEE",
+   "number": "11",
+   "pool_index": 41
+  }
+ ]
+}

@@ -1,0 +1,183 @@
+{
+ "placing": 0,
+ "archetype": "Mega Excadrill",
+ "list_id": "online/6ae901a50c463890f3049d40/awsomeguy1975",
+ "event": "Sunny's Weekly #281 My Friend Rayquaza :D",
+ "cards": [
+  {
+   "count": 4,
+   "name": "Beldum",
+   "set": "TEF",
+   "number": "113",
+   "pool_index": 148
+  },
+  {
+   "count": 4,
+   "name": "Metang",
+   "set": "TEF",
+   "number": "114",
+   "pool_index": 1132
+  },
+  {
+   "count": 1,
+   "name": "Metagross",
+   "set": "CRI",
+   "number": "61",
+   "pool_index": 1127
+  },
+  {
+   "count": 3,
+   "name": "Drilbur",
+   "set": "PBL",
+   "number": "46",
+   "pool_index": 425
+  },
+  {
+   "count": 2,
+   "name": "Mega Excadrill ex",
+   "set": "PBL",
+   "number": "65",
+   "pool_index": 1064
+  },
+  {
+   "count": 2,
+   "name": "Genesect ex",
+   "set": "BLK",
+   "number": "67",
+   "pool_index": 622
+  },
+  {
+   "count": 1,
+   "name": "Psyduck",
+   "set": "ASC",
+   "number": "39",
+   "pool_index": 1400
+  },
+  {
+   "count": 1,
+   "name": "Fezandipiti ex",
+   "set": "ASC",
+   "number": "142",
+   "pool_index": 547
+  },
+  {
+   "count": 1,
+   "name": "Budew",
+   "set": "ASC",
+   "number": "16",
+   "pool_index": 197
+  },
+  {
+   "count": 3,
+   "name": "Team Rocket's Petrel",
+   "set": "DRI",
+   "number": "176",
+   "pool_index": 2244
+  },
+  {
+   "count": 2,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 1,
+   "name": "Xerosic's Machinations",
+   "set": "SFA",
+   "number": "64",
+   "pool_index": 2264
+  },
+  {
+   "count": 1,
+   "name": "Kieran",
+   "set": "TWM",
+   "number": "154",
+   "pool_index": 2141
+  },
+  {
+   "count": 1,
+   "name": "Judge",
+   "set": "POR",
+   "number": "76",
+   "pool_index": 2138
+  },
+  {
+   "count": 1,
+   "name": "Philippe",
+   "set": "CRI",
+   "number": "79",
+   "pool_index": 2187
+  },
+  {
+   "count": 4,
+   "name": "Team Rocket's Transceiver",
+   "set": "DRI",
+   "number": "178",
+   "pool_index": 2246
+  },
+  {
+   "count": 3,
+   "name": "Pokégear 3.0",
+   "set": "SVI",
+   "number": "186",
+   "pool_index": 2192
+  },
+  {
+   "count": 2,
+   "name": "Jumbo Ice Cream",
+   "set": "PFL",
+   "number": "91",
+   "pool_index": 2140
+  },
+  {
+   "count": 1,
+   "name": "Energy Recycler",
+   "set": "DRI",
+   "number": "164",
+   "pool_index": 2085
+  },
+  {
+   "count": 1,
+   "name": "Special Red Card",
+   "set": "CRI",
+   "number": "82",
+   "pool_index": 2224
+  },
+  {
+   "count": 1,
+   "name": "Switch",
+   "set": "MEG",
+   "number": "130",
+   "pool_index": 2232
+  },
+  {
+   "count": 1,
+   "name": "Precious Trolley",
+   "set": "SSP",
+   "number": "185",
+   "pool_index": 2199
+  },
+  {
+   "count": 2,
+   "name": "Battle Cage",
+   "set": "PFL",
+   "number": "85",
+   "pool_index": 2033
+  },
+  {
+   "count": 1,
+   "name": "Gravity Mountain",
+   "set": "SSP",
+   "number": "177",
+   "pool_index": 2112
+  },
+  {
+   "count": 16,
+   "name": "Metal Energy",
+   "set": "MEE",
+   "number": "16",
+   "pool_index": 28
+  }
+ ]
+}

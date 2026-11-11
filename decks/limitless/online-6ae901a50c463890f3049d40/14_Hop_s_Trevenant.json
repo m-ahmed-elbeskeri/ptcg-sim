@@ -1,0 +1,183 @@
+{
+ "placing": 14,
+ "archetype": "Hop's Trevenant",
+ "list_id": "online/6ae901a50c463890f3049d40/jg_tatt2",
+ "event": "Sunny's Weekly #281 My Friend Rayquaza :D",
+ "cards": [
+  {
+   "count": 4,
+   "name": "Hop's Phantump",
+   "set": "ASC",
+   "number": "95",
+   "pool_index": 759
+  },
+  {
+   "count": 3,
+   "name": "Hop's Trevenant",
+   "set": "ASC",
+   "number": "96",
+   "pool_index": 765
+  },
+  {
+   "count": 2,
+   "name": "Hop's Snorlax",
+   "set": "JTG",
+   "number": "117",
+   "pool_index": 764
+  },
+  {
+   "count": 1,
+   "name": "Hop's Wooloo",
+   "set": "JTG",
+   "number": "135",
+   "pool_index": 766
+  },
+  {
+   "count": 1,
+   "name": "Hop's Dubwool",
+   "set": "JTG",
+   "number": "136",
+   "pool_index": 758
+  },
+  {
+   "count": 1,
+   "name": "Shaymin",
+   "set": "DRI",
+   "number": "10",
+   "pool_index": 1549
+  },
+  {
+   "count": 1,
+   "name": "Lillie's Clefairy ex",
+   "set": "JTG",
+   "number": "56",
+   "pool_index": 927
+  },
+  {
+   "count": 1,
+   "name": "Hop's Cramorant",
+   "set": "JTG",
+   "number": "138",
+   "pool_index": 757
+  },
+  {
+   "count": 4,
+   "name": "Team Rocket's Petrel",
+   "set": "DRI",
+   "number": "176",
+   "pool_index": 2244
+  },
+  {
+   "count": 4,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 2,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 2,
+   "name": "Kieran",
+   "set": "TWM",
+   "number": "154",
+   "pool_index": 2141
+  },
+  {
+   "count": 2,
+   "name": "Hassel",
+   "set": "TWM",
+   "number": "151",
+   "pool_index": 2121
+  },
+  {
+   "count": 1,
+   "name": "Eri",
+   "set": "TEF",
+   "number": "146",
+   "pool_index": 2094
+  },
+  {
+   "count": 1,
+   "name": "Xerosic's Machinations",
+   "set": "SFA",
+   "number": "64",
+   "pool_index": 2264
+  },
+  {
+   "count": 4,
+   "name": "Poké Pad",
+   "set": "POR",
+   "number": "81",
+   "pool_index": 2190
+  },
+  {
+   "count": 3,
+   "name": "Pokégear 3.0",
+   "set": "SVI",
+   "number": "186",
+   "pool_index": 2192
+  },
+  {
+   "count": 2,
+   "name": "Hop's Bag",
+   "set": "JTG",
+   "number": "147",
+   "pool_index": 2126
+  },
+  {
+   "count": 2,
+   "name": "Night Stretcher",
+   "set": "ASC",
+   "number": "196",
+   "pool_index": 2177
+  },
+  {
+   "count": 2,
+   "name": "Switch",
+   "set": "MEG",
+   "number": "130",
+   "pool_index": 2232
+  },
+  {
+   "count": 1,
+   "name": "Secret Box",
+   "set": "TWM",
+   "number": "163",
+   "pool_index": 2222
+  },
+  {
+   "count": 4,
+   "name": "Hop's Choice Band",
+   "set": "JTG",
+   "number": "148",
+   "pool_index": 2127
+  },
+  {
+   "count": 4,
+   "name": "Postwick",
+   "set": "JTG",
+   "number": "154",
+   "pool_index": 2196
+  },
+  {
+   "count": 4,
+   "name": "Mist Energy",
+   "set": "TEF",
+   "number": "161",
+   "pool_index": 29
+  },
+  {
+   "count": 4,
+   "name": "Telepathic Psychic Energy",
+   "set": "POR",
+   "number": "88",
+   "pool_index": 39
+  }
+ ]
+}

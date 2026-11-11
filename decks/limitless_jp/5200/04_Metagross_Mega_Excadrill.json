@@ -1,0 +1,163 @@
+{
+ "placing": 4,
+ "archetype": "Metagross Mega Excadrill",
+ "list_id": "jp/77414",
+ "event": "City League Saitama 11/07",
+ "date": "2026-11-07",
+ "cards": [
+  {
+   "count": 4,
+   "name": "Beldum",
+   "set": "TEF",
+   "number": "113",
+   "pool_index": 148
+  },
+  {
+   "count": 4,
+   "name": "Metang",
+   "set": "TEF",
+   "number": "114",
+   "pool_index": 1132
+  },
+  {
+   "count": 2,
+   "name": "Metagross",
+   "set": "CRI",
+   "number": "61",
+   "pool_index": 1127
+  },
+  {
+   "count": 3,
+   "name": "Drilbur",
+   "set": "PBL",
+   "number": "46",
+   "pool_index": 425
+  },
+  {
+   "count": 2,
+   "name": "Mega Excadrill ex",
+   "set": "PBL",
+   "number": "65",
+   "pool_index": 1064
+  },
+  {
+   "count": 2,
+   "name": "Genesect ex",
+   "set": "BLK",
+   "number": "67",
+   "pool_index": 622
+  },
+  {
+   "count": 1,
+   "name": "Fezandipiti ex",
+   "set": "ASC",
+   "number": "142",
+   "pool_index": 547
+  },
+  {
+   "count": 4,
+   "name": "Team Rocket's Petrel",
+   "set": "DRI",
+   "number": "176",
+   "pool_index": 2244
+  },
+  {
+   "count": 3,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 2,
+   "name": "Judge",
+   "set": "POR",
+   "number": "76",
+   "pool_index": 2138
+  },
+  {
+   "count": 1,
+   "name": "Kieran",
+   "set": "TWM",
+   "number": "154",
+   "pool_index": 2141
+  },
+  {
+   "count": 4,
+   "name": "Team Rocket's Transceiver",
+   "set": "DRI",
+   "number": "178",
+   "pool_index": 2246
+  },
+  {
+   "count": 3,
+   "name": "Pokégear 3.0",
+   "set": "SVI",
+   "number": "186",
+   "pool_index": 2192
+  },
+  {
+   "count": 2,
+   "name": "Buddy-Buddy Poffin",
+   "set": "TEF",
+   "number": "144",
+   "pool_index": 2046
+  },
+  {
+   "count": 1,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 1,
+   "name": "Energy Recycler",
+   "set": "DRI",
+   "number": "164",
+   "pool_index": 2085
+  },
+  {
+   "count": 1,
+   "name": "Night Stretcher",
+   "set": "ASC",
+   "number": "196",
+   "pool_index": 2177
+  },
+  {
+   "count": 1,
+   "name": "Special Red Card",
+   "set": "CRI",
+   "number": "82",
+   "pool_index": 2224
+  },
+  {
+   "count": 1,
+   "name": "Precious Trolley",
+   "set": "SSP",
+   "number": "185",
+   "pool_index": 2199
+  },
+  {
+   "count": 1,
+   "name": "Gravity Mountain",
+   "set": "SSP",
+   "number": "177",
+   "pool_index": 2112
+  },
+  {
+   "count": 1,
+   "name": "Jamming Tower",
+   "set": "TWM",
+   "number": "153",
+   "pool_index": 2134
+  },
+  {
+   "count": 16,
+   "name": "Metal Energy",
+   "set": "MEE",
+   "number": "16",
+   "pool_index": 28
+  }
+ ]
+}

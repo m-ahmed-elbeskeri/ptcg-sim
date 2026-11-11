@@ -1,0 +1,170 @@
+{
+ "placing": 4,
+ "archetype": "Mega Meganium Ogerpon",
+ "list_id": "jp/77942",
+ "event": "City League Kagoshima 11/08",
+ "date": "2026-11-08",
+ "cards": [
+  {
+   "count": 4,
+   "name": "Teal Mask Ogerpon ex",
+   "set": "TWM",
+   "number": "25",
+   "pool_index": 1727
+  },
+  {
+   "count": 3,
+   "name": "Chikorita",
+   "set": "ASC",
+   "number": "8",
+   "pool_index": 271
+  },
+  {
+   "count": 3,
+   "name": "Bayleef",
+   "set": "MEG",
+   "number": "9",
+   "pool_index": 140
+  },
+  {
+   "count": 2,
+   "name": "Meganium",
+   "set": "MEG",
+   "number": "10",
+   "pool_index": 1109
+  },
+  {
+   "count": 1,
+   "name": "Mega Meganium ex",
+   "set": "ASC",
+   "number": "10",
+   "pool_index": 1094
+  },
+  {
+   "count": 2,
+   "name": "Bulbasaur",
+   "set": "MEG",
+   "number": "1",
+   "pool_index": 201
+  },
+  {
+   "count": 2,
+   "name": "Ivysaur",
+   "set": "MEG",
+   "number": "2",
+   "pool_index": 818
+  },
+  {
+   "count": 2,
+   "name": "Mega Venusaur ex",
+   "set": "MEG",
+   "number": "3",
+   "pool_index": 1103
+  },
+  {
+   "count": 2,
+   "name": "Meowth ex",
+   "set": "POR",
+   "number": "62",
+   "pool_index": 1125
+  },
+  {
+   "count": 1,
+   "name": "Celebi",
+   "set": "MEG",
+   "number": "12",
+   "pool_index": 224
+  },
+  {
+   "count": 1,
+   "name": "Fezandipiti ex",
+   "set": "ASC",
+   "number": "142",
+   "pool_index": 547
+  },
+  {
+   "count": 4,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 2,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 1,
+   "name": "Lana's Aid",
+   "set": "TWM",
+   "number": "155",
+   "pool_index": 2144
+  },
+  {
+   "count": 1,
+   "name": "Judge",
+   "set": "POR",
+   "number": "76",
+   "pool_index": 2138
+  },
+  {
+   "count": 1,
+   "name": "Wally's Compassion",
+   "set": "MEG",
+   "number": "132",
+   "pool_index": 2262
+  },
+  {
+   "count": 4,
+   "name": "Bug Catching Set",
+   "set": "TWM",
+   "number": "143",
+   "pool_index": 2047
+  },
+  {
+   "count": 4,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 2,
+   "name": "Poké Pad",
+   "set": "POR",
+   "number": "81",
+   "pool_index": 2190
+  },
+  {
+   "count": 1,
+   "name": "Unfair Stamp",
+   "set": "TWM",
+   "number": "165",
+   "pool_index": 2259
+  },
+  {
+   "count": 1,
+   "name": "Special Red Card",
+   "set": "CRI",
+   "number": "82",
+   "pool_index": 2224
+  },
+  {
+   "count": 4,
+   "name": "Forest of Vitality",
+   "set": "MEG",
+   "number": "117",
+   "pool_index": 2102
+  },
+  {
+   "count": 12,
+   "name": "Grass Energy",
+   "set": "MEE",
+   "number": "9",
+   "pool_index": 19
+  }
+ ]
+}

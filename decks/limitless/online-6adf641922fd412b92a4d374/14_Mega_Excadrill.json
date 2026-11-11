@@ -1,0 +1,162 @@
+{
+ "placing": 14,
+ "archetype": "Mega Excadrill",
+ "list_id": "online/6adf641922fd412b92a4d374/fenrier33",
+ "event": "🏛💫 Card Temple Weekly Battles #83",
+ "cards": [
+  {
+   "count": 4,
+   "name": "Beldum",
+   "set": "CRI",
+   "number": "59",
+   "pool_index": 146
+  },
+  {
+   "count": 4,
+   "name": "Metang",
+   "set": "TEF",
+   "number": "114",
+   "pool_index": 1132
+  },
+  {
+   "count": 1,
+   "name": "Metagross",
+   "set": "CRI",
+   "number": "61",
+   "pool_index": 1127
+  },
+  {
+   "count": 3,
+   "name": "Drilbur",
+   "set": "PBL",
+   "number": "46",
+   "pool_index": 425
+  },
+  {
+   "count": 2,
+   "name": "Mega Excadrill ex",
+   "set": "PBL",
+   "number": "65",
+   "pool_index": 1064
+  },
+  {
+   "count": 2,
+   "name": "Genesect ex",
+   "set": "BLK",
+   "number": "67",
+   "pool_index": 622
+  },
+  {
+   "count": 1,
+   "name": "Mega Skarmory ex",
+   "set": "POR",
+   "number": "55",
+   "pool_index": 1099
+  },
+  {
+   "count": 1,
+   "name": "Shaymin",
+   "set": "DRI",
+   "number": "10",
+   "pool_index": 1549
+  },
+  {
+   "count": 1,
+   "name": "Psyduck",
+   "set": "ASC",
+   "number": "39",
+   "pool_index": 1400
+  },
+  {
+   "count": 1,
+   "name": "Mew ex",
+   "set": "30C",
+   "number": "66",
+   "pool_index": 1135
+  },
+  {
+   "count": 4,
+   "name": "Team Rocket's Petrel",
+   "set": "DRI",
+   "number": "176",
+   "pool_index": 2244
+  },
+  {
+   "count": 3,
+   "name": "Brock's Scouting",
+   "set": "JTG",
+   "number": "146",
+   "pool_index": 2045
+  },
+  {
+   "count": 2,
+   "name": "Judge",
+   "set": "POR",
+   "number": "76",
+   "pool_index": 2138
+  },
+  {
+   "count": 2,
+   "name": "Kieran",
+   "set": "TWM",
+   "number": "154",
+   "pool_index": 2141
+  },
+  {
+   "count": 2,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 4,
+   "name": "Buddy-Buddy Poffin",
+   "set": "TEF",
+   "number": "144",
+   "pool_index": 2046
+  },
+  {
+   "count": 2,
+   "name": "Jumbo Ice Cream",
+   "set": "PFL",
+   "number": "91",
+   "pool_index": 2140
+  },
+  {
+   "count": 2,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 1,
+   "name": "Energy Recycler",
+   "set": "DRI",
+   "number": "164",
+   "pool_index": 2085
+  },
+  {
+   "count": 1,
+   "name": "Special Red Card",
+   "set": "CRI",
+   "number": "82",
+   "pool_index": 2224
+  },
+  {
+   "count": 1,
+   "name": "Hero's Cape",
+   "set": "TEF",
+   "number": "152",
+   "pool_index": 2123
+  },
+  {
+   "count": 16,
+   "name": "Metal Energy",
+   "set": "MEE",
+   "number": "16",
+   "pool_index": 28
+  }
+ ]
+}

@@ -1,0 +1,184 @@
+{
+ "placing": 3,
+ "archetype": "Thwackey Seaking",
+ "list_id": "jp/77140",
+ "event": "City League Fukui 11/03",
+ "date": "2026-11-03",
+ "cards": [
+  {
+   "count": 4,
+   "name": "Grookey",
+   "set": "TWM",
+   "number": "14",
+   "pool_index": 687
+  },
+  {
+   "count": 4,
+   "name": "Thwackey",
+   "set": "TWM",
+   "number": "15",
+   "pool_index": 1792
+  },
+  {
+   "count": 3,
+   "name": "Goldeen",
+   "set": "TWM",
+   "number": "44",
+   "pool_index": 651
+  },
+  {
+   "count": 1,
+   "name": "Goldeen",
+   "set": "PBL",
+   "number": "13",
+   "pool_index": 650
+  },
+  {
+   "count": 3,
+   "name": "Seaking",
+   "set": "PRE",
+   "number": "21",
+   "pool_index": 1528
+  },
+  {
+   "count": 1,
+   "name": "Applin",
+   "set": "TWM",
+   "number": "17",
+   "pool_index": 86
+  },
+  {
+   "count": 1,
+   "name": "Applin",
+   "set": "TWM",
+   "number": "126",
+   "pool_index": 87
+  },
+  {
+   "count": 2,
+   "name": "Dipplin",
+   "set": "TWM",
+   "number": "18",
+   "pool_index": 400
+  },
+  {
+   "count": 1,
+   "name": "Shaymin",
+   "set": "DRI",
+   "number": "10",
+   "pool_index": 1549
+  },
+  {
+   "count": 1,
+   "name": "Meowth ex",
+   "set": "POR",
+   "number": "62",
+   "pool_index": 1125
+  },
+  {
+   "count": 3,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 3,
+   "name": "Gladion's Final Battle",
+   "set": "PBL",
+   "number": "77",
+   "pool_index": 2107
+  },
+  {
+   "count": 1,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 4,
+   "name": "Buddy-Buddy Poffin",
+   "set": "TEF",
+   "number": "144",
+   "pool_index": 2046
+  },
+  {
+   "count": 4,
+   "name": "Poké Pad",
+   "set": "POR",
+   "number": "81",
+   "pool_index": 2190
+  },
+  {
+   "count": 4,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 1,
+   "name": "Night Stretcher",
+   "set": "ASC",
+   "number": "196",
+   "pool_index": 2177
+  },
+  {
+   "count": 1,
+   "name": "Sacred Ash",
+   "set": "DRI",
+   "number": "168",
+   "pool_index": 2217
+  },
+  {
+   "count": 1,
+   "name": "Pokémon Catcher",
+   "set": "POR",
+   "number": "82",
+   "pool_index": 2194
+  },
+  {
+   "count": 1,
+   "name": "Secret Box",
+   "set": "TWM",
+   "number": "163",
+   "pool_index": 2222
+  },
+  {
+   "count": 3,
+   "name": "Air Balloon",
+   "set": "ASC",
+   "number": "181",
+   "pool_index": 2014
+  },
+  {
+   "count": 3,
+   "name": "Brave Bangle",
+   "set": "WHT",
+   "number": "80",
+   "pool_index": 2042
+  },
+  {
+   "count": 4,
+   "name": "Festival Grounds",
+   "set": "TWM",
+   "number": "149",
+   "pool_index": 2099
+  },
+  {
+   "count": 4,
+   "name": "Mist Energy",
+   "set": "TEF",
+   "number": "161",
+   "pool_index": 29
+  },
+  {
+   "count": 2,
+   "name": "Grass Energy",
+   "set": "MEE",
+   "number": "9",
+   "pool_index": 19
+  }
+ ]
+}

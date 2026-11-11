@@ -1,0 +1,169 @@
+{
+ "placing": 30,
+ "archetype": "Iron Thorns",
+ "list_id": "online/6af23e39e99f3235a75e52ca/holo_the_wolf",
+ "event": "Pudding Weekly #21 | an IQ too high?",
+ "cards": [
+  {
+   "count": 4,
+   "name": "Iron Thorns ex",
+   "set": "TWM",
+   "number": "77",
+   "pool_index": 814
+  },
+  {
+   "count": 4,
+   "name": "Aarune",
+   "set": "DLR",
+   "number": "89",
+   "pool_index": 2008
+  },
+  {
+   "count": 4,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 3,
+   "name": "Judge",
+   "set": "POR",
+   "number": "76",
+   "pool_index": 2138
+  },
+  {
+   "count": 3,
+   "name": "Crispin",
+   "set": "SCR",
+   "number": "133",
+   "pool_index": 2065
+  },
+  {
+   "count": 3,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 1,
+   "name": "Team Rocket's Petrel",
+   "set": "DRI",
+   "number": "176",
+   "pool_index": 2244
+  },
+  {
+   "count": 1,
+   "name": "Xerosic's Machinations",
+   "set": "SFA",
+   "number": "64",
+   "pool_index": 2264
+  },
+  {
+   "count": 1,
+   "name": "Colress's Tenacity",
+   "set": "SFA",
+   "number": "57",
+   "pool_index": 2059
+  },
+  {
+   "count": 4,
+   "name": "Crushing Hammer",
+   "set": "POR",
+   "number": "71",
+   "pool_index": 2067
+  },
+  {
+   "count": 4,
+   "name": "Pokégear 3.0",
+   "set": "SVI",
+   "number": "186",
+   "pool_index": 2192
+  },
+  {
+   "count": 2,
+   "name": "Adventure Lantern",
+   "set": "DLR",
+   "number": "90",
+   "pool_index": 2012
+  },
+  {
+   "count": 2,
+   "name": "Jumbo Ice Cream",
+   "set": "PFL",
+   "number": "91",
+   "pool_index": 2140
+  },
+  {
+   "count": 1,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 1,
+   "name": "Hero's Cape",
+   "set": "TEF",
+   "number": "152",
+   "pool_index": 2123
+  },
+  {
+   "count": 2,
+   "name": "Legendary Pyroduct",
+   "set": "DLR",
+   "number": "94",
+   "pool_index": 2146
+  },
+  {
+   "count": 2,
+   "name": "Legendary Pyroduct",
+   "set": "DLR",
+   "number": "95",
+   "pool_index": 2146
+  },
+  {
+   "count": 2,
+   "name": "Nighttime Mine",
+   "set": "ASC",
+   "number": "197",
+   "pool_index": 2178
+  },
+  {
+   "count": 1,
+   "name": "Team Rocket's Watchtower",
+   "set": "DRI",
+   "number": "180",
+   "pool_index": 2248
+  },
+  {
+   "count": 4,
+   "name": "Voltaic Lightning Energy",
+   "set": "PBL",
+   "number": "84",
+   "pool_index": 40
+  },
+  {
+   "count": 4,
+   "name": "Lightning Energy",
+   "set": "MEE",
+   "number": "12",
+   "pool_index": 25
+  },
+  {
+   "count": 4,
+   "name": "Fire Energy",
+   "set": "MEE",
+   "number": "10",
+   "pool_index": 18
+  },
+  {
+   "count": 3,
+   "name": "Mist Energy",
+   "set": "TEF",
+   "number": "161",
+   "pool_index": 29
+  }
+ ]
+}

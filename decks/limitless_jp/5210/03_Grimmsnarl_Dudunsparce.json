@@ -1,0 +1,177 @@
+{
+ "placing": 3,
+ "archetype": "Grimmsnarl Dudunsparce",
+ "list_id": "jp/77529",
+ "event": "City League Mie 11/07",
+ "date": "2026-11-07",
+ "cards": [
+  {
+   "count": 4,
+   "name": "Munkidori",
+   "set": "TWM",
+   "number": "95",
+   "pool_index": 1198
+  },
+  {
+   "count": 3,
+   "name": "Marnie's Impidimp",
+   "set": "DRI",
+   "number": "134",
+   "pool_index": 1014
+  },
+  {
+   "count": 2,
+   "name": "Marnie's Morgrem",
+   "set": "DRI",
+   "number": "135",
+   "pool_index": 1016
+  },
+  {
+   "count": 2,
+   "name": "Marnie's Grimmsnarl ex",
+   "set": "DRI",
+   "number": "136",
+   "pool_index": 1013
+  },
+  {
+   "count": 2,
+   "name": "Snorunt",
+   "set": "ASC",
+   "number": "46",
+   "pool_index": 1631
+  },
+  {
+   "count": 2,
+   "name": "Froslass",
+   "set": "TWM",
+   "number": "53",
+   "pool_index": 594
+  },
+  {
+   "count": 2,
+   "name": "Dunsparce",
+   "set": "JTG",
+   "number": "120",
+   "pool_index": 440
+  },
+  {
+   "count": 1,
+   "name": "Dudunsparce ex",
+   "set": "JTG",
+   "number": "121",
+   "pool_index": 439
+  },
+  {
+   "count": 1,
+   "name": "Dudunsparce",
+   "set": "TEF",
+   "number": "129",
+   "pool_index": 438
+  },
+  {
+   "count": 1,
+   "name": "Yveltal",
+   "set": "MEG",
+   "number": "88",
+   "pool_index": 1967
+  },
+  {
+   "count": 1,
+   "name": "Budew",
+   "set": "ASC",
+   "number": "16",
+   "pool_index": 197
+  },
+  {
+   "count": 1,
+   "name": "Bloodmoon Ursaluna ex",
+   "set": "TWM",
+   "number": "141",
+   "pool_index": 165
+  },
+  {
+   "count": 4,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 3,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 3,
+   "name": "Dawn",
+   "set": "PFL",
+   "number": "87",
+   "pool_index": 2073
+  },
+  {
+   "count": 4,
+   "name": "Poké Pad",
+   "set": "POR",
+   "number": "81",
+   "pool_index": 2190
+  },
+  {
+   "count": 3,
+   "name": "Buddy-Buddy Poffin",
+   "set": "TEF",
+   "number": "144",
+   "pool_index": 2046
+  },
+  {
+   "count": 3,
+   "name": "Rare Candy",
+   "set": "MEG",
+   "number": "125",
+   "pool_index": 2205
+  },
+  {
+   "count": 2,
+   "name": "Night Stretcher",
+   "set": "ASC",
+   "number": "196",
+   "pool_index": 2177
+  },
+  {
+   "count": 1,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 1,
+   "name": "Special Red Card",
+   "set": "CRI",
+   "number": "82",
+   "pool_index": 2224
+  },
+  {
+   "count": 1,
+   "name": "Unfair Stamp",
+   "set": "TWM",
+   "number": "165",
+   "pool_index": 2259
+  },
+  {
+   "count": 4,
+   "name": "Spikemuth Gym",
+   "set": "DRI",
+   "number": "169",
+   "pool_index": 2225
+  },
+  {
+   "count": 9,
+   "name": "Darkness Energy",
+   "set": "MEE",
+   "number": "15",
+   "pool_index": 14
+  }
+ ]
+}

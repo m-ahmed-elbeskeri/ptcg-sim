@@ -1,0 +1,169 @@
+{
+ "placing": 48,
+ "archetype": "Archaludon",
+ "list_id": "online/6af1fd6de99f3235a75e4db2/iraqinrainbow",
+ "event": "Team Corna Weekly November #1",
+ "cards": [
+  {
+   "count": 3,
+   "name": "Beldum",
+   "set": "TEF",
+   "number": "113",
+   "pool_index": 148
+  },
+  {
+   "count": 3,
+   "name": "Metang",
+   "set": "TEF",
+   "number": "114",
+   "pool_index": 1132
+  },
+  {
+   "count": 2,
+   "name": "Metagross",
+   "set": "CRI",
+   "number": "61",
+   "pool_index": 1127
+  },
+  {
+   "count": 2,
+   "name": "Duraludon",
+   "set": "SCR",
+   "number": "106",
+   "pool_index": 445
+  },
+  {
+   "count": 2,
+   "name": "Archaludon ex",
+   "set": "SSP",
+   "number": "130",
+   "pool_index": 95
+  },
+  {
+   "count": 2,
+   "name": "Mega Kangaskhan ex",
+   "set": "MEG",
+   "number": "104",
+   "pool_index": 1083
+  },
+  {
+   "count": 2,
+   "name": "Genesect ex",
+   "set": "BLK",
+   "number": "67",
+   "pool_index": 622
+  },
+  {
+   "count": 2,
+   "name": "Talonflame ex",
+   "set": "DLR",
+   "number": "88",
+   "pool_index": 1708
+  },
+  {
+   "count": 1,
+   "name": "Drilbur",
+   "set": "PBL",
+   "number": "46",
+   "pool_index": 425
+  },
+  {
+   "count": 1,
+   "name": "Mega Excadrill ex",
+   "set": "PBL",
+   "number": "65",
+   "pool_index": 1064
+  },
+  {
+   "count": 1,
+   "name": "Latias ex",
+   "set": "SSP",
+   "number": "76",
+   "pool_index": 912
+  },
+  {
+   "count": 3,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 3,
+   "name": "Team Rocket's Petrel",
+   "set": "DRI",
+   "number": "176",
+   "pool_index": 2244
+  },
+  {
+   "count": 2,
+   "name": "Acerola's Mischief",
+   "set": "MEG",
+   "number": "113",
+   "pool_index": 2011
+  },
+  {
+   "count": 2,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 2,
+   "name": "Ciphermaniac's Codebreaking",
+   "set": "TEF",
+   "number": "145",
+   "pool_index": 2056
+  },
+  {
+   "count": 2,
+   "name": "Philippe",
+   "set": "CRI",
+   "number": "79",
+   "pool_index": 2187
+  },
+  {
+   "count": 3,
+   "name": "Poké Pad",
+   "set": "POR",
+   "number": "81",
+   "pool_index": 2190
+  },
+  {
+   "count": 2,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 1,
+   "name": "Precious Trolley",
+   "set": "SSP",
+   "number": "185",
+   "pool_index": 2199
+  },
+  {
+   "count": 1,
+   "name": "Special Red Card",
+   "set": "CRI",
+   "number": "82",
+   "pool_index": 2224
+  },
+  {
+   "count": 3,
+   "name": "Battle Cage",
+   "set": "PFL",
+   "number": "85",
+   "pool_index": 2033
+  },
+  {
+   "count": 15,
+   "name": "Metal Energy",
+   "set": "MEE",
+   "number": "16",
+   "pool_index": 28
+  }
+ ]
+}

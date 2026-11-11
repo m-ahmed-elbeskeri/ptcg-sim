@@ -1,0 +1,176 @@
+{
+ "placing": 13,
+ "archetype": "Iron Thorns",
+ "list_id": "online/6ae5e254ae67092a4073fc46/aceleradus",
+ "event": "🇧🇷 Hit Challenge #56 | TCG Live",
+ "cards": [
+  {
+   "count": 4,
+   "name": "Iron Thorns ex",
+   "set": "TWM",
+   "number": "77",
+   "pool_index": 814
+  },
+  {
+   "count": 4,
+   "name": "Aarune",
+   "set": "DLR",
+   "number": "89",
+   "pool_index": 2008
+  },
+  {
+   "count": 4,
+   "name": "Team Rocket's Petrel",
+   "set": "DRI",
+   "number": "176",
+   "pool_index": 2244
+  },
+  {
+   "count": 4,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 4,
+   "name": "Crispin",
+   "set": "SCR",
+   "number": "133",
+   "pool_index": 2065
+  },
+  {
+   "count": 3,
+   "name": "Judge",
+   "set": "POR",
+   "number": "76",
+   "pool_index": 2138
+  },
+  {
+   "count": 1,
+   "name": "Xerosic's Machinations",
+   "set": "SFA",
+   "number": "64",
+   "pool_index": 2264
+  },
+  {
+   "count": 1,
+   "name": "AZ's Tranquility",
+   "set": "CRI",
+   "number": "76",
+   "pool_index": 2007
+  },
+  {
+   "count": 1,
+   "name": "Eri",
+   "set": "TEF",
+   "number": "146",
+   "pool_index": 2094
+  },
+  {
+   "count": 4,
+   "name": "Crushing Hammer",
+   "set": "POR",
+   "number": "71",
+   "pool_index": 2067
+  },
+  {
+   "count": 4,
+   "name": "Jumbo Ice Cream",
+   "set": "PFL",
+   "number": "91",
+   "pool_index": 2140
+  },
+  {
+   "count": 3,
+   "name": "Adventure Lantern",
+   "set": "DLR",
+   "number": "90",
+   "pool_index": 2012
+  },
+  {
+   "count": 1,
+   "name": "Hero's Cape",
+   "set": "TEF",
+   "number": "152",
+   "pool_index": 2123
+  },
+  {
+   "count": 1,
+   "name": "Gravity Gemstone",
+   "set": "SCR",
+   "number": "137",
+   "pool_index": 2111
+  },
+  {
+   "count": 2,
+   "name": "Legendary Pyroduct",
+   "set": "DLR",
+   "number": "94",
+   "pool_index": 2146
+  },
+  {
+   "count": 2,
+   "name": "Legendary Pyroduct",
+   "set": "DLR",
+   "number": "95",
+   "pool_index": 2146
+  },
+  {
+   "count": 1,
+   "name": "Team Rocket's Watchtower",
+   "set": "DRI",
+   "number": "180",
+   "pool_index": 2248
+  },
+  {
+   "count": 1,
+   "name": "Lumiose City",
+   "set": "POR",
+   "number": "77",
+   "pool_index": 2159
+  },
+  {
+   "count": 1,
+   "name": "Team Rocket's Factory",
+   "set": "DRI",
+   "number": "173",
+   "pool_index": 2240
+  },
+  {
+   "count": 4,
+   "name": "Voltaic Lightning Energy",
+   "set": "PBL",
+   "number": "84",
+   "pool_index": 40
+  },
+  {
+   "count": 3,
+   "name": "Lightning Energy",
+   "set": "MEE",
+   "number": "12",
+   "pool_index": 25
+  },
+  {
+   "count": 3,
+   "name": "Fire Energy",
+   "set": "MEE",
+   "number": "10",
+   "pool_index": 18
+  },
+  {
+   "count": 2,
+   "name": "Mist Energy",
+   "set": "TEF",
+   "number": "161",
+   "pool_index": 29
+  },
+  {
+   "count": 2,
+   "name": "Spiky Energy",
+   "set": "JTG",
+   "number": "159",
+   "pool_index": 37
+  }
+ ]
+}

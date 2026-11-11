@@ -1,0 +1,148 @@
+{
+ "placing": 26,
+ "archetype": "Igglybuff",
+ "list_id": "online/6af11320c931f53978d96cfb/zackywelchy",
+ "event": "SEASAC League Challenge #25 (SEASON 6) [50 CODES]",
+ "cards": [
+  {
+   "count": 4,
+   "name": "Ethan's Pichu",
+   "set": "DRI",
+   "number": "71",
+   "pool_index": 512
+  },
+  {
+   "count": 4,
+   "name": "Igglybuff",
+   "set": "30C",
+   "number": "120",
+   "pool_index": 783
+  },
+  {
+   "count": 4,
+   "name": "Poltchageist",
+   "set": "PBL",
+   "number": "5",
+   "pool_index": 1381
+  },
+  {
+   "count": 4,
+   "name": "Tyrogue",
+   "set": "MEG",
+   "number": "71",
+   "pool_index": 1862
+  },
+  {
+   "count": 4,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 4,
+   "name": "Team Rocket's Petrel",
+   "set": "DRI",
+   "number": "176",
+   "pool_index": 2244
+  },
+  {
+   "count": 4,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 2,
+   "name": "Brock's Scouting",
+   "set": "JTG",
+   "number": "146",
+   "pool_index": 2045
+  },
+  {
+   "count": 2,
+   "name": "Black Belt's Training",
+   "set": "JTG",
+   "number": "143",
+   "pool_index": 2037
+  },
+  {
+   "count": 1,
+   "name": "Lana's Aid",
+   "set": "TWM",
+   "number": "155",
+   "pool_index": 2144
+  },
+  {
+   "count": 4,
+   "name": "Night Stretcher",
+   "set": "ASC",
+   "number": "196",
+   "pool_index": 2177
+  },
+  {
+   "count": 4,
+   "name": "Buddy-Buddy Poffin",
+   "set": "TEF",
+   "number": "144",
+   "pool_index": 2046
+  },
+  {
+   "count": 4,
+   "name": "Poké Pad",
+   "set": "POR",
+   "number": "81",
+   "pool_index": 2190
+  },
+  {
+   "count": 2,
+   "name": "Pokémon Catcher",
+   "set": "POR",
+   "number": "82",
+   "pool_index": 2194
+  },
+  {
+   "count": 2,
+   "name": "Tool Scrapper",
+   "set": "ASC",
+   "number": "212",
+   "pool_index": 2253
+  },
+  {
+   "count": 1,
+   "name": "Special Red Card",
+   "set": "CRI",
+   "number": "82",
+   "pool_index": 2224
+  },
+  {
+   "count": 1,
+   "name": "Sacred Ash",
+   "set": "DRI",
+   "number": "168",
+   "pool_index": 2217
+  },
+  {
+   "count": 4,
+   "name": "Brave Bangle",
+   "set": "WHT",
+   "number": "80",
+   "pool_index": 2042
+  },
+  {
+   "count": 1,
+   "name": "Maximum Belt",
+   "set": "TEF",
+   "number": "154",
+   "pool_index": 2163
+  },
+  {
+   "count": 4,
+   "name": "Battle Cage",
+   "set": "PFL",
+   "number": "85",
+   "pool_index": 2033
+  }
+ ]
+}

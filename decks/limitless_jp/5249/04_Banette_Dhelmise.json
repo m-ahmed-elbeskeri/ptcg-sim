@@ -1,0 +1,191 @@
+{
+ "placing": 4,
+ "archetype": "Banette Dhelmise",
+ "list_id": "jp/78023",
+ "event": "City League Aichi 11/07",
+ "date": "2026-11-07",
+ "cards": [
+  {
+   "count": 4,
+   "name": "Shuppet",
+   "set": "PBL",
+   "number": "33",
+   "pool_index": 1568
+  },
+  {
+   "count": 3,
+   "name": "Banette",
+   "set": "PBL",
+   "number": "34",
+   "pool_index": 132
+  },
+  {
+   "count": 4,
+   "name": "Dhelmise",
+   "set": "PBL",
+   "number": "39",
+   "pool_index": 389
+  },
+  {
+   "count": 2,
+   "name": "Poltchageist",
+   "set": "PBL",
+   "number": "5",
+   "pool_index": 1381
+  },
+  {
+   "count": 2,
+   "name": "Sinistcha",
+   "set": "PBL",
+   "number": "6",
+   "pool_index": 1578
+  },
+  {
+   "count": 1,
+   "name": "Genesect",
+   "set": "SFA",
+   "number": "40",
+   "pool_index": 621
+  },
+  {
+   "count": 1,
+   "name": "Shaymin",
+   "set": "DRI",
+   "number": "10",
+   "pool_index": 1549
+  },
+  {
+   "count": 1,
+   "name": "Patrat",
+   "set": "CRI",
+   "number": "70",
+   "pool_index": 1303
+  },
+  {
+   "count": 1,
+   "name": "Yveltal",
+   "set": "30C",
+   "number": "100",
+   "pool_index": 1966
+  },
+  {
+   "count": 1,
+   "name": "Bloodmoon Ursaluna ex",
+   "set": "TWM",
+   "number": "141",
+   "pool_index": 165
+  },
+  {
+   "count": 1,
+   "name": "Latias ex",
+   "set": "SSP",
+   "number": "76",
+   "pool_index": 912
+  },
+  {
+   "count": 1,
+   "name": "Lillie's Clefairy ex",
+   "set": "JTG",
+   "number": "56",
+   "pool_index": 927
+  },
+  {
+   "count": 4,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 4,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 3,
+   "name": "Gwynn",
+   "set": "PBL",
+   "number": "78",
+   "pool_index": 2116
+  },
+  {
+   "count": 1,
+   "name": "Surfer",
+   "set": "SSP",
+   "number": "187",
+   "pool_index": 2228
+  },
+  {
+   "count": 4,
+   "name": "Poké Pad",
+   "set": "POR",
+   "number": "81",
+   "pool_index": 2190
+  },
+  {
+   "count": 4,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 3,
+   "name": "Night Stretcher",
+   "set": "ASC",
+   "number": "196",
+   "pool_index": 2177
+  },
+  {
+   "count": 1,
+   "name": "Special Red Card",
+   "set": "CRI",
+   "number": "82",
+   "pool_index": 2224
+  },
+  {
+   "count": 2,
+   "name": "Lucky Helmet",
+   "set": "TWM",
+   "number": "158",
+   "pool_index": 2158
+  },
+  {
+   "count": 1,
+   "name": "Air Balloon",
+   "set": "ASC",
+   "number": "181",
+   "pool_index": 2014
+  },
+  {
+   "count": 3,
+   "name": "Prism Tower",
+   "set": "CRI",
+   "number": "80",
+   "pool_index": 2202
+  },
+  {
+   "count": 4,
+   "name": "Telepathic Psychic Energy",
+   "set": "POR",
+   "number": "88",
+   "pool_index": 39
+  },
+  {
+   "count": 3,
+   "name": "Psychic Energy",
+   "set": "MEE",
+   "number": "13",
+   "pool_index": 34
+  },
+  {
+   "count": 1,
+   "name": "Legacy Energy",
+   "set": "TWM",
+   "number": "167",
+   "pool_index": 24
+  }
+ ]
+}

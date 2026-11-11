@@ -1,0 +1,169 @@
+{
+ "placing": 16,
+ "archetype": "Iron Thorns",
+ "list_id": "online/6aee88aae99f3235a75e2a4e/kodarttcg",
+ "event": "Last Prize Series S4 #8",
+ "cards": [
+  {
+   "count": 4,
+   "name": "Iron Thorns ex",
+   "set": "TWM",
+   "number": "77",
+   "pool_index": 814
+  },
+  {
+   "count": 4,
+   "name": "Team Rocket's Petrel",
+   "set": "DRI",
+   "number": "176",
+   "pool_index": 2244
+  },
+  {
+   "count": 4,
+   "name": "Aarune",
+   "set": "DLR",
+   "number": "89",
+   "pool_index": 2008
+  },
+  {
+   "count": 3,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 3,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 3,
+   "name": "Judge",
+   "set": "POR",
+   "number": "76",
+   "pool_index": 2138
+  },
+  {
+   "count": 2,
+   "name": "Crispin",
+   "set": "SCR",
+   "number": "133",
+   "pool_index": 2065
+  },
+  {
+   "count": 4,
+   "name": "Pokégear 3.0",
+   "set": "SVI",
+   "number": "186",
+   "pool_index": 2192
+  },
+  {
+   "count": 4,
+   "name": "Crushing Hammer",
+   "set": "POR",
+   "number": "71",
+   "pool_index": 2067
+  },
+  {
+   "count": 1,
+   "name": "Switch",
+   "set": "MEG",
+   "number": "130",
+   "pool_index": 2232
+  },
+  {
+   "count": 1,
+   "name": "Adventure Lantern",
+   "set": "DLR",
+   "number": "90",
+   "pool_index": 2012
+  },
+  {
+   "count": 1,
+   "name": "Secret Box",
+   "set": "TWM",
+   "number": "163",
+   "pool_index": 2222
+  },
+  {
+   "count": 1,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 1,
+   "name": "Jumbo Ice Cream",
+   "set": "PFL",
+   "number": "91",
+   "pool_index": 2140
+  },
+  {
+   "count": 2,
+   "name": "Handheld Fan",
+   "set": "TWM",
+   "number": "150",
+   "pool_index": 2119
+  },
+  {
+   "count": 1,
+   "name": "Mega Rayquaza Cap",
+   "set": "DLR",
+   "number": "100",
+   "pool_index": 2165
+  },
+  {
+   "count": 2,
+   "name": "Nighttime Mine",
+   "set": "ASC",
+   "number": "197",
+   "pool_index": 2178
+  },
+  {
+   "count": 2,
+   "name": "Legendary Pyroduct",
+   "set": "DLR",
+   "number": "94",
+   "pool_index": 2146
+  },
+  {
+   "count": 2,
+   "name": "Legendary Pyroduct",
+   "set": "DLR",
+   "number": "95",
+   "pool_index": 2146
+  },
+  {
+   "count": 4,
+   "name": "Mist Energy",
+   "set": "TEF",
+   "number": "161",
+   "pool_index": 29
+  },
+  {
+   "count": 4,
+   "name": "Lightning Energy",
+   "set": "MEE",
+   "number": "12",
+   "pool_index": 25
+  },
+  {
+   "count": 4,
+   "name": "Voltaic Lightning Energy",
+   "set": "PBL",
+   "number": "84",
+   "pool_index": 40
+  },
+  {
+   "count": 3,
+   "name": "Fire Energy",
+   "set": "MEE",
+   "number": "10",
+   "pool_index": 18
+  }
+ ]
+}

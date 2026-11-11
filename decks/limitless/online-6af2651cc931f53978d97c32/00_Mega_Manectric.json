@@ -1,0 +1,225 @@
+{
+ "placing": 0,
+ "archetype": "Mega Manectric",
+ "list_id": "online/6af2651cc931f53978d97c32/oreoianbox",
+ "event": "⚡ Surge's TCG Vault Winner Takes All - 50 Codes",
+ "cards": [
+  {
+   "count": 3,
+   "name": "Electrike",
+   "set": "PBL",
+   "number": "23",
+   "pool_index": 477
+  },
+  {
+   "count": 2,
+   "name": "Mega Manectric ex",
+   "set": "MEG",
+   "number": "50",
+   "pool_index": 1091
+  },
+  {
+   "count": 1,
+   "name": "Manectric",
+   "set": "PBL",
+   "number": "24",
+   "pool_index": 996
+  },
+  {
+   "count": 3,
+   "name": "Feebas",
+   "set": "SSP",
+   "number": "41",
+   "pool_index": 535
+  },
+  {
+   "count": 2,
+   "name": "Milotic ex",
+   "set": "SSP",
+   "number": "42",
+   "pool_index": 1149
+  },
+  {
+   "count": 1,
+   "name": "Pincurchin",
+   "set": "DLR",
+   "number": "36",
+   "pool_index": 1371
+  },
+  {
+   "count": 1,
+   "name": "Iron Thorns ex",
+   "set": "TWM",
+   "number": "77",
+   "pool_index": 814
+  },
+  {
+   "count": 1,
+   "name": "Rotom",
+   "set": "SSP",
+   "number": "61",
+   "pool_index": 1478
+  },
+  {
+   "count": 1,
+   "name": "Budew",
+   "set": "ASC",
+   "number": "16",
+   "pool_index": 197
+  },
+  {
+   "count": 1,
+   "name": "Shaymin",
+   "set": "DRI",
+   "number": "10",
+   "pool_index": 1549
+  },
+  {
+   "count": 4,
+   "name": "Hilda",
+   "set": "WHT",
+   "number": "84",
+   "pool_index": 2124
+  },
+  {
+   "count": 4,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 3,
+   "name": "Crispin",
+   "set": "SCR",
+   "number": "133",
+   "pool_index": 2065
+  },
+  {
+   "count": 2,
+   "name": "Team Rocket's Petrel",
+   "set": "DRI",
+   "number": "176",
+   "pool_index": 2244
+  },
+  {
+   "count": 1,
+   "name": "Gwynn",
+   "set": "PBL",
+   "number": "78",
+   "pool_index": 2116
+  },
+  {
+   "count": 1,
+   "name": "Judge",
+   "set": "POR",
+   "number": "76",
+   "pool_index": 2138
+  },
+  {
+   "count": 1,
+   "name": "Xerosic's Machinations",
+   "set": "SFA",
+   "number": "64",
+   "pool_index": 2264
+  },
+  {
+   "count": 1,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 4,
+   "name": "Buddy-Buddy Poffin",
+   "set": "TEF",
+   "number": "144",
+   "pool_index": 2046
+  },
+  {
+   "count": 4,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 2,
+   "name": "Jumbo Ice Cream",
+   "set": "PFL",
+   "number": "91",
+   "pool_index": 2140
+  },
+  {
+   "count": 1,
+   "name": "Switch",
+   "set": "MEG",
+   "number": "130",
+   "pool_index": 2232
+  },
+  {
+   "count": 1,
+   "name": "Energy Retrieval",
+   "set": "SVI",
+   "number": "171",
+   "pool_index": 2086
+  },
+  {
+   "count": 1,
+   "name": "Hero's Cape",
+   "set": "TEF",
+   "number": "152",
+   "pool_index": 2123
+  },
+  {
+   "count": 1,
+   "name": "Handheld Fan",
+   "set": "TWM",
+   "number": "150",
+   "pool_index": 2119
+  },
+  {
+   "count": 1,
+   "name": "Team Rocket's Watchtower",
+   "set": "DRI",
+   "number": "180",
+   "pool_index": 2248
+  },
+  {
+   "count": 3,
+   "name": "Lightning Energy",
+   "set": "MEE",
+   "number": "12",
+   "pool_index": 25
+  },
+  {
+   "count": 3,
+   "name": "Water Energy",
+   "set": "MEE",
+   "number": "11",
+   "pool_index": 41
+  },
+  {
+   "count": 2,
+   "name": "Voltaic Lightning Energy",
+   "set": "PBL",
+   "number": "84",
+   "pool_index": 40
+  },
+  {
+   "count": 2,
+   "name": "Bubbly Water Energy",
+   "set": "CRI",
+   "number": "84",
+   "pool_index": 13
+  },
+  {
+   "count": 2,
+   "name": "Mist Energy",
+   "set": "TEF",
+   "number": "161",
+   "pool_index": 29
+  }
+ ]
+}

@@ -1,0 +1,141 @@
+{
+ "placing": 7,
+ "archetype": "Mega Manectric",
+ "list_id": "online/6af11320c931f53978d96cfb/schnitzlerr",
+ "event": "SEASAC League Challenge #25 (SEASON 6) [50 CODES]",
+ "cards": [
+  {
+   "count": 4,
+   "name": "Electrike",
+   "set": "PBL",
+   "number": "23",
+   "pool_index": 477
+  },
+  {
+   "count": 3,
+   "name": "Manectric",
+   "set": "PBL",
+   "number": "24",
+   "pool_index": 996
+  },
+  {
+   "count": 3,
+   "name": "Mega Manectric ex",
+   "set": "MEG",
+   "number": "50",
+   "pool_index": 1091
+  },
+  {
+   "count": 1,
+   "name": "Shaymin",
+   "set": "DRI",
+   "number": "10",
+   "pool_index": 1549
+  },
+  {
+   "count": 4,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 4,
+   "name": "Hilda",
+   "set": "WHT",
+   "number": "84",
+   "pool_index": 2124
+  },
+  {
+   "count": 3,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 2,
+   "name": "Wally's Compassion",
+   "set": "MEG",
+   "number": "132",
+   "pool_index": 2262
+  },
+  {
+   "count": 2,
+   "name": "Judge",
+   "set": "POR",
+   "number": "76",
+   "pool_index": 2138
+  },
+  {
+   "count": 4,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 4,
+   "name": "Dusk Ball",
+   "set": "SSP",
+   "number": "175",
+   "pool_index": 2080
+  },
+  {
+   "count": 4,
+   "name": "Night Stretcher",
+   "set": "ASC",
+   "number": "196",
+   "pool_index": 2177
+  },
+  {
+   "count": 4,
+   "name": "Poké Pad",
+   "set": "POR",
+   "number": "81",
+   "pool_index": 2190
+  },
+  {
+   "count": 3,
+   "name": "Buddy-Buddy Poffin",
+   "set": "TEF",
+   "number": "144",
+   "pool_index": 2046
+  },
+  {
+   "count": 1,
+   "name": "Redeemable Ticket",
+   "set": "JTG",
+   "number": "156",
+   "pool_index": 2207
+  },
+  {
+   "count": 1,
+   "name": "Hero's Cape",
+   "set": "TEF",
+   "number": "152",
+   "pool_index": 2123
+  },
+  {
+   "count": 1,
+   "name": "Gravity Mountain",
+   "set": "SSP",
+   "number": "177",
+   "pool_index": 2112
+  },
+  {
+   "count": 8,
+   "name": "Lightning Energy",
+   "set": "MEE",
+   "number": "12",
+   "pool_index": 25
+  },
+  {
+   "count": 4,
+   "name": "Voltaic Lightning Energy",
+   "set": "PBL",
+   "number": "84",
+   "pool_index": 40
+  }
+ ]
+}

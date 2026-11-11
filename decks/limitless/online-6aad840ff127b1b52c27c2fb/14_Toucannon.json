@@ -1,0 +1,155 @@
+{
+ "placing": 14,
+ "archetype": "Toucannon",
+ "list_id": "online/6aad840ff127b1b52c27c2fb/darknelson",
+ "event": "Nightshades Monday Cup 5 (75 Codes)",
+ "cards": [
+  {
+   "count": 4,
+   "name": "Pikipek",
+   "set": "PBL",
+   "number": "66",
+   "pool_index": 1368
+  },
+  {
+   "count": 2,
+   "name": "Trumbeak",
+   "set": "PBL",
+   "number": "67",
+   "pool_index": 1848
+  },
+  {
+   "count": 4,
+   "name": "Toucannon",
+   "set": "PBL",
+   "number": "68",
+   "pool_index": 1826
+  },
+  {
+   "count": 2,
+   "name": "Fan Rotom",
+   "set": "SCR",
+   "number": "118",
+   "pool_index": 530
+  },
+  {
+   "count": 2,
+   "name": "Tatsugiri",
+   "set": "TWM",
+   "number": "131",
+   "pool_index": 1719
+  },
+  {
+   "count": 1,
+   "name": "Genesect",
+   "set": "SFA",
+   "number": "40",
+   "pool_index": 621
+  },
+  {
+   "count": 1,
+   "name": "Shaymin",
+   "set": "DRI",
+   "number": "10",
+   "pool_index": 1549
+  },
+  {
+   "count": 1,
+   "name": "Patrat",
+   "set": "CRI",
+   "number": "70",
+   "pool_index": 1303
+  },
+  {
+   "count": 4,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 4,
+   "name": "Hassel",
+   "set": "TWM",
+   "number": "151",
+   "pool_index": 2121
+  },
+  {
+   "count": 3,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 4,
+   "name": "Buddy-Buddy Poffin",
+   "set": "TEF",
+   "number": "144",
+   "pool_index": 2046
+  },
+  {
+   "count": 4,
+   "name": "Poké Pad",
+   "set": "POR",
+   "number": "81",
+   "pool_index": 2190
+  },
+  {
+   "count": 4,
+   "name": "Rare Candy",
+   "set": "MEG",
+   "number": "125",
+   "pool_index": 2205
+  },
+  {
+   "count": 2,
+   "name": "Night Stretcher",
+   "set": "ASC",
+   "number": "196",
+   "pool_index": 2177
+  },
+  {
+   "count": 1,
+   "name": "Sacred Ash",
+   "set": "DRI",
+   "number": "168",
+   "pool_index": 2217
+  },
+  {
+   "count": 4,
+   "name": "Air Balloon",
+   "set": "ASC",
+   "number": "181",
+   "pool_index": 2014
+  },
+  {
+   "count": 4,
+   "name": "Battle Cage",
+   "set": "PFL",
+   "number": "85",
+   "pool_index": 2033
+  },
+  {
+   "count": 4,
+   "name": "Spiky Energy",
+   "set": "JTG",
+   "number": "159",
+   "pool_index": 37
+  },
+  {
+   "count": 4,
+   "name": "Mist Energy",
+   "set": "TEF",
+   "number": "161",
+   "pool_index": 29
+  },
+  {
+   "count": 1,
+   "name": "Legacy Energy",
+   "set": "TWM",
+   "number": "167",
+   "pool_index": 24
+  }
+ ]
+}

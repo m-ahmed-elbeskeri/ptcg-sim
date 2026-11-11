@@ -1,0 +1,183 @@
+{
+ "placing": 28,
+ "archetype": "Mega Golisopod",
+ "list_id": "online/6af23e39e99f3235a75e52ca/ladydunsparce",
+ "event": "Pudding Weekly #21 | an IQ too high?",
+ "cards": [
+  {
+   "count": 3,
+   "name": "Dunsparce",
+   "set": "JTG",
+   "number": "120",
+   "pool_index": 440
+  },
+  {
+   "count": 2,
+   "name": "Dudunsparce",
+   "set": "TEF",
+   "number": "129",
+   "pool_index": 438
+  },
+  {
+   "count": 3,
+   "name": "Snorunt",
+   "set": "ASC",
+   "number": "46",
+   "pool_index": 1631
+  },
+  {
+   "count": 3,
+   "name": "Froslass",
+   "set": "TWM",
+   "number": "53",
+   "pool_index": 594
+  },
+  {
+   "count": 2,
+   "name": "Smoliv",
+   "set": "DLR",
+   "number": "15",
+   "pool_index": 1613
+  },
+  {
+   "count": 2,
+   "name": "Dolliv",
+   "set": "DLR",
+   "number": "16",
+   "pool_index": 404
+  },
+  {
+   "count": 2,
+   "name": "Arboliva ex",
+   "set": "DRI",
+   "number": "23",
+   "pool_index": 90
+  },
+  {
+   "count": 2,
+   "name": "Wimpod",
+   "set": "DLR",
+   "number": "10",
+   "pool_index": 1944
+  },
+  {
+   "count": 2,
+   "name": "Mega Golisopod ex",
+   "set": "DLR",
+   "number": "11",
+   "pool_index": 1076
+  },
+  {
+   "count": 4,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 2,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 2,
+   "name": "Dawn",
+   "set": "PFL",
+   "number": "87",
+   "pool_index": 2073
+  },
+  {
+   "count": 1,
+   "name": "Eri",
+   "set": "TEF",
+   "number": "146",
+   "pool_index": 2094
+  },
+  {
+   "count": 1,
+   "name": "Judge",
+   "set": "POR",
+   "number": "76",
+   "pool_index": 2138
+  },
+  {
+   "count": 1,
+   "name": "Lana's Aid",
+   "set": "TWM",
+   "number": "155",
+   "pool_index": 2144
+  },
+  {
+   "count": 1,
+   "name": "Drayton",
+   "set": "SSP",
+   "number": "174",
+   "pool_index": 2079
+  },
+  {
+   "count": 4,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 4,
+   "name": "Buddy-Buddy Poffin",
+   "set": "TEF",
+   "number": "144",
+   "pool_index": 2046
+  },
+  {
+   "count": 4,
+   "name": "Poké Pad",
+   "set": "POR",
+   "number": "81",
+   "pool_index": 2190
+  },
+  {
+   "count": 2,
+   "name": "Bug Catching Set",
+   "set": "TWM",
+   "number": "143",
+   "pool_index": 2047
+  },
+  {
+   "count": 2,
+   "name": "Switch",
+   "set": "MEG",
+   "number": "130",
+   "pool_index": 2232
+  },
+  {
+   "count": 1,
+   "name": "Night Stretcher",
+   "set": "ASC",
+   "number": "196",
+   "pool_index": 2177
+  },
+  {
+   "count": 4,
+   "name": "Forest of Vitality",
+   "set": "MEG",
+   "number": "117",
+   "pool_index": 2102
+  },
+  {
+   "count": 5,
+   "name": "Grass Energy",
+   "set": "MEE",
+   "number": "9",
+   "pool_index": 19
+  },
+  {
+   "count": 1,
+   "name": "Growing Grass Energy",
+   "set": "POR",
+   "number": "86",
+   "pool_index": 21
+  }
+ ]
+}

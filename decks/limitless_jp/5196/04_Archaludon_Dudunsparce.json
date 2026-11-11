@@ -1,0 +1,170 @@
+{
+ "placing": 4,
+ "archetype": "Archaludon Dudunsparce",
+ "list_id": "jp/77366",
+ "event": "City League Saitama 11/07",
+ "date": "2026-11-07",
+ "cards": [
+  {
+   "count": 4,
+   "name": "Duraludon",
+   "set": "SCR",
+   "number": "106",
+   "pool_index": 445
+  },
+  {
+   "count": 4,
+   "name": "Archaludon ex",
+   "set": "SSP",
+   "number": "130",
+   "pool_index": 95
+  },
+  {
+   "count": 3,
+   "name": "Dunsparce",
+   "set": "JTG",
+   "number": "120",
+   "pool_index": 440
+  },
+  {
+   "count": 2,
+   "name": "Dudunsparce",
+   "set": "TEF",
+   "number": "129",
+   "pool_index": 438
+  },
+  {
+   "count": 1,
+   "name": "Dudunsparce ex",
+   "set": "JTG",
+   "number": "121",
+   "pool_index": 439
+  },
+  {
+   "count": 1,
+   "name": "Mega Mawile ex",
+   "set": "MEG",
+   "number": "94",
+   "pool_index": 1092
+  },
+  {
+   "count": 1,
+   "name": "Fezandipiti ex",
+   "set": "ASC",
+   "number": "142",
+   "pool_index": 547
+  },
+  {
+   "count": 1,
+   "name": "Meowth ex",
+   "set": "POR",
+   "number": "62",
+   "pool_index": 1125
+  },
+  {
+   "count": 1,
+   "name": "Fan Rotom",
+   "set": "SCR",
+   "number": "118",
+   "pool_index": 530
+  },
+  {
+   "count": 1,
+   "name": "Chien-Pao",
+   "set": "SSP",
+   "number": "56",
+   "pool_index": 268
+  },
+  {
+   "count": 4,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 4,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 2,
+   "name": "Judge",
+   "set": "POR",
+   "number": "76",
+   "pool_index": 2138
+  },
+  {
+   "count": 1,
+   "name": "Philippe",
+   "set": "CRI",
+   "number": "79",
+   "pool_index": 2187
+  },
+  {
+   "count": 4,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 4,
+   "name": "Crushing Hammer",
+   "set": "POR",
+   "number": "71",
+   "pool_index": 2067
+  },
+  {
+   "count": 4,
+   "name": "Poké Pad",
+   "set": "POR",
+   "number": "81",
+   "pool_index": 2190
+  },
+  {
+   "count": 2,
+   "name": "Night Stretcher",
+   "set": "ASC",
+   "number": "196",
+   "pool_index": 2177
+  },
+  {
+   "count": 1,
+   "name": "Scoop Up Cyclone",
+   "set": "TWM",
+   "number": "162",
+   "pool_index": 2220
+  },
+  {
+   "count": 1,
+   "name": "Special Red Card",
+   "set": "CRI",
+   "number": "82",
+   "pool_index": 2224
+  },
+  {
+   "count": 1,
+   "name": "Custom Vest",
+   "set": "DLR",
+   "number": "91",
+   "pool_index": 2068
+  },
+  {
+   "count": 3,
+   "name": "Prism Tower",
+   "set": "CRI",
+   "number": "80",
+   "pool_index": 2202
+  },
+  {
+   "count": 10,
+   "name": "Metal Energy",
+   "set": "MEE",
+   "number": "16",
+   "pool_index": 28
+  }
+ ]
+}

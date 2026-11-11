@@ -1,0 +1,176 @@
+{
+ "placing": 30,
+ "archetype": "Alakazam Dudunsparce",
+ "list_id": "online/6af1bac4c931f53978d9719d/epiking",
+ "event": "SEASAC League Challenge #25 (SEASON 6) [50 CODES]",
+ "cards": [
+  {
+   "count": 4,
+   "name": "Abra",
+   "set": "MEG",
+   "number": "54",
+   "pool_index": 43
+  },
+  {
+   "count": 4,
+   "name": "Kadabra",
+   "set": "MEG",
+   "number": "55",
+   "pool_index": 834
+  },
+  {
+   "count": 3,
+   "name": "Alakazam",
+   "set": "MEG",
+   "number": "56",
+   "pool_index": 53
+  },
+  {
+   "count": 3,
+   "name": "Dunsparce",
+   "set": "JTG",
+   "number": "120",
+   "pool_index": 440
+  },
+  {
+   "count": 2,
+   "name": "Dudunsparce",
+   "set": "TEF",
+   "number": "129",
+   "pool_index": 438
+  },
+  {
+   "count": 2,
+   "name": "Lillie's Clefairy ex",
+   "set": "JTG",
+   "number": "56",
+   "pool_index": 927
+  },
+  {
+   "count": 1,
+   "name": "Fezandipiti ex",
+   "set": "ASC",
+   "number": "142",
+   "pool_index": 547
+  },
+  {
+   "count": 1,
+   "name": "Shaymin",
+   "set": "DRI",
+   "number": "10",
+   "pool_index": 1549
+  },
+  {
+   "count": 1,
+   "name": "Genesect",
+   "set": "SFA",
+   "number": "40",
+   "pool_index": 621
+  },
+  {
+   "count": 4,
+   "name": "Dawn",
+   "set": "PFL",
+   "number": "87",
+   "pool_index": 2073
+  },
+  {
+   "count": 4,
+   "name": "Hilda",
+   "set": "WHT",
+   "number": "84",
+   "pool_index": 2124
+  },
+  {
+   "count": 2,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 4,
+   "name": "Buddy-Buddy Poffin",
+   "set": "TEF",
+   "number": "144",
+   "pool_index": 2046
+  },
+  {
+   "count": 4,
+   "name": "Poké Pad",
+   "set": "POR",
+   "number": "81",
+   "pool_index": 2190
+  },
+  {
+   "count": 3,
+   "name": "Wondrous Patch",
+   "set": "PFL",
+   "number": "94",
+   "pool_index": 2263
+  },
+  {
+   "count": 2,
+   "name": "Rare Candy",
+   "set": "MEG",
+   "number": "125",
+   "pool_index": 2205
+  },
+  {
+   "count": 1,
+   "name": "Special Red Card",
+   "set": "CRI",
+   "number": "82",
+   "pool_index": 2224
+  },
+  {
+   "count": 1,
+   "name": "Sacred Ash",
+   "set": "DRI",
+   "number": "168",
+   "pool_index": 2217
+  },
+  {
+   "count": 3,
+   "name": "Lillie's Pearl",
+   "set": "JTG",
+   "number": "151",
+   "pool_index": 2152
+  },
+  {
+   "count": 3,
+   "name": "Battle Cage",
+   "set": "PFL",
+   "number": "85",
+   "pool_index": 2033
+  },
+  {
+   "count": 4,
+   "name": "Telepathic Psychic Energy",
+   "set": "POR",
+   "number": "88",
+   "pool_index": 39
+  },
+  {
+   "count": 2,
+   "name": "Psychic Energy",
+   "set": "MEE",
+   "number": "13",
+   "pool_index": 34
+  },
+  {
+   "count": 1,
+   "name": "Enriching Energy",
+   "set": "SSP",
+   "number": "191",
+   "pool_index": 15
+  },
+  {
+   "count": 1,
+   "name": "Mist Energy",
+   "set": "TEF",
+   "number": "161",
+   "pool_index": 29
+  }
+ ]
+}

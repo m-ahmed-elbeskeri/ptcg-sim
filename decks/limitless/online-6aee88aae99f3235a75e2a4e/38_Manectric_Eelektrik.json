@@ -1,0 +1,169 @@
+{
+ "placing": 38,
+ "archetype": "Manectric Eelektrik",
+ "list_id": "online/6aee88aae99f3235a75e2a4e/pmfllion",
+ "event": "Last Prize Series S4 #8",
+ "cards": [
+  {
+   "count": 3,
+   "name": "Electrike",
+   "set": "MEG",
+   "number": "49",
+   "pool_index": 478
+  },
+  {
+   "count": 3,
+   "name": "Mega Manectric ex",
+   "set": "MEG",
+   "number": "50",
+   "pool_index": 1091
+  },
+  {
+   "count": 2,
+   "name": "Manectric",
+   "set": "PBL",
+   "number": "24",
+   "pool_index": 996
+  },
+  {
+   "count": 3,
+   "name": "Tynamo",
+   "set": "ASC",
+   "number": "59",
+   "pool_index": 1856
+  },
+  {
+   "count": 3,
+   "name": "Eelektrik",
+   "set": "ASC",
+   "number": "60",
+   "pool_index": 456
+  },
+  {
+   "count": 2,
+   "name": "Iono's Wattrel",
+   "set": "JTG",
+   "number": "54",
+   "pool_index": 801
+  },
+  {
+   "count": 2,
+   "name": "Iono's Kilowattrel",
+   "set": "JTG",
+   "number": "55",
+   "pool_index": 798
+  },
+  {
+   "count": 4,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 3,
+   "name": "Canari",
+   "set": "ASC",
+   "number": "185",
+   "pool_index": 2049
+  },
+  {
+   "count": 2,
+   "name": "Hilda",
+   "set": "WHT",
+   "number": "84",
+   "pool_index": 2124
+  },
+  {
+   "count": 2,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 1,
+   "name": "Judge",
+   "set": "POR",
+   "number": "76",
+   "pool_index": 2138
+  },
+  {
+   "count": 3,
+   "name": "Buddy-Buddy Poffin",
+   "set": "TEF",
+   "number": "144",
+   "pool_index": 2046
+  },
+  {
+   "count": 3,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 3,
+   "name": "Poké Pad",
+   "set": "POR",
+   "number": "81",
+   "pool_index": 2190
+  },
+  {
+   "count": 2,
+   "name": "Rare Candy",
+   "set": "MEG",
+   "number": "125",
+   "pool_index": 2205
+  },
+  {
+   "count": 1,
+   "name": "Night Stretcher",
+   "set": "ASC",
+   "number": "196",
+   "pool_index": 2177
+  },
+  {
+   "count": 1,
+   "name": "Switch",
+   "set": "MEG",
+   "number": "130",
+   "pool_index": 2232
+  },
+  {
+   "count": 2,
+   "name": "Air Balloon",
+   "set": "ASC",
+   "number": "181",
+   "pool_index": 2014
+  },
+  {
+   "count": 1,
+   "name": "Maximum Belt",
+   "set": "TEF",
+   "number": "154",
+   "pool_index": 2163
+  },
+  {
+   "count": 2,
+   "name": "Team Rocket's Watchtower",
+   "set": "DRI",
+   "number": "180",
+   "pool_index": 2248
+  },
+  {
+   "count": 9,
+   "name": "Lightning Energy",
+   "set": "MEE",
+   "number": "12",
+   "pool_index": 25
+  },
+  {
+   "count": 3,
+   "name": "Voltaic Lightning Energy",
+   "set": "PBL",
+   "number": "84",
+   "pool_index": 40
+  }
+ ]
+}

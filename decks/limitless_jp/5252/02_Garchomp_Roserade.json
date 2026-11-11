@@ -1,0 +1,170 @@
+{
+ "placing": 2,
+ "archetype": "Garchomp Roserade",
+ "list_id": "jp/78056",
+ "event": "City League Kanagawa 11/10",
+ "date": "2026-11-10",
+ "cards": [
+  {
+   "count": 4,
+   "name": "Cynthia's Gible",
+   "set": "DRI",
+   "number": "102",
+   "pool_index": 350
+  },
+  {
+   "count": 4,
+   "name": "Cynthia's Gabite",
+   "set": "DRI",
+   "number": "103",
+   "pool_index": 348
+  },
+  {
+   "count": 3,
+   "name": "Cynthia's Garchomp ex",
+   "set": "DRI",
+   "number": "104",
+   "pool_index": 349
+  },
+  {
+   "count": 4,
+   "name": "Cynthia's Roselia",
+   "set": "DRI",
+   "number": "7",
+   "pool_index": 352
+  },
+  {
+   "count": 3,
+   "name": "Cynthia's Roserade",
+   "set": "DRI",
+   "number": "8",
+   "pool_index": 353
+  },
+  {
+   "count": 1,
+   "name": "Cynthia's Spiritomb",
+   "set": "DRI",
+   "number": "129",
+   "pool_index": 354
+  },
+  {
+   "count": 1,
+   "name": "Shaymin",
+   "set": "DRI",
+   "number": "10",
+   "pool_index": 1549
+  },
+  {
+   "count": 4,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 3,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 2,
+   "name": "Hilda",
+   "set": "WHT",
+   "number": "84",
+   "pool_index": 2124
+  },
+  {
+   "count": 2,
+   "name": "Judge",
+   "set": "POR",
+   "number": "76",
+   "pool_index": 2138
+  },
+  {
+   "count": 2,
+   "name": "Surfer",
+   "set": "SSP",
+   "number": "187",
+   "pool_index": 2228
+  },
+  {
+   "count": 4,
+   "name": "Buddy-Buddy Poffin",
+   "set": "TEF",
+   "number": "144",
+   "pool_index": 2046
+  },
+  {
+   "count": 4,
+   "name": "Poké Pad",
+   "set": "POR",
+   "number": "81",
+   "pool_index": 2190
+  },
+  {
+   "count": 3,
+   "name": "Fighting Gong",
+   "set": "MEG",
+   "number": "116",
+   "pool_index": 2100
+  },
+  {
+   "count": 1,
+   "name": "Night Stretcher",
+   "set": "ASC",
+   "number": "196",
+   "pool_index": 2177
+  },
+  {
+   "count": 1,
+   "name": "Premium Power Pro",
+   "set": "MEG",
+   "number": "124",
+   "pool_index": 2200
+  },
+  {
+   "count": 3,
+   "name": "Cynthia's Power Weight",
+   "set": "DRI",
+   "number": "162",
+   "pool_index": 2069
+  },
+  {
+   "count": 2,
+   "name": "Lumiose City",
+   "set": "POR",
+   "number": "77",
+   "pool_index": 2159
+  },
+  {
+   "count": 1,
+   "name": "Team Rocket's Watchtower",
+   "set": "DRI",
+   "number": "180",
+   "pool_index": 2248
+  },
+  {
+   "count": 4,
+   "name": "Rocky Fighting Energy",
+   "set": "POR",
+   "number": "87",
+   "pool_index": 35
+  },
+  {
+   "count": 3,
+   "name": "Fighting Energy",
+   "set": "MEE",
+   "number": "14",
+   "pool_index": 17
+  },
+  {
+   "count": 1,
+   "name": "Neo Upper Energy",
+   "set": "TEF",
+   "number": "162",
+   "pool_index": 30
+  }
+ ]
+}

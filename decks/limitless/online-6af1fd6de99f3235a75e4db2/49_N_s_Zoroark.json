@@ -1,0 +1,176 @@
+{
+ "placing": 49,
+ "archetype": "N's Zoroark",
+ "list_id": "online/6af1fd6de99f3235a75e4db2/rhebe3",
+ "event": "Team Corna Weekly November #1",
+ "cards": [
+  {
+   "count": 3,
+   "name": "N's Zorua",
+   "set": "JTG",
+   "number": "97",
+   "pool_index": 1219
+  },
+  {
+   "count": 3,
+   "name": "N's Zoroark ex",
+   "set": "JTG",
+   "number": "98",
+   "pool_index": 1218
+  },
+  {
+   "count": 3,
+   "name": "Mega Gengar ex",
+   "set": "PFL",
+   "number": "56",
+   "pool_index": 1075
+  },
+  {
+   "count": 2,
+   "name": "Pecharunt ex",
+   "set": "SFA",
+   "number": "39",
+   "pool_index": 1317
+  },
+  {
+   "count": 2,
+   "name": "Sableye",
+   "set": "PFL",
+   "number": "59",
+   "pool_index": 1486
+  },
+  {
+   "count": 2,
+   "name": "Gastly",
+   "set": "PFL",
+   "number": "54",
+   "pool_index": 617
+  },
+  {
+   "count": 1,
+   "name": "Munkidori",
+   "set": "TWM",
+   "number": "95",
+   "pool_index": 1198
+  },
+  {
+   "count": 1,
+   "name": "N's Reshiram",
+   "set": "JTG",
+   "number": "116",
+   "pool_index": 1211
+  },
+  {
+   "count": 1,
+   "name": "N's Zekrom",
+   "set": "ASC",
+   "number": "155",
+   "pool_index": 1217
+  },
+  {
+   "count": 4,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 3,
+   "name": "Grimsley's Move",
+   "set": "PFL",
+   "number": "90",
+   "pool_index": 2114
+  },
+  {
+   "count": 3,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 1,
+   "name": "Dawn",
+   "set": "PFL",
+   "number": "87",
+   "pool_index": 2073
+  },
+  {
+   "count": 4,
+   "name": "Buddy-Buddy Poffin",
+   "set": "TEF",
+   "number": "144",
+   "pool_index": 2046
+  },
+  {
+   "count": 3,
+   "name": "Night Stretcher",
+   "set": "ASC",
+   "number": "196",
+   "pool_index": 2177
+  },
+  {
+   "count": 3,
+   "name": "Rare Candy",
+   "set": "MEG",
+   "number": "125",
+   "pool_index": 2205
+  },
+  {
+   "count": 3,
+   "name": "N's PP Up",
+   "set": "JTG",
+   "number": "153",
+   "pool_index": 2173
+  },
+  {
+   "count": 2,
+   "name": "Hand Trimmer",
+   "set": "TEF",
+   "number": "150",
+   "pool_index": 2118
+  },
+  {
+   "count": 2,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 2,
+   "name": "Binding Mochi",
+   "set": "PRE",
+   "number": "95",
+   "pool_index": 2036
+  },
+  {
+   "count": 1,
+   "name": "Hero's Cape",
+   "set": "TEF",
+   "number": "152",
+   "pool_index": 2123
+  },
+  {
+   "count": 2,
+   "name": "Battle Cage",
+   "set": "PFL",
+   "number": "85",
+   "pool_index": 2033
+  },
+  {
+   "count": 1,
+   "name": "N's Castle",
+   "set": "JTG",
+   "number": "152",
+   "pool_index": 2172
+  },
+  {
+   "count": 8,
+   "name": "Darkness Energy",
+   "set": "MEE",
+   "number": "15",
+   "pool_index": 14
+  }
+ ]
+}

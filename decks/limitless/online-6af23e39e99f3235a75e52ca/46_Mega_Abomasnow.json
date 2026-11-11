@@ -1,0 +1,92 @@
+{
+ "placing": 46,
+ "archetype": "Mega Abomasnow",
+ "list_id": "online/6af23e39e99f3235a75e52ca/ferfes",
+ "event": "Pudding Weekly #21 | an IQ too high?",
+ "cards": [
+  {
+   "count": 4,
+   "name": "Snover",
+   "set": "MEG",
+   "number": "35",
+   "pool_index": 1633
+  },
+  {
+   "count": 4,
+   "name": "Mega Abomasnow ex",
+   "set": "MEG",
+   "number": "36",
+   "pool_index": 1041
+  },
+  {
+   "count": 4,
+   "name": "Cinderace",
+   "set": "MEG",
+   "number": "28",
+   "pool_index": 281
+  },
+  {
+   "count": 2,
+   "name": "Kyogre",
+   "set": "MEG",
+   "number": "34",
+   "pool_index": 882
+  },
+  {
+   "count": 4,
+   "name": "Larry's Skill",
+   "set": "PRE",
+   "number": "115",
+   "pool_index": 2145
+  },
+  {
+   "count": 3,
+   "name": "Dawn",
+   "set": "PFL",
+   "number": "87",
+   "pool_index": 2073
+  },
+  {
+   "count": 1,
+   "name": "Team Rocket's Petrel",
+   "set": "DRI",
+   "number": "176",
+   "pool_index": 2244
+  },
+  {
+   "count": 4,
+   "name": "Pokégear 3.0",
+   "set": "SVI",
+   "number": "186",
+   "pool_index": 2192
+  },
+  {
+   "count": 2,
+   "name": "Team Rocket's Transceiver",
+   "set": "DRI",
+   "number": "178",
+   "pool_index": 2246
+  },
+  {
+   "count": 1,
+   "name": "Hero's Cape",
+   "set": "TEF",
+   "number": "152",
+   "pool_index": 2123
+  },
+  {
+   "count": 3,
+   "name": "Surfing Beach",
+   "set": "MEG",
+   "number": "129",
+   "pool_index": 2230
+  },
+  {
+   "count": 28,
+   "name": "Water Energy",
+   "set": "MEE",
+   "number": "11",
+   "pool_index": 41
+  }
+ ]
+}

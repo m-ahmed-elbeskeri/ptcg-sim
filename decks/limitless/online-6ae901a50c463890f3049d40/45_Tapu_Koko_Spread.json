@@ -1,0 +1,141 @@
+{
+ "placing": 45,
+ "archetype": "Tapu Koko Spread",
+ "list_id": "online/6ae901a50c463890f3049d40/monclergeekbar",
+ "event": "Sunny's Weekly #281 My Friend Rayquaza :D",
+ "cards": [
+  {
+   "count": 4,
+   "name": "Charcadet",
+   "set": "SSP",
+   "number": "32",
+   "pool_index": 245
+  },
+  {
+   "count": 3,
+   "name": "Ceruledge ex",
+   "set": "SSP",
+   "number": "36",
+   "pool_index": 233
+  },
+  {
+   "count": 4,
+   "name": "Tapu Koko",
+   "set": "ASC",
+   "number": "67",
+   "pool_index": 1715
+  },
+  {
+   "count": 1,
+   "name": "Fezandipiti ex",
+   "set": "ASC",
+   "number": "142",
+   "pool_index": 547
+  },
+  {
+   "count": 1,
+   "name": "Moltres",
+   "set": "PFL",
+   "number": "14",
+   "pool_index": 1180
+  },
+  {
+   "count": 3,
+   "name": "Carmine",
+   "set": "TWM",
+   "number": "145",
+   "pool_index": 2051
+  },
+  {
+   "count": 2,
+   "name": "Naveen",
+   "set": "POR",
+   "number": "79",
+   "pool_index": 2175
+  },
+  {
+   "count": 2,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 4,
+   "name": "Ultra Ball",
+   "set": "MEG",
+   "number": "131",
+   "pool_index": 2258
+  },
+  {
+   "count": 4,
+   "name": "Adventure Lantern",
+   "set": "DLR",
+   "number": "90",
+   "pool_index": 2012
+  },
+  {
+   "count": 3,
+   "name": "Poké Pad",
+   "set": "POR",
+   "number": "81",
+   "pool_index": 2190
+  },
+  {
+   "count": 2,
+   "name": "Night Stretcher",
+   "set": "ASC",
+   "number": "196",
+   "pool_index": 2177
+  },
+  {
+   "count": 1,
+   "name": "Secret Box",
+   "set": "TWM",
+   "number": "163",
+   "pool_index": 2222
+  },
+  {
+   "count": 2,
+   "name": "Air Balloon",
+   "set": "ASC",
+   "number": "181",
+   "pool_index": 2014
+  },
+  {
+   "count": 2,
+   "name": "Prism Tower",
+   "set": "CRI",
+   "number": "80",
+   "pool_index": 2202
+  },
+  {
+   "count": 2,
+   "name": "Team Rocket's Watchtower",
+   "set": "DRI",
+   "number": "180",
+   "pool_index": 2248
+  },
+  {
+   "count": 9,
+   "name": "Lightning Energy",
+   "set": "MEE",
+   "number": "12",
+   "pool_index": 25
+  },
+  {
+   "count": 9,
+   "name": "Fire Energy",
+   "set": "MEE",
+   "number": "10",
+   "pool_index": 18
+  },
+  {
+   "count": 2,
+   "name": "Mist Energy",
+   "set": "TEF",
+   "number": "161",
+   "pool_index": 29
+  }
+ ]
+}

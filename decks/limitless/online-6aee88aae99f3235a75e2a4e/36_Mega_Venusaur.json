@@ -1,0 +1,169 @@
+{
+ "placing": 36,
+ "archetype": "Mega Venusaur",
+ "list_id": "online/6aee88aae99f3235a75e2a4e/nickatnight",
+ "event": "Last Prize Series S4 #8",
+ "cards": [
+  {
+   "count": 3,
+   "name": "Teal Mask Ogerpon ex",
+   "set": "TWM",
+   "number": "25",
+   "pool_index": 1727
+  },
+  {
+   "count": 2,
+   "name": "Exeggcute",
+   "set": "30C",
+   "number": "1",
+   "pool_index": 521
+  },
+  {
+   "count": 2,
+   "name": "Alolan Exeggutor",
+   "set": "30C",
+   "number": "2",
+   "pool_index": 61
+  },
+  {
+   "count": 2,
+   "name": "Chikorita",
+   "set": "MEG",
+   "number": "8",
+   "pool_index": 272
+  },
+  {
+   "count": 2,
+   "name": "Bayleef",
+   "set": "MEG",
+   "number": "9",
+   "pool_index": 140
+  },
+  {
+   "count": 2,
+   "name": "Meganium",
+   "set": "MEG",
+   "number": "10",
+   "pool_index": 1109
+  },
+  {
+   "count": 2,
+   "name": "Bulbasaur",
+   "set": "MEG",
+   "number": "1",
+   "pool_index": 201
+  },
+  {
+   "count": 2,
+   "name": "Ivysaur",
+   "set": "MEG",
+   "number": "2",
+   "pool_index": 818
+  },
+  {
+   "count": 2,
+   "name": "Mega Venusaur ex",
+   "set": "MEG",
+   "number": "3",
+   "pool_index": 1103
+  },
+  {
+   "count": 1,
+   "name": "Fezandipiti ex",
+   "set": "ASC",
+   "number": "142",
+   "pool_index": 547
+  },
+  {
+   "count": 4,
+   "name": "Dawn",
+   "set": "PFL",
+   "number": "87",
+   "pool_index": 2073
+  },
+  {
+   "count": 3,
+   "name": "Lillie's Determination",
+   "set": "MEG",
+   "number": "119",
+   "pool_index": 2151
+  },
+  {
+   "count": 2,
+   "name": "Boss's Orders",
+   "set": "MEG",
+   "number": "114",
+   "pool_index": 2039
+  },
+  {
+   "count": 2,
+   "name": "Morty's Conviction",
+   "set": "TEF",
+   "number": "155",
+   "pool_index": 2170
+  },
+  {
+   "count": 4,
+   "name": "Poké Pad",
+   "set": "POR",
+   "number": "81",
+   "pool_index": 2190
+  },
+  {
+   "count": 4,
+   "name": "Bug Catching Set",
+   "set": "TWM",
+   "number": "143",
+   "pool_index": 2047
+  },
+  {
+   "count": 1,
+   "name": "Energy Recycler",
+   "set": "DRI",
+   "number": "164",
+   "pool_index": 2085
+  },
+  {
+   "count": 1,
+   "name": "Jumbo Ice Cream",
+   "set": "PFL",
+   "number": "91",
+   "pool_index": 2140
+  },
+  {
+   "count": 1,
+   "name": "Special Red Card",
+   "set": "CRI",
+   "number": "82",
+   "pool_index": 2224
+  },
+  {
+   "count": 1,
+   "name": "Switch",
+   "set": "MEG",
+   "number": "130",
+   "pool_index": 2232
+  },
+  {
+   "count": 1,
+   "name": "Hero's Cape",
+   "set": "TEF",
+   "number": "152",
+   "pool_index": 2123
+  },
+  {
+   "count": 4,
+   "name": "Forest of Vitality",
+   "set": "MEG",
+   "number": "117",
+   "pool_index": 2102
+  },
+  {
+   "count": 12,
+   "name": "Grass Energy",
+   "set": "MEE",
+   "number": "9",
+   "pool_index": 19
+  }
+ ]
+}
