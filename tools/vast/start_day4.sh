@@ -16,8 +16,9 @@ cd "$(dirname "${BASH_SOURCE[0]}")/../.."
 HOURS="${1:-23.2}"
 C=py/python/train/configs
 export CFG="${CFG:-$C/vast_next3.yaml}"
-# starting checkpoint: picked by the local round robin (runs_day3/h2h_local.jsonl); upload it here
-export RESUME_FROM="${RESUME_FROM:-py/python/train/runs/day4_start/latest.pt}"
+# starting checkpoint: u3754 (runs/vast_next/latest.pt), the strongest in the local round robin
+# (runs_day3/h2h_local.jsonl: u3754 beat u5047 53.2% [50.7, 55.7] and u5382 52.1% [49.6, 54.6]); upload it there
+export RESUME_FROM="${RESUME_FROM:-py/python/train/runs/vast_next/latest.pt}"
 export A_FRAC="${A_FRAC:-0.52}" B_FRAC="${B_FRAC:-0.10}"
 export NO_FETCH="${NO_FETCH:-1}"
 export DISTILL_DECKS="${DISTILL_DECKS:-decks/distill_next.json}" DISTILL_SIMS="${DISTILL_SIMS:-128}"
@@ -28,7 +29,10 @@ export EXP_ROTATION_MIN="${EXP_ROTATION_MIN:-60}"
 export GATE="${GATE:-1}"
 # phase C: builder + one co-training round + the final build with two-pilot / ISMCTS verification
 export COTRAIN_ROUNDS="${COTRAIN_ROUNDS:-1}" FINAL_FRAC="${FINAL_FRAC:-0.70}" FINAL_OVH="${FINAL_OVH:-1.5}" BUILD_OVH="${BUILD_OVH:-0.6}"
-export VERIFY_PILOT2="${VERIFY_PILOT2:-$RESUME_FROM}"
+# second verification pilot: day 3's u5382 (runs/vast_next2/latest.pt), a different checkpoint from the start, so the
+# two pilots still differ when the gate falls back to the start; falls back to RESUME_FROM when not uploaded
+P2=py/python/train/runs/vast_next2/latest.pt
+export VERIFY_PILOT2="${VERIFY_PILOT2:-$( [ -f "$P2" ] && echo "$P2" || echo "$RESUME_FROM")}"
 export H2H_MAX_S="${H2H_MAX_S:-2400}"
 [ -f "$RESUME_FROM" ] || { echo "missing $RESUME_FROM (upload the starting checkpoint there)" >&2; exit 1; }
 [ -f decks/limitless_online/meta.json ] || { echo "missing decks/limitless_online/meta.json (the builder's field)" >&2; exit 1; }
