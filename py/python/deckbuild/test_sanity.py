@@ -65,6 +65,11 @@ def main():
     check([x["evolution"] for x in r["thin"]] == ["Bayleef"], f"1-2-2 Meganium line flagged thin: {san.describe(r)}")
     r = san.check(deck(("Chikorita", 2), ("Bayleef", 2), ("Meganium", 2), ("Basic Grass Energy", 8)))
     check(not r["thin"] and not r["dead"], "2-2-2 Meganium line is clean")
+    # (d) Energy swing vs the seed (day 3: 13 -> 18 Grass)
+    seed = deck(("Basic Grass Energy", 13), ("Chikorita", 2))
+    check(san.energy_swing(deck(("Basic Grass Energy", 18), ("Chikorita", 2)), seed) == "Energy 13 -> 18 vs seed", "13 -> 18 Energy flagged")
+    check(san.energy_swing(deck(("Basic Grass Energy", 15), ("Chikorita", 2)), seed) == "", "13 -> 15 not flagged")
+    check(san.basic_energy(deck(("Basic Grass Energy", 6), ("Grass Energy", 7), ("Chikorita", 2))) == 13, "both Grass ids count")
     print("ALL OK" if ok else "SOME CHECKS FAILED")
     return 0 if ok else 1
 

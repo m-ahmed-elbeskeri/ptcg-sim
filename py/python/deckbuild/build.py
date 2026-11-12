@@ -1190,9 +1190,12 @@ class Builder:
                 role.setdefault(k, "meta")
             for k in sorted(ver["decks"], key=lambda k: -(cons(k) if cons(k) == cons(k) else -9)):
                 ev = ver["decks"][k]
+                flags = self.san.describe(self.reg[k].get("sanity") or self.san.check(self.reg[k]["cards"]))
+                ref = ver["refs"].get(k)
+                swing = self.san.energy_swing(self.reg[k]["cards"], self.reg[ref]["cards"]) if role.get(k) == "built" and ref else ""
                 vrows.append({"key": k, "name": self.reg[k]["name"], "role": role.get(k, "?"), "conservative": cons(k), "penalty": self.penalty(k),
                               "evals": {kk: v for kk, v in ev.items() if not kk.startswith("_")},
-                              "flags": self.san.describe(self.reg[k].get("sanity") or self.san.check(self.reg[k]["cards"]))})
+                              "flags": "; ".join(x for x in (flags, swing) if x)})
             for k in ver["finalists"]:
                 r = ver["refs"].get(k)
                 dv = ver["diffs"].get(k, {})

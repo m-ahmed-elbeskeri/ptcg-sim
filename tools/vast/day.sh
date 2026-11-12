@@ -472,7 +472,27 @@ h2h_progress() {
     log "===== H2H: $new vs the day's starting checkpoint (${H2H_GAMES:-1536} games) ====="
     timeout -s INT "${H2H_MAX_S:-5400}" "$PYTHON" -I evals/2026-11-11/h2h.py --players --extra "base=$RUNS/$NAME/day_base.pt" "new=$new" \
         --only-vs new --games "${H2H_GAMES:-1536}" --bot-games "${H2H_BOT_GAMES:-256}" --out "$LOGDIR/day_h2h.jsonl" \
-        >> "$LOGDIR/day_h2h.log" 2>&1 && log "  h2h: $(tail -n 3 "$LOGDIR/day_h2h.log" | tr '\n' ' ')" || log "  ERROR h2h failed (see $LOGDIR/day_h2h.log)"
+        >> "$LOGDIR/day_h2h.log" 2>&1 && log "  h2h: $(tail -n 3 "$LOGDIR/day_h2h.log" | tr '\n' ' ')" || { log "  ERROR h2h failed (see $LOGDIR/day_h2h.log)"; return 0; }
+    # Gate (GATE=1 default; day 3: u3754 beat u5047 53.6% [51.1, 56.1]): when the starting checkpoint beats the new one
+    # (lower 95% Wilson bound of its win rate > 50%), phases B and C use the starting checkpoint; the new one is kept
+    # as latest_rejected.pt. Ties / a better new checkpoint keep the new one.
+    [ "${GATE:-1}" = 0 ] && return 0
+    local g; g="$("$PYTHON" -I -c "
+import json, math, sys
+r = [json.loads(l) for l in open(sys.argv[1]) if l.strip()]
+r = [x for x in r if {x.get('a'), x.get('b')} == {'base', 'new'}]
+if not r: print('none'); sys.exit()
+x = r[-1]; n = x['games']; w = x['win'] if x['a'] == 'base' else 1 - x['win']
+z = 1.96; c = (w + z * z / (2 * n)) / (1 + z * z / n); h = z * math.sqrt(w * (1 - w) / n + z * z / (4 * n * n)) / (1 + z * z / n)
+print(f'{\"reject\" if c - h > 0.5 else \"keep\"} base_wins={w:.3f} lo={c - h:.3f} n={n}')" "$LOGDIR/day_h2h.jsonl" 2>/dev/null)"
+    st_set GATE "${g:-none}"
+    case "$g" in
+        reject*)
+            mv -f "$new" "$RUNS/$NAME/latest_rejected.pt" && cp -f "$RUNS/$NAME/day_base.pt" "$new"
+            log "  GATE: the starting checkpoint beats the new one ($g): phases B / C use the start; new kept as latest_rejected.pt" ;;
+        keep*) log "  GATE: keep the new checkpoint ($g)" ;;
+        *) log "  GATE: no base-vs-new result in $LOGDIR/day_h2h.jsonl: keep the new checkpoint" ;;
+    esac
 }
 
 phase_c() {
@@ -611,8 +631,9 @@ run)
     command -v nvidia-smi >/dev/null && nvidia-smi --query-gpu=name,memory.total --format=csv,noheader | sed 's/^/  gpu: /' | tee -a "$LOG"
     [ -n "$(st_get META_DONE)" ] || refresh_meta
     [ -n "$(st_get A_DONE)" ] || phase_a
-    [ -n "$(st_get B_DONE)" ] || phase_b
+    # h2h + gate right after training, so the meta check and the builder use the checkpoint the gate kept
     [ -n "$(st_get H2H_DONE)" ] || { h2h_progress; st_set H2H_DONE "$(now)"; }
+    [ -n "$(st_get B_DONE)" ] || phase_b
     [ -n "$(st_get C_DONE)" ] || phase_c
     log "===== FINAL: summary ====="
     "$PYTHON" -I tools/vast/day_summary.py summary --state "$STATE" --log "$LOG" --out "$LOGDIR/day_summary.md" --run "$RUNS/$NAME" \

@@ -94,6 +94,16 @@ class Sanity:
     def canon(self, cards):
         return sorted(self.canon_map[int(c)] for c in cards)
 
+    def basic_energy(self, cards):
+        """Number of basic Energy cards in a list."""
+        return sum(1 for x in cards if self.info[int(x)]["basic_energy"])
+
+    def energy_swing(self, cards, seed_cards, at=4):
+        """'' or a flag when a built list's basic Energy count moved >= `at` from its seed's (day 3: 13 -> 18 Grass,
+        a change the bot's own piloting may favour; review it by hand)."""
+        a, b = self.basic_energy(cards), self.basic_energy(seed_cards)
+        return f"Energy {b} -> {a} vs seed" if abs(a - b) >= at else ""
+
     def energy_split(self, cards):
         """[(type, {id: count})] for basic Energy types present under more than one pool id."""
         c = collections.Counter(int(x) for x in cards)

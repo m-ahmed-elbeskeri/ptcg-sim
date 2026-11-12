@@ -120,12 +120,33 @@ def verification_rows(rep):
     return L
 
 
+def recommendation(rep):
+    """Headline: a built deck counts only when it beat its seed under EVERY verification pilot (build.py verdict
+    "IMPROVEMENT (all pilots)"); otherwise the best real list by the conservative verification ranking."""
+    v = (rep or {}).get("verification")
+    if not v:
+        return ["", "## Recommendation", "", "No two-pilot verification in this build: no recommendation."]
+    good = [d for d in v["built_vs_seed"] if str(d.get("verdict", "")).startswith("IMPROVEMENT")]
+    L = ["", "## Recommendation", ""]
+    if good:
+        L.append(f"**Play the built deck {good[0]['name']}**: it beat its seed ({good[0].get('seed') or 'none'}) under every "
+                 f"verification pilot ({len(good)} built deck(s) did).")
+    else:
+        real = [r for r in v["rows"] if r.get("role") in ("seed", "meta") and r.get("conservative") == r.get("conservative")]
+        real.sort(key=lambda r: -(r.get("conservative") or 0))
+        best = f"{real[0]['name']} ({100 * real[0]['conservative']:.1f}% conservative)" if real else "-"
+        L.append(f"**No built deck beat its seed under every pilot**: the builder's changes are not shown to help. "
+                 f"Best real list in the verification: {best}.")
+    return L
+
+
 def builtreport(a):
     base, rounds, final = build_dirs(a.tag)
     os.makedirs(base, exist_ok=True)
     L = [f"# Deck builder co-training: {a.tag}", "", f"- meta check verdict: **{a.verdict}** (`decks/meta_check/{a.tag}/report.md`)",
          f"- flagged archetypes (NOT excluded; in the field at their real share): {', '.join(json.loads(a.exclude or '[]')) or 'none'}"]
     L += bias_note(a.verdict, a.exclude)
+    L += recommendation(load_report(final) or (load_report(rounds[-1]) if rounds else None))
     L += ["", "## Rounds", "", "| build | pilot update | gens | games | decks | search min | best built deck | win vs field |", "|---|---|---|---|---|---|---|---|"]
     for d in rounds + ([final] if final else []):
         rep = load_report(d)
