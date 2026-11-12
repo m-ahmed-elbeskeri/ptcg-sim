@@ -14,6 +14,7 @@ pairing stay in the same chunk), so a run is reproducible for a given number of 
     winners = pool.run_split(ckpt, decks, matches, "search:CKPT,mode=is,sims=128", cand_seat=None, seed=7)
     pool.close()
 """
+import math
 import multiprocessing as mp
 import os
 import time
@@ -34,16 +35,53 @@ def mix(*xs):
     return h >> 1
 
 
-def cores():
+MAX_DEFAULT_PROCS = 8  # each worker holds its own CUDA context and net copy
+
+
+def _cgroup_cores(root="/sys/fs/cgroup"):
+    """CPU quota of this container in cores (ceil(quota / period)), or None when unlimited / not in a cgroup.
+    cgroup v2 `cpu.max` ("quota period" or "max period"), else v1 `cpu/cpu.cfs_quota_us` + `cpu.cfs_period_us`."""
     try:
-        return len(os.sched_getaffinity(0))
+        with open(os.path.join(root, "cpu.max")) as f:
+            q, _, per = f.read().strip().partition(" ")
+        if q == "max":
+            return None
+        return max(1, math.ceil(int(q) / int(per or 100000)))
+    except (OSError, ValueError):
+        pass
+    for d in (os.path.join(root, "cpu"), os.path.join(root, "cpu,cpuacct"), root):
+        try:
+            with open(os.path.join(d, "cpu.cfs_quota_us")) as f:
+                q = int(f.read().strip())
+            with open(os.path.join(d, "cpu.cfs_period_us")) as f:
+                per = int(f.read().strip())
+        except (OSError, ValueError):
+            continue
+        return None if q <= 0 or per <= 0 else max(1, math.ceil(q / per))
+    return None
+
+
+def cores():
+    """Usable cores: $PTCG_CORES when set (tools/vast/threads.sh), else min(CPU affinity, cgroup quota): a container
+    can see every host core (e.g. 192) while its quota is a few (e.g. 23)."""
+    env = os.environ.get("PTCG_CORES", "").strip()
+    if env:
+        try:
+            return max(1, int(env))
+        except ValueError:
+            pass
+    try:
+        n = len(os.sched_getaffinity(0))
     except AttributeError:
-        return os.cpu_count() or 1
+        n = os.cpu_count() or 1
+    q = _cgroup_cores()
+    return max(1, min(n, q) if q else n)
 
 
 def default_procs():
-    """Search worker processes when not set: one per 3 cores (a worker's tree loop + its Rust rollouts)."""
-    return max(1, cores() // 3)
+    """Search worker processes when not set: one per 3 cores (a worker's tree loop + its Rust rollouts), at most
+    MAX_DEFAULT_PROCS."""
+    return max(1, min(MAX_DEFAULT_PROCS, cores() // 3))
 
 
 def share(procs, n_envs, threads=0):
