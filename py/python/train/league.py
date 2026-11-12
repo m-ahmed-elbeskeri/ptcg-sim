@@ -78,8 +78,9 @@ class League:
         self.exp_max = int(ex.get("max", 8))
         self.exp_pow = float(ex.get("pfsp_pow", self.pfsp_pow))
         # all snapshots stay on the GPU by default (~17 MB each): with fewer slots than snapshots the LRU
-        # re-built nets (deepcopy + load_state_dict) every rollout step
-        self.max_gpu_nets = cfg.get("max_gpu_nets", self.max_snapshots + (self.exp_max if self.exp_dir else 0))
+        # re-built nets (deepcopy + load_state_dict) every rollout step. Retired opponents still seated in running games
+        # use slots too: snapshots + exploiters alone (no slack) thrashed once the exploiter slots were full (8k -> 2.5k sps)
+        self.max_gpu_nets = cfg.get("max_gpu_nets", 2 * (self.max_snapshots + (self.exp_max if self.exp_dir else 0)) + 16)
         self.rng = rng or np.random.default_rng(cfg.get("seed", 0))
         self.snaps = collections.OrderedDict()  # id -> {"state": cpu state_dict (fp16), "update": int}
         self.rec = collections.defaultdict(Record)  # "snap:k" / "exp:k" / "bot:kind" -> Record

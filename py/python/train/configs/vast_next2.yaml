@@ -47,6 +47,7 @@ league:
   deck_rules: true       # plan games through the env's match queue so exploiters' deck rules hold
   deck_rule_tags: [main, crustle, pilot]             # train.csv columns wr_exp_<tag>
   max_snapshots: 12
+  max_gpu_nets: 64       # snapshots + exploiters + retired ones still seated (~17 MB each); 21 thrashed the LRU (u4100+: 8k -> 2.5k sps)
   pfsp_pow: 2.0
   snapshot_every: 10
   exploiters: {dir: runs/exploiters/vast_next2, weight: 0.20, refresh: 10, max: 9}
