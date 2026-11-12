@@ -690,6 +690,16 @@
      }
     },
     {
+     "op": "Require",
+     "cond": {
+      "c": "BenchHas",
+      "n": 1,
+      "filter": {
+       "owner": "Ethan"
+      }
+     }
+    },
+    {
      "op": "Attach",
      "n": 2,
      "filter": {
