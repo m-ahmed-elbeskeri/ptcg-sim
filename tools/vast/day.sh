@@ -88,6 +88,9 @@ MC_S_TOP="${MC_S_TOP:-6}"; MC_S_LISTS="${MC_S_LISTS:-2}"; MC_S_UNITS="${MC_S_UNI
 MC_S_INCLUDE="${MC_S_INCLUDE:-Crustle Slowking Rocket_s_Honchkrow}"
 MC_S_PILOT="${MC_S_PILOT:-search:CKPT,mode=is,sims=32,leaves=4,batch=1024}"
 MC_BOOT="${MC_BOOT:-2000}"
+# ISMCTS worker processes (phase B search round robin + phase C final verification): ISMCTS is a Python tree loop, so one
+# process drives ~3 cores; each worker gets MC_S_ENVS/SEARCH_PROCS envs (B) or arena.n_envs/SEARCH_PROCS (C). 0 = cores/3
+SEARCH_PROCS="${SEARCH_PROCS:-0}"
 # Phase C (deck builder): build config + overrides, rounds
 BUILD_CFG="${BUILD_CFG:-py/python/deckbuild/configs/vast.json}"
 BUILD_SET="${BUILD_SET:-}"
@@ -107,7 +110,7 @@ if [ -n "${SMOKE:-}" ]; then  # laptop smoke test: tiny everything (4 GB GPU / 8
     DISTILL_SIMS="${DISTILL_SIMS_SMOKE:-8}"; DISTILL_ARGS="${DISTILL_ARGS_SMOKE:---ckpt @CKPT@ --out @OUT@ --sims $DISTILL_SIMS --envs 8 --batch 64}"
     MC_TOP=3; MC_LISTS=2; MC_UNITS=2; MC_ENVS=64; MC_JP_TOP=1
     MC_S_TOP=2; MC_S_LISTS=2; MC_S_UNITS=1; MC_S_ENVS=16; MC_S_INCLUDE="Crustle"
-    MC_S_PILOT="search:CKPT,mode=is,sims=4,leaves=2,batch=64"; MC_BOOT=50
+    MC_S_PILOT="search:CKPT,mode=is,sims=4,leaves=2,batch=64"; MC_BOOT=50; SEARCH_PROCS="${SEARCH_PROCS_SMOKE:-2}"
     BUILD_CFG=py/python/deckbuild/configs/smoke.json
     BUILD_SET="arena.n_envs=64 arena.max_batch=64 islands.human=1 islands.scratch=1 islands.init_pop=3 batch=2 batch_scratch=2 race.rounds=1 race.units=1 field.lists=1 field.max_archetypes=8 field.elites=1 field.nash_units=1 field.rescore_units=1 final.top=2 final.units=1 verify.top=1 verify.lists=1 verify.net_games=16 verify.search_games=4 verify.wave_games=4 verify.min_search_games=4 verify.search=search:CKPT,mode=is,sims=4,leaves=2,batch=64 log_every=10"
     COTRAIN_ROUNDS=1; COTRAIN_ROUND_SET="final.units=1 verify.top=0"; COTRAIN_TAIL=60
@@ -429,7 +432,7 @@ phase_b() {
         # shellcheck disable=SC2086
         run_until "$s_end" "$blog" "$PYTHON" -I py/python/deckbuild/meta_check.py play --out "$out" --ckpt "$snap" --tag search \
             --top "$MC_S_TOP" --lists "$MC_S_LISTS" --cross-only --include $MC_S_INCLUDE --units "$MC_S_UNITS" --minutes "$mins" \
-            --envs "$MC_S_ENVS" --max-batch "$MC_S_ENVS" --pilot "$pilot" --log-every 120
+            --envs "$MC_S_ENVS" --max-batch "$MC_S_ENVS" --pilot "$pilot" --procs "$SEARCH_PROCS" --log-every 120
         rc=$?; [ $rc -eq 0 ] && break
         log "  ERROR search round robin exit $rc (try $k/$MAX_TRIES)"; tail -n 5 "$blog" >> "$LOG"
     done
@@ -507,7 +510,7 @@ phase_c() {
     if [ -n "$VERIFY_PILOT2" ] && [ -f "$VERIFY_PILOT2" ]; then pilots="[\"CKPT\",\"$VERIFY_PILOT2\"]"
     elif [ -n "$VERIFY_PILOT2" ]; then log "  WARN second verification pilot $VERIFY_PILOT2 missing: verifying with the newest checkpoint only"; fi
     log "  verification pilots: $pilots (CKPT = the final build's checkpoint)"
-    bset=("out=decks/built/$TAG/{name}" "cotrain.dir=decks/built/$TAG/cotrain" "name=$TAG" "flagged=$excl" "verify.pilots=$pilots" "${bset[@]}")
+    bset=("out=decks/built/$TAG/{name}" "cotrain.dir=decks/built/$TAG/cotrain" "name=$TAG" "flagged=$excl" "verify.pilots=$pilots" "verify.procs=$SEARCH_PROCS" "${bset[@]}")
     local k=0 rc=1 rounds="$COTRAIN_ROUNDS" start=0
     while [ $k -lt "$MAX_TRIES" ] && [ "$(now)" -lt $(( C_END - 60 )) ]; do
         k=$((k + 1))

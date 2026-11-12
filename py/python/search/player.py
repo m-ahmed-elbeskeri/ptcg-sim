@@ -110,10 +110,10 @@ class NetPlayer:
 
 
 class SearchPlayer:
-    def __init__(self, path, env, device, mode="det", sims=64, dets=4, c=1.25, fpu=0.0, dir=0.0, leaves=1, temp=0.0, model="env", max_batch=512, seed=0):
+    def __init__(self, path, env, device, mode="det", sims=64, dets=4, c=1.25, fpu=0.0, dir=0.0, leaves=1, temp=0.0, model="env", max_batch=512, seed=0, threads=0):
         self.model, ck = load_model(path, env, device)
         self.net = NetEval(self.model, device, max_batch=max_batch)
-        self.pool = ptcg_py.SearchPool(env, model=model)
+        self.pool = ptcg_py.SearchPool(env, model=model, threads=threads)  # threads=0: all cores
         if mode == "det":
             self.search = PUCT(self.pool, self.net, sims=sims, dets=dets, c_puct=c, fpu=fpu, dirichlet=dir, leaves=leaves, temp=temp, seed=seed)
             desc = f"det,sims={sims},dets={dets}"
@@ -137,7 +137,7 @@ class SearchPlayer:
         return a
 
 
-def make_player(spec, env, device):
+def make_player(spec, env, device, threads=0):
     kind, path, o = parse_spec(spec)
     if kind == "bot":
         return BotPlayer(path)
@@ -148,6 +148,6 @@ def make_player(spec, env, device):
             path, env, device, mode=o.get("mode", "det"),
             sims=int(o.get("sims", 64)), dets=int(o.get("dets", 4)), c=float(o.get("c", 1.25)), fpu=float(o.get("fpu", 0.0)),
             dir=float(o.get("dir", 0.0)), leaves=int(o.get("leaves", 1)), temp=float(o.get("temp", 0.0)), model=o.get("model", "env"),
-            max_batch=int(o.get("batch", 512)),
+            max_batch=int(o.get("batch", 512)), threads=threads,
         )
     raise SystemExit(f"unknown player spec {spec}")
