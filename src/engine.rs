@@ -4860,6 +4860,25 @@ impl Game {
             self.in_flight = NONE;
             self.p[self.cur as usize].discard.push(c);
         }
+        // A Pokémon played from the hand to evolve through an effect (Rare Candy) is "played from your hand to
+        // evolve": its OnEvolve ability (Alakazam's Psychic Draw, ...) and the evolve-from-hand event fire like a
+        // normal Evolve once the pick has closed (trigger() needs Phase::Main). Evolutions from the deck do not.
+        let s = ch.ctx_slot as usize;
+        if ch.dest == Dst::Evolve && ch.zone == Src::Hand && ch.picked > 0 && s < self.p[q].n as usize && self.p[q].slots[s].depth > 0 {
+            self.choice.pending = NONE;
+            self.n_hold = 0;
+            if matches!(self.phase, Phase::Choose(_)) {
+                self.phase = Phase::Main;
+            }
+            let sl = &self.p[q].slots[s];
+            let c = sl.stack[sl.depth as usize - 1];
+            if pool.feat.triggers2 {
+                self.emit(pool, ev::EVOLVE, q, s);
+            }
+            self.trigger(pool, q, c, Trigger::OnEvolve, s);
+            self.resume_pending(pool);
+            return;
+        }
         self.end_choice(pool);
     }
 
