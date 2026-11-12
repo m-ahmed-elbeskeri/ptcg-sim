@@ -549,7 +549,8 @@ plan_day() {
     fi
 }
 refresh_meta() {  # pre-step: tools/refresh_meta.sh (fetch + build_pool + meta weights + pilot gap); NO_FETCH=1: pilot gap only
-    local pg="${DISTILL_DECKS}"
+    # the pilot gap goes to decks/pilot_gap.json (the default DISTILL_DECKS); a hand-picked DISTILL_DECKS is never overwritten
+    local pg="${PILOT_OUT:-decks/pilot_gap.json}"
     if [ -z "${NO_FETCH:-}" ]; then
         log "  pre-step: tools/refresh_meta.sh (online fields, decklists, build_pool, meta weights, pilot gap; <= ~1.5 h, log $LOGDIR/day_meta.log)"
         PILOT_OUT="$pg" REFRESH_LOG="$LOGDIR/day_meta.log" timeout -k 60 "${REFRESH_TIMEOUT:-5400}" bash tools/refresh_meta.sh > "$LOGDIR/day_meta.out" 2>&1 \
