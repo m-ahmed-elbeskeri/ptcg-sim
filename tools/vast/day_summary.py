@@ -12,6 +12,7 @@ import csv
 import glob
 import json
 import os
+import re
 import time
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -161,8 +162,11 @@ def pilot_gap_table(path, title):
     L = [f"### {title}", "", f"`{os.path.relpath(p, ROOT).replace(os.sep, '/')}`: meta check `{d.get('mc')}` (update {d.get('update')}), "
          f"online {d.get('online_window')}", "",
          "| archetype | reality gap (real - bot WR) | search gain (search - net WR) | distill weight | |", "|---|---|---|---|---|"]
-    dw = {x["archetype"]: x["weight"] for x in d.get("decks", [])}
-    ex = {x["archetype"] for x in d.get("exploiter_targets", [])}
+    # hand-written deck files (decks/distill_next.json) name decks by file "pattern" instead of "archetype"
+    def arch(x):
+        return x.get("archetype") or re.sub(r"^\[0-9\]\[0-9\]_|\.txt$", "", x.get("pattern", "?"))
+    dw = {arch(x): x.get("weight", "") for x in d.get("decks", [])}
+    ex = {arch(x) for x in d.get("exploiter_targets", [])}
     rows = sorted(d.get("archetypes", []), key=lambda r: -max(abs(r.get("reality_gap") or 0), abs(r.get("search_gain") or 0)))
     for r in rows[:14]:
         a = r["archetype"]
