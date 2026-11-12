@@ -139,7 +139,7 @@ class Arena:
         if pilot != "net":
             import player as P
 
-            player = P.make_player(pilot.replace("CKPT", self.ckpt), env, self.device)
+            player = P.make_player(pilot.replace("CKPT", self.ckpt), env, self.device, threads=self._threads)
         cs = np.asarray(cand_seat, np.int64) if (cand_seat is not None and player is not None) else None
         ptcg_py.schedule(env, [(k, int(i), int(j), int(s)) for k, (i, j, s) in enumerate(matches)], restart=True)
         t0 = time.perf_counter()

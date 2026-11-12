@@ -7,6 +7,9 @@
     python -I py/python/deckbuild/meta_check.py report                      # analysis + report tables
     python -I py/python/deckbuild/meta_check.py verdict                     # report.md + PASS/FAIL vs the pass bar
 
+    --procs N      worker processes for `play` (default: cores/3 with a search pilot, else 1): units are handed out
+                   one at a time to N processes with --envs/N envs each (ISMCTS is a Python tree loop, one process
+                   drives ~3 cores). A unit's games depend on the envs per process, not on N or on unit order.
     --out DIR      write everything to DIR instead of decks/meta_check/ (e.g. decks/meta_check/<tag>/)
     --jp PATTERN   also play the most-played Japanese City League archetypes whose name matches the fnmatch PATTERN
                    (e.g. "Mega_Kangaskhan*", from decks/limitless_jp -> decks/real/jp*), --jp-top of them with
@@ -201,6 +204,7 @@ def select(rows, top, lists, min_lists, dt):
 def play(args):
     import torch
 
+    import procpool
     from arena import Arena
     from envutil import ptcg_py
 
@@ -234,37 +238,82 @@ def play(args):
             u = min(old.shape[1], args.units)
             res[:, :u] = old[:, :u]
             print(f"resumed {res_path}: {int((res >= 0).sum())} games")
-    arena = Arena(pool, args.ckpt, meta[0]["path"] if os.path.isabs(meta[0]["path"]) else os.path.join(ROOT, meta[0]["path"]),
-                  n_envs=args.envs, threads=args.threads, seed=args.seed, max_batch=args.max_batch)
-    upd = arena.ckpt_update
+    any_deck = meta[0]["path"] if os.path.isabs(meta[0]["path"]) else os.path.join(ROOT, meta[0]["path"])
+    procs = args.procs if args.procs > 0 else (procpool.default_procs() if args.pilot.startswith("search") else 1)
+    todo_units = [k for k in range(args.units) if (res[:, k] < 0).any()]
+    procs = max(1, min(procs, len(todo_units)))
+    if procs > 1:
+        n_envs, threads = procpool.share(procs, args.envs, args.threads)
+        upd = torch.load(args.ckpt, map_location="cpu", weights_only=False).get("update")
+    else:
+        arena = Arena(pool, args.ckpt, any_deck, n_envs=args.envs, threads=args.threads, seed=args.seed, max_batch=args.max_batch)
+        upd = arena.ckpt_update
     json.dump(dict(ckpt=args.ckpt, update=upd, pilot=args.pilot, units=args.units, seed=args.seed,
                    lists=meta, pairs=pairs), open(info_path, "w", encoding="utf-8"), indent=1)
     print(f"{len(sel)} archetypes, {L} lists, {len(pairs)} list pairs, {args.units} units -> "
-          f"{len(pairs) * args.units * 2} games; ckpt update {upd}; pilot {args.pilot}", flush=True)
-    t_start = time.perf_counter()
-    for k in range(args.units):
+          f"{len(pairs) * args.units * 2} games; ckpt update {upd}; pilot {args.pilot}"
+          + (f"; {procs} worker processes x {n_envs} envs x {threads} threads" if procs > 1 else ""), flush=True)
+
+    def unit_job(k):
+        """unit k: every unfinished list pair, both seats, on the unit's deal seed; the net's sampling generator is
+        reseeded per unit, so a unit's games do not depend on the units played before it (or on the process)."""
         todo = [pi for pi in range(len(pairs)) if (res[pi, k] < 0).any()]
-        if not todo:
-            continue
         s = mix(args.seed, 0x3E7A, k)  # the same deal seed for every list pair in unit k
         matches = []
         for pi in todo:
             i, j = pairs[pi]
             matches.append((i, j, s))
             matches.append((j, i, s))
-        t0 = time.perf_counter()
-        w = arena.run(decks, matches, pilot=args.pilot, log_every=args.log_every, label=f"unit {k}")
+        return todo, dict(id=k, ckpt=args.ckpt, decks=decks, matches=matches, pilot=args.pilot,
+                          gen_seed=mix(args.seed, 0x6E7, k), label=f"unit {k}", log_every=args.log_every)
+
+    def store(k, todo, w, dt_, n_done):
         for n_, pi in enumerate(todo):
             res[pi, k, 0] = w[2 * n_]
             res[pi, k, 1] = w[2 * n_ + 1]
         np.savez_compressed(res_path, res=res)
-        dt_ = time.perf_counter() - t0
-        print(f"unit {k + 1}/{args.units}: {len(matches)} games in {dt_:.0f}s ({len(matches) / dt_:.1f} games/s), "
-              f"total {time.perf_counter() - t_start:.0f}s", flush=True)
-        if args.minutes and time.perf_counter() - t_start > args.minutes * 60:
-            print(f"time budget reached after unit {k + 1}", flush=True)
-            break
-    del arena
+        print(f"unit {k + 1}/{args.units} ({n_done}/{len(todo_units)} this run): {2 * len(todo)} games in {dt_:.0f}s "
+              f"({2 * len(todo) / max(dt_, 1e-9):.1f} games/s), total {time.perf_counter() - t_start:.0f}s "
+              f"({games_run[0] / max(time.perf_counter() - t_start, 1e-9):.2f} games/s overall)", flush=True)
+
+    t_start = time.perf_counter()
+    games_run = [0]
+    over = lambda: args.minutes and time.perf_counter() - t_start > args.minutes * 60  # noqa: E731
+    if procs == 1:
+        for n_done, k in enumerate(todo_units, 1):
+            todo, job = unit_job(k)
+            arena._gen.manual_seed(job["gen_seed"] & ((1 << 63) - 1))
+            t0 = time.perf_counter()
+            w = arena.run(decks, job["matches"], pilot=args.pilot, log_every=args.log_every, label=job["label"])
+            games_run[0] += len(w)
+            store(k, todo, w, time.perf_counter() - t0, n_done)
+            if over():
+                print(f"time budget reached after unit {k + 1}", flush=True)
+                break
+        del arena
+    else:
+        # units are handed out one at a time (the next free worker takes the next unit); results are written
+        # in completion order, each unit to its own slot, exactly as the single-process loop would
+        ap = procpool.ArenaPool(procs, pool, any_deck, n_envs=n_envs, threads=threads, max_batch=args.max_batch, seed=args.seed)
+        pending, running, n_done = list(todo_units), {}, 0
+        try:
+            while pending or running:
+                while pending and len(running) < procs and not over():
+                    k = pending.pop(0)
+                    todo, job = unit_job(k)
+                    running[k] = (todo, ap.submit(job), time.perf_counter())
+                if not running:
+                    print(f"time budget reached: {len(pending)} units not started", flush=True)
+                    break
+                for k in [k for k, (_, r, _) in running.items() if r.ready()]:
+                    todo, r, t0 = running.pop(k)
+                    _, w, _, _ = r.get()
+                    games_run[0] += len(w)
+                    n_done += 1
+                    store(k, todo, w, time.perf_counter() - t0, n_done)
+                time.sleep(0.2)
+        finally:
+            ap.close()
     torch.cuda.empty_cache()
 
 
@@ -688,7 +737,11 @@ def main():
     ap.add_argument("--minutes", type=float, default=0)
     ap.add_argument("--cross-only", action="store_true", help="skip same-archetype pairs (mirrors are 50%% when pooled)")
     ap.add_argument("--envs", type=int, default=384)
-    ap.add_argument("--threads", type=int, default=0)
+    ap.add_argument("--threads", type=int, default=0, help="Rust threads (0: all cores; with --procs > 1 split per worker)")
+    ap.add_argument("--procs", type=int, default=0,
+                    help="worker processes, units handed out one at a time, each with --envs/procs envs and its own search "
+                         "trees (0: cores/3 for a search pilot, 1 for net). A unit's games depend on the envs per process, "
+                         "not on the number of processes: --procs 4 --envs 256 plays the games of --procs 1 --envs 64")
     ap.add_argument("--max-batch", type=int, default=384)
     ap.add_argument("--seed", type=int, default=20261109)
     ap.add_argument("--boot", type=int, default=2000)

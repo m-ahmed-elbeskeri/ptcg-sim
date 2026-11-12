@@ -117,10 +117,11 @@ DEFAULT = {
     "final": {"top": 4, "units": 16, "seed_base": 777, "meta_shortlist": 6, "reserve_minutes": 0},
     # pilots: checkpoints ("CKPT" = this build's); modes: raw net (net_games per deck) + ISMCTS (search_games per deck,
     # in waves of wave_games; seats "cand" = only the candidate's seat searched, "both"); minutes: time box when there
-    # is no deadline (0 = none)
+    # is no deadline (0 = none); procs: worker processes for the search waves (0 = cores/3, 1 = in this process), each
+    # with arena.n_envs/procs envs and its own search trees (ISMCTS is a Python tree loop: one process drives ~3 cores)
     "verify": {"top": 1, "best_meta": 3, "lists": 3, "pilots": ["CKPT"], "net_games": 256, "search_games": 64, "wave_games": 32,
                "min_search_games": 128, "seats": "cand", "search": "search:CKPT,mode=is,sims=16,leaves=4,batch=256",
-               "minutes": 0, "margin_s": 90},
+               "minutes": 0, "margin_s": 90, "procs": 0},
     "cotrain": {"enabled": False, "dir": "decks/built/cotrain", "top": 8, "novel_only": False, "keep": 64},
     "log_every": 30,
 }
@@ -874,8 +875,9 @@ class Builder:
             used[i] += 1
         return out
 
-    def _vplay(self, arena, mode, spec, decks, fkeys, slots, store, vbase, seats):
-        """One batch of verification games: every deck x slots, both seats, paired seeds per (mode, opponent, unit)."""
+    def _vplay(self, arena, mode, spec, decks, fkeys, slots, store, vbase, seats, apool=None, gen_seed=0):
+        """One batch of verification games: every deck x slots, both seats, paired seeds per (mode, opponent, unit).
+        apool (procpool.ArenaPool): play them split over its worker processes (arena only names the checkpoint)."""
         reg = self.reg
         keys, idx = [], {}
         matches, meta, cseat = [], [], []
@@ -898,8 +900,13 @@ class Builder:
                 cseat += [0, 1]
         if not matches:
             return 0
-        w = arena.run([reg[k]["cards"] for k in keys], matches, pilot=spec, log_every=self.cfg["log_every"],
-                      label=f"verify {mode} u{arena.ckpt_update}", cand_seat=cseat if (spec != "net" and seats == "cand") else None)
+        cs = cseat if (spec != "net" and seats == "cand") else None
+        if apool is not None:
+            w = apool.run_split(arena.ckpt, [reg[k]["cards"] for k in keys], matches, spec, cand_seat=cs, seed=gen_seed,
+                                label=f"verify {mode} u{arena.ckpt_update}", log_every=self.cfg["log_every"])
+        else:
+            w = arena.run([reg[k]["cards"] for k in keys], matches, pilot=spec, log_every=self.cfg["log_every"],
+                          label=f"verify {mode} u{arena.ckpt_update}", cand_seat=cs)
         tmp = defaultdict(lambda: [None, None])
         for (d, fi, u, seat), win in zip(meta, w):
             tmp[(d, fi, u)][seat] = 0.5 if win == 2 else float(win == seat)
@@ -939,6 +946,20 @@ class Builder:
         s2 = (resid + prior * k0) / (max(N - len(opps), 0) + k0)
         return {"mean": float((ww * means).sum()), "se": float(math.sqrt((ww ** 2 * s2 / ns).sum())), "games": int(2 * N), "cover": cover}
 
+    def _search_pool(self):
+        """procpool.ArenaPool for the search waves (verify.procs workers; None = play them in this process)."""
+        import procpool
+
+        procs = int(self.cfg["verify"].get("procs", 0) or 0) or procpool.default_procs()
+        if procs <= 1:
+            return None
+        ac = self.cfg["arena"]
+        n_envs, threads = procpool.share(procs, self.arena.n, ac["threads"])
+        self.log(f"  search waves: {procs} worker processes x {n_envs} envs x {threads} threads")
+        return procpool.ArenaPool(procs, self.pool_path, self.human_paths[0], n_envs=n_envs, threads=threads,
+                                  max_batch=ac["max_batch"], seed=self.cfg["seed"], adjudicate_turn=ac["adjudicate_turn"],
+                                  greedy=ac["greedy"], temp=ac.get("temp", 1.0))
+
     def verify(self, vdecks, field, refs, t_end):
         """Every deck in vdecks with every pilot: raw net (net_games) then ISMCTS (search_games, waves), time-boxed."""
         vc = self.cfg["verify"]
@@ -966,21 +987,27 @@ class Builder:
         wave = max(vc["wave_games"] // 2, 1)
         dur = {}
         done_slots = 0
-        for s0 in range(0, len(s_slots), wave):
-            sl = s_slots[s0:s0 + wave]
-            need = sum(dur.get(pi, 0.0) for pi in range(len(arenas))) * len(sl) / wave
-            if time.time() + need > t_end - vc["margin_s"]:
-                self.log(f"  verify: time box reached after {done_slots} search slots per deck "
-                         f"({2 * done_slots} games per deck and pilot; next wave needs ~{need / 60:.1f} min)")
-                break
-            for pi, ar in enumerate(arenas):
-                ts = time.time()
-                st = stores.setdefault((pi, "search"), {})
-                n = self._vplay(ar, "search", vc["search"], vdecks, fkeys, sl, st, vbase, vc["seats"])
-                dur[pi] = time.time() - ts
-                self.log(f"  search pilot u{ar.ckpt_update} slots {s0}-{s0 + len(sl)}: {n} games in {dur[pi]:.0f}s "
-                         f"({n / max(dur[pi], 1e-9):.2f} games/s)")
-            done_slots += len(sl)
+        apool = self._search_pool() if s_slots and time.time() < t_end - vc["margin_s"] else None
+        try:
+            for s0 in range(0, len(s_slots), wave):
+                sl = s_slots[s0:s0 + wave]
+                need = sum(dur.get(pi, 0.0) for pi in range(len(arenas))) * len(sl) / wave
+                if time.time() + need > t_end - vc["margin_s"]:
+                    self.log(f"  verify: time box reached after {done_slots} search slots per deck "
+                             f"({2 * done_slots} games per deck and pilot; next wave needs ~{need / 60:.1f} min)")
+                    break
+                for pi, ar in enumerate(arenas):
+                    ts = time.time()
+                    st = stores.setdefault((pi, "search"), {})
+                    n = self._vplay(ar, "search", vc["search"], vdecks, fkeys, sl, st, vbase, vc["seats"],
+                                    apool=apool, gen_seed=mix(vbase, 0x5EA2, pi, s0))
+                    dur[pi] = time.time() - ts
+                    self.log(f"  search pilot u{ar.ckpt_update} slots {s0}-{s0 + len(sl)}: {n} games in {dur[pi]:.0f}s "
+                             f"({n / max(dur[pi], 1e-9):.2f} games/s)")
+                done_slots += len(sl)
+        finally:
+            if apool is not None:
+                apool.close()
         out = {"pilots": [{"ckpt": a.ckpt, "update": a.ckpt_update} for a in arenas], "decks": {}, "diffs": {},
                "net_games": vc["net_games"], "search_games_target": vc["search_games"], "search": vc["search"], "seats": vc["seats"],
                "minutes": (time.time() - t0) / 60}
