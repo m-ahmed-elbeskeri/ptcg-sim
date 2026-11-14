@@ -97,7 +97,8 @@ DEFAULT = {
     "budget_minutes": 20,
     "deadline": 0,  # unix seconds: hard end of the whole build (search stops `final.reserve_minutes` before it)
     "arena": {"n_envs": 384, "threads": 0, "max_batch": 512, "adjudicate_turn": 0, "greedy": False, "temp": 1.0},
-    "islands": {"human": 2, "scratch": 2, "seeds_per_island": 3, "init_pop": 8, "migrate_every": 4, "scratch_seeded_frac": 0.6},
+    "islands": {"human": 2, "scratch": 2, "seeds_per_island": 3, "init_pop": 8, "migrate_every": 4, "scratch_seeded_frac": 0.6,
+                "scratch_protect": True},  # scratch islands never receive decks with human (tournament) ancestry
     "batch": 8,
     "oversample": 6,
     "explore": 0.25,
@@ -114,14 +115,15 @@ DEFAULT = {
               "weighting": "nash", "prior_mix": 0.5, "refresh_every": 3, "nash_units": 2, "pfsp_pow": 1.0, "rescore_units": 2},
     "sanity": {"canon_energy": True, "dead_penalty": 0.015, "dead_cap": 10},
     "surrogate": {"members": 4, "epochs": 2},
-    "final": {"top": 4, "units": 16, "seed_base": 777, "meta_shortlist": 6, "reserve_minutes": 0},
+    "final": {"top": 4, "units": 16, "seed_base": 777, "meta_shortlist": 6, "reserve_minutes": 0,
+              "new": 6},  # best from-scratch decks added to the final shortlist (own report section)
     # pilots: checkpoints ("CKPT" = this build's); modes: raw net (net_games per deck) + ISMCTS (search_games per deck,
     # in waves of wave_games; seats "cand" = only the candidate's seat searched, "both"); minutes: time box when there
     # is no deadline (0 = none); procs: worker processes for the search waves (0 = cores/3, 1 = in this process), each
     # with arena.n_envs/procs envs and its own search trees (ISMCTS is a Python tree loop: one process drives ~3 cores)
     "verify": {"top": 1, "best_meta": 3, "lists": 3, "pilots": ["CKPT"], "net_games": 256, "search_games": 64, "wave_games": 32,
                "min_search_games": 128, "seats": "cand", "search": "search:CKPT,mode=is,sims=16,leaves=4,batch=256",
-               "minutes": 0, "margin_s": 90, "procs": 0},
+               "minutes": 0, "margin_s": 90, "procs": 0, "new_top": 3},  # new_top: best from-scratch decks also verified
     "cotrain": {"enabled": False, "dir": "decks/built/cotrain", "top": 8, "novel_only": False, "keep": 64},
     "log_every": 30,
 }
@@ -726,6 +728,9 @@ class Builder:
             if k is None:
                 continue
             dst = self.islands[(i + 1) % n]
+            if (dst["kind"] == "scratch" and self.cfg["islands"].get("scratch_protect", True)
+                    and self.reg[k]["human_frac"] > 0.001):
+                continue  # protected: tournament-derived decks would take over and crowd out the new ideas
             if dst["arch"].insert(k, self.reg[k]["desc"], self.score):
                 self.reg[k]["migrations"].append((self.gen, i, dst["id"]))
                 self.log(f"  migrate {self.reg[k]['name'][:40]} island {i} -> {dst['id']}")
@@ -831,6 +836,25 @@ class Builder:
                 out.append(x)
             stack.extend(ps)
         return out
+
+    def is_scratch(self, k):
+        """Built entirely on scratch islands: no tournament list anywhere in its ancestry."""
+        r = self.reg[k]
+        return r["origin"] == "scratch" and r["human_frac"] <= 0.001
+
+    _STOP = {"ex", "mega", "s", "box", "basic", "lead", "festival", "team", "rocket", "n", "lillie", "toolbox", "control"}
+
+    @staticmethod
+    def _tokens(text):
+        return {t for t in re.split(r"[^a-z0-9]+", text.lower()) if t} - Builder._STOP
+
+    def is_new_archetype(self, k, meta_archs):
+        """The deck's main attacker (first name of its archetype) is not part of any field archetype's name, so a scratch
+        Dragapult is not 'new' but a Gholdengo deck that also plays Dudunsparce is."""
+        mt = set().union(*(self._tokens(a.replace("_s_", "_")) for a in meta_archs)) if meta_archs else set()
+        part = re.split(r"[/,]", self.reg[k]["desc"]["archetype"] or "")[0]
+        words = [w for w in re.split(r"[^a-z0-9]+", part.lower()) if w and w not in self._STOP]
+        return bool(words) and words[-1] not in mt  # species = last word ("Team Rocket's Honchkrow" -> honchkrow)
 
     def ref_seed(self, k, seeds):
         """The human seed a built deck descends from (the closest one by card overlap when several), else None."""
@@ -1099,7 +1123,9 @@ class Builder:
             if f["arch"] not in seen_a and len(seen_a) < fc.get("meta_shortlist", 6):
                 seen_a.add(f["arch"])
                 meta_short.append(f["key"])
-        cands = list(dict.fromkeys(top + seeds + meta_short))
+        # genuinely new decks: pure from-scratch lineage (no tournament ancestor), best by search score
+        new_short = [k for k in allk if self.is_scratch(k)][:fc.get("new", 6)]
+        cands = list(dict.fromkeys(top + seeds + meta_short + new_short))
         self.log(f"final: {len(cands)} decks ({len(top)} built, {len(seeds)} human seeds, {len(meta_short)} meta) vs the verification field "
                  f"({len(field)} decks, {len({f['arch'] for f in field if f['fixed']})} archetypes, elites {100 * sum(f['w'] for f in field if not f['fixed']):.1f}%), "
                  f"{fc['units']} units (x2 games) per opponent on fresh seeds, raw net u{self.arena.ckpt_update}")
@@ -1116,9 +1142,10 @@ class Builder:
             finalists = built[:vc["top"]]
             refs = {k: self.ref_seed(k, seeds) for k in finalists}
             best_meta = sorted(mset, key=lambda k: res[k]["mean"], reverse=True)[:vc.get("best_meta", 3)]
-            vdecks = list(dict.fromkeys(finalists + [r for r in refs.values() if r] + best_meta))
+            new_v = [k for k in built if self.is_scratch(k)][:vc.get("new_top", 3)]
+            vdecks = list(dict.fromkeys(finalists + [r for r in refs.values() if r] + best_meta + new_v))
             ver = self.verify(vdecks, field, refs, t_end)
-            ver["finalists"], ver["refs"], ver["best_meta"] = finalists, refs, best_meta
+            ver["finalists"], ver["refs"], ver["best_meta"], ver["new"] = finalists, refs, best_meta, new_v
             for k in vdecks:
                 ver["decks"][k]["_conservative"] = self.conservative(ver["decks"][k])
         self.write_report(ranked, res, ver, field, seeds, res_meta, mset)
@@ -1142,6 +1169,7 @@ class Builder:
             fin = sorted(ver["finalists"], key=lambda k: (-(cons(k) if cons(k) == cons(k) else -9)))
             built = fin + [k for k in built if k not in fin]
         flagged = list(cfg.get("flagged") or [])
+        meta_archs = sorted({f["arch"] for f in field if f["fixed"]})
         rows = []
         for rank, k in enumerate(ranked):
             r = self.reg[k]
@@ -1158,7 +1186,8 @@ class Builder:
                    "key_cards": r["desc"]["key_cards"], "descriptors": {x: r["desc"][x] for x in ("type_name", "energy", "pokemon", "trainers", "rule_box", "stage2")},
                    "human_ancestors": [self.reg[a]["name"] for a in hum_anc], "migrations": r["migrations"],
                    "is_seed": k in seeds, "is_meta": k in mset, "sanity": {"dead": san["dead"], "thin": san["thin"], "flags": self.san.describe(san)},
-                   "penalty": self.penalty(k)}
+                   "penalty": self.penalty(k), "scratch": self.is_scratch(k) and k not in seeds and k not in mset,
+                   "new_archetype": self.is_new_archetype(k, meta_archs)}
             if ver and k in ver["decks"]:
                 ev = ver["decks"][k]
                 row["conservative"] = cons(k)
@@ -1188,6 +1217,8 @@ class Builder:
                     role.setdefault(r, "seed")
             for k in ver["best_meta"]:
                 role.setdefault(k, "meta")
+            for k in ver.get("new", []):
+                role.setdefault(k, "new")
             for k in sorted(ver["decks"], key=lambda k: -(cons(k) if cons(k) == cons(k) else -9)):
                 ev = ver["decks"][k]
                 flags = self.san.describe(self.reg[k].get("sanity") or self.san.check(self.reg[k]["cards"]))
@@ -1211,6 +1242,7 @@ class Builder:
                                                         "search_games_target": ver["search_games_target"], "min_search_games": vc["min_search_games"]}
                                                        if ver else None),
                    "best_vs_seeds": [], "built_origin_counts": dict(Counter(r["origin"].split(" ")[0] for r in rows if not r["is_seed"] and not r["is_meta"])),
+                   "new_decks": [r["key"] for r in rows if r["scratch"]],
                    "ranked": rows, "history": self.history,
                    "objective": f"weighted mean - {self.lam} * weighted std over field matchups - {cfg['sanity']['dead_penalty']} x dead copies", "config": cfg}
         with open(os.path.join(out, "report.json"), "w", encoding="utf-8") as f:
@@ -1276,6 +1308,26 @@ class Builder:
                     f"{self.reg[v['key']]['name'][:28]}: " + ", ".join(
                         f"{a} {100 * per[v['key']][a]:.0f}%" if a in per.get(v["key"], {}) else f"{a} (no games)" for a in flagged)
                     for v in vrows)]
+        new_rows = [r for r in rows if r["scratch"]]
+        L += ["", "## Best new decks (built from scratch, no tournament ancestor)", "",
+              "Scratch islands are protected (they never receive tournament-derived decks), so these are the builder's own ideas. "
+              "'off-meta' = none of the main Pokemon is the core of a meta archetype. Judged against the same real field; "
+              "the top ones are also in the verification table (role 'new').", ""]
+        if new_rows:
+            L += ["| # | deck | off-meta | win vs field | win vs meta only | conservative | best matchups | worst matchups |",
+                  "|---|---|---|---|---|---|---|---|"]
+            for r in new_rows:
+                po = sorted(r["per_opponent"], key=lambda x: -x[1])
+                c = r.get("conservative")
+                L.append(f"| {r['rank']} | {r['name'][:44]} | {'yes' if r['new_archetype'] else 'no'} | {100 * r['win']:.1f}% ±{100 * r['ci95']:.1f} | "
+                         f"{100 * r['win_meta']:.1f}% ±{100 * r['ci95_meta']:.1f} | {f'{100 * c:.1f}%' if c is not None and c == c else '-'} | "
+                         + ", ".join(f"{n[:18]} {100 * p:.0f}%" for n, p, _ in po[:3]) + " | "
+                         + ", ".join(f"{n[:18]} {100 * p:.0f}%" for n, p, _ in po[-3:][::-1]) + " |")
+            for r in new_rows[:3]:
+                L += ["", f"### New: {r['name']} (#{r['rank']}, {100 * r['win']:.1f}% vs field)", "",
+                      "```", self.dt.to_text(self.reg[r["key"]]["cards"]).strip(), "```"]
+        else:
+            L += ["- none survived to the final shortlist"]
         L += ["", "## Ranking (final raw-net evaluation vs the verification field, fresh seeds)", "",
               "| # | deck | origin | island | win vs field | 95% CI | win vs meta only | games | conservative | sanity |", "|---|---|---|---|---|---|---|---|---|---|"]
         for r in rows:
