@@ -31,3 +31,6 @@ __pycache__/
 
 # tools/vast/sync.sh pull: day.sh logs from the box
 /runs_day/
+
+# play server game records (tools for post-game review)
+py/python/play/records/

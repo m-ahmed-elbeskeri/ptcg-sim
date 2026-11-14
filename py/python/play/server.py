@@ -13,7 +13,7 @@ The human seat only ever gets `ptcg_py.view_json` (py/src/view.rs): its own view
 (py/tests/view_check.py). One game = a 1-env VecEnv with the two chosen decks and a scheduled seed.
 
 API (JSON): GET /api/info, /api/decks, /api/cards; POST /api/new {...}, /api/act {game, action}, /api/resign {game};
-GET /api/state?game=ID. POST responses carry `steps`: one entry per move played during the request (the human's
+GET /api/state?game=ID, /api/review?game=ID (finished games: the per-move record, both hands). POST responses carry `steps`: one entry per move played during the request (the human's
 move, then each bot move) with the redacted log entry and the human's view right after it, so the UI can replay
 the bot's turn one move at a time.
 """
@@ -43,6 +43,7 @@ ROOT = os.path.abspath(os.path.join(_PYDIR, "..", ".."))
 STATIC = os.path.join(_HERE, "static")
 POOL = os.path.join(ROOT, "data", "real_cards.json")
 DECK_DIR = os.path.join(ROOT, "decks", "real")
+RECORDS = os.path.join(_HERE, "records")  # per-game review records (*.jsonl), one line per move
 
 BOTS = {
     "net": "Network policy (sampled)",
@@ -228,6 +229,17 @@ class Game:
         self.value_hist = []
         self.n_moves = 0
         self.bot_seconds = 0.0
+        self.actions = []  # every action index in order: with game_seed + decks the game replays exactly
+        self.rec_path = None
+        try:
+            os.makedirs(RECORDS, exist_ok=True)
+            self.rec_path = os.path.join(RECORDS, time.strftime("%Y%m%d_%H%M%S", time.gmtime()) + f"_g{self.id}_{self.seed}.jsonl")
+            self._rec({"kind": "game", "seed": self.seed, "game_seed": self.game_seed, "human_seat": self.human,
+                       "you_deck": self.human_deck["id"], "bot_deck": self.bot_deck["id"], "bot": self.bot_kind, "sims": self.sims,
+                       "ckpt": srv.bots.ck_info, "pool": os.path.relpath(POOL, ROOT) if POOL.startswith(ROOT) else POOL})
+        except OSError:
+            traceback.print_exc()
+            self.rec_path = None
         self.add_log("sys", f"New game: you ({self.human_deck['archetype']}) vs bot ({BOTS.get(self.bot_kind, self.bot_kind)}, {self.bot_deck['archetype']}). "
                      f"{'You go' if v['first'] == self.human else 'The bot goes'} first. Seed {self.seed}.")
         self.run_bot()
@@ -239,6 +251,31 @@ class Game:
             e["verb"] = verb
         self.log.append(e)
         return e
+
+    def _rec(self, obj):
+        """Append one line to the game's review record (py/python/play/records/*.jsonl): never shown during the game."""
+        if self.rec_path:
+            try:
+                with open(self.rec_path, "a", encoding="utf-8") as f:
+                    f.write(json.dumps(obj, separators=(",", ":")) + "\n")
+            except OSError:
+                self.rec_path = None
+
+    def _rec_move(self, who, seat_view, descs, a, obs):
+        """A decision with what the mover could see (its own hand included), every legal option and, when a network is
+        loaded, its value and top-5 move probabilities for that position."""
+        r = {"kind": "move", "i": len(self.actions), "who": who, "turn": seat_view.get("turn"), "action": a,
+             "text": descs[a] if a < len(descs) else f"#{a}", "options": list(descs), "view": seat_view}
+        if self.evaluator is not None:
+            try:
+                pr, v = self.evaluator(obs, np.array([0]))
+                pr = np.asarray(pr, dtype=np.float64).reshape(-1)[:len(descs)]
+                top = np.argsort(-pr)[:5]
+                r["net_win"] = float(np.asarray(v).reshape(-1)[0])  # P(mover wins) by the net
+                r["net_top"] = [[int(j), descs[j], round(float(pr[j]), 4)] for j in top]
+            except Exception:
+                pass
+        self._rec(r)
 
     def _redact(self, v):
         """The opponent's setup Pokémon are face down until both players are ready."""
@@ -282,8 +319,11 @@ class Game:
         txt = txt[0].upper() + txt[1:]
         self.final["reason_text"] = txt
         self.add_log("sys", f"Game over: {res} ({txt}) on turn {self.final.get('turn')}.")
+        self._rec({"kind": "end", "result": res, "winner": w, "reason": txt, "turn": self.final.get("turn"), "actions": self.actions,
+                   "log": self.log, "value_hist": self.value_hist, "final_view": self.final})
 
     def _step(self, a):
+        self.actions.append(int(a))
         out = self.env.step(np.array([a], np.int64))
         self.n_moves += 1
         if bool(out["done"][0]):
@@ -322,6 +362,7 @@ class Game:
             a = int(self.player.act(self.env, obs, np.array([0]))[0]) if n > 1 else 0
             self.bot_seconds += time.perf_counter() - t0
             a = min(max(a, 0), n - 1)
+            self._rec_move("bot", bv, descs, a, obs)
             text, verb = descs[a], bv["actions"][a]["verb"] if a < len(bv["actions"]) else ""
             turn = bv["turn"]
             done = self._step(a)
@@ -360,6 +401,7 @@ class Game:
             raise ValueError(f"action {a} out of range ({n} legal)")
         v = self.view()
         f = v["actions"][a]
+        self._rec_move("you", v, self.env.describe_actions(0), a, obs)
         e = self.add_log("you", f["text"], v["turn"], f["verb"])
         if "slot" in f:
             e["target"] = {"side": f["side"], "slot": f["slot"]}
@@ -542,6 +584,17 @@ def make_handler(srv):
                     g = self._game(q.get("game", [""])[0])
                     with g.lock:
                         return self._send(200, g.state(int(q.get("since", ["0"])[0])))
+                if u.path == "/api/review":
+                    # the full record (both hands, the net's top moves) only once the game is over
+                    g = self._game(q.get("game", [""])[0])
+                    with g.lock:
+                        if not g.over:
+                            return self._send(403, {"error": "the review opens when the game is over"})
+                        recs = []
+                        if g.rec_path and os.path.exists(g.rec_path):
+                            with open(g.rec_path, encoding="utf-8") as f:
+                                recs = [json.loads(x) for x in f if x.strip()]
+                        return self._send(200, {"game": g.id, "path": g.rec_path, "records": recs})
                 if u.path.startswith("/img/") and u.path.endswith(".png"):
                     data = srv.images.get(int(u.path[5:-4]))
                     if data is None:
