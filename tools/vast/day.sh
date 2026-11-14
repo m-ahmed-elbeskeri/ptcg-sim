@@ -79,6 +79,9 @@ DISTILL_DECKS="${DISTILL_DECKS:-decks/pilot_gap.json}"; DISTILL_DUTY="${DISTILL_
 DISTILL_SIMS="${DISTILL_SIMS:-128}"   # 16-64 sims do not find Slowking's Seek Inspiration (distill-branch smoke)
 DISTILL_ARGS="${DISTILL_ARGS:---ckpt @CKPT@ --out @OUT@ --sims $DISTILL_SIMS}"
 A_FRAC="${A_FRAC:-0.58}"; B_FRAC="${B_FRAC:-0.075}"
+# META_CHECK=1 runs phase B's round robin + verdict. Off by default since 2026-11-14 (the real-results comparison is
+# confounded by player skill; to be reintroduced later): phase B then only freezes the checkpoint and its time goes to C.
+META_CHECK="${META_CHECK:-0}"; [ "$META_CHECK" = 1 ] || B_FRAC=0
 SAFETY_MIN="${SAFETY_MIN:-20}"; STOP_GRACE_MIN="${STOP_GRACE_MIN:-10}"
 MAX_TRIES="${MAX_TRIES:-3}"; POLL="${POLL:-60}"
 # Phase B (meta check) sizes for a 5090 + 16-64 cores; each play step is also bounded by --minutes and a timeout
@@ -406,6 +409,10 @@ phase_b() {
         st_set SNAP "$snap"
     fi
     local TAG; TAG="$(st_get TAG)"; snap="$(st_get SNAP)"
+    if [ "$META_CHECK" != 1 ]; then
+        log "  META_CHECK=0: meta check skipped (checkpoint $snap frozen as $TAG for the builder)"
+        st_set B_VERDICT SKIPPED; st_set B_DONE "$(now)"; return
+    fi
     local out="decks/meta_check/$TAG" blog="$LOGDIR/day_B.log"
     mkdir -p "$out"
     log "  checkpoint $snap (frozen copy), tag $TAG, out $out, log $blog"
@@ -508,7 +515,7 @@ phase_c() {
     mkdir -p "$out"
     log "===== PHASE C START: deck builder co-training, $(hms $(( C_END - $(now) ))), meta check ${verdict:-NONE}, out $out, log $clog ====="
     local excl="[]"
-    if [ "$verdict" != PASS ]; then
+    if [ "$verdict" != PASS ] && [ "$verdict" != SKIPPED ]; then
         local vj="decks/meta_check/$TAG/verdict.json"
         excl="$("$PYTHON" -I -c "import json, sys; v = json.load(open(sys.argv[1])); print(json.dumps(sorted(v.get('flagged', {}))).replace(' ', ''))" "$vj" 2>/dev/null)"
         [ -n "$excl" ] && [ "$excl" != "[]" ] || excl='["Crustle","Slowking","Rocket_s_Honchkrow"]'

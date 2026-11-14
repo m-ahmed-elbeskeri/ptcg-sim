@@ -76,6 +76,8 @@ def deck_rows(rep, n=8):
 def bias_note(verdict, exclude):
     if verdict == "PASS":
         return []
+    if verdict == "SKIPPED":
+        return ["", "> Meta check skipped (META_CHECK=0)."]
     return ["", f"> **Results may be biased.** The meta check of this checkpoint did not pass ({verdict}): the net pilot "
             f"misjudges some archetypes, so the builder may favour decks the net plays well (or cannot play against) rather "
             f"than strong decks. Flagged (kept in the field at their real online share, not excluded): "
