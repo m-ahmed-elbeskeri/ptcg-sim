@@ -1255,6 +1255,35 @@ class Builder:
              f"(seats: {vc['seats']}; target {vc['search_games']} games per deck and pilot)" if ver else "- verification: off",
              f"- search: {self.gen - 1} generations, {self.t_search / 60:.1f} min, {self.total_games:,} games, {len(self.reg)} decks evaluated",
              f"- objective (search): {summary['objective']}"]
+        # ---- headline: the best deck of each type (main attacker's type), built / tournament / meta alike, ranked by the
+        # final raw-net evaluation (every deck: same field, fresh seeds, same games) -- one deck per type, not a long list
+        best_t = {}
+        for r in rows:
+            t = r["descriptors"].get("type_name") or "?"
+            if t not in best_t or r["win"] - r["penalty"] > best_t[t]["win"] - best_t[t]["penalty"]:
+                best_t[t] = r
+        bt_dir = os.path.join(out, "best_by_type")
+        os.makedirs(bt_dir, exist_ok=True)
+        for f in glob.glob(os.path.join(bt_dir, "*.txt")):
+            os.remove(f)
+        bt = sorted(best_t.items(), key=lambda kv: -(kv[1]["win"] - kv[1]["penalty"]))
+        L += ["", "## Best deck per type", "",
+              "One deck per type (the type of its main attacker), whatever its origin; win rate vs the real meta field from the "
+              f"final evaluation. Lists: `{os.path.relpath(bt_dir, ROOT) if bt_dir.startswith(ROOT) else bt_dir}/`.", "",
+              "| type | deck | origin | win vs field | 95% CI | verified (worst pilot) |", "|---|---|---|---|---|---|"]
+        for t, r in bt:
+            c = r.get("conservative")
+            L.append(f"| {t} | {r['name'][:48]} | {r['origin']} | {100 * r['win']:.1f}% | ±{100 * r['ci95']:.1f} | "
+                     f"{f'{100 * c:.1f}%' if c is not None and c == c else '-'} |")
+            with open(os.path.join(bt_dir, re.sub(r"[^A-Za-z0-9]+", "_", f"{t}_{r['name']}").strip("_")[:60] + ".txt"), "w", encoding="utf-8") as f:
+                f.write(self.dt.to_text(self.reg[r["key"]]["cards"]))
+        with open(os.path.join(bt_dir, "best_by_type.json"), "w", encoding="utf-8") as f:
+            json.dump([{"type": t, "name": r["name"], "origin": r["origin"], "win": r["win"], "ci95": r["ci95"],
+                        "conservative": r.get("conservative"), "key": r["key"]} for t, r in bt], f, indent=1)
+        L += ["", "<details><summary>Deck lists</summary>", ""]
+        for t, r in bt:
+            L += [f"**{t}: {r['name']}** ({100 * r['win']:.1f}%)", "", "```", self.dt.to_text(self.reg[r["key"]]["cards"]).strip(), "```", ""]
+        L += ["</details>"]
         if flagged:
             L += ["", f"> **Meta check flagged {', '.join(flagged)}** (the pilot misjudges them). They are NOT excluded: they stay "
                   f"in the field at their real online share ({100 * sum(x['w'] for x in fcomp if x['arch'] in flagged):.1f}% of the verification field). "

@@ -161,6 +161,33 @@ function fillDecks(archSel, deckSel) {
 }
 function openNew() { closeMenu(); $("newDlg").classList.remove("hidden"); $("btnStart").focus(); }
 function updSims() { const k = $("botKind").value; $("simsLbl").classList.toggle("hidden", !(k === "search" || k === "mcts")); }
+// Coin flip before a game: heads = you choose who goes first, tails = the bot chooses (it goes first).
+// Resolves "you" / "bot" = who goes first.
+function coinFlip() {
+  return new Promise((resolve) => {
+    const heads = Math.random() < 0.5;
+    const coin = $("coin");
+    coin.className = "coin";
+    void coin.offsetWidth; // restart the animation
+    $("coinMsg").innerHTML = "&nbsp;";
+    $("coinBtns").classList.add("hidden");
+    $("coinDlg").classList.remove("hidden");
+    coin.classList.add(heads ? "flipH" : "flipT");
+    const done = (who) => { $("coinDlg").classList.add("hidden"); resolve(who); };
+    setTimeout(() => {
+      if (heads) {
+        $("coinMsg").textContent = "Heads! You won the flip. Go first or second?";
+        $("coinBtns").classList.remove("hidden");
+        $("coinFirst").onclick = () => done("you");
+        $("coinSecond").onclick = () => done("bot");
+      } else {
+        $("coinMsg").textContent = "Tails. The bot won the flip and chooses to go first.";
+        setTimeout(() => done("bot"), 1600);
+      }
+    }, 1700);
+  });
+}
+
 async function startGame() {
   const body = {
     you_arch: $("youArch").value, you_deck: $("youDeck").value,
@@ -173,6 +200,7 @@ async function startGame() {
   store("ptcg_play_opts", { ...body, seed: null, images: S.useImages });
   $("newDlg").classList.add("hidden");
   $("overDlg").classList.add("hidden");
+  if (body.first === "random") body.first = await coinFlip();
   $("loadingTxt").textContent = "Shuffling decks…";
   $("loading").classList.remove("hidden");
   try {
@@ -1168,6 +1196,14 @@ async function init() {
     if (o.images === false) $("useImages").checked = false;
   }
   updSims();
+  // simple mode (default): always the strongest bot (network + search), no strength or win-estimate options;
+  // add ?advanced to the URL to show them again
+  if (!new URLSearchParams(location.search).has("advanced")) {
+    $("botKind").value = S.info.has_net ? "search" : "heuristic";
+    $("sims").value = 128;
+    $("showValue").checked = false;
+    $("botKind").closest("fieldset").classList.add("hidden");
+  }
   $("btnNew").onclick = openNew;
   $("btnCancel").onclick = () => $("newDlg").classList.add("hidden");
   $("btnStart").onclick = startGame;

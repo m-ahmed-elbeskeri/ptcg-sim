@@ -220,7 +220,8 @@ class Game:
                 break
         self.game_seed = s
         self.player = b.make(self.bot_kind, self.env, self.sims, self.seed)
-        self.evaluator = b.evaluator(self.env) if (b.has_net and self.show_value) else None
+        # always loaded (the review record keeps the net's estimates); state() hides them unless show_value
+        self.evaluator = b.evaluator(self.env) if b.has_net else None
         self.log = []
         self.steps = []  # moves played during the current request (see _add_step)
         self.over = False
@@ -455,9 +456,20 @@ class Images:
     printings in order until one exists (newer sets are missing there: a 404 placeholder)."""
 
     BASE = "https://images.pokemontcg.io"
+    # fallback for sets images.pokemontcg.io doesn't have yet (Mega Evolution era): Limitless TCG's card image CDN,
+    # addressed by the set's PTCGO code (external/*/sets/en.json: me2pt5 -> ASC) and the 3-digit card number
+    ALT = "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/tpci/{code}/{code}_{num}_R_EN_LG.png"
 
     def __init__(self, cards, cache_dir):
         self.prints = {c["id"]: c.get("printings") or [] for c in cards}
+        self.codes = {}
+        for sf in ("pokemon-tcg-data", "extra-sets"):
+            try:
+                for x in json.load(open(os.path.join(ROOT, "external", sf, "sets", "en.json"), encoding="utf-8")):
+                    if x.get("ptcgoCode"):
+                        self.codes.setdefault(x["id"], x["ptcgoCode"])
+            except (OSError, ValueError):
+                pass
         self.dir = cache_dir
         self.mem = {}
         self.lock = threading.Lock()
@@ -480,22 +492,32 @@ class Images:
                 break
             if os.path.exists(f + ".missing"):
                 continue
-            try:
-                req = urllib.request.Request(f"{self.BASE}/{setid}/{num}.png", headers={"User-Agent": "Mozilla/5.0 (ptcg-play)"})
-                with urllib.request.urlopen(req, timeout=8) as r:
-                    data = r.read()
-                with open(f, "wb") as out:
-                    out.write(data)
-                break
-            except urllib.error.HTTPError as e:
-                if e.code == 404:
-                    open(f + ".missing", "w").close()
-                else:
-                    failed = True
+            urls = [f"{self.BASE}/{setid}/{num}.png"]
+            code = self.codes.get(setid)
+            if code:
+                urls.append(self.ALT.format(code=code, num=num.zfill(3) if num.isdigit() else num))
+            n404 = 0
+            for url in urls:
+                try:
+                    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (ptcg-play)"})
+                    with urllib.request.urlopen(req, timeout=8) as r:
+                        data = r.read()
+                    with open(f, "wb") as out:
+                        out.write(data)
                     break
-            except Exception:
-                failed = True  # offline: text only (not cached, retried later)
+                except urllib.error.HTTPError as e:
+                    if e.code in (403, 404):
+                        n404 += 1
+                    else:
+                        failed = True
+                        break
+                except Exception:
+                    failed = True  # offline: text only (not cached, retried later)
+                    break
+            if data is not None or failed:
                 break
+            if n404 == len(urls):
+                open(f + ".missing", "w").close()
         if not failed:
             with self.lock:
                 self.mem[cid] = data

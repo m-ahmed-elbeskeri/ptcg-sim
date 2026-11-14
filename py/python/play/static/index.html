@@ -73,6 +73,18 @@
 </div>
 <button id="btnUnpeek" class="unpeek hidden">Back to the choice</button>
 
+<div id="coinDlg" class="modal hidden">
+  <div class="dlg center small coinDlg">
+    <h2>Coin flip</h2>
+    <p class="muted small">Heads: you choose. Tails: the bot chooses.</p>
+    <div class="coinStage"><div id="coin" class="coin"><div class="face heads">H</div><div class="face tails">T</div></div></div>
+    <p id="coinMsg" class="coinMsg">&nbsp;</p>
+    <div id="coinBtns" class="btnrow center hidden">
+      <button id="coinFirst">Go first</button>
+      <button id="coinSecond" class="ghost">Go second</button>
+    </div>
+  </div>
+</div>
 <div id="newDlg" class="modal hidden">
   <div class="dlg">
     <h2>New game</h2>
