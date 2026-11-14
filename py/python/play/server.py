@@ -220,6 +220,14 @@ class Game:
                 break
         self.game_seed = s
         self.player = b.make(self.bot_kind, self.env, self.sims, self.seed)
+        # lethal solver for the network bots: before each bot decision where a win this turn is plausible, search the
+        # bot's own turn for a line that wins in >= 5 of 6 sampled worlds and play its first move (py/python/search/lethal.py)
+        self.lethal = None
+        if self.bot_kind in ("net", "search", "net_greedy") and not opts.get("no_lethal"):
+            from lethal import LethalSolver
+
+            self.lethal = LethalSolver(self.env, seed=self.seed)
+        self.lethal_moves = 0
         # always loaded (the review record keeps the net's estimates); state() hides them unless show_value
         self.evaluator = b.evaluator(self.env) if b.has_net else None
         self.log = []
@@ -262,11 +270,13 @@ class Game:
             except OSError:
                 self.rec_path = None
 
-    def _rec_move(self, who, seat_view, descs, a, obs):
+    def _rec_move(self, who, seat_view, descs, a, obs, lethal=None):
         """A decision with what the mover could see (its own hand included), every legal option and, when a network is
         loaded, its value and top-5 move probabilities for that position."""
         r = {"kind": "move", "i": len(self.actions), "who": who, "turn": seat_view.get("turn"), "action": a,
              "text": descs[a] if a < len(descs) else f"#{a}", "options": list(descs), "view": seat_view}
+        if lethal is not None:
+            r["lethal"] = lethal  # the lethal solver ran: its stats, and "move" when it chose this move
         if self.evaluator is not None:
             try:
                 pr, v = self.evaluator(obs, np.array([0]))
@@ -360,10 +370,21 @@ class Game:
             n = int(obs["n_actions"][0])
             bv = self.view(self.bot)
             t0 = time.perf_counter()
-            a = int(self.player.act(self.env, obs, np.array([0]))[0]) if n > 1 else 0
+            a, lethal = None, None
+            if n > 1 and self.lethal is not None and self.lethal.plausible(bv):
+                try:
+                    a = self.lethal.find(self.env)
+                except Exception:
+                    traceback.print_exc()
+                    a = None
+                lethal = dict(self.lethal.stats)
+                if a is not None:
+                    self.lethal_moves += 1
+            if a is None:
+                a = int(self.player.act(self.env, obs, np.array([0]))[0]) if n > 1 else 0
             self.bot_seconds += time.perf_counter() - t0
             a = min(max(a, 0), n - 1)
-            self._rec_move("bot", bv, descs, a, obs)
+            self._rec_move("bot", bv, descs, a, obs, lethal)
             text, verb = descs[a], bv["actions"][a]["verb"] if a < len(bv["actions"]) else ""
             turn = bv["turn"]
             done = self._step(a)
