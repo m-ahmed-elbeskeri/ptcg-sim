@@ -15,7 +15,7 @@ set -euo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$REPO"
 SESSION="${PTCG_SESSION:-ptcg}"
-PYTHON="${PYTHON:-$(command -v python 2>/dev/null || command -v python3)}"
+PYTHON="${PYTHON:-$( [ -x /venv/main/bin/python ] && echo /venv/main/bin/python || command -v python 2>/dev/null || command -v python3)}"  # the vast image venv first: a detached start has no venv on PATH
 cmd="${1:-status}"; shift || true
 
 run_name() {  # name: from the config (or --name in the args)

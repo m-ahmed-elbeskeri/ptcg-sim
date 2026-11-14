@@ -62,7 +62,7 @@
 set -uo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$REPO"
-PYTHON="${PYTHON:-$(command -v python 2>/dev/null || command -v python3)}"
+PYTHON="${PYTHON:-$( [ -x /venv/main/bin/python ] && echo /venv/main/bin/python || command -v python 2>/dev/null || command -v python3)}"  # the vast image venv first: a detached start has no venv on PATH
 LOGDIR="${LOGDIR:-/workspace}"
 [ -d "$LOGDIR" ] || LOGDIR="$REPO"
 LOG="$LOGDIR/day.log"

@@ -10,7 +10,7 @@ set -uo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$REPO"
 HOURS="${1:-23.5}"
-PYTHON="${PYTHON:-$(command -v python 2>/dev/null || command -v python3)}"
+PYTHON="${PYTHON:-$( [ -x /venv/main/bin/python ] && echo /venv/main/bin/python || command -v python 2>/dev/null || command -v python3)}"  # the vast image venv first: a detached start has no venv on PATH
 secs=$("$PYTHON" -c "print(int(float('$HOURS')*3600))")
 echo "$(date) autostop armed: stop in $HOURS h ($secs s)"
 : "${CONTAINER_ID:?CONTAINER_ID not set}" "${CONTAINER_API_KEY:?CONTAINER_API_KEY not set}"

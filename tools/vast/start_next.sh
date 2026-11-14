@@ -15,7 +15,7 @@
 set -euo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$REPO"
-PYTHON="${PYTHON:-$(command -v python 2>/dev/null || command -v python3)}"
+PYTHON="${PYTHON:-$( [ -x /venv/main/bin/python ] && echo /venv/main/bin/python || command -v python 2>/dev/null || command -v python3)}"  # the vast image venv first: a detached start has no venv on PATH
 CFG="${CFG:-py/python/train/configs/vast_next.yaml}"
 EXP_CFGS="${EXP_CFGS:-py/python/train/configs/exploit_next_main.yaml py/python/train/configs/exploit_next_crustle.yaml py/python/train/configs/exploit_next_pilot.yaml}"
 RUNS=py/python/train/runs
