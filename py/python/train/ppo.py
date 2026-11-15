@@ -41,7 +41,7 @@ class Dealer:
     The queue is kept `ahead` games long; a game that starts while it is empty (more games ended in one step
     than were queued) gets random decks and a freshly sampled opponent, like the old path."""
 
-    def __init__(self, env, league, rule_fn=None, fixed=None, ahead=None, seed=0):
+    def __init__(self, env, league, rule_fn=None, fixed=None, ahead=None, seed=0, focus=None):
         from envutil import match_decks
 
         self.env = env
@@ -59,6 +59,19 @@ class Dealer:
         self.restricted = 0  # games dealt under a rule
         self.dealt = 0
         self.fallback = 0
+        # focus matchups (league.focus): [{prob, a: [patterns], b: [patterns] | null, name}]: with probability `prob` a
+        # game WITHOUT a deck rule deals seat A (random side) from `a` and the other seat from `b` (null = the whole
+        # list). The learner plays either side (self-play: both), so it practises e.g. breaking a Crustle wall AND
+        # walling. Entries with no matching deck are dropped with a warning.
+        self.focus = []
+        for f in focus or []:
+            sa = self.subset(f["a"])
+            sb = self.subset(f["b"]) if f.get("b") else None
+            if not len(sa) or (sb is not None and not len(sb)):
+                print(f"  [dealer] focus {f.get('name', f['a'])}: no matching deck, dropped", flush=True)
+                continue
+            self.focus.append((float(f["prob"]), sa, sb, f.get("name") or str(f["a"])))
+        self.focused = {name: 0 for _, _, _, name in self.focus}
         if fixed is not None and not len(self.subset(fixed["include"])):
             raise SystemExit(f"deck rule {fixed}: no deck in the env's list matches")
 
@@ -84,6 +97,17 @@ class Dealer:
                         rs = s if rule.get("seat", "exploiter") in ("exploiter", "opponent") else 1 - s
                     d[i, rs] = sub[self.rng.integers(0, len(sub))]
                     self.restricted += 1
+            elif self.focus:
+                r = self.rng.random()
+                for prob, sa, sb, name in self.focus:
+                    if r < prob:
+                        ra = int(self.rng.integers(0, 2))
+                        d[i, ra] = sa[self.rng.integers(0, len(sa))]
+                        if sb is not None:
+                            d[i, 1 - ra] = sb[self.rng.integers(0, len(sb))]
+                        self.focused[name] += 1
+                        break
+                    r -= prob
             m = self.next_mid
             self.next_mid += 1
             self.plans[m] = (k, a, s)

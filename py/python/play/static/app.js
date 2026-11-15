@@ -151,13 +151,7 @@ function actLabel(a, v) {
 
 // ------------------------------------------------------------------ new game dialog
 function fillArch(sel) {
-  sel.innerHTML = `<option value="random">Random (any deck)</option>` + S.info.archetypes.map(([a, n]) => `<option value="${esc(a)}">${esc(a)} (${n})</option>`).join("");
-}
-function fillDecks(archSel, deckSel) {
-  const a = archSel.value;
-  const ds = a === "random" ? [] : S.decks.filter((d) => d.archetype === a);
-  deckSel.innerHTML = `<option value="random">${a === "random" ? "-" : "Random list of this archetype"}</option>` + ds.map((d) => `<option value="${esc(d.id)}">${esc(d.event)} #${esc(d.place)} ${esc(d.archetype)}</option>`).join("");
-  deckSel.disabled = a === "random";
+  sel.innerHTML = `<option value="random">Random archetype</option>` + S.info.archetypes.map(([a, n]) => `<option value="${esc(a)}">${esc(a)} (${n})</option>`).join("");
 }
 function openNew() { closeMenu(); $("newDlg").classList.remove("hidden"); $("btnStart").focus(); }
 function updSims() { const k = $("botKind").value; $("simsLbl").classList.toggle("hidden", !(k === "search" || k === "mcts")); }
@@ -190,8 +184,8 @@ function coinFlip() {
 
 async function startGame() {
   const body = {
-    you_arch: $("youArch").value, you_deck: $("youDeck").value,
-    bot_arch: $("botArch").value, bot_deck: $("botDeck").value,
+    you_arch: $("youArch").value, you_deck: "best",
+    bot_arch: $("botArch").value, bot_deck: "best",
     bot: $("botKind").value, sims: +$("sims").value || 128,
     first: $("first").value, seed: $("seed").value.trim() === "" ? null : +$("seed").value,
     show_value: $("showValue").checked,
@@ -1178,9 +1172,6 @@ async function init() {
   $("loading").classList.add("hidden");
   $("matchup").textContent = "No game yet";
   fillArch($("youArch")); fillArch($("botArch"));
-  fillDecks($("youArch"), $("youDeck")); fillDecks($("botArch"), $("botDeck"));
-  $("youArch").onchange = () => fillDecks($("youArch"), $("youDeck"));
-  $("botArch").onchange = () => fillDecks($("botArch"), $("botDeck"));
   $("botKind").innerHTML = S.info.bots.map((b) => `<option value="${b.id}" ${b.needs_net && !S.info.has_net ? "disabled" : ""}>${esc(b.name)}</option>`).join("");
   $("botKind").value = S.info.has_net ? "search" : "heuristic";
   $("botKind").onchange = updSims;
@@ -1188,7 +1179,6 @@ async function init() {
   const o = load("ptcg_play_opts");
   if (o) {
     for (const [k, id] of [["you_arch", "youArch"], ["bot_arch", "botArch"]]) if (o[k] && [...$(id).options].some((x) => x.value === o[k])) $(id).value = o[k];
-    fillDecks($("youArch"), $("youDeck")); fillDecks($("botArch"), $("botDeck"));
     if (o.bot && [...$("botKind").options].some((x) => x.value === o.bot && !x.disabled)) $("botKind").value = o.bot;
     if (o.sims) $("sims").value = o.sims;
     if (o.first) $("first").value = o.first;

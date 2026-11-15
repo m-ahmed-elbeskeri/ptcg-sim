@@ -317,6 +317,9 @@ def main_with(cfg, resume=True):
             if "archive_size" in row:
                 print(f"  [restarts] frac {row['restart_frac']:.3f} archive {row['archive_size']} cells {row['cells']} "
                       f"(seen {row['cells_seen']}) surprise {row['mean_surprise']:.3f}" + (f" lam {row['lam']:.4f}" if "lam" in row else ""), flush=True)
+            dl = getattr(runner, "dealer", None)
+            if dl is not None and getattr(dl, "focus", None):
+                print(f"  [focus] dealt {dl.dealt}: " + " ".join(f"{k}={v}" for k, v in dl.focused.items()), flush=True)
 
     # ------------------------------------------------------------------ BC warm start
     bc = cfg["bc"]
@@ -357,7 +360,8 @@ def main_with(cfg, resume=True):
             league.refresh_exploiters(model)
         dealer = None
         if cfg["league"].get("deck_rules"):  # honour exploiters' deck rules (off by default: random decks)
-            dealer = Dealer(env, league, rule_fn=league.deck_rule, seed=cfg["seed"] + st["update"])
+            dealer = Dealer(env, league, rule_fn=league.deck_rule, seed=cfg["seed"] + st["update"],
+                            focus=cfg["league"].get("focus"))
         # Go-Explore restarts (restarts.py): off unless the config has a `restarts` block with prob > 0
         from restarts import lam_at, make_restarts
 

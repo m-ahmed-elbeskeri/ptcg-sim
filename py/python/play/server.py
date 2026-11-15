@@ -460,15 +460,37 @@ class Game:
 
 
 def pick_deck(cat, deck_id, arch, rng):
-    if deck_id and deck_id != "random":
+    if deck_id and deck_id not in ("random", "best"):
         for d in cat:
             if d["id"] == deck_id:
                 return d
         raise ValueError(f"unknown deck {deck_id}")
-    pool = [d for d in cat if d["archetype"] == arch] if arch and arch != "random" else cat
+    if not arch or arch == "random":
+        arch = rng.choice(sorted({d["archetype"] for d in cat}))
+    pool = [d for d in cat if d["archetype"] == arch]
     if not pool:
         raise ValueError(f"no deck of archetype {arch}")
-    return rng.choice(pool)
+    return min(pool, key=_list_rank)  # the archetype's best list
+
+
+def _list_rank(d):
+    """Best list of an archetype: lists from the biggest events first (Limitless majors, then Japanese events, then
+    online events), then the best placement ("00" = unplaced: last), then the most recent event (ids grow over time)."""
+    ev = d["event"]
+    try:
+        if ev.startswith("online-"):
+            tier, recent = 2, int(ev[7:], 16)
+        elif ev.startswith("jp"):
+            tier, recent = 1, int(ev[2:])
+        else:
+            tier, recent = 0, int(ev)
+    except ValueError:
+        tier, recent = 3, 0
+    try:
+        place = int(d["place"]) or 10**6
+    except (TypeError, ValueError):
+        place = 10**6
+    return (tier, place, -recent, d["id"])
 
 
 # ------------------------------------------------------------------ HTTP

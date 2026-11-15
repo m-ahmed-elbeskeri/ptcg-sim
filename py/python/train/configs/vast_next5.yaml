@@ -1,0 +1,85 @@
+# Sixth rented day (tools/vast/start_day6.sh): continues the 4.17M net from day 5's gated checkpoint
+# (runs/vast_next4/day_snapshot.pt, frozen by chain_day6.sh as runs/vast_next4/day5.pt).
+# Changes vs vast_next4.yaml:
+#   league.focus   NEW. ~10% of the non-exploiter games are dealt as Crustle matchups (the learner plays either
+#                  side; self-play: both). Why: in a 2026-11-15 play-server game the bot (Dragapult Dusknoir) lost to
+#                  Crustle + Psyduck: Damp blocked Cursed Blast all game and it never used its Boss's Orders on Psyduck
+#                  to unlock it (a two-turn plan). It also loses ~60% to the Crustle exploiter in training and
+#                  overrates Crustle in the builder. Only 12 of 1515 lists are Crustle + Psyduck, so the random deal
+#                  almost never produces that position.
+#   optim.lr / ppo_updates  4e-4 / 12500: lr ~1.1e-4 at u9200 (day 5's end; day 5 sat at lr_min 5e-5 for its last
+#                  hours) annealing to lr_min at u12500 (~a 12 h phase A). If day 5's gate rejected its checkpoint
+#                  the resume is u5969 -> lr 2.4e-4 there, day 4's level that gained strength. Not a stretched cosine
+#                  jump: both starts sit at or below the lr that worked.
+#   exploiters     runs/exploiters/vast_next5 (seeded from vast_next4's), same rotation main / crustle / pilot
+name: vast_next5
+seed: 8
+env:
+  n_envs: 4096
+  max_tokens: 112
+  max_actions: 64
+  threads: 0             # = RAYON_NUM_THREADS (start_next.sh gives the trainer half the cores)
+  decks: "decks/real/**/*.txt"   # 1515 lists incl. 147 Japanese (decks/real/jp*): rebuild with tools/build_pool.py
+  deck_weights: py/python/train/configs/meta_weights.json   # meta-weighted deal: python -I tools/meta_weights.py
+model: {d: 192, layers: 4, heads: 6, ff: 512}            # 4.17M params: vast_4090 checkpoints resume
+optim: {lr: 4.0e-4, lr_min: 5.0e-5, warmup_updates: 20}
+bc:
+  minutes: 15            # only for a fresh run (a resumed checkpoint is past BC)
+  rollout_len: 32
+  epochs: 2
+  lr: 1.0e-3
+  teacher: heuristic
+  self: 0.5
+  bots: {heuristic: 0.5}
+# minibatch 2048 kept (the 5090 is shared with one exploiter + the distill worker; the main alone peaked at 10.6 GB)
+# lam 0.98 (was 0.95): a longer GAE horizon, so credit for a multi-turn set-up (e.g. bench + evolve now, the payoff
+# attack two turns later) reaches the set-up moves instead of being cut by the 0.95^k decay (0.95^20 = 0.36,
+# 0.98^20 = 0.67). Costs advantage variance; ppo.lam_schedule {start, end, updates, from} can ramp it instead.
+# 2026-11-11 eval: lam 0.98 showed no measurable effect in a tiny laptop A/B -> ramp 0.95 -> 0.98 (lower risk).
+ppo: {rollout_len: 32, epochs: 2, minibatch: 2048, lam: 0.95, clip: 0.2, vf_coef: 1.0, aux_coef: 0.1,
+      ent_start: 0.0035, ent_end: 0.002, grad_clip: 1.0, target_kl: 0.05,
+      buffer: gpu, cuda_graphs: true, sort_chunk: 8, t_quantum: 8, compile: auto}
+league:
+  self: 0.50
+  snapshots: 0.28
+  bots: {heuristic: 0.005, "greedy:1": 0.005, "greedy:2": 0.005, random: 0.005}   # 2% in total
+  adaptive_bots: {pow: 2.0, floor: 0.005, ref: 0.5}
+  deck_rules: true       # plan games through the env's match queue so exploiters' deck rules hold
+  deck_rule_tags: [main, crustle, pilot]             # train.csv columns wr_exp_<tag>
+  max_snapshots: 12
+  max_gpu_nets: 64       # snapshots + exploiters + retired ones still seated (~17 MB each); 21 thrashed the LRU (u4100+: 8k -> 2.5k sps)
+  pfsp_pow: 2.0
+  snapshot_every: 10
+  exploiters: {dir: runs/exploiters/vast_next5, weight: 0.10, refresh: 10, max: 9}
+  # focus matchups (ppo.Dealer): games without an exploiter deck rule; seat A (random side) from `a`, the other from
+  # `b` (null = the whole meta-weighted list). "has:" patterns match by card content (envutil.match_decks).
+  focus:
+    - {name: crustle_damp, prob: 0.04, a: ["has:Crustle,Psyduck"], b: ["has:Dusknoir"]}   # 12 lists vs 272
+    - {name: crustle_dusk, prob: 0.03, a: ["has:Crustle"], b: ["has:Dusknoir"]}
+    - {name: crustle_any,  prob: 0.03, a: ["has:Crustle"], b: null}
+# 7500 (was 5000): vast_next ends its first day around update 3.5-4k and a second day adds ~2.5k, so 5000 would
+# end phase A early. Longer cosine = the LR / entropy at the resume update rise (e.g. u3800: lr 1.4e-4 -> 3.7e-4,
+# ent 0.0039 -> 0.0059); target_kl 0.05 bounds each update. Keep 5000 to continue the old schedule exactly.
+ppo_updates: 12500
+# Go-Explore restarts (2026-11-11 eval: works, effect unmeasured at laptop scale): 10% of new games start from
+# archived rare / surprising positions; judged at the end of the day by the h2h vs the starting checkpoint.
+restarts: {prob: 0.0, archive: 20000, min_turn: 2, descriptor: generic, weight_rare: 1.0, weight_surprise: 1.0}
+ppo_minutes: 0
+eval:
+  every: 50
+  games: 1024
+  envs: 512
+  opponents: [heuristic, random, "greedy:1"]
+  at_start: true
+  behaviour:             # pilot-audit indicators (py/python/train/behaviour.py); ~1 min per eval on the box
+    games: 32            # per matchup, both seats
+    envs: 32
+    matchups:
+      - {kind: crustle, a: decks/real/559/02_Crustle.txt, b: decks/real/583/01_Dragapult.txt}
+      - {kind: slowking, a: decks/real/584/01_Slowking.txt, b: decks/real/583/01_Dragapult.txt}
+      - {kind: honchkrow, a: decks/real/584/02_Rocket_s_Honchkrow.txt, b: decks/real/583/01_Dragapult.txt}
+ckpt_every: 10
+# search distillation (train/distill.py): dir set by day.sh (--set distill.dir=...) only when it runs the worker.
+# LOW weight: the distill-branch smoke found ISMCTS at 16-64 sims does NOT find Slowking's Seek Inspiration (it follows
+# the value net into other lines), so the targets are of uncertain quality; day.sh runs the worker at --sims 128.
+distill: {dir: null, weight: 0.1, value_weight: 0.05, batch: 1024, every: 2, max_age_min: 240}

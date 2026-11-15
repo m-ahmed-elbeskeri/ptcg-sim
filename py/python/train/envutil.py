@@ -86,9 +86,31 @@ def rel_path(p):
     return p.replace(os.sep, "/")
 
 
+_CARDS = {}
+
+
+def _deck_cards(path):
+    """Card names in a deck list file ("4 Mega Kangaskhan ex [me1-104]" -> "Mega Kangaskhan ex"), cached."""
+    if path not in _CARDS:
+        import re
+
+        names = set()
+        try:
+            with open(path, encoding="utf-8") as f:
+                for line in f:
+                    m = re.match(r"\s*\d+\s+(.+?)\s*(\[[^\]]*\])?\s*$", line)
+                    if m:
+                        names.add(m.group(1))
+        except OSError:
+            pass
+        _CARDS[path] = names
+    return _CARDS[path]
+
+
 def match_decks(paths, patterns):
     """Indices of `paths` whose repo-relative path or basename matches any fnmatch pattern (a pattern with no
-    wildcard matches as a substring of the basename, e.g. "Crustle")."""
+    wildcard matches as a substring of the basename, e.g. "Crustle"). "has:A,B" matches by content: lists that
+    hold every named card (exact card names, e.g. "has:Crustle,Psyduck")."""
     import fnmatch
 
     pats = [patterns] if isinstance(patterns, str) else list(patterns)
@@ -97,6 +119,10 @@ def match_decks(paths, patterns):
         r = rel_path(p)
         b = r.rsplit("/", 1)[-1]
         for pat in pats:
+            if pat.startswith("has:"):  # by content: "has:Crustle,Psyduck" = the list holds every named card
+                if all(n in _deck_cards(p) for n in (x.strip() for x in pat[4:].split(",")) if n):
+                    break
+                continue
             if any(c in pat for c in "*?[") and (fnmatch.fnmatchcase(r, pat) or fnmatch.fnmatchcase(b, pat)):
                 break
             if not any(c in pat for c in "*?[") and pat in b:
