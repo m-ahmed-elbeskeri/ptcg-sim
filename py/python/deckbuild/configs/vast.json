@@ -11,7 +11,7 @@
   "archive": {"bins": 4, "rebin_every": 5},
   "field": {"source": "online", "min_share": 0.015, "max_archetypes": 20, "lists": 2, "elites": 6, "elites_per_arch": 2, "elite_frac": 0.25,
             "weighting": "nash", "prior_mix": 0.5, "refresh_every": 5, "nash_units": 8, "rescore_units": 4},
-  "sanity": {"canon_energy": true, "dead_penalty": 0.015, "dead_cap": 10},
+  "sanity": {"canon_energy": true, "dead_penalty": 0.04, "dead_cap": 10},
   "surrogate": {"members": 6, "epochs": 2},
   "final": {"top": 16, "units": 24, "meta_shortlist": 8},
   "verify": {"top": 8, "best_meta": 3, "lists": 3, "pilots": ["CKPT"], "net_games": 2048, "search_games": 512, "wave_games": 128,

@@ -113,7 +113,7 @@ DEFAULT = {
     "field": {"source": "online", "online": "decks/limitless_online/meta.json", "min_share": 0.015, "max_archetypes": 20,
               "lists": 2, "recent_events": 8, "meta": 6, "elites": 3, "elites_per_arch": 2, "elite_frac": 0.25,
               "weighting": "nash", "prior_mix": 0.5, "refresh_every": 3, "nash_units": 2, "pfsp_pow": 1.0, "rescore_units": 2},
-    "sanity": {"canon_energy": True, "dead_penalty": 0.015, "dead_cap": 10},
+    "sanity": {"canon_energy": True, "dead_penalty": 0.04, "dead_cap": 10},  # 0.015 let 4 dead Raichu score 42% (day 5)
     "surrogate": {"members": 4, "epochs": 2},
     "final": {"top": 4, "units": 16, "seed_base": 777, "meta_shortlist": 6, "reserve_minutes": 0,
               "new": 6},  # best from-scratch decks added to the final shortlist (own report section)
@@ -325,11 +325,32 @@ class Builder:
         if human_frac is None:
             human_frac = float(np.mean([self.reg[p]["human_frac"] for p in parents])) if parents else (1.0 if origin in ("human", "meta") else 0.0)
         d = self.dt.descriptors(cards)
+        d["type_name"] = self.main_type(cards, d)
         self.reg[k] = {"key": k, "cards": cards, "origin": origin, "island": island, "parents": list(parents),
                        "human_frac": human_frac, "name": name or d["archetype"], "gen": self.gen if gen is None else gen,
                        "desc": d, "migrations": [], "sanity": self.san.check(cards)}
         self.descs_seen.append((d["energy"], d["pokemon"]))
         return k
+
+    def main_type(self, cards, d):
+        """The deck's type for reports: the type of its main Pokemon line (descriptors' archetype[0], the most invested
+        line), the printing with the most copies. Rust's type_name is the most-demanded ATTACK energy type, so one
+        tech attacker (e.g. a single Electivire ex in Crustle) relabelled a Crustle deck Lightning. Tech cards and
+        splash energy are untouched: this only names the deck."""
+        face = str(d.get("archetype") or "").split(" / ")[0]
+        best = None
+        for i, n in Counter(int(x) for x in cards).items():
+            ci = self.dt.card_info(i)
+            if ci["pokemon"] and ci["name"] == face and (best is None or n > best[0]):
+                best = (n, ci["type"])
+        return best[1] if best else d.get("type_name")
+
+    def dead(self, k):
+        """Copies of evolution cards with no way into play (sanity.py; legal tricks count as a way in)."""
+        r = self.reg[k].get("sanity")
+        if r is None:
+            r = self.reg[k]["sanity"] = self.san.check(self.reg[k]["cards"])
+        return r["dead_copies"]
 
     def penalty(self, k):
         """Soft fitness penalty for dead evolution cards (sanity.py): no ban, legal tricks keep their way into play."""
@@ -1124,7 +1145,7 @@ class Builder:
                 seen_a.add(f["arch"])
                 meta_short.append(f["key"])
         # genuinely new decks: pure from-scratch lineage (no tournament ancestor), best by search score
-        new_short = [k for k in allk if self.is_scratch(k)][:fc.get("new", 6)]
+        new_short = [k for k in allk if self.is_scratch(k) and not self.dead(k)][:fc.get("new", 6)]
         cands = list(dict.fromkeys(top + seeds + meta_short + new_short))
         self.log(f"final: {len(cands)} decks ({len(top)} built, {len(seeds)} human seeds, {len(meta_short)} meta) vs the verification field "
                  f"({len(field)} decks, {len({f['arch'] for f in field if f['fixed']})} archetypes, elites {100 * sum(f['w'] for f in field if not f['fixed']):.1f}%), "
@@ -1142,7 +1163,7 @@ class Builder:
             finalists = built[:vc["top"]]
             refs = {k: self.ref_seed(k, seeds) for k in finalists}
             best_meta = sorted(mset, key=lambda k: res[k]["mean"], reverse=True)[:vc.get("best_meta", 3)]
-            new_v = [k for k in built if self.is_scratch(k)][:vc.get("new_top", 3)]
+            new_v = [k for k in built if self.is_scratch(k) and not self.dead(k)][:vc.get("new_top", 3)]
             vdecks = list(dict.fromkeys(finalists + [r for r in refs.values() if r] + best_meta + new_v))
             ver = self.verify(vdecks, field, refs, t_end)
             ver["finalists"], ver["refs"], ver["best_meta"], ver["new"] = finalists, refs, best_meta, new_v
@@ -1259,6 +1280,8 @@ class Builder:
         # final raw-net evaluation (every deck: same field, fresh seeds, same games) -- one deck per type, not a long list
         best_t = {}
         for r in rows:
+            if r["sanity"]["dead"]:
+                continue  # a list with unplayable evolution cards is never the headline pick
             t = r["descriptors"].get("type_name") or "?"
             if t not in best_t or r["win"] - r["penalty"] > best_t[t]["win"] - best_t[t]["penalty"]:
                 best_t[t] = r
