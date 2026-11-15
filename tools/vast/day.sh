@@ -476,6 +476,9 @@ h2h_progress() {
     local new="$RUNS/$NAME/latest.pt" base="${RESUME_FROM:-}"
     [ -f "$new" ] && [ -f "$base" ] || { log "  h2h: skipped (no $new or $base)"; return 0; }
     cp -f "$base" "$RUNS/$NAME/day_base.pt" 2>/dev/null
+    # h2h.py skips pairs already in --out ("resumable"), and the labels are always base / new: a results file left by
+    # an earlier day on the same box made day 5's h2h a no-op and its gate reuse day 4's result. Start a fresh file.
+    [ -f "$LOGDIR/day_h2h.jsonl" ] && mv -f "$LOGDIR/day_h2h.jsonl" "$LOGDIR/day_h2h.$(date -u +%Y%m%d_%H%M%S).jsonl"
     log "===== H2H: $new vs the day's starting checkpoint (${H2H_GAMES:-1536} games) ====="
     timeout -s INT "${H2H_MAX_S:-5400}" "$PYTHON" -I evals/2026-11-11/h2h.py --players --extra "base=$RUNS/$NAME/day_base.pt" "new=$new" \
         --only-vs new --games "${H2H_GAMES:-1536}" --bot-games "${H2H_BOT_GAMES:-256}" --out "$LOGDIR/day_h2h.jsonl" \
