@@ -1,0 +1,85 @@
+# Seventh rented day (tools/vast/start_day7.sh): continues the 4.17M net from day 6's u12373
+# (runs/vast_next5/day_snapshot.pt; beat day 5's u9161 51.5% [49.0, 54.0]).
+# Changes vs vast_next5.yaml (lessons of day 6 + the 2026-11-16 round robin of the top real decks):
+#   league.focus   the Crustle entries worked (the Dusknoir bot now Bosses a Damp Psyduck, then Cursed Blasts), so they
+#                  drop to 5% in total; NEW 11% of games deal the decks the bot pilots far below their real results:
+#                  N's Zoroark (real 52%, bot 25% in the round robin: first attack ~turn 6), Dragapult Dudunsparce
+#                  (real 54%, bot 46%) and Slowking (real 47%, bot 15%). The learner plays either side (self-play: both).
+#                  Slowking's Seek Inspiration combo probably needs a scripted teacher; exposure is the cheap first step.
+#   distill        decks/distill_day7.json: search distillation on Zoroark / Dragapult Dudunsparce / Honchkrow / Hydrapple
+#   optim.lr / ppo_updates  5e-4 / 15800: lr ~1e-4 at u12373 (day 6 ended at lr_min) annealing to lr_min at u15800
+#   env.deck_weights        refreshed from the 2026-11-12..16 online results (24 events, 2622 players)
+#   exploiters     runs/exploiters/vast_next6, fresh from the main (day 6's exploiter snapshots were not kept)
+name: vast_next6
+seed: 8
+env:
+  n_envs: 4096
+  max_tokens: 112
+  max_actions: 64
+  threads: 0             # = RAYON_NUM_THREADS (start_next.sh gives the trainer half the cores)
+  decks: "decks/real/**/*.txt"   # 1515 lists incl. 147 Japanese (decks/real/jp*): rebuild with tools/build_pool.py
+  deck_weights: py/python/train/configs/meta_weights.json   # meta-weighted deal: python -I tools/meta_weights.py
+model: {d: 192, layers: 4, heads: 6, ff: 512}            # 4.17M params: vast_4090 checkpoints resume
+optim: {lr: 5.0e-4, lr_min: 5.0e-5, warmup_updates: 20}
+bc:
+  minutes: 15            # only for a fresh run (a resumed checkpoint is past BC)
+  rollout_len: 32
+  epochs: 2
+  lr: 1.0e-3
+  teacher: heuristic
+  self: 0.5
+  bots: {heuristic: 0.5}
+# minibatch 2048 kept (the 5090 is shared with one exploiter + the distill worker; the main alone peaked at 10.6 GB)
+# lam 0.98 (was 0.95): a longer GAE horizon, so credit for a multi-turn set-up (e.g. bench + evolve now, the payoff
+# attack two turns later) reaches the set-up moves instead of being cut by the 0.95^k decay (0.95^20 = 0.36,
+# 0.98^20 = 0.67). Costs advantage variance; ppo.lam_schedule {start, end, updates, from} can ramp it instead.
+# 2026-11-11 eval: lam 0.98 showed no measurable effect in a tiny laptop A/B -> ramp 0.95 -> 0.98 (lower risk).
+ppo: {rollout_len: 32, epochs: 2, minibatch: 2048, lam: 0.95, clip: 0.2, vf_coef: 1.0, aux_coef: 0.1,
+      ent_start: 0.0035, ent_end: 0.002, grad_clip: 1.0, target_kl: 0.05,
+      buffer: gpu, cuda_graphs: true, sort_chunk: 8, t_quantum: 8, compile: auto}
+league:
+  self: 0.50
+  snapshots: 0.28
+  bots: {heuristic: 0.005, "greedy:1": 0.005, "greedy:2": 0.005, random: 0.005}   # 2% in total
+  adaptive_bots: {pow: 2.0, floor: 0.005, ref: 0.5}
+  deck_rules: true       # plan games through the env's match queue so exploiters' deck rules hold
+  deck_rule_tags: [main, crustle, pilot]             # train.csv columns wr_exp_<tag>
+  max_snapshots: 12
+  max_gpu_nets: 64       # snapshots + exploiters + retired ones still seated (~17 MB each); 21 thrashed the LRU (u4100+: 8k -> 2.5k sps)
+  pfsp_pow: 2.0
+  snapshot_every: 10
+  exploiters: {dir: runs/exploiters/vast_next6, weight: 0.10, refresh: 10, max: 9}
+  # focus matchups (ppo.Dealer): games without an exploiter deck rule; seat A (random side) from `a`, the other from
+  # `b` (null = the whole meta-weighted list). "has:" patterns match by card content (envutil.match_decks).
+  focus:
+    - {name: crustle_damp, prob: 0.02, a: ["has:Crustle,Psyduck"], b: ["has:Dusknoir"]}
+    - {name: crustle_any,  prob: 0.03, a: ["has:Crustle"], b: null}
+    - {name: zoroark,      prob: 0.04, a: ["*N_s_Zoroark*"], b: null}           # real 52%, bot 25%
+    - {name: drag_dud,     prob: 0.03, a: ["*Dragapult_Dudunsparce*"], b: null}  # real 54%, bot 46%
+    - {name: slowking,     prob: 0.04, a: ["*Slowking*"], b: null}              # real 47%, bot 15%
+# 7500 (was 5000): vast_next ends its first day around update 3.5-4k and a second day adds ~2.5k, so 5000 would
+# end phase A early. Longer cosine = the LR / entropy at the resume update rise (e.g. u3800: lr 1.4e-4 -> 3.7e-4,
+# ent 0.0039 -> 0.0059); target_kl 0.05 bounds each update. Keep 5000 to continue the old schedule exactly.
+ppo_updates: 15800
+# Go-Explore restarts (2026-11-11 eval: works, effect unmeasured at laptop scale): 10% of new games start from
+# archived rare / surprising positions; judged at the end of the day by the h2h vs the starting checkpoint.
+restarts: {prob: 0.0, archive: 20000, min_turn: 2, descriptor: generic, weight_rare: 1.0, weight_surprise: 1.0}
+ppo_minutes: 0
+eval:
+  every: 50
+  games: 1024
+  envs: 512
+  opponents: [heuristic, random, "greedy:1"]
+  at_start: true
+  behaviour:             # pilot-audit indicators (py/python/train/behaviour.py); ~1 min per eval on the box
+    games: 32            # per matchup, both seats
+    envs: 32
+    matchups:
+      - {kind: crustle, a: decks/real/559/02_Crustle.txt, b: decks/real/583/01_Dragapult.txt}
+      - {kind: slowking, a: decks/real/584/01_Slowking.txt, b: decks/real/583/01_Dragapult.txt}
+      - {kind: honchkrow, a: decks/real/584/02_Rocket_s_Honchkrow.txt, b: decks/real/583/01_Dragapult.txt}
+ckpt_every: 10
+# search distillation (train/distill.py): dir set by day.sh (--set distill.dir=...) only when it runs the worker.
+# LOW weight: the distill-branch smoke found ISMCTS at 16-64 sims does NOT find Slowking's Seek Inspiration (it follows
+# the value net into other lines), so the targets are of uncertain quality; day.sh runs the worker at --sims 128.
+distill: {dir: null, weight: 0.1, value_weight: 0.05, batch: 1024, every: 2, max_age_min: 240}

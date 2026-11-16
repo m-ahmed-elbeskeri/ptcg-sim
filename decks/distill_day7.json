@@ -1,0 +1,9 @@
+{
+ "note": "Search distillation decks for day 7 (2026-11-16 round robin of the top real decks with u12373): the decks the bot pilots below their real results get the search targets. Slowking left out (search never sets up Seek Inspiration). Opponents come from the meta-weighted deal.",
+ "decks": [
+  {"pattern": "[0-9][0-9]_N_s_Zoroark.txt", "weight": 0.35, "why": "real 52%, bot 25%; first attack ~turn 6"},
+  {"pattern": "[0-9][0-9]_Dragapult_Dudunsparce.txt", "weight": 0.25, "why": "real 54.4%, bot 46%"},
+  {"pattern": "[0-9][0-9]_Rocket_s_Honchkrow.txt", "weight": 0.20, "why": "s128 search gain +16.7 (2026-11-11)"},
+  {"pattern": "[0-9][0-9]_Ogerpon_Meganium_Hydrapple.txt", "weight": 0.20, "why": "top real + builder deck"}
+ ]
+}
