@@ -47,7 +47,8 @@ fi
 # ---------------------------------------------------------------- python
 say "python"
 if [ -z "${PYTHON:-}" ]; then
-    for c in python python3; do
+    # the vast image venv first: a non-interactive ssh has no venv on PATH, and /usr/bin/python3 has no torch
+    for c in /venv/main/bin/python python python3; do
         if command -v "$c" >/dev/null && "$c" -c "import torch" 2>/dev/null; then PYTHON="$(command -v "$c")"; break; fi
     done
 fi
