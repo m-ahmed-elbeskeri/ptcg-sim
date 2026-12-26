@@ -1,0 +1,30 @@
+# Pokemon (22)
+2 Budew [me2pt5-16]
+3 Dragapult ex
+4 Drakloak
+4 Dreepy
+1 Dudunsparce
+1 Dudunsparce ex
+2 Dunsparce [sv8pt5-79]
+1 Fezandipiti ex
+1 Meowth ex
+2 Munkidori
+1 Shaymin [sv10-10]
+# Trainer (31)
+3 Boss's Orders
+4 Buddy-Buddy Poffin
+2 Crispin
+1 Dawn
+1 Judge
+4 Lillie's Determination
+4 Night Stretcher
+4 Poké Pad
+3 Risky Ruins
+1 Rosa's Encouragement
+3 Ultra Ball
+1 Unfair Stamp
+# Energy (7)
+1 Basic Psychic Energy [sv3pt5-207]
+1 Darkness Energy
+2 Fire Energy
+3 Psychic Energy

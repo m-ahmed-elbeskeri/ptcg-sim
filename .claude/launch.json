@@ -10,7 +10,7 @@
     {
       "name": "play-strongest",
       "runtimeExecutable": "python",
-      "runtimeArgs": ["-I", "py/python/play/server.py", "--port", "8772", "--ckpt", "py/python/train/runs/vast_next3/u5969.pt"],
+      "runtimeArgs": ["-I", "py/python/play/server.py", "--port", "8772", "--ckpt", "py/python/train/runs/vast_next5/day_snapshot.pt"],
       "port": 8772
     }
   ]

@@ -1,0 +1,19 @@
+# Pokemon (11)
+3 Deerling [sv5-16]
+4 Sawsbuck [rsv10pt5-7]
+4 Surskit
+# Trainer (32)
+2 Bianca's Devotion
+1 Cyrano
+3 Ethan's Adventure
+4 Hilda
+3 Jamming Tower [me2pt5-261]
+2 Naveen
+1 Reboot Pod
+3 Risky Ruins
+4 Roto-Stick
+4 Rust Syndicate Grunt
+4 Sacred Ash
+1 Team Rocket's Venture Bomb
+# Energy (17)
+17 Basic Grass Energy

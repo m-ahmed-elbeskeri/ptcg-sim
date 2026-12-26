@@ -1,0 +1,27 @@
+# Pokemon (9)
+1 Applin [sv10-16]
+1 Carvanha [me2-60]
+1 Crabrawler
+1 Fan Rotom
+1 Krookodile [zsv10pt5-59]
+3 Sharpedo [sv5-43]
+1 Steven's Beldum
+# Trainer (41)
+2 Academy at Night
+4 Air Balloon [zsv10pt5-79]
+4 Black Belt's Training
+2 Fossil Quarry
+1 Hilda
+3 Hop's Bag
+1 Iris's Fighting Spirit
+3 Iron Defender [me1-118]
+2 Judge
+4 Legendary Pyroduct
+3 Pokémon Catcher [dlr-129]
+3 Postwick
+1 Scoop Up Cyclone
+4 Super Potion
+4 Wally's Compassion
+# Energy (10)
+5 Basic Darkness Energy [sv6pt5-98]
+5 Basic Water Energy

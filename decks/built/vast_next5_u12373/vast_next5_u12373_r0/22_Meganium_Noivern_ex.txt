@@ -1,0 +1,23 @@
+# Pokemon (25)
+2 Armarouge ex
+1 Bayleef [me1-9]
+3 Charcadet [sv7-29]
+2 Chikorita [me1-8]
+4 Drampa [me2pt5-176]
+1 Eternatus [sv8-141]
+3 Meganium [mep-1]
+4 Moltres [me55-11]
+3 Noibat [me2pt5-156]
+2 Noivern ex
+# Trainer (21)
+2 Adventure Lantern
+2 Dark Bell
+3 Energy Swatter
+3 Friends in Paldea
+3 Jasmine's Gaze
+3 Kieran
+2 Sacred Charm
+3 Waitress
+# Energy (14)
+13 Basic Darkness Energy [sv6pt5-98]
+1 Basic Grass Energy

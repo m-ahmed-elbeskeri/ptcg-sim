@@ -1,0 +1,17 @@
+# Pokemon (14)
+4 Delibird [me1-105]
+3 Heliolisk [me1-53]
+3 Helioptile [me1-52]
+4 Meowth ex
+# Trainer (36)
+4 Cyrano
+4 Dizzying Valley
+4 Ethan's Adventure
+4 Hassel
+4 Jumbo Ice Cream [me2-91]
+4 Lively Stadium
+4 Lucian
+4 Lumiose City
+4 Team Rocket's Petrel
+# Energy (10)
+10 Basic Lightning Energy

@@ -1,0 +1,20 @@
+# Pokemon (15)
+2 Azumarill [me55-68]
+3 Marill [me2pt5-83]
+4 Misdreavus [me2pt5-85]
+2 Mismagius
+4 Team Rocket's Chingling
+# Trainer (32)
+4 Babiri Berry
+4 Battle Cage
+1 Clemont's Quick Wit
+4 Explorer's Guidance
+4 Great Haul Net
+1 Iron Defender [me1-118]
+2 Jacinthe
+3 Lumiose Galette
+3 Rescue Board [sv8pt5-126]
+3 Switch
+3 Team Rocket's Bother-Bot
+# Energy (13)
+13 Basic Psychic Energy [sv3pt5-207]

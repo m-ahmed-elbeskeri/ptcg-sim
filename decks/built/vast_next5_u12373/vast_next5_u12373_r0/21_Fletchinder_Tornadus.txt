@@ -1,0 +1,22 @@
+# Pokemon (13)
+1 Castform Sunny Form
+3 Fletchinder [me3-13]
+4 Fletchling [sv7-121]
+1 Jangmo-o [me55-110]
+1 Miraidon ex [sv5-122]
+3 Tornadus [rsv10pt5-78]
+# Trainer (31)
+4 Battle Cage
+4 Gravity Gemstone
+3 Judge
+1 Miracle Headset
+4 Morty's Conviction
+2 Occa Berry
+2 Potion
+2 Rare Candy
+2 Super Potion
+4 Team Rocket's Great Ball
+3 Team Rocket's Watchtower
+# Energy (16)
+15 Basic Fire Energy
+1 Basic Lightning Energy

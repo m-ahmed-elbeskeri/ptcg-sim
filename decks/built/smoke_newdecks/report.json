@@ -1,0 +1,6882 @@
+{
+ "name": "smoke",
+ "ckpt": "C:\\Users\\A\\Downloads\\PokemonTCG\\py/python/train/runs/vast_next/latest.pt",
+ "ckpt_update": 3754,
+ "gens": 4,
+ "games": 21768,
+ "search_minutes": 5.842248568333404,
+ "decks_evaluated": 160,
+ "archive_cells": {
+  "0": 10,
+  "1": 8,
+  "2": 6,
+  "3": 13
+ },
+ "field": [
+  {
+   "name": "Mega_Rayquaza (online-6a87237/01)",
+   "w": 0.06674695740365112,
+   "fixed": true
+  },
+  {
+   "name": "Mega_Rayquaza (online-6aea6ad/00)",
+   "w": 0.06674695740365112,
+   "fixed": true
+  },
+  {
+   "name": "Dragapult (578/01)",
+   "w": 0.04278651115618661,
+   "fixed": true
+  },
+  {
+   "name": "Dragapult (581/01)",
+   "w": 0.04278651115618661,
+   "fixed": true
+  },
+  {
+   "name": "Basic_Box (582/01)",
+   "w": 0.03384888438133874,
+   "fixed": true
+  },
+  {
+   "name": "Basic_Box (online-6aea285/00)",
+   "w": 0.03384888438133874,
+   "fixed": true
+  },
+  {
+   "name": "Slowking (584/01)",
+   "w": 0.027003042596348885,
+   "fixed": true
+  },
+  {
+   "name": "Slowking (online-6ae901a/00)",
+   "w": 0.027003042596348885,
+   "fixed": true
+  },
+  {
+   "name": "Ogerpon_Meganium_Hydrapple (online-6aea285/00)",
+   "w": 0.02091784989858012,
+   "fixed": true
+  },
+  {
+   "name": "Ogerpon_Meganium_Hydrapple (online-6aea3ff/00)",
+   "w": 0.02091784989858012,
+   "fixed": true
+  },
+  {
+   "name": "Alakazam_Dudunsparce (online-6aea285/00)",
+   "w": 0.02072768762677485,
+   "fixed": true
+  },
+  {
+   "name": "Alakazam_Dudunsparce (online-6ae901a/00)",
+   "w": 0.02072768762677485,
+   "fixed": true
+  },
+  {
+   "name": "Talonflame_Dusknoir (online-6aea285/00)",
+   "w": 0.017114604462474644,
+   "fixed": true
+  },
+  {
+   "name": "Talonflame_Dusknoir (online-6ae901a/00)",
+   "w": 0.017114604462474644,
+   "fixed": true
+  },
+  {
+   "name": "Dhelmise (online-6aea285/00)",
+   "w": 0.01635395537525355,
+   "fixed": true
+  },
+  {
+   "name": "Dhelmise (online-6ae901a/00)",
+   "w": 0.01635395537525355,
+   "fixed": true
+  },
+  {
+   "name": "N_s_Zoroark (online-6aea285/00)",
+   "w": 0.01540314401622718,
+   "fixed": true
+  },
+  {
+   "name": "N_s_Zoroark (online-6ae901a/00)",
+   "w": 0.01540314401622718,
+   "fixed": true
+  },
+  {
+   "name": "Dragapult_Dudunsparce (online-6aea285/00)",
+   "w": 0.015022819472616631,
+   "fixed": true
+  },
+  {
+   "name": "Dragapult_Dudunsparce (online-6ae901a/00)",
+   "w": 0.015022819472616631,
+   "fixed": true
+  },
+  {
+   "name": "Lopunny_Dudunsparce (online-6aea285/00)",
+   "w": 0.014262170385395538,
+   "fixed": true
+  },
+  {
+   "name": "Lopunny_Dudunsparce (online-6a87237/06)",
+   "w": 0.014262170385395538,
+   "fixed": true
+  },
+  {
+   "name": "Crustle (online-6aea285/00)",
+   "w": 0.012740872210953345,
+   "fixed": true
+  },
+  {
+   "name": "Crustle (online-6aea6ad/00)",
+   "w": 0.012740872210953345,
+   "fixed": true
+  },
+  {
+   "name": "Mega_Excadrill (online-6ae901a/00)",
+   "w": 0.012740872210953345,
+   "fixed": true
+  },
+  {
+   "name": "Mega_Excadrill (online-6af06b6/00)",
+   "w": 0.012740872210953345,
+   "fixed": true
+  },
+  {
+   "name": "Mega_Lucario (online-6aea285/00)",
+   "w": 0.012170385395537527,
+   "fixed": true
+  },
+  {
+   "name": "Mega_Lucario (online-6a87237/03)",
+   "w": 0.012170385395537527,
+   "fixed": true
+  },
+  {
+   "name": "Festival_Lead (online-6aea6ad/00)",
+   "w": 0.01045892494929006,
+   "fixed": true
+  },
+  {
+   "name": "Festival_Lead (online-6aea3ff/00)",
+   "w": 0.01045892494929006,
+   "fixed": true
+  },
+  {
+   "name": "Dragapult_Blaziken (606/01)",
+   "w": 0.009888438133874237,
+   "fixed": true
+  },
+  {
+   "name": "Dragapult_Blaziken (online-6aea285/00)",
+   "w": 0.009888438133874237,
+   "fixed": true
+  },
+  {
+   "name": "Greninja (online-6aea285/00)",
+   "w": 0.009127789046653142,
+   "fixed": true
+  },
+  {
+   "name": "Greninja (online-6ae901a/00)",
+   "w": 0.009127789046653142,
+   "fixed": true
+  },
+  {
+   "name": "Rocket_s_Honchkrow (online-6aea285/00)",
+   "w": 0.009127789046653142,
+   "fixed": true
+  },
+  {
+   "name": "Rocket_s_Honchkrow (online-6af06b6/00)",
+   "w": 0.009127789046653142,
+   "fixed": true
+  },
+  {
+   "name": "Sharpedo_Toxtricity (online-6aea285/00)",
+   "w": 0.008557302231237322,
+   "fixed": true
+  },
+  {
+   "name": "Sharpedo_Toxtricity (online-6ae901a/00)",
+   "w": 0.008557302231237322,
+   "fixed": true
+  },
+  {
+   "name": "Hydrapple ex / Meganium",
+   "w": 0.18737524950099801,
+   "fixed": false
+  },
+  {
+   "name": "Mega_Rayquaza (online-6aea6ad/00)",
+   "w": 0.062624750499002,
+   "fixed": false
+  }
+ ],
+ "field_composition": {
+  "decks": [
+   {
+    "name": "Mega_Rayquaza (online-6a87237/01)",
+    "arch": "Mega_Rayquaza",
+    "kind": "meta",
+    "share": 0.12341772151898735,
+    "w": 0.06674695740365112
+   },
+   {
+    "name": "Mega_Rayquaza (online-6aea6ad/00)",
+    "arch": "Mega_Rayquaza",
+    "kind": "meta",
+    "share": 0.12341772151898735,
+    "w": 0.06674695740365112
+   },
+   {
+    "name": "Dragapult (578/01)",
+    "arch": "Dragapult",
+    "kind": "meta",
+    "share": 0.07911392405063292,
+    "w": 0.04278651115618661
+   },
+   {
+    "name": "Dragapult (581/01)",
+    "arch": "Dragapult",
+    "kind": "meta",
+    "share": 0.07911392405063292,
+    "w": 0.04278651115618661
+   },
+   {
+    "name": "Basic_Box (582/01)",
+    "arch": "Basic_Box",
+    "kind": "meta",
+    "share": 0.06258790436005626,
+    "w": 0.03384888438133874
+   },
+   {
+    "name": "Basic_Box (online-6aea285/00)",
+    "arch": "Basic_Box",
+    "kind": "meta",
+    "share": 0.06258790436005626,
+    "w": 0.03384888438133874
+   },
+   {
+    "name": "Slowking (584/01)",
+    "arch": "Slowking",
+    "kind": "meta",
+    "share": 0.04992967651195499,
+    "w": 0.027003042596348885
+   },
+   {
+    "name": "Slowking (online-6ae901a/00)",
+    "arch": "Slowking",
+    "kind": "meta",
+    "share": 0.04992967651195499,
+    "w": 0.027003042596348885
+   },
+   {
+    "name": "Ogerpon_Meganium_Hydrapple (online-6aea285/00)",
+    "arch": "Ogerpon_Meganium_Hydrapple",
+    "kind": "meta",
+    "share": 0.03867791842475387,
+    "w": 0.02091784989858012
+   },
+   {
+    "name": "Ogerpon_Meganium_Hydrapple (online-6aea3ff/00)",
+    "arch": "Ogerpon_Meganium_Hydrapple",
+    "kind": "meta",
+    "share": 0.03867791842475387,
+    "w": 0.02091784989858012
+   },
+   {
+    "name": "Alakazam_Dudunsparce (online-6aea285/00)",
+    "arch": "Alakazam_Dudunsparce",
+    "kind": "meta",
+    "share": 0.038326300984528834,
+    "w": 0.02072768762677485
+   },
+   {
+    "name": "Alakazam_Dudunsparce (online-6ae901a/00)",
+    "arch": "Alakazam_Dudunsparce",
+    "kind": "meta",
+    "share": 0.038326300984528834,
+    "w": 0.02072768762677485
+   },
+   {
+    "name": "Talonflame_Dusknoir (online-6aea285/00)",
+    "arch": "Talonflame_Dusknoir",
+    "kind": "meta",
+    "share": 0.03164556962025317,
+    "w": 0.017114604462474644
+   },
+   {
+    "name": "Talonflame_Dusknoir (online-6ae901a/00)",
+    "arch": "Talonflame_Dusknoir",
+    "kind": "meta",
+    "share": 0.03164556962025317,
+    "w": 0.017114604462474644
+   },
+   {
+    "name": "Dhelmise (online-6aea285/00)",
+    "arch": "Dhelmise",
+    "kind": "meta",
+    "share": 0.030239099859353025,
+    "w": 0.01635395537525355
+   },
+   {
+    "name": "Dhelmise (online-6ae901a/00)",
+    "arch": "Dhelmise",
+    "kind": "meta",
+    "share": 0.030239099859353025,
+    "w": 0.01635395537525355
+   },
+   {
+    "name": "N_s_Zoroark (online-6aea285/00)",
+    "arch": "N_s_Zoroark",
+    "kind": "meta",
+    "share": 0.028481012658227847,
+    "w": 0.01540314401622718
+   },
+   {
+    "name": "N_s_Zoroark (online-6ae901a/00)",
+    "arch": "N_s_Zoroark",
+    "kind": "meta",
+    "share": 0.028481012658227847,
+    "w": 0.01540314401622718
+   },
+   {
+    "name": "Dragapult_Dudunsparce (online-6aea285/00)",
+    "arch": "Dragapult_Dudunsparce",
+    "kind": "meta",
+    "share": 0.027777777777777776,
+    "w": 0.015022819472616631
+   },
+   {
+    "name": "Dragapult_Dudunsparce (online-6ae901a/00)",
+    "arch": "Dragapult_Dudunsparce",
+    "kind": "meta",
+    "share": 0.027777777777777776,
+    "w": 0.015022819472616631
+   },
+   {
+    "name": "Lopunny_Dudunsparce (online-6aea285/00)",
+    "arch": "Lopunny_Dudunsparce",
+    "kind": "meta",
+    "share": 0.026371308016877638,
+    "w": 0.014262170385395538
+   },
+   {
+    "name": "Lopunny_Dudunsparce (online-6a87237/06)",
+    "arch": "Lopunny_Dudunsparce",
+    "kind": "meta",
+    "share": 0.026371308016877638,
+    "w": 0.014262170385395538
+   },
+   {
+    "name": "Crustle (online-6aea285/00)",
+    "arch": "Crustle",
+    "kind": "meta",
+    "share": 0.023558368495077357,
+    "w": 0.012740872210953345
+   },
+   {
+    "name": "Crustle (online-6aea6ad/00)",
+    "arch": "Crustle",
+    "kind": "meta",
+    "share": 0.023558368495077357,
+    "w": 0.012740872210953345
+   },
+   {
+    "name": "Mega_Excadrill (online-6ae901a/00)",
+    "arch": "Mega_Excadrill",
+    "kind": "meta",
+    "share": 0.023558368495077357,
+    "w": 0.012740872210953345
+   },
+   {
+    "name": "Mega_Excadrill (online-6af06b6/00)",
+    "arch": "Mega_Excadrill",
+    "kind": "meta",
+    "share": 0.023558368495077357,
+    "w": 0.012740872210953345
+   },
+   {
+    "name": "Mega_Lucario (online-6aea285/00)",
+    "arch": "Mega_Lucario",
+    "kind": "meta",
+    "share": 0.02250351617440225,
+    "w": 0.012170385395537527
+   },
+   {
+    "name": "Mega_Lucario (online-6a87237/03)",
+    "arch": "Mega_Lucario",
+    "kind": "meta",
+    "share": 0.02250351617440225,
+    "w": 0.012170385395537527
+   },
+   {
+    "name": "Festival_Lead (online-6aea6ad/00)",
+    "arch": "Festival_Lead",
+    "kind": "meta",
+    "share": 0.019338959212376935,
+    "w": 0.01045892494929006
+   },
+   {
+    "name": "Festival_Lead (online-6aea3ff/00)",
+    "arch": "Festival_Lead",
+    "kind": "meta",
+    "share": 0.019338959212376935,
+    "w": 0.01045892494929006
+   },
+   {
+    "name": "Dragapult_Blaziken (606/01)",
+    "arch": "Dragapult_Blaziken",
+    "kind": "meta",
+    "share": 0.01828410689170183,
+    "w": 0.009888438133874237
+   },
+   {
+    "name": "Dragapult_Blaziken (online-6aea285/00)",
+    "arch": "Dragapult_Blaziken",
+    "kind": "meta",
+    "share": 0.01828410689170183,
+    "w": 0.009888438133874237
+   },
+   {
+    "name": "Greninja (online-6aea285/00)",
+    "arch": "Greninja",
+    "kind": "meta",
+    "share": 0.016877637130801686,
+    "w": 0.009127789046653142
+   },
+   {
+    "name": "Greninja (online-6ae901a/00)",
+    "arch": "Greninja",
+    "kind": "meta",
+    "share": 0.016877637130801686,
+    "w": 0.009127789046653142
+   },
+   {
+    "name": "Rocket_s_Honchkrow (online-6aea285/00)",
+    "arch": "Rocket_s_Honchkrow",
+    "kind": "meta",
+    "share": 0.016877637130801686,
+    "w": 0.009127789046653142
+   },
+   {
+    "name": "Rocket_s_Honchkrow (online-6af06b6/00)",
+    "arch": "Rocket_s_Honchkrow",
+    "kind": "meta",
+    "share": 0.016877637130801686,
+    "w": 0.009127789046653142
+   },
+   {
+    "name": "Sharpedo_Toxtricity (online-6aea285/00)",
+    "arch": "Sharpedo_Toxtricity",
+    "kind": "meta",
+    "share": 0.015822784810126583,
+    "w": 0.008557302231237322
+   },
+   {
+    "name": "Sharpedo_Toxtricity (online-6ae901a/00)",
+    "arch": "Sharpedo_Toxtricity",
+    "kind": "meta",
+    "share": 0.015822784810126583,
+    "w": 0.008557302231237322
+   },
+   {
+    "name": "Hydrapple ex / Meganium",
+    "arch": "elite: Hydrapple ex / Meganium",
+    "kind": "elite",
+    "share": 0.0,
+    "w": 0.18737524950099801
+   },
+   {
+    "name": "Mega_Rayquaza (online-6aea6ad/00)",
+    "arch": "elite: Talonflame ex / Mega Kangaskhan ex",
+    "kind": "elite",
+    "share": 0.0,
+    "w": 0.062624750499002
+   }
+  ],
+  "elite_weight": 0.25,
+  "elite_cap": 0.25,
+  "info": {
+   "source": "online 2026-11-07..2026-11-11, 2844 players, 26 events",
+   "coverage": 0.6933895921237694,
+   "n_archetypes": 107,
+   "missing": [],
+   "cut": []
+  }
+ },
+ "flagged": [],
+ "verification": null,
+ "best_vs_seeds": [],
+ "built_origin_counts": {
+  "human": 8,
+  "scratch": 6
+ },
+ "new_decks": [
+  "c3deb382fa664c70",
+  "3bca30336855b9c1",
+  "ce993b4956c97cca",
+  "a9632d744b7f2b27",
+  "8615d6ec2a21c7e6",
+  "fc016058a2bef4ee"
+ ],
+ "ranked": [
+  {
+   "rank": 1,
+   "key": "1bb546195773c75a",
+   "name": "Mega_Rayquaza (online-6aea6ad/00)",
+   "archetype": "Talonflame ex / Mega Kangaskhan ex",
+   "island": 0,
+   "island_kind": "human",
+   "origin": "human seed",
+   "human_frac": 1.0,
+   "gen": 0,
+   "score": 0.555133274024759,
+   "win": 0.6396072501717323,
+   "ci95": 0.0841116940286574,
+   "games": 188,
+   "win_meta": 0.6028651115618663,
+   "ci95_meta": 0.0652047986700336,
+   "per_opponent": [
+    [
+     "Mega_Rayquaza (online-6a87237/01)",
+     0.5,
+     8
+    ],
+    [
+     "Mega_Rayquaza (online-6aea6ad/00)",
+     0.5,
+     0
+    ],
+    [
+     "Dragapult (578/01)",
+     0.6,
+     8
+    ],
+    [
+     "Dragapult (581/01)",
+     0.6,
+     8
+    ],
+    [
+     "Basic_Box (582/01)",
+     0.7,
+     8
+    ],
+    [
+     "Basic_Box (online-6aea285/00)",
+     0.5,
+     8
+    ],
+    [
+     "Slowking (584/01)",
+     0.9,
+     8
+    ],
+    [
+     "Slowking (online-6ae901a/00)",
+     0.7,
+     8
+    ],
+    [
+     "Ogerpon_Meganium_Hydrapple (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Ogerpon_Meganium_Hydrapple (online-6aea3ff/00)",
+     0.5,
+     8
+    ],
+    [
+     "Alakazam_Dudunsparce (online-6aea285/00)",
+     0.5,
+     4
+    ],
+    [
+     "Alakazam_Dudunsparce (online-6ae901a/00)",
+     0.6,
+     8
+    ],
+    [
+     "Talonflame_Dusknoir (online-6aea285/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Talonflame_Dusknoir (online-6ae901a/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Dhelmise (online-6aea285/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Dhelmise (online-6ae901a/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "N_s_Zoroark (online-6aea285/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "N_s_Zoroark (online-6ae901a/00)",
+     0.5,
+     4
+    ],
+    [
+     "Dragapult_Dudunsparce (online-6aea285/00)",
+     0.5,
+     4
+    ],
+    [
+     "Dragapult_Dudunsparce (online-6ae901a/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Lopunny_Dudunsparce (online-6aea285/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Lopunny_Dudunsparce (online-6a87237/06)",
+     0.5,
+     4
+    ],
+    [
+     "Crustle (online-6aea285/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Crustle (online-6aea6ad/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Mega_Excadrill (online-6ae901a/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Mega_Excadrill (online-6af06b6/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Mega_Lucario (online-6aea285/00)",
+     0.5,
+     4
+    ],
+    [
+     "Mega_Lucario (online-6a87237/03)",
+     0.5,
+     4
+    ],
+    [
+     "Festival_Lead (online-6aea6ad/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Festival_Lead (online-6aea3ff/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Dragapult_Blaziken (606/01)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Dragapult_Blaziken (online-6aea285/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Greninja (online-6aea285/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Greninja (online-6ae901a/00)",
+     0.5,
+     4
+    ],
+    [
+     "Rocket_s_Honchkrow (online-6aea285/00)",
+     0.5,
+     4
+    ],
+    [
+     "Rocket_s_Honchkrow (online-6af06b6/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Sharpedo_Toxtricity (online-6aea285/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Sharpedo_Toxtricity (online-6ae901a/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Hydrapple ex / Meganium",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Mega_Rayquaza (online-6aea6ad/00)",
+     0.5,
+     0
+    ]
+   ],
+   "key_cards": [
+    "3 Mega Kangaskhan ex [me1-104]",
+    "2 Talonflame ex",
+    "2 Meowth ex",
+    "2 Mega Rayquaza ex",
+    "2 Latias ex",
+    "2 Ethan's Ho-Oh ex",
+    "1 Iron Thorns ex",
+    "1 Fezandipiti ex"
+   ],
+   "descriptors": {
+    "type_name": "Fire",
+    "energy": 15,
+    "pokemon": 16,
+    "trainers": 29,
+    "rule_box": 16,
+    "stage2": 2
+   },
+   "human_ancestors": [
+    "Mega_Rayquaza (online-6aea6ad/00)"
+   ],
+   "migrations": [],
+   "is_seed": true,
+   "is_meta": false,
+   "sanity": {
+    "dead": [],
+    "thin": [],
+    "flags": ""
+   },
+   "penalty": 0.0,
+   "scratch": false,
+   "new_archetype": false
+  },
+  {
+   "rank": 2,
+   "key": "04e6bdf8b032d536",
+   "name": "Alakazam / Dudunsparce",
+   "archetype": "Alakazam / Dudunsparce",
+   "island": 2,
+   "island_kind": "human",
+   "origin": "human",
+   "human_frac": 1.0,
+   "gen": 3,
+   "score": 0.5754766107202884,
+   "win": 0.6378151615970222,
+   "ci95": 0.11457244535304445,
+   "games": 160,
+   "win_meta": 0.6421146044624749,
+   "ci95_meta": 0.09133151020147107,
+   "per_opponent": [
+    [
+     "Mega_Rayquaza (online-6a87237/01)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Mega_Rayquaza (online-6aea6ad/00)",
+     0.5,
+     4
+    ],
+    [
+     "Dragapult (578/01)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Dragapult (581/01)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Basic_Box (582/01)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Basic_Box (online-6aea285/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Slowking (584/01)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Slowking (online-6ae901a/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Ogerpon_Meganium_Hydrapple (online-6aea285/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Ogerpon_Meganium_Hydrapple (online-6aea3ff/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Alakazam_Dudunsparce (online-6aea285/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Alakazam_Dudunsparce (online-6ae901a/00)",
+     0.5,
+     4
+    ],
+    [
+     "Talonflame_Dusknoir (online-6aea285/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Talonflame_Dusknoir (online-6ae901a/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Dhelmise (online-6aea285/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Dhelmise (online-6ae901a/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "N_s_Zoroark (online-6aea285/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "N_s_Zoroark (online-6ae901a/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Dragapult_Dudunsparce (online-6aea285/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Dragapult_Dudunsparce (online-6ae901a/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Lopunny_Dudunsparce (online-6aea285/00)",
+     0.5,
+     4
+    ],
+    [
+     "Lopunny_Dudunsparce (online-6a87237/06)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Crustle (online-6aea285/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Crustle (online-6aea6ad/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Mega_Excadrill (online-6ae901a/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Mega_Excadrill (online-6af06b6/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Mega_Lucario (online-6aea285/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Mega_Lucario (online-6a87237/03)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Festival_Lead (online-6aea6ad/00)",
+     0.5,
+     4
+    ],
+    [
+     "Festival_Lead (online-6aea3ff/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Dragapult_Blaziken (606/01)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Dragapult_Blaziken (online-6aea285/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Greninja (online-6aea285/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Greninja (online-6ae901a/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Rocket_s_Honchkrow (online-6aea285/00)",
+     0.5,
+     4
+    ],
+    [
+     "Rocket_s_Honchkrow (online-6af06b6/00)",
+     0.5,
+     4
+    ],
+    [
+     "Sharpedo_Toxtricity (online-6aea285/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Sharpedo_Toxtricity (online-6ae901a/00)",
+     0.5,
+     4
+    ],
+    [
+     "Hydrapple ex / Meganium",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Mega_Rayquaza (online-6aea6ad/00)",
+     0.5,
+     4
+    ]
+   ],
+   "key_cards": [
+    "4 Kadabra [me1-55]",
+    "4 Abra [me1-54]",
+    "3 Dunsparce [sv9-120]",
+    "3 Alakazam [mep-3]",
+    "2 Lillie's Clefairy ex",
+    "2 Dudunsparce",
+    "1 Genesect [sv6pt5-40]",
+    "1 Fezandipiti ex"
+   ],
+   "descriptors": {
+    "type_name": "Psychic",
+    "energy": 9,
+    "pokemon": 20,
+    "trainers": 31,
+    "rule_box": 3,
+    "stage2": 3
+   },
+   "human_ancestors": [
+    "Alakazam_Dudunsparce (online-6ae901a/00)"
+   ],
+   "migrations": [],
+   "is_seed": false,
+   "is_meta": false,
+   "sanity": {
+    "dead": [],
+    "thin": [],
+    "flags": ""
+   },
+   "penalty": 0.0,
+   "scratch": false,
+   "new_archetype": false
+  },
+  {
+   "rank": 3,
+   "key": "2469b297009acef0",
+   "name": "Alakazam / Dudunsparce",
+   "archetype": "Alakazam / Dudunsparce",
+   "island": 2,
+   "island_kind": "human",
+   "origin": "human",
+   "human_frac": 1.0,
+   "gen": 2,
+   "score": 0.5381559002892186,
+   "win": 0.6181016727532089,
+   "ci95": 0.11446128797279641,
+   "games": 160,
+   "win_meta": 0.6158299526707237,
+   "ci95_meta": 0.0910833941229281,
+   "per_opponent": [
+    [
+     "Mega_Rayquaza (online-6a87237/01)",
+     0.5,
+     4
+    ],
+    [
+     "Mega_Rayquaza (online-6aea6ad/00)",
+     0.5,
+     4
+    ],
+    [
+     "Dragapult (578/01)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Dragapult (581/01)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Basic_Box (582/01)",
+     0.5,
+     4
+    ],
+    [
+     "Basic_Box (online-6aea285/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Slowking (584/01)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Slowking (online-6ae901a/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Ogerpon_Meganium_Hydrapple (online-6aea285/00)",
+     0.5,
+     4
+    ],
+    [
+     "Ogerpon_Meganium_Hydrapple (online-6aea3ff/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Alakazam_Dudunsparce (online-6aea285/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Alakazam_Dudunsparce (online-6ae901a/00)",
+     0.5,
+     4
+    ],
+    [
+     "Talonflame_Dusknoir (online-6aea285/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Talonflame_Dusknoir (online-6ae901a/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Dhelmise (online-6aea285/00)",
+     0.5,
+     4
+    ],
+    [
+     "Dhelmise (online-6ae901a/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "N_s_Zoroark (online-6aea285/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "N_s_Zoroark (online-6ae901a/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Dragapult_Dudunsparce (online-6aea285/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Dragapult_Dudunsparce (online-6ae901a/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Lopunny_Dudunsparce (online-6aea285/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Lopunny_Dudunsparce (online-6a87237/06)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Crustle (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Crustle (online-6aea6ad/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Mega_Excadrill (online-6ae901a/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Mega_Excadrill (online-6af06b6/00)",
+     0.5,
+     4
+    ],
+    [
+     "Mega_Lucario (online-6aea285/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Mega_Lucario (online-6a87237/03)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Festival_Lead (online-6aea6ad/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Festival_Lead (online-6aea3ff/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Dragapult_Blaziken (606/01)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Dragapult_Blaziken (online-6aea285/00)",
+     0.5,
+     4
+    ],
+    [
+     "Greninja (online-6aea285/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Greninja (online-6ae901a/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Rocket_s_Honchkrow (online-6aea285/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Rocket_s_Honchkrow (online-6af06b6/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Sharpedo_Toxtricity (online-6aea285/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Sharpedo_Toxtricity (online-6ae901a/00)",
+     0.5,
+     4
+    ],
+    [
+     "Hydrapple ex / Meganium",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Mega_Rayquaza (online-6aea6ad/00)",
+     0.5,
+     4
+    ]
+   ],
+   "key_cards": [
+    "4 Kadabra [me1-55]",
+    "4 Abra [me1-54]",
+    "3 Dunsparce [sv9-120]",
+    "3 Alakazam [mep-3]",
+    "2 Lillie's Clefairy ex",
+    "2 Dudunsparce",
+    "1 Genesect [sv6pt5-40]",
+    "1 Fezandipiti ex"
+   ],
+   "descriptors": {
+    "type_name": "Psychic",
+    "energy": 8,
+    "pokemon": 20,
+    "trainers": 32,
+    "rule_box": 3,
+    "stage2": 3
+   },
+   "human_ancestors": [
+    "Alakazam_Dudunsparce (online-6ae901a/00)"
+   ],
+   "migrations": [],
+   "is_seed": false,
+   "is_meta": false,
+   "sanity": {
+    "dead": [],
+    "thin": [],
+    "flags": ""
+   },
+   "penalty": 0.0,
+   "scratch": false,
+   "new_archetype": false
+  },
+  {
+   "rank": 4,
+   "key": "6ff2542c86cfeadb",
+   "name": "Alakazam_Dudunsparce (online-6ae901a/00)",
+   "archetype": "Alakazam / Dudunsparce",
+   "island": 2,
+   "island_kind": "human",
+   "origin": "human seed",
+   "human_frac": 1.0,
+   "gen": 0,
+   "score": 0.5157784006528888,
+   "win": 0.612701266668826,
+   "ci95": 0.10233106499507595,
+   "games": 196,
+   "win_meta": 0.61697937795808,
+   "ci95_meta": 0.06701928466233406,
+   "per_opponent": [
+    [
+     "Mega_Rayquaza (online-6a87237/01)",
+     0.4,
+     8
+    ],
+    [
+     "Mega_Rayquaza (online-6aea6ad/00)",
+     0.4,
+     8
+    ],
+    [
+     "Dragapult (578/01)",
+     0.9,
+     8
+    ],
+    [
+     "Dragapult (581/01)",
+     0.9,
+     8
+    ],
+    [
+     "Basic_Box (582/01)",
+     0.8,
+     8
+    ],
+    [
+     "Basic_Box (online-6aea285/00)",
+     0.6,
+     8
+    ],
+    [
+     "Slowking (584/01)",
+     0.8,
+     8
+    ],
+    [
+     "Slowking (online-6ae901a/00)",
+     0.8,
+     8
+    ],
+    [
+     "Ogerpon_Meganium_Hydrapple (online-6aea285/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Ogerpon_Meganium_Hydrapple (online-6aea3ff/00)",
+     0.6,
+     8
+    ],
+    [
+     "Alakazam_Dudunsparce (online-6aea285/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Alakazam_Dudunsparce (online-6ae901a/00)",
+     0.5,
+     0
+    ],
+    [
+     "Talonflame_Dusknoir (online-6aea285/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Talonflame_Dusknoir (online-6ae901a/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Dhelmise (online-6aea285/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Dhelmise (online-6ae901a/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "N_s_Zoroark (online-6aea285/00)",
+     0.5,
+     4
+    ],
+    [
+     "N_s_Zoroark (online-6ae901a/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Dragapult_Dudunsparce (online-6aea285/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Dragapult_Dudunsparce (online-6ae901a/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Lopunny_Dudunsparce (online-6aea285/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Lopunny_Dudunsparce (online-6a87237/06)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Crustle (online-6aea285/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Crustle (online-6aea6ad/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Mega_Excadrill (online-6ae901a/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Mega_Excadrill (online-6af06b6/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Mega_Lucario (online-6aea285/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Mega_Lucario (online-6a87237/03)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Festival_Lead (online-6aea6ad/00)",
+     0.5,
+     4
+    ],
+    [
+     "Festival_Lead (online-6aea3ff/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Dragapult_Blaziken (606/01)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Dragapult_Blaziken (online-6aea285/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Greninja (online-6aea285/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Greninja (online-6ae901a/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Rocket_s_Honchkrow (online-6aea285/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Rocket_s_Honchkrow (online-6af06b6/00)",
+     0.5,
+     4
+    ],
+    [
+     "Sharpedo_Toxtricity (online-6aea285/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Sharpedo_Toxtricity (online-6ae901a/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Hydrapple ex / Meganium",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Mega_Rayquaza (online-6aea6ad/00)",
+     0.4,
+     8
+    ]
+   ],
+   "key_cards": [
+    "4 Kadabra [me1-55]",
+    "4 Abra [me1-54]",
+    "3 Dunsparce [sv9-120]",
+    "3 Alakazam [mep-3]",
+    "2 Lillie's Clefairy ex",
+    "2 Dudunsparce",
+    "1 Shaymin [sv10-10]",
+    "1 Genesect [sv6pt5-40]"
+   ],
+   "descriptors": {
+    "type_name": "Psychic",
+    "energy": 8,
+    "pokemon": 21,
+    "trainers": 31,
+    "rule_box": 3,
+    "stage2": 3
+   },
+   "human_ancestors": [
+    "Alakazam_Dudunsparce (online-6ae901a/00)"
+   ],
+   "migrations": [],
+   "is_seed": true,
+   "is_meta": false,
+   "sanity": {
+    "dead": [],
+    "thin": [],
+    "flags": ""
+   },
+   "penalty": 0.0,
+   "scratch": false,
+   "new_archetype": false
+  },
+  {
+   "rank": 5,
+   "key": "0442da08e3d90f2d",
+   "name": "Talonflame ex / Mega Kangaskhan ex",
+   "archetype": "Talonflame ex / Mega Kangaskhan ex",
+   "island": 0,
+   "island_kind": "human",
+   "origin": "human",
+   "human_frac": 1.0,
+   "gen": 4,
+   "score": 0.4620740125437141,
+   "win": 0.5491879661906747,
+   "ci95": 0.11390474445307558,
+   "games": 160,
+   "win_meta": 0.5933062880324544,
+   "ci95_meta": 0.09086385168247656,
+   "per_opponent": [
+    [
+     "Mega_Rayquaza (online-6a87237/01)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Mega_Rayquaza (online-6aea6ad/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Dragapult (578/01)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Dragapult (581/01)",
+     0.5,
+     4
+    ],
+    [
+     "Basic_Box (582/01)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Basic_Box (online-6aea285/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Slowking (584/01)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Slowking (online-6ae901a/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Ogerpon_Meganium_Hydrapple (online-6aea285/00)",
+     0.5,
+     4
+    ],
+    [
+     "Ogerpon_Meganium_Hydrapple (online-6aea3ff/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Alakazam_Dudunsparce (online-6aea285/00)",
+     0.5,
+     4
+    ],
+    [
+     "Alakazam_Dudunsparce (online-6ae901a/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Talonflame_Dusknoir (online-6aea285/00)",
+     0.5,
+     4
+    ],
+    [
+     "Talonflame_Dusknoir (online-6ae901a/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Dhelmise (online-6aea285/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Dhelmise (online-6ae901a/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "N_s_Zoroark (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "N_s_Zoroark (online-6ae901a/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Dragapult_Dudunsparce (online-6aea285/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Dragapult_Dudunsparce (online-6ae901a/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Lopunny_Dudunsparce (online-6aea285/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Lopunny_Dudunsparce (online-6a87237/06)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Crustle (online-6aea285/00)",
+     0.5,
+     4
+    ],
+    [
+     "Crustle (online-6aea6ad/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Mega_Excadrill (online-6ae901a/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Mega_Excadrill (online-6af06b6/00)",
+     0.5,
+     4
+    ],
+    [
+     "Mega_Lucario (online-6aea285/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Mega_Lucario (online-6a87237/03)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Festival_Lead (online-6aea6ad/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Festival_Lead (online-6aea3ff/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Dragapult_Blaziken (606/01)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Dragapult_Blaziken (online-6aea285/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Greninja (online-6aea285/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Greninja (online-6ae901a/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Rocket_s_Honchkrow (online-6aea285/00)",
+     0.5,
+     4
+    ],
+    [
+     "Rocket_s_Honchkrow (online-6af06b6/00)",
+     0.5,
+     4
+    ],
+    [
+     "Sharpedo_Toxtricity (online-6aea285/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Sharpedo_Toxtricity (online-6ae901a/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Hydrapple ex / Meganium",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Mega_Rayquaza (online-6aea6ad/00)",
+     0.6666666666666666,
+     4
+    ]
+   ],
+   "key_cards": [
+    "3 Mega Kangaskhan ex [me1-104]",
+    "2 Talonflame ex",
+    "2 Meowth ex",
+    "2 Mega Rayquaza ex",
+    "2 Latias ex",
+    "2 Ethan's Ho-Oh ex",
+    "1 Iron Thorns ex",
+    "1 Fezandipiti ex"
+   ],
+   "descriptors": {
+    "type_name": "Fire",
+    "energy": 15,
+    "pokemon": 16,
+    "trainers": 29,
+    "rule_box": 16,
+    "stage2": 2
+   },
+   "human_ancestors": [
+    "Mega_Rayquaza (online-6aea6ad/00)"
+   ],
+   "migrations": [],
+   "is_seed": false,
+   "is_meta": false,
+   "sanity": {
+    "dead": [],
+    "thin": [],
+    "flags": ""
+   },
+   "penalty": 0.0,
+   "scratch": false,
+   "new_archetype": false
+  },
+  {
+   "rank": 6,
+   "key": "9e3c89a613ea6736",
+   "name": "Mega_Rayquaza (online-6a87237/01)",
+   "archetype": "Talonflame ex / Mega Kangaskhan ex",
+   "island": -1,
+   "island_kind": "meta",
+   "origin": "meta list",
+   "human_frac": 1.0,
+   "gen": 0,
+   "score": 0.4539632703860909,
+   "win": 0.5478339256240731,
+   "ci95": 0.10119058461620586,
+   "games": 196,
+   "win_meta": 0.6054175118323194,
+   "ci95_meta": 0.06360392823424497,
+   "per_opponent": [
+    [
+     "Mega_Rayquaza (online-6a87237/01)",
+     0.5,
+     0
+    ],
+    [
+     "Mega_Rayquaza (online-6aea6ad/00)",
+     0.5,
+     8
+    ],
+    [
+     "Dragapult (578/01)",
+     0.9,
+     8
+    ],
+    [
+     "Dragapult (581/01)",
+     0.7,
+     8
+    ],
+    [
+     "Basic_Box (582/01)",
+     0.7,
+     8
+    ],
+    [
+     "Basic_Box (online-6aea285/00)",
+     0.6,
+     8
+    ],
+    [
+     "Slowking (584/01)",
+     0.9,
+     8
+    ],
+    [
+     "Slowking (online-6ae901a/00)",
+     0.75,
+     8
+    ],
+    [
+     "Ogerpon_Meganium_Hydrapple (online-6aea285/00)",
+     0.5,
+     4
+    ],
+    [
+     "Ogerpon_Meganium_Hydrapple (online-6aea3ff/00)",
+     0.3,
+     8
+    ],
+    [
+     "Alakazam_Dudunsparce (online-6aea285/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Alakazam_Dudunsparce (online-6ae901a/00)",
+     0.6,
+     8
+    ],
+    [
+     "Talonflame_Dusknoir (online-6aea285/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Talonflame_Dusknoir (online-6ae901a/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Dhelmise (online-6aea285/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Dhelmise (online-6ae901a/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "N_s_Zoroark (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "N_s_Zoroark (online-6ae901a/00)",
+     0.5,
+     4
+    ],
+    [
+     "Dragapult_Dudunsparce (online-6aea285/00)",
+     0.5,
+     4
+    ],
+    [
+     "Dragapult_Dudunsparce (online-6ae901a/00)",
+     0.5,
+     4
+    ],
+    [
+     "Lopunny_Dudunsparce (online-6aea285/00)",
+     0.5,
+     4
+    ],
+    [
+     "Lopunny_Dudunsparce (online-6a87237/06)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Crustle (online-6aea285/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Crustle (online-6aea6ad/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Mega_Excadrill (online-6ae901a/00)",
+     0.5,
+     4
+    ],
+    [
+     "Mega_Excadrill (online-6af06b6/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Mega_Lucario (online-6aea285/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Mega_Lucario (online-6a87237/03)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Festival_Lead (online-6aea6ad/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Festival_Lead (online-6aea3ff/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Dragapult_Blaziken (606/01)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Dragapult_Blaziken (online-6aea285/00)",
+     0.5,
+     4
+    ],
+    [
+     "Greninja (online-6aea285/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Greninja (online-6ae901a/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Rocket_s_Honchkrow (online-6aea285/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Rocket_s_Honchkrow (online-6af06b6/00)",
+     0.5,
+     4
+    ],
+    [
+     "Sharpedo_Toxtricity (online-6aea285/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Sharpedo_Toxtricity (online-6ae901a/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Hydrapple ex / Meganium",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Mega_Rayquaza (online-6aea6ad/00)",
+     0.5,
+     8
+    ]
+   ],
+   "key_cards": [
+    "4 Mega Kangaskhan ex [me1-104]",
+    "2 Talonflame ex",
+    "2 Meowth ex",
+    "2 Mega Rayquaza ex",
+    "2 Latias ex",
+    "2 Ethan's Ho-Oh ex",
+    "1 Iron Thorns ex",
+    "1 Fezandipiti ex"
+   ],
+   "descriptors": {
+    "type_name": "Fire",
+    "energy": 15,
+    "pokemon": 16,
+    "trainers": 29,
+    "rule_box": 16,
+    "stage2": 2
+   },
+   "human_ancestors": [],
+   "migrations": [],
+   "is_seed": false,
+   "is_meta": true,
+   "sanity": {
+    "dead": [],
+    "thin": [],
+    "flags": ""
+   },
+   "penalty": 0.0,
+   "scratch": false,
+   "new_archetype": false
+  },
+  {
+   "rank": 7,
+   "key": "3f8f4555a4c899a0",
+   "name": "Talonflame ex / Mega Kangaskhan ex",
+   "archetype": "Talonflame ex / Mega Kangaskhan ex",
+   "island": 0,
+   "island_kind": "human",
+   "origin": "human",
+   "human_frac": 1.0,
+   "gen": 1,
+   "score": 0.4667796151641585,
+   "win": 0.5475507951304962,
+   "ci95": 0.11812620737822126,
+   "games": 160,
+   "win_meta": 0.5494844489519946,
+   "ci95_meta": 0.09128224155341441,
+   "per_opponent": [
+    [
+     "Mega_Rayquaza (online-6a87237/01)",
+     0.5,
+     4
+    ],
+    [
+     "Mega_Rayquaza (online-6aea6ad/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Dragapult (578/01)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Dragapult (581/01)",
+     0.5,
+     4
+    ],
+    [
+     "Basic_Box (582/01)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Basic_Box (online-6aea285/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Slowking (584/01)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Slowking (online-6ae901a/00)",
+     0.5,
+     4
+    ],
+    [
+     "Ogerpon_Meganium_Hydrapple (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Ogerpon_Meganium_Hydrapple (online-6aea3ff/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Alakazam_Dudunsparce (online-6aea285/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Alakazam_Dudunsparce (online-6ae901a/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Talonflame_Dusknoir (online-6aea285/00)",
+     0.5,
+     4
+    ],
+    [
+     "Talonflame_Dusknoir (online-6ae901a/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Dhelmise (online-6aea285/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Dhelmise (online-6ae901a/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "N_s_Zoroark (online-6aea285/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "N_s_Zoroark (online-6ae901a/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Dragapult_Dudunsparce (online-6aea285/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Dragapult_Dudunsparce (online-6ae901a/00)",
+     0.5,
+     4
+    ],
+    [
+     "Lopunny_Dudunsparce (online-6aea285/00)",
+     0.5,
+     4
+    ],
+    [
+     "Lopunny_Dudunsparce (online-6a87237/06)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Crustle (online-6aea285/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Crustle (online-6aea6ad/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Mega_Excadrill (online-6ae901a/00)",
+     0.5,
+     4
+    ],
+    [
+     "Mega_Excadrill (online-6af06b6/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Mega_Lucario (online-6aea285/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Mega_Lucario (online-6a87237/03)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Festival_Lead (online-6aea6ad/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Festival_Lead (online-6aea3ff/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Dragapult_Blaziken (606/01)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Dragapult_Blaziken (online-6aea285/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Greninja (online-6aea285/00)",
+     0.5,
+     4
+    ],
+    [
+     "Greninja (online-6ae901a/00)",
+     0.5,
+     4
+    ],
+    [
+     "Rocket_s_Honchkrow (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Rocket_s_Honchkrow (online-6af06b6/00)",
+     0.5,
+     4
+    ],
+    [
+     "Sharpedo_Toxtricity (online-6aea285/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Sharpedo_Toxtricity (online-6ae901a/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Hydrapple ex / Meganium",
+     0.5,
+     4
+    ],
+    [
+     "Mega_Rayquaza (online-6aea6ad/00)",
+     0.6666666666666666,
+     4
+    ]
+   ],
+   "key_cards": [
+    "3 Mega Kangaskhan ex [me1-104]",
+    "3 Latios [me1-101]",
+    "2 Talonflame ex",
+    "2 Meowth ex",
+    "2 Mega Rayquaza ex",
+    "2 Latias ex",
+    "2 Ethan's Ho-Oh ex",
+    "1 Shroodle [sv8-120]"
+   ],
+   "descriptors": {
+    "type_name": "Fire",
+    "energy": 14,
+    "pokemon": 20,
+    "trainers": 26,
+    "rule_box": 16,
+    "stage2": 2
+   },
+   "human_ancestors": [
+    "Mega_Rayquaza (online-6aea6ad/00)"
+   ],
+   "migrations": [],
+   "is_seed": false,
+   "is_meta": false,
+   "sanity": {
+    "dead": [],
+    "thin": [],
+    "flags": ""
+   },
+   "penalty": 0.0,
+   "scratch": false,
+   "new_archetype": false
+  },
+  {
+   "rank": 8,
+   "key": "abe1413931c8655e",
+   "name": "Ogerpon_Meganium_Hydrapple (online-6aea3ff/00)",
+   "archetype": "Hydrapple ex / Meganium",
+   "island": 0,
+   "island_kind": "human",
+   "origin": "human seed",
+   "human_frac": 1.0,
+   "gen": 0,
+   "score": 0.40083913984405584,
+   "win": 0.518563388773501,
+   "ci95": 0.0884892241582507,
+   "games": 196,
+   "win_meta": 0.6080290736984449,
+   "ci95_meta": 0.06897740044948336,
+   "per_opponent": [
+    [
+     "Mega_Rayquaza (online-6a87237/01)",
+     0.7,
+     8
+    ],
+    [
+     "Mega_Rayquaza (online-6aea6ad/00)",
+     0.5,
+     8
+    ],
+    [
+     "Dragapult (578/01)",
+     0.7,
+     8
+    ],
+    [
+     "Dragapult (581/01)",
+     0.8,
+     8
+    ],
+    [
+     "Basic_Box (582/01)",
+     0.5,
+     8
+    ],
+    [
+     "Basic_Box (online-6aea285/00)",
+     0.8,
+     8
+    ],
+    [
+     "Slowking (584/01)",
+     0.8,
+     8
+    ],
+    [
+     "Slowking (online-6ae901a/00)",
+     0.8,
+     8
+    ],
+    [
+     "Ogerpon_Meganium_Hydrapple (online-6aea285/00)",
+     0.5,
+     4
+    ],
+    [
+     "Ogerpon_Meganium_Hydrapple (online-6aea3ff/00)",
+     0.5,
+     0
+    ],
+    [
+     "Alakazam_Dudunsparce (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Alakazam_Dudunsparce (online-6ae901a/00)",
+     0.4,
+     8
+    ],
+    [
+     "Talonflame_Dusknoir (online-6aea285/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Talonflame_Dusknoir (online-6ae901a/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Dhelmise (online-6aea285/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Dhelmise (online-6ae901a/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "N_s_Zoroark (online-6aea285/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "N_s_Zoroark (online-6ae901a/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Dragapult_Dudunsparce (online-6aea285/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Dragapult_Dudunsparce (online-6ae901a/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Lopunny_Dudunsparce (online-6aea285/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Lopunny_Dudunsparce (online-6a87237/06)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Crustle (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Crustle (online-6aea6ad/00)",
+     0.5,
+     4
+    ],
+    [
+     "Mega_Excadrill (online-6ae901a/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Mega_Excadrill (online-6af06b6/00)",
+     0.5,
+     4
+    ],
+    [
+     "Mega_Lucario (online-6aea285/00)",
+     0.5,
+     4
+    ],
+    [
+     "Mega_Lucario (online-6a87237/03)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Festival_Lead (online-6aea6ad/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Festival_Lead (online-6aea3ff/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Dragapult_Blaziken (606/01)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Dragapult_Blaziken (online-6aea285/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Greninja (online-6aea285/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Greninja (online-6ae901a/00)",
+     0.5,
+     4
+    ],
+    [
+     "Rocket_s_Honchkrow (online-6aea285/00)",
+     0.5,
+     4
+    ],
+    [
+     "Rocket_s_Honchkrow (online-6af06b6/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Sharpedo_Toxtricity (online-6aea285/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Sharpedo_Toxtricity (online-6ae901a/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Hydrapple ex / Meganium",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Mega_Rayquaza (online-6aea6ad/00)",
+     0.5,
+     8
+    ]
+   ],
+   "key_cards": [
+    "4 Teal Mask Ogerpon ex",
+    "2 Meganium [me1-10]",
+    "2 Hydrapple ex",
+    "2 Dipplin [sv8pt5-10]",
+    "2 Applin [sv6-17]",
+    "1 Tapu Bulu",
+    "1 Noctowl [sv8pt5-78]",
+    "1 Meowth ex"
+   ],
+   "descriptors": {
+    "type_name": "Grass",
+    "energy": 13,
+    "pokemon": 22,
+    "trainers": 25,
+    "rule_box": 8,
+    "stage2": 4
+   },
+   "human_ancestors": [
+    "Ogerpon_Meganium_Hydrapple (online-6aea3ff/00)"
+   ],
+   "migrations": [],
+   "is_seed": true,
+   "is_meta": false,
+   "sanity": {
+    "dead": [],
+    "thin": [],
+    "flags": ""
+   },
+   "penalty": 0.0,
+   "scratch": false,
+   "new_archetype": false
+  },
+  {
+   "rank": 9,
+   "key": "c45868ffb6216223",
+   "name": "Hydrapple ex / Meganium",
+   "archetype": "Hydrapple ex / Meganium",
+   "island": 0,
+   "island_kind": "human",
+   "origin": "human",
+   "human_frac": 1.0,
+   "gen": 2,
+   "score": 0.3881816153279204,
+   "win": 0.5013512528695145,
+   "ci95": 0.10092324095757992,
+   "games": 160,
+   "win_meta": 0.5711629479377959,
+   "ci95_meta": 0.09107041032170607,
+   "per_opponent": [
+    [
+     "Mega_Rayquaza (online-6a87237/01)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Mega_Rayquaza (online-6aea6ad/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Dragapult (578/01)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Dragapult (581/01)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Basic_Box (582/01)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Basic_Box (online-6aea285/00)",
+     0.5,
+     4
+    ],
+    [
+     "Slowking (584/01)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Slowking (online-6ae901a/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Ogerpon_Meganium_Hydrapple (online-6aea285/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Ogerpon_Meganium_Hydrapple (online-6aea3ff/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Alakazam_Dudunsparce (online-6aea285/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Alakazam_Dudunsparce (online-6ae901a/00)",
+     0.5,
+     4
+    ],
+    [
+     "Talonflame_Dusknoir (online-6aea285/00)",
+     0.5,
+     4
+    ],
+    [
+     "Talonflame_Dusknoir (online-6ae901a/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Dhelmise (online-6aea285/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Dhelmise (online-6ae901a/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "N_s_Zoroark (online-6aea285/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "N_s_Zoroark (online-6ae901a/00)",
+     0.5,
+     4
+    ],
+    [
+     "Dragapult_Dudunsparce (online-6aea285/00)",
+     0.5,
+     4
+    ],
+    [
+     "Dragapult_Dudunsparce (online-6ae901a/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Lopunny_Dudunsparce (online-6aea285/00)",
+     0.5,
+     4
+    ],
+    [
+     "Lopunny_Dudunsparce (online-6a87237/06)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Crustle (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Crustle (online-6aea6ad/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Mega_Excadrill (online-6ae901a/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Mega_Excadrill (online-6af06b6/00)",
+     0.5,
+     4
+    ],
+    [
+     "Mega_Lucario (online-6aea285/00)",
+     0.5,
+     4
+    ],
+    [
+     "Mega_Lucario (online-6a87237/03)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Festival_Lead (online-6aea6ad/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Festival_Lead (online-6aea3ff/00)",
+     0.5,
+     4
+    ],
+    [
+     "Dragapult_Blaziken (606/01)",
+     0.5,
+     4
+    ],
+    [
+     "Dragapult_Blaziken (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Greninja (online-6aea285/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Greninja (online-6ae901a/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Rocket_s_Honchkrow (online-6aea285/00)",
+     0.5,
+     4
+    ],
+    [
+     "Rocket_s_Honchkrow (online-6af06b6/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Sharpedo_Toxtricity (online-6aea285/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Sharpedo_Toxtricity (online-6ae901a/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Hydrapple ex / Meganium",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Mega_Rayquaza (online-6aea6ad/00)",
+     0.6666666666666666,
+     4
+    ]
+   ],
+   "key_cards": [
+    "4 Teal Mask Ogerpon ex",
+    "2 Noctowl [sv8pt5-78]",
+    "2 Meganium [me1-10]",
+    "2 Hydrapple ex",
+    "2 Dipplin [sv8pt5-10]",
+    "1 Meowth ex",
+    "1 Hoothoot [sv7-114]",
+    "1 Fezandipiti ex"
+   ],
+   "descriptors": {
+    "type_name": "Grass",
+    "energy": 13,
+    "pokemon": 19,
+    "trainers": 28,
+    "rule_box": 8,
+    "stage2": 4
+   },
+   "human_ancestors": [
+    "Ogerpon_Meganium_Hydrapple (online-6aea3ff/00)"
+   ],
+   "migrations": [],
+   "is_seed": false,
+   "is_meta": false,
+   "sanity": {
+    "dead": [],
+    "thin": [
+     {
+      "evolution": "Bayleef",
+      "copies": 2,
+      "from": "Chikorita",
+      "from_copies": 1
+     },
+     {
+      "evolution": "Dipplin",
+      "copies": 2,
+      "from": "Applin",
+      "from_copies": 1
+     },
+     {
+      "evolution": "Noctowl",
+      "copies": 2,
+      "from": "Hoothoot",
+      "from_copies": 1
+     }
+    ],
+    "flags": "thin line 1 Chikorita -> 2 Bayleef; thin line 1 Applin -> 2 Dipplin; thin line 1 Hoothoot -> 2 Noctowl"
+   },
+   "penalty": 0.0,
+   "scratch": false,
+   "new_archetype": false
+  },
+  {
+   "rank": 10,
+   "key": "a66c017b0e9b1468",
+   "name": "Hydrapple ex / Meganium",
+   "archetype": "Hydrapple ex / Meganium",
+   "island": 0,
+   "island_kind": "human",
+   "origin": "human",
+   "human_frac": 1.0,
+   "gen": 4,
+   "score": 0.378370562414149,
+   "win": 0.489741127110215,
+   "ci95": 0.10151742339534953,
+   "games": 160,
+   "win_meta": 0.5695993914807305,
+   "ci95_meta": 0.09122313293270412,
+   "per_opponent": [
+    [
+     "Mega_Rayquaza (online-6a87237/01)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Mega_Rayquaza (online-6aea6ad/00)",
+     0.5,
+     4
+    ],
+    [
+     "Dragapult (578/01)",
+     0.5,
+     4
+    ],
+    [
+     "Dragapult (581/01)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Basic_Box (582/01)",
+     0.5,
+     4
+    ],
+    [
+     "Basic_Box (online-6aea285/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Slowking (584/01)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Slowking (online-6ae901a/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Ogerpon_Meganium_Hydrapple (online-6aea285/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Ogerpon_Meganium_Hydrapple (online-6aea3ff/00)",
+     0.5,
+     4
+    ],
+    [
+     "Alakazam_Dudunsparce (online-6aea285/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Alakazam_Dudunsparce (online-6ae901a/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Talonflame_Dusknoir (online-6aea285/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Talonflame_Dusknoir (online-6ae901a/00)",
+     0.5,
+     4
+    ],
+    [
+     "Dhelmise (online-6aea285/00)",
+     0.5,
+     4
+    ],
+    [
+     "Dhelmise (online-6ae901a/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "N_s_Zoroark (online-6aea285/00)",
+     0.5,
+     4
+    ],
+    [
+     "N_s_Zoroark (online-6ae901a/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Dragapult_Dudunsparce (online-6aea285/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Dragapult_Dudunsparce (online-6ae901a/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Lopunny_Dudunsparce (online-6aea285/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Lopunny_Dudunsparce (online-6a87237/06)",
+     0.5,
+     4
+    ],
+    [
+     "Crustle (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Crustle (online-6aea6ad/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Mega_Excadrill (online-6ae901a/00)",
+     0.5,
+     4
+    ],
+    [
+     "Mega_Excadrill (online-6af06b6/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Mega_Lucario (online-6aea285/00)",
+     0.5,
+     4
+    ],
+    [
+     "Mega_Lucario (online-6a87237/03)",
+     0.5,
+     4
+    ],
+    [
+     "Festival_Lead (online-6aea6ad/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Festival_Lead (online-6aea3ff/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Dragapult_Blaziken (606/01)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Dragapult_Blaziken (online-6aea285/00)",
+     0.5,
+     4
+    ],
+    [
+     "Greninja (online-6aea285/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Greninja (online-6ae901a/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Rocket_s_Honchkrow (online-6aea285/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Rocket_s_Honchkrow (online-6af06b6/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Sharpedo_Toxtricity (online-6aea285/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Sharpedo_Toxtricity (online-6ae901a/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Hydrapple ex / Meganium",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Mega_Rayquaza (online-6aea6ad/00)",
+     0.5,
+     4
+    ]
+   ],
+   "key_cards": [
+    "4 Teal Mask Ogerpon ex",
+    "3 Dipplin [sv8pt5-10]",
+    "2 Noctowl [sv8pt5-78]",
+    "2 Meganium [me1-10]",
+    "2 Hydrapple ex",
+    "2 Applin [sv6-17]",
+    "1 Nacli",
+    "1 Meowth ex"
+   ],
+   "descriptors": {
+    "type_name": "Grass",
+    "energy": 12,
+    "pokemon": 23,
+    "trainers": 25,
+    "rule_box": 8,
+    "stage2": 4
+   },
+   "human_ancestors": [
+    "Ogerpon_Meganium_Hydrapple (online-6aea3ff/00)"
+   ],
+   "migrations": [],
+   "is_seed": false,
+   "is_meta": false,
+   "sanity": {
+    "dead": [],
+    "thin": [
+     {
+      "evolution": "Noctowl",
+      "copies": 2,
+      "from": "Hoothoot",
+      "from_copies": 1
+     }
+    ],
+    "flags": "thin line 1 Hoothoot -> 2 Noctowl"
+   },
+   "penalty": 0.0,
+   "scratch": false,
+   "new_archetype": false
+  },
+  {
+   "rank": 11,
+   "key": "e620cfd70ca13264",
+   "name": "Talonflame ex / Mega Kangaskhan ex",
+   "archetype": "Talonflame ex / Mega Kangaskhan ex",
+   "island": 0,
+   "island_kind": "human",
+   "origin": "human",
+   "human_frac": 1.0,
+   "gen": 1,
+   "score": 0.3729044106733845,
+   "win": 0.48004420081405813,
+   "ci95": 0.11515255020776156,
+   "games": 160,
+   "win_meta": 0.5012254901960785,
+   "ci95_meta": 0.08750558297247368,
+   "per_opponent": [
+    [
+     "Mega_Rayquaza (online-6a87237/01)",
+     0.5,
+     4
+    ],
+    [
+     "Mega_Rayquaza (online-6aea6ad/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Dragapult (578/01)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Dragapult (581/01)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Basic_Box (582/01)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Basic_Box (online-6aea285/00)",
+     0.5,
+     4
+    ],
+    [
+     "Slowking (584/01)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Slowking (online-6ae901a/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Ogerpon_Meganium_Hydrapple (online-6aea285/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Ogerpon_Meganium_Hydrapple (online-6aea3ff/00)",
+     0.5,
+     4
+    ],
+    [
+     "Alakazam_Dudunsparce (online-6aea285/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Alakazam_Dudunsparce (online-6ae901a/00)",
+     0.5,
+     4
+    ],
+    [
+     "Talonflame_Dusknoir (online-6aea285/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Talonflame_Dusknoir (online-6ae901a/00)",
+     0.75,
+     4
+    ],
+    [
+     "Dhelmise (online-6aea285/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Dhelmise (online-6ae901a/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "N_s_Zoroark (online-6aea285/00)",
+     0.5,
+     4
+    ],
+    [
+     "N_s_Zoroark (online-6ae901a/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Dragapult_Dudunsparce (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Dragapult_Dudunsparce (online-6ae901a/00)",
+     0.5,
+     4
+    ],
+    [
+     "Lopunny_Dudunsparce (online-6aea285/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Lopunny_Dudunsparce (online-6a87237/06)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Crustle (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Crustle (online-6aea6ad/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Mega_Excadrill (online-6ae901a/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Mega_Excadrill (online-6af06b6/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Mega_Lucario (online-6aea285/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Mega_Lucario (online-6a87237/03)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Festival_Lead (online-6aea6ad/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Festival_Lead (online-6aea3ff/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Dragapult_Blaziken (606/01)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Dragapult_Blaziken (online-6aea285/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Greninja (online-6aea285/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Greninja (online-6ae901a/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Rocket_s_Honchkrow (online-6aea285/00)",
+     0.5,
+     4
+    ],
+    [
+     "Rocket_s_Honchkrow (online-6af06b6/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Sharpedo_Toxtricity (online-6aea285/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Sharpedo_Toxtricity (online-6ae901a/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Hydrapple ex / Meganium",
+     0.5,
+     4
+    ],
+    [
+     "Mega_Rayquaza (online-6aea6ad/00)",
+     0.16666666666666666,
+     4
+    ]
+   ],
+   "key_cards": [
+    "4 Mega Kangaskhan ex [me1-104]",
+    "3 Zapdos [mep-98]",
+    "2 Teal Mask Ogerpon ex",
+    "2 Talonflame ex",
+    "2 Meowth ex",
+    "2 Lillie's Clefairy ex",
+    "2 Latias ex",
+    "1 Wellspring Mask Ogerpon ex"
+   ],
+   "descriptors": {
+    "type_name": "Lightning",
+    "energy": 13,
+    "pokemon": 23,
+    "trainers": 24,
+    "rule_box": 19,
+    "stage2": 2
+   },
+   "human_ancestors": [
+    "Basic_Box (online-6aea285/00)"
+   ],
+   "migrations": [],
+   "is_seed": false,
+   "is_meta": false,
+   "sanity": {
+    "dead": [],
+    "thin": [],
+    "flags": ""
+   },
+   "penalty": 0.0,
+   "scratch": false,
+   "new_archetype": false
+  },
+  {
+   "rank": 12,
+   "key": "a37a1386ae2cadcf",
+   "name": "Alakazam / Dudunsparce",
+   "archetype": "Alakazam / Dudunsparce",
+   "island": 2,
+   "island_kind": "human",
+   "origin": "human",
+   "human_frac": 1.0,
+   "gen": 4,
+   "score": 0.3547560377994417,
+   "win": 0.457097278566599,
+   "ci95": 0.11198384257255801,
+   "games": 160,
+   "win_meta": 0.49835192697768776,
+   "ci95_meta": 0.08651499478092801,
+   "per_opponent": [
+    [
+     "Mega_Rayquaza (online-6a87237/01)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Mega_Rayquaza (online-6aea6ad/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Dragapult (578/01)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Dragapult (581/01)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Basic_Box (582/01)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Basic_Box (online-6aea285/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Slowking (584/01)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Slowking (online-6ae901a/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Ogerpon_Meganium_Hydrapple (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Ogerpon_Meganium_Hydrapple (online-6aea3ff/00)",
+     0.5,
+     4
+    ],
+    [
+     "Alakazam_Dudunsparce (online-6aea285/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Alakazam_Dudunsparce (online-6ae901a/00)",
+     0.5,
+     4
+    ],
+    [
+     "Talonflame_Dusknoir (online-6aea285/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Talonflame_Dusknoir (online-6ae901a/00)",
+     0.5,
+     4
+    ],
+    [
+     "Dhelmise (online-6aea285/00)",
+     0.5,
+     4
+    ],
+    [
+     "Dhelmise (online-6ae901a/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "N_s_Zoroark (online-6aea285/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "N_s_Zoroark (online-6ae901a/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Dragapult_Dudunsparce (online-6aea285/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Dragapult_Dudunsparce (online-6ae901a/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Lopunny_Dudunsparce (online-6aea285/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Lopunny_Dudunsparce (online-6a87237/06)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Crustle (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Crustle (online-6aea6ad/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Mega_Excadrill (online-6ae901a/00)",
+     0.5,
+     4
+    ],
+    [
+     "Mega_Excadrill (online-6af06b6/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Mega_Lucario (online-6aea285/00)",
+     0.5,
+     4
+    ],
+    [
+     "Mega_Lucario (online-6a87237/03)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Festival_Lead (online-6aea6ad/00)",
+     0.5,
+     4
+    ],
+    [
+     "Festival_Lead (online-6aea3ff/00)",
+     0.5,
+     4
+    ],
+    [
+     "Dragapult_Blaziken (606/01)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Dragapult_Blaziken (online-6aea285/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Greninja (online-6aea285/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Greninja (online-6ae901a/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Rocket_s_Honchkrow (online-6aea285/00)",
+     0.5,
+     4
+    ],
+    [
+     "Rocket_s_Honchkrow (online-6af06b6/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Sharpedo_Toxtricity (online-6aea285/00)",
+     0.5,
+     4
+    ],
+    [
+     "Sharpedo_Toxtricity (online-6ae901a/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Hydrapple ex / Meganium",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Mega_Rayquaza (online-6aea6ad/00)",
+     0.3333333333333333,
+     4
+    ]
+   ],
+   "key_cards": [
+    "4 Kadabra [me1-55]",
+    "4 Dunsparce [sv9-120]",
+    "4 Abra [me1-54]",
+    "3 Alakazam [mep-3]",
+    "2 Lillie's Clefairy ex",
+    "2 Dudunsparce",
+    "1 Snorlax ex",
+    "1 Genesect [sv6pt5-40]"
+   ],
+   "descriptors": {
+    "type_name": "Psychic",
+    "energy": 9,
+    "pokemon": 22,
+    "trainers": 29,
+    "rule_box": 4,
+    "stage2": 3
+   },
+   "human_ancestors": [
+    "Alakazam_Dudunsparce (online-6ae901a/00)"
+   ],
+   "migrations": [],
+   "is_seed": false,
+   "is_meta": false,
+   "sanity": {
+    "dead": [],
+    "thin": [],
+    "flags": ""
+   },
+   "penalty": 0.0,
+   "scratch": false,
+   "new_archetype": false
+  },
+  {
+   "rank": 13,
+   "key": "4c1e4f9a21c37f60",
+   "name": "Basic_Box (online-6aea285/00)",
+   "archetype": "Talonflame ex / Mega Kangaskhan ex",
+   "island": 0,
+   "island_kind": "human",
+   "origin": "human seed",
+   "human_frac": 1.0,
+   "gen": 0,
+   "score": 0.35940127615633377,
+   "win": 0.4531648079770142,
+   "ci95": 0.10331651112483482,
+   "games": 196,
+   "win_meta": 0.4791920216362408,
+   "ci95_meta": 0.06941454384754155,
+   "per_opponent": [
+    [
+     "Mega_Rayquaza (online-6a87237/01)",
+     0.4,
+     8
+    ],
+    [
+     "Mega_Rayquaza (online-6aea6ad/00)",
+     0.5,
+     8
+    ],
+    [
+     "Dragapult (578/01)",
+     0.4,
+     8
+    ],
+    [
+     "Dragapult (581/01)",
+     0.5,
+     8
+    ],
+    [
+     "Basic_Box (582/01)",
+     0.5,
+     8
+    ],
+    [
+     "Basic_Box (online-6aea285/00)",
+     0.5,
+     0
+    ],
+    [
+     "Slowking (584/01)",
+     0.9,
+     8
+    ],
+    [
+     "Slowking (online-6ae901a/00)",
+     0.9,
+     8
+    ],
+    [
+     "Ogerpon_Meganium_Hydrapple (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Ogerpon_Meganium_Hydrapple (online-6aea3ff/00)",
+     0.2,
+     8
+    ],
+    [
+     "Alakazam_Dudunsparce (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Alakazam_Dudunsparce (online-6ae901a/00)",
+     0.4,
+     8
+    ],
+    [
+     "Talonflame_Dusknoir (online-6aea285/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Talonflame_Dusknoir (online-6ae901a/00)",
+     0.75,
+     4
+    ],
+    [
+     "Dhelmise (online-6aea285/00)",
+     0.5,
+     4
+    ],
+    [
+     "Dhelmise (online-6ae901a/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "N_s_Zoroark (online-6aea285/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "N_s_Zoroark (online-6ae901a/00)",
+     0.5,
+     4
+    ],
+    [
+     "Dragapult_Dudunsparce (online-6aea285/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Dragapult_Dudunsparce (online-6ae901a/00)",
+     0.5,
+     4
+    ],
+    [
+     "Lopunny_Dudunsparce (online-6aea285/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Lopunny_Dudunsparce (online-6a87237/06)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Crustle (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Crustle (online-6aea6ad/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Mega_Excadrill (online-6ae901a/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Mega_Excadrill (online-6af06b6/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Mega_Lucario (online-6aea285/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Mega_Lucario (online-6a87237/03)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Festival_Lead (online-6aea6ad/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Festival_Lead (online-6aea3ff/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Dragapult_Blaziken (606/01)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Dragapult_Blaziken (online-6aea285/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Greninja (online-6aea285/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Greninja (online-6ae901a/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Rocket_s_Honchkrow (online-6aea285/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Rocket_s_Honchkrow (online-6af06b6/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Sharpedo_Toxtricity (online-6aea285/00)",
+     0.5,
+     4
+    ],
+    [
+     "Sharpedo_Toxtricity (online-6ae901a/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Hydrapple ex / Meganium",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Mega_Rayquaza (online-6aea6ad/00)",
+     0.5,
+     8
+    ]
+   ],
+   "key_cards": [
+    "4 Mega Kangaskhan ex [me1-104]",
+    "2 Teal Mask Ogerpon ex",
+    "2 Talonflame ex",
+    "2 Meowth ex",
+    "2 Lillie's Clefairy ex",
+    "2 Latias ex",
+    "1 Wellspring Mask Ogerpon ex",
+    "1 Raging Bolt ex"
+   ],
+   "descriptors": {
+    "type_name": "Grass",
+    "energy": 14,
+    "pokemon": 20,
+    "trainers": 26,
+    "rule_box": 19,
+    "stage2": 2
+   },
+   "human_ancestors": [
+    "Basic_Box (online-6aea285/00)"
+   ],
+   "migrations": [],
+   "is_seed": true,
+   "is_meta": false,
+   "sanity": {
+    "dead": [],
+    "thin": [],
+    "flags": ""
+   },
+   "penalty": 0.0,
+   "scratch": false,
+   "new_archetype": false
+  },
+  {
+   "rank": 14,
+   "key": "cc8a9e46b06bdc86",
+   "name": "Dragapult (581/01)",
+   "archetype": "Dragapult ex / Dudunsparce",
+   "island": 2,
+   "island_kind": "human",
+   "origin": "human seed",
+   "human_frac": 1.0,
+   "gen": 0,
+   "score": 0.3539525829312844,
+   "win": 0.4194918352949274,
+   "ci95": 0.10776177883978204,
+   "games": 196,
+   "win_meta": 0.40100574712643683,
+   "ci95_meta": 0.06967642535683123,
+   "per_opponent": [
+    [
+     "Mega_Rayquaza (online-6a87237/01)",
+     0.3,
+     8
+    ],
+    [
+     "Mega_Rayquaza (online-6aea6ad/00)",
+     0.4,
+     8
+    ],
+    [
+     "Dragapult (578/01)",
+     0.5,
+     8
+    ],
+    [
+     "Dragapult (581/01)",
+     0.5,
+     0
+    ],
+    [
+     "Basic_Box (582/01)",
+     0.5,
+     8
+    ],
+    [
+     "Basic_Box (online-6aea285/00)",
+     0.5,
+     8
+    ],
+    [
+     "Slowking (584/01)",
+     0.4,
+     8
+    ],
+    [
+     "Slowking (online-6ae901a/00)",
+     0.5,
+     8
+    ],
+    [
+     "Ogerpon_Meganium_Hydrapple (online-6aea285/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Ogerpon_Meganium_Hydrapple (online-6aea3ff/00)",
+     0.2,
+     8
+    ],
+    [
+     "Alakazam_Dudunsparce (online-6aea285/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Alakazam_Dudunsparce (online-6ae901a/00)",
+     0.1,
+     8
+    ],
+    [
+     "Talonflame_Dusknoir (online-6aea285/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Talonflame_Dusknoir (online-6ae901a/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Dhelmise (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Dhelmise (online-6ae901a/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "N_s_Zoroark (online-6aea285/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "N_s_Zoroark (online-6ae901a/00)",
+     0.5,
+     4
+    ],
+    [
+     "Dragapult_Dudunsparce (online-6aea285/00)",
+     0.5,
+     4
+    ],
+    [
+     "Dragapult_Dudunsparce (online-6ae901a/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Lopunny_Dudunsparce (online-6aea285/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Lopunny_Dudunsparce (online-6a87237/06)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Crustle (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Crustle (online-6aea6ad/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Mega_Excadrill (online-6ae901a/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Mega_Excadrill (online-6af06b6/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Mega_Lucario (online-6aea285/00)",
+     0.5,
+     4
+    ],
+    [
+     "Mega_Lucario (online-6a87237/03)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Festival_Lead (online-6aea6ad/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Festival_Lead (online-6aea3ff/00)",
+     0.5,
+     4
+    ],
+    [
+     "Dragapult_Blaziken (606/01)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Dragapult_Blaziken (online-6aea285/00)",
+     0.5,
+     4
+    ],
+    [
+     "Greninja (online-6aea285/00)",
+     0.5,
+     4
+    ],
+    [
+     "Greninja (online-6ae901a/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Rocket_s_Honchkrow (online-6aea285/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Rocket_s_Honchkrow (online-6af06b6/00)",
+     0.5,
+     4
+    ],
+    [
+     "Sharpedo_Toxtricity (online-6aea285/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Sharpedo_Toxtricity (online-6ae901a/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Hydrapple ex / Meganium",
+     0.5,
+     4
+    ],
+    [
+     "Mega_Rayquaza (online-6aea6ad/00)",
+     0.4,
+     8
+    ]
+   ],
+   "key_cards": [
+    "4 Dreepy",
+    "4 Drakloak",
+    "3 Dragapult ex",
+    "2 Munkidori",
+    "2 Budew [me2pt5-16]",
+    "1 Meowth ex",
+    "1 Fezandipiti ex",
+    "1 Dunsparce [sv8pt5-79]"
+   ],
+   "descriptors": {
+    "type_name": "Psychic",
+    "energy": 9,
+    "pokemon": 19,
+    "trainers": 32,
+    "rule_box": 5,
+    "stage2": 3
+   },
+   "human_ancestors": [
+    "Dragapult (581/01)"
+   ],
+   "migrations": [],
+   "is_seed": true,
+   "is_meta": false,
+   "sanity": {
+    "dead": [],
+    "thin": [],
+    "flags": ""
+   },
+   "penalty": 0.0,
+   "scratch": false,
+   "new_archetype": false
+  },
+  {
+   "rank": 15,
+   "key": "5fb7a94491d8d43e",
+   "name": "Basic_Box (582/01)",
+   "archetype": "Mega Kangaskhan ex / Meowth ex",
+   "island": -1,
+   "island_kind": "meta",
+   "origin": "meta list",
+   "human_frac": 1.0,
+   "gen": 0,
+   "score": 0.2842330277121621,
+   "win": 0.3960739356311042,
+   "ci95": 0.08731368204557143,
+   "games": 196,
+   "win_meta": 0.46140973630831655,
+   "ci95_meta": 0.06726367158557654,
+   "per_opponent": [
+    [
+     "Mega_Rayquaza (online-6a87237/01)",
+     0.3,
+     8
+    ],
+    [
+     "Mega_Rayquaza (online-6aea6ad/00)",
+     0.3,
+     8
+    ],
+    [
+     "Dragapult (578/01)",
+     0.7,
+     8
+    ],
+    [
+     "Dragapult (581/01)",
+     0.5,
+     8
+    ],
+    [
+     "Basic_Box (582/01)",
+     0.5,
+     0
+    ],
+    [
+     "Basic_Box (online-6aea285/00)",
+     0.5,
+     8
+    ],
+    [
+     "Slowking (584/01)",
+     0.9,
+     8
+    ],
+    [
+     "Slowking (online-6ae901a/00)",
+     0.8,
+     8
+    ],
+    [
+     "Ogerpon_Meganium_Hydrapple (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Ogerpon_Meganium_Hydrapple (online-6aea3ff/00)",
+     0.5,
+     8
+    ],
+    [
+     "Alakazam_Dudunsparce (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Alakazam_Dudunsparce (online-6ae901a/00)",
+     0.2,
+     8
+    ],
+    [
+     "Talonflame_Dusknoir (online-6aea285/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Talonflame_Dusknoir (online-6ae901a/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Dhelmise (online-6aea285/00)",
+     0.5,
+     4
+    ],
+    [
+     "Dhelmise (online-6ae901a/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "N_s_Zoroark (online-6aea285/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "N_s_Zoroark (online-6ae901a/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Dragapult_Dudunsparce (online-6aea285/00)",
+     0.5,
+     4
+    ],
+    [
+     "Dragapult_Dudunsparce (online-6ae901a/00)",
+     0.5,
+     4
+    ],
+    [
+     "Lopunny_Dudunsparce (online-6aea285/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Lopunny_Dudunsparce (online-6a87237/06)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Crustle (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Crustle (online-6aea6ad/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Mega_Excadrill (online-6ae901a/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Mega_Excadrill (online-6af06b6/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Mega_Lucario (online-6aea285/00)",
+     0.5,
+     4
+    ],
+    [
+     "Mega_Lucario (online-6a87237/03)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Festival_Lead (online-6aea6ad/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Festival_Lead (online-6aea3ff/00)",
+     0.5,
+     4
+    ],
+    [
+     "Dragapult_Blaziken (606/01)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Dragapult_Blaziken (online-6aea285/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Greninja (online-6aea285/00)",
+     0.5,
+     4
+    ],
+    [
+     "Greninja (online-6ae901a/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Rocket_s_Honchkrow (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Rocket_s_Honchkrow (online-6af06b6/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Sharpedo_Toxtricity (online-6aea285/00)",
+     0.8333333333333334,
+     4
+    ],
+    [
+     "Sharpedo_Toxtricity (online-6ae901a/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Hydrapple ex / Meganium",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Mega_Rayquaza (online-6aea6ad/00)",
+     0.3,
+     8
+    ]
+   ],
+   "key_cards": [
+    "4 Mega Kangaskhan ex [me1-104]",
+    "3 Meowth ex",
+    "2 Wellspring Mask Ogerpon ex",
+    "2 Teal Mask Ogerpon ex",
+    "2 Lillie's Clefairy ex",
+    "2 Latias ex",
+    "1 Raging Bolt ex",
+    "1 Passimian"
+   ],
+   "descriptors": {
+    "type_name": "Grass",
+    "energy": 15,
+    "pokemon": 21,
+    "trainers": 24,
+    "rule_box": 19,
+    "stage2": 0
+   },
+   "human_ancestors": [],
+   "migrations": [],
+   "is_seed": false,
+   "is_meta": true,
+   "sanity": {
+    "dead": [],
+    "thin": [],
+    "flags": ""
+   },
+   "penalty": 0.0,
+   "scratch": false,
+   "new_archetype": true
+  },
+  {
+   "rank": 16,
+   "key": "52a068a945faa151",
+   "name": "Dragapult (578/01)",
+   "archetype": "Dragapult ex / Dudunsparce",
+   "island": -1,
+   "island_kind": "meta",
+   "origin": "meta list",
+   "human_frac": 1.0,
+   "gen": 0,
+   "score": 0.25179562088803653,
+   "win": 0.3405970597682255,
+   "ci95": 0.08671139759700988,
+   "games": 196,
+   "win_meta": 0.3790906017579447,
+   "ci95_meta": 0.06509705502127122,
+   "per_opponent": [
+    [
+     "Mega_Rayquaza (online-6a87237/01)",
+     0.1,
+     8
+    ],
+    [
+     "Mega_Rayquaza (online-6aea6ad/00)",
+     0.4,
+     8
+    ],
+    [
+     "Dragapult (578/01)",
+     0.5,
+     0
+    ],
+    [
+     "Dragapult (581/01)",
+     0.5,
+     8
+    ],
+    [
+     "Basic_Box (582/01)",
+     0.3,
+     8
+    ],
+    [
+     "Basic_Box (online-6aea285/00)",
+     0.6,
+     8
+    ],
+    [
+     "Slowking (584/01)",
+     0.35,
+     8
+    ],
+    [
+     "Slowking (online-6ae901a/00)",
+     0.5,
+     8
+    ],
+    [
+     "Ogerpon_Meganium_Hydrapple (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Ogerpon_Meganium_Hydrapple (online-6aea3ff/00)",
+     0.3,
+     8
+    ],
+    [
+     "Alakazam_Dudunsparce (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Alakazam_Dudunsparce (online-6ae901a/00)",
+     0.1,
+     8
+    ],
+    [
+     "Talonflame_Dusknoir (online-6aea285/00)",
+     0.5,
+     4
+    ],
+    [
+     "Talonflame_Dusknoir (online-6ae901a/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Dhelmise (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Dhelmise (online-6ae901a/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "N_s_Zoroark (online-6aea285/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "N_s_Zoroark (online-6ae901a/00)",
+     0.5,
+     4
+    ],
+    [
+     "Dragapult_Dudunsparce (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Dragapult_Dudunsparce (online-6ae901a/00)",
+     0.5,
+     4
+    ],
+    [
+     "Lopunny_Dudunsparce (online-6aea285/00)",
+     0.5,
+     4
+    ],
+    [
+     "Lopunny_Dudunsparce (online-6a87237/06)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Crustle (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Crustle (online-6aea6ad/00)",
+     0.5,
+     4
+    ],
+    [
+     "Mega_Excadrill (online-6ae901a/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Mega_Excadrill (online-6af06b6/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Mega_Lucario (online-6aea285/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Mega_Lucario (online-6a87237/03)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Festival_Lead (online-6aea6ad/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Festival_Lead (online-6aea3ff/00)",
+     0.5,
+     4
+    ],
+    [
+     "Dragapult_Blaziken (606/01)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Dragapult_Blaziken (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Greninja (online-6aea285/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Greninja (online-6ae901a/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Rocket_s_Honchkrow (online-6aea285/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Rocket_s_Honchkrow (online-6af06b6/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Sharpedo_Toxtricity (online-6aea285/00)",
+     0.5,
+     4
+    ],
+    [
+     "Sharpedo_Toxtricity (online-6ae901a/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Hydrapple ex / Meganium",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Mega_Rayquaza (online-6aea6ad/00)",
+     0.4,
+     8
+    ]
+   ],
+   "key_cards": [
+    "4 Dreepy",
+    "4 Drakloak",
+    "3 Dragapult ex",
+    "2 Munkidori",
+    "2 Budew [me2pt5-16]",
+    "1 Moltres [me2-14]",
+    "1 Meowth ex",
+    "1 Fezandipiti ex"
+   ],
+   "descriptors": {
+    "type_name": "Psychic",
+    "energy": 8,
+    "pokemon": 20,
+    "trainers": 32,
+    "rule_box": 5,
+    "stage2": 3
+   },
+   "human_ancestors": [],
+   "migrations": [],
+   "is_seed": false,
+   "is_meta": true,
+   "sanity": {
+    "dead": [],
+    "thin": [],
+    "flags": ""
+   },
+   "penalty": 0.0,
+   "scratch": false,
+   "new_archetype": false
+  },
+  {
+   "rank": 17,
+   "key": "da39ded2973f8f79",
+   "name": "Slowking (online-6ae901a/00)",
+   "archetype": "Slowking / Metagross",
+   "island": 2,
+   "island_kind": "human",
+   "origin": "human seed",
+   "human_frac": 1.0,
+   "gen": 0,
+   "score": 0.22374434316518976,
+   "win": 0.29795971149317324,
+   "ci95": 0.08722540822573084,
+   "games": 196,
+   "win_meta": 0.33059077079107513,
+   "ci95_meta": 0.0670597560399137,
+   "per_opponent": [
+    [
+     "Mega_Rayquaza (online-6a87237/01)",
+     0.25,
+     8
+    ],
+    [
+     "Mega_Rayquaza (online-6aea6ad/00)",
+     0.3,
+     8
+    ],
+    [
+     "Dragapult (578/01)",
+     0.5,
+     8
+    ],
+    [
+     "Dragapult (581/01)",
+     0.5,
+     8
+    ],
+    [
+     "Basic_Box (582/01)",
+     0.2,
+     8
+    ],
+    [
+     "Basic_Box (online-6aea285/00)",
+     0.1,
+     8
+    ],
+    [
+     "Slowking (584/01)",
+     0.55,
+     8
+    ],
+    [
+     "Slowking (online-6ae901a/00)",
+     0.5,
+     0
+    ],
+    [
+     "Ogerpon_Meganium_Hydrapple (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Ogerpon_Meganium_Hydrapple (online-6aea3ff/00)",
+     0.2,
+     8
+    ],
+    [
+     "Alakazam_Dudunsparce (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Alakazam_Dudunsparce (online-6ae901a/00)",
+     0.2,
+     8
+    ],
+    [
+     "Talonflame_Dusknoir (online-6aea285/00)",
+     0.5,
+     4
+    ],
+    [
+     "Talonflame_Dusknoir (online-6ae901a/00)",
+     0.4166666666666667,
+     4
+    ],
+    [
+     "Dhelmise (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Dhelmise (online-6ae901a/00)",
+     0.5,
+     4
+    ],
+    [
+     "N_s_Zoroark (online-6aea285/00)",
+     0.5,
+     4
+    ],
+    [
+     "N_s_Zoroark (online-6ae901a/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Dragapult_Dudunsparce (online-6aea285/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Dragapult_Dudunsparce (online-6ae901a/00)",
+     0.6666666666666666,
+     4
+    ],
+    [
+     "Lopunny_Dudunsparce (online-6aea285/00)",
+     0.5,
+     4
+    ],
+    [
+     "Lopunny_Dudunsparce (online-6a87237/06)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Crustle (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Crustle (online-6aea6ad/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Mega_Excadrill (online-6ae901a/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Mega_Excadrill (online-6af06b6/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Mega_Lucario (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Mega_Lucario (online-6a87237/03)",
+     0.5,
+     4
+    ],
+    [
+     "Festival_Lead (online-6aea6ad/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Festival_Lead (online-6aea3ff/00)",
+     0.5,
+     4
+    ],
+    [
+     "Dragapult_Blaziken (606/01)",
+     0.5,
+     4
+    ],
+    [
+     "Dragapult_Blaziken (online-6aea285/00)",
+     0.5,
+     4
+    ],
+    [
+     "Greninja (online-6aea285/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Greninja (online-6ae901a/00)",
+     0.5,
+     4
+    ],
+    [
+     "Rocket_s_Honchkrow (online-6aea285/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Rocket_s_Honchkrow (online-6af06b6/00)",
+     0.5,
+     4
+    ],
+    [
+     "Sharpedo_Toxtricity (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Sharpedo_Toxtricity (online-6ae901a/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Hydrapple ex / Meganium",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Mega_Rayquaza (online-6aea6ad/00)",
+     0.3,
+     8
+    ]
+   ],
+   "key_cards": [
+    "4 Slowpoke [sv7-57]",
+    "4 Mega Kangaskhan ex [me1-104]",
+    "3 Slowking [sv7-58]",
+    "2 Metagross [me4-61]",
+    "2 Latias ex",
+    "2 Kyurem",
+    "1 Zeraora [sv10-78]",
+    "1 Mew ex"
+   ],
+   "descriptors": {
+    "type_name": "Psychic",
+    "energy": 10,
+    "pokemon": 22,
+    "trainers": 28,
+    "rule_box": 10,
+    "stage2": 2
+   },
+   "human_ancestors": [
+    "Slowking (online-6ae901a/00)"
+   ],
+   "migrations": [],
+   "is_seed": true,
+   "is_meta": false,
+   "sanity": {
+    "dead": [],
+    "thin": [],
+    "flags": ""
+   },
+   "penalty": 0.0,
+   "scratch": false,
+   "new_archetype": false
+  },
+  {
+   "rank": 18,
+   "key": "be9a3401e82863cf",
+   "name": "Slowking (584/01)",
+   "archetype": "Slowking / Mega Kangaskhan ex",
+   "island": -1,
+   "island_kind": "meta",
+   "origin": "meta list",
+   "human_frac": 1.0,
+   "gen": 0,
+   "score": 0.16981086476245358,
+   "win": 0.25964875733657766,
+   "ci95": 0.08263104274241732,
+   "games": 196,
+   "win_meta": 0.29620943204868155,
+   "ci95_meta": 0.05925731803669014,
+   "per_opponent": [
+    [
+     "Mega_Rayquaza (online-6a87237/01)",
+     0.1,
+     8
+    ],
+    [
+     "Mega_Rayquaza (online-6aea6ad/00)",
+     0.1,
+     8
+    ],
+    [
+     "Dragapult (578/01)",
+     0.65,
+     8
+    ],
+    [
+     "Dragapult (581/01)",
+     0.6,
+     8
+    ],
+    [
+     "Basic_Box (582/01)",
+     0.1,
+     8
+    ],
+    [
+     "Basic_Box (online-6aea285/00)",
+     0.1,
+     8
+    ],
+    [
+     "Slowking (584/01)",
+     0.5,
+     0
+    ],
+    [
+     "Slowking (online-6ae901a/00)",
+     0.45,
+     8
+    ],
+    [
+     "Ogerpon_Meganium_Hydrapple (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Ogerpon_Meganium_Hydrapple (online-6aea3ff/00)",
+     0.2,
+     8
+    ],
+    [
+     "Alakazam_Dudunsparce (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Alakazam_Dudunsparce (online-6ae901a/00)",
+     0.2,
+     8
+    ],
+    [
+     "Talonflame_Dusknoir (online-6aea285/00)",
+     0.5,
+     4
+    ],
+    [
+     "Talonflame_Dusknoir (online-6ae901a/00)",
+     0.5,
+     4
+    ],
+    [
+     "Dhelmise (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Dhelmise (online-6ae901a/00)",
+     0.5,
+     4
+    ],
+    [
+     "N_s_Zoroark (online-6aea285/00)",
+     0.5,
+     4
+    ],
+    [
+     "N_s_Zoroark (online-6ae901a/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Dragapult_Dudunsparce (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Dragapult_Dudunsparce (online-6ae901a/00)",
+     0.5,
+     4
+    ],
+    [
+     "Lopunny_Dudunsparce (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Lopunny_Dudunsparce (online-6a87237/06)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Crustle (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Crustle (online-6aea6ad/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Mega_Excadrill (online-6ae901a/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Mega_Excadrill (online-6af06b6/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Mega_Lucario (online-6aea285/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Mega_Lucario (online-6a87237/03)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Festival_Lead (online-6aea6ad/00)",
+     0.5,
+     4
+    ],
+    [
+     "Festival_Lead (online-6aea3ff/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Dragapult_Blaziken (606/01)",
+     0.5,
+     4
+    ],
+    [
+     "Dragapult_Blaziken (online-6aea285/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Greninja (online-6aea285/00)",
+     0.5,
+     4
+    ],
+    [
+     "Greninja (online-6ae901a/00)",
+     0.5,
+     4
+    ],
+    [
+     "Rocket_s_Honchkrow (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Rocket_s_Honchkrow (online-6af06b6/00)",
+     0.5,
+     4
+    ],
+    [
+     "Sharpedo_Toxtricity (online-6aea285/00)",
+     0.5,
+     4
+    ],
+    [
+     "Sharpedo_Toxtricity (online-6ae901a/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Hydrapple ex / Meganium",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Mega_Rayquaza (online-6aea6ad/00)",
+     0.1,
+     8
+    ]
+   ],
+   "key_cards": [
+    "4 Slowpoke [sv7-57]",
+    "4 Mega Kangaskhan ex [me1-104]",
+    "3 Slowking [sv7-58]",
+    "2 Metagross [me4-61]",
+    "2 Latias ex",
+    "2 Kyurem",
+    "1 Zeraora [sv10-78]",
+    "1 Mew ex"
+   ],
+   "descriptors": {
+    "type_name": "Psychic",
+    "energy": 10,
+    "pokemon": 22,
+    "trainers": 28,
+    "rule_box": 10,
+    "stage2": 2
+   },
+   "human_ancestors": [],
+   "migrations": [],
+   "is_seed": false,
+   "is_meta": true,
+   "sanity": {
+    "dead": [],
+    "thin": [],
+    "flags": ""
+   },
+   "penalty": 0.0,
+   "scratch": false,
+   "new_archetype": false
+  },
+  {
+   "rank": 19,
+   "key": "c3deb382fa664c70",
+   "name": "Team Rocket's Houndoom / Houndoom",
+   "archetype": "Team Rocket's Houndoom / Houndoom",
+   "island": 3,
+   "island_kind": "scratch",
+   "origin": "scratch",
+   "human_frac": 0.0,
+   "gen": 0,
+   "score": 0.15798850020256086,
+   "win": 0.17053329952670726,
+   "ci95": 0.09060460225243046,
+   "games": 160,
+   "win_meta": 0.17182217714672082,
+   "ci95_meta": 0.07306431149406702,
+   "per_opponent": [
+    [
+     "Mega_Rayquaza (online-6a87237/01)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Mega_Rayquaza (online-6aea6ad/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Dragapult (578/01)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Dragapult (581/01)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Basic_Box (582/01)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Basic_Box (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Slowking (584/01)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Slowking (online-6ae901a/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Ogerpon_Meganium_Hydrapple (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Ogerpon_Meganium_Hydrapple (online-6aea3ff/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Alakazam_Dudunsparce (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Alakazam_Dudunsparce (online-6ae901a/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Talonflame_Dusknoir (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Talonflame_Dusknoir (online-6ae901a/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Dhelmise (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Dhelmise (online-6ae901a/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "N_s_Zoroark (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "N_s_Zoroark (online-6ae901a/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Dragapult_Dudunsparce (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Dragapult_Dudunsparce (online-6ae901a/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Lopunny_Dudunsparce (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Lopunny_Dudunsparce (online-6a87237/06)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Crustle (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Crustle (online-6aea6ad/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Mega_Excadrill (online-6ae901a/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Mega_Excadrill (online-6af06b6/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Mega_Lucario (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Mega_Lucario (online-6a87237/03)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Festival_Lead (online-6aea6ad/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Festival_Lead (online-6aea3ff/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Dragapult_Blaziken (606/01)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Dragapult_Blaziken (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Greninja (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Greninja (online-6ae901a/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Rocket_s_Honchkrow (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Rocket_s_Honchkrow (online-6af06b6/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Sharpedo_Toxtricity (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Sharpedo_Toxtricity (online-6ae901a/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Hydrapple ex / Meganium",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Mega_Rayquaza (online-6aea6ad/00)",
+     0.16666666666666666,
+     4
+    ]
+   ],
+   "key_cards": [
+    "4 Team Rocket's Houndoom",
+    "4 Oricorio [sv8-26]",
+    "3 Team Rocket's Houndour",
+    "3 Houndour [sv6pt5-7]",
+    "3 Houndoom [sv6pt5-8]",
+    "4 Super Potion",
+    "4 N's PP Up",
+    "4 Light Ball"
+   ],
+   "descriptors": {
+    "type_name": "Fire",
+    "energy": 16,
+    "pokemon": 17,
+    "trainers": 27,
+    "rule_box": 0,
+    "stage2": 0
+   },
+   "human_ancestors": [],
+   "migrations": [],
+   "is_seed": false,
+   "is_meta": false,
+   "sanity": {
+    "dead": [],
+    "thin": [],
+    "flags": ""
+   },
+   "penalty": 0.0,
+   "scratch": true,
+   "new_archetype": true
+  },
+  {
+   "rank": 20,
+   "key": "3bca30336855b9c1",
+   "name": "Blaziken ex / Darmanitan",
+   "archetype": "Blaziken ex / Darmanitan",
+   "island": 3,
+   "island_kind": "scratch",
+   "origin": "scratch",
+   "human_frac": 0.0,
+   "gen": 0,
+   "score": 0.15912966759294772,
+   "win": 0.17023220926301555,
+   "ci95": 0.09062609037480202,
+   "games": 160,
+   "win_meta": 0.1714207234617986,
+   "ci95_meta": 0.0731116736717263,
+   "per_opponent": [
+    [
+     "Mega_Rayquaza (online-6a87237/01)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Mega_Rayquaza (online-6aea6ad/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Dragapult (578/01)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Dragapult (581/01)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Basic_Box (582/01)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Basic_Box (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Slowking (584/01)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Slowking (online-6ae901a/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Ogerpon_Meganium_Hydrapple (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Ogerpon_Meganium_Hydrapple (online-6aea3ff/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Alakazam_Dudunsparce (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Alakazam_Dudunsparce (online-6ae901a/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Talonflame_Dusknoir (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Talonflame_Dusknoir (online-6ae901a/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Dhelmise (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Dhelmise (online-6ae901a/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "N_s_Zoroark (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "N_s_Zoroark (online-6ae901a/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Dragapult_Dudunsparce (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Dragapult_Dudunsparce (online-6ae901a/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Lopunny_Dudunsparce (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Lopunny_Dudunsparce (online-6a87237/06)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Crustle (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Crustle (online-6aea6ad/00)",
+     0.25,
+     4
+    ],
+    [
+     "Mega_Excadrill (online-6ae901a/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Mega_Excadrill (online-6af06b6/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Mega_Lucario (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Mega_Lucario (online-6a87237/03)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Festival_Lead (online-6aea6ad/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Festival_Lead (online-6aea3ff/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Dragapult_Blaziken (606/01)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Dragapult_Blaziken (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Greninja (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Greninja (online-6ae901a/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Rocket_s_Honchkrow (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Rocket_s_Honchkrow (online-6af06b6/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Sharpedo_Toxtricity (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Sharpedo_Toxtricity (online-6ae901a/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Hydrapple ex / Meganium",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Mega_Rayquaza (online-6aea6ad/00)",
+     0.16666666666666666,
+     4
+    ]
+   ],
+   "key_cards": [
+    "3 Torchic [mep-56]",
+    "3 Slugma [sv6-28]",
+    "3 Darumaka [sv6-34]",
+    "3 Darmanitan [zsv10pt5-14]",
+    "2 Combusken [sv9-23]",
+    "2 Blaziken ex",
+    "4 Tool Scrapper [me4-115]",
+    "4 Lumiose Galette"
+   ],
+   "descriptors": {
+    "type_name": "Fire",
+    "energy": 8,
+    "pokemon": 16,
+    "trainers": 36,
+    "rule_box": 2,
+    "stage2": 2
+   },
+   "human_ancestors": [],
+   "migrations": [
+    [
+     4,
+     3,
+     0
+    ]
+   ],
+   "is_seed": false,
+   "is_meta": false,
+   "sanity": {
+    "dead": [],
+    "thin": [],
+    "flags": ""
+   },
+   "penalty": 0.0,
+   "scratch": true,
+   "new_archetype": false
+  },
+  {
+   "rank": 21,
+   "key": "ce993b4956c97cca",
+   "name": "Blaziken ex / Darmanitan",
+   "archetype": "Blaziken ex / Darmanitan",
+   "island": 3,
+   "island_kind": "scratch",
+   "origin": "scratch",
+   "human_frac": 0.0,
+   "gen": 1,
+   "score": 0.15824867900079284,
+   "win": 0.17012128127112916,
+   "ci95": 0.09067432195027841,
+   "games": 160,
+   "win_meta": 0.17127281947261674,
+   "ci95_meta": 0.07321791061699488,
+   "per_opponent": [
+    [
+     "Mega_Rayquaza (online-6a87237/01)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Mega_Rayquaza (online-6aea6ad/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Dragapult (578/01)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Dragapult (581/01)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Basic_Box (582/01)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Basic_Box (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Slowking (584/01)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Slowking (online-6ae901a/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Ogerpon_Meganium_Hydrapple (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Ogerpon_Meganium_Hydrapple (online-6aea3ff/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Alakazam_Dudunsparce (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Alakazam_Dudunsparce (online-6ae901a/00)",
+     0.3333333333333333,
+     4
+    ],
+    [
+     "Talonflame_Dusknoir (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Talonflame_Dusknoir (online-6ae901a/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Dhelmise (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Dhelmise (online-6ae901a/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "N_s_Zoroark (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "N_s_Zoroark (online-6ae901a/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Dragapult_Dudunsparce (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Dragapult_Dudunsparce (online-6ae901a/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Lopunny_Dudunsparce (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Lopunny_Dudunsparce (online-6a87237/06)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Crustle (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Crustle (online-6aea6ad/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Mega_Excadrill (online-6ae901a/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Mega_Excadrill (online-6af06b6/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Mega_Lucario (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Mega_Lucario (online-6a87237/03)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Festival_Lead (online-6aea6ad/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Festival_Lead (online-6aea3ff/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Dragapult_Blaziken (606/01)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Dragapult_Blaziken (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Greninja (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Greninja (online-6ae901a/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Rocket_s_Honchkrow (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Rocket_s_Honchkrow (online-6af06b6/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Sharpedo_Toxtricity (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Sharpedo_Toxtricity (online-6ae901a/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Hydrapple ex / Meganium",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Mega_Rayquaza (online-6aea6ad/00)",
+     0.16666666666666666,
+     4
+    ]
+   ],
+   "key_cards": [
+    "4 Darmanitan [zsv10pt5-14]",
+    "3 Torchic [mep-56]",
+    "3 Slugma [sv6-28]",
+    "3 Darumaka [sv6-34]",
+    "2 Combusken [sv9-23]",
+    "2 Blaziken ex",
+    "1 Erika's Tangela",
+    "4 Tool Scrapper [me4-115]"
+   ],
+   "descriptors": {
+    "type_name": "Fire",
+    "energy": 9,
+    "pokemon": 18,
+    "trainers": 33,
+    "rule_box": 2,
+    "stage2": 2
+   },
+   "human_ancestors": [],
+   "migrations": [],
+   "is_seed": false,
+   "is_meta": false,
+   "sanity": {
+    "dead": [],
+    "thin": [],
+    "flags": ""
+   },
+   "penalty": 0.0,
+   "scratch": true,
+   "new_archetype": false
+  },
+  {
+   "rank": 22,
+   "key": "a9632d744b7f2b27",
+   "name": "Mismagius / Azumarill",
+   "archetype": "Mismagius / Azumarill",
+   "island": 1,
+   "island_kind": "scratch",
+   "origin": "scratch",
+   "human_frac": 0.0,
+   "gen": 1,
+   "score": 0.16666666666666669,
+   "win": 0.16666666666666669,
+   "ci95": 0.09048451457105801,
+   "games": 160,
+   "win_meta": 0.16666666666666674,
+   "ci95_meta": 0.07279926539032641,
+   "per_opponent": [
+    [
+     "Mega_Rayquaza (online-6a87237/01)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Mega_Rayquaza (online-6aea6ad/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Dragapult (578/01)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Dragapult (581/01)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Basic_Box (582/01)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Basic_Box (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Slowking (584/01)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Slowking (online-6ae901a/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Ogerpon_Meganium_Hydrapple (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Ogerpon_Meganium_Hydrapple (online-6aea3ff/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Alakazam_Dudunsparce (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Alakazam_Dudunsparce (online-6ae901a/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Talonflame_Dusknoir (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Talonflame_Dusknoir (online-6ae901a/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Dhelmise (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Dhelmise (online-6ae901a/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "N_s_Zoroark (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "N_s_Zoroark (online-6ae901a/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Dragapult_Dudunsparce (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Dragapult_Dudunsparce (online-6ae901a/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Lopunny_Dudunsparce (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Lopunny_Dudunsparce (online-6a87237/06)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Crustle (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Crustle (online-6aea6ad/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Mega_Excadrill (online-6ae901a/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Mega_Excadrill (online-6af06b6/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Mega_Lucario (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Mega_Lucario (online-6a87237/03)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Festival_Lead (online-6aea6ad/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Festival_Lead (online-6aea3ff/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Dragapult_Blaziken (606/01)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Dragapult_Blaziken (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Greninja (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Greninja (online-6ae901a/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Rocket_s_Honchkrow (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Rocket_s_Honchkrow (online-6af06b6/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Sharpedo_Toxtricity (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Sharpedo_Toxtricity (online-6ae901a/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Hydrapple ex / Meganium",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Mega_Rayquaza (online-6aea6ad/00)",
+     0.16666666666666666,
+     4
+    ]
+   ],
+   "key_cards": [
+    "4 Team Rocket's Chingling",
+    "4 Misdreavus [me2pt5-85]",
+    "3 Marill [me2pt5-83]",
+    "2 Mismagius",
+    "2 Azumarill [me55-68]",
+    "4 Great Haul Net",
+    "4 Explorer's Guidance",
+    "4 Battle Cage"
+   ],
+   "descriptors": {
+    "type_name": "Psychic",
+    "energy": 13,
+    "pokemon": 15,
+    "trainers": 32,
+    "rule_box": 0,
+    "stage2": 0
+   },
+   "human_ancestors": [],
+   "migrations": [
+    [
+     2,
+     1,
+     2
+    ]
+   ],
+   "is_seed": false,
+   "is_meta": false,
+   "sanity": {
+    "dead": [],
+    "thin": [],
+    "flags": ""
+   },
+   "penalty": 0.0,
+   "scratch": true,
+   "new_archetype": true
+  },
+  {
+   "rank": 23,
+   "key": "8615d6ec2a21c7e6",
+   "name": "Bewear / Charmander",
+   "archetype": "Bewear / Charmander",
+   "island": 1,
+   "island_kind": "scratch",
+   "origin": "scratch",
+   "human_frac": 0.0,
+   "gen": 0,
+   "score": 0.16666666666666669,
+   "win": 0.16666666666666669,
+   "ci95": 0.09048451457105801,
+   "games": 160,
+   "win_meta": 0.16666666666666674,
+   "ci95_meta": 0.07279926539032641,
+   "per_opponent": [
+    [
+     "Mega_Rayquaza (online-6a87237/01)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Mega_Rayquaza (online-6aea6ad/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Dragapult (578/01)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Dragapult (581/01)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Basic_Box (582/01)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Basic_Box (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Slowking (584/01)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Slowking (online-6ae901a/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Ogerpon_Meganium_Hydrapple (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Ogerpon_Meganium_Hydrapple (online-6aea3ff/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Alakazam_Dudunsparce (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Alakazam_Dudunsparce (online-6ae901a/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Talonflame_Dusknoir (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Talonflame_Dusknoir (online-6ae901a/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Dhelmise (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Dhelmise (online-6ae901a/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "N_s_Zoroark (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "N_s_Zoroark (online-6ae901a/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Dragapult_Dudunsparce (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Dragapult_Dudunsparce (online-6ae901a/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Lopunny_Dudunsparce (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Lopunny_Dudunsparce (online-6a87237/06)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Crustle (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Crustle (online-6aea6ad/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Mega_Excadrill (online-6ae901a/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Mega_Excadrill (online-6af06b6/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Mega_Lucario (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Mega_Lucario (online-6a87237/03)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Festival_Lead (online-6aea6ad/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Festival_Lead (online-6aea3ff/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Dragapult_Blaziken (606/01)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Dragapult_Blaziken (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Greninja (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Greninja (online-6ae901a/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Rocket_s_Honchkrow (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Rocket_s_Honchkrow (online-6af06b6/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Sharpedo_Toxtricity (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Sharpedo_Toxtricity (online-6ae901a/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Hydrapple ex / Meganium",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Mega_Rayquaza (online-6aea6ad/00)",
+     0.16666666666666666,
+     4
+    ]
+   ],
+   "key_cards": [
+    "4 Stufful [sv6pt5-52]",
+    "4 Charmander [me2-11]",
+    "4 Bewear [me1-112]",
+    "4 Pok\u00e9mon Center Lady",
+    "4 Paradise Resort [mep-92]",
+    "4 Custom Vest",
+    "4 Brock's Scouting",
+    "4 Antique Sail Fossil"
+   ],
+   "descriptors": {
+    "type_name": "Fire",
+    "energy": 12,
+    "pokemon": 12,
+    "trainers": 36,
+    "rule_box": 0,
+    "stage2": 0
+   },
+   "human_ancestors": [],
+   "migrations": [],
+   "is_seed": false,
+   "is_meta": false,
+   "sanity": {
+    "dead": [],
+    "thin": [],
+    "flags": ""
+   },
+   "penalty": 0.0,
+   "scratch": true,
+   "new_archetype": true
+  },
+  {
+   "rank": 24,
+   "key": "fc016058a2bef4ee",
+   "name": "Sawsbuck / Surskit",
+   "archetype": "Sawsbuck / Surskit",
+   "island": 1,
+   "island_kind": "scratch",
+   "origin": "scratch",
+   "human_frac": 0.0,
+   "gen": 0,
+   "score": 0.16666666666666669,
+   "win": 0.16666666666666669,
+   "ci95": 0.09048451457105801,
+   "games": 160,
+   "win_meta": 0.16666666666666674,
+   "ci95_meta": 0.07279926539032641,
+   "per_opponent": [
+    [
+     "Mega_Rayquaza (online-6a87237/01)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Mega_Rayquaza (online-6aea6ad/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Dragapult (578/01)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Dragapult (581/01)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Basic_Box (582/01)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Basic_Box (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Slowking (584/01)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Slowking (online-6ae901a/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Ogerpon_Meganium_Hydrapple (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Ogerpon_Meganium_Hydrapple (online-6aea3ff/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Alakazam_Dudunsparce (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Alakazam_Dudunsparce (online-6ae901a/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Talonflame_Dusknoir (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Talonflame_Dusknoir (online-6ae901a/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Dhelmise (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Dhelmise (online-6ae901a/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "N_s_Zoroark (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "N_s_Zoroark (online-6ae901a/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Dragapult_Dudunsparce (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Dragapult_Dudunsparce (online-6ae901a/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Lopunny_Dudunsparce (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Lopunny_Dudunsparce (online-6a87237/06)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Crustle (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Crustle (online-6aea6ad/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Mega_Excadrill (online-6ae901a/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Mega_Excadrill (online-6af06b6/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Mega_Lucario (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Mega_Lucario (online-6a87237/03)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Festival_Lead (online-6aea6ad/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Festival_Lead (online-6aea3ff/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Dragapult_Blaziken (606/01)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Dragapult_Blaziken (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Greninja (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Greninja (online-6ae901a/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Rocket_s_Honchkrow (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Rocket_s_Honchkrow (online-6af06b6/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Sharpedo_Toxtricity (online-6aea285/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Sharpedo_Toxtricity (online-6ae901a/00)",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Hydrapple ex / Meganium",
+     0.16666666666666666,
+     4
+    ],
+    [
+     "Mega_Rayquaza (online-6aea6ad/00)",
+     0.16666666666666666,
+     4
+    ]
+   ],
+   "key_cards": [
+    "4 Surskit",
+    "4 Sawsbuck [rsv10pt5-7]",
+    "3 Deerling [sv5-16]",
+    "4 Sacred Ash",
+    "4 Rust Syndicate Grunt",
+    "4 Roto-Stick",
+    "4 Hilda",
+    "3 Risky Ruins"
+   ],
+   "descriptors": {
+    "type_name": "Grass",
+    "energy": 17,
+    "pokemon": 11,
+    "trainers": 32,
+    "rule_box": 0,
+    "stage2": 0
+   },
+   "human_ancestors": [],
+   "migrations": [],
+   "is_seed": false,
+   "is_meta": false,
+   "sanity": {
+    "dead": [],
+    "thin": [],
+    "flags": ""
+   },
+   "penalty": 0.0,
+   "scratch": true,
+   "new_archetype": true
+  }
+ ],
+ "history": [
+  {
+   "gen": 0,
+   "islands": [
+    {
+     "island": 0,
+     "kind": "human",
+     "cells": 5,
+     "best": 0.5095831650147217,
+     "best_mean": 0.5914422928989891,
+     "best_key": "1bb546195773c75a"
+    },
+    {
+     "island": 1,
+     "kind": "scratch",
+     "cells": 7,
+     "best": 0.16666666666666669,
+     "best_mean": 0.16666666666666669,
+     "best_key": "d40c07cfff278649"
+    },
+    {
+     "island": 2,
+     "kind": "human",
+     "cells": 2,
+     "best": 0.4798721462217731,
+     "best_mean": 0.5902189156170419,
+     "best_key": "6ff2542c86cfeadb"
+    },
+    {
+     "island": 3,
+     "kind": "scratch",
+     "cells": 8,
+     "best": 0.16666666666666669,
+     "best_mean": 0.16666666666666669,
+     "best_key": "3bca30336855b9c1"
+    }
+   ],
+   "surrogate_rank_corr": NaN,
+   "games": 4272,
+   "t": 101.74511139999959
+  },
+  {
+   "gen": 1,
+   "islands": [
+    {
+     "island": 0,
+     "kind": "human",
+     "cells": 8,
+     "best": 0.5215348435228854,
+     "best_mean": 0.6108573136435043,
+     "best_key": "1210cd4112454c87"
+    },
+    {
+     "island": 1,
+     "kind": "scratch",
+     "cells": 9,
+     "best": 0.25,
+     "best_mean": 0.25,
+     "best_key": "a9632d744b7f2b27"
+    },
+    {
+     "island": 2,
+     "kind": "human",
+     "cells": 2,
+     "best": 0.4798721462217731,
+     "best_mean": 0.5902189156170419,
+     "best_key": "6ff2542c86cfeadb"
+    },
+    {
+     "island": 3,
+     "kind": "scratch",
+     "cells": 10,
+     "best": 0.25,
+     "best_mean": 0.25,
+     "best_key": "b56070945e795b98"
+    }
+   ],
+   "surrogate_rank_corr": 0.6234782608695651,
+   "games": 7632,
+   "t": 167.88860420000856
+  },
+  {
+   "gen": 2,
+   "islands": [
+    {
+     "island": 0,
+     "kind": "human",
+     "cells": 11,
+     "best": 0.5215348435228854,
+     "best_mean": 0.6108573136435043,
+     "best_key": "1210cd4112454c87"
+    },
+    {
+     "island": 1,
+     "kind": "scratch",
+     "cells": 11,
+     "best": 0.25,
+     "best_mean": 0.25,
+     "best_key": "a9632d744b7f2b27"
+    },
+    {
+     "island": 2,
+     "kind": "human",
+     "cells": 3,
+     "best": 0.4972669094238559,
+     "best_mean": 0.609937563387424,
+     "best_key": "2469b297009acef0"
+    },
+    {
+     "island": 3,
+     "kind": "scratch",
+     "cells": 12,
+     "best": 0.25,
+     "best_mean": 0.25,
+     "best_key": "b56070945e795b98"
+    }
+   ],
+   "surrogate_rank_corr": 0.6669565217391304,
+   "games": 10992,
+   "t": 222.6768965000083
+  },
+  {
+   "gen": 3,
+   "islands": [
+    {
+     "island": 0,
+     "kind": "human",
+     "cells": 7,
+     "best": 0.5100956798159075,
+     "best_mean": 0.5861385642339393,
+     "best_key": "3f8f4555a4c899a0"
+    },
+    {
+     "island": 1,
+     "kind": "scratch",
+     "cells": 8,
+     "best": 0.16666666666666669,
+     "best_mean": 0.16666666666666669,
+     "best_key": "a9632d744b7f2b27"
+    },
+    {
+     "island": 2,
+     "kind": "human",
+     "cells": 3,
+     "best": 0.5562451391813783,
+     "best_mean": 0.6723959798877568,
+     "best_key": "2469b297009acef0"
+    },
+    {
+     "island": 3,
+     "kind": "scratch",
+     "cells": 12,
+     "best": 0.16666666666666669,
+     "best_mean": 0.16666666666666669,
+     "best_key": "3bca30336855b9c1"
+    }
+   ],
+   "surrogate_rank_corr": 0.7982608695652172,
+   "games": 14704,
+   "t": 295.21477869999944
+  },
+  {
+   "gen": 4,
+   "islands": [
+    {
+     "island": 0,
+     "kind": "human",
+     "cells": 10,
+     "best": 0.5198982440077825,
+     "best_mean": 0.5989398453346857,
+     "best_key": "a66c017b0e9b1468"
+    },
+    {
+     "island": 1,
+     "kind": "scratch",
+     "cells": 8,
+     "best": 0.16666666666666669,
+     "best_mean": 0.16666666666666669,
+     "best_key": "a9632d744b7f2b27"
+    },
+    {
+     "island": 2,
+     "kind": "human",
+     "cells": 6,
+     "best": 0.5562451391813783,
+     "best_mean": 0.6723959798877568,
+     "best_key": "2469b297009acef0"
+    },
+    {
+     "island": 3,
+     "kind": "scratch",
+     "cells": 13,
+     "best": 0.16666666666666669,
+     "best_mean": 0.16666666666666669,
+     "best_key": "3bca30336855b9c1"
+    }
+   ],
+   "surrogate_rank_corr": 0.7730434782608695,
+   "games": 18064,
+   "t": 350.53491410000424
+  }
+ ],
+ "objective": "weighted mean - 0.5 * weighted std over field matchups - 0.015 x dead copies",
+ "config": {
+  "name": "smoke",
+  "pool": "data/real_cards.json",
+  "ckpt": "py/python/train/runs/vast_next/latest.pt",
+  "human_decks": "decks/real/**/*.txt",
+  "exclude": [],
+  "flagged": [],
+  "out": "decks/built/smoke_newdecks",
+  "seed": 1,
+  "gens": 1000,
+  "budget_minutes": 17,
+  "deadline": 0,
+  "arena": {
+   "n_envs": 384,
+   "threads": 0,
+   "max_batch": 384,
+   "adjudicate_turn": 0,
+   "greedy": false,
+   "temp": 1.0
+  },
+  "islands": {
+   "human": 2,
+   "scratch": 2,
+   "seeds_per_island": 3,
+   "init_pop": 8,
+   "migrate_every": 3,
+   "scratch_seeded_frac": 0.6,
+   "scratch_protect": true
+  },
+  "batch": 8,
+  "oversample": 8,
+  "explore": 0.25,
+  "beta": 1.0,
+  "novelty": 0.0,
+  "crossover": 0.3,
+  "race": {
+   "rounds": 3,
+   "units": 1,
+   "keep": 2
+  },
+  "objective": {
+   "lam": 0.5
+  },
+  "archive": {
+   "bins": 3,
+   "rebin_every": 3
+  },
+  "field": {
+   "source": "online",
+   "online": "decks/limitless_online/meta.json",
+   "min_share": 0.015,
+   "max_archetypes": 20,
+   "lists": 1,
+   "recent_events": 8,
+   "meta": 6,
+   "elites": 2,
+   "elites_per_arch": 2,
+   "elite_frac": 0.25,
+   "weighting": "nash",
+   "prior_mix": 0.5,
+   "refresh_every": 3,
+   "nash_units": 2,
+   "pfsp_pow": 1.0,
+   "rescore_units": 2
+  },
+  "sanity": {
+   "canon_energy": true,
+   "dead_penalty": 0.015,
+   "dead_cap": 10
+  },
+  "surrogate": {
+   "members": 4,
+   "epochs": 2
+  },
+  "final": {
+   "top": 8,
+   "units": 2,
+   "seed_base": 777,
+   "meta_shortlist": 4,
+   "reserve_minutes": 0,
+   "new": 6
+  },
+  "verify": {
+   "top": 0,
+   "best_meta": 2,
+   "lists": 2,
+   "pilots": [
+    "CKPT"
+   ],
+   "net_games": 128,
+   "search_games": 16,
+   "wave_games": 8,
+   "min_search_games": 8,
+   "seats": "cand",
+   "search": "search:CKPT,mode=is,sims=16,leaves=4,batch=384",
+   "minutes": 0,
+   "margin_s": 90,
+   "procs": 0,
+   "new_top": 3
+  },
+  "cotrain": {
+   "enabled": false,
+   "dir": "decks/built/cotrain",
+   "top": 8,
+   "novel_only": false,
+   "keep": 64
+  },
+  "log_every": 30,
+  "batch_scratch": 4
+ }
+}

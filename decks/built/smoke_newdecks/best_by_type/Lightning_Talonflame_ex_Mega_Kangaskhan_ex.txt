@@ -1,0 +1,33 @@
+# Pokemon (23)
+1 Chien-Pao [sv8-56]
+1 Fezandipiti ex
+1 Iron Leaves ex
+1 Koraidon ex [me2pt5-121]
+2 Latias ex
+2 Lillie's Clefairy ex
+4 Mega Kangaskhan ex [me1-104]
+2 Meowth ex
+1 Raging Bolt ex
+2 Talonflame ex
+2 Teal Mask Ogerpon ex
+1 Wellspring Mask Ogerpon ex
+3 Zapdos [mep-98]
+# Trainer (24)
+2 Area Zero Underdepths
+2 Boss's Orders
+1 Ciphermaniac's Codebreaking
+4 Crispin
+2 Cyrano
+3 Energy Switch [me1-115]
+1 Glass Trumpet
+2 Night Stretcher
+1 Special Red Card
+1 Switch
+4 Ultra Ball
+1 Unfair Stamp
+# Energy (13)
+2 Basic Fighting Energy
+7 Basic Grass Energy
+2 Basic Lightning Energy
+1 Basic Psychic Energy [sv3pt5-207]
+1 Basic Water Energy

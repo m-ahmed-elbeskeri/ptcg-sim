@@ -1,0 +1,53 @@
+[01:02:57] init: 10 meta field decks, islands ['human', 'scratch', 'human', 'scratch', 'human', 'scratch', 'human', 'scratch'], 192 initial decks, pool 2270 cards (2263 searchable)
+[01:02:57]   field  w=0.202  Dragapult (606/03)
+[01:02:57]   field  w=0.063  Basic_Box (606/21)
+[01:02:57]   field  w=0.058  Dragapult_Dusknoir (606/05)
+[01:02:57]   field  w=0.057  N_s_Zoroark (606/16)
+[01:02:57]   field  w=0.051  Alakazam_Dudunsparce (584/09)
+[01:02:57]   field  w=0.046  Dragapult_Blaziken (606/01)
+[01:02:57]   field  w=0.045  Dragapult_Dudunsparce (606/23)
+[01:02:57]   field  w=0.035  Festival_Lead (606/10)
+[01:02:57]   field  w=0.030  Raging_Bolt_Ogerpon (581/36)
+[01:02:57]   field  w=0.025  Hydrapple (584/11)
+[01:02:57] config: {"name": "vast_next_u3242_r0", "pool": "data/real_cards.json", "ckpt": "py/python/train/runs/vast_next/day_snapshot.pt", "human_decks": "decks/real/**/*.txt", "exclude": ["Crustle", "Slowking", "Rocket_s_Honchkrow"], "out": "decks/built/vast_next_u3242/{name}", "seed": 1, "gens": 1000, "budget_minutes": 39.82, "arena": {"n_envs": 2048, "threads": 0, "max_batch": 2048, "adjudicate_turn": 0, "greedy": false, "temp": 1.0}, "islands": {"human": 4, "scratch": 4, "seeds_per_island": 3, "init_pop": 24, "migrate_every": 5, "scratch_seeded_frac": 0.6}, "batch": 32, "oversample": 16, "explore": 0.25, "beta": 1.0, "novelty": 0.02, "crossover": 0.3, "race": {"rounds": 4, "units": 2, "keep": 4}, "objective": {"lam": 0.5}, "archive": {"bins": 4, "rebin_every": 5}, "field": {"meta": 10, "elites": 6, "weighting": "nash", "prior_mix": 0.5, "refresh_every": 5, "nash_units": 8, "pfsp_pow": 1.0, "rescore_units": 8}, "surrogate": {"members": 6, "epochs": 2}, "final": {"top": 16, "units": 32, "seed_base": 777}, "verify": {"top": 0, "units": 16, "pilot": "search:CKPT,mode=is,sims=64,leaves=8,batch=2048"}, "cotrain": {"enabled": true, "dir": "decks/built/vast_next_u3242/cotrain", "top": 12, "novel_only": false, "keep": 64}, "log_every": 60}
+[01:04:34]   island 0 (human): 8 initial elites
+[01:04:34]   island 1 (scratch): 20 initial elites
+[01:04:34]   island 2 (human): 10 initial elites
+[01:04:34]   island 3 (scratch): 21 initial elites
+[01:04:34]   island 4 (human): 8 initial elites
+[01:04:34]   island 5 (scratch): 16 initial elites
+[01:04:34]   island 6 (human): 9 initial elites
+[01:04:34]   island 7 (scratch): 20 initial elites
+[01:05:17] field: Dragapult (606/03)=0.10, Basic_Box (606/21)=0.03, Dragapult_Dusknoir (606/05)=0.03, N_s_Zoroark (606/16)=0.03, Alakazam_Dudunsparce (584/09=0.03, Dragapult_Blaziken (606/01)=0.02, Dragapult_Dudunsparce (606/2=0.02, Festival_Lead (606/10)=0.02, Raging_Bolt_Ogerpon (581/36)=0.02, Hydrapple (584/11)=0.48, Dragapult (606/11)=0.03, Hydrapple (584/22)=0.03, Dragapult ex / Dudunsparce e=0.03, Dragapult ex / Blaziken ex=0.07, Talonflame ex / Dusknoir=0.03, Dragapult_Blaziken (606/06)=0.03
+[01:05:17] gen   0  h0: 5 cells best 0.486 (0.553) | s1: 18 cells best 0.056 (0.056) | h2: 7 cells best 0.494 (0.549) | s3: 20 cells best 0.069 (0.083) | h4: 6 cells best 0.445 (0.510) | s5: 15 cells best 0.056 (0.056) | h6: 7 cells best 0.334 (0.414) | s7: 20 cells best 0.070 (0.085)  surr rank-corr +nan (n=1920)  games 50472  363 g/s  139s  [2.3 min]
+[01:08:36] gen   1  h0: 17 cells best 0.486 (0.553) | s1: 27 cells best 0.167 (0.167) | h2: 10 cells best 0.511 (0.560) | s3: 30 cells best 0.167 (0.167) | h4: 9 cells best 0.492 (0.549) | s5: 27 cells best 0.167 (0.167) | h6: 13 cells best 0.334 (0.414) | s7: 27 cells best 0.167 (0.167)  surr rank-corr +0.67 (n=6016)  games 116008  347 g/s  199s  [5.6 min]
+[01:11:59] gen   2  h0: 18 cells best 0.492 (0.540) | s1: 41 cells best 0.167 (0.167) | h2: 15 cells best 0.512 (0.567) | s3: 42 cells best 0.167 (0.167) | h4: 13 cells best 0.492 (0.549) | s5: 29 cells best 0.167 (0.167) | h6: 15 cells best 0.334 (0.414) | s7: 40 cells best 0.167 (0.167)  surr rank-corr +0.64 (n=10112)  games 181544  340 g/s  203s  [9.0 min]
+[01:15:25] gen   3  h0: 18 cells best 0.507 (0.550) | s1: 48 cells best 0.167 (0.167) | h2: 21 cells best 0.512 (0.567) | s3: 57 cells best 0.167 (0.167) | h4: 16 cells best 0.492 (0.549) | s5: 40 cells best 0.167 (0.167) | h6: 17 cells best 0.334 (0.414) | s7: 53 cells best 0.167 (0.167)  surr rank-corr +0.66 (n=14208)  games 247080  336 g/s  207s  [12.5 min]
+[01:18:46] gen   4  h0: 22 cells best 0.507 (0.550) | s1: 58 cells best 0.167 (0.167) | h2: 22 cells best 0.549 (0.593) | s3: 68 cells best 0.167 (0.167) | h4: 19 cells best 0.492 (0.549) | s5: 50 cells best 0.167 (0.167) | h6: 20 cells best 0.342 (0.392) | s7: 65 cells best 0.167 (0.167)  surr rank-corr +0.59 (n=18304)  games 312616  335 g/s  201s  [15.8 min]
+[01:22:10]   migrate Dragapult ex / Dudunsparce island 0 -> 1
+[01:22:10]   migrate Mega Audino ex / Audino island 1 -> 2
+[01:22:10]   migrate Hydrapple ex / Meganium island 2 -> 3
+[01:22:10]   migrate Kilowattrel / Volcarona island 3 -> 4
+[01:22:10]   migrate Dragapult ex / Dudunsparce ex island 4 -> 5
+[01:22:10]   migrate Bronzong / Bewear island 5 -> 6
+[01:22:10]   migrate Banette / Sinistcha island 6 -> 7
+[01:22:10]   migrate Yanmega ex / Lokix island 7 -> 0
+[01:23:44] field: Dragapult (606/03)=0.10, Basic_Box (606/21)=0.03, Dragapult_Dusknoir (606/05)=0.03, N_s_Zoroark (606/16)=0.03, Alakazam_Dudunsparce (584/09=0.03, Dragapult_Blaziken (606/01)=0.02, Dragapult_Dudunsparce (606/2=0.02, Festival_Lead (606/10)=0.02, Raging_Bolt_Ogerpon (581/36)=0.02, Hydrapple (584/11)=0.27, Hydrapple ex / Meganium=0.03, Dragapult ex / Dudunsparce=0.24, Dragapult ex / Dudunsparce e=0.03, Dragapult ex / Dudunsparce=0.06, Dragapult ex / Blaziken ex=0.03, Dragapult ex / Munkidori=0.03
+[01:23:44] gen   5  h0: 17 cells best 0.505 (0.547) | s1: 51 cells best 0.505 (0.547) | h2: 15 cells best 0.462 (0.531) | s3: 56 cells best 0.462 (0.531) | h4: 18 cells best 0.486 (0.539) | s5: 41 cells best 0.454 (0.518) | h6: 20 cells best 0.397 (0.452) | s7: 54 cells best 0.397 (0.452)  surr rank-corr +0.67 (n=22400)  games 416888  340 g/s  298s  [20.8 min]
+[01:28:09] gen   6  h0: 19 cells best 0.505 (0.547) | s1: 61 cells best 0.505 (0.547) | h2: 22 cells best 0.484 (0.537) | s3: 68 cells best 0.462 (0.531) | h4: 28 cells best 0.486 (0.539) | s5: 48 cells best 0.454 (0.518) | h6: 22 cells best 0.397 (0.452) | s7: 64 cells best 0.397 (0.452)  surr rank-corr +0.63 (n=26496)  games 482424  325 g/s  265s  [25.2 min]
+[01:32:43] gen   7  h0: 21 cells best 0.505 (0.547) | s1: 62 cells best 0.505 (0.547) | h2: 26 cells best 0.484 (0.537) | s3: 71 cells best 0.590 (0.627) | h4: 28 cells best 0.486 (0.539) | s5: 53 cells best 0.478 (0.534) | h6: 25 cells best 0.425 (0.465) | s7: 66 cells best 0.397 (0.452)  surr rank-corr +0.50 (n=30592)  games 547960  312 g/s  275s  [29.8 min]
+[01:37:21] gen   8  h0: 23 cells best 0.512 (0.559) | s1: 66 cells best 0.562 (0.596) | h2: 29 cells best 0.493 (0.542) | s3: 74 cells best 0.590 (0.627) | h4: 32 cells best 0.486 (0.539) | s5: 59 cells best 0.478 (0.534) | h6: 26 cells best 0.425 (0.465) | s7: 67 cells best 0.397 (0.452)  surr rank-corr +0.50 (n=34688)  games 613496  303 g/s  277s  [34.4 min]
+[01:41:54] gen   9  h0: 26 cells best 0.512 (0.559) | s1: 67 cells best 0.562 (0.596) | h2: 29 cells best 0.493 (0.542) | s3: 74 cells best 0.590 (0.627) | h4: 36 cells best 0.486 (0.539) | s5: 62 cells best 0.478 (0.534) | h6: 31 cells best 0.425 (0.465) | s7: 72 cells best 0.397 (0.452)  surr rank-corr +0.46 (n=38784)  games 679032  296 g/s  273s  [38.9 min]
+[01:46:36]   migrate Dragapult ex / Dudunsparce island 1 -> 2
+[01:46:36]   migrate Hydrapple ex / Meganium island 3 -> 4
+[01:46:36]   migrate Dragapult ex / Dudunsparce island 4 -> 5
+[01:46:36]   migrate Dragapult ex / Dudunsparce ex island 5 -> 6
+[01:46:36]   migrate Banette / Sinistcha island 6 -> 7
+[01:48:41] field: Dragapult (606/03)=0.20, Basic_Box (606/21)=0.03, Dragapult_Dusknoir (606/05)=0.03, N_s_Zoroark (606/16)=0.03, Alakazam_Dudunsparce (584/09=0.03, Dragapult_Blaziken (606/01)=0.02, Dragapult_Dudunsparce (606/2=0.02, Festival_Lead (606/10)=0.02, Raging_Bolt_Ogerpon (581/36)=0.02, Hydrapple (584/11)=0.01, Hydrapple ex / Meganium=0.09, Dragapult ex / Dudunsparce=0.04, Hydrapple ex / Meganium=0.03, Dragapult ex / Dudunsparce=0.10, Dragapult ex / Dudunsparce=0.20, Hydrapple ex / Meganium=0.15
+[01:48:41] gen  10  h0: 22 cells best 0.467 (0.509) | s1: 53 cells best 0.528 (0.571) | h2: 26 cells best 0.528 (0.571) | s3: 67 cells best 0.510 (0.567) | h4: 35 cells best 0.510 (0.567) | s5: 56 cells best 0.467 (0.527) | h6: 30 cells best 0.468 (0.537) | s7: 55 cells best 0.468 (0.537)  surr rank-corr +0.57 (n=40000)  games 789752  293 g/s  407s  [45.7 min]
+[01:48:41] search done: 10 gens, 789752 games, 2762 decks, 45.7 min
+[01:48:41] final: 28 decks (16 built, 12 human seeds) vs 16 field decks, 32 units (x2 games) per opponent on fresh seeds
+[01:50:41] report: /workspace/PokemonTCG/decks/built/vast_next_u3242/vast_next_u3242_r0/report.md
+[01:50:41]   best vs Dragapult (606/11) (ancestor seed, evolved field): 58.5% vs 54.3%  diff +4.1 +-6.6
+[01:50:41]   best vs Dragapult (606/11) (ancestor seed, meta only): 65.9% vs 61.5%  diff +4.4 +-6.7
+[01:50:41] cotrain: wrote 12 decks to /workspace/PokemonTCG/decks/built/vast_next_u3242/cotrain (12 in pool)

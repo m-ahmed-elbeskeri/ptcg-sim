@@ -1,0 +1,28 @@
+# Pokemon (9)
+3 Cinccino [sv5-137]
+2 Ho-Oh [sv8-19]
+2 Minccino [sv9-125]
+2 Team Rocket's Sneasel
+# Trainer (40)
+3 Air Balloon [me2pt5-181]
+1 Crispin
+1 Emma
+4 Forest of Vitality
+4 Hassel
+2 Hilda
+2 Lana's Aid
+3 Love Ball
+1 N's PP Up
+3 Payapa Berry
+1 Perilous Jungle
+1 Premium Power Pro
+4 Rescue Board [sv6-225]
+4 Team Rocket's Factory
+1 Team Rocket's Great Ball
+4 Tremendous Bomb
+1 Wondrous Patch
+# Energy (11)
+2 Basic Darkness Energy [sv6pt5-98]
+7 Basic Fire Energy
+1 Basic Lightning Energy
+1 Basic Water Energy

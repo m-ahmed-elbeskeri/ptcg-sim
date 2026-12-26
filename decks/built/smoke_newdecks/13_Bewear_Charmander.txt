@@ -1,0 +1,19 @@
+# Pokemon (12)
+4 Bewear [me1-112]
+4 Charmander [me2-11]
+4 Stufful [sv6pt5-52]
+# Trainer (36)
+3 Air Balloon [me2pt5-181]
+4 Antique Sail Fossil
+1 Brave Bangle [me5-104]
+3 Brave Bangle [rsv10pt5-80]
+4 Brock's Scouting
+2 Celebratory Fanfare
+1 Community Center
+4 Custom Vest
+3 Iris's Fighting Spirit
+4 Paradise Resort [mep-92]
+4 Pokémon Center Lady
+3 Tool Scrapper [me2pt5-212]
+# Energy (12)
+12 Basic Fire Energy

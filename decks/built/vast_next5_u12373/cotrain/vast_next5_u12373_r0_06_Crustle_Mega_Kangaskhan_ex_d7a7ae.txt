@@ -1,0 +1,29 @@
+# Pokemon (10)
+3 Crustle [sv10-12]
+3 Dwebble [sv10-11]
+4 Mega Kangaskhan ex [me1-104]
+# Trainer (35)
+4 Boss's Orders
+3 Buddy-Buddy Poffin
+3 Crispin
+1 Handheld Fan
+1 Hero's Cape
+2 Hilda
+4 Jumbo Ice Cream [me2-91]
+3 Lillie's Determination
+1 Lumiose City
+3 Pokégear 3.0
+1 Pokémon Center Lady
+1 Prism Tower
+2 Switch
+4 Team Rocket's Petrel
+1 Ultra Ball
+1 Xerosic's Machinations
+# Energy (15)
+1 Basic Fighting Energy
+1 Basic Fire Energy
+3 Basic Grass Energy
+1 Basic Psychic Energy [sv3pt5-207]
+4 Growing Grass Energy [me3-86]
+3 Mist Energy
+2 Spiky Energy

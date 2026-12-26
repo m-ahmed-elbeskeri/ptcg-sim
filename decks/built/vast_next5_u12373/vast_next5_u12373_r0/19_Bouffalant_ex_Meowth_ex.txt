@@ -1,0 +1,23 @@
+# Pokemon (20)
+3 Bouffalant ex
+3 Meowth ex
+1 Noibat [me2pt5-156]
+3 Spritzee [sv8pt5-38]
+1 Tangela [me1-6]
+4 Tornadus [sv7-120]
+3 Wattrel [sv6-75]
+2 Zacian [me55-106]
+# Trainer (27)
+1 Acerola's Mischief
+4 Celebratory Fanfare
+3 Ciphermaniac's Codebreaking
+3 Ethan's Adventure
+4 Haban Berry
+4 Iron Defender [me5-110]
+4 Lucian
+4 Powerglass
+# Energy (13)
+4 Basic Fire Energy
+7 Basic Lightning Energy
+1 Basic Metal Energy [sv6pt5-99]
+1 Basic Psychic Energy [sv3pt5-207]

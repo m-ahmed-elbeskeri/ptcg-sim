@@ -1,0 +1,18 @@
+# Pokemon (15)
+2 Erika's Gloom
+4 Erika's Oddish
+4 Erika's Vileplume ex
+2 Farfetch'd
+3 Shuckle
+# Trainer (31)
+4 Air Balloon [zsv10pt5-79]
+4 Antique Plume Fossil
+4 Celebratory Fanfare
+4 Cheren
+3 Dark Bell
+4 Ethan's Adventure
+3 Harlequin
+4 Nighttime Mine
+1 Prime Catcher
+# Energy (14)
+14 Basic Grass Energy

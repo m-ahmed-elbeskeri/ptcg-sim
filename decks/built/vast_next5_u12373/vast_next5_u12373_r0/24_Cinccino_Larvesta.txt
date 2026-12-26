@@ -1,0 +1,28 @@
+# Pokemon (26)
+1 Baltoy
+4 Cinccino [zsv10pt5-76]
+4 Larvesta [zsv10pt5-15]
+1 Lombre [sv9-36]
+4 Marill [me55-67]
+2 Mega Audino ex
+2 Meowth ex
+3 Mienfoo [sv7-83]
+3 Minccino [sv5-136]
+2 Tornadus [rsv10pt5-78]
+# Trainer (19)
+1 Battle Cage
+2 Colress's Tenacity
+2 Cyrano
+1 Great Haul Net
+1 Lacey
+3 Larry's Skill
+2 Tate & Liza's Training
+4 Transformation Tome
+3 Xerosic's Machinations
+# Energy (15)
+2 Basic Darkness Energy [sv6pt5-98]
+1 Basic Fighting Energy
+7 Basic Fire Energy
+1 Basic Grass Energy
+1 Basic Lightning Energy
+3 Basic Psychic Energy [sv3pt5-207]

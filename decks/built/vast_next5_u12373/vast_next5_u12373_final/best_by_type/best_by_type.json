@@ -1,0 +1,74 @@
+[
+ {
+  "type": "Grass",
+  "name": "Hydrapple ex / Meganium",
+  "origin": "human",
+  "win": 0.7034578323797595,
+  "ci95": 0.025374400038112088,
+  "conservative": 0.663314740886914,
+  "key": "c2a61f80a27fdd5d"
+ },
+ {
+  "type": "Colorless",
+  "name": "Mega Lopunny ex / Dudunsparce",
+  "origin": "human",
+  "win": 0.5952057164411788,
+  "ci95": 0.02646349344627008,
+  "conservative": 0.46874359244060293,
+  "key": "ef95c8f0f59f658b"
+ },
+ {
+  "type": "Psychic",
+  "name": "Alakazam_Dudunsparce (online-6aea285/00)",
+  "origin": "meta list",
+  "win": 0.5896027155363033,
+  "ci95": 0.019260815967193097,
+  "conservative": 0.5691677896806394,
+  "key": "b164a61bedc978fd"
+ },
+ {
+  "type": "Water",
+  "name": "Mega Froslass ex / Mega Lopunny ex",
+  "origin": "human",
+  "win": 0.5708945830549367,
+  "ci95": 0.020073027419810638,
+  "conservative": null,
+  "key": "a486abe4d2a8ffd3"
+ },
+ {
+  "type": "Dragon",
+  "name": "Dragapult (online-6aea6ad/00)",
+  "origin": "human seed",
+  "win": 0.4186291755316069,
+  "ci95": 0.01927435855836506,
+  "conservative": null,
+  "key": "d4b71b587cd01d72"
+ },
+ {
+  "type": "Darkness",
+  "name": "N_s_Zoroark (online-6aea6ad/00)",
+  "origin": "human seed",
+  "win": 0.39570738279054524,
+  "ci95": 0.01813067608478792,
+  "conservative": null,
+  "key": "d9dac0c529b31047"
+ },
+ {
+  "type": "Lightning",
+  "name": "Kilowattrel / Snorlax",
+  "origin": "scratch",
+  "win": 0.05631162731380396,
+  "ci95": 0.012665129651410277,
+  "conservative": 0.007459898959121728,
+  "key": "9842c7cb46339626"
+ },
+ {
+  "type": "Metal",
+  "name": "Hop's Corviknight / Delcatty",
+  "origin": "scratch",
+  "win": 0.026412271805273835,
+  "ci95": 0.008360246134283695,
+  "conservative": null,
+  "key": "6080a283cbe7db5d"
+ }
+]

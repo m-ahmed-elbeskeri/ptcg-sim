@@ -1,0 +1,65 @@
+[
+ {
+  "type": "Grass",
+  "name": "Hydrapple ex / Meganium",
+  "origin": "human",
+  "win": 0.6821848966131806,
+  "ci95": 0.018464294145724335,
+  "conservative": null,
+  "key": "91f1006637c3cc84"
+ },
+ {
+  "type": "Colorless",
+  "name": "Talonflame ex / Mega Kangaskhan ex",
+  "origin": "human",
+  "win": 0.6393184731291648,
+  "ci95": 0.01460698669183171,
+  "conservative": null,
+  "key": "237773c0af96e5a4"
+ },
+ {
+  "type": "Water",
+  "name": "Mega Froslass ex / Mega Lopunny ex",
+  "origin": "human",
+  "win": 0.6000432797486824,
+  "ci95": 0.019011588396541147,
+  "conservative": null,
+  "key": "62b7103b1f2ae54d"
+ },
+ {
+  "type": "Psychic",
+  "name": "Alakazam_Dudunsparce (online-6aea285/00)",
+  "origin": "meta list",
+  "win": 0.5988978953673454,
+  "ci95": 0.015474483739327811,
+  "conservative": null,
+  "key": "b164a61bedc978fd"
+ },
+ {
+  "type": "Dragon",
+  "name": "Dragapult_Dudunsparce (online-6a87237/04)",
+  "origin": "human seed",
+  "win": 0.39037034477047944,
+  "ci95": 0.015003775210569751,
+  "conservative": null,
+  "key": "354d919b3eda48ff"
+ },
+ {
+  "type": "Darkness",
+  "name": "N_s_Zoroark (online-6aea6ad/00)",
+  "origin": "human seed",
+  "win": 0.38861679610780625,
+  "ci95": 0.015304813071261778,
+  "conservative": null,
+  "key": "d9dac0c529b31047"
+ },
+ {
+  "type": "Fire",
+  "name": "Fletchinder / Tornadus",
+  "origin": "scratch",
+  "win": 0.021461445079599233,
+  "ci95": 0.0056177465991610305,
+  "conservative": null,
+  "key": "c80899fdc990ad46"
+ }
+]

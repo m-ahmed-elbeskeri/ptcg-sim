@@ -1,0 +1,14 @@
+[2026-11-15 10:24:36] chain_day6: waiting for day 5's phase C (the builder) to start
+[2026-11-15 10:45:36] chain_day6: day 5 phase C running
+[2026-11-15 10:45:36] chain_day6: ended day 5's day.sh (pid 931) so it cannot stop the instance; the builder keeps running
+[2026-11-15 10:45:36] chain_day6: waiting for day 5's builder (cotrain.py) to finish
+[2026-11-15 15:33:44] chain_day6: day 5 builder done
+[2026-11-15 15:33:44] chain_day6:   wrote decks/built/vast_next4_u9161/report.md
+[2026-11-15 15:33:44] chain_day6:   wrote /workspace/day_summary.md (day 5)
+[2026-11-15 15:33:44] chain_day6:   day 5 logs kept in /workspace/day5_logs
+[2026-11-15 15:33:44] chain_day6:   day 6 files copied from /workspace/day6_stage
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+[2026-11-15 15:33:44] chain_day6:   froze day 5's gated checkpoint -> runs/vast_next4/day5.pt
+[2026-11-15 15:33:44] chain_day6: starting day 6
+day.sh running in tmux session 'day' (tmux attach -t day); log /workspace/day.log; status: bash tools/vast/day.sh status
+[2026-11-15 15:33:44] chain_day6: start_day6.sh exit 0 (started=1)

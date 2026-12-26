@@ -1,0 +1,21 @@
+# Pokemon (16)
+2 Blaziken ex
+2 Combusken [sv9-23]
+3 Darmanitan [zsv10pt5-14]
+3 Darumaka [sv6-34]
+3 Slugma [sv6-28]
+3 Torchic [mep-56]
+# Trainer (36)
+4 Antique Armor Fossil
+4 Caretaker
+4 Colress's Tenacity
+4 Energy Swatter
+4 Hop's Bag
+4 Lt. Surge's Bargain
+4 Lumiose Galette
+1 Nighttime Mine
+2 Sacred Charm
+1 Super Potion
+4 Tool Scrapper [me4-115]
+# Energy (8)
+8 Basic Fire Energy

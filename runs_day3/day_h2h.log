@@ -1,0 +1,17 @@
+deck_weights [0-9][0-9]_Dragapult.txt: 476 decks x6
+deck_weights [0-9][0-9]_Mega_Rayquaza.txt: 94 decks x10
+deck_weights [0-9][0-9]_Slowking.txt: 105 decks x8
+deck_weights [0-9][0-9]_N_s_Zoroark.txt: 142 decks x6
+deck_weights [0-9][0-9]_Alakazam_Dudunsparce.txt: 135 decks x6
+deck_weights [0-9][0-9]_Dragapult_Blaziken.txt: 109 decks x7
+deck_weights [0-9][0-9]_Dragapult_Dudunsparce.txt: 127 decks x6
+deck_weights [0-9][0-9]_Basic_Box.txt: 148 decks x5
+deck_weights [0-9][0-9]_Dragapult_Dusknoir.txt: 130 decks x5
+deck_weights [0-9][0-9]_Crustle.txt: 74 decks x7
+deck_weights [0-9][0-9]_Dhelmise.txt: 51 decks x7
+deck_weights [0-9][0-9]_Mega_Kangaskhan_Crustle.txt: 16 decks x19
+deck_weights: ... 138 more patterns
+deck_weights: 2890 decks -> 19003 dealing slots
+base vs new net:day_base.pt@3754  vs net:latest.pt@5047  53.6% [51.1, 56.1]  n=1536  seat0 55% seat1 52%  turns 14.0  0.1 ms/move (117453 moves)  (20s)  opp 0.1 ms/move
+new vs bot:heuristic net:latest.pt@5047  vs heuristic    93.8% [90.1, 96.1]  n=256  seat0 94% seat1 94%  turns 13.6  0.1 ms/move (16694 moves)  (2s)
+new vs bot:greedy:2 net:latest.pt@5047  vs greedy:2     91.4% [87.3, 94.3]  n=256  seat0 92% seat1 91%  turns 17.4  0.1 ms/move (18821 moves)  (10s)

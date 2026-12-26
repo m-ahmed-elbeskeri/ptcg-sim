@@ -1,0 +1,82 @@
+[2026-11-11 23:57:38] ########## DAY START: 23.2 h, ends Thu Nov 12 23:09:38 UTC 2026; A 12h03m, B 2h19m, C 8h28m, safety 20 min ##########
+[2026-11-11 23:57:38]   backstop: autostop.sh armed for 23.3667 h (pid 2975), in case day.sh dies
+[2026-11-11 23:57:38]   cores 24 (trainer 12, exploiter 6, distill 6), python /venv/main/bin/python, git ?
+  gpu: NVIDIA GeForce RTX 5090, 32607 MiB
+[2026-11-11 23:57:38]   pre-step: NO_FETCH=1, no downloads; pilot gap from the newest meta check only
+[2026-11-11 23:57:40]   PILOT_GAP 4 distill decks (Rocket_s_Honchkrow=0.40, Slowking=0.29, N_s_Zoroark=0.18, Alakazam_Dusknoir=0.14); 4 exploiter targets (Crustle, Alakazam_Dudunsparce, Dragapult, Dragapult_Dusknoir) -> decks/distill_next.json
+[2026-11-11 23:57:40] ===== PHASE A START: training py/python/train/configs/vast_next2.yaml until 11:51 (+10 min clean stop), 12h03m =====
+[2026-11-11 23:57:40]   copied py/python/train/runs/vast_next/latest.pt -> py/python/train/runs/vast_next2/latest.pt (resume)
+[2026-11-11 23:57:44]   trainer started (log py/python/train/runs/vast_next2/stdout.log, 12 env threads)
+[2026-11-11 23:57:45]   distill worker started: py/python/search/distill_worker.py --decks decks/distill_next.json --gpu-duty 0.25 -> py/python/train/runs/distill/vast_next2 (6 threads, log py/python/train/runs/distill/vast_next2/stdout.log)
+[2026-11-11 23:57:46]   [rotation] phase A: 4 exploiters rotating every 120 min from 00:02; trainer alone first
+[2026-11-11 23:58:46]   ERROR distill worker not running (exit ): restart 1/3
+deck_weights: 2890 decks -> 19003 dealing slots
+distill_worker: 64 envs, 19003 dealing slots, ckpt update 3754, device cuda, sims 128 leaves 4 search both duty 0.25
+  [decks] 4 entries, 330 lists: [0-9][0-9]_Rocket_s_Honchkrow.txtx44@0.40, [0-9][0-9]_Slowking.txtx105@0.29, [0-9][0-9]_N_s_Zoroark.txtx142@0.18, [0-9][0-9]_Alakazam_Dusknoir.txtx39@0.14
+[2026-11-12 00:02:48]   [rotation] start nx2_crustle (slot 1, until 02:02, CUDA graphs on, GPU free 17279 MB); trainer sps before 11134 u3771
+[2026-11-12 02:02:59]   [rotation] stop nx2_crustle after 2h00m (5341 updates logged in total, snapshots nx2_crustle: 11, league dir: 11); trainer sps 2842 u4144
+[2026-11-12 02:03:00]   [rotation] start nx2_main (slot 2, until 04:03, CUDA graphs on, GPU free 15055 MB); trainer sps before 2842 u4144
+[2026-11-12 04:03:29]   [rotation] stop nx2_main after 2h00m (6600 updates logged in total, snapshots nx2_main: 0, league dir: 11); trainer sps 3448 u4320
+[2026-11-12 04:03:30]   [rotation] start nx2_crustle (slot 3, until 06:03, CUDA graphs on, GPU free 14975 MB); trainer sps before 3448 u4320
+[2026-11-12 06:03:41]   [rotation] stop nx2_crustle after 2h00m (12719 updates logged in total, snapshots nx2_crustle: 27, league dir: 27); trainer sps 2549 u4477
+[2026-11-12 06:03:42]   [rotation] start nx2_pilot (slot 4, until 08:03, CUDA graphs on, GPU free 15193 MB); trainer sps before 2549 u4477
+[2026-11-12 08:03:53]   [rotation] stop nx2_pilot after 2h00m (7266 updates logged in total, snapshots nx2_pilot: 48, league dir: 75); trainer sps 2028 u4607
+[2026-11-12 08:03:55]   [rotation] start nx2_crustle (slot 5, until 10:03, CUDA graphs on, GPU free 15331 MB); trainer sps before 2028 u4607
+[2026-11-12 10:04:05]   [rotation] stop nx2_crustle after 2h00m (20415 updates logged in total, snapshots nx2_crustle: 45, league dir: 93); trainer sps 2546 u4745
+[2026-11-12 10:04:06]   [rotation] start nx2_main (slot 6, until 12:04, CUDA graphs on, GPU free 15089 MB); trainer sps before 2546 u4745
+[2026-11-12 10:54:10]   ERROR trainer not running (exit ?): restart 1/3 (resumes latest.pt)
+[ppo 4819] steps  621.92M    7458 sps  coll 7.8s (env 0.7s) train 9.6s  loss 1.228 pg -0.003 v 0.362 ent 0.71 kl 0.014 ev 0.88 aux 0.85/1.65/2.96/3.25  vram 10623MB  games 891 turns 17.2  heuristic=1.00 random=1.00 greedy:1=1.00 greedy:2=1.00 snap=0.50 exp=0.25 exp_crustle=0.25
+  [restarts] frac 0.080 archive 20000 cells 20000 (seen 419818) surprise 0.258 lam 0.9800
+[ppo 4820] steps  622.05M    7580 sps  coll 7.9s (env 0.7s) train 9.4s  loss 1.231 pg -0.003 v 0.365 ent 0.73 kl 0.015 ev 0.88 aux 0.86/1.66/2.95/3.25  vram 10623MB  games 950 turns 16.5  heuristic=1.00 random=1.00 greedy:1=0.67 greedy:2=1.00 snap=0.47 exp=0.21 exp_crustle=0.21
+  [restarts] frac 0.084 archive 20000 cells 20000 (seen 430237) surprise 0.229 lam 0.9800
+  [league] snapshot @ 4820  bot:greedy:1=0.86(200) bot:greedy:2=0.86(200) bot:heuristic=0.90(200) bot:mcts:50=0.84(170) bot:random=0.98(200) exp:1048926=0.27(200) exp:1048927=0.27(200) exp:1048928=0.22(200) exp:1048929=0.30(200) exp:1048930=0.30(200) exp:1048931=0.26(200) exp:1048932=0.30(200) exp:1048933=0.25(200) exp:1048934=0.26(199) snap:465=0.52(200) snap:466=0.54(200) snap:467=0.46(200) snap:468=0.48(200) snap:469=0.46(200) snap:470=0.47(199) snap:471=0.49(199) snap:472=0.46(196) snap:473=0.53(187) snap:474=0.48(160) snap:475=0.50(93)
+[2026-11-12 11:52:14]   [rotation] phase A end: stopping nx2_main with the others; trainer sps 8893
+[2026-11-12 11:52:14]   clean stop: trainer + exploiters + distill worker (STOP files + SIGINT), up to 0h09m
+  trainer: saved /workspace/PokemonTCG/py/python/train/runs/vast_next2/latest.pt  (wall 3136.3 min, env steps 651,804,672)
+[2026-11-12 11:52:25]   last eval: u5020,5020,heuristic,0.9248 u5020,5020,random,0.99512 u5020,5020,greedy:1,0.8999 
+[2026-11-12 11:52:25] ===== PHASE A END =====
+[2026-11-12 11:52:25] ===== PHASE B START: meta check, 2h28m =====
+[2026-11-12 11:52:27]   checkpoint py/python/train/runs/vast_next2/day_snapshot.pt (frozen copy), tag vast_next2_u5047, out decks/meta_check/vast_next2_u5047, log /workspace/day_B.log
+[2026-11-12 12:04:14]   net round robin: unit 48/48: 3660 games in 13s (278.0 games/s), total 703s
+[2026-11-12 13:49:55]   search round robin: unit 6/64: 288 games in 1060s (0.3 games/s), total 6337s
+[2026-11-12 13:50:17]   META_CHECK FAIL: ok max |search - net| = 9.5 pp (Rocket_s_Honchkrow) over 9 archetypes; FAIL 31.1% of 190 cells outside 25-75%; FAIL rho +0.24 [-0.16, +0.52] over 15 archetypes; FAIL max |bot - real| = 29.9 pp (Slowking); spearman(top8_share) +0.43
+[2026-11-12 13:50:21]   PILOT_GAP 2 distill decks (Slowking=0.50, Rocket_s_Honchkrow=0.50); 2 exploiter targets (Crustle, Dhelmise) -> decks/meta_check/vast_next2_u5047/pilot_gap.json
+[2026-11-12 13:50:21] ===== PHASE B END: FAIL (decks/meta_check/vast_next2_u5047/report.md) =====
+[2026-11-12 13:50:21] ===== H2H: py/python/train/runs/vast_next2/latest.pt vs the day's starting checkpoint (1536 games) =====
+[2026-11-12 13:51:01]   h2h: base vs new net:day_base.pt@3754  vs net:latest.pt@5047  53.6% [51.1, 56.1]  n=1536  seat0 55% seat1 52%  turns 14.0  0.1 ms/move (117453 moves)  (20s)  opp 0.1 ms/move new vs bot:heuristic net:latest.pt@5047  vs heuristic    93.8% [90.1, 96.1]  n=256  seat0 94% seat1 94%  turns 13.6  0.1 ms/move (16694 moves)  (2s) new vs bot:greedy:2 net:latest.pt@5047  vs greedy:2     91.4% [87.3, 94.3]  n=256  seat0 92% seat1 91%  turns 17.4  0.1 ms/move (18821 moves)  (10s) 
+[2026-11-12 13:51:01] ===== PHASE C START: deck builder co-training, 8h58m, meta check FAIL, out decks/built/vast_next2_u5047, log /workspace/day_C.log =====
+[2026-11-12 13:51:01]   meta check did not pass: ["Crustle","Slowking"] FLAGGED in the build reports (still in the field at their real online share; not excluded)
+[2026-11-12 13:51:01]   plan: 1 rounds x (build 40.3963 search min + train 79.951 PPO min), final build 150.813 search min + verification to the end; hard end 22:49
+[2026-11-12 13:51:01]   verification pilots: ["CKPT","py/python/train/runs/vast_next/latest.pt"] (CKPT = the final build's checkpoint)
+[2026-11-12 16:03:13]   ERROR cotrain exit 1 without a final report (try 1/3): retrying the final build only
+[16:00:47]   field  w=0.011  Sharpedo_Toxtricity (online-6ae901a/00)
+[16:00:47] config: {"name": "vast_next2_u5047_final", "pool": "data/real_cards.json", "ckpt": "/workspace/PokemonTCG/py/python/train/runs/vast_next2/latest.pt", "human_decks": "decks/real/**/*.txt", "exclude": [], "flagged": ["Crustle", "Slowking"], "out": "decks/built/vast_next2_u5047/{name}", "seed": 1, "gens": 1000, "budget_minutes": 150.81, "deadline": 1794523748, "arena": {"n_envs": 2048, "threads": 0, "max_batch": 2048, "adjudicate_turn": 0, "greedy": false, "temp": 1.0}, "islands": {"human": 4, "scratch": 4, "seeds_per_island": 3, "init_pop": 24, "migrate_every": 5, "scratch_seeded_frac": 0.6}, "batch": 24, "oversample": 16, "explore": 0.25, "beta": 1.0, "novelty": 0.02, "crossover": 0.3, "race": {"rounds": 4, "units": 1, "keep": 4}, "objective": {"lam": 0.5}, "archive": {"bins": 4, "rebin_every": 5}, "field": {"source": "online", "online": "decks/limitless_online/meta.json", "min_share": 0.015, "max_archetypes": 20, "lists": 2, "recent_events": 8, "meta": 6, "elites": 6, "elites_per_arch": 2, "elite_frac": 0.25, "weighting": "nash", "prior_mix": 0.5, "refresh_every": 5, "nash_units": 8, "pfsp_pow": 1.0, "rescore_units": 4}, "sanity": {"canon_energy": true, "dead_penalty": 0.015, "dead_cap": 10}, "surrogate": {"members": 6, "epochs": 2}, "final": {"top": 16, "units": 24, "seed_base": 777, "meta_shortlist": 8, "reserve_minutes": 258.1}, "verify": {"top": 6, "best_meta": 3, "lists": 3, "pilots": ["CKPT", "py/python/train/runs/vast_next/latest.pt"], "net_games": 2048, "search_games": 512, "wave_games": 128, "min_search_games": 128, "seats": "cand", "search": "search:CKPT,mode=is,sims=128,leaves=8,batch=2048", "minutes": 0, "margin_s": 120}, "cotrain": {"enabled": false, "dir": "decks/built/vast_next2_u5047/cotrain", "top": 12, "novel_only": false, "keep": 64}, "log_every": 60}
+    race r0 14590/14592 games  243.2 games/s
+[cotrain 16:03:13] done: {'build_r0': 0, 'train_r0': 0, 'final': -15}
+==== exit 1 Thu Nov 12 16:03:13 UTC 2026
+[2026-11-12 19:28:00]   wrote decks/built/vast_next2_u5047/report.md
+[2026-11-12 19:28:00] ===== PHASE C END =====
+[2026-11-12 19:28:00] ===== FINAL: summary =====
+Traceback (most recent call last):
+  File "/workspace/PokemonTCG/tools/vast/day_summary.py", line 324, in <module>
+    main()
+  File "/workspace/PokemonTCG/tools/vast/day_summary.py", line 320, in main
+    builtreport(a) if a.what == "builtreport" else summary(a)
+                                                   ^^^^^^^^^^
+  File "/workspace/PokemonTCG/tools/vast/day_summary.py", line 297, in summary
+    L += next_day_sections(a, st, run)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/PokemonTCG/tools/vast/day_summary.py", line 177, in next_day_sections
+    L += pilot_gap_table(st.get("PILOT_PRE", ""), "Before the day (drove the distill worker's decks)")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/PokemonTCG/tools/vast/day_summary.py", line 164, in pilot_gap_table
+    dw = {x["archetype"]: x["weight"] for x in d.get("decks", [])}
+          ~^^^^^^^^^^^^^
+KeyError: 'archetype'
+[2026-11-12 19:28:01]   ERROR day_summary.py failed
+[2026-11-12 19:28:01] ########## DAY DONE after 19h30m ##########
+[2026-11-12 19:28:01] stopping instance 60279294 (vastai stop instance; the disk and every file survive)
+WARNING: You are running a deprecated version of the Vast.ai CLI (vast.py).
+         Please run `pip install vastai` to install the latest version.
+
+stopping instance 60279294.

@@ -1,0 +1,31 @@
+# Pokemon (18)
+1 Budew [me2pt5-16]
+1 Fezandipiti ex
+1 Lillie's Clefairy ex
+1 Meowth ex
+2 Munkidori
+1 N's Reshiram
+1 N's Zekrom [me2pt5-155]
+4 N's Zoroark ex
+4 N's Zorua
+1 Pecharunt ex
+1 Tatsugiri
+# Trainer (34)
+2 Binding Mochi
+1 Black Belt's Training
+3 Boss's Orders
+3 Buddy-Buddy Poffin
+2 Cyrano
+1 Hero's Cape
+1 Janine's Secret Art
+1 Judge
+4 Lillie's Determination
+2 N's Castle
+3 N's PP Up
+2 Night Stretcher
+4 Poké Pad
+1 Special Red Card
+1 Team Rocket's Watchtower
+3 Ultra Ball
+# Energy (8)
+8 Basic Darkness Energy [sv6pt5-98]

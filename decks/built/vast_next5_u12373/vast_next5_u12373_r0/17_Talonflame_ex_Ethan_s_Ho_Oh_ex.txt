@@ -1,0 +1,22 @@
+# Pokemon (10)
+2 Ethan's Ho-Oh ex
+2 Latias ex
+2 Mega Rayquaza ex
+2 Meowth ex
+2 Talonflame ex
+# Trainer (31)
+2 Adventure Lantern
+4 Boss's Orders
+3 Crispin
+4 Cyrano
+4 Energy Switch [me1-115]
+1 Hero's Cape
+2 Judge
+4 Legendary Pyroduct
+3 Lillie's Determination
+1 Switch
+3 Ultra Ball
+# Energy (19)
+14 Basic Fire Energy
+4 Basic Lightning Energy
+1 Basic Psychic Energy [sv3pt5-207]

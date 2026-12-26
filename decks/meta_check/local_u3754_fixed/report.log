@@ -1,0 +1,30 @@
+real: 1368 lists from 26 tournaments (skipped 0)
+real-metric split-half reliability (Spearman, half / Spearman-Brown full): {'conversion': (0.04, 0.09), 'conversion16': (-0.01, -0.02), 'pct': (-0.1, -0.23), 'share': (0.77, 0.87), 'top8_share': (0.6, 0.75)}
+
+== net: update 3754, 58560 games, seat0 0.501, draws 0.003, self-mirror seat0 0.491 (1920)
+archetype                      botW   botU  share  conv  cv16   pct wins
+Mega_Kangaskhan_Crustle       0.723  0.663  0.000  0.00  0.00 0.000    0
+Crustle                       0.723  0.676  0.032  1.50  0.83 0.498    0
+Mega_Kangaskhan_Mega_Rayquaza  0.691  0.727  0.000  0.00  0.00 0.000    0
+Hydrapple                     0.594  0.615  0.037  0.66  1.12 0.449    1
+Dragapult                     0.554  0.570  0.247  0.98  0.97 0.475    7
+Dragapult_Dudunsparce         0.532  0.558  0.045  0.96  0.96 0.486    2
+Dragapult_Blaziken            0.529  0.568  0.047  1.45  1.14 0.476    1
+Mega_Kangaskhan_Ogerpon       0.522  0.551  0.000  0.00  0.00 0.000    0
+Alakazam_Dudunsparce          0.519  0.494  0.048  0.90  0.95 0.490    2
+Dragapult_Dusknoir            0.485  0.520  0.075  1.17  1.04 0.496    1
+Dhelmise                      0.481  0.477  0.015  1.32  0.83 0.512    0
+Ogerpon_Mega_Kangaskhan       0.466  0.502  0.000  0.00  0.00 0.000    0
+Basic_Box                     0.430  0.429  0.068  0.78  1.07 0.489    3
+Festival_Lead                 0.421  0.479  0.039  0.24  0.49 0.570    0
+Raging_Bolt_Ogerpon           0.404  0.409  0.041  1.18  1.00 0.496    0
+Alakazam_Dusknoir             0.396  0.384  0.014  1.04  0.87 0.430    1
+Rocket_s_Honchkrow            0.384  0.451  0.018  1.10  1.24 0.535    0
+N_s_Zoroark                   0.369  0.399  0.064  0.23  0.79 0.595    0
+Rocket_s_Mewtwo               0.356  0.411  0.018  1.10  1.38 0.493    0
+Slowking                      0.107  0.118  0.044  1.43  1.32 0.498    1
+spearman vs conversion: weighted +0.04 [-0.24  0.48]  unweighted +0.06 [-0.24  0.5 ]
+spearman vs conversion16: weighted -0.24 [-0.45  0.23]  unweighted -0.11 [-0.4   0.29]
+spearman vs pct       : weighted +0.42 [-0.12  0.67]  unweighted +0.26 [-0.16  0.57]
+spearman vs share     : weighted +0.24 [0.08 0.4 ]  unweighted +0.21 [0.04 0.4 ]
+spearman vs top8_share: weighted +0.41 [0.13 0.61]  unweighted +0.37 [0.08 0.56]

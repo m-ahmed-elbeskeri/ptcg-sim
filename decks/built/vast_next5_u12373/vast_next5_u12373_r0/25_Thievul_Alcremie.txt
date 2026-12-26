@@ -1,0 +1,26 @@
+# Pokemon (21)
+1 Alcremie [me2-44]
+2 Azelf
+1 Buneary [sv8pt5-83]
+1 Ethan's Quilava
+2 Mega Audino ex
+3 Milcery [sv7-64]
+4 Nickit [me1-89]
+3 Pecharunt [svp-129]
+4 Thievul [me1-90]
+# Trainer (28)
+3 Brock's Scouting
+2 Counter Gain [sv8-169]
+2 Energy Switch [me5-107]
+3 Future Booster Energy Capsule
+1 Grand Tree
+4 Gravity Mountain
+4 Lillie's Determination
+2 Lillie's Pearl
+2 Mystery Garden
+1 Tool Scrapper [me2pt5-212]
+2 Tyme
+2 Urbain
+# Energy (11)
+10 Basic Darkness Energy [sv6pt5-98]
+1 Basic Psychic Energy [sv3pt5-207]

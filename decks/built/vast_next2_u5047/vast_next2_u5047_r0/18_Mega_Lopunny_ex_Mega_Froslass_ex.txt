@@ -1,0 +1,27 @@
+# Pokemon (18)
+1 Bombirdier [sv9-101]
+3 Buneary [me2-83]
+2 Dudunsparce
+1 Dunsparce [sv8pt5-79]
+1 Fan Rotom
+1 Lillie's Clefairy ex
+2 Mega Froslass ex
+2 Mega Lopunny ex
+2 Meowth ex
+1 Mew ex
+2 Snorunt [me2pt5-46]
+# Trainer (30)
+3 Air Balloon [me2pt5-181]
+2 Battle Cage
+3 Boss's Orders
+4 Buddy-Buddy Poffin
+4 Hilda
+4 Lillie's Determination
+3 Night Stretcher
+1 Special Red Card
+4 Ultra Ball
+2 Wally's Compassion
+# Energy (12)
+7 Basic Water Energy
+1 Enriching Energy
+4 Mist Energy

@@ -1,0 +1,25 @@
+# Pokemon (19)
+2 Applin [sv6-17]
+2 Bayleef [me1-9]
+1 Celebi [me1-12]
+2 Chikorita [me2pt5-8]
+2 Dipplin [sv8pt5-10]
+1 Fezandipiti ex
+3 Hydrapple ex
+2 Meganium [me1-10]
+1 Meowth ex
+3 Teal Mask Ogerpon ex
+# Trainer (27)
+2 Boss's Orders
+4 Bug Catching Set
+4 Forest of Vitality
+2 Judge
+1 Lana's Aid
+4 Lillie's Determination
+3 Night Stretcher
+1 Poké Pad
+1 Rust Syndicate Grunt
+4 Ultra Ball
+1 Unfair Stamp
+# Energy (14)
+14 Basic Grass Energy

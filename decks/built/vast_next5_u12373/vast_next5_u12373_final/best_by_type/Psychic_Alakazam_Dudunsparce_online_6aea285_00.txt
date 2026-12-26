@@ -1,0 +1,30 @@
+# Pokemon (18)
+4 Abra [me1-54]
+3 Alakazam [mep-3]
+2 Dudunsparce
+2 Dunsparce [sv9-120]
+1 Fezandipiti ex
+1 Genesect [sv6pt5-40]
+4 Kadabra [me1-55]
+1 Shaymin [sv10-10]
+# Trainer (36)
+2 Air Balloon [me2pt5-181]
+4 Battle Cage
+3 Boss's Orders
+4 Buddy-Buddy Poffin
+4 Dawn
+2 Enhanced Hammer
+1 Eri
+4 Hilda
+1 Lana's Aid
+1 Lucky Helmet
+1 Night Stretcher
+3 Poké Pad
+3 Rare Candy
+1 Sacred Ash
+1 Special Red Card
+1 Tool Scrapper [me2pt5-212]
+# Energy (6)
+1 Basic Psychic Energy [sv3pt5-207]
+1 Enriching Energy
+4 Telepathic Psychic Energy

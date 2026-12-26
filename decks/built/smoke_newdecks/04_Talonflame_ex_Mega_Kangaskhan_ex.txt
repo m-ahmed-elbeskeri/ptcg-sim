@@ -1,0 +1,29 @@
+# Pokemon (20)
+1 Bloodmoon Ursaluna ex
+2 Ethan's Ho-Oh ex
+1 Fezandipiti ex
+1 Iron Thorns ex
+2 Latias ex
+3 Latios [me1-101]
+3 Mega Kangaskhan ex [me1-104]
+2 Mega Rayquaza ex
+2 Meowth ex
+1 Shroodle [sv8-120]
+2 Talonflame ex
+# Trainer (26)
+1 Adventure Lantern
+2 Boss's Orders
+2 Crispin
+3 Cyrano
+4 Energy Switch [me1-115]
+1 Jamming Tower [sv6-153]
+2 Judge
+3 Legendary Pyroduct
+1 Lillie's Determination
+1 Night Stretcher
+2 Switch
+3 Ultra Ball
+1 Unfair Stamp
+# Energy (14)
+10 Basic Fire Energy
+4 Basic Lightning Energy

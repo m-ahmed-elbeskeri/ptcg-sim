@@ -1,0 +1,289 @@
+[2026-11-13 21:39:31] phase A: 3 exploiters rotating every 60 min from 21:44; trainer alone first
+[2026-11-13 21:44:32] start nx3_main (slot 1, until 22:44, CUDA graphs on, GPU free 19637 MB); trainer sps before 13651 u3778
+[2026-11-13 21:50:32] sps trainer 10598 u3804 exploiter nx3_main distill up gpu 15166 MiB, 32607 MiB, 99 %
+[2026-11-13 22:00:33] sps trainer 10410 u3852 exploiter nx3_main distill up gpu 15350 MiB, 32607 MiB, 100 %
+[2026-11-13 22:10:33] sps trainer 10705 u3896 exploiter nx3_main distill up gpu 15654 MiB, 32607 MiB, 80 %
+[2026-11-13 22:20:34] sps trainer 9800 u3940 exploiter nx3_main distill up gpu 16010 MiB, 32607 MiB, 98 %
+[2026-11-13 22:30:34] sps trainer 9627 u3984 exploiter nx3_main distill up gpu 16014 MiB, 32607 MiB, 99 %
+[2026-11-13 22:40:35] sps trainer 9691 u4026 exploiter nx3_main distill up gpu 16160 MiB, 32607 MiB, 98 %
+[2026-11-13 22:44:38] stop nx3_main after 1h00m (2491 updates logged in total, snapshots nx3_main: 1, league dir: 1); trainer sps 9673 u4045
+[2026-11-13 22:44:39] start nx3_crustle (slot 2, until 23:44, CUDA graphs on, GPU free 18639 MB); trainer sps before 9673 u4045
+[2026-11-13 22:50:40] sps trainer 9689 u4069 exploiter nx3_crustle distill up gpu 16254 MiB, 32607 MiB, 82 %
+[2026-11-13 23:00:40] sps trainer 9448 u4111 exploiter nx3_crustle distill up gpu 16406 MiB, 32607 MiB, 99 %
+[2026-11-13 23:10:41] sps trainer 9405 u4154 exploiter nx3_crustle distill up gpu 16502 MiB, 32607 MiB, 84 %
+[2026-11-13 23:20:41] sps trainer 9415 u4195 exploiter nx3_crustle distill up gpu 16468 MiB, 32607 MiB, 99 %
+[2026-11-13 23:30:42] sps trainer 9911 u4236 exploiter nx3_crustle distill up gpu 16490 MiB, 32607 MiB, 54 %
+[2026-11-13 23:40:42] sps trainer 9448 u4277 exploiter nx3_crustle distill up gpu 16632 MiB, 32607 MiB, 52 %
+[2026-11-13 23:44:46] stop nx3_crustle after 1h00m (2654 updates logged in total, snapshots nx3_crustle: 16, league dir: 17); trainer sps 9334 u4294
+[2026-11-13 23:44:47] start nx3_pilot (slot 3, until 00:44, CUDA graphs on, GPU free 18213 MB); trainer sps before 9334 u4294
+[2026-11-13 23:50:47] sps trainer 9763 u4317 exploiter nx3_pilot distill up gpu 16602 MiB, 32607 MiB, 99 %
+[2026-11-14 00:00:48] sps trainer 9501 u4357 exploiter nx3_pilot distill up gpu 16602 MiB, 32607 MiB, 99 %
+[2026-11-14 00:10:48] sps trainer 9044 u4399 exploiter nx3_pilot distill up gpu 16594 MiB, 32607 MiB, 99 %
+[2026-11-14 00:20:49] sps trainer 9262 u4440 exploiter nx3_pilot distill up gpu 16612 MiB, 32607 MiB, 100 %
+[2026-11-14 00:30:50] sps trainer 9255 u4480 exploiter nx3_pilot distill up gpu 16632 MiB, 32607 MiB, 98 %
+[2026-11-14 00:40:50] sps trainer 9249 u4521 exploiter nx3_pilot distill up gpu 16592 MiB, 32607 MiB, 61 %
+[2026-11-14 00:44:53] stop nx3_pilot after 1h00m (2587 updates logged in total, snapshots nx3_pilot: 17, league dir: 34); trainer sps 9509 u4538
+[2026-11-14 00:44:55] start nx3_main (slot 4, until 01:44, CUDA graphs on, GPU free 18209 MB); trainer sps before 9509 u4538
+[2026-11-14 00:50:55] sps trainer 9194 u4560 exploiter nx3_main distill up gpu 16590 MiB, 32607 MiB, 100 %
+[2026-11-14 01:00:55] sps trainer 10283 u4603 exploiter nx3_main distill up gpu 16612 MiB, 32607 MiB, 100 %
+[2026-11-14 01:10:57] sps trainer 9828 u4642 exploiter nx3_main distill up gpu 3699 MiB, 32607 MiB, 98 %
+[2026-11-14 01:20:58] sps trainer 10184 u3799 exploiter nx3_main distill up gpu 15642 MiB, 32607 MiB, 72 %
+[2026-11-14 01:30:58] sps trainer 10124 u3844 exploiter nx3_main distill up gpu 15456 MiB, 32607 MiB, 99 %
+[2026-11-14 01:40:59] sps trainer 10513 u3887 exploiter nx3_main distill up gpu 15740 MiB, 32607 MiB, 99 %
+[2026-11-14 01:45:02] stop nx3_main after 1h00m (4918 updates logged in total, snapshots nx3_main: 2, league dir: 35); trainer sps 11458 u3904
+[2026-11-14 01:45:03] start nx3_crustle (slot 5, until 02:45, CUDA graphs on, GPU free 19037 MB); trainer sps before 11458 u3904
+[2026-11-14 01:50:03] sps trainer 10270 u3927 exploiter nx3_crustle distill up gpu 15892 MiB, 32607 MiB, 100 %
+[2026-11-14 02:00:04] sps trainer 9946 u3970 exploiter nx3_crustle distill up gpu 15948 MiB, 32607 MiB, 68 %
+[2026-11-14 02:10:04] sps trainer 10335 u4014 exploiter nx3_crustle distill up gpu 16084 MiB, 32607 MiB, 99 %
+[2026-11-14 02:20:05] sps trainer 10131 u4057 exploiter nx3_crustle distill up gpu 16162 MiB, 32607 MiB, 100 %
+[2026-11-14 02:30:06] sps trainer 10168 u4104 exploiter nx3_crustle distill up gpu 16228 MiB, 32607 MiB, 99 %
+[2026-11-14 02:40:06] sps trainer 10202 u4149 exploiter nx3_crustle distill up gpu 16312 MiB, 32607 MiB, 84 %
+[2026-11-14 02:45:10] stop nx3_crustle after 1h00m (5174 updates logged in total, snapshots nx3_crustle: 22, league dir: 41); trainer sps 10210 u4171
+[2026-11-14 02:45:11] start nx3_pilot (slot 6, until 03:45, CUDA graphs on, GPU free 18493 MB); trainer sps before 10210 u4171
+[2026-11-14 02:50:11] sps trainer 9869 u4194 exploiter nx3_pilot distill up gpu 16304 MiB, 32607 MiB, 99 %
+[2026-11-14 03:00:12] sps trainer 10091 u4237 exploiter nx3_pilot distill up gpu 16328 MiB, 32607 MiB, 99 %
+[2026-11-14 03:10:12] sps trainer 9940 u4281 exploiter nx3_pilot distill up gpu 16312 MiB, 32607 MiB, 79 %
+[2026-11-14 03:20:13] sps trainer 10181 u4323 exploiter nx3_pilot distill up gpu 16312 MiB, 32607 MiB, 99 %
+[2026-11-14 03:30:13] sps trainer 10064 u4367 exploiter nx3_pilot distill up gpu 16336 MiB, 32607 MiB, 99 %
+[2026-11-14 03:40:14] sps trainer 10962 u4412 exploiter nx3_pilot distill up gpu 16334 MiB, 32607 MiB, 99 %
+[2026-11-14 03:45:17] stop nx3_pilot after 1h00m (5044 updates logged in total, snapshots nx3_pilot: 31, league dir: 55); trainer sps 9994 u4435
+[2026-11-14 03:45:18] start nx3_main (slot 7, until 04:45, CUDA graphs on, GPU free 18483 MB); trainer sps before 9994 u4435
+[2026-11-14 03:50:19] sps trainer 10046 u4456 exploiter nx3_main distill up gpu 16130 MiB, 32607 MiB, 100 %
+[2026-11-14 04:00:19] sps trainer 10012 u4502 exploiter nx3_main distill up gpu 16132 MiB, 32607 MiB, 99 %
+[2026-11-14 04:10:20] sps trainer 11372 u4545 exploiter nx3_main distill up gpu 16154 MiB, 32607 MiB, 82 %
+[2026-11-14 04:20:20] sps trainer 10247 u4590 exploiter nx3_main distill up gpu 16118 MiB, 32607 MiB, 100 %
+[2026-11-14 04:30:21] sps trainer 10065 u4634 exploiter nx3_main distill up gpu 16158 MiB, 32607 MiB, 99 %
+[2026-11-14 04:40:21] sps trainer 10101 u4679 exploiter nx3_main distill up gpu 16342 MiB, 32607 MiB, 99 %
+[2026-11-14 04:45:25] stop nx3_main after 1h00m (7314 updates logged in total, snapshots nx3_main: 2, league dir: 55); trainer sps 10438 u4703
+[2026-11-14 04:45:26] start nx3_crustle (slot 8, until 05:45, CUDA graphs on, GPU free 18473 MB); trainer sps before 10438 u4703
+[2026-11-14 04:50:26] sps trainer 10083 u4722 exploiter nx3_crustle distill up gpu 16348 MiB, 32607 MiB, 98 %
+[2026-11-14 05:00:27] sps trainer 10243 u4767 exploiter nx3_crustle distill up gpu 16368 MiB, 32607 MiB, 79 %
+[2026-11-14 05:10:27] sps trainer 10067 u4811 exploiter nx3_crustle distill up gpu 16370 MiB, 32607 MiB, 98 %
+[2026-11-14 05:20:28] sps trainer 9949 u4855 exploiter nx3_crustle distill up gpu 16392 MiB, 32607 MiB, 99 %
+[2026-11-14 05:30:28] sps trainer 10061 u4901 exploiter nx3_crustle distill up gpu 16378 MiB, 32607 MiB, 99 %
+[2026-11-14 05:40:29] sps trainer 10142 u4945 exploiter nx3_crustle distill up gpu 16380 MiB, 32607 MiB, 100 %
+[2026-11-14 05:45:32] stop nx3_crustle after 1h00m (7776 updates logged in total, snapshots nx3_crustle: 27, league dir: 60); trainer sps 9991 u4966
+[2026-11-14 05:45:34] start nx3_pilot (slot 9, until 06:45, CUDA graphs on, GPU free 18467 MB); trainer sps before 9991 u4966
+[2026-11-14 05:50:34] sps trainer 10141 u4990 exploiter nx3_pilot distill up gpu 16366 MiB, 32607 MiB, 98 %
+[2026-11-14 06:00:34] sps trainer 10013 u5033 exploiter nx3_pilot distill up gpu 16326 MiB, 32607 MiB, 100 %
+[2026-11-14 06:10:35] sps trainer 10071 u5076 exploiter nx3_pilot distill up gpu 16192 MiB, 32607 MiB, 99 %
+[2026-11-14 06:20:35] sps trainer 9955 u5118 exploiter nx3_pilot distill up gpu 16176 MiB, 32607 MiB, 99 %
+[2026-11-14 06:30:36] sps trainer 9928 u5161 exploiter nx3_pilot distill up gpu 16220 MiB, 32607 MiB, 70 %
+[2026-11-14 06:40:37] sps trainer 10218 u5204 exploiter nx3_pilot distill up gpu 16158 MiB, 32607 MiB, 81 %
+[2026-11-14 06:45:40] stop nx3_pilot after 1h00m (7584 updates logged in total, snapshots nx3_pilot: 40, league dir: 69); trainer sps 10275 u5227
+[2026-11-14 06:45:41] start nx3_main (slot 10, until 07:45, CUDA graphs on, GPU free 18643 MB); trainer sps before 10275 u5227
+[2026-11-14 06:50:41] sps trainer 10117 u5251 exploiter nx3_main distill up gpu 16172 MiB, 32607 MiB, 99 %
+[2026-11-14 07:00:42] sps trainer 10044 u5295 exploiter nx3_main distill up gpu 16194 MiB, 32607 MiB, 99 %
+[2026-11-14 07:10:43] sps trainer 10231 u5339 exploiter nx3_main distill up gpu 16150 MiB, 32607 MiB, 98 %
+[2026-11-14 07:20:43] sps trainer 10082 u5383 exploiter nx3_main distill up gpu 16170 MiB, 32607 MiB, 98 %
+[2026-11-14 07:30:44] sps trainer 11800 u5427 exploiter nx3_main distill up gpu 16170 MiB, 32607 MiB, 77 %
+[2026-11-14 07:40:44] sps trainer 9987 u5470 exploiter nx3_main distill up gpu 16172 MiB, 32607 MiB, 100 %
+[2026-11-14 07:45:48] stop nx3_main after 1h00m (9748 updates logged in total, snapshots nx3_main: 2, league dir: 69); trainer sps 11667 u5494
+[2026-11-14 07:45:49] start nx3_crustle (slot 11, until 08:45, CUDA graphs on, GPU free 18643 MB); trainer sps before 11391 u5495
+[2026-11-14 07:50:49] sps trainer 10215 u5516 exploiter nx3_crustle distill up gpu 16196 MiB, 32607 MiB, 99 %
+[2026-11-14 08:00:50] sps trainer 10041 u5560 exploiter nx3_crustle distill up gpu 16218 MiB, 32607 MiB, 98 %
+[2026-11-14 08:10:50] sps trainer 10664 u5604 exploiter nx3_crustle distill up gpu 16178 MiB, 32607 MiB, 100 %
+[2026-11-14 08:20:51] sps trainer 10016 u5650 exploiter nx3_crustle distill up gpu 16198 MiB, 32607 MiB, 97 %
+[2026-11-14 08:30:51] sps trainer 10097 u5693 exploiter nx3_crustle distill up gpu 16218 MiB, 32607 MiB, 99 %
+[2026-11-14 08:40:52] sps trainer 10116 u5738 exploiter nx3_crustle distill up gpu 16236 MiB, 32607 MiB, 99 %
+[2026-11-14 08:45:55] stop nx3_crustle after 1h00m (10404 updates logged in total, snapshots nx3_crustle: 33, league dir: 75); trainer sps 10023 u5759
+[2026-11-14 08:45:57] start nx3_pilot (slot 12, until 09:45, CUDA graphs on, GPU free 18643 MB); trainer sps before 10023 u5759
+[2026-11-14 08:50:57] sps trainer 10146 u5782 exploiter nx3_pilot distill up gpu 16172 MiB, 32607 MiB, 99 %
+[2026-11-14 09:00:57] sps trainer 10053 u5826 exploiter nx3_pilot distill up gpu 16152 MiB, 32607 MiB, 83 %
+[2026-11-14 09:10:58] sps trainer 10003 u5868 exploiter nx3_pilot distill up gpu 16134 MiB, 32607 MiB, 99 %
+[2026-11-14 09:20:58] sps trainer 10057 u5911 exploiter nx3_pilot distill up gpu 16174 MiB, 32607 MiB, 100 %
+[2026-11-14 09:30:59] sps trainer 10153 u5954 exploiter nx3_pilot distill up gpu 16174 MiB, 32607 MiB, 88 %
+[2026-11-14 09:33:59] phase A end: stopping nx3_pilot with the others; trainer sps 9939
+[2026-11-14 15:28:42] phase A: 3 exploiters rotating every 60 min from 15:33; trainer alone first
+[2026-11-14 22:50:16] phase A: 3 exploiters rotating every 60 min from 22:55; trainer alone first
+[2026-11-14 22:55:17] start nx4_main (slot 1, until 23:55, CUDA graphs on, GPU free 19499 MB); trainer sps before 13353 u5997
+[2026-11-14 23:00:17] sps trainer 10418 u6019 exploiter nx4_main distill up gpu 15332 MiB, 32607 MiB, 64 %
+[2026-11-14 23:10:18] sps trainer 11440 u6066 exploiter nx4_main distill up gpu 15408 MiB, 32607 MiB, 76 %
+[2026-11-14 23:20:19] sps trainer 10413 u6111 exploiter nx4_main distill up gpu 15730 MiB, 32607 MiB, 76 %
+[2026-11-14 23:30:19] sps trainer 10227 u6156 exploiter nx4_main distill up gpu 15774 MiB, 32607 MiB, 99 %
+[2026-11-14 23:40:20] sps trainer 10455 u6201 exploiter nx4_main distill up gpu 15806 MiB, 32607 MiB, 87 %
+[2026-11-14 23:50:20] sps trainer 11402 u6247 exploiter nx4_main distill up gpu 15770 MiB, 32607 MiB, 84 %
+[2026-11-14 23:55:24] stop nx4_main after 1h00m (2479 updates logged in total, snapshots nx4_main: 0, league dir: 6); trainer sps 10573 u6270
+[2026-11-14 23:55:25] start nx4_crustle (slot 2, until 00:55, CUDA graphs on, GPU free 18983 MB); trainer sps before 10573 u6270
+[2026-11-15 00:00:25] sps trainer 10421 u6295 exploiter nx4_crustle distill up gpu 15908 MiB, 32607 MiB, 77 %
+[2026-11-15 00:10:26] sps trainer 10232 u6339 exploiter nx4_crustle distill up gpu 15962 MiB, 32607 MiB, 100 %
+[2026-11-15 00:20:26] sps trainer 10162 u6383 exploiter nx4_crustle distill up gpu 16088 MiB, 32607 MiB, 79 %
+[2026-11-15 00:30:27] sps trainer 10502 u6427 exploiter nx4_crustle distill up gpu 16110 MiB, 32607 MiB, 99 %
+[2026-11-15 00:40:27] sps trainer 10149 u6470 exploiter nx4_crustle distill up gpu 16372 MiB, 32607 MiB, 99 %
+[2026-11-15 00:50:28] sps trainer 9987 u6516 exploiter nx4_crustle distill up gpu 16312 MiB, 32607 MiB, 100 %
+[2026-11-15 00:55:31] stop nx4_crustle after 1h00m (2658 updates logged in total, snapshots nx4_crustle: 5, league dir: 11); trainer sps 10128 u6536
+[2026-11-15 00:55:32] start nx4_pilot (slot 3, until 01:55, CUDA graphs on, GPU free 18501 MB); trainer sps before 10128 u6536
+[2026-11-15 01:00:33] sps trainer 10253 u6560 exploiter nx4_pilot distill up gpu 16318 MiB, 32607 MiB, 98 %
+[2026-11-15 01:10:33] sps trainer 10194 u6604 exploiter nx4_pilot distill up gpu 16320 MiB, 32607 MiB, 84 %
+[2026-11-15 01:20:34] sps trainer 10039 u6646 exploiter nx4_pilot distill up gpu 16320 MiB, 32607 MiB, 99 %
+[2026-11-15 01:30:34] sps trainer 10055 u6691 exploiter nx4_pilot distill up gpu 16320 MiB, 32607 MiB, 98 %
+[2026-11-15 01:40:35] sps trainer 10182 u6736 exploiter nx4_pilot distill up gpu 16320 MiB, 32607 MiB, 76 %
+[2026-11-15 01:50:35] sps trainer 10850 u6780 exploiter nx4_pilot distill up gpu 16362 MiB, 32607 MiB, 99 %
+[2026-11-15 01:55:39] stop nx4_pilot after 1h00m (2613 updates logged in total, snapshots nx4_pilot: 5, league dir: 16); trainer sps 10259 u6804
+[2026-11-15 01:55:40] start nx4_main (slot 4, until 02:55, CUDA graphs on, GPU free 18495 MB); trainer sps before 10259 u6804
+[2026-11-15 02:00:40] sps trainer 10085 u6826 exploiter nx4_main distill up gpu 16328 MiB, 32607 MiB, 100 %
+[2026-11-15 02:10:41] sps trainer 10292 u6870 exploiter nx4_main distill up gpu 16332 MiB, 32607 MiB, 99 %
+[2026-11-15 02:20:41] sps trainer 10198 u6918 exploiter nx4_main distill up gpu 16292 MiB, 32607 MiB, 81 %
+[2026-11-15 02:30:42] sps trainer 10295 u6963 exploiter nx4_main distill up gpu 16306 MiB, 32607 MiB, 98 %
+[2026-11-15 02:40:43] sps trainer 11772 u7007 exploiter nx4_main distill up gpu 15028 MiB, 32607 MiB, 98 %
+[2026-11-15 02:50:43] sps trainer 10224 u7052 exploiter nx4_main distill up gpu 16346 MiB, 32607 MiB, 98 %
+[2026-11-15 02:55:46] stop nx4_main after 1h00m (4970 updates logged in total, snapshots nx4_main: 0, league dir: 16); trainer sps 10658 u7074
+[2026-11-15 02:55:48] start nx4_crustle (slot 5, until 03:55, CUDA graphs on, GPU free 18489 MB); trainer sps before 10658 u7074
+[2026-11-15 03:00:48] sps trainer 10065 u7098 exploiter nx4_crustle distill up gpu 16350 MiB, 32607 MiB, 58 %
+[2026-11-15 03:10:48] sps trainer 10243 u7142 exploiter nx4_crustle distill up gpu 16352 MiB, 32607 MiB, 82 %
+[2026-11-15 03:20:49] sps trainer 10145 u7186 exploiter nx4_crustle distill up gpu 16354 MiB, 32607 MiB, 99 %
+[2026-11-15 03:30:49] sps trainer 10127 u7231 exploiter nx4_crustle distill up gpu 16336 MiB, 32607 MiB, 91 %
+[2026-11-15 03:40:50] sps trainer 10170 u7275 exploiter nx4_crustle distill up gpu 16356 MiB, 32607 MiB, 99 %
+[2026-11-15 03:50:51] sps trainer 10061 u7319 exploiter nx4_crustle distill up gpu 16400 MiB, 32607 MiB, 100 %
+[2026-11-15 03:55:54] stop nx4_crustle after 1h00m (5329 updates logged in total, snapshots nx4_crustle: 11, league dir: 22); trainer sps 10174 u7343
+[2026-11-15 03:55:55] start nx4_pilot (slot 6, until 04:55, CUDA graphs on, GPU free 18485 MB); trainer sps before 10174 u7343
+[2026-11-15 04:00:55] sps trainer 10279 u7366 exploiter nx4_pilot distill up gpu 16350 MiB, 32607 MiB, 99 %
+[2026-11-15 04:10:56] sps trainer 10102 u7410 exploiter nx4_pilot distill up gpu 16352 MiB, 32607 MiB, 52 %
+[2026-11-15 04:20:56] sps trainer 10262 u7453 exploiter nx4_pilot distill up gpu 16310 MiB, 32607 MiB, 100 %
+[2026-11-15 04:30:57] sps trainer 10110 u7497 exploiter nx4_pilot distill up gpu 16354 MiB, 32607 MiB, 100 %
+[2026-11-15 04:40:58] sps trainer 10126 u7541 exploiter nx4_pilot distill up gpu 16372 MiB, 32607 MiB, 98 %
+[2026-11-15 04:50:58] sps trainer 10099 u7585 exploiter nx4_pilot distill up gpu 16334 MiB, 32607 MiB, 99 %
+[2026-11-15 04:56:02] stop nx4_pilot after 1h00m (5240 updates logged in total, snapshots nx4_pilot: 11, league dir: 28); trainer sps 10221 u7609
+[2026-11-15 04:56:03] start nx4_main (slot 7, until 05:56, CUDA graphs on, GPU free 18481 MB); trainer sps before 10221 u7609
+[2026-11-15 05:00:03] sps trainer 10207 u7627 exploiter nx4_main distill up gpu 16324 MiB, 32607 MiB, 98 %
+[2026-11-15 05:10:03] sps trainer 10142 u7671 exploiter nx4_main distill up gpu 16346 MiB, 32607 MiB, 99 %
+[2026-11-15 05:20:04] sps trainer 10073 u7719 exploiter nx4_main distill up gpu 16350 MiB, 32607 MiB, 81 %
+[2026-11-15 05:30:05] sps trainer 10088 u7764 exploiter nx4_main distill up gpu 16334 MiB, 32607 MiB, 98 %
+[2026-11-15 05:40:05] sps trainer 11888 u7809 exploiter nx4_main distill up gpu 16360 MiB, 32607 MiB, 66 %
+[2026-11-15 05:50:06] sps trainer 10217 u7853 exploiter nx4_main distill up gpu 16352 MiB, 32607 MiB, 99 %
+[2026-11-15 05:56:09] stop nx4_main after 1h00m (7467 updates logged in total, snapshots nx4_main: 0, league dir: 28); trainer sps 10163 u7878
+[2026-11-15 05:56:10] start nx4_crustle (slot 8, until 06:56, CUDA graphs on, GPU free 18479 MB); trainer sps before 10163 u7878
+[2026-11-15 06:00:11] sps trainer 10019 u7897 exploiter nx4_crustle distill up gpu 16372 MiB, 32607 MiB, 99 %
+[2026-11-15 06:10:11] sps trainer 10205 u7942 exploiter nx4_crustle distill up gpu 16380 MiB, 32607 MiB, 99 %
+[2026-11-15 06:20:12] sps trainer 10376 u7986 exploiter nx4_crustle distill up gpu 16342 MiB, 32607 MiB, 82 %
+[2026-11-15 06:30:12] sps trainer 10120 u8030 exploiter nx4_crustle distill up gpu 16342 MiB, 32607 MiB, 64 %
+[2026-11-15 06:40:13] sps trainer 10052 u8073 exploiter nx4_crustle distill up gpu 16388 MiB, 32607 MiB, 99 %
+[2026-11-15 06:50:13] sps trainer 10064 u8119 exploiter nx4_crustle distill up gpu 16346 MiB, 32607 MiB, 66 %
+[2026-11-15 06:56:17] stop nx4_crustle after 1h00m (7988 updates logged in total, snapshots nx4_crustle: 17, league dir: 34); trainer sps 10279 u8145
+[2026-11-15 06:56:18] start nx4_pilot (slot 9, until 07:56, CUDA graphs on, GPU free 18475 MB); trainer sps before 10279 u8145
+[2026-11-15 07:00:18] sps trainer 10170 u8164 exploiter nx4_pilot distill up gpu 16334 MiB, 32607 MiB, 75 %
+[2026-11-15 07:10:19] sps trainer 10077 u8207 exploiter nx4_pilot distill up gpu 16338 MiB, 32607 MiB, 100 %
+[2026-11-15 07:20:19] sps trainer 10300 u8251 exploiter nx4_pilot distill up gpu 16298 MiB, 32607 MiB, 99 %
+[2026-11-15 07:30:20] sps trainer 10293 u8295 exploiter nx4_pilot distill up gpu 16360 MiB, 32607 MiB, 99 %
+[2026-11-15 07:40:20] sps trainer 10243 u8340 exploiter nx4_pilot distill up gpu 16298 MiB, 32607 MiB, 84 %
+[2026-11-15 07:50:21] sps trainer 10323 u8384 exploiter nx4_pilot distill up gpu 16300 MiB, 32607 MiB, 84 %
+[2026-11-15 07:56:24] stop nx4_pilot after 1h00m (7888 updates logged in total, snapshots nx4_pilot: 17, league dir: 40); trainer sps 10145 u8412
+[2026-11-15 07:56:25] start nx4_main (slot 10, until 08:56, CUDA graphs on, GPU free 18475 MB); trainer sps before 10145 u8412
+[2026-11-15 08:00:26] sps trainer 10963 u8430 exploiter nx4_main distill up gpu 16334 MiB, 32607 MiB, 99 %
+[2026-11-15 08:10:26] sps trainer 10188 u8473 exploiter nx4_main distill up gpu 16334 MiB, 32607 MiB, 99 %
+[2026-11-15 08:20:27] sps trainer 10148 u8519 exploiter nx4_main distill up gpu 16360 MiB, 32607 MiB, 85 %
+[2026-11-15 08:30:27] sps trainer 10269 u8565 exploiter nx4_main distill up gpu 16340 MiB, 32607 MiB, 99 %
+[2026-11-15 08:40:28] sps trainer 10129 u8610 exploiter nx4_main distill up gpu 16340 MiB, 32607 MiB, 99 %
+[2026-11-15 08:50:28] sps trainer 10216 u8653 exploiter nx4_main distill up gpu 16380 MiB, 32607 MiB, 99 %
+[2026-11-15 08:56:32] stop nx4_main after 1h00m (9984 updates logged in total, snapshots nx4_main: 0, league dir: 40); trainer sps 11015 u8680
+[2026-11-15 08:56:33] start nx4_crustle (slot 11, until 09:56, CUDA graphs on, GPU free 18475 MB); trainer sps before 11015 u8680
+[2026-11-15 09:00:33] sps trainer 10249 u8699 exploiter nx4_crustle distill up gpu 16358 MiB, 32607 MiB, 79 %
+[2026-11-15 09:10:34] sps trainer 10246 u8743 exploiter nx4_crustle distill up gpu 16356 MiB, 32607 MiB, 99 %
+[2026-11-15 09:20:34] sps trainer 10050 u8787 exploiter nx4_crustle distill up gpu 16364 MiB, 32607 MiB, 99 %
+[2026-11-15 09:30:35] sps trainer 10206 u8831 exploiter nx4_crustle distill up gpu 16392 MiB, 32607 MiB, 99 %
+[2026-11-15 09:40:36] sps trainer 10097 u8875 exploiter nx4_crustle distill up gpu 16350 MiB, 32607 MiB, 99 %
+[2026-11-15 09:50:36] sps trainer 10067 u8919 exploiter nx4_crustle distill up gpu 16430 MiB, 32607 MiB, 93 %
+[2026-11-15 09:56:39] stop nx4_crustle after 1h00m (10689 updates logged in total, snapshots nx4_crustle: 23, league dir: 46); trainer sps 10044 u8946
+[2026-11-15 09:56:41] start nx4_pilot (slot 12, until 10:56, CUDA graphs on, GPU free 18471 MB); trainer sps before 10044 u8946
+[2026-11-15 10:00:41] sps trainer 10066 u8965 exploiter nx4_pilot distill up gpu 16324 MiB, 32607 MiB, 95 %
+[2026-11-15 10:10:41] sps trainer 10111 u9008 exploiter nx4_pilot distill up gpu 16324 MiB, 32607 MiB, 99 %
+[2026-11-15 10:20:42] sps trainer 10235 u9053 exploiter nx4_pilot distill up gpu 16304 MiB, 32607 MiB, 85 %
+[2026-11-15 10:30:43] sps trainer 10416 u9097 exploiter nx4_pilot distill up gpu 16326 MiB, 32607 MiB, 98 %
+[2026-11-15 10:40:43] sps trainer 10109 u9141 exploiter nx4_pilot distill up gpu 16364 MiB, 32607 MiB, 99 %
+[2026-11-15 10:44:43] phase A end: stopping nx4_pilot with the others; trainer sps 10204
+[2026-11-15 15:33:52] phase A: 3 exploiters rotating every 60 min from 15:38; trainer alone first
+[2026-11-15 15:38:53] start nx5_main (slot 1, until 16:38, CUDA graphs on, GPU free 19499 MB); trainer sps before 13418 u9190
+[2026-11-15 15:40:53] sps trainer 10364 u9199 exploiter nx5_main distill up gpu 15300 MiB, 32607 MiB, 99 %
+[2026-11-15 15:50:53] sps trainer 10399 u9246 exploiter nx5_main distill up gpu 15400 MiB, 32607 MiB, 98 %
+[2026-11-15 16:00:54] sps trainer 11560 u9292 exploiter nx5_main distill up gpu 15636 MiB, 32607 MiB, 100 %
+[2026-11-15 16:10:54] sps trainer 10394 u9339 exploiter nx5_main distill up gpu 15960 MiB, 32607 MiB, 99 %
+[2026-11-15 16:20:55] sps trainer 10455 u9384 exploiter nx5_main distill up gpu 16018 MiB, 32607 MiB, 83 %
+[2026-11-15 16:30:55] sps trainer 10479 u9430 exploiter nx5_main distill up gpu 16060 MiB, 32607 MiB, 69 %
+[2026-11-15 16:38:59] stop nx5_main after 1h00m (2545 updates logged in total, snapshots nx5_main: 0, league dir: 6); trainer sps 10532 u9466
+[2026-11-15 16:39:00] start nx5_crustle (slot 2, until 17:39, CUDA graphs on, GPU free 18987 MB); trainer sps before 10532 u9466
+[2026-11-15 16:40:00] sps trainer 11256 u9471 exploiter nx5_crustle distill up gpu 15886 MiB, 32607 MiB, 99 %
+[2026-11-15 16:50:01] sps trainer 10185 u9516 exploiter nx5_crustle distill up gpu 16256 MiB, 32607 MiB, 100 %
+[2026-11-15 17:00:01] sps trainer 10227 u9562 exploiter nx5_crustle distill up gpu 16306 MiB, 32607 MiB, 74 %
+[2026-11-15 17:10:02] sps trainer 10111 u9609 exploiter nx5_crustle distill up gpu 16464 MiB, 32607 MiB, 100 %
+[2026-11-15 17:20:02] sps trainer 10500 u9652 exploiter nx5_crustle distill up gpu 16488 MiB, 32607 MiB, 100 %
+[2026-11-15 17:30:03] sps trainer 10164 u9697 exploiter nx5_crustle distill up gpu 16508 MiB, 32607 MiB, 100 %
+[2026-11-15 17:39:06] stop nx5_crustle after 1h00m (2681 updates logged in total, snapshots nx5_crustle: 5, league dir: 11); trainer sps 10071 u9737
+[2026-11-15 17:39:08] start nx5_pilot (slot 3, until 18:39, CUDA graphs on, GPU free 18369 MB); trainer sps before 10071 u9737
+[2026-11-15 17:40:08] sps trainer 10729 u9742 exploiter nx5_pilot distill up gpu 16422 MiB, 32607 MiB, 100 %
+[2026-11-15 17:50:08] sps trainer 10085 u9786 exploiter nx5_pilot distill up gpu 16428 MiB, 32607 MiB, 100 %
+[2026-11-15 18:00:09] sps trainer 10005 u9831 exploiter nx5_pilot distill up gpu 16488 MiB, 32607 MiB, 82 %
+[2026-11-15 18:10:09] sps trainer 9920 u9875 exploiter nx5_pilot distill up gpu 16334 MiB, 32607 MiB, 73 %
+[2026-11-15 18:20:10] sps trainer 10281 u9919 exploiter nx5_pilot distill up gpu 16314 MiB, 32607 MiB, 99 %
+[2026-11-15 18:30:10] sps trainer 10259 u9963 exploiter nx5_pilot distill up gpu 16518 MiB, 32607 MiB, 100 %
+[2026-11-15 18:39:14] stop nx5_pilot after 1h00m (2654 updates logged in total, snapshots nx5_pilot: 7, league dir: 18); trainer sps 10016 u10005
+[2026-11-15 18:39:15] start nx5_main (slot 4, until 19:39, CUDA graphs on, GPU free 18337 MB); trainer sps before 10016 u10005
+[2026-11-15 18:40:15] sps trainer 10725 u10010 exploiter nx5_main distill up gpu 16420 MiB, 32607 MiB, 98 %
+[2026-11-15 18:50:16] sps trainer 10111 u10055 exploiter nx5_main distill up gpu 16440 MiB, 32607 MiB, 99 %
+[2026-11-15 19:00:16] sps trainer 10222 u10101 exploiter nx5_main distill up gpu 16458 MiB, 32607 MiB, 100 %
+[2026-11-15 19:10:17] sps trainer 10312 u10146 exploiter nx5_main distill up gpu 16480 MiB, 32607 MiB, 99 %
+[2026-11-15 19:20:17] sps trainer 10135 u10190 exploiter nx5_main distill up gpu 16524 MiB, 32607 MiB, 99 %
+[2026-11-15 19:30:18] sps trainer 10158 u10236 exploiter nx5_main distill up gpu 16284 MiB, 32607 MiB, 87 %
+[2026-11-15 19:39:21] stop nx5_main after 1h00m (5099 updates logged in total, snapshots nx5_main: 0, league dir: 18); trainer sps 10159 u10276
+[2026-11-15 19:39:23] start nx5_crustle (slot 5, until 20:39, CUDA graphs on, GPU free 18489 MB); trainer sps before 10159 u10276
+[2026-11-15 19:40:23] sps trainer 10981 u10281 exploiter nx5_crustle distill up gpu 16334 MiB, 32607 MiB, 99 %
+[2026-11-15 19:50:23] sps trainer 10007 u10326 exploiter nx5_crustle distill up gpu 16346 MiB, 32607 MiB, 99 %
+[2026-11-15 20:00:24] sps trainer 10229 u10370 exploiter nx5_crustle distill up gpu 16344 MiB, 32607 MiB, 99 %
+[2026-11-15 20:10:24] sps trainer 10259 u10414 exploiter nx5_crustle distill up gpu 16348 MiB, 32607 MiB, 98 %
+[2026-11-15 20:20:25] sps trainer 10433 u10461 exploiter nx5_crustle distill up gpu 16352 MiB, 32607 MiB, 55 %
+[2026-11-15 20:30:26] sps trainer 10215 u10505 exploiter nx5_crustle distill up gpu 16352 MiB, 32607 MiB, 100 %
+[2026-11-15 20:39:29] stop nx5_crustle after 1h00m (5374 updates logged in total, snapshots nx5_crustle: 11, league dir: 24); trainer sps 10291 u10546
+[2026-11-15 20:39:30] start nx5_pilot (slot 6, until 21:39, CUDA graphs on, GPU free 18487 MB); trainer sps before 10291 u10546
+[2026-11-15 20:40:30] sps trainer 11001 u10551 exploiter nx5_pilot distill up gpu 16318 MiB, 32607 MiB, 99 %
+[2026-11-15 20:50:31] sps trainer 10056 u10595 exploiter nx5_pilot distill up gpu 16346 MiB, 32607 MiB, 99 %
+[2026-11-15 21:00:31] sps trainer 10595 u10640 exploiter nx5_pilot distill up gpu 16310 MiB, 32607 MiB, 99 %
+[2026-11-15 21:10:32] sps trainer 10208 u10684 exploiter nx5_pilot distill up gpu 16306 MiB, 32607 MiB, 99 %
+[2026-11-15 21:20:33] sps trainer 10154 u10729 exploiter nx5_pilot distill up gpu 16328 MiB, 32607 MiB, 81 %
+[2026-11-15 21:30:33] sps trainer 10268 u10773 exploiter nx5_pilot distill up gpu 16348 MiB, 32607 MiB, 99 %
+[2026-11-15 21:39:37] stop nx5_pilot after 1h00m (5364 updates logged in total, snapshots nx5_pilot: 14, league dir: 31); trainer sps 10321 u10812
+[2026-11-15 21:39:38] start nx5_main (slot 7, until 22:39, CUDA graphs on, GPU free 18665 MB); trainer sps before 10321 u10812
+[2026-11-15 21:40:38] sps trainer 10626 u10817 exploiter nx5_main distill up gpu 16272 MiB, 32607 MiB, 99 %
+[2026-11-15 21:50:39] sps trainer 10500 u10862 exploiter nx5_main distill up gpu 16326 MiB, 32607 MiB, 100 %
+[2026-11-15 22:00:39] sps trainer 10217 u10910 exploiter nx5_main distill up gpu 16306 MiB, 32607 MiB, 100 %
+[2026-11-15 22:10:40] sps trainer 11602 u10956 exploiter nx5_main distill up gpu 16336 MiB, 32607 MiB, 82 %
+[2026-11-15 22:20:40] sps trainer 10071 u10999 exploiter nx5_main distill up gpu 16372 MiB, 32607 MiB, 99 %
+[2026-11-15 22:30:41] sps trainer 10233 u11044 exploiter nx5_main distill up gpu 16310 MiB, 32607 MiB, 99 %
+[2026-11-15 22:39:44] stop nx5_main after 1h00m (7617 updates logged in total, snapshots nx5_main: 0, league dir: 31); trainer sps 10348 u11085
+[2026-11-15 22:39:46] start nx5_crustle (slot 8, until 23:39, CUDA graphs on, GPU free 18483 MB); trainer sps before 10348 u11085
+[2026-11-15 22:40:46] sps trainer 10835 u11090 exploiter nx5_crustle distill up gpu 16334 MiB, 32607 MiB, 57 %
+[2026-11-15 22:50:46] sps trainer 10012 u11134 exploiter nx5_crustle distill up gpu 16388 MiB, 32607 MiB, 99 %
+[2026-11-15 23:00:47] sps trainer 10058 u11179 exploiter nx5_crustle distill up gpu 16352 MiB, 32607 MiB, 99 %
+[2026-11-15 23:10:47] sps trainer 10072 u11222 exploiter nx5_crustle distill up gpu 16418 MiB, 32607 MiB, 100 %
+[2026-11-15 23:20:48] sps trainer 10707 u11266 exploiter nx5_crustle distill up gpu 16356 MiB, 32607 MiB, 77 %
+[2026-11-15 23:30:48] sps trainer 10265 u11311 exploiter nx5_crustle distill up gpu 16400 MiB, 32607 MiB, 82 %
+[2026-11-15 23:39:52] stop nx5_crustle after 1h00m (8103 updates logged in total, snapshots nx5_crustle: 17, league dir: 37); trainer sps 10286 u11353
+[2026-11-15 23:39:53] start nx5_pilot (slot 9, until 00:39, CUDA graphs on, GPU free 18479 MB); trainer sps before 10286 u11353
+[2026-11-15 23:40:53] sps trainer 10810 u11358 exploiter nx5_pilot distill up gpu 16290 MiB, 32607 MiB, 99 %
+[2026-11-15 23:50:54] sps trainer 10149 u11403 exploiter nx5_pilot distill up gpu 16340 MiB, 32607 MiB, 73 %
+[2026-11-16 00:00:54] sps trainer 10317 u11447 exploiter nx5_pilot distill up gpu 16298 MiB, 32607 MiB, 100 %
+[2026-11-16 00:10:55] sps trainer 10154 u11492 exploiter nx5_pilot distill up gpu 16340 MiB, 32607 MiB, 99 %
+[2026-11-16 00:20:55] sps trainer 10229 u11536 exploiter nx5_pilot distill up gpu 16338 MiB, 32607 MiB, 78 %
+[2026-11-16 00:30:56] sps trainer 10174 u11579 exploiter nx5_pilot distill up gpu 16362 MiB, 32607 MiB, 99 %
+[2026-11-16 00:40:00] stop nx5_pilot after 1h00m (8109 updates logged in total, snapshots nx5_pilot: 20, league dir: 43); trainer sps 10233 u11620
+[2026-11-16 00:40:01] start nx5_main (slot 10, until 01:40, CUDA graphs on, GPU free 18479 MB); trainer sps before 11041 u11620
+[2026-11-16 00:40:01] sps trainer 11041 u11620 exploiter nx5_main distill up gpu 13633 MiB, 32607 MiB, 37 %
+[2026-11-16 00:50:01] sps trainer 10240 u11665 exploiter nx5_main distill up gpu 16330 MiB, 32607 MiB, 80 %
+[2026-11-16 01:00:02] sps trainer 10170 u11711 exploiter nx5_main distill up gpu 16332 MiB, 32607 MiB, 61 %
+[2026-11-16 01:10:02] sps trainer 10095 u11756 exploiter nx5_main distill up gpu 16380 MiB, 32607 MiB, 100 %
+[2026-11-16 01:20:03] sps trainer 10785 u11802 exploiter nx5_main distill up gpu 16316 MiB, 32607 MiB, 83 %
+[2026-11-16 01:30:04] sps trainer 10236 u11848 exploiter nx5_main distill up gpu 16336 MiB, 32607 MiB, 89 %
+[2026-11-16 01:40:07] stop nx5_main after 1h00m (10174 updates logged in total, snapshots nx5_main: 0, league dir: 43); trainer sps 10152 u11893
+[2026-11-16 01:40:08] start nx5_crustle (slot 11, until 02:40, CUDA graphs on, GPU free 18477 MB); trainer sps before 10152 u11893
+[2026-11-16 01:40:08] sps trainer 10152 u11893 exploiter nx5_crustle distill up gpu 13635 MiB, 32607 MiB, 52 %
+[2026-11-16 01:50:09] sps trainer 10301 u11938 exploiter nx5_crustle distill up gpu 16334 MiB, 32607 MiB, 69 %
+[2026-11-16 02:00:10] sps trainer 10073 u11981 exploiter nx5_crustle distill up gpu 16376 MiB, 32607 MiB, 99 %
+[2026-11-16 02:10:10] sps trainer 10128 u12026 exploiter nx5_crustle distill up gpu 16362 MiB, 32607 MiB, 86 %
+[2026-11-16 02:20:11] sps trainer 10313 u12071 exploiter nx5_crustle distill up gpu 16378 MiB, 32607 MiB, 62 %
+[2026-11-16 02:30:11] sps trainer 10100 u12114 exploiter nx5_crustle distill up gpu 16398 MiB, 32607 MiB, 100 %
+[2026-11-16 02:40:15] stop nx5_crustle after 1h00m (10869 updates logged in total, snapshots nx5_crustle: 23, league dir: 49); trainer sps 10182 u12161
+[2026-11-16 02:40:16] start nx5_pilot (slot 12, until 03:40, CUDA graphs on, GPU free 18477 MB); trainer sps before 10182 u12161
+[2026-11-16 02:40:16] sps trainer 10182 u12161 exploiter nx5_pilot distill up gpu 13635 MiB, 32607 MiB, 27 %
+[2026-11-16 02:50:17] sps trainer 9978 u12205 exploiter nx5_pilot distill up gpu 16296 MiB, 32607 MiB, 100 %
+[2026-11-16 03:00:17] sps trainer 10184 u12248 exploiter nx5_pilot distill up gpu 16334 MiB, 32607 MiB, 100 %
+[2026-11-16 03:10:18] sps trainer 9944 u12293 exploiter nx5_pilot distill up gpu 16376 MiB, 32607 MiB, 45 %
+[2026-11-16 03:20:18] sps trainer 10130 u12337 exploiter nx5_pilot distill up gpu 16340 MiB, 32607 MiB, 99 %
+[2026-11-16 03:28:19] phase A end: stopping nx5_pilot with the others; trainer sps 10142

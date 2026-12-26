@@ -1,0 +1,23 @@
+# Pokemon (10)
+3 Audino [sv9-124]
+3 Mega Audino ex
+4 Nosepass [sv6-101]
+# Trainer (40)
+4 Academy at Night
+4 Antique Root Fossil
+4 Briar
+4 Cyrano
+4 Energy Swatter
+4 Grisham
+4 Lacey
+4 Larry's Skill
+4 Lumiose City
+4 Poké Ball
+# Energy (10)
+2 Basic Darkness Energy [sv6pt5-98]
+2 Basic Fighting Energy
+1 Basic Fire Energy
+1 Basic Lightning Energy
+1 Basic Psychic Energy [sv3pt5-207]
+2 Basic Water Energy
+1 Fairy Energy

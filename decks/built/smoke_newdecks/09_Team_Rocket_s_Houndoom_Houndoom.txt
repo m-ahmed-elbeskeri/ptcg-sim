@@ -1,0 +1,17 @@
+# Pokemon (17)
+3 Houndoom [sv6pt5-8]
+3 Houndour [sv6pt5-7]
+4 Oricorio [sv8-26]
+4 Team Rocket's Houndoom
+3 Team Rocket's Houndour
+# Trainer (27)
+1 Amulet of Hope
+4 Counter Gain [sv8-169]
+4 Energy Retrieval [me4-108]
+4 Grimsley's Move
+4 Light Ball
+4 N's PP Up
+2 Special Red Card
+4 Super Potion
+# Energy (16)
+16 Basic Fire Energy

@@ -1,0 +1,163 @@
+[12:28:32] init: 38 meta field lists (19 archetypes, online 2026-11-07..2026-11-11, 2844 players, 26 events, 69% of the online entries), islands ['human', 'scratch', 'human', 'scratch', 'human', 'scratch', 'human', 'scratch'], 192 initial decks, pool 2270 cards (2263 searchable)
+[12:28:32]   field  w=0.089  Mega_Rayquaza (online-6a87237/01)
+[12:28:32]   field  w=0.089  Mega_Rayquaza (online-6aea6ad/00)
+[12:28:32]   field  w=0.057  Dragapult (578/01)
+[12:28:32]   field  w=0.057  Dragapult (581/01)
+[12:28:32]   field  w=0.045  Basic_Box (582/01)
+[12:28:32]   field  w=0.045  Basic_Box (online-6aea285/00)
+[12:28:32]   field  w=0.036  Slowking (584/01)
+[12:28:32]   field  w=0.036  Slowking (online-6ae901a/00)
+[12:28:32]   field  w=0.028  Ogerpon_Meganium_Hydrapple (online-6aea285/00)
+[12:28:32]   field  w=0.028  Ogerpon_Meganium_Hydrapple (online-6aea3ff/00)
+[12:28:32]   field  w=0.028  Alakazam_Dudunsparce (online-6aea285/00)
+[12:28:32]   field  w=0.028  Alakazam_Dudunsparce (online-6ae901a/00)
+[12:28:32]   field  w=0.023  Talonflame_Dusknoir (online-6aea285/00)
+[12:28:32]   field  w=0.023  Talonflame_Dusknoir (online-6ae901a/00)
+[12:28:32]   field  w=0.022  Dhelmise (online-6aea285/00)
+[12:28:32]   field  w=0.022  Dhelmise (online-6ae901a/00)
+[12:28:32]   field  w=0.021  N_s_Zoroark (online-6aea285/00)
+[12:28:32]   field  w=0.021  N_s_Zoroark (online-6ae901a/00)
+[12:28:32]   field  w=0.020  Dragapult_Dudunsparce (online-6aea285/00)
+[12:28:32]   field  w=0.020  Dragapult_Dudunsparce (online-6ae901a/00)
+[12:28:32]   field  w=0.019  Lopunny_Dudunsparce (online-6aea285/00)
+[12:28:32]   field  w=0.019  Lopunny_Dudunsparce (online-6a87237/06)
+[12:28:32]   field  w=0.017  Crustle (online-6aea285/00)
+[12:28:32]   field  w=0.017  Crustle (online-6aea6ad/00)
+[12:28:32]   field  w=0.017  Mega_Excadrill (online-6ae901a/00)
+[12:28:32]   field  w=0.017  Mega_Excadrill (online-6af06b6/00)
+[12:28:32]   field  w=0.016  Mega_Lucario (online-6aea285/00)
+[12:28:32]   field  w=0.016  Mega_Lucario (online-6a87237/03)
+[12:28:32]   field  w=0.014  Festival_Lead (online-6aea6ad/00)
+[12:28:32]   field  w=0.014  Festival_Lead (online-6aea3ff/00)
+[12:28:32]   field  w=0.013  Dragapult_Blaziken (606/01)
+[12:28:32]   field  w=0.013  Dragapult_Blaziken (online-6aea285/00)
+[12:28:32]   field  w=0.012  Greninja (online-6aea285/00)
+[12:28:32]   field  w=0.012  Greninja (online-6ae901a/00)
+[12:28:32]   field  w=0.012  Rocket_s_Honchkrow (online-6aea285/00)
+[12:28:32]   field  w=0.012  Rocket_s_Honchkrow (online-6af06b6/00)
+[12:28:32]   field  w=0.011  Sharpedo_Toxtricity (online-6aea285/00)
+[12:28:32]   field  w=0.011  Sharpedo_Toxtricity (online-6ae901a/00)
+[12:28:32] config: {"name": "vast_next3_u5969_final", "pool": "data/real_cards.json", "ckpt": "/workspace/PokemonTCG/py/python/train/runs/vast_next3/latest.pt", "human_decks": "decks/real/**/*.txt", "exclude": [], "flagged": ["Crustle", "Slowking"], "out": "decks/built/vast_next3_u5969/{name}", "seed": 1, "gens": 1000, "budget_minutes": 150.46, "deadline": 1794688255, "arena": {"n_envs": 2048, "threads": 0, "max_batch": 2048, "adjudicate_turn": 0, "greedy": false, "temp": 1.0}, "islands": {"human": 4, "scratch": 4, "seeds_per_island": 3, "init_pop": 24, "migrate_every": 5, "scratch_seeded_frac": 0.6}, "batch": 24, "oversample": 16, "explore": 0.25, "beta": 1.0, "novelty": 0.02, "crossover": 0.3, "race": {"rounds": 4, "units": 1, "keep": 4}, "objective": {"lam": 0.5}, "archive": {"bins": 4, "rebin_every": 5}, "field": {"source": "online", "online": "decks/limitless_online/meta.json", "min_share": 0.015, "max_archetypes": 20, "lists": 2, "recent_events": 8, "meta": 6, "elites": 6, "elites_per_arch": 2, "elite_frac": 0.25, "weighting": "nash", "prior_mix": 0.5, "refresh_every": 5, "nash_units": 8, "pfsp_pow": 1.0, "rescore_units": 4}, "sanity": {"canon_energy": true, "dead_penalty": 0.015, "dead_cap": 10}, "surrogate": {"members": 6, "epochs": 2}, "final": {"top": 16, "units": 24, "seed_base": 777, "meta_shortlist": 8, "reserve_minutes": 332.4}, "verify": {"top": 8, "best_meta": 3, "lists": 3, "pilots": ["CKPT", "py/python/train/runs/vast_next2/latest.pt"], "net_games": 2048, "search_games": 512, "wave_games": 128, "min_search_games": 128, "seats": "cand", "search": "search:CKPT,mode=is,sims=128,leaves=8,batch=2048", "minutes": 0, "margin_s": 120, "procs": 0}, "cotrain": {"enabled": false, "dir": "decks/built/vast_next3_u5969/cotrain", "top": 12, "novel_only": false, "keep": 64}, "log_every": 60}
+[12:31:04]   island 0 (human): 10 initial elites
+[12:31:04]   island 1 (scratch): 20 initial elites
+[12:31:04]   island 2 (human): 6 initial elites
+[12:31:04]   island 3 (scratch): 20 initial elites
+[12:31:04]   island 4 (human): 8 initial elites
+[12:31:04]   island 5 (scratch): 16 initial elites
+[12:31:04]   island 6 (human): 8 initial elites
+[12:31:04]   island 7 (scratch): 20 initial elites
+[12:31:43] field: 44 decks, elites 25.0% of the weight (cap 25%): Ogerpon_Meganium_Hydrapple (=0.066, Crustle / Mega Kangaskhan ex=0.066, Mega_Rayquaza (online-6aea3f=0.054, Talonflame_Dusknoir (online-=0.022, Hydrapple ex / Meganium=0.021, Dhelmise (online-6aea6ad/00)=0.021
+[12:31:43] gen   0  h0: 9 cells best 0.560 (0.650) | s1: 19 cells best 0.095 (0.111) | h2: 2 cells best 0.419 (0.535) | s3: 19 cells best 0.106 (0.142) | h4: 7 cells best 0.473 (0.556) | s5: 15 cells best 0.102 (0.123) | h6: 4 cells best 0.535 (0.652) | s7: 20 cells best 0.100 (0.100)  surr rank-corr +nan (n=7296)  games 81316  428 g/s  191s  [3.2 min]
+[12:34:53] gen   1  h0: 16 cells best 0.566 (0.657) | s1: 29 cells best 0.236 (0.258) | h2: 7 cells best 0.419 (0.535) | s3: 27 cells best 0.237 (0.256) | h4: 12 cells best 0.473 (0.556) | s5: 22 cells best 0.237 (0.255) | h6: 12 cells best 0.584 (0.690) | s7: 27 cells best 0.239 (0.253)  surr rank-corr +0.73 (n=15744)  games 154532  418 g/s  190s  [6.3 min]
+[12:37:51] gen   2  h0: 17 cells best 0.566 (0.657) | s1: 40 cells best 0.236 (0.258) | h2: 9 cells best 0.419 (0.535) | s3: 32 cells best 0.250 (0.250) | h4: 17 cells best 0.473 (0.556) | s5: 31 cells best 0.235 (0.263) | h6: 16 cells best 0.584 (0.690) | s7: 32 cells best 0.239 (0.253)  surr rank-corr +0.83 (n=24192)  games 227748  423 g/s  178s  [9.3 min]
+[12:40:46] gen   3  h0: 19 cells best 0.566 (0.657) | s1: 49 cells best 0.236 (0.258) | h2: 10 cells best 0.419 (0.535) | s3: 41 cells best 0.250 (0.250) | h4: 23 cells best 0.473 (0.556) | s5: 42 cells best 0.235 (0.263) | h6: 21 cells best 0.584 (0.690) | s7: 39 cells best 0.239 (0.253)  surr rank-corr +0.80 (n=32640)  games 300964  429 g/s  175s  [12.2 min]
+[12:43:43] gen   4  h0: 23 cells best 0.566 (0.657) | s1: 55 cells best 0.236 (0.258) | h2: 10 cells best 0.442 (0.555) | s3: 50 cells best 0.250 (0.250) | h4: 26 cells best 0.476 (0.556) | s5: 51 cells best 0.235 (0.263) | h6: 26 cells best 0.584 (0.690) | s7: 46 cells best 0.239 (0.253)  surr rank-corr +0.76 (n=40000)  games 374180  431 g/s  177s  [15.2 min]
+[12:46:45]   migrate Hydrapple ex / Meganium island 0 -> 1
+[12:46:45]   migrate Cinccino / Noctowl island 1 -> 2
+[12:46:45]   migrate Alakazam / Dudunsparce island 2 -> 3
+[12:46:45]   migrate Dusknoir / Talonflame ex island 4 -> 5
+[12:46:45]   migrate Samurott / Cinccino island 5 -> 6
+[12:46:45]   migrate Crustle / Mega Kangaskhan ex island 6 -> 7
+[12:46:45]   migrate Annihilape / Primarina island 7 -> 0
+[12:48:15] field: 44 decks, elites 25.0% of the weight (cap 25%): Crustle / Mega Kangaskhan ex=0.021, Hydrapple ex / Meganium=0.039, Ogerpon_Meganium_Hydrapple (=0.021, Crustle / Mega Kangaskhan ex=0.092, Mega_Rayquaza (online-6aea3f=0.022, Mega Kangaskhan ex / Talonfl=0.055
+[12:48:15] gen   5  h0: 24 cells best 0.546 (0.642) | s1: 55 cells best 0.546 (0.642) | h2: 10 cells best 0.414 (0.543) | s3: 47 cells best 0.414 (0.543) | h4: 26 cells best 0.461 (0.541) | s5: 50 cells best 0.461 (0.541) | h6: 28 cells best 0.519 (0.648) | s7: 51 cells best 0.519 (0.648)  surr rank-corr +0.75 (n=40000)  games 491004  435 g/s  272s  [19.7 min]
+[12:52:05] gen   6  h0: 26 cells best 0.546 (0.642) | s1: 64 cells best 0.546 (0.642) | h2: 11 cells best 0.414 (0.543) | s3: 52 cells best 0.414 (0.543) | h4: 32 cells best 0.464 (0.566) | s5: 54 cells best 0.461 (0.541) | h6: 37 cells best 0.519 (0.648) | s7: 59 cells best 0.519 (0.648)  surr rank-corr +0.75 (n=40000)  games 564220  419 g/s  229s  [23.5 min]
+[12:56:00] gen   7  h0: 30 cells best 0.546 (0.642) | s1: 66 cells best 0.546 (0.642) | h2: 13 cells best 0.414 (0.544) | s3: 55 cells best 0.414 (0.543) | h4: 35 cells best 0.464 (0.566) | s5: 55 cells best 0.461 (0.541) | h6: 42 cells best 0.527 (0.647) | s7: 63 cells best 0.535 (0.648)  surr rank-corr +0.73 (n=40000)  games 637436  406 g/s  235s  [27.5 min]
+[12:59:47] gen   8  h0: 32 cells best 0.546 (0.642) | s1: 67 cells best 0.546 (0.642) | h2: 15 cells best 0.414 (0.544) | s3: 57 cells best 0.456 (0.569) | h4: 35 cells best 0.464 (0.566) | s5: 59 cells best 0.461 (0.541) | h6: 44 cells best 0.543 (0.659) | s7: 65 cells best 0.535 (0.648)  surr rank-corr +0.64 (n=40000)  games 710652  398 g/s  227s  [31.2 min]
+[13:03:40] gen   9  h0: 33 cells best 0.546 (0.642) | s1: 67 cells best 0.546 (0.642) | h2: 17 cells best 0.414 (0.544) | s3: 60 cells best 0.462 (0.583) | h4: 39 cells best 0.464 (0.566) | s5: 61 cells best 0.461 (0.541) | h6: 47 cells best 0.550 (0.664) | s7: 66 cells best 0.549 (0.664)  surr rank-corr +0.47 (n=40000)  games 783868  391 g/s  234s  [35.1 min]
+[13:07:32]   migrate Hydrapple ex / Meganium island 1 -> 2
+[13:07:32]   migrate Alakazam / Dudunsparce ex island 3 -> 4
+[13:07:32]   migrate Mega Lopunny ex / Dudunsparce island 4 -> 5
+[13:07:32]   migrate Dusknoir / Talonflame ex island 5 -> 6
+[13:07:32]   migrate Crustle / Mega Kangaskhan ex island 6 -> 7
+[13:07:32]   migrate Crustle / Mega Kangaskhan ex island 7 -> 0
+[13:08:41] field: 44 decks, elites 25.0% of the weight (cap 25%): Crustle / Mega Kangaskhan ex=0.055, Crustle / Mega Kangaskhan ex=0.021, Hydrapple ex / Meganium=0.026, Hydrapple ex / Meganium=0.034, Mega_Rayquaza (online-6aea3f=0.031, Mega Kangaskhan ex / Talonfl=0.084
+[13:08:41] gen  10  h0: 31 cells best 0.538 (0.635) | s1: 62 cells best 0.590 (0.681) | h2: 18 cells best 0.535 (0.641) | s3: 57 cells best 0.502 (0.611) | h4: 44 cells best 0.502 (0.611) | s5: 65 cells best 0.452 (0.539) | h6: 40 cells best 0.530 (0.647) | s7: 59 cells best 0.552 (0.659)  surr rank-corr +0.69 (n=40000)  games 886582  386 g/s  301s  [40.2 min]
+[13:12:34] gen  11  h0: 35 cells best 0.538 (0.635) | s1: 67 cells best 0.590 (0.681) | h2: 22 cells best 0.535 (0.641) | s3: 60 cells best 0.502 (0.607) | h4: 46 cells best 0.502 (0.611) | s5: 69 cells best 0.452 (0.539) | h6: 43 cells best 0.541 (0.662) | s7: 61 cells best 0.552 (0.659)  surr rank-corr +0.52 (n=40000)  games 959798  382 g/s  232s  [44.0 min]
+[13:16:26] gen  12  h0: 40 cells best 0.538 (0.635) | s1: 71 cells best 0.590 (0.681) | h2: 23 cells best 0.535 (0.641) | s3: 65 cells best 0.510 (0.608) | h4: 52 cells best 0.502 (0.611) | s5: 71 cells best 0.452 (0.539) | h6: 44 cells best 0.541 (0.662) | s7: 62 cells best 0.552 (0.659)  surr rank-corr +0.62 (n=40000)  games 1033014  378 g/s  232s  [47.9 min]
+[13:20:24] gen  13  h0: 42 cells best 0.548 (0.639) | s1: 73 cells best 0.590 (0.681) | h2: 26 cells best 0.549 (0.642) | s3: 69 cells best 0.523 (0.626) | h4: 54 cells best 0.514 (0.624) | s5: 72 cells best 0.452 (0.539) | h6: 45 cells best 0.541 (0.662) | s7: 65 cells best 0.552 (0.659)  surr rank-corr +0.68 (n=40000)  games 1106230  374 g/s  238s  [51.9 min]
+[13:24:15] gen  14  h0: 44 cells best 0.548 (0.639) | s1: 76 cells best 0.590 (0.681) | h2: 27 cells best 0.555 (0.651) | s3: 70 cells best 0.523 (0.626) | h4: 56 cells best 0.514 (0.624) | s5: 73 cells best 0.452 (0.539) | h6: 51 cells best 0.541 (0.662) | s7: 67 cells best 0.552 (0.659)  surr rank-corr +0.70 (n=40000)  games 1179446  371 g/s  231s  [55.7 min]
+[13:28:06]   migrate Hydrapple ex / Meganium island 1 -> 2
+[13:28:06]   migrate Hydrapple ex / Meganium island 2 -> 3
+[13:28:06]   migrate Alakazam / Dudunsparce ex island 3 -> 4
+[13:28:06]   migrate Alakazam / Dudunsparce ex island 4 -> 5
+[13:28:06]   migrate Dusknoir / Talonflame ex island 5 -> 6
+[13:28:06]   migrate Crustle / Mega Kangaskhan ex island 6 -> 7
+[13:28:06]   migrate Crustle / Mega Kangaskhan ex island 7 -> 0
+[13:29:36] field: 44 decks, elites 25.0% of the weight (cap 25%): Hydrapple ex / Meganium=0.021, Hydrapple ex / Meganium=0.021, Crustle / Mega Kangaskhan ex=0.145, Crustle / Mega Kangaskhan ex=0.021, Alakazam / Dudunsparce ex=0.021, Alakazam / Dudunsparce ex=0.021
+[13:29:36] gen  15  h0: 48 cells best 0.529 (0.652) | s1: 71 cells best 0.525 (0.625) | h2: 25 cells best 0.525 (0.625) | s3: 67 cells best 0.482 (0.593) | h4: 44 cells best 0.461 (0.548) | s5: 65 cells best 0.503 (0.607) | h6: 44 cells best 0.558 (0.670) | s7: 64 cells best 0.556 (0.675)  surr rank-corr +0.67 (n=40000)  games 1289822  370 g/s  320s  [61.1 min]
+[13:33:30] gen  16  h0: 50 cells best 0.529 (0.652) | s1: 74 cells best 0.525 (0.625) | h2: 28 cells best 0.525 (0.625) | s3: 72 cells best 0.482 (0.593) | h4: 46 cells best 0.461 (0.548) | s5: 68 cells best 0.503 (0.607) | h6: 49 cells best 0.584 (0.690) | s7: 66 cells best 0.556 (0.675)  surr rank-corr +0.56 (n=40000)  games 1363038  367 g/s  234s  [65.0 min]
+[13:37:26] gen  17  h0: 53 cells best 0.547 (0.665) | s1: 76 cells best 0.525 (0.625) | h2: 29 cells best 0.525 (0.625) | s3: 77 cells best 0.482 (0.593) | h4: 48 cells best 0.467 (0.549) | s5: 71 cells best 0.503 (0.607) | h6: 52 cells best 0.584 (0.690) | s7: 69 cells best 0.558 (0.673)  surr rank-corr +0.70 (n=40000)  games 1436254  365 g/s  236s  [68.9 min]
+[13:41:19] gen  18  h0: 59 cells best 0.547 (0.665) | s1: 77 cells best 0.525 (0.625) | h2: 29 cells best 0.525 (0.625) | s3: 81 cells best 0.482 (0.593) | h4: 54 cells best 0.467 (0.549) | s5: 73 cells best 0.503 (0.607) | h6: 53 cells best 0.584 (0.690) | s7: 71 cells best 0.558 (0.673)  surr rank-corr +0.74 (n=40000)  games 1509470  363 g/s  233s  [72.8 min]
+[13:45:11] gen  19  h0: 62 cells best 0.577 (0.680) | s1: 80 cells best 0.525 (0.625) | h2: 29 cells best 0.525 (0.625) | s3: 84 cells best 0.482 (0.593) | h4: 55 cells best 0.467 (0.549) | s5: 76 cells best 0.503 (0.607) | h6: 53 cells best 0.584 (0.692) | s7: 73 cells best 0.563 (0.680)  surr rank-corr +0.64 (n=40000)  games 1582686  362 g/s  232s  [76.6 min]
+[13:49:04]   migrate Crustle / Mega Kangaskhan ex island 0 -> 1
+[13:49:04]   migrate Hydrapple ex / Meganium island 2 -> 3
+[13:49:04]   migrate Hydrapple ex / Meganium island 3 -> 4
+[13:49:04]   migrate Mega Lopunny ex / Dudunsparce island 4 -> 5
+[13:49:04]   migrate Mega Lopunny ex / Dudunsparce island 5 -> 6
+[13:49:04]   migrate Crustle / Mega Kangaskhan ex island 6 -> 7
+[13:49:04]   migrate Crustle / Mega Kangaskhan ex island 7 -> 0
+[13:50:32] field: 44 decks, elites 25.0% of the weight (cap 25%): Crustle / Mega Kangaskhan ex=0.021, Crustle / Mega Kangaskhan ex=0.084, Hydrapple ex / Meganium=0.021, Hydrapple ex / Meganium=0.042, Crustle / Cofagrigus=0.021, Mega Lopunny ex / Dudunsparc=0.062
+[13:50:32] gen  20  h0: 63 cells best 0.550 (0.639) | s1: 82 cells best 0.529 (0.633) | h2: 28 cells best 0.555 (0.650) | s3: 81 cells best 0.529 (0.633) | h4: 51 cells best 0.518 (0.618) | s5: 77 cells best 0.458 (0.561) | h6: 53 cells best 0.546 (0.657) | s7: 74 cells best 0.586 (0.687)  surr rank-corr +0.44 (n=40000)  games 1694296  362 g/s  320s  [82.0 min]
+[13:54:26] gen  21  h0: 66 cells best 0.587 (0.697) | s1: 84 cells best 0.550 (0.643) | h2: 29 cells best 0.555 (0.650) | s3: 82 cells best 0.529 (0.633) | h4: 52 cells best 0.518 (0.618) | s5: 80 cells best 0.458 (0.561) | h6: 54 cells best 0.564 (0.671) | s7: 74 cells best 0.586 (0.687)  surr rank-corr +0.65 (n=40000)  games 1767512  360 g/s  234s  [85.9 min]
+[13:58:11] gen  22  h0: 67 cells best 0.587 (0.697) | s1: 86 cells best 0.550 (0.643) | h2: 29 cells best 0.569 (0.660) | s3: 84 cells best 0.534 (0.638) | h4: 56 cells best 0.529 (0.618) | s5: 81 cells best 0.458 (0.561) | h6: 54 cells best 0.564 (0.671) | s7: 78 cells best 0.586 (0.687)  surr rank-corr +0.66 (n=40000)  games 1840728  360 g/s  224s  [89.6 min]
+[14:02:09] gen  23  h0: 70 cells best 0.587 (0.697) | s1: 90 cells best 0.550 (0.643) | h2: 32 cells best 0.569 (0.660) | s3: 86 cells best 0.534 (0.638) | h4: 60 cells best 0.529 (0.618) | s5: 81 cells best 0.458 (0.561) | h6: 55 cells best 0.564 (0.671) | s7: 80 cells best 0.586 (0.687)  surr rank-corr +0.69 (n=40000)  games 1913944  358 g/s  237s  [93.6 min]
+[14:05:58] gen  24  h0: 72 cells best 0.587 (0.697) | s1: 90 cells best 0.576 (0.669) | h2: 33 cells best 0.569 (0.660) | s3: 86 cells best 0.559 (0.655) | h4: 61 cells best 0.546 (0.642) | s5: 86 cells best 0.458 (0.561) | h6: 56 cells best 0.564 (0.671) | s7: 81 cells best 0.586 (0.687)  surr rank-corr +0.68 (n=40000)  games 1987160  357 g/s  229s  [97.4 min]
+[14:09:36]   migrate Crustle / Mega Kangaskhan ex island 0 -> 1
+[14:09:36]   migrate Hydrapple ex / Meganium island 1 -> 2
+[14:09:36]   migrate Hydrapple ex / Meganium island 2 -> 3
+[14:09:36]   migrate Hydrapple ex / Meganium island 3 -> 4
+[14:09:36]   migrate Hydrapple ex / Meganium island 4 -> 5
+[14:09:36]   migrate Crustle / Mega Kangaskhan ex island 7 -> 0
+[14:10:54] field: 44 decks, elites 25.0% of the weight (cap 25%): Crustle / Mega Kangaskhan ex=0.021, Crustle / Mega Kangaskhan ex=0.120, Hydrapple ex / Meganium=0.021, Hydrapple ex / Meganium=0.034, Mega_Rayquaza (online-6aea3f=0.033, Mega Kangaskhan ex / Talonfl=0.021
+[14:10:54] gen  25  h0: 71 cells best 0.549 (0.649) | s1: 89 cells best 0.546 (0.640) | h2: 30 cells best 0.566 (0.654) | s3: 84 cells best 0.576 (0.669) | h4: 58 cells best 0.576 (0.669) | s5: 85 cells best 0.508 (0.621) | h6: 56 cells best 0.542 (0.658) | s7: 78 cells best 0.528 (0.635)  surr rank-corr +0.57 (n=40000)  games 2095880  359 g/s  296s  [102.4 min]
+[14:14:52] gen  26  h0: 73 cells best 0.549 (0.649) | s1: 91 cells best 0.559 (0.666) | h2: 32 cells best 0.566 (0.654) | s3: 87 cells best 0.576 (0.669) | h4: 60 cells best 0.576 (0.669) | s5: 86 cells best 0.508 (0.621) | h6: 59 cells best 0.542 (0.658) | s7: 80 cells best 0.528 (0.635)  surr rank-corr +0.60 (n=40000)  games 2169096  357 g/s  237s  [106.3 min]
+[14:18:40] gen  27  h0: 75 cells best 0.549 (0.649) | s1: 93 cells best 0.559 (0.666) | h2: 32 cells best 0.566 (0.654) | s3: 88 cells best 0.576 (0.669) | h4: 61 cells best 0.576 (0.669) | s5: 88 cells best 0.508 (0.621) | h6: 61 cells best 0.542 (0.658) | s7: 81 cells best 0.528 (0.635)  surr rank-corr +0.60 (n=40000)  games 2242312  357 g/s  228s  [110.1 min]
+[14:22:40] gen  28  h0: 79 cells best 0.549 (0.649) | s1: 94 cells best 0.559 (0.666) | h2: 32 cells best 0.566 (0.654) | s3: 89 cells best 0.576 (0.669) | h4: 63 cells best 0.576 (0.669) | s5: 91 cells best 0.508 (0.621) | h6: 62 cells best 0.542 (0.658) | s7: 82 cells best 0.528 (0.635)  surr rank-corr +0.40 (n=40000)  games 2315528  355 g/s  240s  [114.1 min]
+[14:26:36] gen  29  h0: 80 cells best 0.549 (0.649) | s1: 96 cells best 0.559 (0.666) | h2: 32 cells best 0.566 (0.654) | s3: 91 cells best 0.576 (0.669) | h4: 63 cells best 0.576 (0.669) | s5: 94 cells best 0.508 (0.621) | h6: 66 cells best 0.542 (0.658) | s7: 83 cells best 0.528 (0.635)  surr rank-corr +0.62 (n=40000)  games 2388744  354 g/s  235s  [118.1 min]
+[14:30:28]   migrate Hydrapple ex / Meganium island 0 -> 1
+[14:30:28]   migrate Crustle / Mega Kangaskhan ex island 1 -> 2
+[14:30:28]   migrate Hydrapple ex / Meganium island 2 -> 3
+[14:30:28]   migrate Hydrapple ex / Meganium island 4 -> 5
+[14:30:28]   migrate Hydrapple ex / Meganium island 5 -> 6
+[14:30:28]   migrate Crustle / Mega Kangaskhan ex island 6 -> 7
+[14:32:05] field: 44 decks, elites 25.0% of the weight (cap 25%): Hydrapple ex / Meganium=0.022, Hydrapple ex / Meganium=0.043, Crustle / Mega Kangaskhan ex=0.044, Crustle / Mega Kangaskhan ex=0.072, Mega Kangaskhan ex / Talonfl=0.033, Mega Kangaskhan ex / Talonfl=0.037
+[14:32:05] gen  30  h0: 80 cells best 0.553 (0.640) | s1: 97 cells best 0.550 (0.660) | h2: 33 cells best 0.563 (0.652) | s3: 91 cells best 0.563 (0.652) | h4: 65 cells best 0.548 (0.648) | s5: 95 cells best 0.572 (0.665) | h6: 69 cells best 0.534 (0.656) | s7: 85 cells best 0.545 (0.654)  surr rank-corr +0.53 (n=40000)  games 2504904  355 g/s  329s  [123.5 min]
+[14:36:02] gen  31  h0: 82 cells best 0.553 (0.640) | s1: 98 cells best 0.552 (0.650) | h2: 37 cells best 0.563 (0.652) | s3: 92 cells best 0.563 (0.652) | h4: 67 cells best 0.559 (0.652) | s5: 95 cells best 0.572 (0.665) | h6: 72 cells best 0.534 (0.656) | s7: 86 cells best 0.545 (0.654)  surr rank-corr +0.54 (n=40000)  games 2578120  354 g/s  236s  [127.5 min]
+[14:39:59] gen  32  h0: 83 cells best 0.553 (0.640) | s1: 99 cells best 0.552 (0.650) | h2: 40 cells best 0.580 (0.669) | s3: 93 cells best 0.563 (0.652) | h4: 72 cells best 0.559 (0.652) | s5: 97 cells best 0.572 (0.665) | h6: 74 cells best 0.534 (0.656) | s7: 87 cells best 0.545 (0.654)  surr rank-corr +0.60 (n=40000)  games 2651336  353 g/s  236s  [131.4 min]
+[14:43:56] gen  33  h0: 84 cells best 0.553 (0.640) | s1: 99 cells best 0.552 (0.650) | h2: 44 cells best 0.580 (0.669) | s3: 94 cells best 0.563 (0.652) | h4: 72 cells best 0.574 (0.668) | s5: 99 cells best 0.572 (0.665) | h6: 76 cells best 0.534 (0.656) | s7: 88 cells best 0.530 (0.642)  surr rank-corr +0.62 (n=40000)  games 2724552  352 g/s  236s  [135.4 min]
+[14:47:41] gen  34  h0: 86 cells best 0.576 (0.657) | s1: 99 cells best 0.560 (0.655) | h2: 47 cells best 0.580 (0.669) | s3: 94 cells best 0.563 (0.652) | h4: 73 cells best 0.574 (0.668) | s5: 102 cells best 0.572 (0.665) | h6: 78 cells best 0.534 (0.656) | s7: 89 cells best 0.530 (0.642)  surr rank-corr +0.60 (n=40000)  games 2797768  352 g/s  224s  [139.1 min]
+[14:51:33]   migrate Hydrapple ex / Meganium island 0 -> 1
+[14:51:33]   migrate Hydrapple ex / Meganium island 1 -> 2
+[14:51:33]   migrate Hydrapple ex / Meganium island 2 -> 3
+[14:51:33]   migrate Hydrapple ex / Meganium island 3 -> 4
+[14:51:33]   migrate Hydrapple ex / Meganium island 4 -> 5
+[14:51:33]   migrate Hydrapple ex / Meganium island 5 -> 6
+[14:51:33]   migrate Crustle / Mega Kangaskhan ex island 6 -> 7
+[14:53:23] field: 44 decks, elites 25.0% of the weight (cap 25%): Hydrapple ex / Meganium=0.021, Hydrapple ex / Meganium=0.022, Crustle / Mega Kangaskhan ex=0.046, Crustle / Mega Kangaskhan ex=0.070, Meganium / Hydrapple ex=0.070, Crustle / Hydreigon ex=0.021
+[14:53:23] gen  35  h0: 89 cells best 0.563 (0.668) | s1: 93 cells best 0.573 (0.669) | h2: 44 cells best 0.551 (0.659) | s3: 91 cells best 0.544 (0.634) | h4: 69 cells best 0.526 (0.637) | s5: 93 cells best 0.526 (0.637) | h6: 79 cells best 0.528 (0.641) | s7: 91 cells best 0.528 (0.641)  surr rank-corr +0.53 (n=40000)  games 2914752  352 g/s  342s  [144.8 min]
+[14:53:24] deadline: stopping the search 5.1 min before the final reserve (last generation took 5.7 min)
+[14:53:24] search done: 35 gens, 2914752 games, 6950 decks, 144.8 min
+[14:53:24] final: 36 decks (16 built, 12 human seeds, 8 meta) vs the verification field (63 decks, 19 archetypes, elites 25.0%), 24 units (x2 games) per opponent on fresh seeds, raw net u6000
+[14:58:54] verify: 12 decks x 2 pilots (u6000, u5382) vs 63 field decks; net 2048 + search 512 games per deck and pilot (search:CKPT,mode=is,sims=128,leaves=8,batch=2048, seats=cand); time box 331 min
+[15:00:03]   net pilot u6000: 24242 games (68s)
+[15:01:04]   net pilot u5382: 24242 games (130s)
+[15:01:04]   search waves: 8 worker processes x 256 envs x 3 threads
+[15:04:30]   search pilot u6000 slots 0-64: 1514 games in 206s (7.36 games/s)
+[15:07:33]   search pilot u5382 slots 0-64: 1514 games in 183s (8.27 games/s)
+[15:10:58]   search pilot u6000 slots 64-128: 1516 games in 205s (7.39 games/s)
+[15:13:55]   search pilot u5382 slots 64-128: 1516 games in 177s (8.55 games/s)
+[15:17:55]   search pilot u6000 slots 128-192: 1512 games in 240s (6.31 games/s)
+[15:21:26]   search pilot u5382 slots 128-192: 1512 games in 211s (7.16 games/s)
+[15:24:51]   search pilot u6000 slots 192-256: 1520 games in 204s (7.44 games/s)
+[15:28:30]   search pilot u5382 slots 192-256: 1520 games in 220s (6.92 games/s)
+[15:28:31] verify done in 29.6 min
+[15:28:31] report: /workspace/PokemonTCG/decks/built/vast_next3_u5969/vast_next3_u5969_final/report.md
+[15:28:31]   Crustle / Mega Kangaskhan ex vs seed Crustle (584/04): not shown
+[15:28:31]   Crustle / Mega Kangaskhan ex vs seed Crustle (584/04): not shown
+[15:28:31]   Crustle / Mega Kangaskhan ex vs seed Crustle (584/04): not shown
+[15:28:31]   Crustle / Mega Kangaskhan ex vs seed Crustle (584/04): not shown
+[15:28:31]   Crustle / Mega Kangaskhan ex vs seed Crustle (584/04): not shown
+[15:28:31]   Crustle / Mega Kangaskhan ex vs seed Crustle (584/04): not shown
+[15:28:31]   Crustle / Mega Kangaskhan ex vs seed Crustle (584/04): not shown
+[15:28:31]   Crustle / Mega Kangaskhan ex vs seed Crustle (584/04): not shown

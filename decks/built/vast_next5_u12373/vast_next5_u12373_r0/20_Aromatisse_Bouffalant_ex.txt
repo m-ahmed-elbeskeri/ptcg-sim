@@ -1,0 +1,21 @@
+# Pokemon (19)
+4 Aromatisse [me3-36]
+3 Bouffalant ex
+3 Meowth ex
+3 Spritzee [sv8pt5-38]
+4 Tornadus [sv7-120]
+2 Zacian [me55-106]
+# Trainer (25)
+1 Acerola's Mischief
+2 Carmine
+3 Counter Gain [sv8-169]
+3 Ethan's Adventure
+2 Fennel
+4 Haban Berry
+3 Lucian
+1 Naveen
+2 Pokémon Catcher [me3-82]
+3 Prism Tower
+1 Sparkling Crystal
+# Energy (16)
+16 Basic Psychic Energy [sv3pt5-207]

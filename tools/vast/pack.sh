@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
-# Make a tarball of the repo for a box without access to a git remote (this repo has none).
+# Make a tarball of the repo for a box (simpler than cloning: packs HEAD plus, with PACK_DATA=1, the deck pool).
+# The repo is on GitHub (m-ahmed-elbeskeri/ptcg-sim); cloning there works too.
 # Contains every file of HEAD with LF line endings (git archive with autocrlf off, so the .sh scripts run
 # on Linux), i.e. COMMIT FIRST: uncommitted edits are not included (a warning lists them).
-# Generated data (data/real_cards.json, decks/real/) is left out: setup.sh rebuilds it in a few minutes.
+# Since 2026-12 the generated deck pool (data/real_cards.json, decks/real/) is committed, so HEAD already holds it;
+# PACK_DATA=1 only matters for uncommitted local changes to it.
 # PACK_DATA=1 adds the local generated data anyway (then setup.sh skips build_pool unless inputs are newer).
 #
 #     bash tools/vast/pack.sh [out.tar.gz]      # default: ../ptcg-vast.tar.gz next to the repo

@@ -1,0 +1,131 @@
+{
+ "passed": false,
+ "line": "META_CHECK FAIL: ok max |search - net| = 2.5 pp (Basic_Box) over 9 archetypes; FAIL 33.7% of 190 cells outside 25-75%; FAIL rho +0.02 [-0.37, +0.51] over 13 archetypes; FAIL max |bot - real| = 32.1 pp (Slowking); spearman(top8_share) +0.36",
+ "criteria": [
+  {
+   "name": "no archetype > 15 pp from its search-pilot strength",
+   "ok": true,
+   "value": "max |search - net| = 2.5 pp (Basic_Box) over 9 archetypes"
+  },
+  {
+   "name": "< 15% of archetype cells outside 25-75%",
+   "ok": false,
+   "value": "33.7% of 190 cells outside 25-75%"
+  },
+  {
+   "name": "rho vs real match WR (Limitless online) >= 0.5",
+   "ok": false,
+   "value": "rho +0.02 [-0.37, +0.51] over 13 archetypes"
+  },
+  {
+   "name": "no archetype > 15 pp from its real match WR",
+   "ok": false,
+   "value": "max |bot - real| = 32.1 pp (Slowking)"
+  }
+ ],
+ "spearman_top8": 0.363641230470169,
+ "spearman_top8_ci": [
+  0.11006942324087533,
+  0.588535008990042
+ ],
+ "spearman_share": 0.19720387973126216,
+ "flagged": {
+  "Slowking": "net strength 10% vs the field",
+  "Mega_Kangaskhan_Crustle": "net strength 76% vs the field",
+  "Crustle": "bot 76% vs real match WR 53%"
+ },
+ "update": 3242,
+ "ckpt": "py/python/train/runs/vast_next/day_snapshot.pt",
+ "no_real": [
+  "Mega_Kangaskhan_Ogerpon",
+  "Mega_Kangaskhan_Mega_Rayquaza",
+  "Ogerpon_Mega_Kangaskhan",
+  "Mega_Kangaskhan_Crustle"
+ ],
+ "search_gap": {
+  "Dragapult": 0.0032073615851345716,
+  "Dragapult_Dusknoir": 0.006677213689799011,
+  "Basic_Box": -0.024945487296169966,
+  "N_s_Zoroark": -0.0010120401971938087,
+  "Alakazam_Dudunsparce": 0.007187381494122125,
+  "Dragapult_Blaziken": 0.012671240993553323,
+  "Slowking": 0.0067974971558589226,
+  "Crustle": -0.022627512324611243,
+  "Rocket_s_Honchkrow": -0.002239168562760685
+ },
+ "strengths": {
+  "Dragapult": 0.5663308029555343,
+  "Dragapult_Dusknoir": 0.49488908455375147,
+  "Basic_Box": 0.4428335256818423,
+  "N_s_Zoroark": 0.33464080574127136,
+  "Alakazam_Dudunsparce": 0.5027799334076197,
+  "Dragapult_Blaziken": 0.4922086417542184,
+  "Dragapult_Dudunsparce": 0.5396503236761117,
+  "Slowking": 0.10307973177332061,
+  "Raging_Bolt_Ogerpon": 0.4062404654833917,
+  "Festival_Lead": 0.40289758105168205,
+  "Hydrapple": 0.6094181125968375,
+  "Crustle": 0.7447601613074393,
+  "Rocket_s_Honchkrow": 0.35103519977714104,
+  "Rocket_s_Mewtwo": 0.3311611217234427,
+  "Dhelmise": 0.4993006639339913,
+  "Alakazam_Dusknoir": 0.35313610978456966,
+  "Mega_Kangaskhan_Ogerpon": 0.5247163688581131,
+  "Mega_Kangaskhan_Mega_Rayquaza": 0.6583198191924016,
+  "Ogerpon_Mega_Kangaskhan": 0.4779620012204181,
+  "Mega_Kangaskhan_Crustle": 0.7584339017563408
+ },
+ "online": {
+  "rho": 0.016483516483516484,
+  "ci": [
+   -0.36826923076923074,
+   0.505631868131868
+  ],
+  "gaps": {
+   "Dragapult": 0.08391945355576635,
+   "Dragapult_Dusknoir": 0.016725302021060817,
+   "Basic_Box": -0.048280011293923286,
+   "N_s_Zoroark": -0.12612841853913287,
+   "Alakazam_Dudunsparce": 0.038938492063491925,
+   "Dragapult_Blaziken": 0.030646651021519644,
+   "Dragapult_Dudunsparce": 0.05284914843436206,
+   "Slowking": -0.3205885160777274,
+   "Festival_Lead": -0.04097974784228947,
+   "Crustle": 0.23594798162320474,
+   "Rocket_s_Honchkrow": -0.07002928040874473,
+   "Dhelmise": 0.07752693244553394,
+   "Alakazam_Dusknoir": -0.14323790627362065
+  },
+  "n": 13,
+  "source": "2026-11-05..2026-11-09",
+  "players": 1588,
+  "strength": {
+   "Dragapult": 0.5934281698790627,
+   "Dragapult_Dusknoir": 0.5268263121220709,
+   "Basic_Box": 0.47331467309145875,
+   "N_s_Zoroark": 0.4079624905517762,
+   "Alakazam_Dudunsparce": 0.523065476190476,
+   "Dragapult_Blaziken": 0.5482937098450491,
+   "Dragapult_Dudunsparce": 0.5779537509448223,
+   "Slowking": 0.1399053110827664,
+   "Raging_Bolt_Ogerpon": 0.44744425547996963,
+   "Festival_Lead": 0.47646211262282684,
+   "Hydrapple": 0.6388313137755101,
+   "Crustle": 0.7637257594009825,
+   "Rocket_s_Honchkrow": 0.43638097600151166,
+   "Rocket_s_Mewtwo": 0.42294825916477696,
+   "Dhelmise": 0.5527919501133784,
+   "Alakazam_Dusknoir": 0.4017620937263794,
+   "Mega_Kangaskhan_Ogerpon": 0.5842811082766439,
+   "Mega_Kangaskhan_Mega_Rayquaza": 0.7157870960884353,
+   "Ogerpon_Mega_Kangaskhan": 0.5261597694633409,
+   "Mega_Kangaskhan_Crustle": 0.7773430118575206
+  }
+ },
+ "top8_criterion": {
+  "name": "rho vs top-8 share >= 0.6, CI excluding 0.3",
+  "ok": false,
+  "value": "rho +0.36 [+0.11, +0.59]"
+ },
+ "spearman_online": 0.016483516483516484
+}

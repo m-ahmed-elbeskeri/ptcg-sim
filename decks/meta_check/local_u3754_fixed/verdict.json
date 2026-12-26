@@ -1,0 +1,123 @@
+{
+ "passed": false,
+ "line": "META_CHECK FAIL: FAIL not checked (no search run); FAIL 30.0% of 190 cells outside 25-75%; FAIL rho +0.37 [-0.09, +0.62] over 15 archetypes; FAIL max |bot - real| = 30.7 pp (Slowking); spearman(top8_share) +0.41",
+ "criteria": [
+  {
+   "name": "no archetype > 15 pp from its search-pilot strength",
+   "ok": false,
+   "value": "not checked (no search run)"
+  },
+  {
+   "name": "< 15% of archetype cells outside 25-75%",
+   "ok": false,
+   "value": "30.0% of 190 cells outside 25-75%"
+  },
+  {
+   "name": "rho vs real match WR (Limitless online) >= 0.5",
+   "ok": false,
+   "value": "rho +0.37 [-0.09, +0.62] over 15 archetypes"
+  },
+  {
+   "name": "no archetype > 15 pp from its real match WR",
+   "ok": false,
+   "value": "max |bot - real| = 30.7 pp (Slowking)"
+  }
+ ],
+ "spearman_top8": 0.4050312892228712,
+ "spearman_top8_ci": [
+  0.13301693575502466,
+  0.6073073241119276
+ ],
+ "spearman_share": 0.24429734354768295,
+ "flagged": {
+  "Slowking": "net strength 11% vs the field",
+  "Crustle": "bot 75% vs real match WR 52%",
+  "Rocket_s_Honchkrow": "misjudged in the previous check, not re-checked by search"
+ },
+ "update": 3754,
+ "ckpt": "py/python/train/runs/vast_next/latest.pt",
+ "no_real": [
+  "Mega_Kangaskhan_Ogerpon",
+  "Mega_Kangaskhan_Mega_Rayquaza",
+  "Ogerpon_Mega_Kangaskhan",
+  "Mega_Kangaskhan_Crustle"
+ ],
+ "search_gap": {},
+ "strengths": {
+  "Dragapult": 0.5541875596943648,
+  "Dragapult_Dusknoir": 0.48533135347023243,
+  "Basic_Box": 0.43032299625915316,
+  "N_s_Zoroark": 0.36918104305953525,
+  "Alakazam_Dudunsparce": 0.5188547138650113,
+  "Dragapult_Blaziken": 0.5289094834447629,
+  "Dragapult_Dudunsparce": 0.5322113280006368,
+  "Slowking": 0.10685042581980261,
+  "Raging_Bolt_Ogerpon": 0.4043609220789558,
+  "Festival_Lead": 0.4214347540592168,
+  "Hydrapple": 0.5941056789239095,
+  "Crustle": 0.7233016953199619,
+  "Rocket_s_Honchkrow": 0.38380367518306274,
+  "Rocket_s_Mewtwo": 0.35571001472460995,
+  "Dhelmise": 0.48149225963069087,
+  "Alakazam_Dusknoir": 0.396008685530086,
+  "Mega_Kangaskhan_Ogerpon": 0.5219016137376632,
+  "Mega_Kangaskhan_Mega_Rayquaza": 0.6913776464501752,
+  "Ogerpon_Mega_Kangaskhan": 0.4655588387456225,
+  "Mega_Kangaskhan_Crustle": 0.7234981892709329
+ },
+ "online": {
+  "rho": 0.3714285714285714,
+  "ci": [
+   -0.09294642857142855,
+   0.6214285714285712
+  ],
+  "gaps": {
+   "Dragapult": 0.08269863250327181,
+   "Dragapult_Dusknoir": 0.06599603059734266,
+   "Basic_Box": -0.02551678766176746,
+   "N_s_Zoroark": -0.06792147354421696,
+   "Alakazam_Dudunsparce": 0.06397745703943841,
+   "Dragapult_Blaziken": 0.06848921853356238,
+   "Dragapult_Dudunsparce": 0.04225873701372529,
+   "Slowking": -0.3074555921439336,
+   "Raging_Bolt_Ogerpon": 0.01352473597269127,
+   "Festival_Lead": -0.016360822222031113,
+   "Crustle": 0.23338403840599575,
+   "Rocket_s_Honchkrow": -0.07671118338115102,
+   "Rocket_s_Mewtwo": -0.005730587320591618,
+   "Dhelmise": 0.0603708761352541,
+   "Alakazam_Dusknoir": -0.07420647161697624
+  },
+  "n": 15,
+  "source": "2026-11-07..2026-11-11",
+  "players": 2844,
+  "strength": {
+   "Dragapult": 0.5884003868892367,
+   "Dragapult_Dusknoir": 0.5255336028516779,
+   "Basic_Box": 0.47619164058424623,
+   "N_s_Zoroark": 0.4460379173187272,
+   "Alakazam_Dudunsparce": 0.5586107307424796,
+   "Dragapult_Blaziken": 0.587215810293862,
+   "Dragapult_Dudunsparce": 0.571929066684055,
+   "Slowking": 0.1427672904712224,
+   "Raging_Bolt_Ogerpon": 0.455629999130586,
+   "Festival_Lead": 0.48913368327247436,
+   "Hydrapple": 0.6259740153886282,
+   "Crustle": 0.7517456203268997,
+   "Rocket_s_Honchkrow": 0.460398191618849,
+   "Rocket_s_Mewtwo": 0.44005254520952886,
+   "Dhelmise": 0.5327266453660233,
+   "Alakazam_Dusknoir": 0.4546396822291776,
+   "Mega_Kangaskhan_Ogerpon": 0.5844119500956356,
+   "Mega_Kangaskhan_Mega_Rayquaza": 0.7332325356459746,
+   "Ogerpon_Mega_Kangaskhan": 0.5309715158233351,
+   "Mega_Kangaskhan_Crustle": 0.7615523387237002
+  }
+ },
+ "top8_criterion": {
+  "name": "rho vs top-8 share >= 0.6, CI excluding 0.3",
+  "ok": false,
+  "value": "rho +0.41 [+0.13, +0.61]"
+ },
+ "spearman_online": 0.3714285714285714
+}

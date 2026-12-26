@@ -1,0 +1,24 @@
+# Pokemon (23)
+4 Aipom [me2-78]
+2 Ambipom [me2-79]
+4 Delcatty [me2pt5-166]
+2 Hop's Corviknight
+3 Hop's Corvisquire
+4 Hop's Rookidee
+4 Skitty [me2pt5-165]
+# Trainer (36)
+4 Adversity Policy
+1 Amulet of Hope
+1 Emcee's Hype [dlr-92]
+4 Emma
+4 Energy Coin
+2 Fennel
+4 Forest of Vitality
+2 Hilda
+4 Jacinthe
+2 Levincia
+1 Lively Stadium
+3 Redeemable Ticket
+4 Surfing Beach [me1-129]
+# Energy (1)
+1 Basic Metal Energy [sv6pt5-99]

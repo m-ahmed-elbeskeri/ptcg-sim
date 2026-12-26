@@ -1,0 +1,162 @@
+==== Thu Nov 12 11:52:27 UTC 2026 : /venv/main/bin/python -I py/python/deckbuild/meta_check.py play --out decks/meta_check/vast_next2_u5047 --ckpt py/python/train/runs/vast_next2/day_snapshot.pt --tag net --top 16 --lists 3 --units 48 --minutes 62.985 --envs 1024 --max-batch 1024 --jp *Mega_Kangaskhan* --jp-top 4 --include Crustle Slowking Rocket_s_Honchkrow --log-every 120 (timeout 4446s)
+JP archetypes added: ['Mega_Kangaskhan_Ogerpon', 'Mega_Kangaskhan_Mega_Rayquaza', 'Ogerpon_Mega_Kangaskhan', 'Mega_Kangaskhan_Crustle']
+20 archetypes, 60 lists, 1830 list pairs, 48 units -> 175680 games; ckpt update 5047; pilot net
+unit 1/48: 3660 games in 18s (204.6 games/s), total 18s
+unit 2/48: 3660 games in 15s (244.0 games/s), total 33s
+unit 3/48: 3660 games in 12s (307.5 games/s), total 45s
+unit 4/48: 3660 games in 18s (203.0 games/s), total 63s
+unit 5/48: 3660 games in 13s (273.0 games/s), total 76s
+unit 6/48: 3660 games in 20s (184.3 games/s), total 96s
+unit 7/48: 3660 games in 15s (239.2 games/s), total 111s
+unit 8/48: 3660 games in 10s (369.9 games/s), total 121s
+unit 9/48: 3660 games in 10s (361.3 games/s), total 132s
+unit 10/48: 3660 games in 10s (353.4 games/s), total 142s
+unit 11/48: 3660 games in 11s (336.6 games/s), total 153s
+unit 12/48: 3660 games in 11s (336.5 games/s), total 164s
+unit 13/48: 3660 games in 11s (327.0 games/s), total 175s
+unit 14/48: 3660 games in 9s (391.8 games/s), total 184s
+unit 15/48: 3660 games in 10s (368.1 games/s), total 194s
+unit 16/48: 3660 games in 11s (329.2 games/s), total 205s
+unit 17/48: 3660 games in 11s (337.9 games/s), total 216s
+unit 18/48: 3660 games in 10s (377.0 games/s), total 226s
+unit 19/48: 3660 games in 18s (203.5 games/s), total 244s
+unit 20/48: 3660 games in 10s (377.7 games/s), total 253s
+unit 21/48: 3660 games in 13s (287.9 games/s), total 266s
+unit 22/48: 3660 games in 20s (181.1 games/s), total 286s
+unit 23/48: 3660 games in 15s (244.0 games/s), total 301s
+unit 24/48: 3660 games in 22s (169.2 games/s), total 323s
+unit 25/48: 3660 games in 14s (253.4 games/s), total 337s
+unit 26/48: 3660 games in 15s (244.6 games/s), total 352s
+unit 27/48: 3660 games in 20s (186.0 games/s), total 372s
+unit 28/48: 3660 games in 18s (203.7 games/s), total 390s
+unit 29/48: 3660 games in 16s (232.5 games/s), total 406s
+unit 30/48: 3660 games in 12s (311.3 games/s), total 418s
+unit 31/48: 3660 games in 14s (254.6 games/s), total 432s
+unit 32/48: 3660 games in 20s (186.2 games/s), total 452s
+unit 33/48: 3660 games in 20s (187.0 games/s), total 471s
+unit 34/48: 3660 games in 15s (236.3 games/s), total 487s
+unit 35/48: 3660 games in 23s (156.6 games/s), total 510s
+unit 36/48: 3660 games in 15s (245.3 games/s), total 525s
+unit 37/48: 3660 games in 21s (174.3 games/s), total 546s
+unit 38/48: 3660 games in 12s (318.0 games/s), total 558s
+unit 39/48: 3660 games in 10s (349.5 games/s), total 568s
+unit 40/48: 3660 games in 12s (310.8 games/s), total 580s
+unit 41/48: 3660 games in 13s (287.1 games/s), total 593s
+unit 42/48: 3660 games in 19s (196.1 games/s), total 611s
+unit 43/48: 3660 games in 19s (192.9 games/s), total 630s
+unit 44/48: 3660 games in 14s (257.8 games/s), total 644s
+unit 45/48: 3660 games in 14s (270.2 games/s), total 658s
+unit 46/48: 3660 games in 15s (241.1 games/s), total 673s
+unit 47/48: 3660 games in 16s (222.3 games/s), total 690s
+unit 48/48: 3660 games in 13s (278.0 games/s), total 703s
+==== exit 0 Thu Nov 12 12:04:14 UTC 2026
+==== Thu Nov 12 12:04:14 UTC 2026 : /venv/main/bin/python -I py/python/deckbuild/meta_check.py play --out decks/meta_check/vast_next2_u5047 --ckpt py/python/train/runs/vast_next2/day_snapshot.pt --tag search --top 6 --lists 2 --cross-only --include Crustle Slowking Rocket_s_Honchkrow --units 64 --minutes 91.36 --envs 256 --max-batch 256 --pilot search:py/python/train/runs/vast_next2/day_snapshot.pt,mode=is,sims=128,leaves=4,batch=1024 --log-every 120 (timeout 6852s)
+9 archetypes, 18 lists, 144 list pairs, 64 units -> 18432 games; ckpt update 5047; pilot search:py/python/train/runs/vast_next2/day_snapshot.pt,mode=is,sims=128,leaves=4,batch=1024
+    unit 0 0/288 games  0.0 games/s
+    unit 0 6/288 games  0.0 games/s
+    unit 0 15/288 games  0.0 games/s
+    unit 0 37/288 games  0.1 games/s
+    unit 0 101/288 games  0.2 games/s
+    unit 0 250/288 games  0.3 games/s
+    unit 0 285/288 games  0.3 games/s
+    unit 0 285/288 games  0.3 games/s
+unit 1/64: 288 games in 1049s (0.3 games/s), total 1049s
+    unit 1 2/288 games  0.0 games/s
+    unit 1 6/288 games  0.0 games/s
+    unit 1 12/288 games  0.0 games/s
+    unit 1 23/288 games  0.0 games/s
+    unit 1 96/288 games  0.2 games/s
+    unit 1 191/288 games  0.3 games/s
+    unit 1 283/288 games  0.3 games/s
+    unit 1 285/288 games  0.3 games/s
+unit 2/64: 288 games in 1072s (0.3 games/s), total 2121s
+    unit 2 8/288 games  0.1 games/s
+    unit 2 10/288 games  0.0 games/s
+    unit 2 19/288 games  0.1 games/s
+    unit 2 43/288 games  0.1 games/s
+    unit 2 84/288 games  0.1 games/s
+    unit 2 163/288 games  0.2 games/s
+    unit 2 256/288 games  0.3 games/s
+unit 3/64: 288 games in 916s (0.3 games/s), total 3037s
+    unit 3 0/288 games  0.0 games/s
+    unit 3 0/288 games  0.0 games/s
+    unit 3 6/288 games  0.0 games/s
+    unit 3 20/288 games  0.0 games/s
+    unit 3 61/288 games  0.1 games/s
+    unit 3 139/288 games  0.2 games/s
+    unit 3 265/288 games  0.3 games/s
+    unit 3 285/288 games  0.3 games/s
+unit 4/64: 288 games in 1098s (0.3 games/s), total 4135s
+    unit 4 4/288 games  0.0 games/s
+    unit 4 6/288 games  0.0 games/s
+    unit 4 9/288 games  0.0 games/s
+    unit 4 23/288 games  0.0 games/s
+    unit 4 57/288 games  0.1 games/s
+    unit 4 132/288 games  0.2 games/s
+    unit 4 249/288 games  0.3 games/s
+    unit 4 285/288 games  0.3 games/s
+    unit 4 285/288 games  0.3 games/s
+unit 5/64: 288 games in 1142s (0.3 games/s), total 5277s
+    unit 5 1/288 games  0.0 games/s
+    unit 5 18/288 games  0.1 games/s
+    unit 5 29/288 games  0.1 games/s
+    unit 5 40/288 games  0.1 games/s
+    unit 5 82/288 games  0.1 games/s
+    unit 5 170/288 games  0.2 games/s
+    unit 5 280/288 games  0.3 games/s
+    unit 5 284/288 games  0.3 games/s
+unit 6/64: 288 games in 1060s (0.3 games/s), total 6337s
+time budget reached after unit 6
+==== exit 0 Thu Nov 12 13:49:55 UTC 2026
+==== Thu Nov 12 13:49:55 UTC 2026 : /venv/main/bin/python -I py/python/deckbuild/meta_check.py report --out decks/meta_check/vast_next2_u5047 --tags net search --boot 2000 (timeout 1845s)
+real: 1368 lists from 26 tournaments (skipped 0)
+real-metric split-half reliability (Spearman, half / Spearman-Brown full): {'conversion': (0.04, 0.09), 'conversion16': (-0.01, -0.02), 'pct': (-0.1, -0.23), 'share': (0.77, 0.87), 'top8_share': (0.6, 0.75)}
+
+== net: update 5047, 175680 games, seat0 0.506, draws 0.002, self-mirror seat0 0.503 (5760)
+archetype                      botW   botU  share  conv  cv16   pct wins
+Mega_Kangaskhan_Crustle       0.715  0.672  0.000  0.00  0.00 0.000    0
+Crustle                       0.709  0.674  0.032  1.50  0.83 0.498    0
+Mega_Kangaskhan_Mega_Rayquaza  0.670  0.707  0.000  0.00  0.00 0.000    0
+Hydrapple                     0.624  0.651  0.037  0.66  1.12 0.449    1
+Dragapult                     0.554  0.575  0.247  0.98  0.97 0.475    7
+Dragapult_Dudunsparce         0.548  0.572  0.045  0.96  0.96 0.486    2
+Mega_Kangaskhan_Ogerpon       0.548  0.572  0.000  0.00  0.00 0.000    0
+Dragapult_Blaziken            0.527  0.572  0.047  1.45  1.14 0.476    1
+Dhelmise                      0.518  0.511  0.015  1.32  0.83 0.512    0
+Dragapult_Dusknoir            0.499  0.527  0.075  1.17  1.04 0.496    1
+Alakazam_Dudunsparce          0.477  0.444  0.048  0.90  0.95 0.490    2
+Ogerpon_Mega_Kangaskhan       0.471  0.503  0.000  0.00  0.00 0.000    0
+Basic_Box                     0.460  0.447  0.068  0.78  1.07 0.489    3
+Raging_Bolt_Ogerpon           0.423  0.420  0.041  1.18  1.00 0.496    0
+Festival_Lead                 0.399  0.448  0.039  0.24  0.49 0.570    0
+Rocket_s_Honchkrow            0.370  0.428  0.018  1.10  1.24 0.535    0
+Alakazam_Dusknoir             0.364  0.373  0.014  1.04  0.87 0.430    1
+Rocket_s_Mewtwo               0.346  0.408  0.018  1.10  1.38 0.493    0
+N_s_Zoroark                   0.339  0.369  0.064  0.23  0.79 0.595    0
+Slowking                      0.112  0.126  0.044  1.43  1.32 0.498    1
+spearman vs conversion: weighted +0.15 [-0.19  0.54]  unweighted +0.09 [-0.23  0.5 ]
+spearman vs conversion16: weighted -0.16 [-0.42  0.26]  unweighted -0.15 [-0.41  0.25]
+spearman vs pct       : weighted +0.39 [-0.11  0.66]  unweighted +0.29 [-0.16  0.57]
+spearman vs share     : weighted +0.17 [0.02 0.36]  unweighted +0.17 [0.03 0.39]
+spearman vs top8_share: weighted +0.43 [0.12 0.6 ]  unweighted +0.38 [0.09 0.57]
+
+== search: update 5047, 1728 games, seat0 0.522, draws 0.009, self-mirror seat0 nan (0)
+archetype                      botW   botU  share  conv  cv16   pct wins
+Crustle                       0.710  0.639  0.032  1.50  0.83 0.498    0
+Dragapult_Blaziken            0.597  0.620  0.047  1.45  1.14 0.476    1
+Dragapult                     0.554  0.578  0.247  0.98  0.97 0.475    7
+Dragapult_Dusknoir            0.525  0.572  0.075  1.17  1.04 0.496    1
+Alakazam_Dudunsparce          0.508  0.530  0.048  0.90  0.95 0.490    2
+N_s_Zoroark                   0.458  0.495  0.064  0.23  0.79 0.595    0
+Rocket_s_Honchkrow            0.454  0.546  0.018  1.10  1.24 0.535    0
+Basic_Box                     0.412  0.392  0.068  0.78  1.07 0.489    3
+Slowking                      0.101  0.127  0.044  1.43  1.32 0.498    1
+spearman vs conversion: weighted +0.48 [-0.2   0.77]  unweighted +0.58 [-0.12  0.79]
+spearman vs conversion16: weighted -0.48 [-0.72  0.23]  unweighted -0.28 [-0.63  0.31]
+spearman vs pct       : weighted +0.28 [-0.33  0.78]  unweighted +0.23 [-0.38  0.77]
+spearman vs share     : weighted +0.08 [-0.33  0.32]  unweighted -0.07 [-0.45  0.24]
+spearman vs top8_share: weighted +0.32 [-0.08  0.67]  unweighted +0.32 [-0.16  0.64]
+==== exit 0 Thu Nov 12 13:50:15 UTC 2026
+==== Thu Nov 12 13:50:17 UTC 2026 : /venv/main/bin/python -I tools/pilot_gap.py --mc decks/meta_check/vast_next2_u5047 --quiet (timeout 600s)
+PILOT_GAP 2 distill decks (Slowking=0.50, Rocket_s_Honchkrow=0.50); 2 exploiter targets (Crustle, Dhelmise) -> decks/meta_check/vast_next2_u5047/pilot_gap.json
+==== exit 0 Thu Nov 12 13:50:21 UTC 2026

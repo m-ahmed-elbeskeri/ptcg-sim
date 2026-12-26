@@ -1,0 +1,49 @@
+[12:18:22] init: 19 meta field lists (19 archetypes, online 2026-11-07..2026-11-11, 2844 players, 26 events, 69% of the online entries), islands ['human', 'scratch', 'human', 'scratch'], 32 initial decks, pool 2270 cards (2263 searchable)
+[12:18:22]   field  w=0.178  Mega_Rayquaza (online-6a87237/01)
+[12:18:22]   field  w=0.114  Dragapult (578/01)
+[12:18:22]   field  w=0.090  Basic_Box (582/01)
+[12:18:22]   field  w=0.072  Slowking (584/01)
+[12:18:22]   field  w=0.056  Ogerpon_Meganium_Hydrapple (online-6aea285/00)
+[12:18:22]   field  w=0.055  Alakazam_Dudunsparce (online-6aea285/00)
+[12:18:22]   field  w=0.046  Talonflame_Dusknoir (online-6aea285/00)
+[12:18:22]   field  w=0.044  Dhelmise (online-6aea285/00)
+[12:18:22]   field  w=0.041  N_s_Zoroark (online-6aea285/00)
+[12:18:22]   field  w=0.040  Dragapult_Dudunsparce (online-6aea285/00)
+[12:18:22]   field  w=0.038  Lopunny_Dudunsparce (online-6aea285/00)
+[12:18:22]   field  w=0.034  Crustle (online-6aea285/00)
+[12:18:22]   field  w=0.034  Mega_Excadrill (online-6ae901a/00)
+[12:18:22]   field  w=0.032  Mega_Lucario (online-6aea285/00)
+[12:18:22]   field  w=0.028  Festival_Lead (online-6aea6ad/00)
+[12:18:22]   field  w=0.026  Dragapult_Blaziken (606/01)
+[12:18:22]   field  w=0.024  Greninja (online-6aea285/00)
+[12:18:22]   field  w=0.024  Rocket_s_Honchkrow (online-6aea285/00)
+[12:18:22]   field  w=0.023  Sharpedo_Toxtricity (online-6aea285/00)
+[12:18:22] config: {"name": "smoke", "pool": "data/real_cards.json", "ckpt": "py/python/train/runs/vast_next/latest.pt", "human_decks": "decks/real/**/*.txt", "exclude": [], "flagged": [], "out": "decks/built/smoke_newdecks", "seed": 1, "gens": 1000, "budget_minutes": 5, "deadline": 0, "arena": {"n_envs": 384, "threads": 0, "max_batch": 384, "adjudicate_turn": 0, "greedy": false, "temp": 1.0}, "islands": {"human": 2, "scratch": 2, "seeds_per_island": 3, "init_pop": 8, "migrate_every": 2, "scratch_seeded_frac": 0.6, "scratch_protect": true}, "batch": 8, "oversample": 8, "explore": 0.25, "beta": 1.0, "novelty": 0.0, "crossover": 0.3, "race": {"rounds": 3, "units": 1, "keep": 2}, "objective": {"lam": 0.5}, "archive": {"bins": 3, "rebin_every": 3}, "field": {"source": "online", "online": "decks/limitless_online/meta.json", "min_share": 0.015, "max_archetypes": 20, "lists": 1, "recent_events": 8, "meta": 6, "elites": 2, "elites_per_arch": 2, "elite_frac": 0.25, "weighting": "nash", "prior_mix": 0.5, "refresh_every": 3, "nash_units": 2, "pfsp_pow": 1.0, "rescore_units": 2}, "sanity": {"canon_energy": true, "dead_penalty": 0.015, "dead_cap": 10}, "surrogate": {"members": 4, "epochs": 2}, "final": {"top": 8, "units": 8, "seed_base": 777, "meta_shortlist": 4, "reserve_minutes": 0, "new": 6}, "verify": {"top": 2, "best_meta": 2, "lists": 2, "pilots": ["CKPT"], "net_games": 64, "search_games": 8, "wave_games": 8, "min_search_games": 8, "seats": "cand", "search": "search:CKPT,mode=is,sims=16,leaves=4,batch=384", "minutes": 0, "margin_s": 90, "procs": 0, "new_top": 3}, "cotrain": {"enabled": false, "dir": "decks/built/cotrain", "top": 8, "novel_only": false, "keep": 64}, "log_every": 30, "batch_scratch": 4}
+[12:19:43]   island 0 (human): 6 initial elites
+[12:19:43]   island 1 (scratch): 8 initial elites
+[12:19:43]   island 2 (human): 3 initial elites
+[12:19:43]   island 3 (scratch): 8 initial elites
+[12:20:04] field: 21 decks, elites 25.0% of the weight (cap 25%): Alakazam_Dudunsparce (online=0.063, Mega_Rayquaza (online-6aea6a=0.187
+[12:20:04] gen   0  h0: 5 cells best 0.510 (0.591) | s1: 7 cells best 0.167 (0.167) | h2: 2 cells best 0.480 (0.590) | s3: 8 cells best 0.167 (0.167)  surr rank-corr +nan (n=608)  games 4272  42 g/s  102s  [1.7 min]
+[12:21:10] gen   1  h0: 8 cells best 0.522 (0.611) | s1: 9 cells best 0.250 (0.250) | h2: 2 cells best 0.480 (0.590) | s3: 10 cells best 0.250 (0.250)  surr rank-corr +0.62 (n=1112)  games 7632  46 g/s  66s  [2.8 min]
+[12:22:05]   migrate Mismagius / Azumarill island 1 -> 2
+[12:22:05]   migrate Team Rocket's Houndoom / Oricorio island 3 -> 0
+[12:22:05] gen   2  h0: 11 cells best 0.522 (0.611) | s1: 11 cells best 0.250 (0.250) | h2: 3 cells best 0.497 (0.610) | s3: 12 cells best 0.250 (0.250)  surr rank-corr +0.67 (n=1616)  games 10992  50 g/s  55s  [3.7 min]
+[12:23:17] field: 21 decks, elites 25.0% of the weight (cap 25%): Hydrapple ex / Meganium=0.187, Mega_Rayquaza (online-6aea6a=0.063
+[12:23:17] gen   3  h0: 7 cells best 0.510 (0.586) | s1: 8 cells best 0.167 (0.167) | h2: 3 cells best 0.556 (0.672) | s3: 12 cells best 0.167 (0.167)  surr rank-corr +0.80 (n=2120)  games 14704  51 g/s  73s  [4.9 min]
+[12:24:13]   migrate Blaziken ex / Darmanitan island 3 -> 0
+[12:24:13] gen   4  h0: 10 cells best 0.520 (0.599) | s1: 8 cells best 0.167 (0.167) | h2: 6 cells best 0.556 (0.672) | s3: 13 cells best 0.167 (0.167)  surr rank-corr +0.77 (n=2624)  games 18064  53 g/s  55s  [5.8 min]
+[12:24:13] search done: 4 gens, 18064 games, 147 decks, 5.8 min
+[12:24:13] final: 25 decks (10 built, 6 human seeds, 4 meta) vs the verification field (40 decks, 19 archetypes, elites 25.0%), 8 units (x2 games) per opponent on fresh seeds, raw net u3754
+[12:28:51] verify: 8 decks x 1 pilots (u3754) vs 40 field decks; net 64 + search 8 games per deck and pilot (search:CKPT,mode=is,sims=16,leaves=4,batch=384, seats=cand); no time box
+[12:28:59]   net pilot u3754: 504 games (8s)
+[12:28:59]   search waves: 5 worker processes x 76 envs x 3 threads
+[12:29:56]   search pilot u3754 slots 0-4: 62 games in 57s (1.09 games/s)
+[12:29:57] verify done in 1.1 min
+[12:29:57] report: C:\Users\A\Downloads\PokemonTCG\decks/built/smoke_newdecks\report.md
+[12:29:57]   Alakazam / Dudunsparce vs seed Alakazam_Dudunsparce (online-6: not shown
+[12:29:57]   Alakazam / Dudunsparce vs seed Alakazam_Dudunsparce (online-6: not shown
+[13:24:18] resumed C:\Users\A\Downloads\PokemonTCG\decks/built/smoke_newdecks\state.pkl: gen 5, 147 decks, 18064 games
+[13:24:18] config: {"name": "smoke", "pool": "data/real_cards.json", "ckpt": "py/python/train/runs/vast_next/latest.pt", "human_decks": "decks/real/**/*.txt", "exclude": [], "flagged": [], "out": "decks/built/smoke_newdecks", "seed": 1, "gens": 1000, "budget_minutes": 17, "deadline": 0, "arena": {"n_envs": 384, "threads": 0, "max_batch": 384, "adjudicate_turn": 0, "greedy": false, "temp": 1.0}, "islands": {"human": 2, "scratch": 2, "seeds_per_island": 3, "init_pop": 8, "migrate_every": 3, "scratch_seeded_frac": 0.6, "scratch_protect": true}, "batch": 8, "oversample": 8, "explore": 0.25, "beta": 1.0, "novelty": 0.0, "crossover": 0.3, "race": {"rounds": 3, "units": 1, "keep": 2}, "objective": {"lam": 0.5}, "archive": {"bins": 3, "rebin_every": 3}, "field": {"source": "online", "online": "decks/limitless_online/meta.json", "min_share": 0.015, "max_archetypes": 20, "lists": 1, "recent_events": 8, "meta": 6, "elites": 2, "elites_per_arch": 2, "elite_frac": 0.25, "weighting": "nash", "prior_mix": 0.5, "refresh_every": 3, "nash_units": 2, "pfsp_pow": 1.0, "rescore_units": 2}, "sanity": {"canon_energy": true, "dead_penalty": 0.015, "dead_cap": 10}, "surrogate": {"members": 4, "epochs": 2}, "final": {"top": 8, "units": 2, "seed_base": 777, "meta_shortlist": 4, "reserve_minutes": 0, "new": 6}, "verify": {"top": 0, "best_meta": 2, "lists": 2, "pilots": ["CKPT"], "net_games": 128, "search_games": 16, "wave_games": 8, "min_search_games": 8, "seats": "cand", "search": "search:CKPT,mode=is,sims=16,leaves=4,batch=384", "minutes": 0, "margin_s": 90, "procs": 0, "new_top": 3}, "cotrain": {"enabled": false, "dir": "decks/built/cotrain", "top": 8, "novel_only": false, "keep": 64}, "log_every": 30, "batch_scratch": 4}
+[13:24:18] final: 24 decks (10 built, 6 human seeds, 4 meta) vs the verification field (40 decks, 19 archetypes, elites 25.0%), 2 units (x2 games) per opponent on fresh seeds, raw net u3754
+[13:25:42] report: C:\Users\A\Downloads\PokemonTCG\decks/built/smoke_newdecks\report.md

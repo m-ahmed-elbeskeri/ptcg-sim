@@ -1,0 +1,27 @@
+# Pokemon (15)
+1 Cyclizar [dlr-76]
+1 Ethan's Ho-Oh ex
+1 Fezandipiti ex
+1 Flutter Mane [sv8-96]
+2 Latias ex
+4 Mega Kangaskhan ex [me1-104]
+2 Mega Rayquaza ex
+2 Meowth ex
+1 Talonflame ex
+# Trainer (31)
+2 Adventure Lantern
+2 Boss's Orders
+2 Crispin
+4 Cyrano
+4 Energy Switch [me1-115]
+1 Gravity Mountain
+1 Hero's Cape
+3 Judge
+4 Legendary Pyroduct
+2 Lillie's Determination
+1 Switch
+1 Team Rocket's Petrel
+4 Ultra Ball
+# Energy (14)
+9 Basic Fire Energy
+5 Basic Lightning Energy

@@ -1,0 +1,38 @@
+[
+ {
+  "type": "Fire",
+  "name": "Mega_Rayquaza (online-6aea6ad/00)",
+  "origin": "human seed",
+  "win": 0.6396072501717323,
+  "ci95": 0.0841116940286574,
+  "conservative": null,
+  "key": "1bb546195773c75a"
+ },
+ {
+  "type": "Psychic",
+  "name": "Alakazam / Dudunsparce",
+  "origin": "human",
+  "win": 0.6378151615970222,
+  "ci95": 0.11457244535304445,
+  "conservative": null,
+  "key": "04e6bdf8b032d536"
+ },
+ {
+  "type": "Grass",
+  "name": "Ogerpon_Meganium_Hydrapple (online-6aea3ff/00)",
+  "origin": "human seed",
+  "win": 0.518563388773501,
+  "ci95": 0.0884892241582507,
+  "conservative": null,
+  "key": "abe1413931c8655e"
+ },
+ {
+  "type": "Lightning",
+  "name": "Talonflame ex / Mega Kangaskhan ex",
+  "origin": "human",
+  "win": 0.48004420081405813,
+  "ci95": 0.11515255020776156,
+  "conservative": null,
+  "key": "e620cfd70ca13264"
+ }
+]

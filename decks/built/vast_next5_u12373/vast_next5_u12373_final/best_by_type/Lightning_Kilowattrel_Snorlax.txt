@@ -1,0 +1,17 @@
+# Pokemon (11)
+4 Kilowattrel [sv6-76]
+3 Snorlax [me55-119]
+4 Wattrel [sv6-75]
+# Trainer (34)
+4 Amarys
+3 Celebratory Fanfare
+4 Energy Search
+3 Fossil Quarry
+4 Hand Trimmer
+4 Hassel
+1 Max Rod
+4 Powerglass
+4 Rescue Board [sv6-225]
+3 Surfer
+# Energy (15)
+15 Basic Lightning Energy

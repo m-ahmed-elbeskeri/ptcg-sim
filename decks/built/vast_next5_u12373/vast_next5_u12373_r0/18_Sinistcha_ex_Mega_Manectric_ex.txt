@@ -1,0 +1,22 @@
+# Pokemon (23)
+1 Electrike [sv10-75]
+3 Hoothoot [sv5-126]
+3 Mega Manectric ex
+1 N's Zorua
+3 Noctowl [sv5-127]
+1 Pikachu [me55-50]
+4 Poltchageist [sv6-20]
+4 Raichu [sv5-52]
+3 Sinistcha ex
+# Trainer (28)
+4 Ange Floette
+2 Antique Sail Fossil
+3 Cynthia's Power Weight
+3 Dark Bell
+3 Fennel
+4 Naveen
+1 Night Stretcher
+4 Punk Helmet
+4 Redeemable Ticket
+# Energy (9)
+9 Basic Lightning Energy

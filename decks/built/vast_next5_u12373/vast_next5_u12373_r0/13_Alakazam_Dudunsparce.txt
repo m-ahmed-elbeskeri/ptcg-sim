@@ -1,0 +1,25 @@
+# Pokemon (20)
+4 Abra [me1-54]
+4 Alakazam [mep-3]
+1 Dedenne [sv8-87]
+2 Dudunsparce
+2 Dunsparce [sv9-120]
+1 Fezandipiti ex
+4 Kadabra [me1-55]
+1 Lillie's Clefairy ex
+1 Shaymin [sv10-10]
+# Trainer (30)
+4 Battle Cage
+4 Boss's Orders
+4 Buddy-Buddy Poffin
+4 Dawn
+1 Gwynn
+4 Hilda
+4 Poké Pad
+2 Rare Candy
+1 Sacred Ash
+2 Special Red Card
+# Energy (10)
+5 Basic Psychic Energy [sv3pt5-207]
+1 Enriching Energy
+4 Telepathic Psychic Energy

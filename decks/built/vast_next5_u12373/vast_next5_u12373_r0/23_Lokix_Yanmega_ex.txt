@@ -1,0 +1,19 @@
+# Pokemon (18)
+2 Durant ex
+3 Lokix [sv7-16]
+4 Nymble [sv7-15]
+1 Surskit
+3 Teal Mask Ogerpon [sv10-26]
+3 Yanma
+2 Yanmega ex
+# Trainer (30)
+4 Antique Jaw Fossil
+4 Arven's Sandwich
+4 Canari
+2 Cassiopeia
+4 Colress's Tenacity
+4 Ogre's Mask
+4 Passho Berry
+4 Spikemuth Gym
+# Energy (12)
+12 Basic Grass Energy

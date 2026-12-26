@@ -1,0 +1,28 @@
+# Pokemon (26)
+4 Banette [me5-34]
+1 Bloodmoon Ursaluna ex
+4 Dhelmise [mep-84]
+2 Dudunsparce
+3 Dunsparce [sv9-120]
+1 Latias ex
+2 Lillie's Clefairy ex
+3 Poltchageist [me5-5]
+1 Seel [me3-18]
+1 Shaymin [me3-3]
+2 Shuppet [me5-33]
+2 Sinistcha [me5-6]
+# Trainer (27)
+1 Black Belt's Training
+3 Boss's Orders
+2 Explorer's Guidance
+4 Gwynn
+4 Lillie's Determination
+3 Night Stretcher
+4 Poké Pad
+3 Prism Tower
+1 Team Rocket's Petrel
+2 Ultra Ball
+# Energy (7)
+1 Legacy Energy
+2 Psychic Energy
+4 Telepathic Psychic Energy
